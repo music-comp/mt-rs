@@ -2,6 +2,10 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Planning
+
+Planning artifacts live on the orphan `planning` branch in `.worktrees/planning`, under `projectNN-<slug>/`, with canonical project, arc and slice plans and ledgers. Durable slice artifacts belong in the owning slice's `artifacts/` directory. Projects 01–06 reconstruct historical release lines; Project 07 governs the Rust audit, remediation and 0.7.0 release. Historical documents and instructions are archival evidence. See the planning worktree's `AGENTS.md` and `migration-manifest.json` for conventions and original-file provenance.
+
 ## Rust Skill & Guides
 
 For Rust code quality, load these resources in priority order:
