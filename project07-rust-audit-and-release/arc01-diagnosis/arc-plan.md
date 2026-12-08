@@ -1,6 +1,6 @@
 # Diagnosis of the complete Rust workspace
 
-Status: planned; first slice open. Capability: a file-complete, severity-graded, source-grounded audit that can direct responsible repairs without source edits during diagnosis.
+Status: active; slice01 independently accepted, slice02 core diagnosis active. Capability: a file-complete, severity-graded, source-grounded audit that can direct responsible repairs without source edits during diagnosis.
 
 ## Named passes and decomposition
 
@@ -29,3 +29,7 @@ The complete145-file baseline population is a preflight observation, never a har
 - 2026-12-08 v1.0 — Five named source passes, diagnosis-only boundary, complete population and evidence gates.
 
 - 2026-12-08 v1.1 — OTH representation first pass added for the Operator’s explicit lowest-level contract requirement, preserving all original core/geometry/analysis/CLI audit scope.
+
+- 2026-12-08 v1.2 — Slice01 surfaced RUST-001..004 and concrete cross-module witnesses. The five-pass roadmap remains unchanged; geometry sources/tests were additionally read during OTH tracing, with geometry runtime/composition checks retained for slice03. Root explicitly directs continuous full diagnosis while independently reviewing available increments; formal child acceptance remains separate. Arc ledger A07 now explicitly represents the already-approved OTH pass (previous ledger accidentally retained only the four pre-OTH rows); A01 verifier now refers to slice02. No scope or gate is waived.
+
+- 2026-12-08 v1.3 — Root accepted first OTH diagnosis slice S01–S09. Open core pass; independent review of remaining passes and all remediation remains outstanding.

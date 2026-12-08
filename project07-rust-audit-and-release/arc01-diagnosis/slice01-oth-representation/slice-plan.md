@@ -1,6 +1,6 @@
 # OTH set/stack diagnosis and complete audit map
 
-Status: planned. Current execution assignment: CDC diagnosis, not CC implementation. The parent/root assignment explicitly authorizes this planning/audit role. No CC implementation prompt is issued before findings justify repairs; no synthetic CC handoff is created.
+Status: closed — root independent nine-row diagnosis acceptance recorded in cdc-verification.md. Current execution assignment: CDC diagnosis, not CC implementation. The parent/root assignment explicitly authorizes this planning/audit role. No CC implementation prompt is issued before findings justify repairs; no synthetic CC handoff is created.
 
 ## Goal and intended use
 
@@ -54,3 +54,7 @@ A second observed set[0,2,6,8] has quartal_root traversal[8,2,6,0], but renderer
 The current root reports cleanup commit30e9aaf changes planning/local instructions only; Cargo/Rust/Make/CI bytes remain identical to 12dc43f. Revalidate the actual worktree/branch/commit before findings and label old probe evidence by its own baseline. Source diagnostics must be produced from real loaded guidance, not these starting notes alone.
 
 - 2026-12-08 v1.1 — First audit pass narrowed to explicit OTH representation contract; all prior core-theory coverage remains in the separately named next pass.
+
+- 2026-12-08 v1.2 — Pinned .7 diagnosis executed; all first-pass OTH files/tests/callers reviewed, full-guide truncation recovered and four isolated feature suites passed. Root reproduced RUST-001..004. Continuous later-pass source diagnosis is root-authorized while this close is reviewed; no source fixes or formal acceptance inferred.
+
+- 2026-12-08 v1.3 — Closed under root independent S01–S09 gate, including metadata constructor correction; implementation and complete audit acceptance remain open.
