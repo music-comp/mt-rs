@@ -1,0 +1,498 @@
+[
+  {
+    "name": "partial_orbit",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "oth",
+      "modes",
+      "--orbit",
+      "Q"
+    ],
+    "exit": 0,
+    "stdout": "Q(7,7,7) [major] \u2014 4 distinct modes, cluster: No Semitone, No Tritone\n  Forte: 4-23\n  Step multiset: [2, 2, 3, 5]\n\n  M1  [2, 5, 2, 3]  C D G A  opening: 2\n  M2  [5, 2, 3, 2]  C F G A#  opening: 5\n  M3  [2, 3, 2, 5]  C D F G  opening: 2\n  M4  [3, 2, 5, 2]  C D# F A#  opening: 3\n",
+    "stderr": ""
+  },
+  {
+    "name": "empty_orbit",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "oth",
+      "modes",
+      "--orbit",
+      ""
+    ],
+    "exit": 0,
+    "stdout": "Q(7,7,7) [major] \u2014 4 distinct modes, cluster: No Semitone, No Tritone\n  Forte: 4-23\n  Step multiset: [2, 2, 3, 5]\n\n  M1  [2, 5, 2, 3]  C D G A  opening: 2\n  M2  [5, 2, 3, 2]  C F G A#  opening: 5\n  M3  [2, 3, 2, 5]  C D F G  opening: 2\n  M4  [3, 2, 5, 2]  C D# F A#  opening: 3\n",
+    "stderr": ""
+  },
+  {
+    "name": "lowercase_orbit",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "oth",
+      "modes",
+      "--orbit",
+      "q777"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: unknown orbit: q777\n"
+  },
+  {
+    "name": "unicode_chord",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "chord",
+      "C\u266d\u266d",
+      "minor"
+    ],
+    "exit": 101,
+    "stdout": "",
+    "stderr": "\nthread 'main' (372996083) panicked at crates/mt/src/chord/mod.rs:234:39:\nstart byte index 3 is not a char boundary; it is inside '\u266d' (bytes 1..4) of `C\u266d\u266d minor`\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  {
+    "name": "minor_major",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "chord",
+      "C",
+      "minor",
+      "major",
+      "seventh"
+    ],
+    "exit": 0,
+    "stdout": "Notes:\n  1: C\n  2: Eb\n  3: G\n  4: Bb\n",
+    "stderr": ""
+  },
+  {
+    "name": "export",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "oth",
+      "export"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "q777": {
+      "quintal_label": "Q777",
+      "forte": "4-23",
+      "prime_form": [
+        0,
+        2,
+        7,
+        9
+      ],
+      "step_size_multiset": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "step_cluster": "no_semitone_no_tritone",
+      "parent_scales": [
+        {
+          "scale_type": "PentatonicMajor",
+          "root": 0,
+          "pcs": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ],
+          "coverage_ratio": [
+            4,
+            5
+          ]
+        },
+        {
+          "scale_type": "PentatonicMajor",
+          "root": 5,
+          "pcs": [
+            0,
+            2,
+            5,
+            7,
+            9
+          ],
+          "coverage_ratio": [
+            4,
+            5
+          ]
+        },
+        {
+          "scale_type": "PentatonicMinor",
+          "root": 2,
+          "pcs": [
+            0,
+            2,
+            5,
+            7,
+            9
+          ],
+          "coverage_ratio": [
+            4,
+            5
+          ]
+        },
+        {
+          "scale_type": "PentatonicMinor",
+          "root": 9,
+          "pcs": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ],
+          "coverage_ratio": [
+            4,
+            5
+          ]
+        },
+        {
+          "scale_type": "Blues",
+          "root": 2,
+          "pcs": [
+            0,
+            2,
+            5,
+            7,
+            8,
+            9
+          ],
+          "coverage_ratio": [
+            4,
+            6
+          ]
+        },
+        {
+          "scale_type": "Blues",
+          "root": 9,
+          "pcs": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            9
+          ],
+          "coverage_ratio": [
+            4,
+            6
+          ]
+        },
+        {
+          "scale_type": "Diatonic",
+          "root": 0,
+          "pcs": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            9,
+            11
+          ],
+          "coverage_ratio": [
+            4,
+            7
+          ]
+        },
+        {
+          "scale_type": "Diatonic",
+          "root": 5,
+          "pcs": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            9,
+            10
+          ],
+          "coverage_ratio": [
+            4,
+            7
+          ]
+        },
+        {
+          "scale_type": "Diatonic",
+          "root": 7,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            7,
+            9,
+            11
+          ],
+          "coverage_ratio": [
+            4,
+            7
+          ]
+        },
+        {
+          "scale_type": "Diatonic",
+          "root": 10,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            9,
+            10
+          ],
+          "coverage_ratio": [
+            4,
+            7
+          ]
+        },
+        {
+          "scale_type": "MelodicMinor",
+          "root": 0,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "coverage_ratio": [
+            4,
+            7
+          ]
+        },
+        {
+          "scale_type": "MelodicMinor",
+          "root": 7,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_ratio": [
+            4,
+            7
+          ]
+        },
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 7,
+          "pcs": [
+            0,
+            2,
+            3,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_ratio": [
+            4,
+            7
+          ]
+        }
+      ],
+      "modes": [
+        {
+          "rotation": 0,
+          "steps": [
+            2,
+            5,
+            2,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            7,
+            9
+          ],
+          "spelled_from_c": [
+            "C",
+            "D",
+            "G",
+            "A"
+          ],
+          "opening_interval": 2
+        },
+        {
+          "rotation": 1,
+          "steps": [
+            5,
+            2,
+            3,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            5,
+            7,
+            10
+          ],
+          "spelled_from_c": [
+            "C",
+            "F",
+            "G",
+            "A#"
+          ],
+          "opening_interval": 5
+        },
+        {
+          "rotation": 2,
+          "steps": [
+            2,
+            3,
+            2,
+            5
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            5,
+            7
+          ],
+          "spelled_from_c": [
+            "C",
+            "D",
+            "F",
+            "G"
+          ],
+          "opening_interval": 2
+        },
+        {
+          "rotation": 3,
+          "steps": [
+            3,
+            2,
+            5,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            5,
+            10
+          ],
+          "spelled_from_c": [
+            "C",
+            "D#",
+            "F",
+            "A#"
+          ],
+          "opening_interval": 3
+        }
+      ]
+    }
+  },
+  {
+    "name": "closed_stdout",
+    "exit": 101,
+    "stderr": "\nthread 'main' (372996089) panicked at /rustc/59807616e1fa2540724bfbac14d7976d7e4a3860/library/std/src/io/stdio.rs:1165:9:\nfailed printing to stdout: Broken pipe (os error 32)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  {
+    "name": "geodesic_missing_value",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/examples/geodesic",
+      "--start-orbit"
+    ],
+    "exit": 101,
+    "stdout": "",
+    "stderr": "\nthread 'main' (372996091) panicked at crates/mt/examples/geodesic.rs:306:26:\nindex out of bounds: the len is 2 but the index is 2\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  {
+    "name": "orbit_missing_value",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/examples/orbit_progression",
+      "--input"
+    ],
+    "exit": 101,
+    "stdout": "",
+    "stderr": "\nthread 'main' (372996093) panicked at crates/mt/examples/orbit_progression.rs:283:22:\nindex out of bounds: the len is 2 but the index is 2\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  {
+    "name": "harmonize_missing_value",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/examples/harmonize_melody",
+      "--export-midi"
+    ],
+    "exit": 101,
+    "stdout": "",
+    "stderr": "\nthread 'main' (372996095) panicked at crates/mt/examples/harmonize_melody.rs:340:37:\nindex out of bounds: the len is 2 but the index is 2\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  {
+    "name": "same_pc_distinct_register",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/examples/geodesic",
+      "--start-orbit",
+      "Q777",
+      "--start-pitch",
+      "C3",
+      "--end-orbit",
+      "Q777",
+      "--end-pitch",
+      "C4"
+    ],
+    "exit": 0,
+    "stdout": "Start: C3\u2013G3\u2013D4\u2013A4 (Q(7,7,7) [major], PCs [0, 2, 7, 9])\nEnd:   C4\u2013G4\u2013D5\u2013A5 (Q(7,7,7) [major], PCs [0, 2, 7, 9])\nChord-graph distance: 0 edges\nGeodesics found: 1\n\nBest geodesic (total voice movement: 0 semitones):\n  Position 1: C3\u2013G3\u2013D4\u2013A4 (Q(7,7,7) [major], Summit)\n\n",
+    "stderr": ""
+  },
+  {
+    "name": "zero_bpm",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/examples/orbit_progression",
+      "--input",
+      "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-process-probes-b75tlexp/single.txt",
+      "--bpm",
+      "0",
+      "--export-midi",
+      "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-process-probes-b75tlexp/zero.mid"
+    ],
+    "exit": 101,
+    "stdout": "Position 1: C3\u2013G3\u2013D4\u2013A4 (Q(7,7,7) [major], Summit)\n\nTotal voice-leading cost: 0 semitones\n",
+    "stderr": "\nthread 'main' (372996099) panicked at crates/mt/examples/orbit_progression.rs:206:33:\nattempt to divide by zero\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  {
+    "name": "high_inversion",
+    "argv": [
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/examples/orbit_progression",
+      "--input",
+      "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-process-probes-b75tlexp/single.txt",
+      "--root-pitch",
+      "C#7",
+      "--inversion",
+      "3",
+      "--export-midi",
+      "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-process-probes-b75tlexp/high.mid"
+    ],
+    "exit": 0,
+    "stdout": "Position 1: A#7\u2013D#8\u2013C#9\u2013G#9 (Q(7,7,7) [major], Summit)\n\nTotal voice-leading cost: 0 semitones\nExported 1 chords to \"/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-process-probes-b75tlexp/high.mid\"\n",
+    "stderr": "",
+    "decoded_smf": {
+      "note_on_keys": [
+        106,
+        111,
+        121,
+        0
+      ],
+      "tempo_microseconds": [
+        500000
+      ]
+    },
+    "intended_keys": [
+      106,
+      111,
+      121,
+      128
+    ]
+  }
+]

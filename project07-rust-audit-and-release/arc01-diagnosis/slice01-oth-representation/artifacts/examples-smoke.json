@@ -1,0 +1,76 @@
+[
+  {
+    "example": "distance_matrix",
+    "argv": [],
+    "exit": 0,
+    "stdout_bytes": 1518233,
+    "stderr": "",
+    "stdout_sha256": "ded8072500dd268274bfc9df1b380aaccfe73853f31700e2222e48b85c5ec8d1",
+    "data_rows": 51756,
+    "csv_columns": [
+      "source_pcs",
+      "source_orbit",
+      "target_pcs",
+      "target_orbit",
+      "distance"
+    ],
+    "self_rows": 0,
+    "max_distance": 8
+  },
+  {
+    "example": "farthest",
+    "argv": [],
+    "exit": 0,
+    "stdout_bytes": 753,
+    "stderr": "",
+    "stdout_sha256": "d3bd0ab74616c94d3d52ede7224c088aaa4a9acca680d2c31b45396594cb5b79"
+  },
+  {
+    "example": "oth_ridge_verify",
+    "argv": [],
+    "exit": 0,
+    "stdout_bytes": 7589,
+    "stderr": "",
+    "stdout_sha256": "a5fc55d99f8352def74e93a616f5d8bb549cab6e494c525a33b852feff8bb69a",
+    "printed_FAIL_lines": [
+      "  [FAIL] Q686 is the *unique* max-inversion-stability orbit"
+    ],
+    "interpretation": "exploratory research hypotheses, not an executable CI acceptance gate"
+  },
+  {
+    "example": "harmonize_melody",
+    "argv": [],
+    "exit": 0,
+    "stdout_bytes": 6423,
+    "stderr": "",
+    "stdout_sha256": "1ce840f69e1966d8e8d4b987e4cd542fc91e435b307e650ee4a83dd4902f619e"
+  },
+  {
+    "example": "geodesic",
+    "argv": [
+      "--start-orbit",
+      "Q777",
+      "--start-pitch",
+      "C3",
+      "--end-orbit",
+      "Q686",
+      "--end-pitch",
+      "C3"
+    ],
+    "exit": 0,
+    "stdout_bytes": 425,
+    "stderr": "",
+    "stdout_sha256": "7e7bb96923ee87bf6b523203222ba74c05804d94edb3e74358e68d10a9ad0de6"
+  },
+  {
+    "example": "orbit_progression",
+    "argv": [
+      "--input",
+      "crates/mt/examples/data/orbit_progressions/cadence.txt"
+    ],
+    "exit": 0,
+    "stdout_bytes": 230,
+    "stderr": "",
+    "stdout_sha256": "bdfbba2e82eb3adba0e5a3812074fec4762a606bbaed5a7c72361e86b625be01"
+  }
+]

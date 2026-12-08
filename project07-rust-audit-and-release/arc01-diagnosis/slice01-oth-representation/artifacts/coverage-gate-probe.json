@@ -1,0 +1,7 @@
+{
+  "method": "unmodified Makefile coverage-check with controlled PATH cargo shim, no actual Cargo invoked",
+  "shim": "#!/bin/sh\nif [ \"$1\" = \"llvm-cov\" ]; then echo \"injected cargo llvm-cov failure\" >&2; exit 17; fi\nexit 18\n",
+  "returncode": 0,
+  "stdout": "\u001b[1;34mChecking coverage threshold (90%)...\u001b[0m\n\u001b[1;36m\u2022 Coverage: %\u001b[0m\n\u001b[1;32m\u2713 Coverage % meets threshold\u001b[0m\n",
+  "stderr": "\nParse error: bad token\n    <stdin>:1\n\n/bin/sh: line 0: [: -eq: unary operator expected\n"
+}

@@ -1,0 +1,12 @@
+{
+  "source_head": "12dc43f2648333edff2a89a9b57052ee8cd56202",
+  "observer": "root coordination context",
+  "command": [
+    "make",
+    "coverage-check"
+  ],
+  "temporary_cargo_shim": "#!/bin/sh\nprintf \"%s\\n\" \"simulated cargo llvm-cov failure\" >&2\nexit 1\n",
+  "purpose": "Verify native coverage gate fails when the underlying measurement command fails; no source or real Cargo tools are modified.",
+  "make_exit": 0,
+  "expected_make_exit": "nonzero"
+}

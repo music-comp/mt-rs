@@ -1,6 +1,6 @@
 # Diagnosis of the complete Rust workspace
 
-Status: active; slice01 independently accepted, slice02 core diagnosis active. Capability: a file-complete, severity-graded, source-grounded audit that can direct responsible repairs without source edits during diagnosis.
+Status: closed; all five diagnosis slices and the independent whole-arc composition gate accepted on2026-12-08. Capability: a file-complete, severity-graded, source-grounded audit that can direct responsible repairs without source edits during diagnosis.
 
 ## Named passes and decomposition
 
@@ -33,3 +33,9 @@ The complete145-file baseline population is a preflight observation, never a har
 - 2026-12-08 v1.2 — Slice01 surfaced RUST-001..004 and concrete cross-module witnesses. The five-pass roadmap remains unchanged; geometry sources/tests were additionally read during OTH tracing, with geometry runtime/composition checks retained for slice03. Root explicitly directs continuous full diagnosis while independently reviewing available increments; formal child acceptance remains separate. Arc ledger A07 now explicitly represents the already-approved OTH pass (previous ledger accidentally retained only the four pre-OTH rows); A01 verifier now refers to slice02. No scope or gate is waived.
 
 - 2026-12-08 v1.3 — Root accepted first OTH diagnosis slice S01–S09. Open core pass; independent review of remaining passes and all remediation remains outstanding.
+
+- 2026-12-08 v1.4 — Root accepted corrected core S01–S04; geometry/analysis/package diagnosis packets now proposed with actual finite oracles and runtime boundaries.
+
+- 2026-12-08 v1.5 — All five bounded diagnosis slices independently accepted; full composition A05/A06 proposed.14findings/9repair increments mapped; source unchanged.
+
+- 2026-12-08 v1.5 — Root independently accepted all remaining slices and A05/A06 whole-arc composition. All162tracked inputs/145Rust paths reconciled;14findings feed nine remediation increments. Diagnosis closes without source repairs.

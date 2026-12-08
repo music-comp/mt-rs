@@ -24,6 +24,7 @@ fn main(){
  println!("unequal_voices: {:?}",check_first_species(&[n(0,4),n(1,4)],&[n(0,5)]));
  for (label,figs) in [("64",vec![Figure{interval:6,accidental:0},Figure{interval:4,accidental:0}]),("10",vec![Figure{interval:10,accidental:0}]),("0",vec![Figure{interval:0,accidental:0}])]{println!("figure_{label}: {:?}",std::panic::catch_unwind(||realize(&[n(7,3)],&[figs],Pitch::new(NoteLetter::C,0),Mode::Ionian)));}
  for (label,v) in [("transpose",std::panic::catch_unwind(||PitchClassSet::new(&[0,7]).transpose(255))),("invert",std::panic::catch_unwind(||PitchClassSet::new(&[0,7]).invert(255))) ]{println!("set_{label}: {:?}",v);}
+ let from:Vec<_>=(0..4).map(|pc|n(pc,0)).collect();let to:Vec<_>=(0..4).map(|pc|n(pc,9)).collect();println!("midi_wide_total: {:?}",music_comp_mt::voice_leading::minimal_movement(&from,&to));
  let malformed:PitchClassSet=serde_json::from_str("{\"pcs\":[255]}").unwrap();println!("set_serde_normal: {:?}",std::panic::catch_unwind(||malformed.normal_form()));
  println!("q777prime: {:?}",PitchClassSet::new(&[0,2,7,9]).prime_form());
 }

@@ -32,7 +32,7 @@ A root-authored baseline probe reproduced an incompatible quartal reading from n
 
 | Arc | Outcome and destination | Prerequisite | Status |
 | --- | --- | --- | --- |
-| arc01-diagnosis | Complete diagnosis package in planning, source map and finding dispositions ready for remediation | Preservation/cleanup now verified by root; source baseline 30e9aaf is code-equivalent to 12dc43f; root pins the actual audit worktree | Planned, first slice open |
+| arc01-diagnosis | Complete diagnosis package in planning, source map and finding dispositions ready for remediation | Preservation/cleanup now verified by root; source baseline 30e9aaf is code-equivalent to 12dc43f; root pins the actual audit worktree | Closed; five slices and root independent arc gate accepted |
 | arc02-remediation | Corrected usable library/CLI increments on release/0.7.x, each with focused regression, docs and independent review | Accepted diagnosis findings and CDC-authored concrete repair design | Planned; slice boundaries follow confirmed findings |
 | arc03-release | Independently accepted integrated 0.7.0 candidate, verified packages, GitHub CI/tag/release and publication evidence | Accepted repairs, all unresolved findings explicitly dispositioned | Planned |
 
@@ -74,3 +74,5 @@ The diagnosis output home is the owning slice's artifacts, overriding code-audit
 - 2026-12-08 v1.0 — Whole-project Autonomous Mode authority and explicit selected models recorded. Historical migration is an entry dependency, followed by diagnosis-only coverage, finding-derived repair increments and independently gated0.7.0 release.
 
 - 2026-12-08 v1.1 — Operator elevated OTH set/stack representation to explicit release acceptance; root probe supplies starting observations, first diagnosis pass prioritized and later repair design held until semantics are resolved.
+
+- 2026-12-08 v1.2 — Full diagnosis independently accepted:162inputs/145Rust,14findings (11High/3Medium), nine finding-derived remediation increments. P01 satisfied; source unchanged, all repair/package/release/Operator gates remain open.

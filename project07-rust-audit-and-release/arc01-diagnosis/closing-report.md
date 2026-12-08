@@ -1,0 +1,13 @@
+# Diagnosis arc close
+
+All five increments have root independent acceptance: A07 OTH, A01 core, A02 geometry, A03 analysis, A04 CLI/package. Actual cdc-verification records/ledgers resolve to clean source30e9aaf14a8663bb00b085672ca579e27daad944, code-equivalent12dc43f. No source edits or repair acceptance.
+
+A05 proposed done: shared index maps every162tracked input/145Rust file and187complete source chunks; all37current Rust authority files and required framework/testing material loaded. Source/test/example/config/package/executable boundaries are dispositioned with explicit exclusions/source identity. One report contains001–014 (11High/3Medium),12bounded clean checks and cross-cutting/coherence observations. One synthesis maps every finding to nine usable repair increments, compatibility classes and deferrals. External MCPcaller is pinned representative evidence only. All six examples ran; mathematical/DP/feature/process/archive observations retain attribution and limits. Current RustSec lock/DB inputs are not historical release locks or demonstrated application exploitation. Successful baseline gates remain valid despite the separately reproduced false-green coverage failure path. Actual152-member library archive lacksLICENSE; no-verify does not establish consumer compilation.
+
+A06 proposed done: root separately inspected material owning source and reproduced failures/oracles in separate targets, then accepted each bounded increment. This report and actual CDC retrospective complete the author's row walk; final independent arc composition gate remains pending. Final Operator project acceptance and release gates remain open. No CCdispatch before this gate and concrete design/source handoff.
+
+Corrections remain visible: OTH close added metadata constructors/serde before acceptance; core close corrected a false claim that midi_pitch returned None, after root read the actual clamping source. Other author clean claims were rechecked against source/oracles. Reading receipts never substitute for comprehension or independent acceptance. No historical acceptance was fabricated, no archived references rewritten and no external implementation added.
+
+Next: Arc02 first explicit OTHset/stack/voicing contract and CCassignment, then nine finding-derived repairs. Arc03 integrates feature/MSRV/lint/docs/coverage/advisory/archive/consumer/CI/release evidence. Root owns transport/index/publication; selected models remain CDC GPT6.1 Sol High and CC GPT6 Luna High, OpenAI. Root transfers .7target before CCbuilds.
+
+Post-author independent gate: root accepted A01–A07 in cdc-verification.md on2026-12-08. Arc diagnosis is closed; implementation and project/release acceptance remain open.

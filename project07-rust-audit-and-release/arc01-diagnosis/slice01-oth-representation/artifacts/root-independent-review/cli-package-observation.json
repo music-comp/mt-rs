@@ -1,0 +1,82 @@
+{
+  "source_head": "12dc43f2648333edff2a89a9b57052ee8cd56202",
+  "binary_sha256": "2e48fc65ceaa76a7b261f49a0028efa169a43171cbd6f3523b63d9f3b2d38d5b",
+  "cli_observations": [
+    {
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.6.x/target/debug/mt",
+        "oth",
+        "modes",
+        "--orbit",
+        "Q"
+      ],
+      "exit": 0,
+      "stdout": "Q(7,7,7) [major] \u2014 4 distinct modes, cluster: No Semitone, No Tritone\n  Forte: 4-23\n  Step multiset: [2, 2, 3, 5]\n\n  M1  [2, 5, 2, 3]  C D G A  opening: 2\n  M2  [5, 2, 3, 2]  C F G A#  opening: 5\n  M3  [2, 3, 2, 5]  C D F G  opening: 2\n  M4  [3, 2, 5, 2]  C D# F A#  opening: 3\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.6.x/target/debug/mt",
+        "oth",
+        "modes",
+        "--orbit",
+        ""
+      ],
+      "exit": 0,
+      "stdout": "Q(7,7,7) [major] \u2014 4 distinct modes, cluster: No Semitone, No Tritone\n  Forte: 4-23\n  Step multiset: [2, 2, 3, 5]\n\n  M1  [2, 5, 2, 3]  C D G A  opening: 2\n  M2  [5, 2, 3, 2]  C F G A#  opening: 5\n  M3  [2, 3, 2, 5]  C D F G  opening: 2\n  M4  [3, 2, 5, 2]  C D# F A#  opening: 3\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.6.x/target/debug/mt",
+        "oth",
+        "modes",
+        "--orbit",
+        "q777"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: unknown orbit: q777\n"
+    },
+    {
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.6.x/target/debug/mt",
+        "oth",
+        "modes",
+        "--orbit",
+        "Q777"
+      ],
+      "exit": 0,
+      "stdout": "Q(7,7,7) [major] \u2014 4 distinct modes, cluster: No Semitone, No Tritone\n  Forte: 4-23\n  Step multiset: [2, 2, 3, 5]\n\n  M1  [2, 5, 2, 3]  C D G A  opening: 2\n  M2  [5, 2, 3, 2]  C F G A#  opening: 5\n  M3  [2, 3, 2, 5]  C D F G  opening: 2\n  M4  [3, 2, 5, 2]  C D# F A#  opening: 3\n",
+      "stderr": ""
+    }
+  ],
+  "q777_export_prime_form": [
+    [
+      0,
+      2,
+      7,
+      9
+    ]
+  ],
+  "q777_expected_T_I_prime_form": [
+    0,
+    2,
+    5,
+    7
+  ],
+  "closed_stdout": {
+    "method": "os.pipe read end closed before launching child; no reader exists",
+    "exit": 101,
+    "stderr": "\nthread 'main' (373003857) panicked at library/std/src/io/stdio.rs:1165:9:\nfailed printing to stdout: Broken pipe (os error 32)\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n"
+  },
+  "archive_observation": {
+    "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/package/music-comp-mt-0.6.1.crate",
+    "source_head": "30e9aaf14a8663bb00b085672ca579e27daad944",
+    "sha256": "5a7116a0103fff55abac9c68fee934bb7ee0b879ea70748a2ecbd5b1bf61b98a",
+    "members": 152,
+    "license_members": [],
+    "readme_links_LICENSE": true,
+    "limit": "Read packaged bytes only; no-verify archive does not prove package compiles"
+  }
+}
