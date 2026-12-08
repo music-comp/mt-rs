@@ -1,0 +1,46 @@
+{
+  "observer": "root coordination context",
+  "date": "2026-12-08",
+  "command": "cargo audit --db /tmp/mt-rs-rustsec-db --file Cargo.lock --json",
+  "exit_code": 1,
+  "scanner": "cargo-audit-audit 0.23.0",
+  "source_branch": "release/0.6.x",
+  "source_head": "12dc43f2648333edff2a89a9b57052ee8cd56202",
+  "lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "database": {
+    "advisory-count": 1629,
+    "last-commit": "35cac1c5054654c38bccc4e77818412dd03f1f3d",
+    "last-updated": "2026-12-08T12:47:55+01:00"
+  },
+  "lockfile": {
+    "dependency-count": 46
+  },
+  "advisories": [
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "version": "1.0.154",
+      "patched": [
+        ">=1.0.157"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "version": "1.0.154",
+      "patched": [
+        ">=1.0.157"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "version": "1.0.154",
+      "patched": [
+        ">=1.0.156"
+      ]
+    }
+  ],
+  "warnings": {},
+  "scope_note": "Advisory matches for the retained lockfile; application reachability and remediation severity require source review. No dependency/source changes were made."
+}

@@ -1,0 +1,51 @@
+{
+  "observer": "root coordination context",
+  "date": "2026-12-08",
+  "command": "cargo audit --db /tmp/mt-rs-rustsec-db --no-fetch --file Cargo.lock --json",
+  "exit_code": 1,
+  "source": "pre-existing ignored lockfile in original checkout (not tracked historical release evidence)",
+  "lock_sha256": "34d575ac0fc494c0feafe387c42843662f9aab72670e102d1d866274bb5f49d3",
+  "database": {
+    "advisory-count": 1629,
+    "last-commit": null,
+    "last-updated": null
+  },
+  "lockfile": {
+    "dependency-count": 45
+  },
+  "advisories": [
+    {
+      "id": "RUSTSEC-2026-0204",
+      "package": "crossbeam-epoch",
+      "version": "0.9.18",
+      "patched": [
+        ">=0.9.20"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "version": "1.0.150",
+      "patched": [
+        ">=1.0.157"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "version": "1.0.150",
+      "patched": [
+        ">=1.0.157"
+      ]
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "version": "1.0.150",
+      "patched": [
+        ">=1.0.156"
+      ]
+    }
+  ],
+  "note": "The release-0.6.x and release-0.7.x audit-worktree lockfiles were freshly generated/resolved from the cached registry during this session, not recovered historical release lockfiles. Those use serde_json1.0.154; this untouched original-checkout lock uses1.0.150. Neither establishes what dependencies an old published release was built with."
+}
