@@ -1,0 +1,9 @@
+# Historical scope ledger
+
+This ledger records surviving scope and attributed evidence, not retroactive independent acceptance. `deferred` means independent historical acceptance is unavailable and is outside this migration; re-enter only if an acceptance reconstruction is explicitly commissioned or original independent evidence is found. Source wording and original acceptance criteria remain in the plan and original. Current byte-preservation review is separate in `migration-manifest.json`.
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| H01 | Preserve original scope: Quartal Implementation Spec | Compare the named source extract in `slice-plan.md` with `docs/design/06-final/0008-oth4-t0-implementation-spec.md` | correctness-grade | Original source unit | deferred | Preserved plan / attested intention | Historical independent acceptance unknown; this row does not erase surviving execution evidence |
+| H02 | Preserve original scope: OTH4 — T0 Quartal Duality + Verification Implementation Plan | Compare the named source extract in `slice-plan.md` with `docs/dev/quartal/0005-duality-verification-implementation-plan.md` | correctness-grade | Original source unit | deferred | Preserved plan / attested intention | Historical independent acceptance unknown; this row does not erase surviving execution evidence |
+| HE | Preserve attributed implementation/test report | Inspect `artifacts/originals/oth4/oth4-T0-ledger.md` and its branch/commit, test-result and judgment-call sections; reconcile with Git | correctness-grade | Original doer ledger | open | Historical doer-attested execution and test claims, with named commits | Execution is attested in the original; independent acceptance remains unknown. Root preservation review pending |

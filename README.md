@@ -1,0 +1,11 @@
+# mt-rs planning
+
+Projects01–06 reconstruct the six historical minor-release lines. Project07 governs the authorized audit, remediation and0.7.0 release. Read `AGENTS.md` before editing.
+
+`migration-manifest.json` records each original path, exact-byte destination, SHA-256, size, mtime and available Git history; six removed MIDI plans are explicitly Git-recovered with unknown filesystem mtime. Original path references are deliberately unchanged inside preserved documents. Superseded copies are preserved as archival evidence, never promoted over higher-precedence design.
+
+`migrate-planning.py` is the reconstruction script retained to make splitting and provenance review reproducible. It requires the original source paths (before cleanup) and the original `/tmp/mt-planning-inventory.json`; its source manifest now contains the durable inventory fields for review after cleanup. Do not rerun it blindly after plans have been reviewed or updated.
+
+## Migration preservation review — 2026-12-08
+
+The root coordination context independently compared all 71 source records with their archived destinations: 65 current files and six Git-recovered MIDI plans, zero byte or SHA-256 mismatches. The current-file archive mtimes match all recorded mtime_ns values. Every tracked file under docs/ and oth4/ is represented. All six branch tips were independently checked against their project identities; release-line identity rows are reproduced, while historical implementation/composition acceptance remains unknown. Canonical project boundaries, external MCP scope and superseded-source precedence were inspected. The CDC corrected fenced-section extraction and removed synthetic template-heading ledger rows before this review. This verifies the current migration, not historical code behavior.

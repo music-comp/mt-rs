@@ -1,0 +1,298 @@
+⏺ I now have a comprehensive view of the entire codebase and all the Rust guidelines. Let me compile the full audit. This is going to be thorough.
+
+  ---
+  Code Audit: rust-music-theory
+
+  1. CRITICAL: Public Fields on Structs (TD-17, TD-05)
+
+  Nearly every struct exposes all fields as pub. This breaks encapsulation and makes future refactoring impossible without breaking changes.
+
+  Affected structs:
+  - Note (src/note/note.rs:7-12) — pub pitch, pub octave
+  - Pitch (src/note/pitch.rs:30-33) — pub letter, pub accidental
+  - Chord (src/chord/chord.rs:9-22) — all 6 fields public
+  - Scale (src/scale/scale.rs:17-30) — all 6 fields public
+  - Interval (src/interval/interval.rs:73-82) — all 4 fields public
+  - KeySignature (src/note/key_signature.rs:29-34) — pub tonic, pub mode
+
+  Recommendation: Make fields private, provide getters. Add #[non_exhaustive] to public structs (ID-01, ID-32).
+
+  ---
+  2. Missing Trait Derives (ID-11, API-34, TR-08)
+
+  Most types are missing common derives that users will need:
+
+  ┌────────────────────┬────────────────────────────────────────┬─────────────────────────────────────────────────────────────────────┐
+  │        Type        │                  Has                   │                               Missing                               │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Note               │ Debug, Clone                           │ PartialEq, Eq, Hash                                                 │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Pitch              │ Debug, Copy, Clone, PartialEq, Eq      │ Hash (has it on NoteLetter but not Pitch — wait, it does lack Hash) │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Chord              │ Debug, Clone                           │ PartialEq                                                           │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Scale              │ Debug, Clone                           │ PartialEq                                                           │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Interval           │ Debug, Copy, Clone, PartialEq          │ Eq, Hash                                                            │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Quality (interval) │ Debug, Copy, Clone, PartialEq          │ Eq, Hash                                                            │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Quality (chord)    │ Display, Debug, Clone, Copy, PartialEq │ Eq, Hash                                                            │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Number (chord)     │ Display, Debug, Clone, Copy, PartialEq │ Eq, Hash                                                            │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ Number (interval)  │ Debug, Copy, Clone, PartialEq          │ Eq, Hash                                                            │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ KeySignature       │ Debug, Clone                           │ PartialEq                                                           │
+  ├────────────────────┼────────────────────────────────────────┼─────────────────────────────────────────────────────────────────────┤
+  │ All error types    │ Debug, Clone                           │ PartialEq, Eq                                                       │
+  └────────────────────┴────────────────────────────────────────┴─────────────────────────────────────────────────────────────────────┘
+
+  ---
+  3. Error Handling Anti-Patterns (EH-07, EH-15, EH-16, AP-06)
+
+  3a. Error types discard source errors:
+
+  Every From impl throws away the original error:
+  // src/chord/errors.rs:25-29
+  impl From<NoteError> for ChordError {
+      fn from(e: NoteError) -> Self {
+          match e {
+              _ => ChordError::InvalidRegex,  // AP-12: loses all context
+          }
+      }
+  }
+  Same pattern in ScaleError, NoteError. The match e { _ => ... } is particularly egregious — it pattern-matches only to discard.
+
+  3b. Error Display messages have exclamation marks and inconsistent casing:
+  - "Invalid Pitch Class!" — not a sentence fragment per Rust convention (EH-08)
+  - "Invalid Regex!" — same
+  - "Can't determine the intervals for the scale scale!" — typo ("scale scale")
+  - Per Rust convention, error messages should be lowercase, no trailing punctuation
+
+  3c. Error enums are too coarse:
+  - NoteError has only InvalidPitch — no way to distinguish parse errors from range errors
+  - ChordError::InvalidRegex is used for both regex failures AND note errors
+  - ScaleError maps three different source errors into three generic variants
+
+  ---
+  4. unwrap() and expect() in Library Code (AP-06, EH-04)
+
+  In production paths (not tests):
+  - src/note/pitch.rs:14 — Regex::new(...).unwrap() in lazy_static (acceptable but could use expect)
+  - src/chord/chord.rs:54 — Pitch::from_str(x).expect(...) inside from_string() — panics on invalid input in a library function
+  - src/chord/chord.rs:126 — .unwrap() on Interval::from_semitones in chord_intervals() — silently panics if interval pattern unrecognized
+  - src/interval/interval.rs:234 — notes.last().unwrap() — panics if vec empty (should be safe but poor practice)
+  - src/scale/scale.rs:67 — Scale::from_regex_in_direction unwraps in the CLI binary
+
+  chord.rs:54 is the worst offender — from_string() takes user input and panics:
+  .map(|x| Pitch::from_str(x).expect(&format!("Invalid note {:?}.", x)))
+
+  ---
+  5. Naming Issues (ID-04, ID-06, ID-07, API-16, API-38)
+
+  5a. from_str method shadows the standard trait:
+  Pitch::from_str at src/note/pitch.rs:182 is an inherent method returning Option<Self> that shadows std::str::FromStr::from_str. The FromStr impl at line 263 awkwardly calls Self::from_str(s) to delegate. This is confusing — the inherent
+  method should be renamed (e.g., parse_str).
+
+  5b. into_u8 doesn't consume self but takes self by copy:
+  Pitch::into_u8(self) at src/note/pitch.rs:132 — since Pitch is Copy, the into_ prefix is misleading. Per ID-04, into_ implies ownership transfer. Should be to_u8(&self) or as_u8(&self).
+
+  5c. from_u8 / from_u8_with_scale_context / from_u8_with_direction:
+  These are fine as constructors but the names are verbose. Consider from_semitone, from_semitone_in_context.
+
+  5d. from_interval is ambiguous:
+  Pitch::from_interval(pitch, interval) — "from interval" suggests converting an interval to a pitch, but it actually transposes a pitch by an interval. Better: transpose_up / transpose_down.
+
+  5e. Inconsistent method naming on Interval:
+  - second_note_from and second_note_down_from — unusual names
+  - to_notes and to_notes_reverse are static methods but use to_ prefix (ID-04 says to_ should be on &self)
+
+  5f. Quality and Number type name collision:
+  Both chord and interval modules export types named Quality and Number. The public API requires users to disambiguate: chord::Quality vs interval::Quality. This is noted in the lib.rs example with Number as ChordNumber.
+
+  ---
+  6. Outdated Dependencies and Rust Edition (CG-B-07)
+
+  - Edition 2018 — should be 2021 or 2024
+  - clap = "2.31" — massively outdated; clap v2 is unmaintained. Current is v4 with derive macros
+  - strum = "0.17.1" / strum_macros = "0.17.1" — current is 0.26; missing years of improvements
+  - lazy_static = "1.4.0" — can be replaced with std::sync::LazyLock (stable in Rust 1.80)
+  - extern crate strum; in lib.rs — unnecessary since edition 2018
+
+  ---
+  7. Unnecessary Allocations and Clones (PF-01)
+
+  - src/chord/chord.rs:193 — self.intervals.clone() to pass to Interval::to_notes. Should accept &[Interval] instead.
+  - src/scale/scale.rs:117 — same: self.intervals.clone()
+  - src/note/pitch.rs:259 — letter.to_owned() + &(0..self.accidental.abs()).map(|_| acc).collect::<String>() — allocates a String just to display. Use write! directly.
+  - src/chord/chord.rs:50 — string.to_string().replace(",", "").split_whitespace() — allocates twice
+  - src/note/pitch.rs:199-210 — HashMap allocated on every call to from_str. Should be static or use match.
+
+  ---
+  8. Explicit return Statements (ID-01 idiom)
+
+  Rust convention is to use expression-based returns:
+  - src/note/pitch.rs:45-59 — return match val % 12 { ... }; — should drop return and ;
+  - src/note/pitch.rs:231 — return Some(Pitch { letter, accidental }) — same
+
+  ---
+  9. Unnecessary Braces in Match Arms
+
+  src/note/pitch.rs:46-58:
+  0 => { Pitch::new(C, 0) }
+  1 => { Pitch::new(C, 1) }
+  Braces are unnecessary for single expressions.
+
+  ---
+  10. Interval::to_notes and to_notes_reverse Should Be Methods or Free Functions (API-30)
+
+  These are associated functions that take a root: Note as the first argument but aren't methods on any type. They'd be more idiomatic as methods on a hypothetical NoteSequence or as free functions. At minimum, renaming to_notes is needed since
+   to_ prefix conventionally implies &self conversion (ID-04).
+
+  ---
+  11. Default Impls with Empty/Invalid State (ID-10)
+
+  - Scale::default() has intervals: vec![] — a scale with no intervals is invalid
+  - Chord::default() has intervals: vec![] — same
+  - Interval::default() has quality: Quality::Major but number: Number::Unison — a Major Unison doesn't exist (Unison is Perfect)
+
+  These defaults produce invalid objects. Either remove Default or make the defaults valid.
+
+  ---
+  12. Wildcard Match Arms That Hide Bugs
+
+  - src/chord/chord.rs:124 — _ => Interval::from_semitones(&[4, 3]) in chord_intervals() — unhandled Quality/Number combinations silently produce a Major Triad
+  - src/scale/scale.rs:66 — _ => {} after matching specific modes — silently ignores unknown mode + scale type combinations
+  - src/scale/scale_type.rs:31 — _ => Diatonic in from_mode() — unmapped modes become Diatonic
+
+  ---
+  13. CLI Uses Deprecated clap v2 API (CLI-05)
+
+  The entire CLI in src/bin/rustmt.rs uses the procedural clap v2 API (App::new, Arg::with_name). Modern Rust CLIs should use clap v4 with derive macros. Additionally:
+  - No proper error handling — uses .unwrap() on lines 67 and 88
+  - Version hardcoded as "0.1" instead of using env!("CARGO_PKG_VERSION")
+  - No exit codes
+
+  ---
+  14. Pitch::from_str Allocates HashMaps On Every Call
+
+  src/note/pitch.rs:199-210 creates two HashMaps from literal data on every invocation. This should be a static lookup or replaced with a simple match:
+
+  let sharps: HashMap<char, i8> = [('#', 1), ('s', 1), ...].iter().cloned().collect();
+
+  ---
+  15. Missing #[must_use] (EH-29)
+
+  Functions returning Result or Option should be #[must_use]:
+  - Chord::from_regex, Chord::from_string, Chord::from_interval
+  - Scale::new, Scale::from_regex, Scale::from_regex_in_direction
+  - Interval::from_semitone, Interval::from_semitones, Interval::invert
+  - Note::midi_pitch
+
+  ---
+  16. Interval::invert Takes &Self Instead of self (API-37)
+
+  Since Interval is Copy, invert should take self:
+  pub fn invert(interval: &Self)  // current
+  pub fn invert(self)              // idiomatic for Copy types
+  And should be a method, not an associated function.
+
+  ---
+  17. Inconsistent Module Documentation
+
+  - src/note.rs — //! Individual notes.
+  - src/chord.rs — //! Chords.
+  - src/scale.rs — //! Scales.
+  - src/interval.rs — //! Intervals between notes.
+  - src/midi.rs — 73 lines of detailed docs
+
+  The core modules have minimal docs while MIDI is over-documented. Should be consistent.
+
+  ---
+  18. PartialEq but not Eq (TD-04)
+
+  Quality (chord), Number (chord), Quality (interval), Number (interval), Interval, Pitch all derive PartialEq but not Eq, despite having no floating-point fields. All should derive Eq.
+
+  ---
+  19. Unused Import
+
+  src/note/pitch.rs:3 — use crate::note::pitch_symbol::PitchSymbol; is unused (compiler already warns about this).
+
+  ---
+  20. Hash Missing on Pitch
+
+  Pitch derives Eq but not Hash. NoteLetter has Hash. Users will want to use pitches as HashMap keys or in HashSets.
+
+  ---
+  21. Display for Pitch Is Inefficient
+
+  src/note/pitch.rs:259:
+  write!(fmt, "{}", letter.to_owned() + &(0..self.accidental.abs()).map(|_| acc).collect::<String>())
+  Creates owned String, collects iterator into String, concatenates. Should just:
+  write!(fmt, "{}", letter)?;
+  for _ in 0..self.accidental.abs() { write!(fmt, "{}", acc)?; }
+  Ok(())
+
+  ---
+  22. Chord::from_string Is Fragile and Panics
+
+  src/chord/chord.rs:49-64 — This function:
+  - Calls .expect() on user input (panics)
+  - Uses .into_iter() after .split_whitespace() which already returns an iterator
+  - Has no validation that notes has at least 2 elements before notes[1..]
+
+  ---
+  23. Scale Mode Conflates Modes and Scale Types
+
+  Mode enum includes both actual modes (Ionian, Dorian...) and scale types (PentatonicMajor, Blues, Chromatic, WholeTone). These are conceptually different — a mode is a rotation of a parent scale. This makes Mode::is_diatonic() necessary as a
+  workaround.
+
+  ---
+  24. Redundant ScaleType::from_mode and From<Mode> for ScaleType
+
+  src/scale/scale_type.rs:17-40 — from_mode() and the From impl do the same thing. Only one is needed.
+
+  ---
+  25. Error Types Not Re-exported
+
+  ChordError and ScaleError are not re-exported from their parent modules. Users must use rust_music_theory::chord::errors::ChordError instead of rust_music_theory::chord::ChordError.
+
+  ---
+  26. NoteLetter Display Not Implemented
+
+  NoteLetter derives EnumIter and Hash but not Display. The display logic is duplicated in Pitch::fmt() as a manual match.
+
+  ---
+  Summary by Severity
+
+  Critical (will bite users):
+  1. Chord::from_string panics on invalid input (#4, #22)
+  2. Wildcard matches silently produce wrong results (#12)
+  3. Default impls create invalid state (#11)
+
+  High (API quality / correctness):
+  4. All struct fields public (#1)
+  5. Error types discard source context (#3a)
+  6. Missing trait derives (#2)
+  7. into_u8 naming on Copy type (#5b)
+  8. from_str shadows std trait (#5a)
+  9. Missing #[must_use] (#15)
+  10. Error types not re-exported (#25)
+
+  Medium (maintenance / modernization):
+  11. Outdated deps: clap v2, strum 0.17, lazy_static (#6)
+  12. Edition 2018 (#6)
+  13. HashMap allocated per call in Pitch::from_str (#14)
+  14. Unnecessary clones of intervals (#7)
+  15. Mode conflates modes and scale types (#23)
+
+  Low (style / polish):
+  16. Explicit returns (#8)
+  17. Unnecessary braces in match arms (#9)
+  18. Inefficient Display for Pitch (#21)
+  19. Unused import (#19)
+  20. Inconsistent module docs (#17)
+  21. Interval::invert takes &Self not self (#16)
+
+  Want me to turn this into a prioritized refactoring plan?
