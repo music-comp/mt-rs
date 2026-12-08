@@ -1,0 +1,14 @@
+# Remediation arc ledger
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| A01 | OTH stack/voicing contract accepted | Public API/serde/render/oracle gate | serious |001/003/P08 | open | Planned | First detailed slice |
+| A02 | OTH bounds/ingestion accepted | Constructors/fiber/metadata/graph checks | serious |002/003 | open | Planned | After01 |
+| A03 | Centrality accepted | Independent normalization, topology/rankings retained | serious |004 | open | Planned | No graph rewrite |
+| A04 | Core repairs accepted | Descent/parser/serde/MIDI/totals | serious |005–007/core003 | open | Planned | Preserve valid spelling |
+| A05 | Harmonization accepted |128targets/scopes,ranking oracle | serious |008/result003 | open | Planned | Checked OTH/core |
+| A06 | Figured bass accepted | Exact shorthand/key/register | serious |009 | open | Planned | No approximation |
+| A07 | Counterpoint subset accepted | Motion/P4/length cases | serious |010 | open | Planned | No full-style expansion |
+| A08 | CLI/examples accepted | Real processes/SMF bytes | serious |011/012 | open | Planned | Migration docs |
+| A09 | Package/gates accepted | Negative gates,archives,MSRV,advisories | serious |013/014 | open | Planned | Root publication later |
+| A10 | Full finding disposition/arc composition accepted |001–014mapped, useful behavior/gates,retrospective | correctness-grade | Project/framework | open | Pending | Release distinct |
