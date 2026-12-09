@@ -1,0 +1,1043 @@
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/README.md b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/README.md
+index e5ebcdc..32b7a0c 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/README.md
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/README.md
+@@ -351,6 +351,8 @@ assert_eq!(quartal_direction.adjacent_intervals_upward(), [7, 7, 7]);
+ 
+ Migration: replace removed `quintal_reading` / `quartal_reading` calls with the named `PcChord` stack selector, `PcStack::dual`, or physical MIDI gap accessors according to the meaning required. Replace free `to_quartal` with `QuartalVoicedChord::from_voiced`; extract the physical value with `into_voiced`. The unrelated `QuartalOrbit::to_quintal` mapping remains available.
+ 
++In 0.7, read the now-private `PcChord`, `VoicedChord`, and `ChordScale` storage through `pcs()`, `pitches()`, and `steps()`. Handle fallible fiber, cycle, projection, and distance calls with `?` or match their domain errors; a physical `VoicedChord` may still contain repeated pitch classes even when four-PC projection fails.
++
+ ### Open Tone Harmony Mode Analysis
+ 
+ ```rust
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/harmonize/candidates.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/harmonize/candidates.rs
+index f72ab89..882d85e 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/harmonize/candidates.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/harmonize/candidates.rs
+@@ -8,7 +8,9 @@ use super::{DualityScope, HarmonizeError};
+ /// For each PcChord in the base space that contains `target_top_midi % 12`,
+ /// finds the inversion whose top voice has that PC and shifts it to the
+ /// exact target MIDI pitch. Candidates come from quintal and/or quartal
+-/// cycles depending on `duality`.
++/// cycles depending on `duality`. If the first matching inversion cannot be
++/// translated to the requested physical register, its range error is returned
++/// immediately; the search does not skip it for a later candidate.
+ pub(crate) fn candidates_for_top(
+     target_top_midi: u8,
+     duality: DualityScope,
+@@ -44,10 +46,8 @@ pub(crate) fn candidates_for_top(
+                 })?
+             {
+                 if inv.pitches()[3] % 12 == target_pc {
+-                    if let Ok(candidate) = shift_to_top(&inv, target_top_midi, position) {
+-                        candidates.push(candidate);
+-                        break;
+-                    }
++                    candidates.push(shift_to_top(&inv, target_top_midi, position)?);
++                    break;
+                 }
+             }
+         }
+@@ -66,11 +66,8 @@ pub(crate) fn candidates_for_top(
+                 }
+             })? {
+                 if inv.pitches()[3] % 12 == target_pc {
+-                    if let Ok(candidate) = shift_to_top(inv.as_voiced(), target_top_midi, position)
+-                    {
+-                        candidates.push(candidate);
+-                        break;
+-                    }
++                    candidates.push(shift_to_top(inv.as_voiced(), target_top_midi, position)?);
++                    break;
+                 }
+             }
+         }
+@@ -82,7 +79,7 @@ pub(crate) fn candidates_for_top(
+ /// Shift a VoicedChord vertically so `pitches[3] == target_midi`.
+ ///
+ /// Precondition: `target_midi % 12 == chord.pitches[3] % 12` (same PC).
+-/// Returns `Err(TargetMidiOutOfRange)` if the shift would push any voice
++/// Returns `Err(TargetMidiOutOfRange)` if the target or any shifted voice is
+ /// outside MIDI range [0, 127].
+ pub(crate) fn shift_to_top(
+     chord: &VoicedChord,
+@@ -92,8 +89,8 @@ pub(crate) fn shift_to_top(
+     let pitches = chord.pitches();
+     let delta = i16::from(target_midi) - i16::from(pitches[3]);
+     debug_assert!(delta % 12 == 0, "shift_to_top: PC mismatch");
+-    // Only bottom can underflow: top_after = target_midi (u8 ≤ 127) by
+-    // construction, and bottom < top for ascending chords.
++    // Validate every shifted voice, including the requested top pitch: `u8`
++    // can represent values above the MIDI range.
+     let shifted = pitches.map(|pitch| i16::from(pitch) + delta);
+     VoicedChord::from_signed(shifted).map_err(|_| HarmonizeError::TargetMidiOutOfRange {
+         position,
+@@ -162,18 +159,24 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn test_overflow_unreachable_for_u8_target() {
+-        // For any ascending VoicedChord and any target_midi: u8 (≤ 127),
+-        // top_after = target_midi ≤ 127, and bottom_after < top_after
+-        // (because pitches are strictly ascending). So bottom_after ≤ 127.
+-        // Overflow is structurally impossible — verified here at the upper
+-        // boundary. Underflow handling is verified by `test_shift_underflow`.
++    fn test_midi_target_117_is_valid_upper_register() {
++        // MIDI 117 is a valid upper-register target for this chord.
+         let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+-        // c.pitches[3] = 69, PC 9. Highest PC-9 MIDI ≤ 127 is 117.
+-        // delta = +48; bottom = 96, top = 117. Both in [0, 127].
+         assert!(shift_to_top(&c, 117, 0).is_ok());
+     }
+ 
++    #[test]
++    fn test_shift_target_above_midi_range_is_rejected() {
++        let c = VoicedChord::new([48, 55, 62, 68]).unwrap();
++        assert!(matches!(
++            shift_to_top(&c, 128, 3),
++            Err(HarmonizeError::TargetMidiOutOfRange {
++                position: 3,
++                target_midi: 128
++            })
++        ));
++    }
++
+     #[test]
+     fn test_shift_result_is_ascending() {
+         let c = VoicedChord::new([36, 43, 50, 57]).unwrap();
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/constructors.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/constructors.rs
+index 88361aa..3587097 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/constructors.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/constructors.rs
+@@ -78,7 +78,9 @@ pub fn from_stacked_fourths(root_pc: u8, intervals: &[u8]) -> Result<PcChord, Qu
+ /// # Errors
+ ///
+ /// Returns [`QuartalError::WrongIntervalCount`] if the slice length is not 3,
+-/// or [`QuartalError::IllegalInterval`] if any interval is outside {4, 5, 6}.
++/// [`QuartalError::IllegalInterval`] if an interval is outside {4, 5, 6}, or
++/// [`QuartalError::MidiPitchOutOfRange`] for the first computed voice outside
++/// MIDI 0..=127. The absolute root is retained; it is not octave-shifted.
+ pub fn from_stacked_fourths_voiced(
+     root_pitch: u8,
+     intervals: &[u8],
+@@ -142,7 +144,9 @@ pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
+ /// # Errors
+ ///
+ /// Returns [`QuartalError::NoLegalStacking`] if the PcChord has no legal
+-/// quintal stacking (from which the quartal stacking is derived).
++/// quintal stacking (from which the quartal stacking is derived), or
++/// [`QuartalError::MidiPitchOutOfRange`] for the first computed voice outside
++/// MIDI 0..=127. The selected stack and base MIDI block are preserved.
+ ///
+ /// # Examples
+ ///
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/duality.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/duality.rs
+index 3c2ed4a..7cd1860 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/duality.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/duality.rs
+@@ -8,8 +8,25 @@
+ use super::types::QuartalVoicedChord;
+ use crate::quintal;
+ 
+-/// Verify the physical tuple relation between the checked quartal and quintal
+-/// directions, returning any finite MIDI range failure.
++/// Verify the physical tuple relation between the checked quartal and quintal directions.
++///
++/// This delegates to the quintal physical tuple checker and preserves its
++/// result and error value through the quartal error conversion.
++///
++/// # Errors
++///
++/// Returns the first range or duplicate-pitch-class error from a required
++/// member of either four-element cycle.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quartal::{t_quartal_reversal_equivalence, QuartalVoicedChord};
++///
++/// let root = QuartalVoicedChord::new([48, 55, 62, 69])?;
++/// assert!(t_quartal_reversal_equivalence(&root)?);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn t_quartal_reversal_equivalence(
+     chord: &QuartalVoicedChord,
+ ) -> Result<bool, super::QuartalError> {
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/error.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/error.rs
+index 8a15136..47492d9 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/error.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/error.rs
+@@ -80,8 +80,6 @@ impl From<QuintalError> for QuartalError {
+             }
+             QuintalError::NotAscending => QuartalError::NotAscending,
+             QuintalError::NoLegalStacking => QuartalError::NoLegalStacking,
+-            QuintalError::IllegalInterval(value) => QuartalError::IllegalInterval(value),
+-            QuintalError::WrongIntervalCount(n) => QuartalError::WrongIntervalCount(n),
+         }
+     }
+ }
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/interval.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/interval.rs
+index d5105b9..6f33a0d 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/interval.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/interval.rs
+@@ -5,15 +5,17 @@ use super::types::QuartalIntervalStructure;
+ /// Complement an interval mod 12.
+ ///
+ /// Maps P5(7) to P4(5), A5(8) to d4(4), tritone(6) to tritone(6).
+-/// This is an involution: applying it twice returns the original value.
++/// Applying it twice returns the original value reduced modulo twelve.
++/// For already normalized pitch-class intervals in `0..=11`, this is an
++/// involution on the original value.
+ pub fn quintal_to_quartal_interval(semitones: u8) -> u8 {
+     (12 - semitones % 12) % 12
+ }
+ 
+ /// Complement an interval mod 12 (quartal to quintal direction).
+ ///
+-/// This is the same function as [`quintal_to_quartal_interval`] because
+-/// interval complementation is an involution.
++/// This is the same normalized complement as [`quintal_to_quartal_interval`].
++/// Applying it twice returns the input modulo twelve.
+ pub fn quartal_to_quintal_interval(semitones: u8) -> u8 {
+     (12 - semitones % 12) % 12
+ }
+@@ -23,7 +25,8 @@ pub fn quartal_to_quintal_interval(semitones: u8) -> u8 {
+ /// Reverses the order AND complements each interval:
+ /// `(i1, i2, i3)` becomes `((12-i3)%12, (12-i2)%12, (12-i1)%12)`.
+ ///
+-/// This is an involution: applying it twice returns the original structure.
++/// Applying it twice returns each component reduced modulo twelve. For a
++/// structure whose components are already in `0..=11`, this is an involution.
+ pub fn quintal_to_quartal_structure(qs: &IntervalStructure) -> QuartalIntervalStructure {
+     QuartalIntervalStructure(
+         (12 - qs.2 % 12) % 12,
+@@ -35,7 +38,8 @@ pub fn quintal_to_quartal_structure(qs: &IntervalStructure) -> QuartalIntervalSt
+ /// Convert a quartal interval structure to quintal.
+ ///
+ /// This is the same transformation as [`quintal_to_quartal_structure`]
+-/// because the combined reversal-and-complement operation is an involution.
++/// because reversal and normalized complementation together return each raw
++/// input component modulo twelve after two applications.
+ pub fn quartal_to_quintal_structure(qs: &QuartalIntervalStructure) -> IntervalStructure {
+     IntervalStructure(
+         (12 - qs.2 % 12) % 12,
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/types.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/types.rs
+index 7a27390..c98c422 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/types.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/types.rs
+@@ -42,6 +42,14 @@ impl QuartalVoicedChord {
+     /// Create a new quartal voiced chord from four MIDI pitches.
+     ///
+     /// The pitches must be in strictly ascending order.
++    ///
++    /// Values above MIDI 127 are rejected before checking voice order.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`QuartalError::MidiPitchOutOfRange`] for the first voice above
++    /// 127, or [`QuartalError::NotAscending`] when all values are in range but
++    /// are not strictly ascending.
+     pub fn new(pitches: [u8; 4]) -> Result<Self, QuartalError> {
+         let vc = VoicedChord::new(pitches)?;
+         Ok(QuartalVoicedChord(vc))
+@@ -76,6 +84,11 @@ impl QuartalVoicedChord {
+     }
+ 
+     /// Convert to a pitch-class chord by reducing each pitch mod 12.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`QuartalError::DuplicatePitchClasses`] if multiple stored
++    /// voices reduce to the same pitch class.
+     pub fn to_pc_chord(&self) -> Result<crate::quintal::PcChord, QuartalError> {
+         self.0.to_pc_chord().map_err(QuartalError::from)
+     }
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/verification.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/verification.rs
+index 7cc10ac..a314dca 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/verification.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/verification.rs
+@@ -16,13 +16,15 @@ use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord, Voic
+ /// Verify the Universal L1 Law in the quartal direction.
+ ///
+ /// For every legal [`QuartalVoicedChord`] derived from the 228 PcChords,
+-/// [`super::voicing::quartal_l1_distances`] must return `[12, 12, 12, 36]`.
++/// [`super::voicing::quartal_l1_distances`] must return
++/// `Ok([12, 12, 12, 36])`.
+ ///
+ /// # Errors
+ ///
+-/// Returns `Err` containing the list of [`PcChord`] violators if any chord's
+-/// quartal L1 pattern deviates from `[12, 12, 12, 36]` or if a chord has no
+-/// legal quintal stacking from which to derive a [`QuartalVoicedChord`].
++/// Returns `Err` containing the list of [`PcChord`] violators if a checked
++/// quartal cycle fails, if its L1 pattern deviates from `[12, 12, 12, 36]`, or
++/// if a chord has no legal quintal stacking from which to derive a
++/// [`QuartalVoicedChord`].
+ ///
+ /// Mirrors the signature of [`crate::quintal::verify_universal_l1_law`].
+ /// See plan note D-T0-001 for the rationale on this richer signature.
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/voicing.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/voicing.rs
+index ddf4d4c..38c4fd5 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quartal/voicing.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quartal/voicing.rs
+@@ -23,6 +23,22 @@ use super::types::QuartalVoicedChord;
+ ///
+ /// Each stored voice moves down by its predecessor step in the shared cyclic
+ /// chord scale; the operation does not move only the highest note.
++///
++/// # Errors
++///
++/// Returns [`super::QuartalError::DuplicatePitchClasses`] when the physical
++/// carrier has repeated PCs, or [`super::QuartalError::MidiPitchOutOfRange`]
++/// for the first computed voice outside MIDI 0..=127.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quartal::{t_quartal, QuartalVoicedChord};
++///
++/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
++/// assert_eq!(t_quartal(&root)?.pitches(), [55, 60, 62, 69]);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {
+     Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(
+         chord.as_voiced(),
+@@ -33,6 +49,22 @@ pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super
+ ///
+ /// Each stored voice moves up by its successor step in the shared cyclic
+ /// chord scale; the operation does not move only the lowest note.
++///
++/// # Errors
++///
++/// Returns [`super::QuartalError::DuplicatePitchClasses`] when the physical
++/// carrier has repeated PCs, or [`super::QuartalError::MidiPitchOutOfRange`]
++/// for the first computed voice outside MIDI 0..=127.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quartal::{t_quartal_reverse, QuartalVoicedChord};
++///
++/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
++/// assert_eq!(t_quartal_reverse(&root)?.pitches(), [60, 67, 69, 74]);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn t_quartal_reverse(
+     chord: &QuartalVoicedChord,
+ ) -> Result<QuartalVoicedChord, super::QuartalError> {
+@@ -52,6 +84,22 @@ pub fn t_quartal_reverse(
+ /// [`quartal_root`](crate::quartal::quartal_root)) are disjoint, but these
+ /// eight representatives do not enumerate every possible voicing of the
+ /// set.
++///
++/// # Errors
++///
++/// Returns the first [`super::QuartalError::DuplicatePitchClasses`] or
++/// [`super::QuartalError::MidiPitchOutOfRange`] encountered by a required
++/// quartal step; no partial cycle is returned.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quartal::{quartal_inversion_cycle, QuartalVoicedChord};
++///
++/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
++/// assert_eq!(quartal_inversion_cycle(&root)?.len(), 4);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn quartal_inversion_cycle(
+     chord: &QuartalVoicedChord,
+ ) -> Result<[QuartalVoicedChord; 4], super::QuartalError> {
+@@ -69,6 +117,21 @@ pub fn quartal_inversion_cycle(
+ /// By the Universal L1 Law, these must be `[12, 12, 12, 36]` for every
+ /// legal quartal chord — the same pattern holds in both quintal and quartal
+ /// directions.
++///
++/// # Errors
++///
++/// Returns the first [`super::QuartalError::DuplicatePitchClasses`] or
++/// [`super::QuartalError::MidiPitchOutOfRange`] from the required finite cycle.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quartal::{quartal_l1_distances, QuartalVoicedChord};
++///
++/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
++/// assert_eq!(quartal_l1_distances(&root)?, [12, 12, 12, 36]);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> Result<[u32; 4], super::QuartalError> {
+     let cycle = quartal_inversion_cycle(chord)?;
+     Ok([
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/constructors.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/constructors.rs
+index 8e2ce0a..cba3fae 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/constructors.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/constructors.rs
+@@ -15,7 +15,9 @@ use super::types::{PcChord, VoicedChord};
+ ///
+ /// Returns [`QuintalError::NoLegalStacking`] if the PcChord has no legal
+ /// quintal interval structure, or [`QuintalError::MidiPitchOutOfRange`] if a
+-/// computed physical pitch is outside MIDI 0..=127.
++/// computed physical pitch is outside MIDI 0..=127. The reported voice and
++/// pitch identify the first invalid computed value; the requested MIDI block
++/// and selected stacking are not changed to force success.
+ ///
+ /// # Examples
+ ///
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/duality.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/duality.rs
+index 58e5ce7..4dbf00e 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/duality.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/duality.rs
+@@ -7,7 +7,7 @@
+ //! tuples, including the uniform octave relation between opposite directions.
+ 
+ use super::base_space::BaseSpace;
+-use super::fiber::{inversion_cycle, t1, t_minus1};
++use super::fiber::{inversion_cycle, t_minus1};
+ use super::orbit::{classify_orbit, Orbit};
+ use super::types::{IntervalStructure, VoicedChord};
+ 
+@@ -20,15 +20,32 @@ pub fn reverse_interval_structure(is: &IntervalStructure) -> IntervalStructure {
+     IntervalStructure(is.2, is.1, is.0)
+ }
+ 
+-/// Verify the physical tuple relation between checked `t1` and `t_minus1` cycles.
++/// Verify the physical tuple relation between the required finite `t1` and `t_minus1` cycles.
++///
++/// It compares `D[0] == U[0]` and, for `k` from 1 through 3, compares each
++/// voice in `D[k]` with the corresponding voice in `U[4-k]` lowered by twelve
++/// semitones. It does not construct either unused fourth step.
++///
++/// # Errors
++///
++/// Returns the first range or duplicate-pitch-class error from a required
++/// member of either four-element cycle.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quintal::{t1_reversal_equivalence, VoicedChord};
++///
++/// let root = VoicedChord::new([48, 55, 62, 69])?;
++/// assert!(t1_reversal_equivalence(&root)?);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {
+     let up = inversion_cycle(chord)?;
+     let mut down = [*chord; 4];
+     for k in 1..4 {
+         down[k] = t_minus1(&down[k - 1])?;
+     }
+-    let _fourth = t1(&up[3])?;
+-    let _down_fourth = t_minus1(&down[3])?;
+     Ok(physical_reversal_matches(&up, &down))
+ }
+ 
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/error.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/error.rs
+index 20b0812..c5852f2 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/error.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/error.rs
+@@ -16,10 +16,6 @@ pub enum QuintalError {
+     NotAscending,
+     /// The pitch-class chord has no legal quintal stacking.
+     NoLegalStacking,
+-    /// The input contained a raw interval outside the API's permitted range.
+-    IllegalInterval(u8),
+-    /// The input contained the wrong number of intervals.
+-    WrongIntervalCount(usize),
+ }
+ 
+ impl fmt::Display for QuintalError {
+@@ -45,10 +41,6 @@ impl fmt::Display for QuintalError {
+             QuintalError::NoLegalStacking => {
+                 write!(f, "pitch-class chord has no legal quintal stacking")
+             }
+-            QuintalError::IllegalInterval(i) => write!(f, "illegal quintal interval: {i}"),
+-            QuintalError::WrongIntervalCount(n) => {
+-                write!(f, "wrong interval count: expected 3, got {n}")
+-            }
+         }
+     }
+ }
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/fiber.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/fiber.rs
+index 0baee6b..eafc9fc 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/fiber.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/fiber.rs
+@@ -1,9 +1,19 @@
+ //! Checked chord-scale and Tymoczko inversion operations.
++//!
++//! Chord-scale PCs are stored as a sorted set with four indexed cyclic steps;
++//! they are distinct from an ordered stack traversal. Each finite successor
++//! or predecessor step acts on every stored physical voice. An inversion
++//! cycle contains the root and its next three results, or returns the first
++//! required MIDI-range/projection error without a partial cycle.
+ 
+ use super::types::{PcChord, VoicedChord};
+ use super::QuintalError;
+ 
+-/// A validated four-PC set and its derived cyclic step sequence.
++/// A canonical pitch-class set and its indexed cyclic steps around one octave.
++///
++/// `pcs` is sorted set data; `steps[i]` is the positive modular distance from
++/// `pcs[i]` to the next PC, wrapping from the last PC back to the first.
++/// Consequently the four steps sum to twelve and are not an ordered stack.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct ChordScale {
+@@ -12,6 +22,23 @@ pub struct ChordScale {
+ }
+ 
+ impl ChordScale {
++    /// Build a chord scale from four pitch classes, canonicalizing their order.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`QuintalError::PitchClassOutOfRange`] for a value above 11 or
++    /// [`QuintalError::DuplicatePitchClasses`] when two values are equal.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// use music_comp_mt::quintal::ChordScale;
++    ///
++    /// let scale = ChordScale::new([9, 0, 7, 2])?;
++    /// assert_eq!(scale.pcs(), [0, 2, 7, 9]);
++    /// assert_eq!(scale.steps(), [2, 5, 2, 3]);
++    /// # Ok::<(), music_comp_mt::quintal::QuintalError>(())
++    /// ```
+     pub fn new(pcs: [u8; 4]) -> Result<Self, QuintalError> {
+         let pcs = PcChord::new(pcs)?.pcs();
+         let steps = [
+@@ -23,11 +50,17 @@ impl ChordScale {
+         Ok(Self { pcs, steps })
+     }
+ 
++    /// Return the canonical sorted pitch-class set.
++    ///
++    /// This order is set order; it does not retain an input stack traversal.
+     #[must_use]
+     pub fn pcs(&self) -> [u8; 4] {
+         self.pcs
+     }
+ 
++    /// Return each indexed positive step to the next PC, including the wrap.
++    ///
++    /// The four values sum to twelve.
+     #[must_use]
+     pub fn steps(&self) -> [u8; 4] {
+         self.steps
+@@ -54,7 +87,25 @@ impl<'de> serde::Deserialize<'de> for ChordScale {
+     }
+ }
+ 
+-/// Compute the scale; repeated pitch classes are a recoverable error.
++/// Derive a canonical chord scale from the four voices' pitch classes.
++///
++/// This operation projects physical voices to a four-distinct-PC set; generic
++/// physical chords with repeated pitch classes remain valid but cannot project.
++///
++/// # Errors
++///
++/// Returns [`QuintalError::DuplicatePitchClasses`] when two voices have the
++/// same pitch class.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quintal::{chord_scale, VoicedChord};
++///
++/// let chord = VoicedChord::new([48, 55, 62, 69])?;
++/// assert_eq!(chord_scale(&chord)?.steps(), [2, 5, 2, 3]);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {
+     ChordScale::new(chord.pitch_classes_in_voice_order())
+ }
+@@ -93,14 +144,67 @@ fn step_for(chord: &VoicedChord, upward: bool) -> Result<[i16; 4], QuintalError>
+     Ok(next)
+ }
+ 
++/// Move every physical voice to its successor pitch class in the cyclic scale.
++///
++/// # Errors
++///
++/// Returns [`QuintalError::DuplicatePitchClasses`] when the scale projection
++/// is not four-distinct-PC, or [`QuintalError::MidiPitchOutOfRange`] for the
++/// first computed voice outside MIDI 0..=127. No result is returned in part.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quintal::{t1, VoicedChord};
++///
++/// let root = VoicedChord::new([48, 55, 62, 69])?;
++/// assert_eq!(t1(&root)?.pitches(), [50, 57, 67, 72]);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn t1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {
+     VoicedChord::from_signed(step_for(chord, true)?)
+ }
+ 
++/// Move every physical voice to its predecessor pitch class in the cyclic scale.
++///
++/// # Errors
++///
++/// Returns [`QuintalError::DuplicatePitchClasses`] when the scale projection
++/// is not four-distinct-PC, or [`QuintalError::MidiPitchOutOfRange`] for the
++/// first computed voice outside MIDI 0..=127. The borrowed input is unchanged.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quintal::{t_minus1, VoicedChord};
++///
++/// let root = VoicedChord::new([48, 55, 62, 69])?;
++/// assert_eq!(t_minus1(&root)?.pitches(), [45, 50, 60, 67]);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn t_minus1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {
+     VoicedChord::from_signed(step_for(chord, false)?)
+ }
+ 
++/// Return the root and its next three checked successor inversions.
++///
++/// The fixed array contains all four elements or the first finite-operation
++/// error; this is not a wrapped fifth element or an octave-shifted root.
++///
++/// # Errors
++///
++/// Returns the first [`QuintalError::DuplicatePitchClasses`] or
++/// [`QuintalError::MidiPitchOutOfRange`] from a required successor step.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::quintal::{inversion_cycle, VoicedChord};
++///
++/// let root = VoicedChord::new([48, 55, 62, 69])?;
++/// assert_eq!(inversion_cycle(&root)?[3].pitches(), [57, 62, 72, 79]);
++/// # Ok::<(), Box<dyn std::error::Error>>(())
++/// ```
+ pub fn inversion_cycle(chord: &VoicedChord) -> Result<[VoicedChord; 4], QuintalError> {
+     let inv0 = *chord;
+     let inv1 = t1(&inv0)?;
+@@ -109,10 +213,17 @@ pub fn inversion_cycle(chord: &VoicedChord) -> Result<[VoicedChord; 4], QuintalE
+     Ok([inv0, inv1, inv2, inv3])
+ }
+ 
++/// Project the physical voices to their canonical four-PC set.
++///
++/// # Errors
++///
++/// Returns [`QuintalError::DuplicatePitchClasses`] when multiple voices reduce
++/// to the same pitch class.
+ pub fn project(chord: &VoicedChord) -> Result<PcChord, QuintalError> {
+     chord.to_pc_chord()
+ }
+ 
++/// Measure the total absolute MIDI movement between corresponding voices.
+ pub fn l1_distance(a: &VoicedChord, b: &VoicedChord) -> u32 {
+     let a = a.pitches();
+     let b = b.pitches();
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/types.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/types.rs
+index 9e9a6ba..15d1283 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/types.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/types.rs
+@@ -42,6 +42,11 @@ impl PcChord {
+     ///
+     /// The input is sorted ascending internally. All values must be in 0..=11
+     /// and all four must be distinct.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`QuintalError::PitchClassOutOfRange`] for a value above 11 or
++    /// [`QuintalError::DuplicatePitchClasses`] for a repeated value.
+     pub fn new(mut pcs: [u8; 4]) -> Result<Self, QuintalError> {
+         for &pc in &pcs {
+             if pc > 11 {
+@@ -61,6 +66,11 @@ impl PcChord {
+     /// Create a `PcChord` from an unsorted slice of pitch classes.
+     ///
+     /// The slice must contain exactly 4 elements.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`QuintalError::WrongCardinality`] unless the slice has four
++    /// entries; otherwise it returns the validation error from [`Self::new`].
+     pub fn from_unsorted(pcs: &[u8]) -> Result<Self, QuintalError> {
+         if pcs.len() != 4 {
+             return Err(QuintalError::WrongCardinality(pcs.len()));
+@@ -133,7 +143,10 @@ impl PcChord {
+     }
+ }
+ 
+-/// A voiced chord of exactly 4 MIDI pitches in strictly ascending order.
++/// Four physical MIDI pitches in strictly ascending order.
++///
++/// The voices may share pitch classes; projection to [`PcChord`] or a
++/// [`super::fiber::ChordScale`] can then fail independently.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct VoicedChord {
+@@ -167,6 +180,14 @@ impl VoicedChord {
+     /// Create a new `VoicedChord` from four MIDI pitches.
+     ///
+     /// The pitches must be in strictly ascending order.
++    ///
++    /// Values above MIDI 127 are rejected before checking voice order.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`QuintalError::MidiPitchOutOfRange`] for the first voice above
++    /// 127, or [`QuintalError::NotAscending`] when all values are in range but
++    /// are not strictly ascending.
+     pub fn new(pitches: [u8; 4]) -> Result<Self, QuintalError> {
+         for (voice, pitch) in pitches.iter().copied().enumerate() {
+             if pitch > 127 {
+@@ -235,6 +256,11 @@ impl VoicedChord {
+     ///
+     /// Returns an error if the reduction produces duplicate pitch classes
+     /// (e.g., pitches 48 and 60 both reduce to pitch class 0).
++    ///
++    /// # Errors
++    ///
++    /// Returns [`QuintalError::DuplicatePitchClasses`] if the four physical
++    /// voices do not project to four distinct pitch classes.
+     pub fn to_pc_chord(&self) -> Result<PcChord, QuintalError> {
+         let pcs = [
+             self.pitches[0] % 12,
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/verification.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/verification.rs
+index c7d57e8..f7daa70 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/src/quintal/verification.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/verification.rs
+@@ -3,8 +3,9 @@
+ //!
+ //! The Universal L1 Law states that for every legal quintal voiced chord,
+ //! the L1 distances between consecutive inversions in the T1 cycle are
+-//! always `[12, 12, 12, 36]`, where the final entry measures the closing
+-//! distance from the third inversion back to the *original* root position.
++//! always `[12, 12, 12, 36]`. The first three steps move all voices by a
++//! collective distance of 36 semitones; the next T1 step raises each voice
++//! by an octave and is not part of the returned four-element cycle.
+ 
+ use std::collections::BTreeMap;
+ 
+@@ -47,6 +48,12 @@ fn pc_chord_to_voiced(chord: &PcChord) -> Option<VoicedChord> {
+ ///
+ /// For Class A chords this returns a single index; for Class B chords it
+ /// returns two indices.
++///
++/// # Errors
++///
++/// Returns the first [`super::QuintalError::DuplicatePitchClasses`] or
++/// [`super::QuintalError::MidiPitchOutOfRange`] encountered while constructing
++/// the required finite inversion cycle.
+ pub fn inversions_in_base(chord: &VoicedChord) -> Result<Vec<usize>, super::QuintalError> {
+     let cycle = inversion_cycle(chord)?;
+     Ok(cycle
+@@ -62,10 +69,16 @@ pub fn inversions_in_base(chord: &VoicedChord) -> Result<Vec<usize>, super::Quin
+ ///
+ /// Returns `[d(inv0, inv1), d(inv1, inv2), d(inv2, inv3), d(inv3, inv0)]`.
+ ///
+-/// The Universal L1 Law asserts this is always `[12, 12, 12, 36]` for
+-/// every legal quintal chord. The closing distance is 36 because all four
+-/// voices have each ascended by 12 semitones over the three preceding
+-/// T1 steps, placing them one octave above their starting positions.
++/// The Universal L1 Law asserts this is `[12, 12, 12, 36]` for every legal
++/// quintal chord. Across the first three T1 steps, the four voices move by 36
++/// semitones in total. A fourth step moves each voice up by 12 semitones and
++/// lies outside this four-element array.
++///
++/// # Errors
++///
++/// Returns the first [`super::QuintalError::DuplicatePitchClasses`] or
++/// [`super::QuintalError::MidiPitchOutOfRange`] encountered while constructing
++/// the required finite inversion cycle.
+ pub fn inversion_l1_distances(chord: &VoicedChord) -> Result<[u32; 4], super::QuintalError> {
+     let cycle = inversion_cycle(chord)?;
+     Ok([
+@@ -96,6 +109,11 @@ pub fn fiber_class(chord: &PcChord) -> Option<FiberClass> {
+ /// Returns `Ok(())` if every chord's inversion cycle has the distance
+ /// pattern `[12, 12, 12, 36]`. Returns `Err` with the list of chords
+ /// that violate the law if any are found.
++///
++/// # Errors
++///
++/// Returns the [`PcChord`] values whose canonical representative cannot be
++/// built or whose checked finite cycle does not satisfy the stated pattern.
+ pub fn verify_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {
+     let mut failures = Vec::new();
+     for &chord in space.chords() {
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/tests/harmonize/test_harmonize.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/harmonize/test_harmonize.rs
+index f2765eb..9d5197a 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/tests/harmonize/test_harmonize.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/harmonize/test_harmonize.rs
+@@ -228,3 +228,30 @@ fn test_target_midi_overflow_errors() {
+         Err(HarmonizeError::TargetMidiOutOfRange { .. })
+     ));
+ }
++
++#[test]
++fn test_first_unplayable_top_match_propagates_for_each_duality_scope() {
++    // This preserves the assigned pre-0.7 candidate-search failure policy.
++    // The complete RUST-008 policy decision remains with the later harmonization slice.
++    for duality in [
++        DualityScope::QuintalOnly,
++        DualityScope::QuartalOnly,
++        DualityScope::Both,
++    ] {
++        assert!(matches!(
++            harmonize_melody(
++                MelodyInput::Pitches(vec![14]),
++                HarmonizeOptions {
++                    top_voice_offset: 0,
++                    k: 1,
++                    duality,
++                    ..Default::default()
++                }
++            ),
++            Err(HarmonizeError::TargetMidiOutOfRange {
++                position: 0,
++                target_midi: 14,
++            })
++        ));
++    }
++}
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/tests/quintal/test_duality.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_duality.rs
+index 282d95a..400dbf5 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/tests/quintal/test_duality.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_duality.rs
+@@ -88,6 +88,82 @@ fn test_t1_reversal_various_chords() {
+     }
+ }
+ 
++#[test]
++fn reversal_checkers_compare_only_the_required_finite_cycles() {
++    let cases = [
++        (
++            [11, 15, 17, 19],
++            [
++                [11, 15, 17, 19],
++                [15, 17, 19, 23],
++                [17, 19, 23, 27],
++                [19, 23, 27, 29],
++            ],
++            [
++                [11, 15, 17, 19],
++                [7, 11, 15, 17],
++                [5, 7, 11, 15],
++                [3, 5, 7, 11],
++            ],
++        ),
++        (
++            [108, 110, 113, 116],
++            [
++                [108, 110, 113, 116],
++                [110, 113, 116, 120],
++                [113, 116, 120, 122],
++                [116, 120, 122, 125],
++            ],
++            [
++                [108, 110, 113, 116],
++                [104, 108, 110, 113],
++                [101, 104, 108, 110],
++                [98, 101, 104, 108],
++            ],
++        ),
++    ];
++
++    for (pitches, expected_up, expected_down) in cases {
++        let root = VoicedChord::new(pitches).unwrap();
++        let up = inversion_cycle(&root).unwrap().map(|chord| chord.pitches());
++        let mut down = [root; 4];
++        for k in 1..4 {
++            down[k] = t_minus1(&down[k - 1]).unwrap();
++        }
++        let down = down.map(|chord| chord.pitches());
++        assert_eq!(up, expected_up);
++        assert_eq!(down, expected_down);
++        assert_eq!(t1_reversal_equivalence(&root), Ok(true));
++
++        let quartal = theory::quartal::QuartalVoicedChord::from_voiced(root);
++        assert_eq!(
++            theory::quartal::t_quartal_reversal_equivalence(&quartal),
++            Ok(true)
++        );
++    }
++}
++
++#[test]
++fn reversal_checker_propagates_required_step_range_failure() {
++    let root = VoicedChord::new([0, 7, 14, 21]).unwrap();
++    assert_eq!(
++        t1_reversal_equivalence(&root),
++        Err(theory::quintal::QuintalError::MidiPitchOutOfRange {
++            voice: 0,
++            pitch: -3,
++        })
++    );
++
++    let quartal = theory::quartal::QuartalVoicedChord::from_voiced(root);
++    assert_eq!(
++        theory::quartal::t_quartal_reversal_equivalence(&quartal),
++        Err(theory::quartal::QuartalError::MidiPitchOutOfRange {
++            voice: 0,
++            pitch: -3,
++        })
++    );
++}
++
+ // --- orbit_self_duality ---
+ 
+ #[test]
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/tests/quintal/test_fiber.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_fiber.rs
+index b4bd496..9b4165a 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/tests/quintal/test_fiber.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_fiber.rs
+@@ -69,6 +69,22 @@ fn test_t1_fourth_equals_t12() {
+     }
+ }
+ 
++#[test]
++fn test_t_minus1_fourth_equals_tminus12() {
++    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
++    let mut current = root;
++    for _ in 0..4 {
++        current = t_minus1(&current).unwrap();
++    }
++    assert_eq!(current.pitches(), [36, 43, 50, 57]);
++    for voice in 0..4 {
++        assert_eq!(
++            i16::from(current.pitches()[voice]),
++            i16::from(root.pitches()[voice]) - 12
++        );
++    }
++}
++
+ // --- t_minus1 ---
+ 
+ #[test]
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/tests/quintal/test_stack_contract.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_stack_contract.rs
+index d273fd8..ba186e9 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate1-c4o1lne9/crates/mt/tests/quintal/test_stack_contract.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_stack_contract.rs
+@@ -2,8 +2,8 @@ use theory::quartal::{
+     from_stacked_fourths, from_stacked_fourths_voiced, t_quartal, QuartalError, QuartalVoicedChord,
+ };
+ use theory::quintal::{
+-    enumerate_all, inversion_cycle, t1, t_minus1, PcChord, PcStack, QuintalError, StackError,
+-    StackKind, VoicedChord,
++    enumerate_all, inversion_cycle, quintal_root, t1, t_minus1, PcChord, PcStack, QuintalError,
++    StackError, StackKind, VoicedChord,
+ };
+ 
+ extern crate music_comp_mt as theory;
+@@ -231,6 +231,20 @@ fn checked_storage_keeps_repeated_pitch_classes_physical_only() {
+             pitch: 128
+         })
+     ));
++    assert_eq!(
++        VoicedChord::new([128, 0, 2, 3]),
++        Err(QuintalError::MidiPitchOutOfRange {
++            voice: 0,
++            pitch: 128,
++        })
++    );
++    assert_eq!(
++        QuartalVoicedChord::new([128, 0, 2, 3]),
++        Err(QuartalError::MidiPitchOutOfRange {
++            voice: 0,
++            pitch: 128,
++        })
++    );
+     let physical = VoicedChord::new([0, 12, 24, 36]).unwrap();
+     assert_eq!(
+         physical.to_pc_chord(),
+@@ -266,6 +280,7 @@ fn native_quartal_pc_and_physical_constructors_keep_distinct_contracts() {
+ #[test]
+ fn finite_fiber_operations_report_exact_range_and_preserve_input() {
+     let low = VoicedChord::new([0, 7, 14, 21]).unwrap();
++    let low_before = low;
+     assert_eq!(
+         t_minus1(&low),
+         Err(QuintalError::MidiPitchOutOfRange {
+@@ -273,6 +288,7 @@ fn finite_fiber_operations_report_exact_range_and_preserve_input() {
+             pitch: -3
+         })
+     );
++    assert_eq!(low, low_before);
+     let high = VoicedChord::new([120, 122, 124, 126]).unwrap();
+     let before = high;
+     assert_eq!(
+@@ -294,12 +310,18 @@ fn finite_fiber_operations_report_exact_range_and_preserve_input() {
+ #[test]
+ fn modular_transforms_normalize_every_u8_input() {
+     let chord = PcChord::new([0, 2, 7, 9]).unwrap();
++    let complement_oracle = |n: u8| (-i16::from(n)).rem_euclid(12) as u8;
+     for n in 0..=u8::MAX {
+         let expected = chord.pcs().map(|pc| (pc + n % 12) % 12);
+         let mut expected = expected;
+         expected.sort_unstable();
+         assert_eq!(theory::quintal::transpose(&chord, n).pcs(), expected);
+         let complement = theory::quartal::quintal_to_quartal_interval(n);
++        assert_eq!(complement, complement_oracle(n));
++        assert_eq!(
++            theory::quartal::quartal_to_quintal_interval(n),
++            complement_oracle(n)
++        );
+         assert_eq!(
+             theory::quartal::quartal_to_quintal_interval(complement),
+             n % 12
+@@ -317,9 +339,9 @@ fn modular_transforms_normalize_every_u8_input() {
+         assert_eq!(
+             quartal.intervals(),
+             [
+-                theory::quartal::quintal_to_quartal_interval(u8::MAX - n),
+-                theory::quartal::quintal_to_quartal_interval(17),
+-                theory::quartal::quintal_to_quartal_interval(n),
++                complement_oracle(u8::MAX - n),
++                complement_oracle(17),
++                complement_oracle(n),
+             ]
+         );
+         let round_trip = theory::quartal::quartal_to_quintal_structure(&quartal);
+@@ -328,7 +350,36 @@ fn modular_transforms_normalize_every_u8_input() {
+             theory::quintal::IntervalStructure(n % 12, 5, (u8::MAX - n) % 12)
+         );
+     }
++    assert_eq!(theory::quartal::quintal_to_quartal_interval(13), 11);
++    assert_eq!(theory::quartal::quartal_to_quintal_interval(13), 11);
+     assert_eq!(theory::quartal::quintal_to_quartal_interval(255), 9);
++    assert_eq!(theory::quartal::quartal_to_quintal_interval(255), 9);
++}
++
++#[test]
++fn root_factories_report_exact_high_register_errors() {
++    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
++    assert_eq!(
++        quintal_root(&chord, 22),
++        Err(QuintalError::MidiPitchOutOfRange {
++            voice: 0,
++            pitch: 264,
++        })
++    );
++    assert_eq!(
++        from_stacked_fourths_voiced(250, &[5, 5, 5]),
++        Err(theory::quartal::QuartalError::MidiPitchOutOfRange {
++            voice: 0,
++            pitch: 250,
++        })
++    );
++    assert_eq!(
++        from_stacked_fourths_voiced(120, &[5, 5, 5]),
++        Err(theory::quartal::QuartalError::MidiPitchOutOfRange {
++            voice: 2,
++            pitch: 130,
++        })
++    );
+ }
+ 
+ #[cfg(feature = "serde")]

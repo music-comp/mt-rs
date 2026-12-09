@@ -1,0 +1,34 @@
+{
+  "reviewer": "root",
+  "date": "2026-12-08",
+  "candidate_digest": "56780761849bfa766f4675364bb0665670c806ba17d28277899153f70f51b7a1",
+  "public_safe_reference_comparison": {
+    "sets": 228,
+    "up_steps_each": 4,
+    "down_steps_each": 4,
+    "all_exact_tuples_match": true,
+    "expected_fixture": "root-public-tuple-expected.json (pre-candidate-1 independently calculated expectations)",
+    "actual_output": "root-public-tuple-actual-iteration-2.log",
+    "command": "CARGO_TARGET_DIR=/tmp/mt-rs-root-review-target cargo run --quiet --offline --locked --manifest-path /tmp/mt-rs-checked-review/Cargo.toml --bin mt-rs-root-checked-review",
+    "exit": 0
+  },
+  "actual_corrected_boundary_commands": [
+    {
+      "bin": "reversal_corrected",
+      "profile": "debug",
+      "exit": 0
+    },
+    {
+      "bin": "reversal_corrected",
+      "profile": "release",
+      "exit": 0
+    }
+  ],
+  "boundary_results": [
+    "[11,15,17,19]: exact literal U0..3/D0..3, quintal and quartal verifiers both Ok(true)",
+    "[108,110,113,116]: exact literal U0..3/D0..3, both verifiers Ok(true)",
+    "[0,7,14,21]: both verifiers retain exact required-step voice0/pitch-3 error, input unchanged"
+  ],
+  "source_identity_after": "All164 file hashes and original ignored lock unchanged",
+  "limit": "Runtime correction verified; CDC owns full nine-row gate and remaining documentation/receipt assessment. Root independently confirms remaining verification.rs prose confuses the fourth individual transition with four cumulative applications."
+}

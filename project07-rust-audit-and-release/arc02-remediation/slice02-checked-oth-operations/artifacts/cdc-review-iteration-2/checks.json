@@ -1,0 +1,394 @@
+[
+  {
+    "name": "boundaries-debug",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "boundaries"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 1.73
+  },
+  {
+    "name": "boundaries-release",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "boundaries",
+      "--release"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 1.81
+  },
+  {
+    "name": "public-contracts",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "contracts"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.39
+  },
+  {
+    "name": "private-fields",
+    "command": [
+      "cargo",
+      "check",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "privacy"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 101,
+    "expected": 101,
+    "seconds": 0.44
+  },
+  {
+    "name": "features-no-default",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--offline",
+      "--no-default-features"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 11.48
+  },
+  {
+    "name": "features-midi",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--offline",
+      "--no-default-features",
+      "--features",
+      "midi"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 11.3
+  },
+  {
+    "name": "features-serde",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--offline",
+      "--no-default-features",
+      "--features",
+      "serde"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 11.94
+  },
+  {
+    "name": "features-all-features",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--offline",
+      "--all-features"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 11.84
+  },
+  {
+    "name": "release-contract",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--test",
+      "tests",
+      "--release",
+      "--all-features",
+      "--offline",
+      "quintal::test_stack_contract"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 3.72
+  },
+  {
+    "name": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 3.44
+  },
+  {
+    "name": "docs",
+    "command": [
+      "make",
+      "docs"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.77
+  },
+  {
+    "name": "readme-4",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "readme_4"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.48
+  },
+  {
+    "name": "readme-5",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "readme_5"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.42
+  },
+  {
+    "name": "readme-6",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "readme_6"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.32
+  },
+  {
+    "name": "readme-7",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "readme_7"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.29
+  },
+  {
+    "name": "readme-8",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "--offline",
+      "--bin",
+      "readme_8"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.55
+  },
+  {
+    "name": "example-farthest",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "farthest",
+      "--offline",
+      "--"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 1.14
+  },
+  {
+    "name": "example-geodesic",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "geodesic",
+      "--offline",
+      "--",
+      "--start-orbit",
+      "Q777",
+      "--start-pitch",
+      "C3",
+      "--end-orbit",
+      "Q686",
+      "--end-pitch",
+      "C3",
+      "--allow-inversions"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.63
+  },
+  {
+    "name": "example-harmonize_melody",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "harmonize_melody",
+      "--offline",
+      "--"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 1.41
+  },
+  {
+    "name": "example-oth_ridge_verify",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "oth_ridge_verify",
+      "--offline",
+      "--"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.8
+  },
+  {
+    "name": "example-distance_matrix",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "distance_matrix",
+      "--offline",
+      "--"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 1.61
+  },
+  {
+    "name": "a7-root",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "orbit_progression",
+      "--offline",
+      "--",
+      "--input",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/one-orbit.txt",
+      "--root-pitch",
+      "A7",
+      "--export-midi",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/a7-root.mid"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 0,
+    "expected": 0,
+    "seconds": 0.62
+  },
+  {
+    "name": "a7-inversion",
+    "command": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "orbit_progression",
+      "--offline",
+      "--",
+      "--input",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/one-orbit.txt",
+      "--root-pitch",
+      "A7",
+      "--export-midi",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/a7-inversion.mid",
+      "--inversion",
+      "1"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "exit": 1,
+    "expected": 1,
+    "seconds": 0.32
+  }
+]

@@ -1,0 +1,23 @@
+crates/mt/src/quartal/duality.rs:/// assert!(t_quartal_reversal_equivalence(&root)?);
+crates/mt/src/quartal/voicing.rs:/// assert_eq!(quartal_inversion_cycle(&root)?.len(), 4);
+crates/mt/src/quartal/voicing.rs:/// assert_eq!(quartal_l1_distances(&root)?, [12, 12, 12, 36]);
+crates/mt/src/quartal/voicing.rs:/// assert_eq!(t_quartal(&root)?.pitches(), [55, 60, 62, 69]);
+crates/mt/src/quartal/voicing.rs:/// assert_eq!(t_quartal_reverse(&root)?.pitches(), [60, 67, 69, 74]);
+crates/mt/src/quintal/duality.rs:/// assert!(t1_reversal_equivalence(&root)?);
+crates/mt/src/quintal/fiber.rs:    /// assert_eq!(scale.pcs(), [0, 2, 7, 9]);
+crates/mt/src/quintal/fiber.rs:    /// assert_eq!(scale.steps(), [2, 5, 2, 3]);
+crates/mt/src/quintal/fiber.rs:/// assert_eq!(chord_scale(&chord)?.steps(), [2, 5, 2, 3]);
+crates/mt/src/quintal/fiber.rs:/// assert_eq!(inversion_cycle(&root)?[3].pitches(), [57, 62, 72, 79]);
+crates/mt/src/quintal/fiber.rs:/// assert_eq!(t1(&root)?.pitches(), [50, 57, 67, 72]);
+crates/mt/src/quintal/fiber.rs:/// assert_eq!(t_minus1(&root)?.pitches(), [45, 50, 60, 67]);
+crates/mt/tests/quintal/test_duality.rs:            down[k] = t_minus1(&down[k - 1]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:            theory::quartal::t_quartal_reversal_equivalence(&quartal),
+crates/mt/tests/quintal/test_duality.rs:        assert_eq!(t1_reversal_equivalence(&root), Ok(true));
+crates/mt/tests/quintal/test_duality.rs:        let down = down.map(|chord| chord.pitches());
+crates/mt/tests/quintal/test_duality.rs:        let up = inversion_cycle(&root).unwrap().map(|chord| chord.pitches());
+crates/mt/tests/quintal/test_duality.rs:        t1_reversal_equivalence(&root),
+crates/mt/tests/quintal/test_duality.rs:        theory::quartal::t_quartal_reversal_equivalence(&quartal),
+crates/mt/tests/quintal/test_fiber.rs:            i16::from(current.pitches()[voice]),
+crates/mt/tests/quintal/test_fiber.rs:            i16::from(root.pitches()[voice]) - 12
+crates/mt/tests/quintal/test_fiber.rs:        current = t_minus1(&current).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:    assert_eq!(current.pitches(), [36, 43, 50, 57]);

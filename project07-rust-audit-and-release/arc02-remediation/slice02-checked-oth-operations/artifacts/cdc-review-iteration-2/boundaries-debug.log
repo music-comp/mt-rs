@@ -1,0 +1,13 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling mt-cdc-s02-review v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.18s
+     Running `/tmp/mt-rs-cdc-review-target/debug/boundaries`
+SEED [10, 17, 24, 31] U=[[10, 17, 24, 31], [12, 19, 29, 34], [17, 22, 31, 36], [19, 24, 34, 41]] D=[[10, 17, 24, 31], [7, 12, 22, 29], [5, 10, 19, 24], [0, 7, 17, 22]] relation=true checker=Ok(true) quartal_checker=Ok(true)
+SEED [96, 103, 110, 117] U=[[96, 103, 110, 117], [98, 105, 115, 120], [103, 108, 117, 122], [105, 110, 120, 127]] D=[[96, 103, 110, 117], [93, 98, 108, 115], [91, 96, 105, 110], [86, 93, 103, 108]] relation=true checker=Ok(true) quartal_checker=Ok(true)
+SEED [11, 15, 17, 19] U=[[11, 15, 17, 19], [15, 17, 19, 23], [17, 19, 23, 27], [19, 23, 27, 29]] D=[[11, 15, 17, 19], [7, 11, 15, 17], [5, 7, 11, 15], [3, 5, 7, 11]] relation=true checker=Ok(true) quartal_checker=Ok(true)
+SEED [108, 110, 113, 116] U=[[108, 110, 113, 116], [110, 113, 116, 120], [113, 116, 120, 122], [116, 120, 122, 125]] D=[[108, 110, 113, 116], [104, 108, 110, 113], [101, 104, 108, 110], [98, 101, 104, 108]] relation=true checker=Ok(true) quartal_checker=Ok(true)
+TOP14 QuintalOnly Err(TargetMidiOutOfRange { position: 0, target_midi: 14 })
+TOP14 QuartalOnly Err(TargetMidiOutOfRange { position: 0, target_midi: 14 })
+TOP14 Both Err(TargetMidiOutOfRange { position: 0, target_midi: 14 })
+Independent signed complement oracle: all 256 inputs passed
+FOURTH_TRANSITION U3=[57, 62, 72, 79] U4=[60, 67, 74, 81] increments=[3, 5, 2, 2]; full composition relative to original root is +12 each

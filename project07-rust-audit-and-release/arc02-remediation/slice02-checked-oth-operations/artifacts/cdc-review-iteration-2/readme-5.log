@@ -1,0 +1,24 @@
+   Compiling mt-cdc-s02-review v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-2/public-consumer)
+warning: unused imports: `PcChord`, `from_stacked_fourths`, `quartal_inversion_cycle`, and `quintal_to_quartal_structure`
+ --> src/bin/readme_5.rs:4:25
+  |
+4 |     pure_quartal_stack, from_stacked_fourths,
+  |                         ^^^^^^^^^^^^^^^^^^^^
+5 |     quartal_inversion_cycle, quartal_l1_distances,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+6 |     quintal_to_quartal_structure, pc_chord_quartal_intervals,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |     BaseSpace, PcChord,
+  |                ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `self`
+ --> src/bin/readme_5.rs:9:30
+  |
+9 | use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+  |                              ^^^^
+
+warning: `mt-cdc-s02-review` (bin "readme_5") generated 2 warnings (run `cargo fix --bin "readme_5" -p mt-cdc-s02-review` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running `/tmp/mt-rs-cdc-review-target/debug/readme_5`
