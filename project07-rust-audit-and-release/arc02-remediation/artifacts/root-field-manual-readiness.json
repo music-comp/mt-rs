@@ -362,5 +362,21 @@
       ],
       "scope": "Different absolute PCset from CGDA, though transposition-related; this is distinct from reversing the selected CGDA stack at A."
     }
+  },
+  "quartal_shared_type_teaching_readback": {
+    "utc": "2026-12-09T13:25:27.196047+00:00",
+    "state": "Read-only actual current-source observation; these three owners remain unchanged from accepted2e8cf1f while the unrelated core A overlay is unaccepted. Revalidate final14 source before manual wording/examples.",
+    "actual_read_extents": {
+      "crates/mt/src/quartal/mod.rs": "complete module",
+      "crates/mt/src/quartal/voicing.rs": "lines1-160",
+      "crates/mt/src/quintal/types.rs": "lines1-225"
+    },
+    "source_sha256": {
+      "crates/mt/src/quartal/mod.rs": "89d8a64c4a468387085a6e2ae49552ea64e1268d07a041a6ad6a659188ba496d",
+      "crates/mt/src/quartal/voicing.rs": "ac53623dbbe1552b60a7c0763fe437a0f5fb947b6e0ff8f212c2e7e9dd2bea90",
+      "crates/mt/src/quintal/types.rs": "d26a5603d399b5510b89db23c5a3e7c686d840d4a95508292d007c4d22e06b5e"
+    },
+    "meaning": "quartal::PcChord is a re-export of the shared quintal::PcChord set type. Its compatibility interval_structure() remains selected-quintal modular steps even when imported through quartal. Teach explicit pc.quartal_stack() for independent quartal selection, pc.quartal_stack_from_quintal() for the selected-quintal dual, and the named quartal conversion/root policy where appropriate. A module import does not change a shared type method contract. QuartalVoicedChord is an ascending physical carrier/fiber-direction wrapper; t_quartal is predecessor motion of every voice, not top-note relocation or a claim every physical gap is a fourth.",
+    "limits": "No new API/finding, source change, instruction or final manual acceptance; the existing explicit set/stack/physical/selection contract and accepted01/02 semantics govern."
   }
 }
