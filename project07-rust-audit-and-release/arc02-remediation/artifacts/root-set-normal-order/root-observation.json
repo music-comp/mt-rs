@@ -112,5 +112,13 @@
       "sha256": "f9a938483cdb435e74d5c67d67c5eef47f63d6258fafb993bfb6728070453114",
       "bytes": 1633
     }
-  ]
+  ],
+  "planning_transport_readback": {
+    "recorded_utc": "2026-12-09T07:19:20.927165+00:00",
+    "commit": "6c7c89bfec45dd20f6a833f9e4460881b14eb7c8",
+    "initial_control_failure": "Root incorrectly required the entire old file including its title to remain contiguous, despite the explicitly reviewed current-inventory insertion after that title. The assertion failed. Root orchestration mistakenly continued staging/commit/push despite that failure; this is a coordinator control mistake, not a successful precommit verification.",
+    "corrected_control": "After commit, excluded only the unchanged two-line title prefix and proved every byte of both original report/index bodies remains contiguous and unchanged; both entire frozen file SHA256 values match CDC pins; every existing parent first-five field remains exact; issued04prompt remains exact. All controls exit0.",
+    "raw_log_whitespace": "git diff --cached --check returned2 solely for final blank lines in two exact compiler warning logs. Raw observations deliberately preserved without whitespace normalization; this was not a clean diff-check result.",
+    "consequence": "Reviewed source/report semantics unchanged; no active04/05 file was staged; no product source mutation or acceptance. Subsequent root mutation orchestrations must explicitly stop on nonzero prerequisites."
+  }
 }
