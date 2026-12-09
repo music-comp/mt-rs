@@ -1,0 +1,54 @@
+{
+  "source_pin": "c5b8af857c3bfff3639cb44eff716b249dd5ce48",
+  "author": "CDC, OpenAI GPT 6.1 Sol High",
+  "date": "2026-12-08",
+  "scope": "RUST-015 physical-note caller tracing; source facts and literal mathematical cases only",
+  "method": "Immutable Git objects, full query coverage with typed dispositions; no live .7 reads/builds or source edits",
+  "queries": [
+    [
+      "production-query",
+      [
+        "git",
+        "grep",
+        "-n",
+        "-E",
+        "octave|absolute_pitch|midi_pitch\\(|as_u8\\(",
+        "c5b8af857c3bfff3639cb44eff716b249dd5ce48",
+        "--",
+        "crates/mt/src",
+        "crates/mt-cli/src",
+        "crates/mt/examples"
+      ]
+    ],
+    [
+      "test-query",
+      [
+        "git",
+        "grep",
+        "-n",
+        "-E",
+        "Cb|B#|Cbb|B##|midi_pitch|apply_down|apply_to|transpose_down|absolute_pitch|minimal_movement|octave",
+        "c5b8af857c3bfff3639cb44eff716b249dd5ce48",
+        "--",
+        "crates/mt/tests",
+        "crates/mt-cli/tests"
+      ]
+    ]
+  ],
+  "producer_query": {
+    "command": [
+      "git",
+      "grep",
+      "-n",
+      "-E",
+      "Note::new|Note \\{|\\.pitch[[:space:]]*=|second_note_from\\(|second_note_down_from\\(|to_notes_reverse\\(|Interval::to_notes\\(",
+      "c5b8af857c3bfff3639cb44eff716b249dd5ce48",
+      "--",
+      "crates/mt/src",
+      "crates/mt-cli/src",
+      "crates/mt/examples"
+    ],
+    "exit": 0,
+    "hit_count": 35
+  }
+}

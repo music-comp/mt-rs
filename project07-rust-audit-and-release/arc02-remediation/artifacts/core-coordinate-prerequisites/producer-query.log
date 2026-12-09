@@ -1,0 +1,35 @@
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:248:                .position(|note| note.pitch == bass_note)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:267:        let root_note = Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:271:        let mut notes = Interval::to_notes(root_note, self.intervals.clone());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:303:                note.pitch = Pitch::new(target_letter, diff);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:306:                note.pitch = Pitch::from_u8(note.pitch.as_u8());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/figured_bass/mod.rs:58:            upper_voices.push(Note::new(Pitch::from_u8(target_pc), target_octave));
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:334:    pub fn second_note_from(self, first_note: Note) -> Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:339:        Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:346:    pub fn second_note_down_from(self, first_note: Note) -> Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:352:        Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:364:            let interval_first_note = Note::new(last_note.pitch, last_note.octave);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:365:            let interval_second_note = interval.second_note_from(interval_first_note);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:373:    pub fn to_notes_reverse(
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:386:            let interval_first_note = Note::new(last_note.pitch, last_note.octave);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:387:            let interval_second_note = interval.second_note_down_from(interval_first_note);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/lib.rs:18://! let note = Note::new(Pitch::from(As), 4);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:19:pub struct Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:26:impl Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:29:        Note { pitch, octave }
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:44:impl fmt::Display for Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:189:        let note = Note::new(Pitch::from(C), 4);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:196:        let note = Note::new(Pitch::from(A), 4);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:203:        assert_eq!(Note::new(Pitch::from(C), 0).midi_pitch(), 12);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:204:        assert_eq!(Note::new(Pitch::from(C), 1).midi_pitch(), 24);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:205:        assert_eq!(Note::new(Pitch::from(C), 2).midi_pitch(), 36);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:206:        assert_eq!(Note::new(Pitch::from(C), 3).midi_pitch(), 48);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:207:        assert_eq!(Note::new(Pitch::from(C), 5).midi_pitch(), 72);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:213:        assert_eq!(Note::new(Pitch::from(Cs), 4).midi_pitch(), 61);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:214:        assert_eq!(Note::new(Pitch::from(Db), 4).midi_pitch(), 61);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:215:        assert_eq!(Note::new(Pitch::from(Fs), 4).midi_pitch(), 66);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:222:        let note = Note::new(Pitch::from(G), 10);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:166:        let root_note = Note {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:185:            Ascending => Interval::to_notes(root_note, intervals_clone),
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:186:            Descending => Interval::to_notes_reverse(root_note, intervals_clone),
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:193:            note.pitch = crate::note::Pitch::from(preferred_spelling);

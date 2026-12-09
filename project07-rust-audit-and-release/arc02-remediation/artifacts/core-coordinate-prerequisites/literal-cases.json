@@ -1,0 +1,600 @@
+{
+  "provenance": {
+    "author": "CDC, OpenAI GPT 6.1 Sol High",
+    "date": "2026-12-08",
+    "source_commit": "c5b8af857c3bfff3639cb44eff716b249dd5ce48",
+    "method": "Hand-selected literal cases evaluated by signed integer natural-letter formula. No Rust library, parser, formatter or MIDI conversion was called.",
+    "limit": "Expected coordinates do not select public signatures, general spelling policy, invalid-length policy or future note-storage domain."
+  },
+  "natural_offsets": {
+    "C": 0,
+    "D": 2,
+    "E": 4,
+    "F": 5,
+    "G": 7,
+    "A": 9,
+    "B": 11
+  },
+  "literal_notes": {
+    "Cb4": {
+      "letter": "C",
+      "accidental": -1,
+      "octave": 4,
+      "pitch_class": 11,
+      "octave_carry": -1,
+      "absolute": 59,
+      "is_midi": true
+    },
+    "B3": {
+      "letter": "B",
+      "accidental": 0,
+      "octave": 3,
+      "pitch_class": 11,
+      "octave_carry": 0,
+      "absolute": 59,
+      "is_midi": true
+    },
+    "B4": {
+      "letter": "B",
+      "accidental": 0,
+      "octave": 4,
+      "pitch_class": 11,
+      "octave_carry": 0,
+      "absolute": 71,
+      "is_midi": true
+    },
+    "Bs3": {
+      "letter": "B",
+      "accidental": 1,
+      "octave": 3,
+      "pitch_class": 0,
+      "octave_carry": 1,
+      "absolute": 60,
+      "is_midi": true
+    },
+    "C4": {
+      "letter": "C",
+      "accidental": 0,
+      "octave": 4,
+      "pitch_class": 0,
+      "octave_carry": 0,
+      "absolute": 60,
+      "is_midi": true
+    },
+    "Bs4": {
+      "letter": "B",
+      "accidental": 1,
+      "octave": 4,
+      "pitch_class": 0,
+      "octave_carry": 1,
+      "absolute": 72,
+      "is_midi": true
+    },
+    "C5": {
+      "letter": "C",
+      "accidental": 0,
+      "octave": 5,
+      "pitch_class": 0,
+      "octave_carry": 0,
+      "absolute": 72,
+      "is_midi": true
+    },
+    "Cbb4": {
+      "letter": "C",
+      "accidental": -2,
+      "octave": 4,
+      "pitch_class": 10,
+      "octave_carry": -1,
+      "absolute": 58,
+      "is_midi": true
+    },
+    "Bss4": {
+      "letter": "B",
+      "accidental": 2,
+      "octave": 4,
+      "pitch_class": 1,
+      "octave_carry": 1,
+      "absolute": 73,
+      "is_midi": true
+    },
+    "Cb_minus1": {
+      "letter": "C",
+      "accidental": -1,
+      "octave": -1,
+      "pitch_class": 11,
+      "octave_carry": -1,
+      "absolute": -1,
+      "is_midi": false
+    },
+    "Bs9": {
+      "letter": "B",
+      "accidental": 1,
+      "octave": 9,
+      "pitch_class": 0,
+      "octave_carry": 1,
+      "absolute": 132,
+      "is_midi": false
+    },
+    "C_min_accidental_oct0": {
+      "letter": "C",
+      "accidental": -128,
+      "octave": 0,
+      "pitch_class": 4,
+      "octave_carry": -11,
+      "absolute": -116,
+      "is_midi": false
+    },
+    "B_max_accidental_oct255": {
+      "letter": "B",
+      "accidental": 127,
+      "octave": 255,
+      "pitch_class": 6,
+      "octave_carry": 11,
+      "absolute": 3210,
+      "is_midi": false
+    }
+  },
+  "movement_pairs": [
+    {
+      "from_label": "Cb4",
+      "to_label": "B3",
+      "same_pitch_class": true,
+      "signed_movement": 0
+    },
+    {
+      "from_label": "Bs3",
+      "to_label": "C4",
+      "same_pitch_class": true,
+      "signed_movement": 0
+    },
+    {
+      "from_label": "Bs4",
+      "to_label": "C5",
+      "same_pitch_class": true,
+      "signed_movement": 0
+    },
+    {
+      "from_label": "Cb4",
+      "to_label": "B4",
+      "same_pitch_class": true,
+      "signed_movement": 12
+    },
+    {
+      "from_label": "Bs4",
+      "to_label": "C4",
+      "same_pitch_class": true,
+      "signed_movement": -12
+    }
+  ],
+  "interval_cases": [
+    {
+      "input_label": "Cb4",
+      "semitones": 0,
+      "expected_absolute": 59
+    },
+    {
+      "input_label": "Cb4",
+      "semitones": 1,
+      "expected_absolute": 60
+    },
+    {
+      "input_label": "Cb4",
+      "semitones": 12,
+      "expected_absolute": 71
+    },
+    {
+      "input_label": "Cb4",
+      "semitones": -12,
+      "expected_absolute": 47
+    },
+    {
+      "input_label": "Cb4",
+      "semitones": -24,
+      "expected_absolute": 35
+    },
+    {
+      "input_label": "Bs4",
+      "semitones": 0,
+      "expected_absolute": 72
+    },
+    {
+      "input_label": "Bs4",
+      "semitones": -12,
+      "expected_absolute": 60
+    },
+    {
+      "input_label": "Bs4",
+      "semitones": -24,
+      "expected_absolute": 48
+    },
+    {
+      "input_label": "Bs3",
+      "semitones": -1,
+      "expected_absolute": 59
+    }
+  ],
+  "preferred_spelling_controls": [
+    {
+      "name": "C# major ascending",
+      "notes": [
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 1,
+          "octave_carry": 0,
+          "absolute": 61,
+          "is_midi": true
+        },
+        {
+          "letter": "D",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 3,
+          "octave_carry": 0,
+          "absolute": 63,
+          "is_midi": true
+        },
+        {
+          "letter": "E",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 5,
+          "octave_carry": 0,
+          "absolute": 65,
+          "is_midi": true
+        },
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 6,
+          "octave_carry": 0,
+          "absolute": 66,
+          "is_midi": true
+        },
+        {
+          "letter": "G",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 8,
+          "octave_carry": 0,
+          "absolute": 68,
+          "is_midi": true
+        },
+        {
+          "letter": "A",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 10,
+          "octave_carry": 0,
+          "absolute": 70,
+          "is_midi": true
+        },
+        {
+          "letter": "B",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 0,
+          "octave_carry": 1,
+          "absolute": 72,
+          "is_midi": true
+        },
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 5,
+          "pitch_class": 1,
+          "octave_carry": 0,
+          "absolute": 73,
+          "is_midi": true
+        }
+      ],
+      "absolute_sequence": [
+        61,
+        63,
+        65,
+        66,
+        68,
+        70,
+        72,
+        73
+      ]
+    },
+    {
+      "name": "Gb major ascending",
+      "notes": [
+        {
+          "letter": "G",
+          "accidental": -1,
+          "octave": 4,
+          "pitch_class": 6,
+          "octave_carry": 0,
+          "absolute": 66,
+          "is_midi": true
+        },
+        {
+          "letter": "A",
+          "accidental": -1,
+          "octave": 4,
+          "pitch_class": 8,
+          "octave_carry": 0,
+          "absolute": 68,
+          "is_midi": true
+        },
+        {
+          "letter": "B",
+          "accidental": -1,
+          "octave": 4,
+          "pitch_class": 10,
+          "octave_carry": 0,
+          "absolute": 70,
+          "is_midi": true
+        },
+        {
+          "letter": "C",
+          "accidental": -1,
+          "octave": 5,
+          "pitch_class": 11,
+          "octave_carry": -1,
+          "absolute": 71,
+          "is_midi": true
+        },
+        {
+          "letter": "D",
+          "accidental": -1,
+          "octave": 5,
+          "pitch_class": 1,
+          "octave_carry": 0,
+          "absolute": 73,
+          "is_midi": true
+        },
+        {
+          "letter": "E",
+          "accidental": -1,
+          "octave": 5,
+          "pitch_class": 3,
+          "octave_carry": 0,
+          "absolute": 75,
+          "is_midi": true
+        },
+        {
+          "letter": "F",
+          "accidental": 0,
+          "octave": 5,
+          "pitch_class": 5,
+          "octave_carry": 0,
+          "absolute": 77,
+          "is_midi": true
+        },
+        {
+          "letter": "G",
+          "accidental": -1,
+          "octave": 5,
+          "pitch_class": 6,
+          "octave_carry": 0,
+          "absolute": 78,
+          "is_midi": true
+        }
+      ],
+      "absolute_sequence": [
+        66,
+        68,
+        70,
+        71,
+        73,
+        75,
+        77,
+        78
+      ]
+    }
+  ],
+  "root_position_chord_controls": [
+    {
+      "name": "C# major seventh, root position",
+      "notes": [
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 1,
+          "octave_carry": 0,
+          "absolute": 61,
+          "is_midi": true
+        },
+        {
+          "letter": "E",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 5,
+          "octave_carry": 0,
+          "absolute": 65,
+          "is_midi": true
+        },
+        {
+          "letter": "G",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 8,
+          "octave_carry": 0,
+          "absolute": 68,
+          "is_midi": true
+        },
+        {
+          "letter": "B",
+          "accidental": 1,
+          "octave": 4,
+          "pitch_class": 0,
+          "octave_carry": 1,
+          "absolute": 72,
+          "is_midi": true
+        }
+      ],
+      "absolute_sequence": [
+        61,
+        65,
+        68,
+        72
+      ]
+    },
+    {
+      "name": "Cb major triad, root position",
+      "notes": [
+        {
+          "letter": "C",
+          "accidental": -1,
+          "octave": 4,
+          "pitch_class": 11,
+          "octave_carry": -1,
+          "absolute": 59,
+          "is_midi": true
+        },
+        {
+          "letter": "E",
+          "accidental": -1,
+          "octave": 4,
+          "pitch_class": 3,
+          "octave_carry": 0,
+          "absolute": 63,
+          "is_midi": true
+        },
+        {
+          "letter": "G",
+          "accidental": -1,
+          "octave": 4,
+          "pitch_class": 6,
+          "octave_carry": 0,
+          "absolute": 66,
+          "is_midi": true
+        }
+      ],
+      "absolute_sequence": [
+        59,
+        63,
+        66
+      ]
+    }
+  ],
+  "counterpoint_control": {
+    "cantus_absolute": [
+      60,
+      60
+    ],
+    "counterpoint_absolute": [
+      60,
+      67
+    ],
+    "spelled_counterpoint": [
+      "B#3",
+      "G4"
+    ],
+    "natural_control": [
+      "C4",
+      "G4"
+    ],
+    "expected_property": "Same physical rule outcomes; no voice crossing is introduced by spelling the first note B#3."
+  },
+  "figured_bass_controls": [
+    {
+      "bass": "Cb4",
+      "key": "Gb Ionian",
+      "figures": "implied 5/3",
+      "bass_absolute": 59,
+      "upper_absolute": [
+        63,
+        66
+      ]
+    },
+    {
+      "bass": "B#3",
+      "key": "C# Ionian",
+      "figures": "implied 5/3",
+      "bass_absolute": 60,
+      "upper_absolute": [
+        63,
+        66
+      ]
+    }
+  ],
+  "textual_octave_note": "Cb_minus1 is a parser-only negative-octave mathematical case, not a Note::new input; current Note.octave is u8.",
+  "current_storage_coordinate_bounds": {
+    "minimum": -116,
+    "maximum": 3210,
+    "max_pair_distance": 3326,
+    "note": "Conditional on retaining current Note octave u8 and accidental i8 storage; not a selected MIDI or public arithmetic policy."
+  },
+  "source_inputs": [
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "sha256": "1ba0339e752e5248276713f456e9f7f2705ce5f00718842cdd4631b7d209d0f0",
+      "lines": 225,
+      "baseline_blob": "b69322de911da189cd3d4200b5f2b6c3c2a91ced",
+      "pinned_blob": "b69322de911da189cd3d4200b5f2b6c3c2a91ced",
+      "unchanged_from_root_runtime_baseline": true
+    },
+    {
+      "path": "crates/mt/src/note/pitch.rs",
+      "sha256": "803cff9d4ae045b86125859527996397b5b52450eacb3a2e09712e16944f3751",
+      "lines": 323,
+      "baseline_blob": "72c53e7aad90cb7b1320e8cb7ce9d40c8c2403e1",
+      "pinned_blob": "72c53e7aad90cb7b1320e8cb7ce9d40c8c2403e1",
+      "unchanged_from_root_runtime_baseline": true
+    },
+    {
+      "path": "crates/mt/src/interval/mod.rs",
+      "sha256": "69a6c5c3b6d5a306006544e01ad126cb0271fac70d4198ba49e018b4ec473533",
+      "lines": 436,
+      "baseline_blob": "00ff366837f0375f07ad356362dc2fb58d546ffc",
+      "pinned_blob": "00ff366837f0375f07ad356362dc2fb58d546ffc",
+      "unchanged_from_root_runtime_baseline": true
+    },
+    {
+      "path": "crates/mt/src/chord/mod.rs",
+      "sha256": "7c4cf3576c8685d87c3201978f713d26ecf6c535640b7143995898102479da18",
+      "lines": 346,
+      "baseline_blob": "4eaa617597e29f0451fd3d8e727beb5ccc3b8960",
+      "pinned_blob": "4eaa617597e29f0451fd3d8e727beb5ccc3b8960",
+      "unchanged_from_root_runtime_baseline": true
+    },
+    {
+      "path": "crates/mt/src/scale/mod.rs",
+      "sha256": "032f60103d91f324d6c429e1fe409f845ad99788f22d5c0348bd33f7ee5490b6",
+      "lines": 214,
+      "baseline_blob": "65d33c71bf28722dea67e90ec264fd4c39f49173",
+      "pinned_blob": "65d33c71bf28722dea67e90ec264fd4c39f49173",
+      "unchanged_from_root_runtime_baseline": true
+    },
+    {
+      "path": "crates/mt/src/note/key_signature.rs",
+      "sha256": "09b5605574a4ba7e11f9c32d77250a760daaea560142b221f80831ba32723250",
+      "lines": 374,
+      "baseline_blob": "bbccdeb3b61ed999580a8150bafadd9f86564a09",
+      "pinned_blob": "bbccdeb3b61ed999580a8150bafadd9f86564a09",
+      "unchanged_from_root_runtime_baseline": true
+    },
+    {
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "sha256": "0195e1c59c24587911333d1ee3f8672fe8ff3464f35e455bbbf1d7d8fa668f57",
+      "lines": 107,
+      "baseline_blob": "427b5372cc2b62a8cf820e68a70a949d2941489e",
+      "pinned_blob": "427b5372cc2b62a8cf820e68a70a949d2941489e",
+      "unchanged_from_root_runtime_baseline": true
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "sha256": "b448e1d4608df3131faca1f2d7cd053e02c2342718593139695bbfe17a9ee155",
+      "lines": 141,
+      "baseline_blob": "969d57cff9be77d0145d7b1da1652838892f1003",
+      "pinned_blob": "969d57cff9be77d0145d7b1da1652838892f1003",
+      "unchanged_from_root_runtime_baseline": true
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "sha256": "4b10fcf7e4301433ab3b59fe62f7b7d47f39f9857a4be1268abd7fa89dd89e78",
+      "lines": 117,
+      "baseline_blob": "d2f610c681fe1a67c13bd9c6e513ba7c91430470",
+      "pinned_blob": "d2f610c681fe1a67c13bd9c6e513ba7c91430470",
+      "unchanged_from_root_runtime_baseline": true
+    }
+  ]
+}

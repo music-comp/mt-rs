@@ -1,0 +1,215 @@
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:33:    let octave = (midi / 12) as i8 - 1;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:34:    format!("{}{}", pc_to_note_name(pc), octave)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:53:    let target_octave = pitch / 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:62:            let root = quintal_root(pc_chord, target_octave)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:89:            let root = quintal_root(pc_chord, target_octave)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:138:        let low_octave = (prev.pitches[0] / 12).saturating_sub(1);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:139:        let high_octave = (prev.pitches[3] / 12) + 1;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:143:        for base_octave in low_octave..=high_octave {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:144:            let root = match quintal_root(pc_chord, base_octave) {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:343:    let start_pitch = parse_midi_pitch(start_pitch_str)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/geodesic.rs:345:    let end_pitch = parse_midi_pitch(end_pitch_str)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/harmonize_melody.rs:30:    let octave = (midi / 12) as i8 - 1;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/harmonize_melody.rs:31:    format!("{}{}", pc_to_note_name(pc), octave)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:31:    let octave = (midi / 12) as i8 - 1;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:32:    format!("{}{}", pc_to_note_name(pc), octave)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:69:    let root_octave = root_pitch / 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:106:            quintal_root(pc_chord, root_octave).expect("all BaseSpace chords have legal stackings");
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:134:    // Build the quintal root at the requested octave (always root position)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:136:        quintal_root(pc_chord, root_octave).expect("all BaseSpace chords have legal stackings");
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:154:    let low_octave = (prev.pitches[0] / 12).saturating_sub(1);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:155:    let high_octave = (prev.pitches[3] / 12) + 1;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:160:        for base_octave in low_octave..=high_octave {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:161:            let root = match quintal_root(pc_chord, base_octave) {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/orbit_progression.rs:337:    let root_midi = parse_midi_pitch(root_pitch_str)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/oth_ridge_verify.rs:42:fn pc_to_voicing(chord: &PcChord, base_octave: u8) -> Option<VoicedChord> {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/oth_ridge_verify.rs:45:        let base = base_octave * 12 + start_pc;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/oth_ridge_verify.rs:484:            // Try every legal stacking of dst at every base octave that is
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/oth_ridge_verify.rs:486:            // if ANY [6,8] voicing of dst at base-octave 3, 4, or 5 differs
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/oth_ridge_verify.rs:490:            'outer: for octave in 3..=5u8 {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/oth_ridge_verify.rs:491:                if let Some(dst_v) = pc_to_voicing(&dst, octave) {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/examples/oth_ridge_verify.rs:519:                            let base = octave * 12 + start_pc;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/analysis/roman.rs:31:        .find(|dc| dc.root.as_u8() == chord.root.as_u8())?;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/analysis/secondary.rs:36:    let chord_root_pc = chord.root.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/analysis/secondary.rs:39:        let target_pc = dc.root.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:21:    /// The octave of the root note of the chord.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:22:    pub octave: u8,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:45:            octave: 4,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:66:            .map(|x| x.as_u8() % 12)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:67:            .zip(notes[1..].iter().map(|x| x.as_u8()))
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:115:        let pcs: Vec<u8> = pitches.iter().map(|p| p.as_u8()).collect();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:145:                    root_chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:269:            octave: self.octave,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:292:            let natural_semitone = Pitch::new(target_letter, 0).as_u8() as i8;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:293:            let tone_semitone = note.pitch.as_u8() as i8;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:306:                note.pitch = Pitch::from_u8(note.pitch.as_u8());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:312:        // Normalize to the correct octave
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:313:        if notes[0].octave > self.octave {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:314:            let diff = notes[0].octave - self.octave;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:315:            notes.iter_mut().for_each(|note| note.octave -= diff);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:318:        // Ensure that octave increments at the right notes
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:320:            if notes[i].pitch.as_u8() <= notes[i - 1].pitch.as_u8() {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:321:                notes[i].octave = notes[i - 1].octave + 1;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:322:            } else if notes[i].octave < notes[i - 1].octave {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:323:                notes[i].octave = notes[i - 1].octave;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/chord/mod.rs:339:            octave: 4,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/counterpoint/mod.rs:23:fn absolute_pitch(note: &Note) -> i16 {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/counterpoint/mod.rs:24:    note.octave as i16 * 12 + note.pitch.as_u8() as i16
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/counterpoint/mod.rs:28:    let diff = (absolute_pitch(b) - absolute_pitch(a)).unsigned_abs() as u8;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/counterpoint/mod.rs:47:/// 2. No parallel perfect consonances (parallel 5ths, octaves, unisons)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/counterpoint/mod.rs:63:    let cp_above = absolute_pitch(&counterpoint[0]) >= absolute_pitch(&cantus_firmus[0]);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/counterpoint/mod.rs:78:        let cp_pitch = absolute_pitch(&counterpoint[i]);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/counterpoint/mod.rs:79:        let cf_pitch = absolute_pitch(&cantus_firmus[i]);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/figured_bass/mod.rs:43:        let bass_pc = bass.pitch.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/figured_bass/mod.rs:44:        let bass_octave = bass.octave;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/figured_bass/mod.rs:52:            let target_octave = if target_pc > bass_pc {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/figured_bass/mod.rs:53:                bass_octave
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/figured_bass/mod.rs:55:                bass_octave + 1
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/figured_bass/mod.rs:58:            upper_voices.push(Note::new(Pitch::from_u8(target_pc), target_octave));
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/figured_bass/mod.rs:101:        scale.notes().iter().map(|n| n.pitch.as_u8()).collect()
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/candidates.rs:18:    // Build roots at octave 4 so the full inversion cycle stays in valid MIDI
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/candidates.rs:100:    fn test_shift_octave_up() {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/candidates.rs:104:            "octave_up: input={:?}, target=81, output={:?}",
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/candidates.rs:111:    fn test_shift_octave_down() {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/candidates.rs:115:            "octave_down: input={:?}, target=57, output={:?}",
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/canonicalize.rs:18:                    let midi = 12i16 * (options.melody_octave as i16 + 1)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/functional.rs:163:        // Need chords from each orbit. Use quintal_root at octave 4.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:51://!    [`HarmonizeOptions::melody_octave`] for pitch-class input).
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:84:/// Input melody: either pitch classes (octave-free) or absolute MIDI pitches.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:87:/// classes without a specific octave — the octave is supplied via
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:88:/// [`HarmonizeOptions::melody_octave`]. Use [`MelodyInput::Pitches`] when
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:96:    /// The actual octave placement is determined by
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:97:    /// [`HarmonizeOptions::melody_octave`].
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:141:    /// Negative pulls the harmony below the melody. Default: -12 (one octave).
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:143:    /// Used only with [`MelodyInput::PitchClasses`]: the octave to place the
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:145:    pub melody_octave: i8,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:157:            melody_octave: 5,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmonize/mod.rs:261:/// // Two-note melody: C then E (as MIDI, octave 5).
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/common_tones.rs:8:    let b_pcs: HashSet<u8> = b.iter().map(|p| p.as_u8()).collect();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/common_tones.rs:10:        .filter(|p| b_pcs.contains(&p.as_u8()))
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/diatonic.rs:45:    // scale_notes includes octave duplicate at end; use only degrees 0..6
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/diatonic.rs:50:        .map(|n| n.pitch.as_u8())
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/diatonic.rs:62:        let third_interval = (third_pc + 12 - root.as_u8()) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/diatonic.rs:63:        let fifth_interval = (fifth_pc + 12 - root.as_u8()) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/diatonic.rs:67:            let seventh_interval = (seventh_pc + 12 - root.as_u8()) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/pivot.rs:31:        let pcs_a: HashSet<u8> = dc_a.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/harmony/pivot.rs:34:            let pcs_b: HashSet<u8> = dc_b.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:16:    /// A perfect interval; unisons, fourths, fifths, and octaves.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:204:                // Compound intervals = simple interval + octave
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:232:    /// Returns true if this interval spans more than one octave.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:237:    /// Returns the simple (within-octave) equivalent of a compound interval.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:255:        let semitone_dist = (to.as_u8() + 12 - from.as_u8()) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:336:        let octave = first_note.octave;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:337:        let excess_octave = (first_note.pitch.as_u8() + self.semitone_count) / 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:340:            octave: octave + excess_octave,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:348:        let octave = first_note.octave;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:349:        let raw_diff = first_note.pitch.as_u8() as i16 - self.semitone_count as i16;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:350:        let excess_octave = (raw_diff / -12) + if raw_diff < 0 { 1 } else { 0 };
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:353:            octave: octave - excess_octave as u8,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:364:            let interval_first_note = Note::new(last_note.pitch, last_note.octave);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/interval/mod.rs:386:            let interval_first_note = Note::new(last_note.pitch, last_note.octave);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/lib.rs:17://! // to create a Note, specify a pitch class and an octave;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/neo_riemannian/mod.rs:38:    let root_pc = chord.root.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:259:                let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:263:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 2) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:267:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 4) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:271:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 5) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:275:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 7) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:279:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 11) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:284:                let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:319:                if Pitch::from(spelling).as_u8() == pitch.as_u8() {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/key_signature.rs:328:        match pitch.as_u8() {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:22:    /// The octave of the note in standard notation.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:23:    pub octave: u8,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:28:    pub fn new(pitch: Pitch, octave: u8) -> Self {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:29:        Note { pitch, octave }
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:35:    /// Uses standard MIDI octave convention where octave -1 starts at 0.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:37:    pub fn midi_pitch(&self) -> u8 {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:38:        let semitone = self.pitch.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:39:        let midi_value = (self.octave as u16 + 1) * 12 + semitone as u16;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:65:/// assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:66:/// assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:67:/// assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:68:/// assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:70:pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:76:    // Find where the octave number starts: scan from the end for digits and optional leading '-'
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:77:    let mut octave_start = s.len();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:80:            octave_start = i;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:86:    if octave_start == 0 || octave_start == s.len() {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:90:    let pitch_part = &s[..octave_start];
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:91:    let octave_part = &s[octave_start..];
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:94:    let octave: i16 = octave_part.parse().map_err(|_| NoteError::InvalidPitch)?;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:96:    let midi = (octave + 1) as i32 * 12 + pitch.as_u8() as i32;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:140:        assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:141:        assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:142:        assert_eq!(parse_midi_pitch("C0").unwrap(), 12);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:143:        assert_eq!(parse_midi_pitch("C-1").unwrap(), 0);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:144:        assert_eq!(parse_midi_pitch("C9").unwrap(), 120);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:145:        assert_eq!(parse_midi_pitch("G9").unwrap(), 127);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:150:        assert_eq!(parse_midi_pitch("C#3").unwrap(), 49);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:151:        assert_eq!(parse_midi_pitch("F#4").unwrap(), 66);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:152:        assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:157:        assert_eq!(parse_midi_pitch("Db3").unwrap(), 49);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:158:        assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:163:        assert_eq!(parse_midi_pitch("B\u{266d}3").unwrap(), 58);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:164:        assert_eq!(parse_midi_pitch("D\u{266d}3").unwrap(), 49);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:169:        assert_eq!(parse_midi_pitch("C\u{266f}4").unwrap(), 61);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:174:        assert!(parse_midi_pitch("C10").is_err());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:175:        assert!(parse_midi_pitch("G#9").is_err());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:180:        assert!(parse_midi_pitch("").is_err());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:181:        assert!(parse_midi_pitch("X3").is_err());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:182:        assert!(parse_midi_pitch("C").is_err());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:183:        assert!(parse_midi_pitch("3C").is_err());
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:190:        assert_eq!(note.midi_pitch(), 60);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:197:        assert_eq!(note.midi_pitch(), 69);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:202:    fn midi_pitch_octaves() {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:203:        assert_eq!(Note::new(Pitch::from(C), 0).midi_pitch(), 12);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:204:        assert_eq!(Note::new(Pitch::from(C), 1).midi_pitch(), 24);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:205:        assert_eq!(Note::new(Pitch::from(C), 2).midi_pitch(), 36);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:206:        assert_eq!(Note::new(Pitch::from(C), 3).midi_pitch(), 48);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:207:        assert_eq!(Note::new(Pitch::from(C), 5).midi_pitch(), 72);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:213:        assert_eq!(Note::new(Pitch::from(Cs), 4).midi_pitch(), 61);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:214:        assert_eq!(Note::new(Pitch::from(Db), 4).midi_pitch(), 61);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:215:        assert_eq!(Note::new(Pitch::from(Fs), 4).midi_pitch(), 66);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:221:        // Very high octave should clamp
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/mod.rs:223:        assert!(note.midi_pitch() <= 127);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/pitch.rs:81:        self.as_u8() == other.as_u8()
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/pitch.rs:87:        Pitch::from_u8((self.as_u8() + interval.semitone_count) % 12)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/pitch.rs:93:        Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count) % 12)
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/pitch.rs:187:    pub fn as_u8(&self) -> u8 {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/pitch.rs:206:        let current_pitch = pitch.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/pitch.rs:214:        let current_pitch = pitch.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/pitch.rs:227:        let current_pitch = pitch.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/note/pitch.rs:239:        let current_pitch = pitch.as_u8();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quartal/constructors.rs:121:/// final PC in the reversed, complementary modular steps. `base_octave` is a
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quartal/constructors.rs:122:/// MIDI block index multiplied by 12, not a scientific note-octave label
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quartal/constructors.rs:141:    base_octave: u8,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quartal/constructors.rs:150:    let root_midi = 12u16 * base_octave as u16 + quartal_bottom_pc as u16;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quartal/voicing.rs:6://! octave move. For a safe-register seed `r`, let
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quartal/voicing.rs:11://! uniform-octave equivalence, not equality of finite MIDI tuples.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quartal/voicing.rs:43:/// quintal cycle in reverse order; finite MIDI tuples differ by uniform octave
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/constructors.rs:1://! Constructors that build voiced chords from abstract PcChord + octave.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/constructors.rs:8:/// The bottom voice is placed at MIDI pitch `12 * base_octave + bottom_pc`,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/constructors.rs:10:/// stack. Here `base_octave` is a MIDI block index: it multiplies by 12 and
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/constructors.rs:11:/// is distinct from scientific note-octave labels (where C4 is MIDI 60).
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/constructors.rs:19:/// for extreme `base_octave` values).
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/constructors.rs:30:pub fn quintal_root(pc_chord: &PcChord, base_octave: u8) -> Result<VoicedChord, QuintalError> {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/constructors.rs:35:    let bottom_midi = 12u16 * base_octave as u16 + ordered[0] as u16;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/fiber.rs:60:/// octave (T12).
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/fiber.rs:85:/// preserves the pitch-class set (though the voicing may differ by octave
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/fiber.rs:117:/// application of T1 would yield the original chord transposed up one octave.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/types.rs:8:/// raw steps need not partition one octave. For a [`VoicedChord`], the same
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/quintal/verification.rs:68:/// T1 steps, placing them one octave above their starting positions.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:30:    /// The octave of the root note of the scale.
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:31:    pub octave: u8,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:47:        octave: u8,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:91:            octave,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:105:        let octave = 4;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:106:        let scale = Scale::new(scale_type, tonic, octave, Some(mode), direction)?;
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:125:        let input_pcs: HashSet<u8> = pitches.iter().map(|p| p.as_u8()).collect();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:136:                        scale.notes().iter().map(|n| n.pitch.as_u8()).collect();
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/scale/mod.rs:167:            octave: self.octave,
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/voice_leading/mod.rs:27:fn absolute_pitch(note: &Note) -> i16 {
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/voice_leading/mod.rs:28:    note.octave as i16 * 12 + note.pitch.as_u8() as i16
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/voice_leading/mod.rs:63:        let dist = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
+c5b8af857c3bfff3639cb44eff716b249dd5ce48:crates/mt/src/voice_leading/mod.rs:92:                let d = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
