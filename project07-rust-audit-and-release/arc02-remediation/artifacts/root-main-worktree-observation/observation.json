@@ -1,0 +1,24 @@
+{
+  "reviewer": "root",
+  "observed_utc": "2026-12-09T03:56:54.183079+00:00",
+  "scope": "User-requested assessment/preservation of an unattributed main worktree edit; not a new audit finding or source repair.",
+  "file_mtime_local": "2026-12-08T19:22:38.533159-06:00",
+  "author": "unknown; timestamp is not author attribution",
+  "edited_snapshot": "main30e9aaf + exact one-file edit4a019292...; no other source changes",
+  "first_attempt": "offline setup could not download uncached memchr2.8.1; not a compilation result",
+  "actual_edited_check": {
+    "command": "cargo check --workspace --all-features --locked",
+    "exit": 101,
+    "compiler_errors": 8,
+    "consequence": "standalone edit breaks main: absent from_voiced, ? on prior infallible methods and unmigrated Result callers"
+  },
+  "clean_control": {
+    "source": "main30e9aaf without edit",
+    "same_original_main_lock": true,
+    "command": "cargo check --workspace --all-features --locked --offline",
+    "exit": 0
+  },
+  "disposition": "Under explicit user conditional authorization, stashed exactly the single path as41fa04d5046087e9e26ad4c24213d8c42eddc664. Original file bytes verified from stash. Main HEAD unchanged/checkout clean. Complete independently accepted source counterpart is87f3d08 on release/0.7.x. No actor guessed and no isolated edit committed/published.",
+  "original_main_lock": "Archived exact ignored original34d575ac... in original-main-Cargo.lock before any future tracked release lock integration. This historical45-package lock is not the current audit-time release lock or a verified release dependency graph.",
+  "source_repair_or_acceptance_change": false
+}

@@ -1,0 +1,157 @@
+ Downloading crates ...
+  Downloaded memchr v2.8.1
+   Compiling proc-macro2 v1.0.106
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.24
+   Compiling serde_core v1.0.228
+    Checking memchr v2.8.1
+   Compiling heck v0.5.0
+    Checking utf8parse v0.2.2
+    Checking colorchoice v1.0.5
+    Checking is_terminal_polyfill v1.70.2
+    Checking regex-syntax v0.8.10
+   Compiling serde v1.0.228
+   Compiling thiserror v2.0.18
+   Compiling zmij v1.0.21
+    Checking anstyle-query v1.1.5
+    Checking anstyle v1.0.14
+    Checking clap_lex v1.1.0
+    Checking strsim v0.11.1
+   Compiling serde_json v1.0.150
+    Checking itoa v1.0.18
+    Checking strum v0.28.0
+    Checking anstyle-parse v1.0.0
+    Checking anstream v1.0.0
+    Checking aho-corasick v1.1.4
+    Checking clap_builder v4.6.0
+    Checking regex-automata v0.4.14
+   Compiling syn v2.0.117
+    Checking regex v1.12.3
+   Compiling serde_derive v1.0.228
+   Compiling thiserror-impl v2.0.18
+   Compiling strum_macros v0.28.0
+   Compiling clap_derive v4.6.1
+    Checking clap v4.6.1
+    Checking music-comp-mt v0.6.1 (/private/tmp/mt-rs-main-edit-compile/crates/mt)
+error[E0599]: no method named `as_voiced` found for array `[QuartalVoicedChord; 4]` in the current scope
+  --> crates/mt/src/harmonize/candidates.rs:48:24
+   |
+48 |                 if inv.as_voiced().pitches[3] % 12 == target_pc {
+   |                        ^^^^^^^^^
+   |
+help: there is a method `as_slice` with a similar name
+   |
+48 -                 if inv.as_voiced().pitches[3] % 12 == target_pc {
+48 +                 if inv.as_slice().pitches[3] % 12 == target_pc {
+   |
+
+error[E0599]: no method named `as_voiced` found for array `[QuartalVoicedChord; 4]` in the current scope
+  --> crates/mt/src/harmonize/candidates.rs:49:54
+   |
+49 |                     candidates.push(shift_to_top(inv.as_voiced(), target_top_midi, position)?);
+   |                                                      ^^^^^^^^^
+   |
+help: there is a method `as_slice` with a similar name
+   |
+49 -                     candidates.push(shift_to_top(inv.as_voiced(), target_top_midi, position)?);
+49 +                     candidates.push(shift_to_top(inv.as_slice(), target_top_midi, position)?);
+   |
+
+error[E0308]: mismatched types
+  --> crates/mt/src/quartal/verification.rs:35:50
+   |
+35 |                 if quartal_l1_distances(&qvc) != [12, 12, 12, 36] {
+   |                    --------------------------    ^^^^^^^^^^^^^^^^ expected `Result<[u32; 4], QuartalError>`, found `[{integer}; 4]`
+   |                    |
+   |                    expected because this is `Result<[u32; 4], QuartalError>`
+   |
+   = note: expected enum `Result<[u32; 4], QuartalError>`
+             found array `[{integer}; 4]`
+help: try wrapping the expression in `Ok`
+   |
+35 |                 if quartal_l1_distances(&qvc) != Ok([12, 12, 12, 36]) {
+   |                                                  +++                +
+
+error[E0609]: no field `0` on type `&&[QuartalVoicedChord; 4]`
+  --> crates/mt/src/quartal/verification.rs:70:45
+   |
+70 |                         .filter(|qinv| qinv.0.interval_structure().is_legal())
+   |                                             ^ unknown field
+   |
+help: instead of using tuple indexing, use array indexing
+   |
+70 -                         .filter(|qinv| qinv.0.interval_structure().is_legal())
+70 +                         .filter(|qinv| qinv[0].interval_structure().is_legal())
+   |
+
+error[E0599]: no function or associated item named `from_voiced` found for struct `QuartalVoicedChord` in the current scope
+  --> crates/mt/src/quartal/voicing.rs:25:28
+   |
+25 |     Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(chord.as_voiced())?))
+   |                            ^^^^^^^^^^^ function or associated item not found in `QuartalVoicedChord`
+   |
+  ::: crates/mt/src/quartal/types.rs:38:1
+   |
+38 | pub struct QuartalVoicedChord(pub VoicedChord);
+   | ----------------------------- function or associated item `from_voiced` not found for this struct
+   |
+note: if you're trying to build a new `QuartalVoicedChord`, consider using `QuartalVoicedChord::new` which returns `Result<QuartalVoicedChord, QuartalError>`
+  --> crates/mt/src/quartal/types.rs:44:5
+   |
+44 |     pub fn new(pitches: [u8; 4]) -> Result<Self, QuartalError> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `as_voiced` with a similar name, but with different arguments
+  --> crates/mt/src/quartal/types.rs:81:5
+   |
+81 |     pub fn as_voiced(&self) -> &VoicedChord {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> crates/mt/src/quartal/voicing.rs:25:40
+    |
+ 25 |     Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(chord.as_voiced())?))
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `VoicedChord`
+    |
+help: the nightly-only, unstable trait `Try` is not implemented for `VoicedChord`
+   --> crates/mt/src/quintal/types.rs:150:1
+    |
+150 | pub struct VoicedChord {
+    | ^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no function or associated item named `from_voiced` found for struct `QuartalVoicedChord` in the current scope
+  --> crates/mt/src/quartal/voicing.rs:33:28
+   |
+33 |     Ok(QuartalVoicedChord::from_voiced(quintal::t1(chord.as_voiced())?))
+   |                            ^^^^^^^^^^^ function or associated item not found in `QuartalVoicedChord`
+   |
+  ::: crates/mt/src/quartal/types.rs:38:1
+   |
+38 | pub struct QuartalVoicedChord(pub VoicedChord);
+   | ----------------------------- function or associated item `from_voiced` not found for this struct
+   |
+note: if you're trying to build a new `QuartalVoicedChord`, consider using `QuartalVoicedChord::new` which returns `Result<QuartalVoicedChord, QuartalError>`
+  --> crates/mt/src/quartal/types.rs:44:5
+   |
+44 |     pub fn new(pitches: [u8; 4]) -> Result<Self, QuartalError> {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: there is a method `as_voiced` with a similar name, but with different arguments
+  --> crates/mt/src/quartal/types.rs:81:5
+   |
+81 |     pub fn as_voiced(&self) -> &VoicedChord {
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error[E0277]: the `?` operator can only be applied to values that implement `Try`
+   --> crates/mt/src/quartal/voicing.rs:33:40
+    |
+ 33 |     Ok(QuartalVoicedChord::from_voiced(quintal::t1(chord.as_voiced())?))
+    |                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the `?` operator cannot be applied to type `VoicedChord`
+    |
+help: the nightly-only, unstable trait `Try` is not implemented for `VoicedChord`
+   --> crates/mt/src/quintal/types.rs:150:1
+    |
+150 | pub struct VoicedChord {
+    | ^^^^^^^^^^^^^^^^^^^^^^
+
+Some errors have detailed explanations: E0277, E0308, E0599, E0609.
+For more information about an error, try `rustc --explain E0277`.
+error: could not compile `music-comp-mt` (lib) due to 8 previous errors
