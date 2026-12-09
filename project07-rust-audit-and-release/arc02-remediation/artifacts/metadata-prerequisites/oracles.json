@@ -1,0 +1,2609 @@
+{
+  "provenance": {
+    "author": "CDC, OpenAI GPT 6.1 Sol High",
+    "date": "2026-12-08",
+    "source_commit": "c5b8af857c3bfff3639cb44eff716b249dd5ce48",
+    "method": "Independent Python arithmetic using source-defined recipes/templates/order. No Rust library or serde was executed. Expected readiness oracles, not accepted candidate results.",
+    "source_files": [
+      {
+        "path": "crates/mt/src/quintal/modes.rs",
+        "sha256": "87cb1abdf77dd99c91b7d91f01087d6a8e81f8d658713606cc01a9fa050c3517",
+        "lines": 782
+      },
+      {
+        "path": "crates/mt/src/quintal/base_space.rs",
+        "sha256": "fa623744e197754366c10ef26a6fd1ffec6a7da26c8e7d85722945093c5f8694",
+        "lines": 183
+      },
+      {
+        "path": "crates/mt/src/quintal/orbit.rs",
+        "sha256": "01328f2d5bcbf78396ed3aa41650304ee27f5a1a73f91b26d7001c748085656d",
+        "lines": 261
+      },
+      {
+        "path": "crates/mt/src/scale/scale_type.rs",
+        "sha256": "74e473d156f4b2d262348acc89b285367a4c2cd97e319960bd6e02ccf500a94c",
+        "lines": 36
+      },
+      {
+        "path": "crates/mt/src/quartal/modes.rs",
+        "sha256": "548f8b39d15d22a6813d8ad2fbfc0ac970d761a43c7c5ada7798cf54ce1dd0e8",
+        "lines": 16
+      },
+      {
+        "path": "crates/mt/src/quintal/mod.rs",
+        "sha256": "2eb46a20ad311b6613c9c313c49dd856f5eb761e615bad61cf389019813d44dc",
+        "lines": 53
+      },
+      {
+        "path": "crates/mt-cli/src/cli.rs",
+        "sha256": "4d57425c9bbbe5fa3559a204e65494c7cee7b0d2dadacf819b9dbc0559f310ce",
+        "lines": 1130
+      }
+    ]
+  },
+  "search_templates": [
+    {
+      "index": 0,
+      "scale_type": "PentatonicMajor",
+      "offsets": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "cardinality": 5
+    },
+    {
+      "index": 1,
+      "scale_type": "PentatonicMinor",
+      "offsets": [
+        0,
+        3,
+        5,
+        7,
+        10
+      ],
+      "cardinality": 5
+    },
+    {
+      "index": 2,
+      "scale_type": "Diatonic",
+      "offsets": [
+        0,
+        2,
+        4,
+        5,
+        7,
+        9,
+        11
+      ],
+      "cardinality": 7
+    },
+    {
+      "index": 3,
+      "scale_type": "MelodicMinor",
+      "offsets": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        9,
+        11
+      ],
+      "cardinality": 7
+    },
+    {
+      "index": 4,
+      "scale_type": "HarmonicMinor",
+      "offsets": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        11
+      ],
+      "cardinality": 7
+    },
+    {
+      "index": 5,
+      "scale_type": "WholeTone",
+      "offsets": [
+        0,
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "cardinality": 6
+    },
+    {
+      "index": 6,
+      "scale_type": "Blues",
+      "offsets": [
+        0,
+        3,
+        5,
+        6,
+        7,
+        10
+      ],
+      "cardinality": 6
+    },
+    {
+      "index": 7,
+      "scale_type": "Octatonic",
+      "offsets": [
+        0,
+        1,
+        3,
+        4,
+        6,
+        7,
+        9,
+        10
+      ],
+      "cardinality": 8
+    },
+    {
+      "index": 8,
+      "scale_type": "Octatonic",
+      "offsets": [
+        0,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        11
+      ],
+      "cardinality": 8
+    }
+  ],
+  "scale_type_order": [
+    "Diatonic",
+    "MelodicMinor",
+    "HarmonicMinor",
+    "PentatonicMajor",
+    "PentatonicMinor",
+    "Blues",
+    "Chromatic",
+    "WholeTone",
+    "Octatonic"
+  ],
+  "orbit_facts": [
+    {
+      "orbit": "Q777",
+      "representative_pcs": [
+        0,
+        2,
+        7,
+        9
+      ],
+      "step_size_multiset": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "step_cluster": "NoSemitoneNoTritone",
+      "modes": [
+        {
+          "orbit": "Q777",
+          "rotation": 0,
+          "steps": [
+            2,
+            5,
+            2,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            7,
+            9
+          ]
+        },
+        {
+          "orbit": "Q777",
+          "rotation": 1,
+          "steps": [
+            5,
+            2,
+            3,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            5,
+            7,
+            10
+          ]
+        },
+        {
+          "orbit": "Q777",
+          "rotation": 2,
+          "steps": [
+            2,
+            3,
+            2,
+            5
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "orbit": "Q777",
+          "rotation": 3,
+          "steps": [
+            3,
+            2,
+            5,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            5,
+            10
+          ]
+        }
+      ],
+      "parent_count": 13
+    },
+    {
+      "orbit": "Q767",
+      "representative_pcs": [
+        0,
+        1,
+        7,
+        8
+      ],
+      "step_size_multiset": [
+        1,
+        1,
+        4,
+        6
+      ],
+      "step_cluster": "ContainsTritoneStep",
+      "modes": [
+        {
+          "orbit": "Q767",
+          "rotation": 0,
+          "steps": [
+            1,
+            6,
+            1,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            1,
+            7,
+            8
+          ]
+        },
+        {
+          "orbit": "Q767",
+          "rotation": 1,
+          "steps": [
+            6,
+            1,
+            4,
+            1
+          ],
+          "pcs_from_c": [
+            0,
+            6,
+            7,
+            11
+          ]
+        },
+        {
+          "orbit": "Q767",
+          "rotation": 2,
+          "steps": [
+            1,
+            4,
+            1,
+            6
+          ],
+          "pcs_from_c": [
+            0,
+            1,
+            5,
+            6
+          ]
+        },
+        {
+          "orbit": "Q767",
+          "rotation": 3,
+          "steps": [
+            4,
+            1,
+            6,
+            1
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            5,
+            11
+          ]
+        }
+      ],
+      "parent_count": 2
+    },
+    {
+      "orbit": "Q787",
+      "representative_pcs": [
+        0,
+        3,
+        7,
+        10
+      ],
+      "step_size_multiset": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "step_cluster": "NoSemitoneNoTritone",
+      "modes": [
+        {
+          "orbit": "Q787",
+          "rotation": 0,
+          "steps": [
+            3,
+            4,
+            3,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            7,
+            10
+          ]
+        },
+        {
+          "orbit": "Q787",
+          "rotation": 1,
+          "steps": [
+            4,
+            3,
+            2,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            7,
+            9
+          ]
+        },
+        {
+          "orbit": "Q787",
+          "rotation": 2,
+          "steps": [
+            3,
+            2,
+            3,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            5,
+            8
+          ]
+        },
+        {
+          "orbit": "Q787",
+          "rotation": 3,
+          "steps": [
+            2,
+            3,
+            4,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            5,
+            9
+          ]
+        }
+      ],
+      "parent_count": 16
+    },
+    {
+      "orbit": "Q676",
+      "representative_pcs": [
+        0,
+        1,
+        6,
+        7
+      ],
+      "step_size_multiset": [
+        1,
+        1,
+        5,
+        5
+      ],
+      "step_cluster": "ContainsSemitone",
+      "modes": [
+        {
+          "orbit": "Q676",
+          "rotation": 0,
+          "steps": [
+            1,
+            5,
+            1,
+            5
+          ],
+          "pcs_from_c": [
+            0,
+            1,
+            6,
+            7
+          ]
+        },
+        {
+          "orbit": "Q676",
+          "rotation": 1,
+          "steps": [
+            5,
+            1,
+            5,
+            1
+          ],
+          "pcs_from_c": [
+            0,
+            5,
+            6,
+            11
+          ]
+        }
+      ],
+      "parent_count": 8
+    },
+    {
+      "orbit": "Q686",
+      "representative_pcs": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "step_size_multiset": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "step_cluster": "EvenStepsOnly",
+      "modes": [
+        {
+          "orbit": "Q686",
+          "rotation": 0,
+          "steps": [
+            2,
+            4,
+            2,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            6,
+            8
+          ]
+        },
+        {
+          "orbit": "Q686",
+          "rotation": 1,
+          "steps": [
+            4,
+            2,
+            4,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            6,
+            10
+          ]
+        }
+      ],
+      "parent_count": 16
+    },
+    {
+      "orbit": "Q878",
+      "representative_pcs": [
+        0,
+        3,
+        8,
+        11
+      ],
+      "step_size_multiset": [
+        1,
+        3,
+        3,
+        5
+      ],
+      "step_cluster": "ContainsSemitone",
+      "modes": [
+        {
+          "orbit": "Q878",
+          "rotation": 0,
+          "steps": [
+            3,
+            5,
+            3,
+            1
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            8,
+            11
+          ]
+        },
+        {
+          "orbit": "Q878",
+          "rotation": 1,
+          "steps": [
+            5,
+            3,
+            1,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            5,
+            8,
+            9
+          ]
+        },
+        {
+          "orbit": "Q878",
+          "rotation": 2,
+          "steps": [
+            3,
+            1,
+            3,
+            5
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            4,
+            7
+          ]
+        },
+        {
+          "orbit": "Q878",
+          "rotation": 3,
+          "steps": [
+            1,
+            3,
+            5,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            1,
+            4,
+            9
+          ]
+        }
+      ],
+      "parent_count": 10
+    },
+    {
+      "orbit": "Q868",
+      "representative_pcs": [
+        0,
+        2,
+        8,
+        10
+      ],
+      "step_size_multiset": [
+        2,
+        2,
+        2,
+        6
+      ],
+      "step_cluster": "ContainsTritoneStep",
+      "modes": [
+        {
+          "orbit": "Q868",
+          "rotation": 0,
+          "steps": [
+            2,
+            6,
+            2,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            8,
+            10
+          ]
+        },
+        {
+          "orbit": "Q868",
+          "rotation": 1,
+          "steps": [
+            6,
+            2,
+            2,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            6,
+            8,
+            10
+          ]
+        },
+        {
+          "orbit": "Q868",
+          "rotation": 2,
+          "steps": [
+            2,
+            2,
+            2,
+            6
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            4,
+            6
+          ]
+        },
+        {
+          "orbit": "Q868",
+          "rotation": 3,
+          "steps": [
+            2,
+            2,
+            6,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            4,
+            10
+          ]
+        }
+      ],
+      "parent_count": 9
+    },
+    {
+      "orbit": "Q776",
+      "representative_pcs": [
+        0,
+        2,
+        7,
+        8
+      ],
+      "step_size_multiset": [
+        1,
+        2,
+        4,
+        5
+      ],
+      "step_cluster": "ContainsSemitone",
+      "modes": [
+        {
+          "orbit": "Q776",
+          "rotation": 0,
+          "steps": [
+            2,
+            5,
+            1,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            7,
+            8
+          ]
+        },
+        {
+          "orbit": "Q776",
+          "rotation": 1,
+          "steps": [
+            5,
+            1,
+            4,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            5,
+            6,
+            10
+          ]
+        },
+        {
+          "orbit": "Q776",
+          "rotation": 2,
+          "steps": [
+            1,
+            4,
+            2,
+            5
+          ],
+          "pcs_from_c": [
+            0,
+            1,
+            5,
+            7
+          ]
+        },
+        {
+          "orbit": "Q776",
+          "rotation": 3,
+          "steps": [
+            4,
+            2,
+            5,
+            1
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            6,
+            11
+          ]
+        }
+      ],
+      "parent_count": 4
+    },
+    {
+      "orbit": "Q877",
+      "representative_pcs": [
+        0,
+        3,
+        8,
+        10
+      ],
+      "step_size_multiset": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "step_cluster": "NoSemitoneNoTritone",
+      "modes": [
+        {
+          "orbit": "Q877",
+          "rotation": 0,
+          "steps": [
+            3,
+            5,
+            2,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            8,
+            10
+          ]
+        },
+        {
+          "orbit": "Q877",
+          "rotation": 1,
+          "steps": [
+            5,
+            2,
+            2,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            5,
+            7,
+            9
+          ]
+        },
+        {
+          "orbit": "Q877",
+          "rotation": 2,
+          "steps": [
+            2,
+            2,
+            3,
+            5
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            4,
+            7
+          ]
+        },
+        {
+          "orbit": "Q877",
+          "rotation": 3,
+          "steps": [
+            2,
+            3,
+            5,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            5,
+            10
+          ]
+        }
+      ],
+      "parent_count": 8
+    },
+    {
+      "orbit": "Q867",
+      "representative_pcs": [
+        0,
+        2,
+        8,
+        9
+      ],
+      "step_size_multiset": [
+        1,
+        2,
+        3,
+        6
+      ],
+      "step_cluster": "ContainsTritoneStep",
+      "modes": [
+        {
+          "orbit": "Q867",
+          "rotation": 0,
+          "steps": [
+            2,
+            6,
+            1,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            8,
+            9
+          ]
+        },
+        {
+          "orbit": "Q867",
+          "rotation": 1,
+          "steps": [
+            6,
+            1,
+            3,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            6,
+            7,
+            10
+          ]
+        },
+        {
+          "orbit": "Q867",
+          "rotation": 2,
+          "steps": [
+            1,
+            3,
+            2,
+            6
+          ],
+          "pcs_from_c": [
+            0,
+            1,
+            4,
+            6
+          ]
+        },
+        {
+          "orbit": "Q867",
+          "rotation": 3,
+          "steps": [
+            3,
+            2,
+            6,
+            1
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            5,
+            11
+          ]
+        }
+      ],
+      "parent_count": 11
+    },
+    {
+      "orbit": "Q876",
+      "representative_pcs": [
+        0,
+        3,
+        8,
+        9
+      ],
+      "step_size_multiset": [
+        1,
+        3,
+        3,
+        5
+      ],
+      "step_cluster": "ContainsSemitone",
+      "modes": [
+        {
+          "orbit": "Q876",
+          "rotation": 0,
+          "steps": [
+            3,
+            5,
+            1,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            8,
+            9
+          ]
+        },
+        {
+          "orbit": "Q876",
+          "rotation": 1,
+          "steps": [
+            5,
+            1,
+            3,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            5,
+            6,
+            9
+          ]
+        },
+        {
+          "orbit": "Q876",
+          "rotation": 2,
+          "steps": [
+            1,
+            3,
+            3,
+            5
+          ],
+          "pcs_from_c": [
+            0,
+            1,
+            4,
+            7
+          ]
+        },
+        {
+          "orbit": "Q876",
+          "rotation": 3,
+          "steps": [
+            3,
+            3,
+            5,
+            1
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            6,
+            11
+          ]
+        }
+      ],
+      "parent_count": 9
+    },
+    {
+      "orbit": "Q788",
+      "representative_pcs": [
+        0,
+        3,
+        7,
+        11
+      ],
+      "step_size_multiset": [
+        1,
+        3,
+        4,
+        4
+      ],
+      "step_cluster": "ContainsSemitone",
+      "modes": [
+        {
+          "orbit": "Q788",
+          "rotation": 0,
+          "steps": [
+            3,
+            4,
+            4,
+            1
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            7,
+            11
+          ]
+        },
+        {
+          "orbit": "Q788",
+          "rotation": 1,
+          "steps": [
+            4,
+            4,
+            1,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            8,
+            9
+          ]
+        },
+        {
+          "orbit": "Q788",
+          "rotation": 2,
+          "steps": [
+            4,
+            1,
+            3,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            5,
+            8
+          ]
+        },
+        {
+          "orbit": "Q788",
+          "rotation": 3,
+          "steps": [
+            1,
+            3,
+            4,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            1,
+            4,
+            8
+          ]
+        }
+      ],
+      "parent_count": 3
+    },
+    {
+      "orbit": "Q786",
+      "representative_pcs": [
+        0,
+        3,
+        7,
+        9
+      ],
+      "step_size_multiset": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "step_cluster": "NoSemitoneNoTritone",
+      "modes": [
+        {
+          "orbit": "Q786",
+          "rotation": 0,
+          "steps": [
+            3,
+            4,
+            2,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            7,
+            9
+          ]
+        },
+        {
+          "orbit": "Q786",
+          "rotation": 1,
+          "steps": [
+            4,
+            2,
+            3,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            6,
+            9
+          ]
+        },
+        {
+          "orbit": "Q786",
+          "rotation": 2,
+          "steps": [
+            2,
+            3,
+            3,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            5,
+            8
+          ]
+        },
+        {
+          "orbit": "Q786",
+          "rotation": 3,
+          "steps": [
+            3,
+            3,
+            4,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            6,
+            10
+          ]
+        }
+      ],
+      "parent_count": 14
+    },
+    {
+      "orbit": "Q688",
+      "representative_pcs": [
+        0,
+        2,
+        6,
+        10
+      ],
+      "step_size_multiset": [
+        2,
+        2,
+        4,
+        4
+      ],
+      "step_cluster": "EvenStepsOnly",
+      "modes": [
+        {
+          "orbit": "Q688",
+          "rotation": 0,
+          "steps": [
+            2,
+            4,
+            4,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            6,
+            10
+          ]
+        },
+        {
+          "orbit": "Q688",
+          "rotation": 1,
+          "steps": [
+            4,
+            4,
+            2,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            8,
+            10
+          ]
+        },
+        {
+          "orbit": "Q688",
+          "rotation": 2,
+          "steps": [
+            4,
+            2,
+            2,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            4,
+            6,
+            8
+          ]
+        },
+        {
+          "orbit": "Q688",
+          "rotation": 3,
+          "steps": [
+            2,
+            2,
+            4,
+            4
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            4,
+            8
+          ]
+        }
+      ],
+      "parent_count": 9
+    }
+  ],
+  "total_distinct_modes": 52,
+  "multiset_collision_pairs": [
+    [
+      "Q777",
+      "Q877"
+    ],
+    [
+      "Q787",
+      "Q786"
+    ],
+    [
+      "Q686",
+      "Q688"
+    ],
+    [
+      "Q878",
+      "Q876"
+    ]
+  ],
+  "parent_query_witnesses": [
+    {
+      "target": [
+        0,
+        2,
+        7,
+        9
+      ],
+      "ordered_parents": [
+        {
+          "scale_type": "PentatonicMajor",
+          "root": 0,
+          "cardinality": 5,
+          "pcs": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ],
+          "coverage_num": 4,
+          "coverage_den": 5
+        },
+        {
+          "scale_type": "PentatonicMajor",
+          "root": 5,
+          "cardinality": 5,
+          "pcs": [
+            0,
+            2,
+            5,
+            7,
+            9
+          ],
+          "coverage_num": 4,
+          "coverage_den": 5
+        },
+        {
+          "scale_type": "PentatonicMinor",
+          "root": 2,
+          "cardinality": 5,
+          "pcs": [
+            0,
+            2,
+            5,
+            7,
+            9
+          ],
+          "coverage_num": 4,
+          "coverage_den": 5
+        },
+        {
+          "scale_type": "PentatonicMinor",
+          "root": 9,
+          "cardinality": 5,
+          "pcs": [
+            0,
+            2,
+            4,
+            7,
+            9
+          ],
+          "coverage_num": 4,
+          "coverage_den": 5
+        },
+        {
+          "scale_type": "Blues",
+          "root": 2,
+          "cardinality": 6,
+          "pcs": [
+            0,
+            2,
+            5,
+            7,
+            8,
+            9
+          ],
+          "coverage_num": 4,
+          "coverage_den": 6
+        },
+        {
+          "scale_type": "Blues",
+          "root": 9,
+          "cardinality": 6,
+          "pcs": [
+            0,
+            2,
+            3,
+            4,
+            7,
+            9
+          ],
+          "coverage_num": 4,
+          "coverage_den": 6
+        },
+        {
+          "scale_type": "Diatonic",
+          "root": 0,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "Diatonic",
+          "root": 5,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            4,
+            5,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "Diatonic",
+          "root": 7,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            7,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "Diatonic",
+          "root": 10,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "MelodicMinor",
+          "root": 0,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            7,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "MelodicMinor",
+          "root": 7,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 7,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            3,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        }
+      ]
+    },
+    {
+      "target": [
+        0,
+        2,
+        6,
+        8
+      ],
+      "ordered_parents": [
+        {
+          "scale_type": "WholeTone",
+          "root": 0,
+          "cardinality": 6,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 6
+        },
+        {
+          "scale_type": "WholeTone",
+          "root": 2,
+          "cardinality": 6,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 6
+        },
+        {
+          "scale_type": "WholeTone",
+          "root": 4,
+          "cardinality": 6,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 6
+        },
+        {
+          "scale_type": "WholeTone",
+          "root": 6,
+          "cardinality": 6,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 6
+        },
+        {
+          "scale_type": "WholeTone",
+          "root": 8,
+          "cardinality": 6,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 6
+        },
+        {
+          "scale_type": "WholeTone",
+          "root": 10,
+          "cardinality": 6,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 6
+        },
+        {
+          "scale_type": "MelodicMinor",
+          "root": 3,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "MelodicMinor",
+          "root": 9,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            4,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 0,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 2,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 3,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 5,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 6,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 8,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 9,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 11,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        }
+      ]
+    },
+    {
+      "target": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "ordered_parents": [
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 1,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            8,
+            9
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 4,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            3,
+            4,
+            6,
+            7,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 7,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            2,
+            3,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 10,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            1,
+            3,
+            5,
+            6,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 0,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 0,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 1,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 2,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 3,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 3,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 4,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 5,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 6,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 6,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 7,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 8,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 9,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 9,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 10,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 11,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        }
+      ]
+    },
+    {
+      "target": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "ordered_parents": [
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 2,
+          "cardinality": 7,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 5,
+          "cardinality": 7,
+          "pcs": [
+            0,
+            1,
+            4,
+            5,
+            7,
+            8,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 8,
+          "cardinality": 7,
+          "pcs": [
+            1,
+            3,
+            4,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "HarmonicMinor",
+          "root": 11,
+          "cardinality": 7,
+          "pcs": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 7
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 0,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 1,
+          "cardinality": 8,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 1,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 2,
+          "cardinality": 8,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 3,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 4,
+          "cardinality": 8,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 4,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 5,
+          "cardinality": 8,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 6,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 7,
+          "cardinality": 8,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 7,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 8,
+          "cardinality": 8,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 9,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 10,
+          "cardinality": 8,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 10,
+          "cardinality": 8,
+          "pcs": [
+            0,
+            1,
+            3,
+            4,
+            6,
+            7,
+            9,
+            10
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        },
+        {
+          "scale_type": "Octatonic",
+          "root": 11,
+          "cardinality": 8,
+          "pcs": [
+            1,
+            2,
+            4,
+            5,
+            7,
+            8,
+            10,
+            11
+          ],
+          "coverage_num": 4,
+          "coverage_den": 8
+        }
+      ]
+    }
+  ],
+  "graph_fixture_coordinates": {
+    "vertices": 228,
+    "undirected_edges": 600,
+    "first_chord": [
+      0,
+      1,
+      4,
+      6
+    ],
+    "second_chord": [
+      0,
+      1,
+      4,
+      7
+    ],
+    "first_row": [
+      1,
+      4,
+      12,
+      114
+    ],
+    "first_edge": [
+      0,
+      1
+    ],
+    "first_nonedge": [
+      0,
+      2
+    ],
+    "invalid_index": 228
+  },
+  "valid_wire_examples": {
+    "mode": {
+      "orbit": "Q777",
+      "rotation": 0,
+      "steps": [
+        2,
+        5,
+        2,
+        3
+      ],
+      "pcs_from_c": [
+        0,
+        2,
+        7,
+        9
+      ]
+    },
+    "parent_scale": {
+      "scale_type": "PentatonicMajor",
+      "root": 0,
+      "cardinality": 5,
+      "pcs": [
+        0,
+        2,
+        4,
+        7,
+        9
+      ],
+      "coverage_num": 4,
+      "coverage_den": 5
+    },
+    "orbit_modes": {
+      "orbit": "Q777",
+      "step_size_multiset": [
+        2,
+        2,
+        3,
+        5
+      ],
+      "step_cluster": "NoSemitoneNoTritone",
+      "modes": [
+        {
+          "orbit": "Q777",
+          "rotation": 0,
+          "steps": [
+            2,
+            5,
+            2,
+            3
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            7,
+            9
+          ]
+        },
+        {
+          "orbit": "Q777",
+          "rotation": 1,
+          "steps": [
+            5,
+            2,
+            3,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            5,
+            7,
+            10
+          ]
+        },
+        {
+          "orbit": "Q777",
+          "rotation": 2,
+          "steps": [
+            2,
+            3,
+            2,
+            5
+          ],
+          "pcs_from_c": [
+            0,
+            2,
+            5,
+            7
+          ]
+        },
+        {
+          "orbit": "Q777",
+          "rotation": 3,
+          "steps": [
+            3,
+            2,
+            5,
+            2
+          ],
+          "pcs_from_c": [
+            0,
+            3,
+            5,
+            10
+          ]
+        }
+      ],
+      "parent_scales": []
+    }
+  }
+}

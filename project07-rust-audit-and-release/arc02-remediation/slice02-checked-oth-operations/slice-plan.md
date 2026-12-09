@@ -1,6 +1,6 @@
 # Checked OTH storage and finite operations
 
-Status: detailed initial packet ready for root review/snapshot, not issued. Accepted predecessor c5b8af857c3bfff3639cb44eff716b249dd5ce48 on release/0.7.x is clean;164source inputs/tree3907de60688a7222291a6b0d289bc15c85cd47628ff9e5b9ea2c98b484560350 match independently accepted01. Planning01close5847edc. CDC: Operator-selected OpenAI GPT6.1 Sol High; CC: OpenAI GPT6LunaHigh; root: transport/Git/source/target coordinator. No implementation, source/build ownership transfer or acceptance is claimed here.
+Status: active initial implementation, issued by root at planning49faa984d276934c01b19319aa06aa5f240cd11d; CC owns source and .7target until return. Accepted predecessor c5b8af857c3bfff3639cb44eff716b249dd5ce48 on release/0.7.x is clean;164source inputs/tree3907de60688a7222291a6b0d289bc15c85cd47628ff9e5b9ea2c98b484560350 match independently accepted01. Planning01close5847edc. CDC: Operator-selected OpenAI GPT6.1 Sol High; CC: OpenAI GPT6LunaHigh; root: transport/Git/source/target coordinator. No implementation, source/build ownership transfer or acceptance is claimed here.
 
 This delivers increment02's first usable half: semantic storage and checked finite/modular operations with complete caller migration. Separate slice03owns OthMode/ParentScale/OrbitModes/BaseSpace dependent factories/serde. RUST-002 and storage/fiber portions003plus remaining001physical-verifier contract are the source. No full001/003/P08closure before remaining obligations. Approved parent proposal is ../checked-oth-design.md; the current exact contracts below resolve its accepted01dependencies. Core005–007/015, centrality004, harmonization008, CLI/example residual011/012andpackage013/014stay assigned elsewhere.
 
@@ -67,10 +67,12 @@ This is one coherent storage/operation/caller Result migration with settled meth
 
 ## Assignment history
 
-Current assignment: prepared cc-prompt.md; not issued. No CCexecution or target transfer. Root reviews/snapshots and records exact issuecommit/source/ownership before dispatch. CDC has no source/buildownership.
+Current assignment: immutable cc-prompt.md, issued at49faa984d276934c01b19319aa06aa5f240cd11d. Initial source c5b8af was clean; root transferred exclusive .7source mutation/.7target to CC. CDC has no source/build ownership. Exact dispatch and unchanged scope are recorded below; independent review remains pending.
 
 - 2026-12-08 v1.0 — Accepted01dependency revalidated; exact storage/error/serde/Result/caller contracts and approved nativeerror refinements detailed. Ready for root review, not dispatched.
 
 Root packet review2026-12-08: exact data/error/serde/Result/domain and caller policies reviewed against acceptedc5b8af; all51queried input hashes independently match and source clean. Root clarified optional crate-private module wiring, exact shared-report section names and deterministic first-playable selection within existing permitted matching rules, with no public API/schema expansion. No user approval or new investigation is required. Ready for immutable snapshot/dispatch; ownership transfer remains explicit.
 
 Root additional error-documentation clarification before issue: StackError::IllegalStep.semitones already reports computed modulo12steps from PcStack::new but supplied raw invalid intervals from from_intervals. Its field prose should state both accurately while implementation/schema/values remain unchanged. This is directly relevant to the new lossless StackValidation wrapper, not a new product behavior or finding.
+
+Dispatch2026-12-08 America/Chicago: root issued immutable cc-prompt.md at planning49faa984d276934c01b19319aa06aa5f240cd11d to existing `/root/cc` OpenAI GPT6LunaHigh. Accepted sourcec5b8af857c3bfff3639cb44eff716b249dd5ce48 initiallyclean, all164-file tree3907de60...; root explicitly transferred exclusive .7source mutation/.7target. CDCreviewtarget remainsseparate; no other sourcebuilder. Initialattempt1for slice02, not reset of a prior same-slice refinement. Sourceacceptance requires CDC gate; root alone commits.
