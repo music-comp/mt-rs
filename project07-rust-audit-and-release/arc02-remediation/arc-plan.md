@@ -20,7 +20,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 02 | A02 | Checked storage, finite operations and Result callers — accepted source 87f3d086 |
 | 03 | A11 | Dependent metadata and canonical graph ingestion — accepted source 89a727e |
 | 04 | A03 | Normalized undirected centrality — independently accepted/integrated source 2e8cf1f |
-| 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and actual caller plumbing — prepared from accepted 2e8cf1f; not issued |
+| 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and caller plumbing — independently accepted/integrated/pushed source1923fcf |
 | 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence with preserved recognition contracts |
 | 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy |
 | 08 | A13 | Canonical set normal-order packing with preserved T/I/prime/Forte and OTH/export behavior |
@@ -122,3 +122,12 @@ Slice04 independently closes S01–S09 at exact C3/fae436e6; gate/retrospective 
 A03 is done. The two failed attempts and required fresh-context/semantic-checkpoint recovery are preserved; no new finding, acceptance waiver or scope/sequence change results. Full final README, core005–007/core003/015, set016, harmony008, figured-bass009, counterpoint010, CLI/examples011/012, package013/014 and field-manual duties remain with deliveries05–14. Core remains the already approved three deliveries, one combined A04. Next05 requires current-source revalidation and a reviewed fresh-context phase0 packet; preparation does not transfer ownership.
 
 - 2026-12-09 v1.11 — Bounded A03 accepted/integrated at2e8cf1f; current source/ownership/delivery table reconciled. Prepared05 retains three-delivery A04 sizing and all sixteen findings/fourteen deliveries. Existing criterion wording/history unchanged; every remaining arc/release/project gate stays open.
+
+
+## Fifth usable increment bubble-up — 2026-12-09
+
+Slice05 independently closes all9 original rows at165-input293e820c and Root integrated/pushed exact40-path source `1923fcf84f366769d9a6cc04210a3a811499d09f`. All11 fresh independent gates,968-workspace/904-910-920-926 isolated feature states,32+32 core library profile cases plus7 releaseCLI,13 complete actual README doctests and public/error/privacy/serde/CLI consumers pass; native line coverage95.75%. The mandatory retrospective records shared author/reviewer/implementer lessons and allfive failed/refined histories, not an erased chronology. Source/targets are returned, source is clean and ignored lock unchanged.
+
+A04 remains open until parser06 and assignment07 compose with this capability. No new dependency or structural change arose from05 itself. The Operator separately amended OTH octave semantics during final review; this supersedes preservation of numeric octave-block arguments and requires a new focused repair/release gate. It does not retroactively invalidate accepted05's signed core/producer proof or authorize a sixth05 refinement. Root owns its concrete CDC design and source/caller/doc migration; all16 existing findings and remaining capabilities stay owned. No package, MSRV, CI, registry/tag/release or Operator project acceptance is inferred.
+
+- 2026-12-09 v1.12 — Slice05 independently accepted/integrated/pushed1923fcf, with all9 rows/retrospective and complete source/evidence readback. Current05 table updated (was prepared/not issued); remainingA04 and later owners open. New Operator OTH scientific-octave amendment is separately required, with concrete design/placement reconciliation next.
