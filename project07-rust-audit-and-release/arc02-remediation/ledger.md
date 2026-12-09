@@ -2,7 +2,7 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A01 | OTH stack/voicing contract accepted | Public API/serde/render/oracle gate | serious |001/003/P08 | open | Planned | First detailed slice |
+| A01 | OTH stack/voicing contract accepted | Public API/serde/render/oracle gate | serious |001/003/P08 | done | slice01-oth-stack-contract/cdc-verification.md candidateattempt2; cdc-retrospective.md | Bounded first capability accepted; root integration pending; full001/P08remain A02/A11 |
 | A02 | Checked OTH storage/operations accepted | Constructors/fiber/group/complement and caller Result migration | serious |002/003 | open | Planned slice02 | After accepted01 |
 | A03 | Centrality accepted | Independent normalization, topology/rankings retained | serious |004 | open | Planned | No graph rewrite |
 | A04 | Core repairs accepted | Descent/parser/serde/MIDI/totals | serious |005–007/core003 | open | Planned | Preserve valid spelling |

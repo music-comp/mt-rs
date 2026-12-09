@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: planned; diagnosis arc independent composition gate and root source handoff required before CC implementation. Scope remains full-codebase remediation/release0.7.0; no Lykn or external MCP implementation.
+Status: active. Diagnosis composition gate accepted atceb9a76; first bounded OTH stack-contract candidate independently accepted after one refinement, source commit/integration pending root. Checked operations/storage and dependent metadata remain open, so full001/P08is not closed. Scope remains full-codebase remediation/release0.7.0; no Lykn or external MCP implementation.
 
 Consume the single Arc01 findings report/index/synthesis. Nine usable increments preserve all findings:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). Detail future slices from accepted predecessor source; this is not nine pre-issued assignments. Cross-cutting IDs cannot disappear between increments.
 
@@ -22,3 +22,12 @@ Root approved splitting roadmap increment02 into two usable deliveries, without 
 The source-grounded proposed contract is checked-oth-design.md. It uses immutable12dc43f baseline reconnaissance while CC owns source/target for01. All signatures/callers that may change in01 must be revalidated against its independently accepted commit before the next prompt is issued. No source edits or concurrent CCdispatch are authorized by this sizing record.
 
 - 2026-12-08 v1.1 — Root-approved split of increment02 preserves one-context/fix-loop headroom and all findings; next actual source is accepted01, not a guessed in-progress tree.
+
+
+## First increment bubble-up — 2026-12-08
+
+Slice01 independently accepted all8rows at candidateattempt2/tree3907de60688a7222291a6b0d289bc15c85cd47628ff9e5b9ea2c98b484560350; see slice01-oth-stack-contract/{cdc-verification.md,cdc-retrospective.md}. The usable delivery separates sorted sets, validated named ordered PCstacks and physical MIDIvoices, with checked new-stack serde, preserved13policy differences and actual publicREADMEcaller. Source remains an accepted frozen uncommitted overlay until root integrates exact bytes.
+
+A01is this bounded capability; A02/A11retain complete002/003and remaining001physical/finite/storage concerns. P08/full001cannot close from01alone. First refinement corrected actual READMEcompilation, misleading prose and missing prescribed tests without production algorithm/API/schema change. No extra scope or slice beyond approved02/03split. Next02must pin/revalidate root's accepted01commit, including the currentquartalvoicingprose and remaining projection-only verifier, before the full Resultcaller assignment is issued.
+
+- 2026-12-08 v1.2 — First bounded contract delivery accepted; source integration pending root, remaining findings and higher-scale composition open.

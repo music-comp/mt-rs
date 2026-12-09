@@ -1,0 +1,133 @@
+{
+  "reviewer": "CDC, OpenAI GPT6.1 Sol High",
+  "date": "2026-12-08",
+  "candidate_attempt": 2,
+  "first_refinement_prompt_commit": "6c0fb79",
+  "frozen_changed_paths_matched_before_and_after": 24,
+  "source_lock_unchanged": true,
+  "fresh_validation": [
+    {
+      "label": "readme-consumer",
+      "command": [
+        "cargo",
+        "run",
+        "--offline",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice01-oth-stack-contract/artifacts/cdc-review-iteration-2/Cargo.toml"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "quintal-suite",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--offline",
+        "--test",
+        "tests",
+        "quintal::"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "quartal-suite",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--offline",
+        "--test",
+        "tests",
+        "quartal::"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "doctests",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--offline",
+        "--doc"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "no-default-stack",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--offline",
+        "--test",
+        "tests",
+        "quintal::test_stack_contract"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "serde-only-stack",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "serde",
+        "--offline",
+        "--test",
+        "tests",
+        "quintal::test_stack_contract"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "lint",
+      "command": [
+        "make",
+        "lint"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "docs",
+      "command": [
+        "make",
+        "docs"
+      ],
+      "exit": 0
+    }
+  ],
+  "selected_counts": {
+    "quintal": 270,
+    "quartal": 112,
+    "doctests": 31,
+    "no_default_stack": 5,
+    "serde_only_stack": 6
+  },
+  "prose_query": {
+    "command": [
+      "rg",
+      "-n",
+      "-i",
+      "top.to.bottom|top to bottom|bottom.to.top|bottom to top|drop(ping)? the top|rais(e|ing) the bottom|same (four|4)|same voiced chords|all 8|eight distinct voicings|partition the octave|quartal (reading|structure)|quintal (reading|structure)|quintal_reading|quartal_reading|quartal_interval_structure|quintal_interval_structure",
+      "crates",
+      "README.md"
+    ],
+    "exit": 0
+  },
+  "target": "/tmp/mt-rs-cdc-review-target",
+  "source_mutated": false,
+  "retention_limits": "Full workspace/matrix/direct96.51coverage remain first-attempt CC-attested results, not relabeled as fresh CDC runs. Independent initial full mathematical/public consumer checks and new focused native checks retain their actual source scope/date."
+}

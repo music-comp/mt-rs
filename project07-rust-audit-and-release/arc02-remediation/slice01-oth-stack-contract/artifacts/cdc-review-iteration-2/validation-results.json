@@ -1,0 +1,104 @@
+[
+  {
+    "label": "readme-consumer",
+    "command": [
+      "cargo",
+      "run",
+      "--offline",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice01-oth-stack-contract/artifacts/cdc-review-iteration-2/Cargo.toml"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "quintal-suite",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--offline",
+      "--test",
+      "tests",
+      "quintal::"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "quartal-suite",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--offline",
+      "--test",
+      "tests",
+      "quartal::"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "doctests",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--offline",
+      "--doc"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "no-default-stack",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--offline",
+      "--test",
+      "tests",
+      "quintal::test_stack_contract"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "serde-only-stack",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "serde",
+      "--offline",
+      "--test",
+      "tests",
+      "quintal::test_stack_contract"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "docs",
+    "command": [
+      "make",
+      "docs"
+    ],
+    "exit": 0
+  }
+]

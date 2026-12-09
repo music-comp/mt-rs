@@ -33,7 +33,7 @@ A root-authored baseline probe reproduced an incompatible quartal reading from n
 | Arc | Outcome and destination | Prerequisite | Status |
 | --- | --- | --- | --- |
 | arc01-diagnosis | Complete diagnosis package in planning, source map and finding dispositions ready for remediation | Preservation/cleanup now verified by root; source baseline 30e9aaf is code-equivalent to 12dc43f; root pins the actual audit worktree | Closed; five slices and root independent arc gate accepted |
-| arc02-remediation | Corrected usable library/CLI increments on release/0.7.x, each with focused regression, docs and independent review | Accepted diagnosis findings and CDC-authored concrete repair design | Planned; slice boundaries follow confirmed findings |
+| arc02-remediation | Corrected usable library/CLI increments on release/0.7.x, each with focused regression, docs and independent review | Accepted diagnosis findings and CDC-authored concrete repair design | Active; first bounded OTHcontract accepted and committed c5b8af8; other finding increments open |
 | arc03-release | Independently accepted integrated 0.7.0 candidate, verified packages, GitHub CI/tag/release and publication evidence | Accepted repairs, all unresolved findings explicitly dispositioned | Planned |
 
 Diagnosis is a real dependency: the Operator explicitly requested the full audit before fixes. Arc02 is organized by user-visible repaired capability, not a separate batch of implementation, then tests, then docs. Each slice includes affected tests, docs, feature behavior and integration needed to use the repair. Likely clusters are validated theory/value invariants, geometry/harmonization contracts, and CLI/package quality, but these are planning hypotheses, not authorized unsupported changes. CDC writes detailed repair slices only when source evidence justifies them. A large finding cluster is split to retain one-context implementation and fix-loop headroom. Final release testing checks composition and remaining gaps, not deferred ordinary validation.
@@ -76,3 +76,7 @@ The diagnosis output home is the owning slice's artifacts, overriding code-audit
 - 2026-12-08 v1.1 — Operator elevated OTH set/stack representation to explicit release acceptance; root probe supplies starting observations, first diagnosis pass prioritized and later repair design held until semantics are resolved.
 
 - 2026-12-08 v1.2 — Full diagnosis independently accepted:162inputs/145Rust,14findings (11High/3Medium), nine finding-derived remediation increments. P01 satisfied; source unchanged, all repair/package/release/Operator gates remain open.
+
+- 2026-12-08 v1.3 — First Arc02stack-contract increment independently accepted after one refinement; exact frozen source candidate/tree3907de60...awaits root commit. P02/P03/P08remain open for complete checked operations/storage/metadata and later repairs. Root-owned prior P01/P02ledger misassignment corrected by exact criterion identity; diagnosis alone does not accept remediation.
+
+- 2026-12-08 v1.4 — Root committed/pushed bounded OTHslice01 as c5b8af857c3bfff3639cb44eff716b249dd5ce48; clean source all164-file tree matches accepted candidate. Next checked-operations design revalidates this predecessor. Projectrow readback confirms only P01done; P02–P08open.

@@ -1,0 +1,3 @@
+README.md:352:Migration: replace removed `quintal_reading` / `quartal_reading` calls with the named `PcChord` stack selector, `PcStack::dual`, or physical MIDI gap accessors according to the meaning required. Replace free `to_quartal` with `QuartalVoicedChord::from_voiced`; extract the physical value with `into_voiced`. The unrelated `QuartalOrbit::to_quintal` mapping remains available.
+crates/mt/src/quintal/types.rs:186:    /// Return the same four MIDI pitches in descending traversal order.
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:80:/// For sample seeds, quartal and quintal cycles have the same four

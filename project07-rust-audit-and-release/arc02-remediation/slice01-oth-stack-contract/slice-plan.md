@@ -1,6 +1,6 @@
 # Explicit OTH stack contract implementation
 
-Status: open after independent review of initial candidate attempt1. CC returned the initial176baeeassignment with all native gates attested, but actual README compilation, direction prose and promised retained discriminating tests need correction. cdc-verification.md preserves the failed review and successful independent checks. First refinement cc-prompt-iteration01.md is ready for root snapshot/issue; source remains frozen and no new CCdispatch is claimed. P08remains open. The approved next02storage/operations and03metadata split places centrality at actual slice04.
+Status: independently accepted bounded first OTH stack-contract increment at frozen candidateattempt2/tree3907de60688a7222291a6b0d289bc15c85cd47628ff9e5b9ea2c98b484560350. All8rows done; actual failed initial review and first refinement preserved in cdc-verification.md, with cdc-retrospective.md and arc/project bubble-up. Root source commit/integration remains pending. Complete RUST-001/P08 stay open for checkedoperations/storage and dependentmetadata; centrality is actual slice04 after the approved02/03split.
 
 CDC: OpenAI GPT6.1 Sol High. CC: OpenAI GPT6 Luna High. Root: Git/transport/source mutation coordinator. Source release/0.7.x at30e9aaf14a8663bb00b085672ca579e27daad944; no source changes existed during author reconnaissance. Only root stages/commits/pushes. No source or target ownership transfer is assumed from this document.
 
@@ -25,11 +25,17 @@ Dispatch2026-12-08: root issued immutable cc-prompt.md at planning176baee to `/r
 
 ## Assignment history
 
-Current issued assignment: cc-prompt.md, returned for review with changes required. Next prepared assignment: cc-prompt-iteration01.md, first refinement/candidate attempt2, not issued until root records its snapshot and source/target transfer. Numbered suffix01is the first refinement, not a replacement initial prompt.
+Current assignment: cc-prompt-iteration01.md, first refinement/candidateattempt2, issued6c0fb79 and independently accepted at the above frozen state. Predecessor cc-prompt.md at176baee was returned with changes required and is preserved. First refinement consumed one actual refinement pass; no further correction prompt was issued.
 
 | Assignment | Issue / snapshot | Predecessor | Reason | Disposition |
 | --- | --- | --- | --- | --- |
 | cc-prompt.md | 2026-12-08, planning176baee | None | Initial explicit set/stack/physical contract | Returned for review; initial candidate identity artifacts/root-candidate-iteration-1.json; changes required in cdc-verification.md |
-| cc-prompt-iteration01.md | Pending root issue/snapshot | cc-prompt.md | I1-01README compile failure; I1-02active direction/object prose; I1-03missing retained asymmetric/native/nonroot/JSON proof | Prepared first refinement; no issue/execution claim |
+| cc-prompt-iteration01.md | 2026-12-08, planning6c0fb79 | cc-prompt.md | I1-01README compile failure; I1-02active direction/object prose; I1-03missing retained asymmetric/native/nonroot/JSON proof | Returned frozen; CDC independently accepted all8rows on candidateattempt2; root source commit pending |
 
 - 2026-12-08 v1.2 — CDC independently reviewed frozen candidate attempt1, preserved failure and successful scoped proof, prepared first refinement without source edits. Root retains source/build coordination pending redispatch; CDC review target is /tmp/mt-rs-cdc-review-target and its builds are complete. No row or slice accepted merely from CCnativegate attestation.
+
+Dispatch first refinement2026-12-08: root issued immutable cc-prompt-iteration01.md at6c0fb79 to existing `/root/cc` (OpenAI GPT6LunaHigh), baseline30e9aaf plus intentional candidate treef30e781b...; candidateattempt2/firstrefinement. CDC review processes complete; exclusive .7source/.7target transferred to CC. Root/CDC hold source mutation/builds until return; independent review remains outstanding.
+
+- 2026-12-08 v1.3 — CDC independently accepted first refinement after actual README/public regressions/native scoped gates; all8rows reconciled, failed review retained and retrospective/bubble-up completed. Root reclaimed source/.7target before review; CDC review builds finished in separate target. Next detailed prompt requires root accepted01commit revalidation, not concurrent source work.
+
+Root accepted-source integration2026-12-08: source commit c5b8af857c3bfff3639cb44eff716b249dd5ce48 on release/0.7.x contains exactly the independently accepted24paths. Source clean; all164-file tree digest3907de60688a7222291a6b0d289bc15c85cd47628ff9e5b9ea2c98b484560350 still equals reviewed candidateattempt2. Root verified staged path identity before commit; no source change was introduced by integration. This commits bounded slice01 only; later checkedoperations/metadata and full findings/release gates remain open.
