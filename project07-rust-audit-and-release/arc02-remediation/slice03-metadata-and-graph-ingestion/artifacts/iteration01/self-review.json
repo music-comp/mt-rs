@@ -1,0 +1,54 @@
+{
+  "scope": "Exact three allowed source paths changed relative to candidate 1; no new source path, dependency, signature, schema, feature, production executable token, CLI consumer input or actual README fence changed.",
+  "candidate1_to_candidate2_diff": "artifacts/iteration01/candidate1-to-iteration01.diff",
+  "diff_review": {
+    "modes.rs": "Only ParentScale type/new/root rustdoc prose changed; verified by reconstructed candidate-1 file comparison.",
+    "test_modes.rs": "One generic target-error wildcard was strengthened into exact outer and downcast source assertions; exact out-of-range source was added; one exact empty-cardinality test and three feature-gated tests were added. No old named test/test-body assertions were removed.",
+    "test_base_space.rs": "One feature-gated test was added; prior canonical graph, shape, order and remapped-isomorphism assertions remain byte-identical."
+  },
+  "unchanged_candidate1_paths": [
+    {
+      "path": "README.md",
+      "candidate1_sha256": "a5df36d72cd522b4748b8ae0d0295c9a41983914e0b8b4217c55428228e4232b",
+      "current_sha256": "a5df36d72cd522b4748b8ae0d0295c9a41983914e0b8b4217c55428228e4232b",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "candidate1_sha256": "3aef7b423bf7c82b050d433e66edcd3fe4abcf44a0a96bf8ff798b84bfb378a7",
+      "current_sha256": "3aef7b423bf7c82b050d433e66edcd3fe4abcf44a0a96bf8ff798b84bfb378a7",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/mt/src/quartal/modes.rs",
+      "candidate1_sha256": "0082e109fb5fc6a69982b55ffa9787f7a1076589f8918f829f47f13f4524c294",
+      "current_sha256": "0082e109fb5fc6a69982b55ffa9787f7a1076589f8918f829f47f13f4524c294",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "candidate1_sha256": "dfa6bb695b9b877ad55b13e04d6a0eabd142ee13aa01dc9e8a8d646c59954b6d",
+      "current_sha256": "dfa6bb695b9b877ad55b13e04d6a0eabd142ee13aa01dc9e8a8d646c59954b6d",
+      "byte_identical": true
+    },
+    {
+      "path": "crates/mt/src/quintal/mod.rs",
+      "candidate1_sha256": "0d5ab326bf310a8118e168db8d1f163d07c1e6132046bc51a6acfea64744b2d2",
+      "current_sha256": "0d5ab326bf310a8118e168db8d1f163d07c1e6132046bc51a6acfea64744b2d2",
+      "byte_identical": true
+    }
+  ],
+  "candidate1_evidence_retention": {
+    "candidate1_production_code_identical": true,
+    "candidate1_readme_cli_graph_inputs_identical": true,
+    "coverage": "Retain only as candidate1 proof under the issued exact-unchanged-code/input/test-meaning rule.",
+    "readme_cli_public": "Retain candidate1 full actual-consumer runs because corresponding README/CLI inputs and executable production bytes are byte-identical; CDC must independently accept applicability.",
+    "graph_geometry": "Retain historical full all-pairs geometry only under the already recorded unchanged graph code/valid fixture rationale; it is not new candidate2 execution."
+  },
+  "executable_changes_from_candidate1": [],
+  "test_assertion_changes": [
+    "The duplicate/invalid target generic checks are made exact and source-downcasted; their same inputs remain.",
+    "All other prior meaningful test assertions are preserved."
+  ],
+  "rustfmt": "cargo fmt --all completed successfully before final gate bundle."
+}

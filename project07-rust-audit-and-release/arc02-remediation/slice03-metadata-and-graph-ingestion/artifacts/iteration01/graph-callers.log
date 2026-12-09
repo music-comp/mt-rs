@@ -1,0 +1,283 @@
+CLAUDE.md:72:- **Perspective-invariant infrastructure** (`BaseSpace`, the bare `betweenness_centrality` function, `enumerate_all`, etc.) continues to live in the bottom-of-file `pub use crate::quintal::*` block in `quartal/mod.rs`.
+README.md:235:    BaseSpace, PcChord, VoicedChord, Orbit,
+README.md:244:let space = BaseSpace::new();
+README.md:298:    BaseSpace, PcChord,
+README.md:303:let space = BaseSpace::new();  // re-exported from quintal
+README.md:402:`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.
+crates/mt-cli/src/cli.rs:7:    verify_multiset_uniqueness, BaseSpace, GeodesicDistribution, Orbit, PcChord,
+crates/mt-cli/src/cli.rs:741:    let space = BaseSpace::new();
+crates/mt/examples/distance_matrix.rs:27://! Output is deterministic: rows are ordered by `BaseSpace::chords()` for the
+crates/mt/examples/distance_matrix.rs:31:use music_comp_mt::quintal::{all_distances_from, classify_orbit, BaseSpace, PcChord};
+crates/mt/examples/distance_matrix.rs:38:    let space = BaseSpace::new();
+crates/mt/examples/farthest.rs:2:    all_distances_from, betweenness_centrality, count_geodesics, saddle_chords, BaseSpace, PcChord,
+crates/mt/examples/farthest.rs:6:    let space = BaseSpace::new();
+crates/mt/examples/geodesic.rs:26:    classify_orbit, distance, geodesics, inversion_cycle, pc_to_note_name, quintal_root, BaseSpace,
+crates/mt/examples/geodesic.rs:51:fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/examples/geodesic.rs:64:    space: &BaseSpace,
+crates/mt/examples/geodesic.rs:397:    let space = BaseSpace::new();
+crates/mt/examples/orbit_progression.rs:24:    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, t1, BaseSpace, Orbit, PcChord,
+crates/mt/examples/orbit_progression.rs:64:fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/examples/orbit_progression.rs:76:    space: &BaseSpace,
+crates/mt/examples/orbit_progression.rs:159:    space: &BaseSpace,
+crates/mt/examples/orbit_progression.rs:357:    let space = BaseSpace::new();
+crates/mt/examples/oth_ridge_verify.rs:7://! library is already known to compute correctly (`BaseSpace`,
+crates/mt/examples/oth_ridge_verify.rs:19:    betweenness_centrality, classify_orbit, inversion_cycle, BaseSpace, IntervalStructure, Orbit,
+crates/mt/examples/oth_ridge_verify.rs:72:    let space = BaseSpace::new();
+crates/mt/src/harmonize/candidates.rs:2:use crate::quintal::{inversion_cycle, quintal_root, BaseSpace, VoicedChord};
+crates/mt/src/harmonize/candidates.rs:17:    space: &BaseSpace,
+crates/mt/src/harmonize/candidates.rs:198:        let space = BaseSpace::new();
+crates/mt/src/harmonize/candidates.rs:208:        let space = BaseSpace::new();
+crates/mt/src/harmonize/candidates.rs:219:        let space = BaseSpace::new();
+crates/mt/src/harmonize/candidates.rs:229:        let space = BaseSpace::new();
+crates/mt/src/harmonize/functional.rs:112:                "invariant: harmonize_melody output is in BaseSpace (PcChord projection cannot fail)",
+crates/mt/src/harmonize/functional.rs:115:                "invariant: harmonize_melody output is in BaseSpace (orbit classification cannot fail)",
+crates/mt/src/harmonize/functional.rs:166:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:167:        let space = BaseSpace::new();
+crates/mt/src/harmonize/functional.rs:190:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:191:        let space = BaseSpace::new();
+crates/mt/src/harmonize/functional.rs:213:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:214:        let space = BaseSpace::new();
+crates/mt/src/harmonize/functional.rs:232:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:233:        let space = BaseSpace::new();
+crates/mt/src/harmonize/functional.rs:255:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:256:        let space = BaseSpace::new();
+crates/mt/src/harmonize/functional.rs:284:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:285:        let space = BaseSpace::new();
+crates/mt/src/harmonize/mod.rs:13://! [`crate::quintal::BaseSpace`] containing that pitch class contribute
+crates/mt/src/harmonize/mod.rs:69://! - [`crate::quintal::BaseSpace`] — the 228-chord candidate pool.
+crates/mt/src/harmonize/mod.rs:288:    let space = crate::quintal::BaseSpace::new();
+crates/mt/src/quartal/centrality.rs:13:use crate::quintal::{betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, PcChord};
+crates/mt/src/quartal/centrality.rs:47:pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalIntervalStructure)> {
+crates/mt/src/quartal/centrality.rs:92:pub fn quartal_orbits_by_betweenness(space: &BaseSpace) -> Vec<(QuartalOrbit, f64)> {
+crates/mt/src/quartal/constructors.rs:6:use crate::quintal::{BaseSpace, PcChord};
+crates/mt/src/quartal/constructors.rs:200:/// use music_comp_mt::quartal::{pure_quartal_stack, quartal_neighbors, BaseSpace};
+crates/mt/src/quartal/constructors.rs:202:/// let space = BaseSpace::new();
+crates/mt/src/quartal/constructors.rs:209:    space: &BaseSpace,
+crates/mt/src/quartal/mod.rs:49:/// Create a new [`BaseSpace`] — the shared 228-chord base space.
+crates/mt/src/quartal/mod.rs:54:pub fn base_space() -> BaseSpace {
+crates/mt/src/quartal/mod.rs:55:    BaseSpace::new()
+crates/mt/src/quartal/mod.rs:66:pub use crate::quintal::{BaseSpace, FiberClass, PcChord};
+crates/mt/src/quartal/verification.rs:14:use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord, VoicedChord};
+crates/mt/src/quartal/verification.rs:31:pub fn verify_quartal_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {
+crates/mt/src/quartal/verification.rs:62:pub fn verify_quartal_fiber_classes(space: &BaseSpace) -> BTreeMap<Orbit, FiberClass> {
+crates/mt/src/quintal/base_space.rs:71:pub struct BaseSpace {
+crates/mt/src/quintal/base_space.rs:77:impl<'de> Deserialize<'de> for BaseSpace {
+crates/mt/src/quintal/base_space.rs:93:                "BaseSpace vertices and adjacency must match the canonical indexed graph",
+crates/mt/src/quintal/base_space.rs:100:impl BaseSpace {
+crates/mt/src/quintal/base_space.rs:117:        BaseSpace { chords, adjacency }
+crates/mt/src/quintal/base_space.rs:158:    pub(crate) fn neighbors_by_index(&self, idx: usize) -> &[usize] {
+crates/mt/src/quintal/base_space.rs:169:    pub fn degree_distribution(&self) -> BTreeMap<usize, usize> {
+crates/mt/src/quintal/base_space.rs:179:    pub fn is_connected(&self) -> bool {
+crates/mt/src/quintal/base_space.rs:206:impl Default for BaseSpace {
+crates/mt/src/quintal/centrality.rs:9:use super::base_space::BaseSpace;
+crates/mt/src/quintal/centrality.rs:22:/// use music_comp_mt::quintal::{betweenness_centrality, BaseSpace};
+crates/mt/src/quintal/centrality.rs:24:/// let space = BaseSpace::new();
+crates/mt/src/quintal/centrality.rs:28:pub fn betweenness_centrality(space: &BaseSpace) -> HashMap<PcChord, f64> {
+crates/mt/src/quintal/centrality.rs:46:            for &w in space.neighbors_by_index(v) {
+crates/mt/src/quintal/centrality.rs:92:/// use music_comp_mt::quintal::{saddle_chords, BaseSpace};
+crates/mt/src/quintal/centrality.rs:94:/// let space = BaseSpace::new();
+crates/mt/src/quintal/centrality.rs:98:pub fn saddle_chords(space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/src/quintal/centrality.rs:111:pub fn crossroads_chords(space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/src/quintal/display.rs:111:/// [`BaseSpace`]: super::BaseSpace
+crates/mt/src/quintal/distance.rs:3://! All functions operate on the [`BaseSpace`] graph using BFS (breadth-first
+crates/mt/src/quintal/distance.rs:10:use super::base_space::BaseSpace;
+crates/mt/src/quintal/distance.rs:17:fn bfs_distances(space: &BaseSpace, source_idx: usize) -> Vec<Option<u8>> {
+crates/mt/src/quintal/distance.rs:27:        for &ni in space.neighbors_by_index(current) {
+crates/mt/src/quintal/distance.rs:47:/// use music_comp_mt::quintal::{distance, BaseSpace, PcChord};
+crates/mt/src/quintal/distance.rs:49:/// let space = BaseSpace::new();
+crates/mt/src/quintal/distance.rs:53:pub fn distance(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Option<u8> {
+crates/mt/src/quintal/distance.rs:64:pub fn all_distances_from(space: &BaseSpace, a: &PcChord) -> HashMap<PcChord, u8> {
+crates/mt/src/quintal/distance.rs:81:pub fn eccentricity(space: &BaseSpace, a: &PcChord) -> Option<u8> {
+crates/mt/src/quintal/distance.rs:89:pub fn diameter(space: &BaseSpace) -> u8 {
+crates/mt/src/quintal/distance.rs:106:pub fn center(space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/src/quintal/duality.rs:9:use super::base_space::BaseSpace;
+crates/mt/src/quintal/duality.rs:72:pub fn orbit_self_duality(orb: &Orbit, space: &BaseSpace) -> bool {
+crates/mt/src/quintal/duality.rs:99:pub fn verify_all_orbits_self_dual(space: &BaseSpace) -> bool {
+crates/mt/src/quintal/geodesics.rs:11:use super::base_space::BaseSpace;
+crates/mt/src/quintal/geodesics.rs:22:    space: &BaseSpace,
+crates/mt/src/quintal/geodesics.rs:37:        for &ni in space.neighbors_by_index(current) {
+crates/mt/src/quintal/geodesics.rs:60:fn bfs_dist_only(space: &BaseSpace, source: usize) -> Vec<Option<u8>> {
+crates/mt/src/quintal/geodesics.rs:70:        for &ni in space.neighbors_by_index(current) {
+crates/mt/src/quintal/geodesics.rs:108:/// use music_comp_mt::quintal::{geodesics, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:110:/// let space = BaseSpace::new();
+crates/mt/src/quintal/geodesics.rs:115:pub fn geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<Vec<PcChord>> {
+crates/mt/src/quintal/geodesics.rs:146:/// use music_comp_mt::quintal::{count_geodesics, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:148:/// let space = BaseSpace::new();
+crates/mt/src/quintal/geodesics.rs:152:pub fn count_geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> usize {
+crates/mt/src/quintal/geodesics.rs:182:/// use music_comp_mt::quintal::{passing_chords, distance, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:184:/// let space = BaseSpace::new();
+crates/mt/src/quintal/geodesics.rs:190:pub fn passing_chords(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<PcChord> {
+crates/mt/src/quintal/geodesics.rs:326:/// use music_comp_mt::quintal::{distances_and_geodesic_counts, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:328:/// let space = BaseSpace::new();
+crates/mt/src/quintal/geodesics.rs:337:    space: &BaseSpace,
+crates/mt/src/quintal/geodesics.rs:376:/// use music_comp_mt::quintal::{geodesic_distribution, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:378:/// let space = BaseSpace::new();
+crates/mt/src/quintal/geodesics.rs:385:pub fn geodesic_distribution(space: &BaseSpace, source: &PcChord) -> Option<GeodesicDistribution> {
+crates/mt/src/quintal/geodesics.rs:417:                        classify_orbit(c).expect("BaseSpace chords are always classifiable");
+crates/mt/src/quintal/geodesics.rs:441:            orbit: classify_orbit(chord).expect("BaseSpace chords are always classifiable"),
+crates/mt/src/quintal/geodesics.rs:450:        source_orbit: classify_orbit(source).expect("BaseSpace chords are always classifiable"),
+crates/mt/src/quintal/mod.rs:21:pub use base_space::{enumerate_all, is_adjacent, BaseSpace};
+crates/mt/src/quintal/verification.rs:14:use super::base_space::BaseSpace;
+crates/mt/src/quintal/verification.rs:165:pub fn verify_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {
+crates/mt/src/quintal/verification.rs:189:pub fn verify_fiber_classes(space: &BaseSpace) -> BTreeMap<Orbit, FiberClass> {
+crates/mt/tests/quartal/test_constructors.rs:5:    BaseSpace, QuartalError,
+crates/mt/tests/quartal/test_constructors.rs:75:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_constructors.rs:80:            "pure_quartal_stack({}) = {:?} not in BaseSpace",
+crates/mt/tests/quartal/test_constructors.rs:89:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_constructors.rs:97:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:8:    self, classify_orbit, enumerate_all, inversion_cycle, saddle_chords, BaseSpace, Orbit, PcChord,
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:119:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:135:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_root_constructors.rs:3:use theory::quartal::{quartal_root, BaseSpace, PcChord, QuartalIntervalStructure};
+crates/mt/tests/quartal/test_root_constructors.rs:14:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_root_constructors.rs:34:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_root_constructors.rs:59:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_voicing.rs:8:use theory::quintal::{self, inversion_cycle, BaseSpace, Orbit, VoicedChord};
+crates/mt/tests/quartal/test_voicing.rs:112:    let space = BaseSpace::new();
+crates/mt/tests/quartal/test_voicing.rs:214:    let space = theory::quartal::BaseSpace::new();
+crates/mt/tests/quartal/test_voicing.rs:220:    let space = theory::quartal::BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:5:use theory::quintal::{enumerate_all, is_adjacent, BaseSpace, PcChord};
+crates/mt/tests/quintal/test_base_space.rs:123:    // --- BaseSpace ---
+crates/mt/tests/quintal/test_base_space.rs:127:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:133:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:139:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:147:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:155:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:161:    fn test_degree_distribution() {
+crates/mt/tests/quintal/test_base_space.rs:162:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:163:        let dist = space.degree_distribution();
+crates/mt/tests/quintal/test_base_space.rs:173:    fn test_is_connected() {
+crates/mt/tests/quintal/test_base_space.rs:174:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:175:        assert!(space.is_connected());
+crates/mt/tests/quintal/test_base_space.rs:180:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:187:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:194:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:207:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:215:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:238:        let original = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:240:        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:243:        assert_eq!(decoded.is_connected(), original.is_connected());
+crates/mt/tests/quintal/test_base_space.rs:245:            decoded.degree_distribution(),
+crates/mt/tests/quintal/test_base_space.rs:246:            original.degree_distribution()
+crates/mt/tests/quintal/test_base_space.rs:249:            decoded.degree_distribution(),
+crates/mt/tests/quintal/test_base_space.rs:254:                .degree_distribution()
+crates/mt/tests/quintal/test_base_space.rs:280:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:283:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:286:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:289:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:292:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:295:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:301:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:311:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:323:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:326:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:330:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:340:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:343:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:346:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:362:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:365:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:368:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:370:            serde_json::from_str::<BaseSpace>(r#"{"chords":[],"chords":[],"adjacency":[]}"#)
+crates/mt/tests/quintal/test_base_space.rs:377:        let normalized: BaseSpace = serde_json::from_value(value).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:380:            normalized.degree_distribution().values().sum::<usize>(),
+crates/mt/tests/quintal/test_base_space.rs:390:        let original = BaseSpace::new();
+crates/mt/tests/quintal/test_base_space.rs:398:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:402:        assert!(serde_json::from_value::<BaseSpace>(missing_row).is_err());
+crates/mt/tests/quintal/test_base_space.rs:409:        assert!(serde_json::from_value::<BaseSpace>(extra_row).is_err());
+crates/mt/tests/quintal/test_base_space.rs:414:        assert!(serde_json::from_value::<BaseSpace>(both_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:417:        assert!(serde_json::from_value::<BaseSpace>(only_chords_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:420:        assert!(serde_json::from_value::<BaseSpace>(only_adjacency_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:426:        assert!(serde_json::from_str::<BaseSpace>(&duplicate_key).is_err());
+crates/mt/tests/quintal/test_centrality.rs:4:    betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, Orbit, PcChord,
+crates/mt/tests/quintal/test_centrality.rs:9:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:15:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:29:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:48:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:57:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:66:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:74:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:96:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:123:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:131:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_centrality.rs:157:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_constructors.rs:3:use theory::quintal::{quintal_root, BaseSpace, PcChord};
+crates/mt/tests/quintal/test_constructors.rs:14:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_constructors.rs:39:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_display.rs:4:    classify_orbit, render_chord_dashed, render_pcset_dashed, saddle_chords, BaseSpace, Orbit,
+crates/mt/tests/quintal/test_display.rs:81:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_display.rs:114:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:4:    all_distances_from, center, diameter, distance, eccentricity, BaseSpace, PcChord,
+crates/mt/tests/quintal/test_distance.rs:16:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:23:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:32:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:50:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:73:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:85:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:97:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:105:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:130:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:141:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:147:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:161:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:167:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:174:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:184:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:193:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:200:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:218:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:225:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:240:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:247:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance.rs:271:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:3:use theory::quintal::{all_distances_from, classify_orbit, BaseSpace, Orbit, PcChord};
+crates/mt/tests/quintal/test_distance_matrix.rs:36:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:58:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:70:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:97:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:103:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:115:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:135:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:151:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:162:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:176:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:215:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:274:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:315:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:340:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:358:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_distance_matrix.rs:381:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_duality.rs:5:    t1_reversal_equivalence, t_minus1, verify_all_orbits_self_dual, BaseSpace, IntervalStructure,
+crates/mt/tests/quintal/test_duality.rs:171:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_duality.rs:178:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_duality.rs:184:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_fiber_orbits.rs:4:use theory::quintal::{inversion_cycle, BaseSpace, VoicedChord};
+crates/mt/tests/quintal/test_fiber_orbits.rs:75:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:5:    geodesics, is_adjacent, passing_chords, saddle_chords, transpose, BaseSpace, Orbit, PcChord,
+crates/mt/tests/quintal/test_geodesics.rs:16:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:24:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:37:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:61:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:83:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:105:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:112:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:132:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:149:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:168:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:177:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:201:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:219:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:229:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:241:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:253:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:277:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:305:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:331:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_geodesics.rs:348:    /// §6.6 — source not in BaseSpace returns None. PcChord::new always
+crates/mt/tests/quintal/test_geodesics.rs:353:        let space = BaseSpace::new();
+crates/mt/tests/quintal/test_orbit.rs:5:    BaseSpace, Orbit, PcChord,
+crates/mt/tests/quintal/test_orbit.rs:223:    let base = BaseSpace::new();
+crates/mt/tests/quintal/test_verification.rs:5:    verify_universal_l1_law, BaseSpace, FiberClass, Orbit, PcChord, VoicedChord,
+crates/mt/tests/quintal/test_verification.rs:49:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_verification.rs:87:    let space = BaseSpace::new();
+crates/mt/tests/quintal/test_verification.rs:104:    let space = BaseSpace::new();

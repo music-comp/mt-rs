@@ -88,3 +88,7 @@ No source file, prompt, oracle or protected worktree outside this exact assignme
 3. **Scope reconciliation and remaining owners:** all nine assigned rows received an explicit proposed state above; no opening row was silently dropped. S09 remains open until CDC's independent source/test/row review and retrospective. Root owns candidate pin/source integration and Git actions. Existing RUST-003 core and harmonization metadata, RUST-004 centrality, RUST-011 parser/`prime_form` label, and later examples/package items remain with their established arc owners. P08, whole audit/project acceptance, release work and Operator decisions remain open.
 
 **Freeze/return:** CC has stopped all source mutation and `.7/target` build/test activity at the candidate identity recorded in `artifacts/candidate-identity.json`. Exclusive ownership is returned to root for pinning and then CDC review.
+
+## Refinement 1 / candidate attempt 2 addendum
+
+The original assignment close above is preserved as history. The current corrective candidate, exact identity, readback, new cases, all nine fresh commands, refreshed projections, retained-evidence limits, nine-row proposal, inventory and three-part Bubble-up are recorded in [artifacts/iteration01/closing-report-addendum.md](artifacts/iteration01/closing-report-addendum.md). Candidate 2 is frozen and returned to root; CDC independent review is pending. This addendum does not claim acceptance or integration.

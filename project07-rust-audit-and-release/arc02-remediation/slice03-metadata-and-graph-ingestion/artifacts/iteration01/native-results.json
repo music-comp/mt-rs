@@ -1,0 +1,190 @@
+{
+  "assignment": "P07-A02-S03 refinement 1, candidate attempt 2",
+  "results": [
+    {
+      "name": "workspace-all-features",
+      "command": "cargo test --workspace --all-features --locked",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/workspace-all-features.log",
+      "test_suites": [
+        "ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 681 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s",
+        "ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s",
+        "ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.06s"
+      ],
+      "metadata_test_names": [
+        "metadata_mode_all_56_rotations_derive_independent_arrays",
+        "metadata_parent_factory_reports_empty_cardinality_exactly",
+        "metadata_parent_factory_checks_precedence_and_patterns",
+        "metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie",
+        "metadata_serde_parent_factory_and_containment_have_separate_boundaries",
+        "metadata_serde_rejects_wrong_lengths_and_equivalent_parent_fractions",
+        "metadata_serde_checks_mode_parent_and_orbit_snapshots",
+        "metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection",
+        "metadata_parent_queries_match_complete_ordered_oracles",
+        "metadata_base_space_serde_rejects_independent_shape_and_duplicate_cases",
+        "metadata_base_space_serde_accepts_only_canonical_indexed_graph"
+      ]
+    },
+    {
+      "name": "no-default",
+      "command": "cargo test -p music-comp-mt --no-default-features --locked",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/no-default.log",
+      "test_suites": [
+        "ok. 70 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 672 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.16s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.07s"
+      ],
+      "metadata_test_names": [
+        "metadata_mode_all_56_rotations_derive_independent_arrays",
+        "metadata_parent_factory_checks_precedence_and_patterns",
+        "metadata_parent_factory_reports_empty_cardinality_exactly",
+        "metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie",
+        "metadata_parent_queries_match_complete_ordered_oracles"
+      ]
+    },
+    {
+      "name": "midi",
+      "command": "cargo test -p music-comp-mt --no-default-features --features midi --locked",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/midi.log",
+      "test_suites": [
+        "ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 672 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.16s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.95s"
+      ],
+      "metadata_test_names": [
+        "metadata_mode_all_56_rotations_derive_independent_arrays",
+        "metadata_parent_factory_checks_precedence_and_patterns",
+        "metadata_parent_factory_reports_empty_cardinality_exactly",
+        "metadata_parent_queries_match_complete_ordered_oracles",
+        "metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie"
+      ]
+    },
+    {
+      "name": "serde",
+      "command": "cargo test -p music-comp-mt --no-default-features --features serde --locked",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/serde.log",
+      "test_suites": [
+        "ok. 70 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 681 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.14s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.16s"
+      ],
+      "metadata_test_names": [
+        "metadata_mode_all_56_rotations_derive_independent_arrays",
+        "metadata_parent_factory_checks_precedence_and_patterns",
+        "metadata_parent_factory_reports_empty_cardinality_exactly",
+        "metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie",
+        "metadata_parent_queries_match_complete_ordered_oracles",
+        "metadata_serde_checks_mode_parent_and_orbit_snapshots",
+        "metadata_serde_rejects_wrong_lengths_and_equivalent_parent_fractions",
+        "metadata_serde_parent_factory_and_containment_have_separate_boundaries",
+        "metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection",
+        "metadata_base_space_serde_rejects_independent_shape_and_duplicate_cases",
+        "metadata_base_space_serde_accepts_only_canonical_indexed_graph"
+      ]
+    },
+    {
+      "name": "mt-all-features",
+      "command": "cargo test -p music-comp-mt --all-features --locked",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/mt-all-features.log",
+      "test_suites": [
+        "ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 681 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.17s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.06s"
+      ],
+      "metadata_test_names": [
+        "metadata_mode_all_56_rotations_derive_independent_arrays",
+        "metadata_parent_factory_checks_precedence_and_patterns",
+        "metadata_parent_factory_reports_empty_cardinality_exactly",
+        "metadata_parent_queries_match_complete_ordered_oracles",
+        "metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie",
+        "metadata_serde_checks_mode_parent_and_orbit_snapshots",
+        "metadata_serde_rejects_wrong_lengths_and_equivalent_parent_fractions",
+        "metadata_serde_parent_factory_and_containment_have_separate_boundaries",
+        "metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection",
+        "metadata_base_space_serde_rejects_independent_shape_and_duplicate_cases",
+        "metadata_base_space_serde_accepts_only_canonical_indexed_graph"
+      ]
+    },
+    {
+      "name": "make-lint",
+      "command": "make lint",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/make-lint.log",
+      "test_suites": [],
+      "metadata_test_names": []
+    },
+    {
+      "name": "make-docs",
+      "command": "make docs",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/make-docs.log",
+      "test_suites": [],
+      "metadata_test_names": []
+    },
+    {
+      "name": "metadata-debug",
+      "command": "cargo test -p music-comp-mt --all-features --locked metadata_ -- --nocapture",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/metadata-debug.log",
+      "test_suites": [
+        "ok. 0 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s",
+        "ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s",
+        "ok. 11 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 2.09s"
+      ],
+      "metadata_test_names": [
+        "metadata_parent_factory_reports_empty_cardinality_exactly",
+        "metadata_mode_all_56_rotations_derive_independent_arrays",
+        "metadata_serde_rejects_wrong_lengths_and_equivalent_parent_fractions",
+        "metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie",
+        "metadata_parent_factory_checks_precedence_and_patterns",
+        "metadata_serde_parent_factory_and_containment_have_separate_boundaries",
+        "metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection",
+        "metadata_serde_checks_mode_parent_and_orbit_snapshots",
+        "metadata_parent_queries_match_complete_ordered_oracles",
+        "metadata_base_space_serde_rejects_independent_shape_and_duplicate_cases",
+        "metadata_base_space_serde_accepts_only_canonical_indexed_graph"
+      ]
+    },
+    {
+      "name": "metadata-release",
+      "command": "cargo test -p music-comp-mt --all-features --locked --release metadata_ -- --nocapture",
+      "exit_code": 0,
+      "log": "artifacts/iteration01/metadata-release.log",
+      "test_suites": [
+        "ok. 0 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s",
+        "ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s",
+        "ok. 11 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 0.07s"
+      ],
+      "metadata_test_names": [
+        "metadata_parent_factory_reports_empty_cardinality_exactly",
+        "metadata_parent_factory_checks_precedence_and_patterns",
+        "metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie",
+        "metadata_parent_queries_match_complete_ordered_oracles",
+        "metadata_mode_all_56_rotations_derive_independent_arrays",
+        "metadata_serde_rejects_wrong_lengths_and_equivalent_parent_fractions",
+        "metadata_serde_parent_factory_and_containment_have_separate_boundaries",
+        "metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection",
+        "metadata_serde_checks_mode_parent_and_orbit_snapshots",
+        "metadata_base_space_serde_rejects_independent_shape_and_duplicate_cases",
+        "metadata_base_space_serde_accepts_only_canonical_indexed_graph"
+      ]
+    }
+  ],
+  "coverage_retention": {
+    "fresh_coverage_run": false,
+    "candidate1_result": "95.49% line coverage (95.92% regions, 97.11% functions), independently reproduced on candidate 1 only.",
+    "retained_under_issued_rule": "The current production executable source is byte-identical to candidate 1; actual README fences and CLI consumer source are unchanged; the old tests remain and error assertions were strengthened; only two test files and ParentScale rustdoc differ. This is retained with candidate-1 identity, not reported as a fresh candidate-2 measurement."
+  },
+  "failures": []
+}

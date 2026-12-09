@@ -1,0 +1,344 @@
+README.md:360:    orbit_modes, orbit_step_sequence, step_vocabulary_cluster,
+README.md:361:    all_modes, parent_scales, verify_fiber_mode_connection,
+README.md:372:let om = orbit_modes(&Orbit::Q777);
+README.md:385:let total: usize = all_modes().iter().map(|om| om.modes().len()).sum();
+README.md:389:let scales = parent_scales(&[0, 2, 7, 9])?;  // Summit PCs; malformed sets return ParentScaleError
+README.md:402:`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.
+crates/mt-cli/src/cli.rs:5:    all_modes, geodesic_distribution, modes_by_opening_interval, modes_in_cluster, orbit_modes,
+crates/mt-cli/src/cli.rs:123:    ParentScales {
+crates/mt-cli/src/cli.rs:289:        OthAction::ParentScales { orbit } => run_oth_parent_scales(orbit),
+crates/mt-cli/src/cli.rs:307:        let modes = modes_by_opening_interval(opening);
+crates/mt-cli/src/cli.rs:328:        let om = orbit_modes(&orbit);
+crates/mt-cli/src/cli.rs:360:    let all = all_modes();
+crates/mt-cli/src/cli.rs:374:        let in_cluster = modes_in_cluster(*cluster);
+crates/mt-cli/src/cli.rs:416:        let om = orbit_modes(orbit);
+crates/mt-cli/src/cli.rs:431:fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:432:    use music_comp_mt::quintal::{all_parent_scales, parent_scales};
+crates/mt-cli/src/cli.rs:436:        let om = orbit_modes(&orbit);
+crates/mt-cli/src/cli.rs:438:        let scales = parent_scales(&repr_pcs)
+crates/mt-cli/src/cli.rs:455:    let all = all_parent_scales();
+crates/mt-cli/src/cli.rs:476:    use music_comp_mt::quintal::parent_scales;
+crates/mt-cli/src/cli.rs:509:        parent_scales: Vec<ExportParentScale>,
+crates/mt-cli/src/cli.rs:514:    struct ExportParentScale {
+crates/mt-cli/src/cli.rs:553:    let all = all_modes();
+crates/mt-cli/src/cli.rs:569:            let scales = parent_scales(&repr_pcs)
+crates/mt-cli/src/cli.rs:572:            let export_scales: Vec<ExportParentScale> = scales
+crates/mt-cli/src/cli.rs:574:                .map(|ps| ExportParentScale {
+crates/mt-cli/src/cli.rs:604:                parent_scales: export_scales,
+crates/mt-cli/src/cli.rs:843:    fn test_run_oth_modes_by_opening_interval() {
+crates/mt-cli/src/cli.rs:860:    // ─── run_oth_parent_scales ──────────────────────────────────────────
+crates/mt-cli/src/cli.rs:863:    fn test_run_oth_parent_scales_all() {
+crates/mt-cli/src/cli.rs:864:        let output = run_oth_parent_scales(None).unwrap();
+crates/mt-cli/src/cli.rs:869:    fn test_run_oth_parent_scales_by_orbit() {
+crates/mt-cli/src/cli.rs:870:        let output = run_oth_parent_scales(Some("Q777".into())).unwrap();
+crates/mt-cli/src/cli.rs:877:        let q777 = run_oth_parent_scales(Some("Q777".into())).unwrap();
+crates/mt-cli/src/cli.rs:883:        let q686 = run_oth_parent_scales(Some("Q686".into())).unwrap();
+crates/mt-cli/src/cli.rs:890:        let all = run_oth_parent_scales(None).unwrap();
+crates/mt/src/quartal/mod.rs:43:pub use modes::quartal_orbit_modes;
+crates/mt/src/quartal/modes.rs:9:use crate::quintal::modes::{orbit_modes, OrbitModes};
+crates/mt/src/quartal/modes.rs:18:pub fn quartal_orbit_modes(orbit: &QuartalOrbit) -> OrbitModes {
+crates/mt/src/quartal/modes.rs:19:    orbit_modes(&orbit.to_quintal())
+crates/mt/src/quintal/mod.rs:42:    all_modes, all_parent_scales, modes_by_opening_interval, modes_in_cluster, orbit_modes,
+crates/mt/src/quintal/mod.rs:43:    orbit_step_sequence, parent_scales, step_size_multiset, step_vocabulary_cluster,
+crates/mt/src/quintal/mod.rs:44:    verify_fiber_mode_connection, verify_multiset_uniqueness, ModeError, OrbitModes, OthMode,
+crates/mt/src/quintal/mod.rs:45:    ParentScale, ParentScaleError, StepVocabularyCluster,
+crates/mt/src/quintal/modes.rs:15:pub enum ModeError {
+crates/mt/src/quintal/modes.rs:39:impl fmt::Display for ModeError {
+crates/mt/src/quintal/modes.rs:42:            ModeError::InvalidRotation(rotation) => {
+crates/mt/src/quintal/modes.rs:45:            ModeError::FiberModeMismatch {
+crates/mt/src/quintal/modes.rs:57:            ModeError::MultisetCollision { a, b, multiset } => {
+crates/mt/src/quintal/modes.rs:64:            ModeError::InvalidStepSum { orbit, steps, sum } => {
+crates/mt/src/quintal/modes.rs:75:impl error::Error for ModeError {}
+crates/mt/src/quintal/modes.rs:114:// ─── OthMode ────────────────────────────────────────────────────────────
+crates/mt/src/quintal/modes.rs:124:pub struct OthMode {
+crates/mt/src/quintal/modes.rs:131:impl OthMode {
+crates/mt/src/quintal/modes.rs:136:    /// Returns [`ModeError::InvalidRotation`] when `rotation` is outside `0..=3`.
+crates/mt/src/quintal/modes.rs:141:    /// # use music_comp_mt::quintal::{Orbit, OthMode};
+crates/mt/src/quintal/modes.rs:142:    /// let mode = OthMode::new(Orbit::Q777, 0)?;
+crates/mt/src/quintal/modes.rs:144:    /// # Ok::<(), music_comp_mt::quintal::ModeError>(())
+crates/mt/src/quintal/modes.rs:146:    pub fn new(orbit: Orbit, rotation: u8) -> Result<Self, ModeError> {
+crates/mt/src/quintal/modes.rs:148:            return Err(ModeError::InvalidRotation(rotation));
+crates/mt/src/quintal/modes.rs:188:impl fmt::Display for OthMode {
+crates/mt/src/quintal/modes.rs:195:impl<'de> Deserialize<'de> for OthMode {
+crates/mt/src/quintal/modes.rs:301:// ─── ParentScale ────────────────────────────────────────────────────────
+crates/mt/src/quintal/modes.rs:308:/// A `ParentScale` validates that named pattern at its root; it does not by
+crates/mt/src/quintal/modes.rs:310:/// [`parent_scales`] query and nested [`OrbitModes`] records establish target
+crates/mt/src/quintal/modes.rs:313:pub struct ParentScale {
+crates/mt/src/quintal/modes.rs:321:pub enum ParentScaleError {
+crates/mt/src/quintal/modes.rs:336:impl fmt::Display for ParentScaleError {
+crates/mt/src/quintal/modes.rs:353:impl error::Error for ParentScaleError {
+crates/mt/src/quintal/modes.rs:362:impl From<QuintalError> for ParentScaleError {
+crates/mt/src/quintal/modes.rs:368:impl ParentScale {
+crates/mt/src/quintal/modes.rs:376:    /// only. [`parent_scales`] and nested [`OrbitModes`] records separately validate containment
+crates/mt/src/quintal/modes.rs:378:    /// set here, while serialized `ParentScale` records require that sorted set and the exact,
+crates/mt/src/quintal/modes.rs:383:    /// Returns [`ParentScaleError`] for an invalid root, cardinality, pitch class, duplicate,
+crates/mt/src/quintal/modes.rs:389:    /// # use music_comp_mt::{quintal::ParentScale, scale::ScaleType};
+crates/mt/src/quintal/modes.rs:390:    /// let scale = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 0, 7, 2, 4])?;
+crates/mt/src/quintal/modes.rs:392:    /// # Ok::<(), music_comp_mt::quintal::ParentScaleError>(())
+crates/mt/src/quintal/modes.rs:398:    ) -> Result<Self, ParentScaleError> {
+crates/mt/src/quintal/modes.rs:400:            return Err(ParentScaleError::RootOutOfRange(root));
+crates/mt/src/quintal/modes.rs:404:            return Err(ParentScaleError::WrongCardinality {
+crates/mt/src/quintal/modes.rs:410:            return Err(ParentScaleError::PitchClassOutOfRange(pc));
+crates/mt/src/quintal/modes.rs:414:            return Err(ParentScaleError::DuplicatePitchClasses);
+crates/mt/src/quintal/modes.rs:417:            return Err(ParentScaleError::PatternMismatch { scale_type, root });
+crates/mt/src/quintal/modes.rs:461:impl Serialize for ParentScale {
+crates/mt/src/quintal/modes.rs:488:impl<'de> Deserialize<'de> for ParentScale {
+crates/mt/src/quintal/modes.rs:520:// ─── OrbitModes ─────────────────────────────────────────────────────────
+crates/mt/src/quintal/modes.rs:527:pub struct OrbitModes {
+crates/mt/src/quintal/modes.rs:531:    modes: Vec<OthMode>,
+crates/mt/src/quintal/modes.rs:532:    parent_scales: Vec<ParentScale>,
+crates/mt/src/quintal/modes.rs:535:impl OrbitModes {
+crates/mt/src/quintal/modes.rs:556:    pub fn modes(&self) -> &[OthMode] {
+crates/mt/src/quintal/modes.rs:566:    pub fn parent_scales(&self) -> &[ParentScale] {
+crates/mt/src/quintal/modes.rs:567:        &self.parent_scales
+crates/mt/src/quintal/modes.rs:572:impl<'de> Deserialize<'de> for OrbitModes {
+crates/mt/src/quintal/modes.rs:583:            modes: Vec<OthMode>,
+crates/mt/src/quintal/modes.rs:584:            parent_scales: Vec<ParentScale>,
+crates/mt/src/quintal/modes.rs:588:        let mut canonical = orbit_modes(&wire.orbit);
+crates/mt/src/quintal/modes.rs:600:        for parent in &wire.parent_scales {
+crates/mt/src/quintal/modes.rs:612:        wire.parent_scales.sort_by(|a, b| {
+crates/mt/src/quintal/modes.rs:619:        canonical.parent_scales = wire.parent_scales;
+crates/mt/src/quintal/modes.rs:624:// ─── orbit_modes ────────────────────────────────────────────────────────
+crates/mt/src/quintal/modes.rs:631:pub fn orbit_modes(orbit: &Orbit) -> OrbitModes {
+crates/mt/src/quintal/modes.rs:647:        modes.push(OthMode::new(*orbit, rot).expect("orbit_modes only uses rotations 0..=3"));
+crates/mt/src/quintal/modes.rs:650:    OrbitModes {
+crates/mt/src/quintal/modes.rs:655:        parent_scales: Vec::new(),
+crates/mt/src/quintal/modes.rs:662:pub fn all_modes() -> Vec<OrbitModes> {
+crates/mt/src/quintal/modes.rs:663:    Orbit::all().iter().map(orbit_modes).collect()
+crates/mt/src/quintal/modes.rs:667:/// Returns owned OthMode values (OthMode is Copy).
+crates/mt/src/quintal/modes.rs:668:pub fn modes_by_opening_interval(interval: u8) -> Vec<OthMode> {
+crates/mt/src/quintal/modes.rs:671:        let om = orbit_modes(orbit);
+crates/mt/src/quintal/modes.rs:684:pub fn verify_multiset_uniqueness() -> Result<(), ModeError> {
+crates/mt/src/quintal/modes.rs:691:                return Err(ModeError::MultisetCollision {
+crates/mt/src/quintal/modes.rs:711:pub fn verify_fiber_mode_connection() -> Result<(), ModeError> {
+crates/mt/src/quintal/modes.rs:724:            let cs = chord_scale(&current).map_err(|_| ModeError::FiberModeMismatch {
+crates/mt/src/quintal/modes.rs:737:                    .ok_or(ModeError::FiberModeMismatch {
+crates/mt/src/quintal/modes.rs:748:                return Err(ModeError::FiberModeMismatch {
+crates/mt/src/quintal/modes.rs:755:            current = t1(&current).map_err(|_| ModeError::FiberModeMismatch {
+crates/mt/src/quintal/modes.rs:817:/// the normalization of caller-supplied nested parent subsets in [`OrbitModes`] serde.
+crates/mt/src/quintal/modes.rs:821:/// Returns [`ParentScaleError::InvalidTarget`] when `pcs` is not a valid distinct
+crates/mt/src/quintal/modes.rs:827:/// # use music_comp_mt::quintal::parent_scales;
+crates/mt/src/quintal/modes.rs:828:/// let parents = parent_scales(&[0, 2, 7, 9])?;
+crates/mt/src/quintal/modes.rs:830:/// # Ok::<(), music_comp_mt::quintal::ParentScaleError>(())
+crates/mt/src/quintal/modes.rs:832:pub fn parent_scales(pcs: &[u8; 4]) -> Result<Vec<ParentScale>, ParentScaleError> {
+crates/mt/src/quintal/modes.rs:843:                    ParentScale::new(*scale_type, root, scale_pcs)
+crates/mt/src/quintal/modes.rs:865:pub fn all_parent_scales() -> Vec<(Orbit, Vec<ParentScale>)> {
+crates/mt/src/quintal/modes.rs:872:                parent_scales(&repr.pcs())
+crates/mt/src/quintal/modes.rs:880:pub fn modes_in_cluster(cluster: StepVocabularyCluster) -> Vec<OrbitModes> {
+crates/mt/src/quintal/modes.rs:881:    all_modes()
+crates/mt/src/quintal/modes.rs:891:    // ─── OthMode ────────────────────────────────────────────────────────
+crates/mt/src/quintal/modes.rs:895:        let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+crates/mt/src/quintal/modes.rs:905:        let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+crates/mt/src/quintal/modes.rs:932:    // ─── ModeError display ──────────────────────────────────────────────
+crates/mt/src/quintal/modes.rs:936:        let err = ModeError::FiberModeMismatch {
+crates/mt/src/quintal/modes.rs:949:        let err = ModeError::MultisetCollision {
+crates/mt/src/quintal/modes.rs:960:        let err = ModeError::InvalidStepSum {
+crates/mt/src/quintal/modes.rs:971:        let err = ModeError::InvalidStepSum {
+crates/mt/src/quintal/modes.rs:980:    // ─── ParentScale ────────────────────────────────────────────────────
+crates/mt/src/quintal/modes.rs:984:        let ps = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 9]).unwrap();
+crates/mt/src/quintal/modes.rs:993:    // ─── OrbitModes ─────────────────────────────────────────────────────
+crates/mt/src/quintal/modes.rs:996:    fn test_orbit_modes_accessors() {
+crates/mt/src/quintal/modes.rs:997:        let om = orbit_modes(&Orbit::Q777);
+crates/mt/src/quintal/modes.rs:1007:        // parent_scales is empty by default (populated separately)
+crates/mt/src/quintal/modes.rs:1008:        assert!(om.parent_scales().is_empty());
+crates/mt/src/quintal/modes.rs:1035:            .map(|o| orbit_modes(o).distinct_count() as u32)
+crates/mt/src/quintal/modes.rs:1041:    fn test_all_modes_returns_14_orbits() {
+crates/mt/src/quintal/modes.rs:1042:        assert_eq!(all_modes().len(), 14);
+crates/mt/src/quintal/modes.rs:1046:    fn test_modes_by_opening_interval() {
+crates/mt/src/quintal/modes.rs:1047:        let m = modes_by_opening_interval(1);
+crates/mt/src/quintal/modes.rs:1055:    fn test_modes_in_cluster_even() {
+crates/mt/src/quintal/modes.rs:1056:        let even = modes_in_cluster(StepVocabularyCluster::EvenStepsOnly);
+crates/mt/src/quintal/modes.rs:1074:    fn test_parent_scales_summit() {
+crates/mt/src/quintal/modes.rs:1075:        let scales = parent_scales(&[0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/modes.rs:1084:    fn test_all_parent_scales_covers_14_orbits() {
+crates/mt/src/quintal/modes.rs:1085:        let all = all_parent_scales();
+crates/mt/tests/quartal/test_modes.rs:3:use theory::quartal::{quartal_orbit_modes, QuartalOrbit};
+crates/mt/tests/quartal/test_modes.rs:4:use theory::quintal::{orbit_modes, Orbit};
+crates/mt/tests/quartal/test_modes.rs:6:// ─── quartal_orbit_modes ────────────────────────────────────────────────
+crates/mt/tests/quartal/test_modes.rs:10:    let quintal = orbit_modes(&Orbit::Q777);
+crates/mt/tests/quartal/test_modes.rs:11:    let quartal = quartal_orbit_modes(&QuartalOrbit::Q555);
+crates/mt/tests/quartal/test_modes.rs:18:        let quintal = orbit_modes(&q_orbit.to_quintal());
+crates/mt/tests/quartal/test_modes.rs:19:        let quartal = quartal_orbit_modes(q_orbit);
+crates/mt/tests/quartal/test_modes.rs:33:        let quintal = orbit_modes(&q_orbit.to_quintal());
+crates/mt/tests/quartal/test_modes.rs:34:        let quartal = quartal_orbit_modes(q_orbit);
+crates/mt/tests/quintal/test_modes.rs:4:    all_modes, modes_by_opening_interval, modes_in_cluster, orbit_modes, orbit_step_sequence,
+crates/mt/tests/quintal/test_modes.rs:5:    parent_scales, step_size_multiset, step_vocabulary_cluster, verify_fiber_mode_connection,
+crates/mt/tests/quintal/test_modes.rs:6:    verify_multiset_uniqueness, Orbit, OthMode, ParentScale, ParentScaleError,
+crates/mt/tests/quintal/test_modes.rs:11:// ─── OthMode construction and accessors ─────────────────────────────────
+crates/mt/tests/quintal/test_modes.rs:15:    let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+crates/mt/tests/quintal/test_modes.rs:29:    let mode = OthMode::new(Orbit::Q686, 1).unwrap();
+crates/mt/tests/quintal/test_modes.rs:35:    let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+crates/mt/tests/quintal/test_modes.rs:117:// ─── orbit_modes ────────────────────────────────────────────────────────
+crates/mt/tests/quintal/test_modes.rs:120:fn test_orbit_modes_summit_has_4_modes() {
+crates/mt/tests/quintal/test_modes.rs:121:    let om = orbit_modes(&Orbit::Q777);
+crates/mt/tests/quintal/test_modes.rs:127:fn test_orbit_modes_saddle_has_2_modes() {
+crates/mt/tests/quintal/test_modes.rs:128:    let om = orbit_modes(&Orbit::Q686);
+crates/mt/tests/quintal/test_modes.rs:133:fn test_orbit_modes_narrows_has_2_modes() {
+crates/mt/tests/quintal/test_modes.rs:134:    let om = orbit_modes(&Orbit::Q676);
+crates/mt/tests/quintal/test_modes.rs:139:fn test_orbit_modes_summit_first_mode_steps() {
+crates/mt/tests/quintal/test_modes.rs:140:    let om = orbit_modes(&Orbit::Q777);
+crates/mt/tests/quintal/test_modes.rs:148:fn test_all_modes_pcs_start_with_zero() {
+crates/mt/tests/quintal/test_modes.rs:150:        let om = orbit_modes(orbit);
+crates/mt/tests/quintal/test_modes.rs:166:        let om = orbit_modes(orbit);
+crates/mt/tests/quintal/test_modes.rs:186:        let om = orbit_modes(o);
+crates/mt/tests/quintal/test_modes.rs:199:fn test_orbit_modes_forte_number_summit() {
+crates/mt/tests/quintal/test_modes.rs:200:    let om = orbit_modes(&Orbit::Q777);
+crates/mt/tests/quintal/test_modes.rs:266:fn test_cluster_matches_orbit_modes_step_cluster() {
+crates/mt/tests/quintal/test_modes.rs:269:        let om = orbit_modes(orbit);
+crates/mt/tests/quintal/test_modes.rs:273:            "step_vocabulary_cluster and orbit_modes.step_cluster() should agree for {}",
+crates/mt/tests/quintal/test_modes.rs:279:// ─── all_modes, modes_by_opening_interval, modes_in_cluster ─────────────
+crates/mt/tests/quintal/test_modes.rs:282:fn test_all_modes_returns_14_orbits() {
+crates/mt/tests/quintal/test_modes.rs:283:    assert_eq!(all_modes().len(), 14);
+crates/mt/tests/quintal/test_modes.rs:287:fn test_all_modes_52_total() {
+crates/mt/tests/quintal/test_modes.rs:288:    let total: usize = all_modes().iter().map(|om| om.modes().len()).sum();
+crates/mt/tests/quintal/test_modes.rs:293:fn test_modes_by_opening_interval_all_match() {
+crates/mt/tests/quintal/test_modes.rs:294:    let semitone_modes = modes_by_opening_interval(1);
+crates/mt/tests/quintal/test_modes.rs:305:fn test_modes_in_cluster_even_steps_only() {
+crates/mt/tests/quintal/test_modes.rs:306:    let even = modes_in_cluster(StepVocabularyCluster::EvenStepsOnly);
+crates/mt/tests/quintal/test_modes.rs:334:// ─── parent_scales ──────────────────────────────────────────────────────
+crates/mt/tests/quintal/test_modes.rs:337:fn test_parent_scales_summit_includes_pentatonic() {
+crates/mt/tests/quintal/test_modes.rs:338:    let scales = parent_scales(&[0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:350:fn test_parent_scales_saddle_includes_whole_tone() {
+crates/mt/tests/quintal/test_modes.rs:351:    let scales = parent_scales(&[0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:360:fn test_parent_scales_sorted_by_coverage_desc() {
+crates/mt/tests/quintal/test_modes.rs:361:    let scales = parent_scales(&[0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:370:// ─── OthMode display ────────────────────────────────────────────────────
+crates/mt/tests/quintal/test_modes.rs:374:    let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+crates/mt/tests/quintal/test_modes.rs:410:            let mode = OthMode::new(*orbit, rotation).unwrap();
+crates/mt/tests/quintal/test_modes.rs:422:        assert_eq!(orbit_modes(orbit).modes().len(), canonical_steps.len());
+crates/mt/tests/quintal/test_modes.rs:426:        OthMode::new(Orbit::Q686, 2).unwrap().to_string(),
+crates/mt/tests/quintal/test_modes.rs:430:        let error = OthMode::new(Orbit::Q777, rotation).unwrap_err();
+crates/mt/tests/quintal/test_modes.rs:431:        assert_eq!(error, theory::quintal::ModeError::InvalidRotation(rotation));
+crates/mt/tests/quintal/test_modes.rs:439:    assert_public_error::<ParentScaleError>();
+crates/mt/tests/quintal/test_modes.rs:455:            let scale = ParentScale::new(*kind, root, pcs).unwrap();
+crates/mt/tests/quintal/test_modes.rs:464:    let chromatic = ParentScale::new(ScaleType::Chromatic, 7, (0..12).rev().collect()).unwrap();
+crates/mt/tests/quintal/test_modes.rs:469:            ParentScale::new(ScaleType::Chromatic, root, (0..12).collect())
+crates/mt/tests/quintal/test_modes.rs:477:        ParentScale::new(ScaleType::PentatonicMajor, 12, vec![]),
+crates/mt/tests/quintal/test_modes.rs:478:        Err(ParentScaleError::RootOutOfRange(12))
+crates/mt/tests/quintal/test_modes.rs:481:        ParentScale::new(ScaleType::PentatonicMajor, 255, vec![]),
+crates/mt/tests/quintal/test_modes.rs:482:        Err(ParentScaleError::RootOutOfRange(255))
+crates/mt/tests/quintal/test_modes.rs:485:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0; 256]),
+crates/mt/tests/quintal/test_modes.rs:486:        Err(ParentScaleError::WrongCardinality {
+crates/mt/tests/quintal/test_modes.rs:492:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 255]),
+crates/mt/tests/quintal/test_modes.rs:493:        Err(ParentScaleError::PitchClassOutOfRange(255))
+crates/mt/tests/quintal/test_modes.rs:496:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 12]),
+crates/mt/tests/quintal/test_modes.rs:497:        Err(ParentScaleError::PitchClassOutOfRange(12))
+crates/mt/tests/quintal/test_modes.rs:500:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 14, 4, 7, 255]),
+crates/mt/tests/quintal/test_modes.rs:501:        Err(ParentScaleError::PitchClassOutOfRange(14))
+crates/mt/tests/quintal/test_modes.rs:504:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 0, 4, 7, 9]),
+crates/mt/tests/quintal/test_modes.rs:505:        Err(ParentScaleError::DuplicatePitchClasses)
+crates/mt/tests/quintal/test_modes.rs:508:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 1, 4, 7, 9]),
+crates/mt/tests/quintal/test_modes.rs:509:        Err(ParentScaleError::PatternMismatch {
+crates/mt/tests/quintal/test_modes.rs:515:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 255]),
+crates/mt/tests/quintal/test_modes.rs:516:        Err(ParentScaleError::WrongCardinality {
+crates/mt/tests/quintal/test_modes.rs:522:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 255, 0, 0, 0]),
+crates/mt/tests/quintal/test_modes.rs:523:        Err(ParentScaleError::PitchClassOutOfRange(255))
+crates/mt/tests/quintal/test_modes.rs:530:    let error = parent_scales(&[0, 0, 2, 7]).unwrap_err();
+crates/mt/tests/quintal/test_modes.rs:533:        ParentScaleError::InvalidTarget(theory::quintal::QuintalError::DuplicatePitchClasses)
+crates/mt/tests/quintal/test_modes.rs:542:        ParentScaleError::InvalidTarget(source) => source,
+crates/mt/tests/quintal/test_modes.rs:545:    assert_eq!(ParentScaleError::from(source), error);
+crates/mt/tests/quintal/test_modes.rs:546:    assert!(parent_scales(&[0, 1, 2, 3]).unwrap().is_empty());
+crates/mt/tests/quintal/test_modes.rs:548:        parent_scales(&[0, 1, 2, 255]),
+crates/mt/tests/quintal/test_modes.rs:549:        Err(ParentScaleError::InvalidTarget(
+crates/mt/tests/quintal/test_modes.rs:553:    let range_error = parent_scales(&[0, 1, 2, 255]).unwrap_err();
+crates/mt/tests/quintal/test_modes.rs:560:    let tie = parent_scales(&[1, 4, 7, 10]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:578:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![]),
+crates/mt/tests/quintal/test_modes.rs:579:        Err(ParentScaleError::WrongCardinality {
+crates/mt/tests/quintal/test_modes.rs:694:        let actual = parent_scales(target).unwrap();
+crates/mt/tests/quintal/test_modes.rs:704:    let counts: Vec<_> = theory::quintal::all_parent_scales()
+crates/mt/tests/quintal/test_modes.rs:715:    let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+crates/mt/tests/quintal/test_modes.rs:718:        serde_json::from_value::<OthMode>(mode_json.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:728:        assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:732:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:735:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:738:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:741:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:744:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:745:    assert!(serde_json::from_str::<OthMode>(
+crates/mt/tests/quintal/test_modes.rs:749:    assert!(serde_json::from_str::<OthMode>(
+crates/mt/tests/quintal/test_modes.rs:753:    let q686_r2 = OthMode::new(Orbit::Q686, 2).unwrap();
+crates/mt/tests/quintal/test_modes.rs:756:        serde_json::from_value::<OthMode>(q686_wire).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:760:    let parent = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:763:        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:768:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:784:            serde_json::from_value::<ParentScale>(invalid).is_err(),
+crates/mt/tests/quintal/test_modes.rs:790:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:793:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:794:    assert!(serde_json::from_str::<ParentScale>(
+crates/mt/tests/quintal/test_modes.rs:800:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:803:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:806:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:808:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0])
+crates/mt/tests/quintal/test_modes.rs:814:        ParentScale::new(ScaleType::Chromatic, 7, (0..12).collect()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:815:        ParentScale::new(ScaleType::Octatonic, 3, vec![3, 4, 6, 7, 9, 10, 0, 1]).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:816:        ParentScale::new(ScaleType::Octatonic, 3, vec![3, 5, 6, 8, 9, 11, 0, 2]).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:819:        assert_eq!(serde_json::from_value::<ParentScale>(wire).unwrap(), scale);
+crates/mt/tests/quintal/test_modes.rs:823:        let snapshot = orbit_modes(orbit);
+crates/mt/tests/quintal/test_modes.rs:826:            serde_json::from_value::<theory::quintal::OrbitModes>(wire).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:832:    let om = orbit_modes(&Orbit::Q686);
+crates/mt/tests/quintal/test_modes.rs:835:        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:840:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:844:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:847:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:850:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:853:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:854:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(
+crates/mt/tests/quintal/test_modes.rs:855:        r#"{"orbit":"Q686","orbit":"Q686","step_size_multiset":[2,2,4,4],"step_cluster":"Balanced","modes":[],"parent_scales":[]}"#
+crates/mt/tests/quintal/test_modes.rs:860:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:863:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:865:    subset["parent_scales"] = json!([
+crates/mt/tests/quintal/test_modes.rs:869:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+crates/mt/tests/quintal/test_modes.rs:870:    assert_eq!(restored.parent_scales().len(), 2);
+crates/mt/tests/quintal/test_modes.rs:871:    assert_eq!(restored.parent_scales()[0].root(), 0);
+crates/mt/tests/quintal/test_modes.rs:872:    let q777_parents = parent_scales(&[0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:873:    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:874:    subset["parent_scales"] = json!([
+crates/mt/tests/quintal/test_modes.rs:879:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+crates/mt/tests/quintal/test_modes.rs:882:            .parent_scales()
+crates/mt/tests/quintal/test_modes.rs:884:            .map(ParentScale::cardinality)
+crates/mt/tests/quintal/test_modes.rs:889:        restored.parent_scales()[0].scale_type(),
+crates/mt/tests/quintal/test_modes.rs:893:        restored.parent_scales()[1].scale_type(),
+crates/mt/tests/quintal/test_modes.rs:896:    let mut duplicate_contained = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:898:    duplicate_contained["parent_scales"] = json!([valid_parent.clone(), valid_parent]);
+crates/mt/tests/quintal/test_modes.rs:899:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(duplicate_contained).is_err());
+crates/mt/tests/quintal/test_modes.rs:901:    bad["parent_scales"] = json!([parent_json.clone()]);
+crates/mt/tests/quintal/test_modes.rs:902:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:904:    bad["parent_scales"] = json!([parent_json.clone(), parent_json]);
+crates/mt/tests/quintal/test_modes.rs:905:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:906:    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:908:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:916:    let canonical_mode = serde_json::to_value(OthMode::new(Orbit::Q777, 0).unwrap()).unwrap();
+crates/mt/tests/quintal/test_modes.rs:921:            serde_json::from_value::<OthMode>(short).is_err(),
+crates/mt/tests/quintal/test_modes.rs:928:            serde_json::from_value::<OthMode>(long).is_err(),
+crates/mt/tests/quintal/test_modes.rs:935:            ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 9]).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:939:            ParentScale::new(ScaleType::Octatonic, 0, vec![0, 1, 3, 4, 6, 7, 9, 10]).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:943:            ParentScale::new(ScaleType::Chromatic, 0, (0..12).collect()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:952:            serde_json::from_value::<ParentScale>(wire).is_err(),
+crates/mt/tests/quintal/test_modes.rs:962:fn metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection() {
+crates/mt/tests/quintal/test_modes.rs:978:        let mut outer = serde_json::to_value(orbit_modes(&left)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:979:        let other = serde_json::to_value(orbit_modes(&right)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:982:            serde_json::from_value::<theory::quintal::OrbitModes>(outer).is_err(),
+crates/mt/tests/quintal/test_modes.rs:989:    let canonical = serde_json::to_string(&orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:994:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(&duplicate).is_err());
+crates/mt/tests/quintal/test_modes.rs:996:    let legacy_composite_invalid = r#"{"orbit":"Q686","orbit":"Q686","step_size_multiset":[2,2,4,4],"step_cluster":"Balanced","modes":[],"parent_scales":[]}"#;
+crates/mt/tests/quintal/test_modes.rs:997:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(legacy_composite_invalid).is_err());
+crates/mt/tests/quintal/test_modes.rs:1006:        ParentScale::new(ScaleType::PentatonicMajor, 1, vec![1, 3, 5, 8, 10]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1009:    let mut q777 = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1010:    q777["parent_scales"] = json!([serde_json::to_value(valid_uncontained).unwrap()]);
+crates/mt/tests/quintal/test_modes.rs:1011:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(q777).is_err());
+crates/mt/tests/quintal/test_modes.rs:1013:    let summit_f = ParentScale::new(ScaleType::PentatonicMajor, 5, vec![2, 0, 9, 7, 5]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1014:    let summit_c = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1015:    let mut summit = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1016:    summit["parent_scales"] = json!([
+crates/mt/tests/quintal/test_modes.rs:1020:    let summit: theory::quintal::OrbitModes = serde_json::from_value(summit).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1023:            .parent_scales()
+crates/mt/tests/quintal/test_modes.rs:1025:            .map(ParentScale::root)
+crates/mt/tests/quintal/test_modes.rs:1030:    let saddle_root_2 = ParentScale::new(ScaleType::WholeTone, 2, vec![10, 8, 6, 4, 2, 0]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1031:    let saddle_root_0 = ParentScale::new(ScaleType::WholeTone, 0, vec![10, 8, 6, 4, 2, 0]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1032:    let mut saddle = serde_json::to_value(orbit_modes(&Orbit::Q686)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1033:    saddle["parent_scales"] = json!([
+crates/mt/tests/quintal/test_modes.rs:1037:    let saddle: theory::quintal::OrbitModes = serde_json::from_value(saddle).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1040:            .parent_scales()
+crates/mt/tests/quintal/test_modes.rs:1042:            .map(ParentScale::root)
+crates/mt/tests/quintal/test_modes.rs:1047:        saddle.parent_scales()[0].pcs(),
+crates/mt/tests/quintal/test_modes.rs:1048:        saddle.parent_scales()[1].pcs()
