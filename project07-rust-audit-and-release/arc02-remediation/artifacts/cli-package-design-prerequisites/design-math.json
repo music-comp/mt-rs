@@ -1,0 +1,61 @@
+{
+  "method": "CDC Python integer arithmetic over literal domain boundaries, not a Rust/product/MIDI execution",
+  "tempo_cases": [
+    {
+      "bpm": 0,
+      "integer_tempo": null,
+      "valid_u24_positive": false
+    },
+    {
+      "bpm": 1,
+      "integer_tempo": 60000000,
+      "valid_u24_positive": false
+    },
+    {
+      "bpm": 2,
+      "integer_tempo": 30000000,
+      "valid_u24_positive": false
+    },
+    {
+      "bpm": 3,
+      "integer_tempo": 20000000,
+      "valid_u24_positive": false
+    },
+    {
+      "bpm": 4,
+      "integer_tempo": 15000000,
+      "valid_u24_positive": true
+    },
+    {
+      "bpm": 120,
+      "integer_tempo": 500000,
+      "valid_u24_positive": true
+    },
+    {
+      "bpm": 60000000,
+      "integer_tempo": 1,
+      "valid_u24_positive": true
+    },
+    {
+      "bpm": 60000001,
+      "integer_tempo": 0,
+      "valid_u24_positive": false
+    },
+    {
+      "bpm": 4294967295,
+      "integer_tempo": 0,
+      "valid_u24_positive": false
+    }
+  ],
+  "midi_pitch_limits": [
+    0,
+    127
+  ],
+  "delta_max": 268435455,
+  "tpq": 480,
+  "duration_ticks": {
+    "whole": 1920,
+    "half": 960,
+    "quarter": 480
+  }
+}

@@ -1,0 +1,43 @@
+.github/workflows/ci.yml:5:    branches: [main]
+.github/workflows/ci.yml:7:    branches: [main]
+.github/workflows/ci.yml:67:        run: cargo test --workspace ${{ matrix.features }}
+.github/workflows/ci.yml:90:        run: make coverage-check
+.github/workflows/ci.yml:93:        run: cargo llvm-cov --workspace --all-features --lcov --output-path lcov.info
+.gitignore:13:Cargo.lock
+LICENSE:8:to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+Makefile:54:	@echo "  $(YELLOW)make coverage-check$(RESET)   - Verify coverage meets 90% threshold"
+Makefile:69:	@echo "  $(YELLOW)make publish-dry-run$(RESET)  - Verify crates are ready to publish"
+Makefile:110:	@echo "  Clippy:         $$(cargo clippy --version 2>/dev/null || echo 'not found')"
+Makefile:129:	@cargo clippy --version >/dev/null 2>&1 && echo "$(GREEN)✓ clippy found$(RESET)" || echo "$(RED)✗ clippy not found (install: rustup component add clippy)$(RESET)"
+Makefile:130:	@cargo llvm-cov --version >/dev/null 2>&1 && echo "$(GREEN)✓ llvm-cov found$(RESET)" || echo "$(RED)✗ llvm-cov not found (install: cargo install cargo-llvm-cov)$(RESET)"
+Makefile:199:	@cargo test --all-features --workspace
+Makefile:209:	@cargo clippy --workspace --all-targets -- -D warnings
+Makefile:212:	@cargo clippy --workspace --all-targets --all-features -- -D warnings
+Makefile:226:	@cargo llvm-cov --workspace --all-features
+Makefile:234:	@cargo llvm-cov --html --workspace --all-features
+Makefile:238:.PHONY: coverage-check
+Makefile:239:coverage-check:
+Makefile:241:	@COVERAGE=$$(cargo llvm-cov --workspace --all-features --summary-only 2>&1 | grep 'TOTAL' | awk '{print $$4}' | tr -d '%'); \
+Makefile:287:		echo "$(YELLOW)→ Run 'make deps' to update and commit the updated Cargo.lock$(RESET)"; \
+Makefile:305:	@RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
+Makefile:374:		output=$$(cargo publish -p $$crate 2>&1); \
+Makefile:389:			echo "  $(YELLOW)→$(RESET) Or wait and run: cd crates/$$crate && cargo publish"; \
+Makefile:401:.PHONY: publish-dry-run
+Makefile:402:publish-dry-run:
+Makefile:419:		if cargo package -p $$crate --allow-dirty --list > /dev/null 2>&1; then \
+Makefile:423:			cargo package -p $$crate --allow-dirty --list; \
+Makefile:442:	@cargo publish -p $(CRATE)
+README.md:7:[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+README.md:161:music-comp-mt = { version = "0.6", features = ["serde", "midi"] }
+crates/mt-cli/Cargo.toml:4:license = "MIT"
+crates/mt-cli/Cargo.toml:5:version = "0.6.0"
+crates/mt-cli/Cargo.toml:13:rust-version = "1.80"
+crates/mt-cli/Cargo.toml:21:music-comp-mt = { version = "0.6", path = "../mt", features = ["serde"] }
+crates/mt-cli/Cargo.toml:22:clap = { version = "4", features = ["derive"] }
+crates/mt-cli/Cargo.toml:23:serde = { version = "1", features = ["derive"] }
+crates/mt-cli/Cargo.toml:24:serde_json = "1"
+crates/mt/Cargo.toml:4:license = "MIT"
+crates/mt/Cargo.toml:5:version = "0.6.1"
+crates/mt/Cargo.toml:13:rust-version = "1.91"
+crates/mt/Cargo.toml:27:serde = { version = "1", features = ["derive"], optional = true }
+crates/mt/Cargo.toml:31:serde_json = "1"
