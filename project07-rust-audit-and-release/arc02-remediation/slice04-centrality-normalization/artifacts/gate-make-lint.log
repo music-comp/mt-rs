@@ -1,0 +1,95 @@
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quartal/test_centrality.rs:31:
+         .into_iter()
+         .map(|(chord, _)| chord)
+         .collect();
+-    let quintal_pcs: std::collections::BTreeSet<PcChord> = quintal_saddle_chords(&space).into_iter().collect();
++    let quintal_pcs: std::collections::BTreeSet<PcChord> =
++        quintal_saddle_chords(&space).into_iter().collect();
+     assert_eq!(quartal_pcs.len(), 6);
+     assert_eq!(quintal_pcs.len(), 6);
+     assert_eq!(quartal_pcs, quintal_pcs);
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quartal/test_centrality.rs:78:
+     assert_eq!(ranked.len(), expected.len());
+     for (actual, (orbit, value)) in ranked.iter().zip(expected) {
+         assert_eq!(actual.0, orbit);
+-        assert!((actual.1 - value).abs() < 1e-12, "{orbit:?}: {} != {value}", actual.1);
++        assert!(
++            (actual.1 - value).abs() < 1e-12,
++            "{orbit:?}: {} != {value}",
++            actual.1
++        );
+     }
+ }
+ 
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:1:
+ extern crate music_comp_mt as theory;
+ 
++use std::collections::BTreeSet;
++use theory::quintal::all_distances_from;
+ use theory::quintal::{
+     betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, Orbit, PcChord,
+ };
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:6:
+-use theory::quintal::all_distances_from;
+-use std::collections::BTreeSet;
+ 
+ fn centrality_oracle() -> serde_json::Value {
+     serde_json::from_str(include_str!("centrality_expected.json"))
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:174:
+         let pcs: [u8; 4] = serde_json::from_value(row["pcs"].clone())
+             .expect("each expected key has exactly four pitch classes");
+         assert!(pcs.iter().all(|pc| *pc < 12), "out-of-range key {pcs:?}");
+-        assert!(pcs.windows(2).all(|pair| pair[0] < pair[1]), "noncanonical key {pcs:?}");
+-        assert!(previous.is_none_or(|prior| prior < pcs), "fixture keys are not strictly sorted at {pcs:?}");
++        assert!(
++            pcs.windows(2).all(|pair| pair[0] < pair[1]),
++            "noncanonical key {pcs:?}"
++        );
++        assert!(
++            previous.is_none_or(|prior| prior < pcs),
++            "fixture keys are not strictly sorted at {pcs:?}"
++        );
+         previous = Some(pcs);
+         let chord = PcChord::new(pcs).expect("fixture key is a legal chord");
+         assert!(expected_keys.insert(chord), "duplicate fixture key {pcs:?}");
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:182:
+-        let expected = row["normalized_float"].as_f64().expect("numeric expected score");
++        let expected = row["normalized_float"]
++            .as_f64()
++            .expect("numeric expected score");
+         assert!(expected.is_finite() && (0.0..=1.0).contains(&expected));
+-        let value = *actual.get(&chord).expect("oracle key exists in production result");
+-        assert!(value.is_finite(), "non-finite centrality for {pcs:?}: {value}");
+-        assert!((value - expected).abs() < 1e-12, "centrality mismatch for {pcs:?}: actual {value:.17}, expected {expected:.17}");
++        let value = *actual
++            .get(&chord)
++            .expect("oracle key exists in production result");
++        assert!(
++            value.is_finite(),
++            "non-finite centrality for {pcs:?}: {value}"
++        );
++        assert!(
++            (value - expected).abs() < 1e-12,
++            "centrality mismatch for {pcs:?}: actual {value:.17}, expected {expected:.17}"
++        );
+     }
+     let actual_keys: BTreeSet<_> = actual.keys().copied().collect();
+     assert_eq!(actual_keys, expected_keys);
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:219:
+     let saddle: BTreeSet<_> = saddle_chords(&space).into_iter().collect();
+     let centrality = betweenness_centrality(&space);
+     let expected: BTreeSet<_> = [
+-        [0, 2, 6, 8], [0, 4, 6, 10], [1, 3, 7, 9],
+-        [1, 5, 7, 11], [2, 4, 8, 10], [3, 5, 9, 11],
++        [0, 2, 6, 8],
++        [0, 4, 6, 10],
++        [1, 3, 7, 9],
++        [1, 5, 7, 11],
++        [2, 4, 8, 10],
++        [3, 5, 9, 11],
+     ]
+     .into_iter()
+     .map(|pcs| PcChord::new(pcs).unwrap())
+make: *** [lint] Error 1

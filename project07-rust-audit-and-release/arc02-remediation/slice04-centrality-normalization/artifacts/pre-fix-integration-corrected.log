@@ -1,0 +1,49 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/tests.rs (target/debug/deps/tests-e7084e7db06f9f28)
+
+running 20 tests
+test quintal::test_centrality::test_centrality_nonnegative ... ok
+test quintal::test_centrality::test_centrality_all_228 ... ok
+test quartal::test_centrality::test_quartal_orbits_by_betweenness_top_is_saddle ... ok
+test quartal::test_centrality::test_quartal_saddle_chords_count_and_is ... ok
+test quintal::test_centrality::test_saddle_includes_known ... ok
+test quintal::test_centrality::test_saddle_count ... ok
+
+thread 'quintal::test_centrality::centrality_all_scores_match_independent_oracle' (374144317) panicked at crates/mt/tests/quintal/test_centrality.rs:186:9:
+centrality mismatch for [0, 1, 4, 6]: actual 0.01008180443187264, expected 0.00504090221593632
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test quintal::test_centrality::centrality_all_scores_match_independent_oracle ... FAILED
+test quartal::test_centrality::test_quartal_orbits_by_betweenness_count ... ok
+test quintal::test_centrality::test_orbit_invariant_centrality ... ok
+test quintal::test_centrality::test_centrality_bounded ... ok
+test quartal::test_centrality::test_quartal_orbits_by_betweenness_no_duplicates ... ok
+test quintal::test_centrality::test_saddle_are_q686 ... ok
+test quintal::test_centrality::test_saddle_have_max_centrality ... ok
+test quartal::test_centrality::test_quartal_saddle_chords_match_quintal ... ok
+test quartal::test_centrality::test_quartal_orbits_by_betweenness_descending ... ok
+
+thread 'quintal::test_centrality::saddle_membership_is_exact_and_order_independent' (374144319) panicked at crates/mt/tests/quintal/test_centrality.rs:231:9:
+assertion failed: (betweenness_centrality(&space)[chord] - 0.045638334234672145).abs() < 1e-12
+test quintal::test_centrality::saddle_membership_is_exact_and_order_independent ... FAILED
+
+thread 'quintal::test_centrality::test_saddle_centrality_approx' (374144327) panicked at crates/mt/tests/quintal/test_centrality.rs:41:9:
+Saddle chord PcChord { pcs: [0, 4, 6, 10] } centrality 0.09127666846934437 not near the normalized oracle
+test quintal::test_centrality::test_saddle_centrality_approx ... FAILED
+test quintal::test_centrality::test_crossroads_chords_alias_matches_saddle_chords ... ok
+
+thread 'quintal::test_centrality::centrality_unordered_pair_distance_identity' (374144318) panicked at crates/mt/tests/quintal/test_centrality.rs:212:5:
+assertion failed: (sum - interior_positions as f64 / 25_651.0).abs() < 1e-10
+test quintal::test_centrality::centrality_unordered_pair_distance_identity ... FAILED
+test quintal::test_centrality::test_orbit_invariant_all_orbits ... ok
+
+failures:
+
+failures:
+    quintal::test_centrality::centrality_all_scores_match_independent_oracle
+    quintal::test_centrality::centrality_unordered_pair_distance_identity
+    quintal::test_centrality::saddle_membership_is_exact_and_order_independent
+    quintal::test_centrality::test_saddle_centrality_approx
+
+test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 664 filtered out; finished in 0.26s
+
+error: test failed, to rerun pass `-p music-comp-mt --test tests`
