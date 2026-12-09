@@ -1,0 +1,39 @@
+{
+  "utc": "2026-12-09T10:00:28.693615+00:00",
+  "source_tree": "bdefc7b141455706a162f41d144f96b88286b101d1a86a564d7fd0c88b5efe16",
+  "production_scope": {
+    "crates/mt/src/quintal/centrality.rs": "Only final normalizer executable expression changed; new owning unit module separately inspected. Complete bodies inspected; line-comment stripping is unambiguous in these owners.",
+    "crates/mt/src/quartal/centrality.rs": "All executable lines unchanged after removal of inspected line/rustdoc comments; complete owner/diff inspected.",
+    "crates/mt/src/quintal/distance.rs": "All executable lines unchanged after removal of inspected line/rustdoc comments; complete owner/diff inspected."
+  },
+  "fixture": {
+    "bytes": 15178,
+    "sha256": "d8e57174272719a0a87c1641c2b251ba7a4a05dcb37a4e3aa02bf36e019a9b7c",
+    "full228_stored_values_exact_original_oracle": true,
+    "complete_canonical_key_order_and_uniqueness": true
+  },
+  "queries": {
+    "argv": [
+      "git",
+      "grep",
+      "-n",
+      "-i",
+      "-E",
+      "betweenness|saddle_chords|crossroads_chords|0\\.139|0\\.091276|0\\.045638",
+      "--"
+    ],
+    "tracked": 126,
+    "tracked_paths": 13,
+    "fixture": 6,
+    "combined": 132,
+    "combined_paths": 14,
+    "doer_log_byte_exact": true,
+    "distance": "separate supplemental docs-only owner; zero centrality-query hits",
+    "reviewer_metadata_correction": "Corrected stored argv escaping after byte-exact replay; actual 126-line query output unchanged. This only corrects reviewer metadata, not a doer observation."
+  },
+  "all165_doer_and_root_record_hashes_bytes_equal": true,
+  "all_nine_original_first_five_fields_and_both_issued_prompts_exact": true,
+  "phase0_85line_checked_receipt_preserved_exact_before_phase1_ack": true,
+  "premature_self_review_preserved_exact_and_current_append_only_correction": true,
+  "limits": "Source/data/query/record inspections, not native results or final acceptance; code proof only these complete inspected comment/string contexts."
+}
