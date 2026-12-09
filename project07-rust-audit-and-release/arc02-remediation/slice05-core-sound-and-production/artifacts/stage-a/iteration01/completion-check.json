@@ -1,0 +1,120 @@
+{
+  "recorded_utc": "2026-12-09T13:08:51.571350+00:00",
+  "reviewer": "CDC /root/cdc, OpenAI GPT6.1 Sol High",
+  "scope": "Read-only correction01 completion/receipt/preservation checkpoint before Root fresh-B handoff decision; no final source/row acceptance",
+  "assignment": "cc-prompt-iteration01.md issued7d4c527; build-only Root transferc13b7c6; same CC-A actor",
+  "actual_handoff": {
+    "path": "validation-handoff.md",
+    "lines": 38,
+    "sha256": "15a47f2d868dc6ba1d2ec2d8e22997a8ba58e0ae7e46fb27e609c9f73acb1f23",
+    "review_extent": "Complete actual38-line return, all3 complete receipts and all6 original raw streams inspected"
+  },
+  "validated_receipts": [
+    {
+      "receipt": "01-workspace-check.receipt.json",
+      "sha256": "c999a5d5cc7769a375665ec7327b0585df9124816144bea3c15f90bd483e51d2",
+      "argv": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "start_utc": "2026-12-09T13:00:23.684627+00:00",
+      "end_utc": "2026-12-09T13:00:23.741771+00:00",
+      "exit": 0,
+      "population": {
+        "kind": "workspaceCHECK",
+        "manifest_members": [
+          "crates/mt",
+          "crates/mt-cli"
+        ],
+        "cached_output_limit": "Only Finished dev-profile observed, no per-package fresh compile lines; exact workspace argv plus actual two-member manifests establish selected scope."
+      },
+      "stream_hashes_checked": true
+    },
+    {
+      "receipt": "02-library-all-features.receipt.json",
+      "sha256": "d2ec289571b46e569b9f697af25a49a3fc0ec048912b6b1276d9985a45f931b0",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--lib",
+        "--all-features",
+        "--locked"
+      ],
+      "start_utc": "2026-12-09T13:00:55.990368+00:00",
+      "end_utc": "2026-12-09T13:00:56.544293+00:00",
+      "exit": 0,
+      "population": {
+        "passed": 89,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 0,
+        "observed_names": 89
+      },
+      "stream_hashes_checked": true
+    },
+    {
+      "receipt": "03-core-sound-contract.receipt.json",
+      "sha256": "1d5363bbe36ff74891549601face2d6b489f30ac8e82d7927d5d072b8fa5423b",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--lib",
+        "--all-features",
+        "--locked",
+        "core_sound_contract",
+        "--",
+        "--nocapture"
+      ],
+      "start_utc": "2026-12-09T13:01:13.106732+00:00",
+      "end_utc": "2026-12-09T13:01:13.156906+00:00",
+      "exit": 0,
+      "population": {
+        "passed": 12,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered": 77,
+        "observed_names": 12
+      },
+      "stream_hashes_checked": true
+    }
+  ],
+  "chronology": "Reviewed actual new Make-reading intake and its earlier checkpoint; Root authorized later build-only transfer and doer attests actual explicit transfer before new commands. Receipts start13:00:23UTC after the12:58:54UTC authorization record; record creation is not asserted as exact dispatch time. The personal original Make-before-Cargo miss and unsaved original raw outputs/timestamps remain preserved. New read/runs apply only to their own correction identity.",
+  "source_preservation": {
+    "HEAD": "2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4",
+    "tree": "832b4169bee64f62e33097bf31ffc87b24723630ea52fe656df8b2785a8244f9",
+    "all165_current_keyed_paths_byte_counts_and_hashes_match": true,
+    "exact19_changed_paths_match": true,
+    "index_empty": true,
+    "lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+    "protected_records_unchanged": true
+  },
+  "patch_representation": {
+    "Root_abbreviated_patch_bytes": 82317,
+    "Root_patch_sha256": "d0d603f37abb5274540a54336e1e5352ceda2008ca92b475e6b8a972c14ad53b",
+    "live_and_doer_full_index_patch_bytes": 83571,
+    "live_and_doer_full_index_sha256": "2f8421c58a61e2c6a3540df70b04faf32e0c195df1a61d1e2494367b21616875",
+    "header_count": 19,
+    "Root_ID_width": 7,
+    "full_ID_width": 40,
+    "normalizing_only_index_header_ID_widths_yields_exact_Root_patch": true,
+    "initial_failure_preserved": "Doer handoff final section records the initial post-run Python comparison failing when it compared these two unequal representation hashes directly, after165 tuples/HEAD/lock/paths/index already matched. That failed exploratory check is an attributed historical observation, not rewritten as a clean first check or reconstructed raw error. CDC independently reproduces the exact complete normalized-byte equivalence now without source edits or native validator reruns."
+  },
+  "verdict": "Corrected A native-validation evidence is complete enough for Root to decide a separate fresh-B initial-stage handoff on exact UNACCEPTED snapshot832b4169. Three fresh commanded native observations/actual populations and unchanged source reconcile; no identified correction-phase blocker. This check neither issues B nor transfers ownership or accepts production/source/any original row.",
+  "limits": "The3 results remain CC-A doer-attested runtime observations with independently checked receipt/raw-data/source correspondence; CDC did not rerun Cargo here. Root independent3 readiness checks atd974d24 retain their own actor/source/date/qualified proof and do not prove the doer original personal chronology or replace future final gates. No complete source/API/semantic review yet; all9 rows, fresh-B migration/fullnative/public/coverage and full CDC review/higher acceptance remain outstanding.",
+  "stop": "All reviewer processes stopped; no Cargo/source/formatter/target/Git/parent/old-record/first-five edits. Only this new completion-check record and bounded current leaf administrative state may change; all source/build ownership is Root.",
+  "leaf_administration": {
+    "path": "slice-plan.md",
+    "sha256": "13e7882c046b0c17b454e337f6bd86bfe79f533c69844d8052236da696dcae34",
+    "change": "Current status/correction assignment history plus datedv1.2 returned-readiness record only; no first-five/ledger/parent/source edit.",
+    "nine_original_first_five_exact_and_all_status_open": true
+  }
+}

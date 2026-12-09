@@ -1,0 +1,38 @@
+# CC-A iteration01 validation handoff — unaccepted overlay
+
+## Identity, scope, and result
+
+This is the fresh validation attempt required by `cc-prompt-iteration01.md`, issued at planning commit `7d4c527a1a0da56167fc8146d50738efed12ce0d` (prompt SHA-256 `3fd8e0c5befaadcbddd4ed89d64590fd87cd5ad56cf59e9ef9eeb2e2982218ca`). The required SOURCE Makefile extents were read in iteration01 phase0, before these commands. Root’s separate build-only transfer is recorded in `artifacts/stage-a/root-iteration01-build-transfer.json`; it authorized only the three commands below and the absolute target.
+
+All three validators exited 0 on their first fresh iteration01 invocation. This is doer-attested validation of the existing overlay. It does not accept source, close any ledger row, or complete S08. No source implementation, tests, examples, docs, lock, index, or Git state was changed by this iteration.
+
+## Exact source and lock after validation
+
+The frozen product remains an **unaccepted** 19-path overlay on HEAD `2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4`, branch `release/0.7.x`, with Cargo.lock SHA-256 `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`. Root’s authoritative tree is `832b4169bee64f62e33097bf31ffc87b24723630ea52fe656df8b2785a8244f9` across 165 tracked inputs.
+
+Before and after the three commands, I recomputed all 165 current path/byte-count/SHA-256 tuples against `artifacts/stage-a/root-pin/root-candidate-iteration-1.json`: 0 missing, 0 mismatched; the pin path population equals `git ls-files`. Afterward HEAD, branch and lock still matched; exactly the pinned 19 changed paths remained, with zero staged paths. Root’s abbreviated-index patch is 82,317 bytes, SHA-256 `d0d603f37abb5274540a54336e1e5352ceda2008ca92b475e6b8a972c14ad53b`. My live full-index patch is 83,571 bytes, SHA-256 `2f8421c58a61e2c6a3540df70b04faf32e0c195df1a61d1e2494367b21616875`. As specified by the prompt and independently checked here, normalizing only the 19 `index` header object-ID display widths makes the complete patch bytes identical; each of the 19 headers uses 7-character IDs in Root’s patch and 40-character IDs in the full-index diff. This representation difference is not product drift.
+
+## Fresh command receipts and raw logs
+
+Each subprocess ran with CWD `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x` and `CARGO_TARGET_DIR=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target`. Original stdout and stderr were written separately without a shell pipeline; UTC times bracket the actual child process and exit status is its actual return code.
+
+| Validator | Actual result | Durable receipt and raw logs |
+| --- | --- | --- |
+| `cargo check --workspace --all-features --locked` | Exit 0; start `2026-12-09T13:00:23.684627+00:00`, end `2026-12-09T13:00:23.741771+00:00`. `cargo` reused target artifacts; stderr contained only `Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s`, stdout was empty. No test population applies. The exact argv selects `--workspace --all-features`; the pinned `Cargo.toml` lists workspace members `crates/mt` (`music-comp-mt`) and `crates/mt-cli` (`music-comp-mt-cli`). The receipt records this manifest-derived package scope and the cached-output limit rather than inventing per-package compile lines. | `01-workspace-check.receipt.json` SHA-256 `c999a5d5cc7769a375665ec7327b0585df9124816144bea3c15f90bd483e51d2`; stdout SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`; stderr SHA-256 `a13905646e2aed93ec6ea9ed6ac91490a4e01f91af0215c3965279a910612149`. |
+| `cargo test -p music-comp-mt --lib --all-features --locked` | Exit 0; start `2026-12-09T13:00:55.990368+00:00`, end `2026-12-09T13:00:56.544293+00:00`. Actual result: 89 passed, 0 failed, 0 ignored, 0 measured, 0 filtered. The receipt has all 89 observed test-name lines. | `02-library-all-features.receipt.json` SHA-256 `d2ec289571b46e569b9f697af25a49a3fc0ec048912b6b1276d9985a45f931b0`; stdout SHA-256 `aaf18a421b704c739592e9be9893258b1e0703696dbe44c868d3295aad9ace32`; stderr SHA-256 `b81ee1b801d8868caa3da6217e252b8a2fda19b9b0df798d900a93adeb0e53fa`. |
+| `cargo test -p music-comp-mt --lib --all-features --locked core_sound_contract -- --nocapture` | Exit 0; start `2026-12-09T13:01:13.106732+00:00`, end `2026-12-09T13:01:13.156906+00:00`. Actual result: 12 passed, 0 failed, 0 ignored, 0 measured, 77 filtered. All 12 selected names are in the receipt; they cover counterpoint wide-difference reduction; interval sound/zero/bounds and raw extremes; Note coordinate/spelling, text extremes, writer ordering/error sources; Chord spelling/inversion/PC order and wire; Scale mode/views/atomic mutation and wire; and PitchClassSet arithmetic/wire. | `03-core-sound-contract.receipt.json` SHA-256 `1d5363bbe36ff74891549601face2d6b489f30ac8e82d7927d5d072b8fa5423b`; stdout SHA-256 `fd2c45c35793bcd2e7ac4f3edee899d55f6aa4e9b449738d1dfa0af4a4bf7ec7`; stderr SHA-256 `b81ee1b801d8868caa3da6217e252b8a2fda19b9b0df798d900a93adeb0e53fa`. |
+
+For every listed stdout/stderr file, the saved bytes, byte count, and SHA-256 were rechecked against that command’s JSON receipt. No Cargo validator failed or was retried. The original pre-iteration failures remain only the earlier doer-attributed summary in `production-handoff.md`; no missing historical raw output, UTC or exit receipt has been reconstructed. Root’s independent prior command receipts retain Root attribution and are not substituted for these runs.
+
+## Supporting artifact inventory and limits
+
+The iteration01 directory contains the CC-authored `cc-intake.md`, three `*.receipt.json` files, six `*.stdout.log` / `*.stderr.log` raw streams, this `validation-handoff.md`, and CDC-authored `intake-check.json` (SHA-256 `3e40ec428f867bcec39d9cd050a316251f33a907e20d99d778efb3b4a1c5dd42`). The CDC checkpoint is independently attributed; I did not edit it. No binary was copied into the planning artifacts. The original initial/corrective prompts, intake/checkpoint, 53-line production handoff, 22-line evidence account, and earlier source overlay records remain byte-identical.
+
+The original Make-before-own-commands miss and old raw-log/timestamp absence remain explicit. The iteration01 Make read is correctly before these new validators; it does not rewrite old chronology. No Rust/rustc version command, Make command, formatter, isolated feature/release test, integration test, README consumer, lint/docs/coverage gate, install, dependency change, or other validator was run. All nine rows remain open. Fresh stage B, CDC reproduction, final public/native/coverage evidence, and Root’s source acceptance remain pending.
+
+All child processes have ended. I return exclusive ownership of the transferred target/build directory to Root now; Root retains all source, Git/index and external ownership.
+
+
+## Post-run identity-check observation
+
+After the three validators, an initial Python identity-check attempt returned nonzero because it compared the full-index live diff SHA (`2f8421…16875`) directly with Root’s abbreviated-index patch SHA (`d0d603…ad53b`). The check had already found 0 missing/changed tuples across all 165 inputs, the matching HEAD/branch/lock, the exact 19 changed paths and zero staged paths. Following the prompt’s specified distinction, I then normalized only the 19 `index` header ID widths: the two full patch bodies matched byte-for-byte after that normalization. This confirms the known display-width difference; it was not source drift and caused no source edit or validator retry. The precise hashes and byte counts are above.

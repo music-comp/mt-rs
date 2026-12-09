@@ -1,0 +1,48 @@
+{
+  "iteration": "cc-prompt-iteration01.md",
+  "validator": "workspace all-features check",
+  "argv": [
+    "cargo",
+    "check",
+    "--workspace",
+    "--all-features",
+    "--locked"
+  ],
+  "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+  "start_utc": "2026-12-09T13:00:23.684627+00:00",
+  "end_utc": "2026-12-09T13:00:23.741771+00:00",
+  "process_exit": 0,
+  "population": {
+    "kind": "workspace check",
+    "checking_or_compiling_lines": [],
+    "finished_lines": [
+      "Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.02s"
+    ],
+    "required_owner_evidence": "actual output must show the music-comp-mt library and CLI package; inspect below",
+    "workspace_members_from_root_manifest": [
+      "crates/mt",
+      "crates/mt-cli"
+    ],
+    "workspace_package_names": {
+      "crates/mt": "music-comp-mt",
+      "crates/mt-cli": "music-comp-mt-cli"
+    },
+    "manifest_sources": [
+      "Cargo.toml [workspace].members",
+      "crates/mt/Cargo.toml [package].name",
+      "crates/mt-cli/Cargo.toml [package].name"
+    ],
+    "output_observation": "Cargo reused transferred target artifacts; raw output had no Checking/Compiling lines and contained only one Finished dev-profile line. The exact argv selected --workspace --all-features; the pinned root manifest has the listed library and CLI members."
+  },
+  "stdout_log": {
+    "path": "01-workspace-check.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_log": {
+    "path": "01-workspace-check.stderr.log",
+    "bytes": 72,
+    "sha256": "a13905646e2aed93ec6ea9ed6ac91490a4e01f91af0215c3965279a910612149"
+  }
+}
