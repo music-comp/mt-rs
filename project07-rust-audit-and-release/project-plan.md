@@ -80,3 +80,5 @@ The diagnosis output home is the owning slice's artifacts, overriding code-audit
 - 2026-12-08 v1.3 — First Arc02stack-contract increment independently accepted after one refinement; exact frozen source candidate/tree3907de60...awaits root commit. P02/P03/P08remain open for complete checked operations/storage/metadata and later repairs. Root-owned prior P01/P02ledger misassignment corrected by exact criterion identity; diagnosis alone does not accept remediation.
 
 - 2026-12-08 v1.4 — Root committed/pushed bounded OTHslice01 as c5b8af857c3bfff3639cb44eff716b249dd5ce48; clean source all164-file tree matches accepted candidate. Next checked-operations design revalidates this predecessor. Projectrow readback confirms only P01done; P02–P08open.
+
+- 2026-12-08 v1.4 — Detailed checkedOTHslice02 prepared from acceptedc5b8af, not issued; root-approved dated High015joins existing core delivery and current inventory15(12High/3Medium), preserving original14finding diagnosis. P02/P08andrelease remain open.

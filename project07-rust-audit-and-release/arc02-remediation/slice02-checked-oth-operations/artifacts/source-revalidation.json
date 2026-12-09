@@ -1,0 +1,285 @@
+{
+  "author": "CDC GPT6.1 Sol High",
+  "source_head": "c5b8af857c3bfff3639cb44eff716b249dd5ce48",
+  "status_before": "",
+  "query": [
+    "rg",
+    "-n",
+    "\\.(pcs|pitches|steps)\\b|\\b(PcChord|VoicedChord|QuartalVoicedChord|ChordScale)\\s*\\{|\\b(chord_scale|t1|t_minus1|inversion_cycle|inversions_in_base|inversion_l1_distances|t1_reversal_equivalence|t_quartal|t_quartal_reverse|quartal_inversion_cycle|quartal_l1_distances|t_quartal_reversal_equivalence)\\(",
+    "crates",
+    "README.md"
+  ],
+  "query_exit": 0,
+  "hit_count": 402,
+  "hit_paths": [
+    {
+      "path": "README.md",
+      "sha256": "f6e3279e6e53a3b13ddc424d25bf0a442db5b7adfb1520adbd551520e63e6f57",
+      "lines": 506
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "sha256": "4d57425c9bbbe5fa3559a204e65494c7cee7b0d2dadacf819b9dbc0559f310ce",
+      "lines": 1130
+    },
+    {
+      "path": "crates/mt/examples/distance_matrix.rs",
+      "sha256": "99d49f089c80296939a80af525f41c1476d08fecbfee30214eff71608aaf163d",
+      "lines": 69
+    },
+    {
+      "path": "crates/mt/examples/farthest.rs",
+      "sha256": "0a8521dce536eaf8fed5ac30dc9ab9424b37d6c537b702813c6fad1a7c4eb62d",
+      "lines": 47
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "sha256": "2d452354665f2d5d507af16cd4e0156b5eda60aa27c8dfb65bfde593ae2e996b",
+      "lines": 426
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "sha256": "793aeafe21debe2259e55ccd9b94909f0d3d9ff4f8a5014035712aba8321fc21",
+      "lines": 429
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "sha256": "dbf56ed0eb67a0ea2cf06cb19ed66931087ef492e609d7c32996aaf1c8890f53",
+      "lines": 393
+    },
+    {
+      "path": "crates/mt/examples/oth_ridge_verify.rs",
+      "sha256": "1cc4026bc91246f5f7947b59d05ae7f1ffbca30f33d79271eb96c9a5ff757690",
+      "lines": 579
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "sha256": "10bc30576a7e050040fe0ce915dcc00d462ecd642985896eca7f8312069dbb51",
+      "lines": 211
+    },
+    {
+      "path": "crates/mt/src/harmonize/functional.rs",
+      "sha256": "316a1b0a69ba6055f1adf7d3691b3e0b356c6bdba13f247f3f059974e70caeb3",
+      "lines": 304
+    },
+    {
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "sha256": "282d98849929386bf1c003035e87318d972aeab2b8c891d78f5666fb74af42f5",
+      "lines": 339
+    },
+    {
+      "path": "crates/mt/src/quartal/constructors.rs",
+      "sha256": "73f3ae4218ebe9e0403ca0563056e03f811b0bee1642af5cc9013d35df5fd8c3",
+      "lines": 186
+    },
+    {
+      "path": "crates/mt/src/quartal/duality.rs",
+      "sha256": "e5113bc136ec5c68f8b3f0ee9c26269c7399bab33e0cbfe9f2cc1a11546fa096",
+      "lines": 36
+    },
+    {
+      "path": "crates/mt/src/quartal/types.rs",
+      "sha256": "34f742c0b0fada8f3747ce47e0c11ca80e6dc1ad47eb45107d2c2ed2af24d4c7",
+      "lines": 92
+    },
+    {
+      "path": "crates/mt/src/quartal/verification.rs",
+      "sha256": "fcc382d92f207e8a3a6ff77a06defdc2e1752d53c6d58d54fdf0803481a6c97f",
+      "lines": 132
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "sha256": "b31e69fe0b9ef14f0671447a662e015e50cbd6607c593aaed46a9115c61fb744",
+      "lines": 72
+    },
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "sha256": "fa623744e197754366c10ef26a6fd1ffec6a7da26c8e7d85722945093c5f8694",
+      "lines": 183
+    },
+    {
+      "path": "crates/mt/src/quintal/constructors.rs",
+      "sha256": "5a255f340a7c17579e0fa8170e82cb5aea48f42728dc97d919447fb597ecde17",
+      "lines": 44
+    },
+    {
+      "path": "crates/mt/src/quintal/display.rs",
+      "sha256": "048d97d67d60650e3b8b20b5b42cafaa38f67dcb9fc47cf9e90e1a532d319a2c",
+      "lines": 123
+    },
+    {
+      "path": "crates/mt/src/quintal/duality.rs",
+      "sha256": "0c1db3ca3f653e70c99986af2d11719970a9c2587377b3f27e6b9c7ab7e0ad3a",
+      "lines": 94
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "sha256": "6894c61561203115f59987999b994f8e10ed8e8a4f5ec2e66ee47b4873c379d7",
+      "lines": 143
+    },
+    {
+      "path": "crates/mt/src/quintal/geodesics.rs",
+      "sha256": "f2fff8615bf04c2463b45c114d354d64485c76723405c566ebe51449b67315d4",
+      "lines": 456
+    },
+    {
+      "path": "crates/mt/src/quintal/group.rs",
+      "sha256": "1b401409cdc85c46fd607d1d63b19a4e0003b8990b899b80de304ce0fe86c209",
+      "lines": 57
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "sha256": "87cb1abdf77dd99c91b7d91f01087d6a8e81f8d658713606cc01a9fa050c3517",
+      "lines": 782
+    },
+    {
+      "path": "crates/mt/src/quintal/orbit.rs",
+      "sha256": "01328f2d5bcbf78396ed3aa41650304ee27f5a1a73f91b26d7001c748085656d",
+      "lines": 261
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "sha256": "d2ecc5bba1ca9a50c00b74eaa2e458b6e0e51c009985b4b3406253411a6f6842",
+      "lines": 274
+    },
+    {
+      "path": "crates/mt/src/quintal/types.rs",
+      "sha256": "e6297921e1c5bdcd839d1b7dd8b4234bcf5840f539619b1304699c0b25e5031f",
+      "lines": 227
+    },
+    {
+      "path": "crates/mt/src/quintal/verification.rs",
+      "sha256": "c3c0d0ee268c7484ebda4c37cffd0e5e5c1d1120e671fc42a53368c4107373cd",
+      "lines": 136
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "sha256": "38d6e647597f36d17e868db23f8e086f2006ffc45688d281b3b50c522e3fc15e",
+      "lines": 122
+    },
+    {
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "sha256": "c7acc8c30ef1e8f8c01f9bddaacd64fa36b107e14d7d5c5cb3e3cafa4e5ae954",
+      "lines": 56
+    },
+    {
+      "path": "crates/mt/tests/chord/test_chord.rs",
+      "sha256": "94b543a400900eae0c8cb33a8840270bf289705016d477e9d557acfb320986c4",
+      "lines": 226
+    },
+    {
+      "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+      "sha256": "bc85a9d5637c11c7d0c8089dcc137c13bcdd37c193550e1d1c0fbdd8dba35c55",
+      "lines": 230
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_constructors.rs",
+      "sha256": "2e42c3c17ac4d05aaaf9dc8c8df986d0f311209181594e0eb3806a35d7b7faee",
+      "lines": 110
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_duality.rs",
+      "sha256": "cd8e71e080c788b30e5b992116adbacfc81f6c73421d0b847c23e83631af854b",
+      "lines": 59
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "sha256": "5b37ebc3c52b652bc056d7bb744e7dd158c7a7cff6514d9747b9664222988d7b",
+      "lines": 148
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+      "sha256": "0a9b2b2105145f2041662f0534b1bac39a797f725f243c9245948284837355da",
+      "lines": 96
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_types.rs",
+      "sha256": "e0ec4c8ec9fdad1730f4415ec3c929865938f3bff98b3572d68bad894eea10ec",
+      "lines": 196
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_verification.rs",
+      "sha256": "d2621a0c51619d192e5069bcf21c88798e86f12f7f92fbfd3570a590aea42da8",
+      "lines": 75
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_voicing.rs",
+      "sha256": "2b5e049f4bc7d098e6ba78b34779bfbfcebc9b6cf85d6465b7fc60da8987ae1a",
+      "lines": 224
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_base_space.rs",
+      "sha256": "916775d47410410a6b67323679bd2f7f6d0cfb1dc3519c5d4ebe8dd9f334f8f4",
+      "lines": 231
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_constructors.rs",
+      "sha256": "3eac7335ea528ea8486fd6a87f8d87d84977e3f801ac3bf491c75dc394efce2f",
+      "lines": 59
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "sha256": "1fa4368a45ca2d5681570ee14a874a70562f8f9e92c9f812bc17ae7b5a219441",
+      "lines": 394
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_duality.rs",
+      "sha256": "c0d4ea1fd3ce0e501e27915bbe6e1c5a6187d6733481035e5def3dd1724ff32f",
+      "lines": 152
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber.rs",
+      "sha256": "cb2955150180dcc578f612feca220769f8f6eae88c674995be9b0320cb1e324d",
+      "lines": 193
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "sha256": "f6b34fb05264cee41d8cf4e6038819e66d3157cd7439c2c357c8f8cf18f41b8e",
+      "lines": 213
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_modes.rs",
+      "sha256": "65e87c9ae9ecef54cdef44baea9726622c6bd2d7d261dfc599ccfff506768f7d",
+      "lines": 376
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_orbit.rs",
+      "sha256": "bc776573de155cf18dfb959118799bba20225d847464d4659761d69b32fa057a",
+      "lines": 330
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+      "sha256": "9c10219cba1eb2c5587cb89b91153470b6e232281a03ca74fef8ea8e657424de",
+      "lines": 235
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_types.rs",
+      "sha256": "47965e7957c1642a9982f0c57f638ed44c43d07f7b6c7d09edc4d07c2d8aa989",
+      "lines": 250
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_verification.rs",
+      "sha256": "c76e9ef4fa1364c957768d66b219050fcae42c39331600f3c9e4895aa1f56aee",
+      "lines": 114
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "sha256": "24982d699a776347a5c1196ace242813fddd4ee12a4fe3ee83da011dfeaa3da0",
+      "lines": 85
+    }
+  ],
+  "note": "Required-data population, not proof every whole file reread. Human dispositions and actual owning-body extents recorded in slice-plan. Baseline complete audit reading retained only where code unchanged; current API/runtime caller bodies reloaded.",
+  "quartal_tuple_query": {
+    "command": [
+      "rg",
+      "-n",
+      "\\.0\\b|QuartalVoicedChord\\(",
+      "crates/mt/src/quartal",
+      "crates/mt/tests/quartal",
+      "crates/mt/examples"
+    ],
+    "exit": 0,
+    "hits": 75,
+    "disposition": "Carrier .0/constructor migrations are distinct from retained raw interval tuple .0, ordinary pair indices and f64 constants."
+  }
+}

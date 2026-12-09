@@ -31,3 +31,10 @@ Slice01 independently accepted all8rows at candidateattempt2/tree3907de60688a722
 A01is this bounded capability; A02/A11retain complete002/003and remaining001physical/finite/storage concerns. P08/full001cannot close from01alone. First refinement corrected actual READMEcompilation, misleading prose and missing prescribed tests without production algorithm/API/schema change. No extra scope or slice beyond approved02/03split. Next02must pin/revalidate root's accepted01commit, including the currentquartalvoicingprose and remaining projection-only verifier, before the full Resultcaller assignment is issued.
 
 - 2026-12-08 v1.2 — First bounded contract delivery accepted; source integration pending root, remaining findings and higher-scale composition open.
+
+
+## Dated core follow-up — 2026-12-08
+
+Supplemental HighRUST-015(rootapproved/sourceinspected/publicrootreproduced)joins A04/actualcore slice05. Signedletteraccidental carry must survive scientific-octave conversion before PCreduction; current Note/parser/voice-leading publiccalls misregister valid Cb/B#notes. Counterpoint has the same absolute_pitchformula and the coredesign must trace all physical consumers; no OTHPCrender spelling expansion. Evidence is artifacts/root-spelled-register.md and the dated supplement in the existing canonical auditreport/index. Current15findings(12High/3Medium), original14/11High3Mediumhistoricaldiagnosis unchanged. A10now explicitly covers001–015. Existing007unequalmovementlength truncation requires explicit laterpolicy. No block to02, newreport/Operatorgate or extra roadmapincrement.
+
+- 2026-12-08 v1.3 — Accepted01commit c5b8af revalidated; detailed slice02 checkedstorage/operations initialpacket prepared, not issued. Separate03metadata prerequisite retained. Dated015added to current core/composition ownership without rewriting historical14finding acceptance.
