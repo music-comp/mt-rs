@@ -1,0 +1,28 @@
+warning: manifest has no documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging mt-rs-preflight-library v0.0.0 (/private/tmp/mt-rs-workspace-package-preflight/lib)
+    Packaged 4 files, 1.1KiB (779B compressed)
+warning: manifest has no documentation, homepage or repository
+  |
+  = note: see https://doc.rust-lang.org/cargo/reference/manifest.html#package-metadata for more info
+   Packaging mt-rs-preflight-cli v0.0.0 (/private/tmp/mt-rs-workspace-package-preflight/cli)
+    Packaged 4 files, 1.6KiB (943B compressed)
+   Verifying mt-rs-preflight-library v0.0.0 (/private/tmp/mt-rs-workspace-package-preflight/lib)
+   Compiling mt-rs-preflight-library v0.0.0 (/tmp/mt-rs-workspace-package-preflight/target-1.100.0/package/mt-rs-preflight-library-0.0.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.38s
+   Verifying mt-rs-preflight-cli v0.0.0 (/private/tmp/mt-rs-workspace-package-preflight/cli)
+   Unpacking mt-rs-preflight-library v0.0.0 (registry `/tmp/mt-rs-workspace-package-preflight/target-1.100.0/package/tmp-registry`)
+error: failed to verify package tarball
+
+Caused by:
+  failed to download `mt-rs-preflight-library v0.0.0`
+
+Caused by:
+  unable to get packages from source
+
+Caused by:
+  no hash listed for mt-rs-preflight-library v0.0.0
+note: this is an unexpected cargo internal error
+note: we would appreciate a bug report: https://github.com/rust-lang/cargo/issues/
+note: cargo 1.100.0 (3acc79c0c 2026-11-05)

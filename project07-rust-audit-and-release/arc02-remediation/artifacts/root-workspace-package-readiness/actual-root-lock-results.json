@@ -1,0 +1,37 @@
+{
+  "initial_probe_source_lock": "Absent: earlier packaging generated archive-local locks. No root-lock preservation claim is made for those earlier probes.",
+  "new_input": "Native cargo generate-lockfile --offline created real source workspace lock before this second capability check.",
+  "root_lock_sha256": "79e28f89a95209e03415e19f195ab433adaa7622b786344bc442af76a518c26a",
+  "results": [
+    {
+      "version": "1.91.0",
+      "command": [
+        "cargo",
+        "+1.91.0",
+        "package",
+        "--workspace",
+        "--locked",
+        "--target-dir",
+        "/tmp/mt-rs-workspace-package-preflight/target-1.91.0-locked"
+      ],
+      "exit": 0,
+      "seconds": 0.68,
+      "source_workspace_lock_sha256_before_and_after": "79e28f89a95209e03415e19f195ab433adaa7622b786344bc442af76a518c26a"
+    },
+    {
+      "version": "1.95.0",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "package",
+        "--workspace",
+        "--locked",
+        "--target-dir",
+        "/tmp/mt-rs-workspace-package-preflight/target-1.95.0-locked"
+      ],
+      "exit": 0,
+      "seconds": 0.94,
+      "source_workspace_lock_sha256_before_and_after": "79e28f89a95209e03415e19f195ab433adaa7622b786344bc442af76a518c26a"
+    }
+  ]
+}

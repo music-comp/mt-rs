@@ -1,0 +1,68 @@
+{
+  "author": "root",
+  "observed_utc": "2026-12-09T04:45:33.567698+00:00",
+  "purpose": "Resolve RUST-014 prepublication-method gap with real Cargo and a minimal real two-package workspace. Not mt-rs package testing, source or release acceptance.",
+  "fixture_file_mapping": {
+    "Cargo.toml": "fixture-Cargo.toml",
+    "Cargo.lock": "fixture-Cargo.lock",
+    "lib/Cargo.toml": "fixture-lib-Cargo.toml",
+    "lib/src/lib.rs": "fixture-lib.rs",
+    "cli/Cargo.toml": "fixture-cli-Cargo.toml",
+    "cli/src/main.rs": "fixture-main.rs",
+    "package-current.log": "offline-1.95.log",
+    "package-1.91.0.log": "offline-1.91.log",
+    "package-1.100.0.log": "offline-1.100.log",
+    "package-network.log": "online-1.95-initial.log",
+    "package-1.91-network.log": "online-1.91-initial.log",
+    "current-result.json": "offline-current-result.json",
+    "pinned-results.json": "offline-pinned-results.json",
+    "network-result.json": "online-current-initial-result.json",
+    "network-verified-results.json": "online-initial-verified-results.json",
+    "generate-root-lock.log": "generate-root-lock.log",
+    "actual-root-lock-results.json": "actual-root-lock-results.json",
+    "package-1.91.0-root-locked.log": "online-1.91-root-locked.log",
+    "package-1.95.0-root-locked.log": "online-1.95-root-locked.log"
+  },
+  "default_cargo": "cargo1.95.0(f2d3ce0bd2026-03-21)",
+  "default_rustc": "rustc1.95.0(59807616e2026-04-14)",
+  "installed_other_toolchains": [
+    "1.91.0",
+    "1.100.0"
+  ],
+  "initial_input_correction": "Initial probes had no workspace-root lock; Cargo generated archive-local locks. The preservation script first assumed a root lock existed and stopped on FileNotFoundError before producing this record. A native generate-lockfile --offline then created the real fixture root lock, and both1.91/1.95 online --locked package checks were rerun with its hash unchanged. Earlier logs/results retain their original input qualification.",
+  "observed_results": "Initial offline workspace package checks archived both crates then failed CLI verification with no-hash-listed on1.91/1.95/1.100. Normal online package --workspace --locked passed1.91 and1.95 before and after creating the source lock. No claim that offline always fails or that the upstream report proves this exact cause.",
+  "locked_archive_checks": [
+    {
+      "toolchain": "1.91.0",
+      "library_archive_sha256": "a25987c255b8e805b583708276ed3430b821f8e9708baa26f6cd14fa798d1e05",
+      "cli_archive_sha256": "4e67cc8f3f6f4369b3fc3cc09226d40a471b018d4b75cccb891c94669fce3430",
+      "cli_lock_library_archive_checksum_matches": true,
+      "normalized_dependency": {
+        "version": "0.0.0"
+      },
+      "normalized_registry_source": "registry+https://github.com/rust-lang/crates.io-index"
+    },
+    {
+      "toolchain": "1.95.0",
+      "library_archive_sha256": "3fc35342941149f7f21ebed5bbcedce7255310cfaa354928bd4321faf8b51188",
+      "cli_archive_sha256": "8a0ffb5f8332c3e5f59573c77e104913cb8977e86511df4ce7cc606308ed818f",
+      "cli_lock_library_archive_checksum_matches": true,
+      "normalized_dependency": {
+        "version": "0.0.0"
+      },
+      "normalized_registry_source": "registry+https://github.com/rust-lang/crates.io-index"
+    }
+  ],
+  "release_method": "Use online cargo package --workspace --all-features --locked on the actual final clean0.7 candidate; inspect/build/install actual package bytes and verify published registry/source/tag identities. Fixture only establishes native method; all product gates remain open. No list/no-verify/dry-run substitute for building actual archives.",
+  "primary_references": [
+    {
+      "url": "https://doc.rust-lang.org/cargo/commands/cargo-package.html",
+      "relevance": "Native normalized manifests/archive/extracted-build/VCS rules and registry support for unpublished workspace dependencies."
+    },
+    {
+      "url": "https://github.com/rust-lang/cargo/issues/14396",
+      "relevance": "Same no-hash-listed symptom is reported upstream; no diagnosis/fix/contribution task is inferred."
+    }
+  ],
+  "publication": "No publish command, registry upload, mt-rs source edit or live.7 read/build."
+}
