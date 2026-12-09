@@ -1,0 +1,102 @@
+[
+  {
+    "name": "feature-none",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--offline"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "exit": 0,
+    "seconds": 11.55
+  },
+  {
+    "name": "feature-midi",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "midi",
+      "--offline"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "exit": 0,
+    "seconds": 11.51
+  },
+  {
+    "name": "feature-serde",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "serde",
+      "--offline"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "exit": 0,
+    "seconds": 11.83
+  },
+  {
+    "name": "feature-all",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--offline"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "exit": 0,
+    "seconds": 11.61
+  },
+  {
+    "name": "fmt",
+    "command": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "exit": 0,
+    "seconds": 0.19
+  },
+  {
+    "name": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "exit": 0,
+    "seconds": 3.14
+  },
+  {
+    "name": "docs",
+    "command": [
+      "make",
+      "docs"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "exit": 0,
+    "seconds": 0.72
+  }
+]

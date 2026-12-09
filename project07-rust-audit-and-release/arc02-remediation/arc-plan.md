@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Diagnosis composition gate accepted at ceb9a76. The first bounded OTH stack-contract repair was independently accepted after one refinement and committed/pushed as c5b8af857c3bfff3639cb44eff716b249dd5ce48. Slice 02 checked operations/storage is active under its issued immutable prompt; dependent metadata remains planned. Full 001/P08 remains open. Scope remains full-codebase remediation and release 0.7.0; no Lykn or external MCP implementation.
+Status: active. Diagnosis composition gate accepted at ceb9a76. A01 stack contract is committed/pushed as c5b8af857c3bfff3639cb44eff716b249dd5ce48. A02 checked storage/finite operations and caller Result migration is independently accepted at slice02 candidate 3/tree d6efbf4c419d0ed07122861268f17f3a88bce5908bd8a7b764448c820a05d6bc; root source integration is pending. A11 metadata remains planned, with actual accepted02 commit/API revalidation required before its prompt. Full001/003/P08 and later finding increments remain open. Scope is the authorized whole-codebase remediation/release0.7.0; no Lykn/external MCP implementation.
 
 Consume the single Arc01 findings report/index/synthesis. Nine usable increments preserve all findings:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). Detail future slices from accepted predecessor source; this is not nine pre-issued assignments. Cross-cutting IDs cannot disappear between increments.
 
@@ -47,3 +47,15 @@ Additional core witnesses, 2026-12-08: the same report/index supplements RUST-00
 
 
 - 2026-12-08 v1.5 — Slice 02 candidate 1 independently reviewed with changes required; complete 48-path review and 95.33% native coverage did not settle its boundary, policy, documentation and retained-proof gaps. First preserved correction issued at planning 5dbfcd1; A02 remains open. No architecture, sequence or finding-count change. Metadata A11 and every later remediation/release obligation remain owned as before.
+
+## Second usable increment bubble-up — 2026-12-08
+
+Slice02 independently closes all nine rows at candidate 3 after two refinements; see its cdc-verification.md and cdc-retrospective.md. The bounded capability validates existing set/physical/ChordScale storage and serde, makes finite operations recoverable with exact errors, preserves modular math and accepted stack policies, strengthens actual tuple verification and migrates all callers. Root integration of tree d6efbf4c... is pending. Useful mathematical/public README/A7 behavior is independently reproduced or explicitly retained under exact code equivalence; current documentation and four isolated feature TEST states pass 43 doctests each.
+
+The failures revealed no new architecture/dependency or required arc re-sequencing. A candidate-level harmonization policy deviation was returned to the bounded assigned behavior; its complete coherent008 repair and temporary target14 regression update remain with A05. False fourth-step prose was resolved by explicit original-versus-current comparison origins and literal public doctest. Required rows, failed reviews/prompts and actual evidence are preserved. No new arc slice or framework gate is created.
+
+A01/A02 are done; A11 and all remaining A03–A10 criteria stay open. Metadata/graph03, full001/003/P08, core005–007/015, centrality004, complete008/result003, residual011/012 and package/gates013/014 remain assigned. No source-wide or release composition is inferred. The existing operations/metadata split still governs; only status/evidence/version history changes, with no structural plan amendment.
+
+- 2026-12-08 v1.6 — Slice02 bounded source capability independently accepted at candidate 3; exact nine-row/retrospective and project evidence reconciliation complete, root integration and accepted02-dependent metadata issue still pending.
+
+Root integration/publication readback2026-12-08: accepted slice02 tree d6efbf4c... is source commit `87f3d086df0ca023aa904a87db2cde8c0ff364da`, pushed to GitHub release/0.7.x; actual remote refs/heads/release/0.7.x readback equals that exact SHA. All164 reviewed source hashes match the clean source checkout; lock unchanged. This closes no additional project/arc/finding or release/Operator criterion.

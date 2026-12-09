@@ -1,0 +1,78 @@
+{
+  "reviewer": "root",
+  "observed_utc": "2026-12-09T03:43:01.171316+00:00",
+  "candidate3": {
+    "tree": "d6efbf4c419d0ed07122861268f17f3a88bce5908bd8a7b764448c820a05d6bc",
+    "patch": "c68bdf9b3f066b6c5713a6fafcc9a9d7351fedad8fc20009418f90c18bf0a461",
+    "lock": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd"
+  },
+  "retention_source": "candidate2/tree56780761849bfa766f4675364bb0665670c806ba17d28277899153f70f51b7a1",
+  "delta_paths": [
+    "crates/mt/src/harmonize/candidates.rs",
+    "crates/mt/src/quintal/verification.rs",
+    "crates/mt/tests/quintal/test_fiber.rs"
+  ],
+  "delta_proof": "Exact candidate2 git archive+patch reconstructed/hash-matched, then all164 inputs compared. All added/deleted lines in complete3-path delta begin // or are blank; complete delta and enclosing literal test read. Ordinary executable statements/API/schema/deps/features unchanged. New doctest is newly executable documentation. root-candidate-3-comments.diff preserves delta. Candidate2 independent runtime/95.50% evidence is retained with original source/date, not a fresh coverage execution.",
+  "cc_log_inspection": {
+    "feature-no-default.log": {
+      "sha256": "f435b72df9a87e042e84131d894a38195c90018be1579de39c6f23c0985cab70",
+      "passed": [
+        70,
+        86,
+        667,
+        43
+      ],
+      "failed": 0,
+      "ignored": 0,
+      "strength": "root inspected actual CC raw output; CDC independent current execution separate"
+    },
+    "feature-midi.log": {
+      "sha256": "ef3505d2d0563f807dbf6ed6ee59088b92ac217bb07302cd53bd13cb818492e4",
+      "passed": [
+        75,
+        86,
+        667,
+        43
+      ],
+      "failed": 0,
+      "ignored": 0,
+      "strength": "root inspected actual CC raw output; CDC independent current execution separate"
+    },
+    "feature-serde.log": {
+      "sha256": "e87d59b175596416b97c0fb7cdb2a923f3142822bde62172809a6f22cc0dabea",
+      "passed": [
+        70,
+        86,
+        670,
+        43
+      ],
+      "failed": 0,
+      "ignored": 0,
+      "strength": "root inspected actual CC raw output; CDC independent current execution separate"
+    },
+    "feature-all.log": {
+      "sha256": "80699b32c59c84c9e19465640ea761fc2844298b60f0e817b3a27fbde80e88a9",
+      "passed": [
+        75,
+        86,
+        670,
+        43
+      ],
+      "failed": 0,
+      "ignored": 0,
+      "strength": "root inspected actual CC raw output; CDC independent current execution separate"
+    },
+    "fmt.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "strength": "root inspected complete actual CC output; command exit0 is CC attestation; CDC fresh execution separate"
+    },
+    "lint.log": {
+      "sha256": "8ead5dd35d36223205e99e589548ec46b7e09d571153c4a57c21fa2d997262a6",
+      "strength": "root inspected complete actual CC output; command exit0 is CC attestation; CDC fresh execution separate"
+    },
+    "docs.log": {
+      "sha256": "e77e8f9034c73f10fcf4f1eca520b634676da52a19cbbf4a250c389731abea71",
+      "strength": "root inspected complete actual CC output; command exit0 is CC attestation; CDC fresh execution separate"
+    }
+  }
+}

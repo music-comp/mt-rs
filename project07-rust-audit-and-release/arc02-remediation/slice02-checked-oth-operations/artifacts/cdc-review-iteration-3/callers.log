@@ -1,0 +1,442 @@
+README.md:277:let cs = chord_scale(&root).unwrap();
+README.md:278:assert_eq!(cs.steps(), [2, 5, 2, 3]);  // chord-scale step sizes
+README.md:280:let cycle = inversion_cycle(&root).unwrap();
+README.md:281:assert_eq!(cycle[1].pitches(), [50, 57, 67, 72]);  // 1st inversion
+README.md:309:assert_eq!(quartal_a.pcs(), [0, 2, 7, 9]);
+README.md:321:let q_dists = quartal_l1_distances(&qvc).unwrap();
+README.md:333:assert_eq!(set.pcs(), [0, 2, 7, 9]);
+README.md:338:// not `set.pcs()` (which remains ascending set data).
+README.md:372:assert_eq!(om.modes()[0].steps(), [2, 5, 2, 3]);  // M1
+README.md:373:assert_eq!(om.modes()[1].steps(), [5, 2, 3, 2]);  // M2
+README.md:414:    println!("  {:?}", chord.pitches());
+crates/mt-cli/src/cli.rs:319:                mode.steps(),
+crates/mt-cli/src/cli.rs:351:                mode.steps(),
+crates/mt-cli/src/cli.rs:401:                    mode.steps(),
+crates/mt-cli/src/cli.rs:448:                ps.pcs()
+crates/mt-cli/src/cli.rs:575:                    pcs: ps.pcs().to_vec(),
+crates/mt-cli/src/cli.rs:585:                    steps: m.steps(),
+crates/mt/src/voice_leading/min_l1.rs:49:            .map(|i| a.pitches()[i].abs_diff(b.pitches()[perm[i]]) as u32)
+crates/mt/src/quintal/group.rs:13:pub fn transpose(chord: &PcChord, n: u8) -> PcChord {
+crates/mt/src/quintal/group.rs:16:    for (i, &pc) in chord.pcs().iter().enumerate() {
+crates/mt/src/quintal/group.rs:27:pub fn invert(chord: &PcChord) -> PcChord {
+crates/mt/src/quintal/group.rs:29:    for (i, &pc) in chord.pcs().iter().enumerate() {
+crates/mt/src/quintal/group.rs:40:pub fn invert_transpose(chord: &PcChord, n: u8) -> PcChord {
+crates/mt/src/quintal/stack.rs:96:    /// assert_eq!(stack.to_pc_chord().pcs(), [0, 2, 7, 9]);
+crates/mt/src/quintal/stack.rs:195:    pub fn to_pc_chord(&self) -> PcChord {
+crates/mt/src/quintal/stack.rs:234:        let pcs = chord.pcs();
+crates/mt/src/quintal/geodesics.rs:421:            max_chords.sort_by_key(|(c, _)| c.pcs());
+crates/mt/src/quintal/geodesics.rs:446:    per_chord.sort_by_key(|e| (e.distance, Reverse(e.geodesic_count), e.chord.pcs()));
+crates/mt/src/quintal/duality.rs:40:/// assert!(t1_reversal_equivalence(&root)?);
+crates/mt/src/quintal/duality.rs:43:pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {
+crates/mt/src/quintal/duality.rs:44:    let up = inversion_cycle(chord)?;
+crates/mt/src/quintal/duality.rs:47:        down[k] = t_minus1(&down[k - 1])?;
+crates/mt/src/quintal/duality.rs:53:    if up[0].pitches() != down[0].pitches() {
+crates/mt/src/quintal/duality.rs:57:        let expected = up[4 - k].pitches();
+crates/mt/src/quintal/duality.rs:58:        let actual = down[k].pitches();
+crates/mt/src/quintal/duality.rs:113:        let up = inversion_cycle(&root).unwrap();
+crates/mt/src/quintal/duality.rs:116:            down[k] = t_minus1(&down[k - 1]).unwrap();
+crates/mt/src/quintal/duality.rs:120:        assert_ne!(wrong.pitches(), down[1].pitches());
+crates/mt/examples/orbit_progression.rs:36:    let pitches = chord.pitches();
+crates/mt/examples/orbit_progression.rs:82:    // (i.e., quintal_root(pc, n).pitches[0] % 12 == root_pc)
+crates/mt/examples/orbit_progression.rs:86:        if root.pitches()[0] % 12 == root_pc {
+crates/mt/examples/orbit_progression.rs:93:    matching_chords.sort_by_key(|pc| pc.pcs());
+crates/mt/examples/orbit_progression.rs:113:        .filter(|pc| pc.pcs().contains(&root_pc))
+crates/mt/examples/orbit_progression.rs:115:    has_pc.sort_by_key(|pc| pc.pcs());
+crates/mt/examples/orbit_progression.rs:119:            .flat_map(|pc| pc.pcs().into_iter())
+crates/mt/examples/orbit_progression.rs:132:        let cycle = inversion_cycle(&root).map_err(|e| e.to_string())?;
+crates/mt/examples/orbit_progression.rs:133:        if let Some(candidate) = cycle.iter().find(|inv| inv.pitches()[0] % 12 == root_pc) {
+crates/mt/examples/orbit_progression.rs:162:    let low_octave = (prev.pitches()[0] / 12).saturating_sub(1);
+crates/mt/examples/orbit_progression.rs:163:    let high_octave = (prev.pitches()[3] / 12) + 1;
+crates/mt/examples/orbit_progression.rs:174:                12u16 * u16::from(base_octave) + u16::from(reference.pitches()[0] % 12);
+crates/mt/examples/orbit_progression.rs:182:            if root.pitches().iter().any(|&p| p > 127) {
+crates/mt/examples/orbit_progression.rs:189:                        || (cost == *best_cost && root.pitches()[0] < best_vc.pitches()[0])
+crates/mt/examples/orbit_progression.rs:191:                            && root.pitches()[0] == best_vc.pitches()[0]
+crates/mt/examples/orbit_progression.rs:192:                            && pc_chord.pcs() < *best_pcs)
+crates/mt/examples/orbit_progression.rs:197:                best = Some((cost, root, pc_chord.pcs()));
+crates/mt/examples/orbit_progression.rs:245:        for &pitch in chord.pitches().iter() {
+crates/mt/examples/orbit_progression.rs:258:        for (i, &pitch) in chord.pitches().iter().enumerate() {
+crates/mt/examples/orbit_progression.rs:374:                *chord = t1(chord).map_err(|error| {
+crates/mt/examples/orbit_progression.rs:377:                        chord.pitches()
+crates/mt/examples/orbit_progression.rs:389:        let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
+crates/mt/examples/oth_ridge_verify.rs:44:    for &start_pc in &chord.pcs() {
+crates/mt/examples/oth_ridge_verify.rs:198:        let cycle = inversion_cycle(&voicing)
+crates/mt/examples/oth_ridge_verify.rs:494:                        .pitches()
+crates/mt/examples/oth_ridge_verify.rs:496:                        .zip(dst_v.pitches().iter())
+crates/mt/examples/oth_ridge_verify.rs:519:                        for &start_pc in &dst.pcs() {
+crates/mt/examples/oth_ridge_verify.rs:531:                                            .pitches()
+crates/mt/examples/oth_ridge_verify.rs:533:                                            .zip(vc.pitches().iter())
+crates/mt/examples/oth_ridge_verify.rs:551:                    let src_pcs = src.pcs();
+crates/mt/examples/oth_ridge_verify.rs:552:                    let dst_pcs = dst.pcs();
+crates/mt/src/quintal/verification.rs:27:    for &start_pc in &chord.pcs() {
+crates/mt/src/quintal/verification.rs:59:pub fn inversions_in_base(chord: &VoicedChord) -> Result<Vec<usize>, super::QuintalError> {
+crates/mt/src/quintal/verification.rs:60:    let cycle = inversion_cycle(chord)?;
+crates/mt/src/quintal/verification.rs:94:///     let root_pitches = root.pitches();
+crates/mt/src/quintal/verification.rs:95:///     let cycle = inversion_cycle(&root)?;
+crates/mt/src/quintal/verification.rs:96:///     let u3 = cycle[3].pitches();
+crates/mt/src/quintal/verification.rs:97:///     let u4 = t1(&cycle[3])?.pitches();
+crates/mt/src/quintal/verification.rs:120:///     assert_eq!(inversion_l1_distances(&root)?, [12, 12, 12, 36]);
+crates/mt/src/quintal/verification.rs:130:pub fn inversion_l1_distances(chord: &VoicedChord) -> Result<[u32; 4], super::QuintalError> {
+crates/mt/src/quintal/verification.rs:131:    let cycle = inversion_cycle(chord)?;
+crates/mt/src/quintal/verification.rs:147:    let count = inversions_in_base(&vc).ok()?.len();
+crates/mt/src/quintal/verification.rs:169:            let dists = inversion_l1_distances(&vc);
+crates/mt/src/quintal/fiber.rs:19:pub struct ChordScale {
+crates/mt/src/quintal/fiber.rs:24:impl ChordScale {
+crates/mt/src/quintal/fiber.rs:38:    /// assert_eq!(scale.pcs(), [0, 2, 7, 9]);
+crates/mt/src/quintal/fiber.rs:39:    /// assert_eq!(scale.steps(), [2, 5, 2, 3]);
+crates/mt/src/quintal/fiber.rs:43:        let pcs = PcChord::new(pcs)?.pcs();
+crates/mt/src/quintal/fiber.rs:58:        self.pcs
+crates/mt/src/quintal/fiber.rs:66:        self.steps
+crates/mt/src/quintal/fiber.rs:71:impl<'de> serde::Deserialize<'de> for ChordScale {
+crates/mt/src/quintal/fiber.rs:80:        let scale = ChordScale::new(wire.pcs).map_err(serde::de::Error::custom)?;
+crates/mt/src/quintal/fiber.rs:81:        if scale.pcs != wire.pcs || scale.steps != wire.steps {
+crates/mt/src/quintal/fiber.rs:106:/// assert_eq!(chord_scale(&chord)?.steps(), [2, 5, 2, 3]);
+crates/mt/src/quintal/fiber.rs:109:pub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {
+crates/mt/src/quintal/fiber.rs:114:    let scale = chord_scale(chord)?;
+crates/mt/src/quintal/fiber.rs:115:    let pcs = scale.pcs();
+crates/mt/src/quintal/fiber.rs:116:    let steps = scale.steps();
+crates/mt/src/quintal/fiber.rs:117:    let pitches = chord.pitches();
+crates/mt/src/quintal/fiber.rs:161:/// assert_eq!(t1(&root)?.pitches(), [50, 57, 67, 72]);
+crates/mt/src/quintal/fiber.rs:164:pub fn t1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {
+crates/mt/src/quintal/fiber.rs:182:/// assert_eq!(t_minus1(&root)?.pitches(), [45, 50, 60, 67]);
+crates/mt/src/quintal/fiber.rs:185:pub fn t_minus1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {
+crates/mt/src/quintal/fiber.rs:205:/// assert_eq!(inversion_cycle(&root)?[3].pitches(), [57, 62, 72, 79]);
+crates/mt/src/quintal/fiber.rs:208:pub fn inversion_cycle(chord: &VoicedChord) -> Result<[VoicedChord; 4], QuintalError> {
+crates/mt/src/quintal/fiber.rs:210:    let inv1 = t1(&inv0)?;
+crates/mt/src/quintal/fiber.rs:211:    let inv2 = t1(&inv1)?;
+crates/mt/src/quintal/fiber.rs:212:    let inv3 = t1(&inv2)?;
+crates/mt/src/quintal/fiber.rs:228:    let a = a.pitches();
+crates/mt/src/quintal/fiber.rs:229:    let b = b.pitches();
+crates/mt/examples/distance_matrix.rs:61:                pcs_to_str(&source.pcs()),
+crates/mt/examples/distance_matrix.rs:63:                pcs_to_str(&target.pcs()),
+crates/mt/src/quintal/constructors.rs:29:/// assert_eq!(voiced.pitches(), [48, 55, 62, 69]);
+crates/mt/src/quintal/modes.rs:143:        self.steps
+crates/mt/src/quintal/modes.rs:152:        self.steps[0]
+crates/mt/src/quintal/modes.rs:158:        write!(f, "{} M{} {:?}", self.orbit, self.rotation + 1, self.steps)
+crates/mt/src/quintal/modes.rs:166:fn representative_pc_chord(orbit: &Orbit) -> PcChord {
+crates/mt/src/quintal/modes.rs:178:    let pcs = chord.pcs();
+crates/mt/src/quintal/modes.rs:287:        &self.pcs
+crates/mt/src/quintal/modes.rs:324:        let pcs = repr.pcs();
+crates/mt/src/quintal/modes.rs:440:/// The key insight: `chord_scale()` always sorts PCs ascending, which erases the
+crates/mt/src/quintal/modes.rs:447:        let pcs = repr.pcs();
+crates/mt/src/quintal/modes.rs:456:            let cs = chord_scale(&current).map_err(|_| ModeError::FiberModeMismatch {
+crates/mt/src/quintal/modes.rs:464:            let lowest_pc = current.pitches()[0] % 12;
+crates/mt/src/quintal/modes.rs:465:            let pcs = cs.pcs();
+crates/mt/src/quintal/modes.rs:477:            let actual_steps = rotate_steps(&cs.steps(), root_idx);
+crates/mt/src/quintal/modes.rs:487:            current = t1(&current).map_err(|_| ModeError::FiberModeMismatch {
+crates/mt/src/quintal/modes.rs:563:            (*orbit, parent_scales(&repr.pcs()))
+crates/mt/src/quintal/modes.rs:587:        assert_eq!(mode.steps(), [2, 5, 2, 3]);
+crates/mt/src/quintal/modes.rs:677:        assert_eq!(ps.pcs(), &[0, 2, 4, 7, 9]);
+crates/mt/src/quintal/types.rs:35:pub struct PcChord {
+crates/mt/src/quintal/types.rs:40:impl PcChord {
+crates/mt/src/quintal/types.rs:63:        Ok(PcChord { pcs })
+crates/mt/src/quintal/types.rs:142:        self.pcs
+crates/mt/src/quintal/types.rs:152:pub struct VoicedChord {
+crates/mt/src/quintal/types.rs:158:impl<'de> serde::Deserialize<'de> for PcChord {
+crates/mt/src/quintal/types.rs:166:        PcChord::new(wire.pcs).map_err(serde::de::Error::custom)
+crates/mt/src/quintal/types.rs:170:impl VoicedChord {
+crates/mt/src/quintal/types.rs:203:        Ok(VoicedChord { pitches })
+crates/mt/src/quintal/types.rs:213:            self.pitches[1] - self.pitches[0],
+crates/mt/src/quintal/types.rs:214:            self.pitches[2] - self.pitches[1],
+crates/mt/src/quintal/types.rs:215:            self.pitches[3] - self.pitches[2],
+crates/mt/src/quintal/types.rs:222:        self.pitches
+crates/mt/src/quintal/types.rs:228:        self.pitches.map(|pitch| pitch % 12)
+crates/mt/src/quintal/types.rs:240:        let [a, b, c, d] = self.pitches;
+crates/mt/src/quintal/types.rs:266:            self.pitches[0] % 12,
+crates/mt/src/quintal/types.rs:267:            self.pitches[1] % 12,
+crates/mt/src/quintal/types.rs:268:            self.pitches[2] % 12,
+crates/mt/src/quintal/types.rs:269:            self.pitches[3] % 12,
+crates/mt/src/quintal/types.rs:276:impl<'de> serde::Deserialize<'de> for VoicedChord {
+crates/mt/src/quintal/types.rs:284:        VoicedChord::new(wire.pitches).map_err(serde::de::Error::custom)
+crates/mt/tests/voice_leading/test_min_l1.rs:52:    let a_notes: Vec<Note> = a.pitches().iter().map(|&p| note_from_midi(p)).collect();
+crates/mt/tests/voice_leading/test_min_l1.rs:53:    let b_notes: Vec<Note> = b.pitches().iter().map(|&p| note_from_midi(p)).collect();
+crates/mt/tests/voice_leading/test_min_l1.rs:75:        let a_notes: Vec<Note> = a.pitches().iter().map(|&p| note_from_midi(p)).collect();
+crates/mt/tests/voice_leading/test_min_l1.rs:76:        let b_notes: Vec<Note> = b.pitches().iter().map(|&p| note_from_midi(p)).collect();
+crates/mt/examples/geodesic.rs:38:    let pitches = chord.pitches();
+crates/mt/examples/geodesic.rs:74:            if !pc_chord.pcs().contains(&target_pc) {
+crates/mt/examples/geodesic.rs:79:            let cycle = inversion_cycle(&root).map_err(|e| e.to_string())?;
+crates/mt/examples/geodesic.rs:81:                if inv.pitches()[0] % 12 == target_pc {
+crates/mt/examples/geodesic.rs:91:            .flat_map(|pc| pc.pcs().into_iter())
+crates/mt/examples/geodesic.rs:120:            if root.pitches()[0] % 12 == target_pc {
+crates/mt/examples/geodesic.rs:140:                Some(root.pitches()[0] % 12)
+crates/mt/examples/geodesic.rs:174:        let low_octave = (prev.pitches()[0] / 12).saturating_sub(1);
+crates/mt/examples/geodesic.rs:175:        let high_octave = (prev.pitches()[3] / 12) + 1;
+crates/mt/examples/geodesic.rs:186:                match inversion_cycle(&root) {
+crates/mt/examples/geodesic.rs:196:                let wide = candidate.pitches().map(|pitch| i16::from(pitch) + shift);
+crates/mt/examples/geodesic.rs:206:                            || (cost == *best_cost && candidate.pitches()[0] < best_vc.pitches()[0])
+crates/mt/examples/geodesic.rs:219:                pc_chord.pcs()
+crates/mt/examples/geodesic.rs:240:        let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
+crates/mt/examples/geodesic.rs:302:        for &pitch in chord.pitches().iter() {
+crates/mt/examples/geodesic.rs:314:        for (i, &pitch) in chord.pitches().iter().enumerate() {
+crates/mt/examples/geodesic.rs:409:        .pitches()
+crates/mt/examples/geodesic.rs:413:    let end_names: Vec<String> = end_vc.pitches().iter().map(|&p| midi_to_name(p)).collect();
+crates/mt/examples/geodesic.rs:419:        start_pc.pcs()
+crates/mt/examples/geodesic.rs:425:        end_pc.pcs()
+crates/mt/src/quintal/base_space.rs:39:    for &pc in &a.pcs() {
+crates/mt/src/quintal/base_space.rs:40:        if !b.pcs().contains(&pc) {
+crates/mt/src/quintal/base_space.rs:44:    for &pc in &b.pcs() {
+crates/mt/src/quintal/base_space.rs:45:        if !a.pcs().contains(&pc) {
+crates/mt/src/quintal/display.rs:78:        .pcs()
+crates/mt/examples/farthest.rs:13:    println!("Distance distribution from C-D-G-A {:?}:", from.pcs());
+crates/mt/examples/farthest.rs:24:        let pcs = c.pcs();
+crates/mt/examples/farthest.rs:45:        println!("  {:?} bc={:.6}", c.pcs(), v);
+crates/mt/tests/chord/test_chord.rs:36:            for inversion in 0..pitches.len() {
+crates/mt/src/quartal/duality.rs:27:/// assert!(t_quartal_reversal_equivalence(&root)?);
+crates/mt/src/quartal/duality.rs:30:pub fn t_quartal_reversal_equivalence(
+crates/mt/src/quartal/duality.rs:33:    quintal::t1_reversal_equivalence(chord.as_voiced()).map_err(Into::into)
+crates/mt/src/set_class/mod.rs:21:        self.pcs.len()
+crates/mt/src/set_class/mod.rs:25:        self.pcs.is_empty()
+crates/mt/src/set_class/mod.rs:29:        self.pcs.contains(&(pc % 12))
+crates/mt/src/set_class/mod.rs:35:            pcs: self.pcs.iter().map(|&pc| (pc + n) % 12).collect(),
+crates/mt/src/set_class/mod.rs:42:            pcs: self.pcs.iter().map(|&pc| (n + 12 - pc) % 12).collect(),
+crates/mt/src/set_class/mod.rs:48:        if self.pcs.is_empty() {
+crates/mt/src/set_class/mod.rs:51:        let sorted: Vec<u8> = self.pcs.iter().copied().collect();
+crates/mt/src/set_class/mod.rs:70:        if self.pcs.is_empty() {
+crates/mt/src/set_class/mod.rs:95:        let pcs: Vec<u8> = self.pcs.iter().copied().collect();
+crates/mt/src/set_class/mod.rs:97:        for i in 0..pcs.len() {
+crates/mt/src/set_class/mod.rs:98:            for j in (i + 1)..pcs.len() {
+crates/mt/src/quintal/orbit.rs:153:fn orbit_representative(orb: Orbit) -> PcChord {
+crates/mt/examples/harmonize_melody.rs:41:    let chord_pcs: [u8; 4] = chord.pitches().map(|p| p % 12);
+crates/mt/examples/harmonize_melody.rs:46:        inversion_cycle(&q_root).expect("closed reference-block chord has a safe full cycle");
+crates/mt/examples/harmonize_melody.rs:49:        .position(|vc| vc.pitches().map(|p| p % 12) == chord_pcs)
+crates/mt/examples/harmonize_melody.rs:56:    let qv_cycle = quartal_inversion_cycle(&qv_root)
+crates/mt/examples/harmonize_melody.rs:60:        .position(|vc| vc.as_voiced().pitches().map(|p| p % 12) == chord_pcs)
+crates/mt/examples/harmonize_melody.rs:77:            let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
+crates/mt/examples/harmonize_melody.rs:155:            let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
+crates/mt/examples/harmonize_melody.rs:278:            for &pitch in chord.pitches().iter() {
+crates/mt/examples/harmonize_melody.rs:292:            for (voice_idx, &pitch) in chord.pitches().iter().enumerate() {
+crates/mt/src/harmonize/mod.rs:40://!     assert!(chord.pitches()[3] <= 127);
+crates/mt/src/harmonize/functional.rs:173:                    return vc.pitches();
+crates/mt/src/harmonize/functional.rs:196:                    return quintal_root(pc, 4).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:219:                degree_6_chords.push(quintal_root(pc, 4).unwrap().pitches());
+crates/mt/src/harmonize/functional.rs:238:                    return quintal_root(pc, 4).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:261:                    return quintal_root(pc, 4).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:290:                    return quintal_root(pc, 4).unwrap().pitches();
+crates/mt/src/quartal/constructors.rs:24:/// assert_eq!(chord.pcs(), [0, 2, 7, 9]);
+crates/mt/src/quartal/constructors.rs:75:/// assert_eq!(chord.pitches(), [57, 62, 67, 72]);
+crates/mt/src/quartal/constructors.rs:124:/// assert_eq!(chord.pcs(), [0, 3, 5, 10]);
+crates/mt/src/quartal/constructors.rs:131:pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
+crates/mt/src/quartal/constructors.rs:158:/// assert_eq!(voiced.pitches(), [57, 62, 67, 72]);
+crates/mt/src/harmonize/candidates.rs:32:        if !pc_chord.pcs().contains(&target_pc) {
+crates/mt/src/harmonize/candidates.rs:44:                inversion_cycle(&q_root).map_err(|_| HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/candidates.rs:49:                if inv.pitches()[3] % 12 == target_pc {
+crates/mt/src/harmonize/candidates.rs:63:            for inv in quartal_inversion_cycle(&qv_root).map_err(|_| {
+crates/mt/src/harmonize/candidates.rs:69:                if inv.pitches()[3] % 12 == target_pc {
+crates/mt/src/harmonize/candidates.rs:82:/// Precondition: `target_midi % 12 == chord.pitches[3] % 12` (same PC).
+crates/mt/src/harmonize/candidates.rs:90:    let pitches = chord.pitches();
+crates/mt/src/harmonize/candidates.rs:112:            c.pitches(),
+crates/mt/src/harmonize/candidates.rs:113:            result.pitches()
+crates/mt/src/harmonize/candidates.rs:115:        assert_eq!(result.pitches(), c.pitches());
+crates/mt/src/harmonize/candidates.rs:124:            c.pitches(),
+crates/mt/src/harmonize/candidates.rs:125:            result.pitches()
+crates/mt/src/harmonize/candidates.rs:127:        assert_eq!(result.pitches(), [60, 67, 74, 81]);
+crates/mt/src/harmonize/candidates.rs:136:            c.pitches(),
+crates/mt/src/harmonize/candidates.rs:137:            result.pitches()
+crates/mt/src/harmonize/candidates.rs:139:        assert_eq!(result.pitches(), [36, 43, 50, 57]);
+crates/mt/src/harmonize/candidates.rs:150:            c.pitches(),
+crates/mt/src/harmonize/candidates.rs:187:            c.pitches(),
+crates/mt/src/harmonize/candidates.rs:188:            result.pitches()
+crates/mt/src/harmonize/candidates.rs:190:        assert!(result.pitches()[0] < result.pitches()[1]);
+crates/mt/src/harmonize/candidates.rs:191:        assert!(result.pitches()[1] < result.pitches()[2]);
+crates/mt/src/harmonize/candidates.rs:192:        assert!(result.pitches()[2] < result.pitches()[3]);
+crates/mt/src/harmonize/candidates.rs:193:        assert_eq!(result.pitches()[3], 69);
+crates/mt/src/harmonize/candidates.rs:202:            assert_eq!(c.pitches()[3], 60);
+crates/mt/src/harmonize/candidates.rs:212:            assert_eq!(c.pitches()[3], 60);
+crates/mt/src/harmonize/candidates.rs:222:        let unique: BTreeSet<_> = candidates.iter().map(|c| c.pitches()).collect();
+crates/mt/src/harmonize/candidates.rs:234:                let pcs: BTreeSet<u8> = c.pitches().iter().map(|&p| p % 12).collect();
+crates/mt/src/harmonize/candidates.rs:238:        assert_eq!(cgda.pitches()[3], 60);
+crates/mt/tests/harmonize/test_harmonize.rs:18:    assert_eq!(result[0].chords[0].pitches()[3], 60);
+crates/mt/tests/harmonize/test_harmonize.rs:19:    assert_eq!(result[0].chords[1].pitches()[3], 64);
+crates/mt/tests/harmonize/test_harmonize.rs:20:    assert_eq!(result[0].chords[2].pitches()[3], 67);
+crates/mt/tests/harmonize/test_harmonize.rs:33:    assert_eq!(result[0].chords[0].pitches()[3], 60);
+crates/mt/tests/harmonize/test_harmonize.rs:34:    assert_eq!(result[0].chords[1].pitches()[3], 64);
+crates/mt/tests/harmonize/test_harmonize.rs:35:    assert_eq!(result[0].chords[2].pitches()[3], 67);
+crates/mt/tests/harmonize/test_harmonize.rs:51:        assert_eq!(h.chords[0].pitches()[3], 60);
+crates/mt/tests/harmonize/test_harmonize.rs:81:            assert_eq!(chord.pitches()[3], expected_tops[i]);
+crates/mt/src/quartal/types.rs:41:impl QuartalVoicedChord {
+crates/mt/src/quartal/types.rs:69:    pub fn into_voiced(self) -> VoicedChord {
+crates/mt/src/quartal/types.rs:75:        self.0.pitches()
+crates/mt/src/quartal/types.rs:97:    pub fn inner(&self) -> &VoicedChord {
+crates/mt/src/quartal/types.rs:102:    pub fn as_voiced(&self) -> &VoicedChord {
+crates/mt/src/quartal/voicing.rs:7://! `U=[r,t1(r),t1²(r),t1³(r)]` and
+crates/mt/src/quartal/voicing.rs:8://! `D=[r,t_minus1(r),t_minus1²(r),t_minus1³(r)]`. The arrays are related by
+crates/mt/src/quartal/voicing.rs:39:/// assert_eq!(t_quartal(&root)?.pitches(), [55, 60, 62, 69]);
+crates/mt/src/quartal/voicing.rs:42:pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {
+crates/mt/src/quartal/voicing.rs:43:    Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(
+crates/mt/src/quartal/voicing.rs:65:/// assert_eq!(t_quartal_reverse(&root)?.pitches(), [60, 67, 69, 74]);
+crates/mt/src/quartal/voicing.rs:68:pub fn t_quartal_reverse(
+crates/mt/src/quartal/voicing.rs:71:    Ok(QuartalVoicedChord::from_voiced(quintal::t1(
+crates/mt/src/quartal/voicing.rs:100:/// assert_eq!(quartal_inversion_cycle(&root)?.len(), 4);
+crates/mt/src/quartal/voicing.rs:103:pub fn quartal_inversion_cycle(
+crates/mt/src/quartal/voicing.rs:107:    let inv1 = t_quartal(&inv0)?;
+crates/mt/src/quartal/voicing.rs:108:    let inv2 = t_quartal(&inv1)?;
+crates/mt/src/quartal/voicing.rs:109:    let inv3 = t_quartal(&inv2)?;
+crates/mt/src/quartal/voicing.rs:132:/// assert_eq!(quartal_l1_distances(&root)?, [12, 12, 12, 36]);
+crates/mt/src/quartal/voicing.rs:135:pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> Result<[u32; 4], super::QuartalError> {
+crates/mt/src/quartal/voicing.rs:136:    let cycle = quartal_inversion_cycle(chord)?;
+crates/mt/tests/quintal/test_orbit.rs:69:        inverted.pcs().contains(&0),
+crates/mt/src/quartal/verification.rs:36:                if quartal_l1_distances(&qvc) != Ok([12, 12, 12, 36]) {
+crates/mt/src/quartal/verification.rs:68:                    let cycle = quartal_inversion_cycle(&qvc).expect(
+crates/mt/src/quartal/verification.rs:102:    for &start_pc in &chord.pcs() {
+crates/mt/tests/quintal/test_fiber.rs:12:    let cs = chord_scale(&chord).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:13:    assert_eq!(cs.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_fiber.rs:14:    assert_eq!(cs.steps(), [2, 5, 2, 3]);
+crates/mt/tests/quintal/test_fiber.rs:20:    let cs = chord_scale(&chord).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:21:    let sum: u8 = cs.steps().iter().sum();
+crates/mt/tests/quintal/test_fiber.rs:29:    let cs = chord_scale(&chord).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:30:    assert_eq!(cs.pcs(), [0, 2, 6, 8]);
+crates/mt/tests/quintal/test_fiber.rs:31:    assert_eq!(cs.steps(), [2, 4, 2, 4]);
+crates/mt/tests/quintal/test_fiber.rs:39:    let first = t1(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:40:    assert_eq!(first.pitches(), [50, 57, 67, 72]);
+crates/mt/tests/quintal/test_fiber.rs:46:    let second = t1(&first).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:47:    assert_eq!(second.pitches(), [55, 60, 69, 74]);
+crates/mt/tests/quintal/test_fiber.rs:53:    let third = t1(&second).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:54:    assert_eq!(third.pitches(), [57, 62, 72, 79]);
+crates/mt/tests/quintal/test_fiber.rs:61:    let inv1 = t1(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:62:    let inv2 = t1(&inv1).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:63:    let inv3 = t1(&inv2).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:64:    let root_prime = t1(&inv3).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:65:    assert_eq!(root_prime.pitches(), [60, 67, 74, 81]);
+crates/mt/tests/quintal/test_fiber.rs:68:        assert_eq!(root_prime.pitches()[i], root.pitches()[i] + 12);
+crates/mt/tests/quintal/test_fiber.rs:77:        current = t_minus1(&current).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:79:    assert_eq!(current.pitches(), [36, 43, 50, 57]);
+crates/mt/tests/quintal/test_fiber.rs:82:            i16::from(current.pitches()[voice]),
+crates/mt/tests/quintal/test_fiber.rs:83:            i16::from(root.pitches()[voice]) - 12
+crates/mt/tests/quintal/test_fiber.rs:93:    let inv1 = t1(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:94:    let back = t_minus1(&inv1).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:104:    let cycle = inversion_cycle(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:105:    assert_eq!(cycle[0].pitches(), [48, 55, 62, 69]);
+crates/mt/tests/quintal/test_fiber.rs:106:    assert_eq!(cycle[1].pitches(), [50, 57, 67, 72]);
+crates/mt/tests/quintal/test_fiber.rs:107:    assert_eq!(cycle[2].pitches(), [55, 60, 69, 74]);
+crates/mt/tests/quintal/test_fiber.rs:108:    assert_eq!(cycle[3].pitches(), [57, 62, 72, 79]);
+crates/mt/tests/quintal/test_fiber.rs:114:    let cycle = inversion_cycle(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:124:    let cycle = inversion_cycle(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:134:    let cycle = inversion_cycle(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:144:    let cycle = inversion_cycle(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:157:    let cycle = inversion_cycle(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:183:    let cycle = inversion_cycle(&root).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:202:    let root_prime = t1(&cycle[3]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:63:    assert!(t1_reversal_equivalence(&chord).unwrap());
+crates/mt/tests/quintal/test_duality.rs:69:    assert!(t1_reversal_equivalence(&chord).unwrap());
+crates/mt/tests/quintal/test_duality.rs:84:            t1_reversal_equivalence(&chord).unwrap(),
+crates/mt/tests/quintal/test_duality.rs:128:        let up = inversion_cycle(&root).unwrap().map(|chord| chord.pitches());
+crates/mt/tests/quintal/test_duality.rs:131:            down[k] = t_minus1(&down[k - 1]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:133:        let down = down.map(|chord| chord.pitches());
+crates/mt/tests/quintal/test_duality.rs:136:        assert_eq!(t1_reversal_equivalence(&root), Ok(true));
+crates/mt/tests/quintal/test_duality.rs:140:            theory::quartal::t_quartal_reversal_equivalence(&quartal),
+crates/mt/tests/quintal/test_duality.rs:150:        t1_reversal_equivalence(&root),
+crates/mt/tests/quintal/test_duality.rs:159:        theory::quartal::t_quartal_reversal_equivalence(&quartal),
+crates/mt/tests/quintal/test_duality.rs:193:    let t1_cycle = inversion_cycle(&chord).unwrap();
+crates/mt/tests/quintal/test_duality.rs:204:    let tm1 = t_minus1(&chord).unwrap();
+crates/mt/tests/quintal/test_duality.rs:205:    let tm2 = t_minus1(&tm1).unwrap();
+crates/mt/tests/quintal/test_duality.rs:206:    let tm3 = t_minus1(&tm2).unwrap();
+crates/mt/tests/quintal/test_fiber_orbits.rs:38:        vc.pitches()[0] % 12,
+crates/mt/tests/quintal/test_fiber_orbits.rs:39:        vc.pitches()[1] % 12,
+crates/mt/tests/quintal/test_fiber_orbits.rs:40:        vc.pitches()[2] % 12,
+crates/mt/tests/quintal/test_fiber_orbits.rs:41:        vc.pitches()[3] % 12,
+crates/mt/tests/quintal/test_fiber_orbits.rs:48:    inversion_cycle(voiced)
+crates/mt/tests/quintal/test_fiber_orbits.rs:57:fn build_voiced(ordered_pcs: &[u8; 4], i1: u16, i2: u16, i3: u16) -> VoicedChord {
+crates/mt/tests/quintal/test_fiber_orbits.rs:83:        let pcs = pc_chord.pcs();
+crates/mt/tests/quintal/test_fiber_orbits.rs:132:                "PcChord {:?}: expected 1 quintal orbit, got {} (stackings: {:?})",
+crates/mt/tests/quintal/test_fiber_orbits.rs:142:                "PcChord {:?}: expected 1 quartal orbit, got {} (stackings: {:?})",
+crates/mt/tests/quintal/test_fiber_orbits.rs:156:                    "PcChord {:?}: quintal and quartal orbits share {} voicings: {:?}",
+crates/mt/tests/quintal/test_fiber_orbits.rs:173:                    "PcChord {:?}: expected 8 total voicings modulo octave, got {}",
+crates/mt/tests/quintal/test_modes.rs:17:    assert_eq!(mode.steps(), [2, 5, 2, 3]);
+crates/mt/tests/quintal/test_modes.rs:141:    assert_eq!(m1.steps(), [2, 5, 2, 3]);
+crates/mt/tests/quintal/test_modes.rs:167:            let sum: u8 = mode.steps().iter().sum();
+crates/mt/tests/quintal/test_modes.rs:174:                mode.steps(),
+crates/mt/tests/quintal/test_types.rs:11:        assert_eq!(chord.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_types.rs:17:        assert_eq!(chord.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_types.rs:41:        assert_eq!(chord.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_types.rs:161:        assert_eq!(vc.pitches(), [48, 55, 62, 69]);
+crates/mt/tests/quintal/test_types.rs:198:        assert_eq!(pc.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_types.rs:205:        assert_eq!(pc.pcs(), [2, 4, 9, 11]);
+crates/mt/tests/quintal/test_distance_matrix.rs:38:        let s = pcs_to_str(&chord.pcs());
+crates/mt/tests/quintal/test_distance_matrix.rs:63:            chord.pcs()
+crates/mt/tests/quintal/test_distance_matrix.rs:143:                target.pcs()
+crates/mt/tests/quintal/test_distance_matrix.rs:186:                chords[i].pcs(),
+crates/mt/tests/quintal/test_distance_matrix.rs:187:                chords[j].pcs()
+crates/mt/tests/quintal/test_distance_matrix.rs:228:            pcs_to_str(&source.pcs()),
+crates/mt/tests/quintal/test_distance_matrix.rs:230:            pcs_to_str(&target.pcs()),
+crates/mt/tests/quintal/test_distance_matrix.rs:290:                    pcs_to_str(&source.pcs()),
+crates/mt/tests/quintal/test_distance_matrix.rs:292:                    pcs_to_str(&target.pcs()),
+crates/mt/tests/quintal/test_distance_matrix.rs:344:                chord.pcs()[i] <= chord.pcs()[i + 1],
+crates/mt/tests/quintal/test_distance_matrix.rs:346:                chord.pcs()
+crates/mt/tests/quintal/test_base_space.rs:102:            a.pcs().contains(&0)
+crates/mt/tests/quintal/test_base_space.rs:105:                    .any(|b| b.pcs().contains(&11) && is_adjacent(a, b))
+crates/mt/tests/quintal/test_constructors.rs:9:    assert_eq!(voiced.pitches(), [48, 55, 62, 69]);
+crates/mt/tests/quintal/test_constructors.rs:21:            "PcChord {:?}: interval structure mismatch",
+crates/mt/tests/quintal/test_constructors.rs:22:            pc_chord.pcs()
+crates/mt/tests/quintal/test_constructors.rs:33:        assert_eq!(v5.pitches()[i] - v3.pitches()[i], 24);
+crates/mt/tests/quintal/test_constructors.rs:47:            pc_chord.pcs()
+crates/mt/tests/quintal/test_verification.rs:14:    assert_eq!(inversions_in_base(&chord).unwrap(), vec![0]);
+crates/mt/tests/quintal/test_verification.rs:21:    assert_eq!(inversions_in_base(&chord).unwrap(), vec![0, 2]);
+crates/mt/tests/quintal/test_verification.rs:29:    assert_eq!(inversion_l1_distances(&chord).unwrap(), [12, 12, 12, 36]);
+crates/mt/tests/quintal/test_verification.rs:35:    assert_eq!(inversion_l1_distances(&chord).unwrap(), [12, 12, 12, 36]);
+crates/mt/tests/quintal/test_verification.rs:41:    let dists = inversion_l1_distances(&chord).unwrap();
+crates/mt/tests/quartal/test_constructors.rs:12:    assert_eq!(chord.pcs(), [0, 3, 5, 10]);
+crates/mt/tests/quartal/test_constructors.rs:20:    assert_eq!(chord.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quartal/test_constructors.rs:26:    assert_eq!(chord.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quartal/test_constructors.rs:70:    assert_eq!(qvc.pitches(), [57, 62, 67, 72]);
+crates/mt/tests/quartal/test_voicing.rs:16:    let result = t_quartal(&qvc).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:17:    let expected = quintal::t_minus1(&vc).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:25:    let result = t_quartal_reverse(&qvc).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:26:    let expected = quintal::t1(&vc).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:34:    let forward = t_quartal(&qvc).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:35:    let back = t_quartal_reverse(&forward).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:43:    let q1 = t_quartal(&qvc).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:44:    let q2 = t_quartal(&q1).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:45:    let q3 = t_quartal(&q2).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:46:    let q4 = t_quartal(&q3).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:49:        assert_eq!(q4.pitches()[i], vc.pitches()[i] - 12);
+crates/mt/tests/quartal/test_voicing.rs:60:    let q_cycle = quartal_inversion_cycle(&qvc).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:61:    let q5_cycle = inversion_cycle(&vc).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:87:    let q_pcs: std::collections::BTreeSet<_> = quartal_inversion_cycle(&qvc)
+crates/mt/tests/quartal/test_voicing.rs:92:    let q5_pcs: std::collections::BTreeSet<_> = inversion_cycle(&vc)
+crates/mt/tests/quartal/test_voicing.rs:107:    assert_eq!(quartal_l1_distances(&qvc).unwrap(), [12, 12, 12, 36]);
+crates/mt/tests/quartal/test_voicing.rs:117:            for &start_pc in &chord.pcs() {
+crates/mt/tests/quartal/test_voicing.rs:129:                            let dists = quartal_l1_distances(&qvc).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:9:    assert_eq!(voiced.pitches(), [57, 62, 67, 72]);
+crates/mt/tests/quartal/test_root_constructors.rs:17:        let p = voiced.pitches();
+crates/mt/tests/quartal/test_root_constructors.rs:23:            "PcChord {:?}: raw quartal intervals ({},{},{}) not all in {{4,5,6}}",
+crates/mt/tests/quartal/test_root_constructors.rs:24:            pc_chord.pcs(),
+crates/mt/tests/quartal/test_root_constructors.rs:38:        let p = voiced.pitches();
+crates/mt/tests/quartal/test_root_constructors.rs:51:            "PcChord {:?}: quartal raw intervals mismatch",
+crates/mt/tests/quartal/test_root_constructors.rs:52:            pc_chord.pcs()
+crates/mt/tests/quartal/test_root_constructors.rs:67:            pc_chord.pcs()
+crates/mt/tests/quartal/test_root_constructors.rs:78:        assert_eq!(v5.pitches()[i] - v3.pitches()[i], 24);
+crates/mt/tests/quartal/test_root_constructors.rs:86:    let p = voiced.pitches();
+crates/mt/tests/quartal/test_duality.rs:34:            t_quartal_reversal_equivalence(&qvc).unwrap(),
+crates/mt/tests/quartal/test_verification.rs:46:    assert_eq!(quartal_l1_distances(&qvc).unwrap(), [12, 12, 12, 36]);
+crates/mt/tests/quartal/test_verification.rs:53:    assert_eq!(quartal_l1_distances(&qvc).unwrap(), [12, 12, 12, 36]);
+crates/mt/tests/quintal/test_stack_contract.rs:99:    assert_eq!(chord.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_stack_contract.rs:209:    assert_eq!(native.pitches(), [48, 52, 57, 63]);
+crates/mt/tests/quintal/test_stack_contract.rs:213:    let nonroot = t_quartal(&root).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:214:    assert_eq!(root.pitches(), [57, 62, 67, 72]);
+crates/mt/tests/quintal/test_stack_contract.rs:215:    assert_eq!(nonroot.pitches(), [55, 60, 62, 69]);
+crates/mt/tests/quintal/test_stack_contract.rs:221:    assert_eq!(PcChord::new([9, 0, 7, 2]).unwrap().pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_stack_contract.rs:254:        theory::quintal::chord_scale(&physical),
+crates/mt/tests/quintal/test_stack_contract.rs:266:    assert_eq!(physical.pitches(), [48, 54, 60, 66]);
+crates/mt/tests/quintal/test_stack_contract.rs:285:        t_minus1(&low),
+crates/mt/tests/quintal/test_stack_contract.rs:295:        inversion_cycle(&high),
+crates/mt/tests/quintal/test_stack_contract.rs:303:        t1(&VoicedChord::new([48, 55, 62, 69]).unwrap())
+crates/mt/tests/quintal/test_stack_contract.rs:305:            .pitches(),
+crates/mt/tests/quintal/test_stack_contract.rs:315:        let expected = chord.pcs().map(|pc| (pc + n % 12) % 12);
+crates/mt/tests/quintal/test_stack_contract.rs:318:        assert_eq!(theory::quintal::transpose(&chord, n).pcs(), expected);
+crates/mt/tests/quintal/test_stack_contract.rs:329:        let reflected = chord.pcs().map(|pc| (12 - pc % 12 + n % 12) % 12);
+crates/mt/tests/quintal/test_stack_contract.rs:333:            theory::quintal::invert_transpose(&chord, n).pcs(),
+crates/mt/tests/quintal/test_stack_contract.rs:389:    assert_eq!(pc.pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_stack_contract.rs:398:    assert_eq!(voice.pitches(), [0, 12, 24, 36]);
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:50:    let up = inversion_cycle(&vc).unwrap().map(|chord| chord.pitches());
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:51:    let down = quartal_inversion_cycle(&qvc)
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:53:        .map(|chord| chord.pitches());
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:59:        quartal::t_quartal(&qvc).unwrap().pitches(),
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:72:    let q5: std::collections::BTreeSet<_> = inversion_cycle(&q5_root)
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:74:        .map(|chord| chord.pitches())
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:77:    let q4: std::collections::BTreeSet<_> = quartal_inversion_cycle(&q4_root)
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:79:        .map(|chord| chord.pitches())
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:101:        let q5_pcs: std::collections::BTreeSet<_> = inversion_cycle(&vc)
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:106:        let q4_pcs: std::collections::BTreeSet<_> = quartal_inversion_cycle(&qvc)
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:154:    assert!(quartal_c.pcs().contains(&0)); // quartal root C
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:155:    assert!(quartal_c.pcs().contains(&3)); // quintal root Eb
+crates/mt/tests/quartal/test_types.rs:136:    assert_eq!(qvc.pitches(), [48, 55, 62, 69]);
+crates/mt/tests/quartal/test_types.rs:189:    assert_eq!(pc.pcs(), [0, 2, 7, 9]);

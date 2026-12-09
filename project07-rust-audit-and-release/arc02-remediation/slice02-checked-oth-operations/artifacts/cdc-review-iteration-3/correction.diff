@@ -1,0 +1,124 @@
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate2-15x8jvyu/crates/mt/src/harmonize/candidates.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/harmonize/candidates.rs
+index 882d85e..7180454 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate2-15x8jvyu/crates/mt/src/harmonize/candidates.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/harmonize/candidates.rs
+@@ -18,10 +18,11 @@ pub(crate) fn candidates_for_top(
+     position: usize,
+ ) -> Result<Vec<VoicedChord>, HarmonizeError> {
+     // Build roots at octave 4 so the full inversion cycle stays in valid MIDI
+-    // range. t_minus1 can underflow if applied to very low pitches (e.g., MIDI 1),
+-    // and t1 applied 3 times climbs ~36 semitones above the root. Octave 4 (bottom
+-    // ≥ 48) gives headroom in both directions. The shift_to_top call afterward
+-    // moves to the actual target.
++    // range. For a safe root r, T1^4(r) is cumulatively r + [12; 4]; this is
++    // distinct from the nonuniform U3 -> U4 transition. The first three steps
++    // have aggregate L1 movement 36, not a 36-semitone shift of each voice.
++    // Octave 4 (bottom >= 48) gives headroom in both directions. The
++    // shift_to_top call afterward moves each candidate to the actual target.
+     const BASE_OCTAVE: u8 = 4;
+ 
+     let target_pc = target_top_midi % 12;
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate2-15x8jvyu/crates/mt/src/quintal/verification.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/verification.rs
+index f7daa70..abe7fbe 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate2-15x8jvyu/crates/mt/src/quintal/verification.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/verification.rs
+@@ -3,9 +3,11 @@
+ //!
+ //! The Universal L1 Law states that for every legal quintal voiced chord,
+ //! the L1 distances between consecutive inversions in the T1 cycle are
+-//! always `[12, 12, 12, 36]`. The first three steps move all voices by a
+-//! collective distance of 36 semitones; the next T1 step raises each voice
+-//! by an octave and is not part of the returned four-element cycle.
++//! always `[12, 12, 12, 36]`. Writing `U(k) = T1^k(r)`, four applications
++//! compose to `U4 = r + [12; 4]` relative to the original root. The single
++//! transition `U3 -> U4` can have nonuniform per-voice increments whose L1
++//! total is 12; it does not raise every voice by 12. The returned cycle is
++//! `U0..U3`, and its final distance closes from `U3` to the original `U0`.
+ 
+ use std::collections::BTreeMap;
+ 
+@@ -70,9 +72,55 @@ pub fn inversions_in_base(chord: &VoicedChord) -> Result<Vec<usize>, super::Quin
+ /// Returns `[d(inv0, inv1), d(inv1, inv2), d(inv2, inv3), d(inv3, inv0)]`.
+ ///
+ /// The Universal L1 Law asserts this is `[12, 12, 12, 36]` for every legal
+-/// quintal chord. Across the first three T1 steps, the four voices move by 36
+-/// semitones in total. A fourth step moves each voice up by 12 semitones and
+-/// lies outside this four-element array.
++/// quintal chord. For a safe root `r`, write `U(k) = T1^k(r)`: the cumulative
++/// composition satisfies `U4 - U0 = [12; 4]`. That does not describe the
++/// individual transition `U3 -> U4`, which can move voices by different
++/// amounts while totaling 12 semitones of L1 movement. The returned four
++/// elements are `U0..U3`; the final value 36 measures the closing distance
++/// from `U3` back to the original root `U0`, not the next forward transition.
++///
++/// # Examples
++///
++/// A safe reference root shows the difference between cumulative movement
++/// and the single transition after the returned four-element cycle:
++///
++/// ```
++/// use music_comp_mt::quintal::{
++///     inversion_cycle, inversion_l1_distances, t1, VoicedChord,
++/// };
++///
++/// fn main() -> Result<(), Box<dyn std::error::Error>> {
++///     let root = VoicedChord::new([48, 55, 62, 69])?;
++///     let root_pitches = root.pitches();
++///     let cycle = inversion_cycle(&root)?;
++///     let u3 = cycle[3].pitches();
++///     let u4 = t1(&cycle[3])?.pitches();
++///
++///     assert_eq!(u3, [57, 62, 72, 79]);
++///     assert_eq!(u4, [60, 67, 74, 81]);
++///
++///     let cumulative: [i16; 4] = std::array::from_fn(|voice| {
++///         i16::from(u4[voice]) - i16::from(root_pitches[voice])
++///     });
++///     assert_eq!(cumulative, [12, 12, 12, 12]);
++///
++///     let transition: [i16; 4] = std::array::from_fn(|voice| {
++///         i16::from(u4[voice]) - i16::from(u3[voice])
++///     });
++///     assert_eq!(transition, [3, 5, 2, 2]);
++///     let transition_l1: i16 = transition.iter().map(|step| step.abs()).sum();
++///     assert_eq!(transition_l1, 12);
++///
++///     let u3_from_root: [i16; 4] = std::array::from_fn(|voice| {
++///         i16::from(u3[voice]) - i16::from(root_pitches[voice])
++///     });
++///     assert_eq!(u3_from_root, [9, 7, 10, 10]);
++///     let closing_l1: i16 = u3_from_root.iter().map(|step| step.abs()).sum();
++///     assert_eq!(closing_l1, 36);
++///     assert_eq!(inversion_l1_distances(&root)?, [12, 12, 12, 36]);
++///     Ok(())
++/// }
++/// ```
+ ///
+ /// # Errors
+ ///
+diff --git a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate2-15x8jvyu/crates/mt/tests/quintal/test_fiber.rs b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_fiber.rs
+index 9b4165a..a7c63aa 100644
+--- a/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-cdc-candidate2-15x8jvyu/crates/mt/tests/quintal/test_fiber.rs
++++ b/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_fiber.rs
+@@ -189,15 +189,16 @@ fn test_l1_cycle_cost_72() {
+     assert_eq!(d12, 12);
+     assert_eq!(d23, 12);
+ 
+-    // The "closing" distance back to the ORIGINAL root (same octave)
+-    // is 36 because all four voices have ascended 3*12=36 semitones
+-    // over the preceding three steps. This gives the paper's
+-    // Universal L1 Law pattern [12, 12, 12, 36] with total 72.
++    // The "closing" distance back to the ORIGINAL root is 36 collectively:
++    // U3 - U0 = [9, 7, 10, 10], whose components sum to 36. This is not a
++    // 36-semitone shift of every voice. It gives the paper's Universal L1 Law
++    // pattern [12, 12, 12, 36] with total 72.
+     let d30 = l1_distance(&cycle[3], &cycle[0]);
+     assert_eq!(d30, 36);
+     assert_eq!(d01 + d12 + d23 + d30, 72);
+ 
+-    // The forward t1 step from inv3 to root' (T12) also costs 12:
++    // The next forward transition U3 -> U4 costs 12 in L1, while the cumulative
++    // composition gives U4 - U0 = [12; 4]:
+     let root_prime = t1(&cycle[3]).unwrap();
+     assert_eq!(l1_distance(&cycle[3], &root_prime), 12);
+ }
