@@ -1,0 +1,33 @@
+{
+  "author": "root",
+  "observed_utc": "2026-12-09T04:00:12.678229+00:00",
+  "purpose": "Additional readiness witnesses for existing RUST-010; no new finding ID, source/API decision or source mutation.",
+  "actual_runtime_source": "12dc43f2648333edff2a89a9b57052ee8cd56202",
+  "source_scope": ".worktrees/release-0.6.x library via unchanged diagnostic path dependency",
+  "current_accepted_source": "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+  "owning_module_sha256": "b448e1d4608df3131faca1f2d7cd053e02c2342718593139695bbfe17a9ee155",
+  "module_bytes_identical_between_pins": true,
+  "command": [
+    "cargo",
+    "run",
+    "--manifest-path",
+    "/tmp/mt-rs-oth-probe/Cargo.toml",
+    "--bin",
+    "counterpoint_boundaries",
+    "--offline"
+  ],
+  "target": "/tmp/mt-rs-root-review-target",
+  "exit": 0,
+  "observations": [
+    "CF[C4,D4]/CP[C5,A4] is accepted: closing P5, contrary final motion, no parallel or crossing",
+    "C4/Fb4 (diminished fourth) at middle is accepted exactly as C4/E4 (major third); sound both4 semitones, written intervals differ",
+    "The two-beat octave control actually contains parallel octaves and correctly reports parallel_perfect; it is not a positive proof of closing acceptance."
+  ],
+  "source_links": [
+    "https://viva.pressbooks.pub/openmusictheory/chapter/species-counterpoint/",
+    "https://pressbooks.nebraska.edu/openmusictheory/chapter/inversion-and-figured-bass/",
+    "https://music21.org/music21docs/moduleReference/moduleVoiceLeading.html"
+  ],
+  "interpretation": "OMT explicitly limits first-species closing to unison/octave and classifies augmented/diminished intervals dissonant. Existing five-rule-subset scope needs CDC to settle exact corresponding endpoint/written-interval contract; do not expand into all style rules or silently let a semitone-only checker claim full first species. Distinguish ordinary parallel motion from displaced/antiparallel conventions; music21 parallelFifth intentionally includes antiparallel. No universal style-policy change is inferred from that package.",
+  "proof_limits": "Fresh default-feature debug public calls only, no release/serde/candidate acceptance; current87 behavior is source-derived owning-module equivalence, not a fresh87 execution. All later implementation must revalidate accepted predecessor and exact core sound-coordinate API."
+}
