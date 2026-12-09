@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. A01/A02/A11/A03 are independently accepted and integrated; latest clean/pushed source is 2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4, exact accepted 165-input tree fae436e6 and unchanged audit-time lock bd95283. Slice 04 C3 closes only bounded normalized centrality after two preserved failed gates/refinements. Root owns source and all build directories. Slice05 coordinated core production is being prepared for review, not issued. A04–A10/A12/A13, full finding/P03/P08/P09, arc/release/project composition and Operator acceptance remain open.
+Status: active. Six bounded remediation capabilities are independently accepted; parser06 C2/4922d4d5 is accepted but awaits Root source integration. Latest integrated/pushed source remains1923fcf from05. A04 remains open for07/composition; stable15/A14 is next after accepted06 Git revalidation. Earlier source/status summaries below are historical; the current table/latest bubble-up govern.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -21,7 +21,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 03 | A11 | Dependent metadata and canonical graph ingestion — accepted source 89a727e |
 | 04 | A03 | Normalized undirected centrality — independently accepted/integrated source 2e8cf1f |
 | 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and caller plumbing — independently accepted/integrated/pushed source1923fcf |
-| 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence with preserved recognition contracts — canonical open set prepared from accepted1923fcf |
+| 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence and explicit fallback teaching — independently accepted C2/4922d4d5; Root integration pending |
 | 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation, including callers/finite boundaries/docs and release migration — execute after06before07 |
 | 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy |
 | 08 | A13 | Canonical set normal-order packing with preserved T/I/prime/Forte and OTH/export behavior |
@@ -138,3 +138,12 @@ A04 remains open until parser06 and assignment07 compose with this capability. N
 - 2026-12-09 v1.13 — Operator octave amendment supersedes numeric-block compatibility preservation. Added A14/stableSlice15 after06before07; retained existing07–14 IDs and all16 finding owners. Concrete CDC signed-octave/caller design is pending Root review before that packet; current source1923fcf still uses legacy OTH constructor semantics and cannot satisfy this new release gate. Final README/manual/release notes must teach the corrected convention.
 
 - 2026-12-09 v1.14 — Root adopted full CDC oth-scientific-octave-design.md: signedi8 scientific root factories/typed firsterrors, caller formulas, preservedrawMIDI/selectedstack and proportionateinput-equivalence proof; stable15 remains unissued until accepted06. Canonical parser06open set now prepared/reviewed from accepted1923fcf, nine criteria/14path allowance/allnative and actualREADME proof. The earlier provisional extraintakeSTOP is superseded for06 by coherent fullpreflight under explicitRoottransfer; missingcontract/capacity/drift stillstops affectedaction, independent acceptance unchanged.
+
+
+## Sixth usable increment bubble-up — 2026-12-09
+
+1. **Capability and integration:** Slice06 independently accepts all nine original rows at C2/4922d4d5503437a99ca792a8b6e1b234880fd261f956dd90c7ffd3da8b02b6ed, patchadf76b6e, over1923fcf. Unicode/maximal-prefix recognition, exact borrowed fragments/byte origins, Number precedence, composed directions/first-slash behavior and truthful fallback teaching are proved. Root integration/push is pending; cdc-verification.md and cdc-retrospective.md preserve failed C1 and the one correction.
+2. **New information / plan impact:** no dependency, algorithm, finding or structural sequence change. The two prose/current-readback gaps were resolved with exact executable/test/fence equivalence and fresh lint/docs/all14 README consumer proof. C1's eleven gates,95.82% line coverage, both-profile helper and26CLI facts remain at original e2c870bc/date, not fresh C2 runs. Only current acceptance/status/evidence is updated.
+3. **Scope and remaining owners:** all nine rows/initial14 paths plus exact two-prose correction accounted. A04 stays open for assignment07/composition. Adopted scientific-octave A14/stable15 follows Root's accepted06 integration/revalidation before07; old OTH constructor behavior is not release-ready. All16 findings/15 capabilities and remaining theory/CLI/package/manual/release/Operator gates remain owned and open.
+
+- 2026-12-09 v1.15 — Slice06 independently accepted C2/4922d4d5 with all nine original rows, preserved failed history and retrospective. Current06 table/status and A04 evidence updated; Root source integration still pending. No structural change, criterion rewrite or higher acceptance.

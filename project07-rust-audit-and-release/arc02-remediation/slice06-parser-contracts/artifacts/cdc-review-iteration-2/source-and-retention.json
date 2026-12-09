@@ -1,0 +1,37 @@
+{
+  "observed_utc": "2026-12-09T20:42:59.309429+00:00",
+  "c1_tree": "e2c870bcd509d3ce9c248483babb85591c9ac6bf4ef3ea98f65de429763a1bc0",
+  "c2_tree": "4922d4d5503437a99ca792a8b6e1b234880fd261f956dd90c7ffd3da8b02b6ed",
+  "c2_patch": "adf76b6efcdf62f0391d982bac6f1d08094852042f2ec863d553db70e157d598",
+  "head": "1923fcf84f366769d9a6cc04210a3a811499d09f",
+  "branch": "release/0.7.x",
+  "lock": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "index": "",
+  "inputs": 165,
+  "changed_vs_c1": [
+    "README.md",
+    "crates/mt/src/chord/mod.rs"
+  ],
+  "other_inputs_byte_identical": 163,
+  "reversals": [
+    {
+      "path": "README.md",
+      "old_region": "Chord recognition keeps its prefix and fallback rules: the first slash starts the bass or\ninversion suffix, an unrecognized quality defaults to Major/Triad, and extension search begins\nafter a recognized quality. Because `s` is a supported sharp spelling, `C sus2` is a suspended\nchord while `Csus2` starts with C-sharp and uses the default Major/Triad. Write the separator\nwhen you mean the suspended quality.",
+      "new_region": "Chord recognition keeps its prefix and fallback rules: the first slash starts the bass or\ninversion suffix, an unrecognized quality defaults to Major/Triad, and extension search begins\nafter a recognized quality. An unrecognized extension defaults to Triad.\n\nThe trimmed slash suffix is accepted as a `u8` inversion when possible and reduced modulo the\nchord's tone count. Otherwise, a recognized maximal pitch prefix selects the first exactly equal\nspelled tone; trailing text after a valid pitch prefix is tolerated, so `C/G trailing` selects G.\nAn empty suffix, an invalid or unrecognized pitch prefix, a nonmember bass, or a number outside\n`u8` falls back to root position (inversion zero).\n\nBecause `s` is a supported sharp spelling, `C sus2` is a suspended chord while `Csus2` starts with\nC-sharp and uses the default Major/Triad. Write the separator when you mean the suspended quality.",
+      "complete_c1_sha": "d2e72f37307353dc39c5674bf834fd567e6b3d7e089665c916d33b75cdd82515",
+      "complete_c2_sha": "02dea41845a2420d37bd084cd475f3ab64354b06615e035d229d3fe487b77ef9",
+      "outside_region_exact": true
+    },
+    {
+      "path": "crates/mt/src/chord/mod.rs",
+      "old_region": "    /// Unrecognized quality text retains the Major/Triad default. A symbolic slash bass is\n    /// matched against the chord's spelled tones; a numeric slash suffix retains the tolerant\n    /// `u8` inversion behavior. Parsing recognizes symbolic pitches and does not realize physical\n    /// notes.\n",
+      "new_region": "    /// Unrecognized quality text retains the Major/Triad default. An unrecognized extension\n    /// after a recognized quality defaults to Triad.\n    ///\n    /// The trimmed slash suffix is accepted as a `u8` inversion when possible and reduced modulo\n    /// the chord's tone count. Otherwise, a recognized maximal pitch prefix selects the first\n    /// exactly equal spelled tone; trailing text after a valid pitch prefix is tolerated.\n    /// An empty suffix, an invalid or unrecognized pitch prefix, a nonmember bass, or a number\n    /// outside `u8` falls back to root position (inversion zero).\n    /// Parsing recognizes symbolic pitches and does not realize physical notes.\n",
+      "complete_c1_sha": "bd375e136dc98c44a73ecdd95e3ea0e7dea29574ca378f01eb3c5beb448f71b5",
+      "complete_c2_sha": "26c576ecadd622207743bfbb2ded3c875a869130762ac08e08acb76bfa7e9716",
+      "outside_region_exact": true
+    }
+  ],
+  "raw_fence_blocks": 14,
+  "raw_fence_tags_order_bodies_delimiter_LFs_equal": true,
+  "mismatches": []
+}

@@ -1,0 +1,175 @@
+CLAUDE.md:56:Each theory type has a `from_regex()` constructor that recognizes the library's existing natural-language music notation vocabulary (e.g., "C# dominant seventh", "D Locrian"). These use `std::sync::LazyLock` compiled regexes. Returned `regex::Match` values borrow from the exact helper argument, and their ranges are UTF-8 byte offsets into that argument. `Pitch::from_regex` reads one maximal prefix at byte zero; `Pitch::try_parse` and `FromStr` validate the complete token. Quality and mode helpers retain their anchored and unanchored searches, order, and documented defaults; chord parsing stops at the first slash and searches extensions after the matched quality. Use typed constructors such as `Chord::new` and `Scale::new` when program logic already knows the kind. The CLI binary delegates to these parsers.
+crates/mt-cli/tests/cli_tests.rs:65:    assert!(Scale::from_regex(&format!("{tonic} Ionian")).is_ok());
+crates/mt-cli/tests/cli_tests.rs:66:    assert!(Chord::from_regex(&format!("{tonic} Major")).is_ok());
+crates/mt/src/note/pitch.rs:6:use std::str::FromStr;
+crates/mt/src/note/pitch.rs:22:static REGEX_PITCH: LazyLock<Regex> =
+crates/mt/src/note/pitch.rs:248:    pub fn try_parse(string: &str) -> Option<Self> {
+crates/mt/src/note/pitch.rs:316:    pub fn from_regex(string: &str) -> Result<(Self, Match<'_>), NoteError> {
+crates/mt/src/note/pitch.rs:317:        let pitch_match = REGEX_PITCH.find(string).ok_or(NoteError::InvalidPitch)?;
+crates/mt/src/note/pitch.rs:319:        let pitch = Self::try_parse(&string[pitch_match.start()..pitch_match.end()])
+crates/mt/src/note/pitch.rs:337:impl FromStr for Pitch {
+crates/mt/src/note/pitch.rs:341:        Self::try_parse(s).ok_or(NoteError::InvalidPitch)
+README.md:229:`FromStr` instead validate the complete string. Use typed constructors such as `Chord::new` and
+README.md:248:use std::str::FromStr;
+README.md:251:    let chord = Chord::from_regex(" C♯ minor major seventh ")?;
+README.md:258:    let major_seventh = Chord::from_regex("C Major Seventh")?;
+crates/mt/src/chord/mod.rs:159:    pub fn from_string(string: &str) -> Result<Self, ChordError> {
+crates/mt/src/chord/mod.rs:163:            .map(|x| Pitch::try_parse(x).ok_or_else(|| ChordError::InvalidNote(x.to_string())))
+crates/mt/src/chord/mod.rs:338:    pub fn from_regex(string: &str) -> Result<Self, ChordError> {
+crates/mt/src/chord/mod.rs:342:        let (pitch, pitch_match) = Pitch::from_regex(head).map_err(|error| match error {
+crates/mt/src/chord/mod.rs:348:            Pitch::from_regex(input[slash + 1..].trim())
+crates/mt/src/chord/mod.rs:359:        let (quality, quality_match_option) = Quality::from_regex(quality_input)?;
+crates/mt/src/chord/mod.rs:362:            Number::from_regex(&quality_input[quality_match.end()..])
+crates/mt-cli/src/cli.rs:214:    match Scale::from_regex_in_direction(&scale_args, direction) {
+crates/mt-cli/src/cli.rs:238:    match Chord::from_regex(&chord_args) {
+crates/mt/examples/geodesic.rs:392:    let start_pitch = parse_midi_pitch(start_pitch_str)
+crates/mt/examples/geodesic.rs:394:    let end_pitch = parse_midi_pitch(end_pitch_str)
+crates/mt/examples/orbit_progression.rs:353:    let root_midi = parse_midi_pitch(root_pitch_str)
+crates/mt/src/chord/quality.rs:6:static QUALITY_REGEXES: LazyLock<Vec<(Regex, Quality)>> = LazyLock::new(|| {
+crates/mt/src/chord/quality.rs:61:    pub fn from_regex(string: &str) -> Result<(Self, Option<Match<'_>>), ChordError> {
+crates/mt/src/chord/quality.rs:65:        for (regex, quality_enum) in &*QUALITY_REGEXES {
+crates/mt/src/chord/number.rs:6:static NUMBER_REGEXES: LazyLock<Vec<(Regex, Number)>> = LazyLock::new(|| {
+crates/mt/src/chord/number.rs:41:    pub fn from_regex(string: &str) -> Result<(Self, Option<Match<'_>>), ChordError> {
+crates/mt/src/chord/number.rs:42:        for (regex, number_enum) in &*NUMBER_REGEXES {
+crates/mt/src/note/mod.rs:83:/// assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+crates/mt/src/note/mod.rs:84:/// assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+crates/mt/src/note/mod.rs:85:/// assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+crates/mt/src/note/mod.rs:86:/// assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+crates/mt/src/note/mod.rs:88:pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
+crates/mt/src/note/mod.rs:111:    let pitch = Pitch::try_parse(pitch_part).ok_or(NoteError::InvalidPitch)?;
+crates/mt/src/note/mod.rs:241:        assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+crates/mt/src/note/mod.rs:242:        assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+crates/mt/src/note/mod.rs:243:        assert_eq!(parse_midi_pitch("C0").unwrap(), 12);
+crates/mt/src/note/mod.rs:244:        assert_eq!(parse_midi_pitch("C-1").unwrap(), 0);
+crates/mt/src/note/mod.rs:245:        assert_eq!(parse_midi_pitch("C9").unwrap(), 120);
+crates/mt/src/note/mod.rs:246:        assert_eq!(parse_midi_pitch("G9").unwrap(), 127);
+crates/mt/src/note/mod.rs:251:        assert_eq!(parse_midi_pitch("C#3").unwrap(), 49);
+crates/mt/src/note/mod.rs:252:        assert_eq!(parse_midi_pitch("F#4").unwrap(), 66);
+crates/mt/src/note/mod.rs:253:        assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+crates/mt/src/note/mod.rs:258:        assert_eq!(parse_midi_pitch("Db3").unwrap(), 49);
+crates/mt/src/note/mod.rs:259:        assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+crates/mt/src/note/mod.rs:264:        assert_eq!(parse_midi_pitch("B\u{266d}3").unwrap(), 58);
+crates/mt/src/note/mod.rs:265:        assert_eq!(parse_midi_pitch("D\u{266d}3").unwrap(), 49);
+crates/mt/src/note/mod.rs:270:        assert_eq!(parse_midi_pitch("C\u{266f}4").unwrap(), 61);
+crates/mt/src/note/mod.rs:275:        assert!(parse_midi_pitch("C10").is_err());
+crates/mt/src/note/mod.rs:276:        assert!(parse_midi_pitch("G#9").is_err());
+crates/mt/src/note/mod.rs:281:        assert!(parse_midi_pitch("").is_err());
+crates/mt/src/note/mod.rs:282:        assert!(parse_midi_pitch("X3").is_err());
+crates/mt/src/note/mod.rs:283:        assert!(parse_midi_pitch("C").is_err());
+crates/mt/src/note/mod.rs:284:        assert!(parse_midi_pitch("3C").is_err());
+crates/mt/src/note/mod.rs:406:        assert_eq!(parse_midi_pitch("Cb4"), Ok(59));
+crates/mt/src/note/mod.rs:407:        assert_eq!(parse_midi_pitch("B#3"), Ok(60));
+crates/mt/src/note/mod.rs:408:        assert_eq!(parse_midi_pitch("B#4"), Ok(72));
+crates/mt/src/note/mod.rs:410:            parse_midi_pitch("C10"),
+crates/mt/src/note/mod.rs:416:            parse_midi_pitch("Cb-1"),
+crates/mt/src/note/mod.rs:422:            parse_midi_pitch("B#9"),
+crates/mt/src/note/mod.rs:428:            parse_midi_pitch("C32767"),
+crates/mt/src/note/mod.rs:434:            parse_midi_pitch("C-32768"),
+crates/mt/src/note/mod.rs:439:        assert_eq!(parse_midi_pitch("C32768"), Err(NoteError::InvalidPitch));
+crates/mt/src/note/mod.rs:441:            Pitch::try_parse(&format!("C{}", "b".repeat(128)))
+crates/mt/src/note/mod.rs:446:        assert!(Pitch::try_parse(&format!("C{}", "b".repeat(129))).is_none());
+crates/mt/src/note/mod.rs:447:        assert!(Pitch::try_parse(&format!("C{}", "#".repeat(128))).is_none());
+crates/mt/src/note/mod.rs:455:        assert!(Pitch::try_parse("C#b").is_none());
+crates/mt/src/scale/mod.rs:243:    pub fn from_regex_in_direction(string: &str, direction: Direction) -> Result<Self, ScaleError> {
+crates/mt/src/scale/mod.rs:245:        let (tonic, tonic_match) = Pitch::from_regex(input).map_err(|error| match error {
+crates/mt/src/scale/mod.rs:250:        let (mode, _) = Mode::from_regex(mode_string)?;
+crates/mt/src/scale/mod.rs:266:    pub fn from_regex(string: &str) -> Result<Self, ScaleError> {
+crates/mt/src/scale/mod.rs:267:        Self::from_regex_in_direction(string, Direction::Ascending)
+crates/mt/tests/chord/test_quality.rs:11:        let (number, _) = Number::from_regex(string).unwrap();
+crates/mt/tests/chord/test_quality.rs:18:        let (number, _) = Number::from_regex(string).unwrap();
+crates/mt/tests/chord/test_quality.rs:34:            let (quality, matched) = Quality::from_regex(input).unwrap();
+crates/mt/tests/chord/test_quality.rs:42:        let (quality, matched) = Quality::from_regex("junk minor").unwrap();
+crates/mt/tests/chord/test_quality.rs:45:        let (quality, matched) = Quality::from_regex("major").unwrap();
+crates/mt/src/quintal/orbit.rs:10:use std::str::FromStr;
+crates/mt/src/quintal/orbit.rs:195:impl FromStr for Orbit {
+crates/mt/src/scale/mode.rs:8:static MODE_REGEXES: LazyLock<Vec<(Regex, Mode)>> = LazyLock::new(|| {
+crates/mt/src/scale/mode.rs:83:    pub fn from_regex(string: &str) -> Result<(Self, Match<'_>), ScaleError> {
+crates/mt/src/scale/mode.rs:85:        for (regex, mode_enum) in &*MODE_REGEXES {
+crates/mt/tests/chord/test_number.rs:11:        let (number, _) = Number::from_regex(string).unwrap();
+crates/mt/tests/chord/test_number.rs:18:        let (number, _) = Number::from_regex(string).unwrap();
+crates/mt/tests/chord/test_number.rs:44:            let (number, matched) = Number::from_regex(input).unwrap();
+crates/mt/tests/chord/test_number.rs:51:        assert!(Number::from_regex("7").is_err());
+crates/mt/tests/scale/test_additional_scales.rs:208:        let scale = Scale::from_regex("C pentatonic major").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:214:        let scale = Scale::from_regex("A pentatonic minor").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:220:        let scale = Scale::from_regex("E blues").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:226:        let scale = Scale::from_regex("F chromatic").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:231:        let scale = Scale::from_regex("G whole tone").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:239:        let scale1 = Scale::from_regex("C pent maj").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:240:        let scale2 = Scale::from_regex("C pentatonic major").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:244:        let scale1 = Scale::from_regex("A pent min").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:245:        let scale2 = Scale::from_regex("A pentatonic minor").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:249:        let scale1 = Scale::from_regex("D wholetone").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:250:        let scale2 = Scale::from_regex("D whole tone").unwrap();
+crates/mt/tests/coverage.rs:31:    let err = Pitch::from_regex("!!!").unwrap_err();
+crates/mt/tests/coverage.rs:38:    let err = Chord::from_regex("!!!").unwrap_err();
+crates/mt/tests/coverage.rs:45:    let err = Chord::from_string("X Y Z").unwrap_err();
+crates/mt/tests/coverage.rs:193:    use std::str::FromStr;
+crates/mt/tests/coverage.rs:201:    use std::str::FromStr;
+crates/mt/tests/coverage.rs:237:    let pitch = Pitch::try_parse("C##").unwrap();
+crates/mt/tests/coverage.rs:243:    let pitch = Pitch::try_parse("Bbb").unwrap();
+crates/mt/tests/coverage.rs:249:    let pitch = Pitch::try_parse("G").unwrap();
+crates/mt/tests/coverage.rs:255:    assert!(Pitch::try_parse("").is_none());
+crates/mt/tests/coverage.rs:256:    assert!(Pitch::try_parse("123").is_none());
+crates/mt/tests/coverage.rs:261:    let pitch = Pitch::try_parse("E♭").unwrap();
+crates/mt/tests/coverage.rs:304:    let chord = Chord::from_regex("C/E").unwrap();
+crates/mt/tests/coverage.rs:310:    let chord = Chord::from_regex("C/2").unwrap();
+crates/mt/tests/coverage.rs:316:    let chord = Chord::from_regex("C dominant seventh").unwrap();
+crates/mt/tests/coverage.rs:323:    let chord = Chord::from_regex("B diminished").unwrap();
+crates/mt/tests/coverage.rs:330:    let result = Chord::from_string("C G");
+crates/mt/tests/coverage.rs:336:    let chord = Chord::from_string("C E G").unwrap();
+crates/mt/tests/coverage.rs:343:    assert!(Chord::from_string("C").is_err());
+crates/mt/tests/coverage.rs:468:    let scale = Scale::from_regex("C harmonic minor").unwrap();
+crates/mt/tests/coverage.rs:474:    let scale = Scale::from_regex("C melodic minor").unwrap();
+crates/mt/tests/chord/test_regex.rs:7:        let chord = Chord::from_regex(string).unwrap();
+crates/mt/tests/chord/test_regex.rs:252:            let chord = Chord::from_regex(input).unwrap();
+crates/mt/tests/chord/test_regex.rs:259:        let c_major_g_seventh = Chord::from_regex("C major/G seventh").unwrap();
+crates/mt/tests/chord/test_regex.rs:263:        let g_sharp_bass = Chord::from_regex("C major/Gseventh").unwrap();
+crates/mt/tests/chord/test_regex.rs:268:        let chord = Chord::from_regex(" C♯ minor major seventh ").unwrap();
+crates/mt/tests/chord/test_regex.rs:289:                Chord::from_regex(input).unwrap_err(),
+crates/mt/tests/note/test_notes_trait.rs:57:        let c_major = Chord::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:69:        let c_major_scale = Scale::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:86:        let g_major_scale = Scale::from_regex("G major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:102:        let f_major_scale = Scale::from_regex("F major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:118:        let d_minor = Chord::from_regex("D minor").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:127:        let fs_major = Chord::from_regex("F# major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:139:        let c_major = Scale::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:157:        let c_maj7 = Chord::from_regex("C major seventh").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:170:        let b_dim = Chord::from_regex("B diminished").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:182:        let c_chromatic = Scale::from_regex("C chromatic").unwrap();
+crates/mt/tests/chord/test_chord.rs:139:        let chord = Chord::from_regex("F major");
+crates/mt/tests/chord/test_chord.rs:148:        let chord = Chord::from_regex("F/C");
+crates/mt/tests/chord/test_chord.rs:149:        let chord_num = Chord::from_regex("F/2");
+crates/mt/tests/chord/test_chord.rs:162:        let c = Pitch::try_parse("C").unwrap();
+crates/mt/tests/chord/test_chord.rs:181:            let chord = Chord::from_string(chord_pair.1).unwrap();
+crates/mt/tests/chord/test_chord.rs:194:                Chord::from_regex(invalid_chord).is_err(),
+crates/mt/tests/note/test_pitch.rs:42:            let p = Pitch::try_parse(string).unwrap();
+crates/mt/tests/note/test_pitch.rs:51:            assert!(Pitch::try_parse(string).is_none());
+crates/mt/tests/note/test_pitch.rs:322:        let flat_128 = Pitch::try_parse(&flat_text).unwrap();
+crates/mt/tests/note/test_pitch.rs:325:        assert!(Pitch::try_parse(&format!("C{}", "b".repeat(129))).is_none());
+crates/mt/tests/note/test_pitch.rs:326:        assert!(Pitch::try_parse(&format!("C{}", "#".repeat(128))).is_none());
+crates/mt/tests/note/test_pitch.rs:327:        assert!(Pitch::try_parse(&format!("C{}", "x".repeat(64))).is_none());
+crates/mt/tests/note/test_pitch.rs:328:        assert!(Pitch::try_parse("C#b").is_none());
+crates/mt/tests/note/test_pitch.rs:329:        assert!(Pitch::try_parse("Cb#").is_none());
+crates/mt/tests/note/test_pitch.rs:345:            let (pitch, matched) = Pitch::from_regex(input).unwrap();
+crates/mt/tests/note/test_pitch.rs:353:            assert_eq!(Pitch::try_parse(input), None, "{input}");
+crates/mt/tests/note/test_pitch.rs:361:            Pitch::from_regex("C#b").unwrap_err(),
+crates/mt/tests/note/test_pitch.rs:365:            Pitch::from_regex("C♯b").unwrap_err(),
+crates/mt/tests/note/test_pitch.rs:369:            Pitch::from_regex(" C#").unwrap_err(),
+crates/mt/tests/note/test_pitch.rs:375:        let (flat, matched) = Pitch::from_regex(&flat_input).unwrap();
+crates/mt/tests/note/test_pitch.rs:379:            Pitch::from_regex(&format!("{flat_text}#tail")).unwrap_err(),
+crates/mt/tests/note/test_pitch.rs:383:            Pitch::from_regex(&format!("C{}", "b".repeat(129))).unwrap_err(),
+crates/mt/tests/note/test_pitch.rs:387:            Pitch::from_regex(&format!("C{}", "#".repeat(128))).unwrap_err(),
+crates/mt/tests/note/test_note.rs:19:            assert_eq!(parse_midi_pitch(text), Ok(expected), "{text}");
+crates/mt/tests/note/test_note.rs:30:                parse_midi_pitch(text),
+crates/mt/tests/note/test_note.rs:38:                parse_midi_pitch(malformed),
+crates/mt/tests/scale/test_regex.rs:83:            let scale = Scale::from_regex(string).unwrap();
+crates/mt/tests/scale/test_regex.rs:106:            let (mode, matched) = Mode::from_regex(input).unwrap();
+crates/mt/tests/scale/test_regex.rs:113:            Mode::from_regex("junk dorian").unwrap_err(),
+crates/mt/tests/scale/test_regex.rs:118:            Scale::from_regex_in_direction(" C♯ dorian ", Direction::Ascending).unwrap();
+crates/mt/tests/scale/test_regex.rs:120:            Scale::from_regex_in_direction(" C♯ dorian ", Direction::Descending).unwrap();
+crates/mt/tests/scale/test_regex.rs:121:        let wrapped = Scale::from_regex("C dorian").unwrap();
+crates/mt/tests/scale/test_regex.rs:154:            let scale = Scale::from_regex(input).unwrap();
+crates/mt/tests/scale/test_regex.rs:160:            Scale::from_regex("C nonsense dorian").unwrap_err(),
+crates/mt/tests/scale/test_regex.rs:165:                Scale::from_regex(input).unwrap_err(),
+crates/mt/tests/scale/test_scale.rs:397:                Scale::from_regex(invalid_scale).is_err(),
+crates/mt/tests/scale/test_scale.rs:417:            Scale::from_regex_in_direction("C major", Direction::Descending).unwrap();

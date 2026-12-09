@@ -1,0 +1,22 @@
+--- C1/crates/mt/src/chord/mod.rs
++++ C2/crates/mt/src/chord/mod.rs
+@@ -320,10 +320,15 @@
+     /// Leading and trailing whitespace around the complete input is ignored. The first slash
+     /// ends the chord prefix; the root is read first, quality is recognized at the beginning of
+     /// the exact remaining prefix, and the extension search starts after that quality match.
+-    /// Unrecognized quality text retains the Major/Triad default. A symbolic slash bass is
+-    /// matched against the chord's spelled tones; a numeric slash suffix retains the tolerant
+-    /// `u8` inversion behavior. Parsing recognizes symbolic pitches and does not realize physical
+-    /// notes.
++    /// Unrecognized quality text retains the Major/Triad default. An unrecognized extension
++    /// after a recognized quality defaults to Triad.
++    ///
++    /// The trimmed slash suffix is accepted as a `u8` inversion when possible and reduced modulo
++    /// the chord's tone count. Otherwise, a recognized maximal pitch prefix selects the first
++    /// exactly equal spelled tone; trailing text after a valid pitch prefix is tolerated.
++    /// An empty suffix, an invalid or unrecognized pitch prefix, a nonmember bass, or a number
++    /// outside `u8` falls back to root position (inversion zero).
++    /// Parsing recognizes symbolic pitches and does not realize physical notes.
+     ///
+     /// # Errors
+     ///

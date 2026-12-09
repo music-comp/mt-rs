@@ -1,0 +1,22 @@
+--- C1/README.md
++++ C2/README.md
+@@ -231,9 +231,16 @@
+ 
+ Chord recognition keeps its prefix and fallback rules: the first slash starts the bass or
+ inversion suffix, an unrecognized quality defaults to Major/Triad, and extension search begins
+-after a recognized quality. Because `s` is a supported sharp spelling, `C sus2` is a suspended
+-chord while `Csus2` starts with C-sharp and uses the default Major/Triad. Write the separator
+-when you mean the suspended quality.
++after a recognized quality. An unrecognized extension defaults to Triad.
++
++The trimmed slash suffix is accepted as a `u8` inversion when possible and reduced modulo the
++chord's tone count. Otherwise, a recognized maximal pitch prefix selects the first exactly equal
++spelled tone; trailing text after a valid pitch prefix is tolerated, so `C/G trailing` selects G.
++An empty suffix, an invalid or unrecognized pitch prefix, a nonmember bass, or a number outside
++`u8` falls back to root position (inversion zero).
++
++Because `s` is a supported sharp spelling, `C sus2` is a suspended chord while `Csus2` starts with
++C-sharp and uses the default Major/Triad. Write the separator when you mean the suspended quality.
+ 
+ ```rust
+ use music_comp_mt::chord::{Chord, Number, Quality};

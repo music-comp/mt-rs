@@ -1,6 +1,6 @@
 # Core parser contract repair — delivery 06
 
-Status: correction candidate2 returned and Root-pinned for independent review. C1 failed teaching/current-intake gate is preserved; issued iteration01 is the current assignment, with one refinement used. All nine rows stay open until the complete correction verdict. Source tree4922d4d5 is frozen and Root-owned pending the explicit reviewer transfer below.
+Status: independently accepted candidate2/iteration01 at Root tree4922d4d5; all nine original rows done, failed C1 history preserved. Exact source integration/push remains Root-owned and pending. Review target and source custody return at final freeze; stable15 follows accepted06 Git revalidation.
 
 ## Outcome, authority and preserved scope
 
@@ -86,3 +86,5 @@ Current assignment: initial cc-prompt.md prepared for issue after publication; n
 
 
 2026-12-09 v1.5 — Actual iteration01 issue/transfer was published planningc9ae296, prompt SHA38e5f5873b28a69d3827971b030f116588af112de8f5ceb39f8c8b38611cb3ba. CC returned C2 with fresh lint/docs/all14 complete README outcomes attested and honest current readings/query/close. Root reconstructed165-input tree4922d4d5503437a99ca792a8b6e1b234880fd261f956dd90c7ffd3da8b02b6ed / patchadf76b6efcdf62f0391d982bac6f1d08094852042f2ec863d553db70e157d598, unchanged lock/empty index. Exact two allowed prose reversals restore full C1 hashes;163 other inputs and14 raw fence blocks are identical. Root read full current log/close and corrected prose; root checker LF recovery is preserved in artifacts/iteration01-root-review-transfer.md. One actual refinement used, all9 first-five/all-open unchanged. Publishing this return precedes separate explicit selected CDC read-onlySource/exclusive reviewtarget transfer; Root retains Git/index/remotes. Independent acceptance/retro/bubble-up/integration remain pending, with15/A14 next before07.
+
+2026-12-09 v1.4 — CDC independently accepts C2/iteration01 at165-input4922d4d5/patchadf76b6e after exact two-prose/163-input/raw14-fence equivalence, fresh lint/docs/all14 README proof and current lossless query/readback/close review. C1 eleven-gate/math/CLI/95.82% evidence retained only at e2c870bc/date. All nine original rows done; initial/iteration prompt and failed verdict/retro preserved. No source commit/push or higher acceptance inferred; Root integrates before15.

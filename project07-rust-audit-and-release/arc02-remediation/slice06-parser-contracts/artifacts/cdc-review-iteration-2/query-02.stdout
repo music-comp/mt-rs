@@ -1,0 +1,90 @@
+crates/mt-cli/tests/cli_tests.rs:69:        ["scale", tonic.as_str(), "Ionian"],
+crates/mt-cli/tests/cli_tests.rs:70:        ["chord", tonic.as_str(), "Major"],
+crates/mt/src/chord/mod.rs:335:    /// Returns [`ChordError::InvalidRegex`] when the
+crates/mt/src/chord/mod.rs:339:        let input = string.trim();
+crates/mt/src/chord/mod.rs:343:            NoteError::InvalidPitch => ChordError::InvalidRegex,
+crates/mt/src/chord/mod.rs:348:            Pitch::from_regex(input[slash + 1..].trim())
+crates/mt/src/chord/mod.rs:350:            Err(NoteError::InvalidPitch)
+crates/mt/src/chord/mod.rs:353:            input[slash + 1..].trim().parse::<u8>().ok()
+crates/mt/src/chord/mod.rs:358:        let quality_input = &head[pitch_match.end()..];
+crates/mt/src/chord/mod.rs:362:            Number::from_regex(&quality_input[quality_match.end()..])
+crates/mt/src/chord/number.rs:39:    /// Returns [`ChordError::InvalidRegex`] when no
+crates/mt/src/chord/number.rs:50:        Err(ChordError::InvalidRegex)
+crates/mt-cli/src/cli.rs:262:    let trimmed = s.trim();
+crates/mt/src/note/pitch.rs:314:    /// Returns [`NoteError::InvalidPitch`] if there is no
+crates/mt/src/note/pitch.rs:317:        let pitch_match = REGEX_PITCH.find(string).ok_or(NoteError::InvalidPitch)?;
+crates/mt/src/note/pitch.rs:319:        let pitch = Self::try_parse(&string[pitch_match.start()..pitch_match.end()])
+crates/mt/src/note/pitch.rs:320:            .ok_or(NoteError::InvalidPitch)?;
+crates/mt/src/note/pitch.rs:341:        Self::try_parse(s).ok_or(NoteError::InvalidPitch)
+crates/mt/src/chord/errors.rs:9:    InvalidRegex,
+crates/mt/src/chord/errors.rs:21:            ChordError::InvalidRegex => write!(f, "invalid regex"),
+crates/mt/src/chord/errors.rs:48:        ChordError::InvalidRegex
+crates/mt/examples/orbit_progression.rs:49:        let trimmed = line.trim();
+crates/mt/examples/orbit_progression.rs:305:        .map(|i| args[i + 1].as_str())
+crates/mt/examples/orbit_progression.rs:316:        .map(|i| args[i + 1].as_str())
+crates/mt/src/note/mod.rs:75:/// Returns [`NoteError::InvalidPitch`] for malformed syntax or an octave outside `i16`,
+crates/mt/src/note/mod.rs:89:    let s = s.trim();
+crates/mt/src/note/mod.rs:91:        return Err(NoteError::InvalidPitch);
+crates/mt/src/note/mod.rs:105:        return Err(NoteError::InvalidPitch);
+crates/mt/src/note/mod.rs:111:    let pitch = Pitch::try_parse(pitch_part).ok_or(NoteError::InvalidPitch)?;
+crates/mt/src/note/mod.rs:112:    let octave: i16 = octave_part.parse().map_err(|_| NoteError::InvalidPitch)?;
+crates/mt/src/note/mod.rs:439:        assert_eq!(parse_midi_pitch("C32768"), Err(NoteError::InvalidPitch));
+crates/mt/examples/geodesic.rs:355:            .map(|i| args[i + 1].as_str())
+crates/mt/src/note/errors.rs:9:    InvalidPitch,
+crates/mt/src/note/errors.rs:22:            Self::InvalidPitch => write!(f, "invalid pitch class"),
+crates/mt/src/note/errors.rs:46:        NoteError::InvalidPitch
+crates/mt/src/chord/quality.rs:63:        let input = string.trim_end();
+crates/mt/tests/chord/test_quality.rs:37:            assert_eq!(matched.as_str(), token, "{input}");
+crates/mt/tests/chord/test_quality.rs:38:            assert_eq!((matched.start(), matched.end()), (start, end), "{input}");
+crates/mt/tests/chord/test_quality.rs:39:            assert_eq!(&input[matched.start()..matched.end()], token, "{input}");
+crates/mt/tests/chord/test_quality.rs:47:        assert_eq!(matched.unwrap().as_str(), "maj");
+crates/mt/src/scale/mod.rs:240:    /// Returns [`ScaleError::InvalidRegex`] for an invalid tonic prefix, or
+crates/mt/src/scale/mod.rs:241:    /// [`ScaleError::ModeFromRegex`]
+crates/mt/src/scale/mod.rs:244:        let input = string.trim();
+crates/mt/src/scale/mod.rs:246:            crate::note::NoteError::InvalidPitch => ScaleError::InvalidRegex,
+crates/mt/src/scale/mod.rs:249:        let mode_string = &input[tonic_match.end()..];
+crates/mt/src/scale/mode.rs:2:use crate::scale::errors::ScaleError::ModeFromRegex;
+crates/mt/src/scale/mode.rs:81:    /// Returns [`ScaleError::ModeFromRegex`] when no
+crates/mt/src/scale/mode.rs:84:        let input = string.trim_end();
+crates/mt/src/scale/mode.rs:93:        Err(ModeFromRegex)
+crates/mt/src/quintal/orbit.rs:199:        match s.trim().to_uppercase().as_str() {
+crates/mt/tests/chord/test_regex.rs:290:                ChordError::InvalidRegex,
+crates/mt/tests/chord/test_number.rs:47:            assert_eq!(matched.as_str(), token, "{input}");
+crates/mt/tests/chord/test_number.rs:48:            assert_eq!((matched.start(), matched.end()), (start, end), "{input}");
+crates/mt/tests/chord/test_number.rs:49:            assert_eq!(&input[matched.start()..matched.end()], token, "{input}");
+crates/mt/src/scale/errors.rs:12:    ModeFromRegex,
+crates/mt/src/scale/errors.rs:14:    InvalidRegex,
+crates/mt/src/scale/errors.rs:27:            ScaleError::ModeFromRegex => write!(f, "cannot determine mode"),
+crates/mt/src/scale/errors.rs:28:            ScaleError::InvalidRegex => write!(f, "invalid scale regex"),
+crates/mt/src/scale/errors.rs:52:        ScaleError::ModeFromRegex
+crates/mt/tests/quintal/test_centrality.rs:57:    assert_eq!(provenance["projection_date"].as_str(), Some("2026-12-09"));
+crates/mt/tests/quintal/test_centrality.rs:59:        provenance["exact_oracle_sha256"].as_str(),
+crates/mt/tests/quintal/test_centrality.rs:63:        provenance["construction"].as_str(),
+crates/mt/tests/quintal/test_centrality.rs:67:        provenance["method"].as_str(),
+crates/mt/tests/coverage.rs:66:    let msg = format!("{}", theory::scale::ScaleError::ModeFromRegex);
+crates/mt/tests/coverage.rs:72:    let msg = format!("{}", theory::scale::ScaleError::InvalidRegex);
+crates/mt/tests/coverage.rs:92:    let note_err = theory::note::NoteError::InvalidPitch;
+crates/mt/tests/coverage.rs:96:        theory::scale::ScaleError::Note(theory::note::NoteError::InvalidPitch)
+crates/mt/tests/coverage.rs:105:    let note_err = theory::note::NoteError::InvalidPitch;
+crates/mt/tests/coverage.rs:109:        theory::chord::ChordError::Note(theory::note::NoteError::InvalidPitch)
+crates/mt/tests/coverage.rs:595:    assert_eq!(note_err, theory::note::NoteError::InvalidPitch);
+crates/mt/tests/coverage.rs:603:    assert_eq!(chord_err, theory::chord::ChordError::InvalidRegex);
+crates/mt/tests/coverage.rs:611:    assert_eq!(scale_err, theory::scale::ScaleError::ModeFromRegex);
+crates/mt/tests/note/test_pitch.rs:347:            assert_eq!(matched.as_str(), token, "{input}");
+crates/mt/tests/note/test_pitch.rs:348:            assert_eq!((matched.start(), matched.end()), (start, end), "{input}");
+crates/mt/tests/note/test_pitch.rs:349:            assert_eq!(&input[matched.start()..matched.end()], token, "{input}");
+crates/mt/tests/note/test_pitch.rs:356:                Err(NoteError::InvalidPitch),
+crates/mt/tests/note/test_pitch.rs:362:            NoteError::InvalidPitch
+crates/mt/tests/note/test_pitch.rs:366:            NoteError::InvalidPitch
+crates/mt/tests/note/test_pitch.rs:370:            NoteError::InvalidPitch
+crates/mt/tests/note/test_pitch.rs:377:        assert_eq!(matched.end(), flat_text.len());
+crates/mt/tests/note/test_pitch.rs:380:            NoteError::InvalidPitch
+crates/mt/tests/note/test_pitch.rs:384:            NoteError::InvalidPitch
+crates/mt/tests/note/test_pitch.rs:388:            NoteError::InvalidPitch
+crates/mt/tests/note/test_note.rs:39:                Err(NoteError::InvalidPitch),
+crates/mt/tests/scale/test_regex.rs:108:            assert_eq!(matched.as_str(), token, "{input}");
+crates/mt/tests/scale/test_regex.rs:109:            assert_eq!((matched.start(), matched.end()), (start, end), "{input}");
+crates/mt/tests/scale/test_regex.rs:110:            assert_eq!(&input[matched.start()..matched.end()], token, "{input}");
+crates/mt/tests/scale/test_regex.rs:114:            ScaleError::ModeFromRegex
+crates/mt/tests/scale/test_regex.rs:161:            ScaleError::ModeFromRegex
+crates/mt/tests/scale/test_regex.rs:166:                ScaleError::InvalidRegex,
