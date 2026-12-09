@@ -565,5 +565,43 @@
       "voice_leading"
     ],
     "finalization": "Topics are a provisional coverage route, not a required number of files. Resolve partition against accepted13/14 APIs/workflows, inspect actualsource and compile/run complete examples; metadata/link checks alone do not prove correctness. Fresh independent forward tasks get skill and minimal rawrepo only, no expected answer/chat/planning key."
+  },
+  "feature_boundary_teaching": {
+    "utc": "2026-12-09T19:10:47.891480+00:00",
+    "state": "Immutable accepted05 Git objects only while CC owns live Source; static feature observations, not new native execution. Revalidate final13/14 manifests.",
+    "sources": [
+      {
+        "path": "crates/mt/Cargo.toml",
+        "source_commit": "1923fcf84f366769d9a6cc04210a3a811499d09f",
+        "sha256": "9be3b2c636d677cbc3dfcb18b5d47a8209e0124fddd8de01e45c8f736116022e"
+      },
+      {
+        "path": "crates/mt-cli/Cargo.toml",
+        "source_commit": "1923fcf84f366769d9a6cc04210a3a811499d09f",
+        "sha256": "d20ae0afdaabe9e38e2f81b60b5d9a6e5726ef400f7c43d48ab219f842b1199a"
+      },
+      {
+        "path": "crates/mt/src/note/mod.rs",
+        "source_commit": "1923fcf84f366769d9a6cc04210a3a811499d09f",
+        "sha256": "2b5ec8c8dc6098541a9f4e2b0ae2579a2b10d5f50f4124619c410329709c73ab"
+      },
+      {
+        "path": "crates/mt/src/quintal/constructors.rs",
+        "source_commit": "1923fcf84f366769d9a6cc04210a3a811499d09f",
+        "sha256": "7588e24101e232324e2f4050d51fa2a8e2a918c1f38f0e992a3a6000ea3b1907"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "source_commit": "1923fcf84f366769d9a6cc04210a3a811499d09f",
+        "sha256": "71bf65c3cd3511cc195662ecbd5cbee36407ae72458268816163d989d5648414"
+      }
+    ],
+    "facts": [
+      "The library has empty default features. midi enables checked Note::midi_pitch only; parse_midi_pitch and OTH MIDI-valued carriers/factories remain available without that flag. Do not teach midi as gating every MIDI-related operation.",
+      "The optional serde feature enables serialization paths; dependent invariant-carrying models use checked deserialization rather than a blanket claim that every public type only derives serde. Raw and dependent wire policies differ.",
+      "The CLI depends on the library with serde enabled, so workspace testing can unify serde into a library build. Keep independent -p music-comp-mt --no-default-features test states when maintaining feature boundaries.",
+      "The current library dependencies include regex, strum/strum_macros and thiserror, not clap; clap belongs to CLI. Do not repeat the stale CLAUDE dependency sentence. Pin final facts to accepted Cargo manifests rather than a prose count.",
+      "MIDI-export examples use the existing repository/dev dependency midly and actual example commands; the removed historical playback system is not a current runtime feature. No new async/audio/synth dependency or global skill installation is implied."
+    ]
   }
 }
