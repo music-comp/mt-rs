@@ -21,12 +21,11 @@ pub struct CounterpointResult {
 }
 
 fn absolute_pitch(note: &Note) -> i16 {
-    note.octave as i16 * 12 + note.pitch.as_u8() as i16
+    note.absolute_semitones()
 }
 
 fn interval_class(a: &Note, b: &Note) -> u8 {
-    let diff = (absolute_pitch(b) - absolute_pitch(a)).unsigned_abs() as u8;
-    diff % 12
+    ((i32::from(absolute_pitch(b)) - i32::from(absolute_pitch(a))).unsigned_abs() % 12) as u8
 }
 
 /// Consonant intervals in first species: P1(0), m3(3), M3(4), P5(7), m6(8), M6(9).
@@ -137,5 +136,32 @@ pub fn check_first_species(cantus_firmus: &[Note], counterpoint: &[Note]) -> Cou
     CounterpointResult {
         valid: violations.is_empty(),
         violations,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::note::{NoteLetter, Pitch};
+
+    #[test]
+    fn core_sound_contract_wide_absolute_difference_is_reduced_before_narrowing() {
+        let c0 = Note::new(Pitch::new(NoteLetter::C, 0), 0);
+        let c22 = Note::new(Pitch::new(NoteLetter::C, 0), 22);
+        assert_eq!(interval_class(&c0, &c22), 0);
+
+        let cf = [
+            Note::new(Pitch::new(NoteLetter::C, -1), 4),
+            Note::new(Pitch::new(NoteLetter::C, 0), 4),
+        ];
+        let cp = [
+            Note::new(Pitch::new(NoteLetter::B, 0), 3),
+            Note::new(Pitch::new(NoteLetter::G, 0), 4),
+        ];
+        let result = check_first_species(&cf, &cp);
+        assert!(!result
+            .violations
+            .iter()
+            .any(|violation| violation.rule == "voice_crossing"));
     }
 }

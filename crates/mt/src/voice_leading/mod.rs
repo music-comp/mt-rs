@@ -25,7 +25,7 @@ pub struct VoiceLeading {
 
 /// Convert a Note to an absolute pitch number for distance calculation.
 fn absolute_pitch(note: &Note) -> i16 {
-    note.octave as i16 * 12 + note.pitch.as_u8() as i16
+    note.absolute_semitones()
 }
 
 /// Find the voice assignment that minimizes total semitone movement.
@@ -60,8 +60,8 @@ pub fn minimal_movement(from: &[Note], to: &[Note]) -> VoiceLeading {
     let mut movements = Vec::with_capacity(n);
     let mut total: u16 = 0;
     for (i, &j) in best_perm.iter().enumerate() {
-        let dist = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
-        total += dist.unsigned_abs();
+        let dist = i32::from(absolute_pitch(&to[j])) - i32::from(absolute_pitch(&from[i]));
+        total += dist.unsigned_abs() as u16;
         movements.push(VoiceMovement {
             from: from[i].clone(),
             to: to[j].clone(),
@@ -89,8 +89,8 @@ fn permute(
             .iter()
             .enumerate()
             .map(|(i, &j)| {
-                let d = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
-                d.unsigned_abs()
+                let d = i32::from(absolute_pitch(&to[j])) - i32::from(absolute_pitch(&from[i]));
+                d.unsigned_abs() as u16
             })
             .sum();
         if dist < *best_distance {

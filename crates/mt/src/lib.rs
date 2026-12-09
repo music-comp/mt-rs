@@ -14,7 +14,7 @@
 //! use music_comp_mt::scale::{Direction, Scale, ScaleType, Mode};
 //! use music_comp_mt::chord::{Chord, Number as ChordNumber, Quality as ChordQuality};
 //!
-//! // to create a Note, specify a pitch class and an octave;
+//! // A Note preserves its spelled pitch plus its written octave.
 //! let note = Note::new(Pitch::from(As), 4);
 //!
 //! // Scale Example
@@ -26,12 +26,12 @@
 //!     Direction::Ascending,
 //! ).unwrap();
 //!
-//! let scale_notes = scale.notes();
+//! let scale_notes = scale.notes().expect("C Ionian is representable");
 //!
 //! // Chord Example
 //! let chord = Chord::new(Pitch::from(C), ChordQuality::Major, ChordNumber::Triad);
 //!
-//! let chord_notes = chord.notes();
+//! let chord_notes = chord.notes().expect("C major is representable");
 //! ```
 
 pub mod analysis;

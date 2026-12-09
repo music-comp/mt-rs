@@ -1,3 +1,5 @@
+use music_comp_mt::chord::Chord;
+use music_comp_mt::scale::Scale;
 use std::process::Command;
 
 fn mt() -> Command {
@@ -12,6 +14,7 @@ fn test_scale_c_major() {
     assert!(stdout.contains("C"));
     assert!(stdout.contains("E"));
     assert!(stdout.contains("G"));
+    assert!(stdout.contains("1: C"));
 }
 
 #[test]
@@ -22,6 +25,7 @@ fn test_chord_c_major() {
     assert!(stdout.contains("C"));
     assert!(stdout.contains("E"));
     assert!(stdout.contains("G"));
+    assert!(stdout.contains("1: C"));
 }
 
 #[test]
@@ -53,4 +57,30 @@ fn test_scale_descending() {
 fn test_no_args_shows_help() {
     let output = mt().output().unwrap();
     assert!(!output.status.success()); // clap exits non-zero with no subcommand
+}
+
+#[test]
+fn core_sound_contract_cli_reports_physical_scale_failure() {
+    let tonic = format!("C{}", "b".repeat(128));
+    assert!(Scale::from_regex(&format!("{tonic} Ionian")).is_ok());
+    assert!(Chord::from_regex(&format!("{tonic} Major")).is_ok());
+
+    for args in [
+        ["scale", tonic.as_str(), "Ionian"],
+        ["chord", tonic.as_str(), "Major"],
+    ] {
+        let output = mt().args(args).output().unwrap();
+        let stderr = String::from_utf8_lossy(&output.stderr);
+
+        assert_eq!(output.status.code(), Some(1), "args: {args:?}");
+        assert!(output.stdout.is_empty(), "args: {args:?}");
+        assert!(
+            stderr.contains("error:"),
+            "args: {args:?}; stderr: {stderr}"
+        );
+        assert!(
+            stderr.contains("cannot represent absolute semitone"),
+            "expected a production error for {args:?}, got stderr: {stderr}"
+        );
+    }
 }

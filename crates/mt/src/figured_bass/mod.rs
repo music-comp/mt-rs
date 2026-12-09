@@ -1,4 +1,4 @@
-use crate::note::{Note, Notes, Pitch};
+use crate::note::{Note, Pitch};
 use crate::scale::{Direction, Mode, Scale, ScaleType};
 
 /// A single figured bass figure (interval above bass with optional accidental).
@@ -98,7 +98,7 @@ fn resolve_figures(figs: &[Figure]) -> Vec<(u8, i8)> {
 fn get_scale_pitch_classes(tonic: Pitch, mode: Mode) -> Vec<u8> {
     let scale_type = ScaleType::from_mode(mode);
     if let Ok(scale) = Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending) {
-        scale.notes().iter().map(|n| n.pitch.as_u8()).collect()
+        scale.pitch_classes_in_traversal_order()
     } else {
         (0..12).collect()
     }

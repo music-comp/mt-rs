@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
 
 /// An unordered set of pitch classes (integers mod 12).
 #[derive(Debug, Clone, PartialEq, Eq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct PitchClassSet {
     pcs: BTreeSet<u8>,
 }
@@ -31,6 +31,7 @@ impl PitchClassSet {
 
     /// T_n: transpose all pitch classes by n.
     pub fn transpose(&self, n: u8) -> Self {
+        let n = n % 12;
         PitchClassSet {
             pcs: self.pcs.iter().map(|&pc| (pc + n) % 12).collect(),
         }
@@ -38,6 +39,7 @@ impl PitchClassSet {
 
     /// I_n: invert then transpose. Each pc becomes (n - pc) mod 12.
     pub fn invert(&self, n: u8) -> Self {
+        let n = n % 12;
         PitchClassSet {
             pcs: self.pcs.iter().map(|&pc| (n + 12 - pc) % 12).collect(),
         }
@@ -113,10 +115,64 @@ impl PitchClassSet {
     }
 }
 
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for PitchClassSet {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        #[derive(serde::Deserialize)]
+        struct Wire {
+            pcs: Vec<u8>,
+        }
+        use serde::de::Error as _;
+        let wire = Wire::deserialize(deserializer)?;
+        if wire.pcs.iter().any(|pc| *pc >= 12) {
+            return Err(D::Error::custom("pitch classes must be in 0..12"));
+        }
+        Ok(Self {
+            pcs: wire.pcs.into_iter().collect(),
+        })
+    }
+}
+
 fn zero_based(nf: &[u8]) -> Vec<u8> {
     if nf.is_empty() {
         return vec![];
     }
     let base = nf[0];
     nf.iter().map(|&pc| (pc + 12 - base) % 12).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn core_sound_contract_pitch_class_raw_arithmetic_and_wire_boundaries() {
+        assert_eq!(PitchClassSet::new(&[255]).pcs, [3].into_iter().collect());
+        let set = PitchClassSet::new(&[0, 11]);
+        assert_eq!(set.transpose(u8::MAX).pcs, [2, 3].into_iter().collect());
+        assert_eq!(set.invert(u8::MAX).pcs, [3, 4].into_iter().collect());
+    }
+
+    #[cfg(feature = "serde")]
+    #[test]
+    fn core_sound_contract_pitch_class_set_wire_validation() {
+        let set = PitchClassSet::new(&[0, 2, 7]);
+        let value = serde_json::to_value(set).unwrap();
+        let mut duplicate = value.clone();
+        duplicate["pcs"] = serde_json::json!([7, 0, 7, 2]);
+        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();
+        assert_eq!(decoded, PitchClassSet::new(&[0, 2, 7]));
+        let mut unknown = value.clone();
+        unknown["ignored"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());
+        let mut out_of_range = value.clone();
+        out_of_range["pcs"] = serde_json::json!([255]);
+        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+        let mut missing = value;
+        missing.as_object_mut().unwrap().remove("pcs");
+        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+    }
 }

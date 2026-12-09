@@ -28,18 +28,18 @@ pub fn roman_numeral(key_tonic: Pitch, key_mode: Mode, chord: &Chord) -> Option<
     // Find which scale degree the chord root matches
     let degree_match = diatonic
         .iter()
-        .find(|dc| dc.root.as_u8() == chord.root.as_u8())?;
+        .find(|dc| dc.root.as_u8() == chord.root().as_u8())?;
 
     let degree = degree_match.degree;
     let idx = (degree - 1) as usize;
 
-    let base = match chord.quality {
+    let base = match chord.quality() {
         Quality::Major | Quality::Dominant | Quality::Augmented => ROMAN_UPPER[idx],
         Quality::Minor | Quality::Diminished | Quality::HalfDiminished => ROMAN_LOWER[idx],
         Quality::Suspended2 | Quality::Suspended4 => ROMAN_UPPER[idx],
     };
 
-    let suffix = match (&chord.quality, &chord.number) {
+    let suffix = match (&chord.quality(), &chord.number()) {
         (Quality::Diminished, Number::Triad) => "°",
         (Quality::Diminished, Number::Seventh) => "°7",
         (Quality::HalfDiminished, Number::Seventh) => "ø7",
@@ -58,7 +58,7 @@ pub fn roman_numeral(key_tonic: Pitch, key_mode: Mode, chord: &Chord) -> Option<
     Some(RomanNumeral {
         degree,
         label,
-        quality: chord.quality,
-        number: chord.number,
+        quality: chord.quality(),
+        number: chord.number(),
     })
 }

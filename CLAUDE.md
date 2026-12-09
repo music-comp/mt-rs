@@ -37,7 +37,7 @@ cargo run -- chord list              # CLI: list available chords
 
 ### Core Trait: `Notes`
 
-The `Notes` trait (`crates/mt/src/note/note.rs`) is the central abstraction. Both `Chord` and `Scale` implement it, producing `Vec<Note>`.
+The `Notes` trait (`crates/mt/src/note/mod.rs`) is the central abstraction. It has an associated error type; `notes()` and `format_notes()` return `Result`, and `print_notes()` distinguishes production errors from I/O errors. Both `Chord` and `Scale` implement it, producing `Vec<Note>` when their chosen spelling can represent the requested sound.
 
 ```
 note (Pitch, Note, NoteLetter, PitchSymbol, KeySignature)
@@ -49,7 +49,7 @@ chord + scale (both build on intervals, both impl Notes)
 
 ### Enharmonic Spelling System
 
-`KeySignature` (`crates/mt/src/note/key_signature.rs`) maps tonic + mode to preferred note spellings. Both `Chord::notes()` and `Scale::notes()` apply key signatures to avoid double-sharps/flats and choose contextually correct enharmonic spellings (e.g., C# vs Db).
+`KeySignature` (`crates/mt/src/note/key_signature.rs`) maps tonic + mode to preferred scale spellings. `Scale::notes()` uses those key-signature spellings; `Chord::notes()` uses letter-offset spelling with single-accidental support or a canonical pitch-class fallback. Both preserve the signed target sound in the selected spelling and written octave. `Pitch` records spelling, while `Note` adds a written octave; neither is itself a MIDI value.
 
 ### Regex Parsing Pattern
 

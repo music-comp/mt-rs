@@ -81,9 +81,9 @@ mod chord_regex_tests {
 
         for (string, pitch, scale_type, mode) in table {
             let scale = Scale::from_regex(string).unwrap();
-            assert_eq!(scale.mode.unwrap(), mode);
-            assert_eq!(scale.tonic, pitch);
-            assert_eq!(scale.scale_type, scale_type);
+            assert_eq!(scale.mode().unwrap(), mode);
+            assert_eq!(scale.tonic(), pitch);
+            assert_eq!(scale.scale_type(), scale_type);
         }
     }
 }

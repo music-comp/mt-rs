@@ -91,14 +91,26 @@ fn test_scale_error_from_interval_error() {
 fn test_scale_error_from_note_error() {
     let note_err = theory::note::NoteError::InvalidPitch;
     let scale_err: theory::scale::ScaleError = note_err.into();
-    assert_eq!(scale_err, theory::scale::ScaleError::InvalidRegex);
+    assert_eq!(
+        scale_err,
+        theory::scale::ScaleError::Note(theory::note::NoteError::InvalidPitch)
+    );
+    assert!(std::error::Error::source(&scale_err)
+        .unwrap()
+        .is::<theory::note::NoteError>());
 }
 
 #[test]
 fn test_chord_error_from_note_error() {
     let note_err = theory::note::NoteError::InvalidPitch;
     let chord_err: theory::chord::ChordError = note_err.into();
-    assert_eq!(chord_err, theory::chord::ChordError::InvalidRegex);
+    assert_eq!(
+        chord_err,
+        theory::chord::ChordError::Note(theory::note::NoteError::InvalidPitch)
+    );
+    assert!(std::error::Error::source(&chord_err)
+        .unwrap()
+        .is::<theory::note::NoteError>());
 }
 
 // ============================================================
@@ -290,26 +302,26 @@ fn test_pitch_symbol_display_fb() {
 #[test]
 fn test_chord_from_regex_with_slash_inversion() {
     let chord = Chord::from_regex("C/E").unwrap();
-    assert_eq!(chord.inversion, 1);
+    assert_eq!(chord.inversion(), 1);
 }
 
 #[test]
 fn test_chord_from_regex_with_numeric_inversion() {
     let chord = Chord::from_regex("C/2").unwrap();
-    assert_eq!(chord.inversion, 2);
+    assert_eq!(chord.inversion(), 2);
 }
 
 #[test]
 fn test_chord_from_regex_dominant() {
     let chord = Chord::from_regex("C dominant seventh").unwrap();
-    assert_eq!(chord.quality, ChordQuality::Dominant);
-    assert_eq!(chord.number, ChordNumber::Seventh);
+    assert_eq!(chord.quality(), ChordQuality::Dominant);
+    assert_eq!(chord.number(), ChordNumber::Seventh);
 }
 
 #[test]
 fn test_chord_from_regex_diminished() {
     let chord = Chord::from_regex("B diminished").unwrap();
-    assert_eq!(chord.quality, ChordQuality::Diminished);
+    assert_eq!(chord.quality(), ChordQuality::Diminished);
 }
 
 #[test]
@@ -322,8 +334,8 @@ fn test_chord_from_string_two_notes_unknown_pattern() {
 #[test]
 fn test_chord_from_string_major_triad() {
     let chord = Chord::from_string("C E G").unwrap();
-    assert_eq!(chord.root.letter, NoteLetter::C);
-    assert_eq!(chord.quality, ChordQuality::Major);
+    assert_eq!(chord.root().letter, NoteLetter::C);
+    assert_eq!(chord.quality(), ChordQuality::Major);
 }
 
 #[test]
@@ -454,13 +466,13 @@ fn test_diatonic_triads_d_major() {
 #[test]
 fn test_scale_from_regex_harmonic_minor() {
     let scale = Scale::from_regex("C harmonic minor").unwrap();
-    assert_eq!(scale.scale_type, ScaleType::HarmonicMinor);
+    assert_eq!(scale.scale_type(), ScaleType::HarmonicMinor);
 }
 
 #[test]
 fn test_scale_from_regex_melodic_minor() {
     let scale = Scale::from_regex("C melodic minor").unwrap();
-    assert_eq!(scale.scale_type, ScaleType::MelodicMinor);
+    assert_eq!(scale.scale_type(), ScaleType::MelodicMinor);
 }
 
 // ============================================================
@@ -504,7 +516,7 @@ fn test_interval_invert_octave() {
 #[test]
 fn test_scale_default_notes() {
     let scale = Scale::default();
-    let notes = scale.notes();
+    let notes = scale.notes().unwrap();
     assert_eq!(notes.len(), 8);
     assert_eq!(notes[0].pitch.letter, NoteLetter::C);
 }
@@ -516,7 +528,7 @@ fn test_scale_default_notes() {
 #[test]
 fn test_chord_default_notes() {
     let chord = Chord::default();
-    let notes = chord.notes();
+    let notes = chord.notes().unwrap();
     assert_eq!(notes.len(), 3);
     assert_eq!(notes[0].pitch.letter, NoteLetter::C);
 }
@@ -544,7 +556,7 @@ fn test_format_notes_chord() {
         ChordQuality::Major,
         ChordNumber::Triad,
     );
-    let formatted = chord.format_notes();
+    let formatted = chord.format_notes().unwrap();
     assert!(formatted.contains("Notes:"));
     assert!(formatted.contains("1: C"));
     assert!(formatted.contains("2: E"));
@@ -554,7 +566,7 @@ fn test_format_notes_chord() {
 #[test]
 fn test_format_notes_scale() {
     let scale = Scale::default();
-    let formatted = scale.format_notes();
+    let formatted = scale.format_notes().unwrap();
     assert!(formatted.contains("Notes:"));
     assert!(formatted.contains("1: C"));
 }
@@ -567,7 +579,7 @@ fn test_print_notes_calls_format() {
         ChordQuality::Major,
         ChordNumber::Triad,
     );
-    chord.print_notes();
+    chord.print_notes().unwrap();
 }
 
 // ============================================================
@@ -669,7 +681,7 @@ fn test_chord_notes_extended_ninths() {
         ChordQuality::Dominant,
         ChordNumber::Ninth,
     );
-    let notes = chord.notes();
+    let notes = chord.notes().unwrap();
     assert_eq!(notes.len(), 5);
 }
 
@@ -680,7 +692,7 @@ fn test_chord_notes_extended_thirteenths() {
         ChordQuality::Dominant,
         ChordNumber::Thirteenth,
     );
-    let notes = chord.notes();
+    let notes = chord.notes().unwrap();
     assert_eq!(notes.len(), 7);
 }
 
@@ -691,7 +703,7 @@ fn test_chord_notes_sus2_seventh() {
         ChordQuality::Suspended2,
         ChordNumber::Seventh,
     );
-    let notes = chord.notes();
+    let notes = chord.notes().unwrap();
     assert_eq!(notes.len(), 4);
 }
 

@@ -4,7 +4,7 @@ use theory::note::{NoteLetter, Notes, Pitch, PitchSymbol::*};
 use theory::scale::{Direction, Mode, Scale, ScaleType};
 
 fn assert_scale_notes(expected: &[theory::note::PitchSymbol], scale: Scale) {
-    let notes = scale.notes();
+    let notes = scale.notes().unwrap();
     assert_eq!(
         notes.len(),
         expected.len(),
@@ -43,7 +43,7 @@ mod exotic_scale_tests {
         for (tonic, mode, expected_count) in test_cases {
             let scale =
                 Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();
-            let notes = scale.notes();
+            let notes = scale.notes().unwrap();
             assert_eq!(
                 notes.len(),
                 expected_count + 4, // 8 notes total
@@ -65,7 +65,7 @@ mod exotic_scale_tests {
         for (tonic, mode) in test_cases {
             let scale =
                 Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();
-            let notes = scale.notes();
+            let notes = scale.notes().unwrap();
 
             // Verify no enharmonic inconsistencies within the scale
             let note_letters: Vec<_> = notes.iter().map(|n| n.pitch.letter).collect();

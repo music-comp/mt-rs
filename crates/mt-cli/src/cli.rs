@@ -212,7 +212,9 @@ fn run_scale(
     };
 
     match Scale::from_regex_in_direction(&scale_args, direction) {
-        Ok(scale) => Ok(scale.format_notes()),
+        Ok(scale) => scale
+            .format_notes()
+            .map_err(|e| CliError::Scale(e.to_string())),
         Err(e) => Err(CliError::Scale(format!("{}", e))),
     }
 }
@@ -234,7 +236,9 @@ fn run_chord(action: Option<ChordAction>, args: Vec<String>) -> Result<String, C
 
     let chord_args = args.join(" ");
     match Chord::from_regex(&chord_args) {
-        Ok(chord) => Ok(chord.format_notes()),
+        Ok(chord) => chord
+            .format_notes()
+            .map_err(|e| CliError::Chord(e.to_string())),
         Err(e) => Err(CliError::Chord(format!("{}", e))),
     }
 }

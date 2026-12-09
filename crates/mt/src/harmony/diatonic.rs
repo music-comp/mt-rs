@@ -1,5 +1,5 @@
 use crate::chord::{Chord, Number, Quality};
-use crate::note::{Notes, Pitch};
+use crate::note::Pitch;
 use crate::scale::{Direction, Mode, Scale, ScaleType};
 
 /// A chord built on a scale degree with its diatonic context.
@@ -41,19 +41,19 @@ fn build_diatonic_chords(tonic: Pitch, mode: Mode, sevenths: bool) -> Vec<Diaton
         Err(_) => return vec![],
     };
 
-    let scale_notes = scale.notes();
-    // scale_notes includes octave duplicate at end; use only degrees 0..6
+    let scale_notes = scale.spelled_tones();
+    // The ordered scale traversal includes the terminal tonic; use degrees 0..6.
     let degree_count = scale_notes.len() - 1;
     let pitch_classes: Vec<u8> = scale_notes
         .iter()
         .take(degree_count)
-        .map(|n| n.pitch.as_u8())
+        .map(|pitch| pitch.as_u8())
         .collect();
 
     let mut chords = Vec::new();
 
     for degree_idx in 0..degree_count {
-        let root = scale_notes[degree_idx].pitch;
+        let root = scale_notes[degree_idx];
 
         // Stack thirds: root, 3rd (skip one), 5th (skip two), [7th (skip three)]
         let third_pc = pitch_classes[(degree_idx + 2) % degree_count];

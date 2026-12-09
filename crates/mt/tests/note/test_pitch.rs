@@ -1,5 +1,5 @@
 extern crate music_comp_mt as theory;
-use theory::interval::Interval;
+use theory::interval::{Interval, Number, Quality, Step};
 use theory::note::{Note, NoteLetter, Pitch};
 use theory::scale::Direction;
 use NoteLetter::*;
@@ -204,8 +204,9 @@ mod test_note {
 
         // Test that intervals work across extreme octaves
         let major_third = Interval::from_semitone(4).unwrap();
-        let high_e = major_third.second_note_from(very_high.clone());
+        let high_e = major_third.second_note_from(very_high.clone()).unwrap();
         assert_eq!(high_e.pitch, Pitch::new(NoteLetter::E, 0));
+        assert_eq!(high_e.octave, 127);
     }
 
     #[test]
@@ -223,6 +224,112 @@ mod test_note {
     }
 
     #[test]
+    fn core_sound_contract_all_symbolic_pitch_classes_and_raw_interval_modular_operations() {
+        let letters = [C, D, E, F, G, A, B];
+        let naturals = [0i16, 2, 4, 5, 7, 9, 11];
+        for (letter_index, letter) in letters.into_iter().enumerate() {
+            for accidental in i8::MIN..=i8::MAX {
+                let pitch = Pitch::new(letter, accidental);
+                let expected =
+                    (naturals[letter_index] + i16::from(accidental)).rem_euclid(12) as u8;
+                assert_eq!(
+                    pitch.as_u8(),
+                    expected,
+                    "{}{} should reduce to pitch class {}",
+                    letter,
+                    accidental,
+                    expected
+                );
+            }
+        }
+
+        for input_pc in 0u8..12 {
+            let pitch = Pitch::from_u8(input_pc);
+            for raw in 0u8..=u8::MAX {
+                let interval = Interval::new(raw, Quality::Major, Number::Third, Some(Step::Half));
+                let reduced = raw % 12;
+                let expected_up = (input_pc + reduced) % 12;
+                let expected_down = (input_pc + 12 - reduced) % 12;
+                assert_eq!(pitch.transpose_up(&interval).as_u8(), expected_up);
+                assert_eq!(pitch.transpose_down(&interval).as_u8(), expected_down);
+                assert_eq!(Pitch::from_interval(pitch, interval).as_u8(), expected_up);
+                assert_eq!(
+                    Pitch::from_interval_down(pitch, interval).as_u8(),
+                    expected_down
+                );
+                assert_eq!(
+                    Pitch::from_interval_with_context(
+                        pitch,
+                        interval,
+                        Some(theory::scale::Mode::Dorian),
+                        Direction::Ascending,
+                    )
+                    .as_u8(),
+                    expected_up
+                );
+                assert_eq!(
+                    Pitch::from_interval_down_with_context(
+                        pitch,
+                        interval,
+                        Some(theory::scale::Mode::Dorian),
+                        Direction::Descending,
+                    )
+                    .as_u8(),
+                    expected_down
+                );
+
+                let expected_simple = if raw <= 12 {
+                    raw
+                } else if reduced == 0 {
+                    12
+                } else {
+                    reduced
+                };
+                assert_eq!(interval.simple().semitone_count, expected_simple);
+                let expected_inverted = if raw == 12 { 12 } else { (12 - reduced) % 12 };
+                assert_eq!(interval.invert().unwrap().semitone_count, expected_inverted);
+            }
+        }
+    }
+
+    #[test]
+    fn core_sound_contract_enharmonic_register_and_extreme_accidental_boundaries() {
+        let cb4 = Note::new(Pitch::new(NoteLetter::C, -1), 4);
+        let b3 = Note::new(Pitch::new(NoteLetter::B, 0), 3);
+        let b4 = Note::new(Pitch::new(NoteLetter::B, 0), 4);
+        let b_sharp3 = Note::new(Pitch::new(NoteLetter::B, 1), 3);
+        let c4 = Note::new(Pitch::new(NoteLetter::C, 0), 4);
+        let b_sharp4 = Note::new(Pitch::new(NoteLetter::B, 1), 4);
+        let c5 = Note::new(Pitch::new(NoteLetter::C, 0), 5);
+        assert_eq!(cb4.absolute_semitones(), 59);
+        assert_eq!(b3.absolute_semitones(), 59);
+        assert_eq!(b_sharp3.absolute_semitones(), 60);
+        assert_eq!(c4.absolute_semitones(), 60);
+        assert_eq!(b_sharp4.absolute_semitones(), 72);
+        assert_eq!(c5.absolute_semitones(), 72);
+        assert_eq!(cb4.pitch.as_u8(), b3.pitch.as_u8());
+        assert_ne!(cb4.pitch, b3.pitch);
+        assert_eq!(
+            i32::from(b4.absolute_semitones()) - i32::from(cb4.absolute_semitones()),
+            12
+        );
+        assert_eq!(
+            i32::from(b_sharp4.absolute_semitones()) - i32::from(c4.absolute_semitones()),
+            12
+        );
+
+        let flat_text = format!("C{}", "b".repeat(128));
+        let flat_128 = Pitch::try_parse(&flat_text).unwrap();
+        assert_eq!(flat_128.accidental, i8::MIN);
+        assert_eq!(flat_128.to_string(), flat_text);
+        assert!(Pitch::try_parse(&format!("C{}", "b".repeat(129))).is_none());
+        assert!(Pitch::try_parse(&format!("C{}", "#".repeat(128))).is_none());
+        assert!(Pitch::try_parse(&format!("C{}", "x".repeat(64))).is_none());
+        assert!(Pitch::try_parse("C#b").is_none());
+        assert!(Pitch::try_parse("Cb#").is_none());
+    }
+
+    #[test]
     #[cfg(feature = "serde")]
     fn test_pitch_serde_round_trip() {
         let pitch = Pitch::new(NoteLetter::C, 1);
@@ -237,7 +344,7 @@ mod test_note {
         );
         let json = serde_json::to_string(&chord).unwrap();
         let deserialized: theory::chord::Chord = serde_json::from_str(&json).unwrap();
-        assert_eq!(chord.root, deserialized.root);
-        assert_eq!(chord.quality, deserialized.quality);
+        assert_eq!(chord.root(), deserialized.root());
+        assert_eq!(chord.quality(), deserialized.quality());
     }
 }

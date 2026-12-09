@@ -92,6 +92,32 @@ mod counterpoint_tests {
     }
 
     #[test]
+    fn core_sound_contract_enharmonic_voices_do_not_cross() {
+        let cantus_firmus = [n(NoteLetter::C, -1, 4), n(NoteLetter::C, 0, 4)];
+        let counterpoint = [n(NoteLetter::B, 0, 3), n(NoteLetter::G, 0, 4)];
+
+        assert_eq!(cantus_firmus[0].absolute_semitones(), 59);
+        assert_eq!(counterpoint[0].absolute_semitones(), 59);
+        assert_eq!(cantus_firmus[1].absolute_semitones(), 60);
+        assert_eq!(counterpoint[1].absolute_semitones(), 67);
+
+        let result = check_first_species(&cantus_firmus, &counterpoint);
+        assert!(!result
+            .violations
+            .iter()
+            .any(|violation| violation.rule == "voice_crossing"));
+
+        let genuine_crossing = check_first_species(
+            &[n(NoteLetter::E, 0, 4), n(NoteLetter::E, 0, 4)],
+            &[n(NoteLetter::G, 0, 4), n(NoteLetter::D, 0, 4)],
+        );
+        assert!(genuine_crossing
+            .violations
+            .iter()
+            .any(|violation| violation.rule == "voice_crossing"));
+    }
+
+    #[test]
     fn test_empty_is_valid() {
         let result = check_first_species(&[], &[]);
         assert!(result.valid);

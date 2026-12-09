@@ -17,6 +17,8 @@ pub enum NROperation {
 #[derive(Debug)]
 pub struct NRError(pub String);
 
+impl std::error::Error for NRError {}
+
 impl std::fmt::Display for NRError {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(f, "{}", self.0)
@@ -29,14 +31,16 @@ impl std::fmt::Display for NRError {
 /// - **R** (Relative): C major → A minor, A minor → C major
 /// - **L** (Leading-tone): C major → E minor, E minor → C major
 pub fn transform(chord: &Chord, op: NROperation) -> Result<Chord, NRError> {
-    if chord.number != Number::Triad || !matches!(chord.quality, Quality::Major | Quality::Minor) {
+    if chord.number() != Number::Triad
+        || !matches!(chord.quality(), Quality::Major | Quality::Minor)
+    {
         return Err(NRError(
             "Neo-Riemannian operations only apply to major/minor triads".into(),
         ));
     }
 
-    let root_pc = chord.root.as_u8();
-    let (new_root_pc, new_quality) = match (chord.quality, op) {
+    let root_pc = chord.root().as_u8();
+    let (new_root_pc, new_quality) = match (chord.quality(), op) {
         // P: same root, flip quality
         (Quality::Major, NROperation::P) => (root_pc, Quality::Minor),
         (Quality::Minor, NROperation::P) => (root_pc, Quality::Major),

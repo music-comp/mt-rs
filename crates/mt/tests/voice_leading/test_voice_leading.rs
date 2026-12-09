@@ -23,6 +23,30 @@ mod voice_leading_tests {
     }
 
     #[test]
+    fn core_sound_contract_enharmonic_zero_movement_preserves_input_notes() {
+        let pairs = [
+            (note(NoteLetter::C, -1, 4), note(NoteLetter::B, 0, 3), 59),
+            (note(NoteLetter::B, 1, 3), note(NoteLetter::C, 0, 4), 60),
+            (note(NoteLetter::B, 1, 4), note(NoteLetter::C, 0, 5), 72),
+        ];
+
+        for (from, to, expected_sound) in pairs {
+            assert_eq!(from.absolute_semitones(), expected_sound);
+            assert_eq!(to.absolute_semitones(), expected_sound);
+
+            let result = voice_leading::minimal_movement(
+                std::slice::from_ref(&from),
+                std::slice::from_ref(&to),
+            );
+            assert_eq!(result.total_distance, 0);
+            assert_eq!(result.movements.len(), 1);
+            assert_eq!(result.movements[0].semitones, 0);
+            assert_eq!(result.movements[0].from, from);
+            assert_eq!(result.movements[0].to, to);
+        }
+    }
+
+    #[test]
     fn test_c_major_to_f_major() {
         // C4-E4-G4 to C4-F4-A4
         // Optimal: C→C(0), E→F(1), G→A(2) = 3 total

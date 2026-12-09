@@ -23,24 +23,152 @@ pub enum Direction {
 
 /// A scale.
 #[derive(Debug, Clone, PartialEq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct Scale {
-    /// The root note of the scale.
-    pub tonic: Pitch,
-    /// The octave of the root note of the scale.
-    pub octave: u8,
-    /// The type of scale (diatonic, melodic minor, harmonic minor).
-    pub scale_type: ScaleType,
-    /// The mode of the scale.
-    pub mode: Option<Mode>,
-    /// The list of intervals in the scale.
-    pub intervals: Vec<Interval>,
-    /// The direction of the scale, ascending or descending.
-    pub direction: Direction,
+    tonic: Pitch,
+    octave: u8,
+    scale_type: ScaleType,
+    mode: Option<Mode>,
+    intervals: Vec<Interval>,
+    direction: Direction,
 }
 
 impl Scale {
+    /// Return the tonic spelling.
+    pub fn tonic(&self) -> Pitch {
+        self.tonic
+    }
+    /// Return the written tonic octave.
+    pub fn octave(&self) -> u8 {
+        self.octave
+    }
+    /// Return the scale type.
+    pub fn scale_type(&self) -> ScaleType {
+        self.scale_type
+    }
+    /// Return the selected mode, when present.
+    pub fn mode(&self) -> Option<Mode> {
+        self.mode
+    }
+    /// Return the directed step recipe.
+    pub fn intervals(&self) -> &[Interval] {
+        &self.intervals
+    }
+    /// Return the scale traversal direction.
+    pub fn direction(&self) -> Direction {
+        self.direction
+    }
+
+    /// Replace the tonic spelling.
+    pub fn set_tonic(&mut self, tonic: Pitch) {
+        self.tonic = tonic;
+    }
+    /// Replace the written tonic octave.
+    pub fn set_octave(&mut self, octave: u8) {
+        self.octave = octave;
+    }
+
+    /// Validate and replace scale type, mode, and direction as one operation.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ScaleError::IncompatibleMode`] without changing the scale when the pair is invalid.
+    pub fn set_pattern(
+        &mut self,
+        scale_type: ScaleType,
+        mode: Option<Mode>,
+        direction: Direction,
+    ) -> Result<(), ScaleError> {
+        let replacement = Self::new(scale_type, self.tonic, self.octave, mode, direction)?;
+        self.scale_type = replacement.scale_type;
+        self.mode = replacement.mode;
+        self.direction = replacement.direction;
+        self.intervals = replacement.intervals;
+        Ok(())
+    }
+
+    /// Return pitch classes in directed traversal order, including terminal tonic.
+    pub fn pitch_classes_in_traversal_order(&self) -> Vec<u8> {
+        self.spelled_tones()
+            .into_iter()
+            .map(|pitch| pitch.as_u8())
+            .collect()
+    }
+
+    pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
+        use crate::note::KeySignature;
+        use Direction::*;
+
+        let mut pcs = vec![self.tonic.as_u8()];
+        let steps: Vec<u8> = match self.direction {
+            Ascending => self.intervals.iter().map(|i| i.semitone_count).collect(),
+            Descending => self
+                .intervals
+                .iter()
+                .rev()
+                .map(|i| i.semitone_count)
+                .collect(),
+        };
+        let mut pc = self.tonic.as_u8();
+        for step in steps {
+            pc = match self.direction {
+                Ascending => (pc + step % 12) % 12,
+                Descending => (pc + 12 - step % 12) % 12,
+            };
+            pcs.push(pc);
+        }
+        let effective_mode = self.mode.or(match self.scale_type {
+            ScaleType::HarmonicMinor => Some(Mode::HarmonicMinor),
+            ScaleType::MelodicMinor => Some(Mode::MelodicMinor),
+            ScaleType::Blues => Some(Mode::Blues),
+            ScaleType::PentatonicMinor => Some(Mode::PentatonicMinor),
+            _ => None,
+        });
+        let key_signature = KeySignature::new_with_mode(self.tonic, effective_mode);
+        pcs.into_iter()
+            .enumerate()
+            .map(|(i, pc)| {
+                if i == 0 {
+                    self.tonic
+                } else {
+                    Pitch::from(key_signature.get_preferred_spelling(Pitch::from_u8(pc)))
+                }
+            })
+            .collect()
+    }
+
+    fn spelled_targets(&self) -> Vec<(Pitch, i32)> {
+        use Direction::*;
+        let tones = self.spelled_tones();
+        let mut result = Vec::with_capacity(tones.len());
+        let mut target = i32::from(Note::new(self.tonic, self.octave).absolute_semitones());
+        result.push((tones[0], target));
+        match self.direction {
+            Ascending => {
+                for (i, interval) in self.intervals.iter().enumerate() {
+                    target += i32::from(interval.semitone_count);
+                    result.push((tones[i + 1], target));
+                }
+            }
+            Descending => {
+                for (i, interval) in self.intervals.iter().rev().enumerate() {
+                    target -= i32::from(interval.semitone_count);
+                    result.push((tones[i + 1], target));
+                }
+            }
+        }
+        result
+    }
+
     /// Create a new scale with a given direction.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ScaleError::IncompatibleMode`] when a named `mode` is not
+    /// supported by `scale_type`. `None` is accepted for every scale type.
+    /// Construction validates the symbolic pattern, not the physical register.
+    /// It may succeed while [`Notes::notes`] later returns [`ScaleError::Note`]
+    /// because a selected spelling cannot fit its required written octave.
     pub fn new(
         scale_type: ScaleType,
         tonic: Pitch,
@@ -48,6 +176,11 @@ impl Scale {
         mode: Option<Mode>,
         direction: Direction,
     ) -> Result<Self, ScaleError> {
+        if let Some(mode) = mode {
+            if !mode_is_compatible(scale_type, Some(mode)) {
+                return Err(ScaleError::IncompatibleMode { scale_type, mode });
+            }
+        }
         let mut intervals = match scale_type {
             ScaleType::Diatonic => Interval::from_semitones(&[2, 2, 1, 2, 2, 2, 1]),
             ScaleType::HarmonicMinor => Interval::from_semitones(&[2, 1, 2, 2, 1, 3, 1]),
@@ -98,7 +231,11 @@ impl Scale {
 
     /// Parse a scale from a regex.
     pub fn from_regex_in_direction(string: &str, direction: Direction) -> Result<Self, ScaleError> {
-        let (tonic, tonic_match) = Pitch::from_regex(string.trim())?;
+        let (tonic, tonic_match) =
+            Pitch::from_regex(string.trim()).map_err(|error| match error {
+                crate::note::NoteError::InvalidPitch => ScaleError::InvalidRegex,
+                other => ScaleError::Note(other),
+            })?;
         let mode_string = &string[tonic_match.end()..].trim();
         let (mode, _) = Mode::from_regex(mode_string)?;
         let scale_type = ScaleType::from_mode(mode);
@@ -132,8 +269,10 @@ impl Scale {
                 if let Ok(scale) =
                     Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending)
                 {
-                    let scale_pcs: HashSet<u8> =
-                        scale.notes().iter().map(|n| n.pitch.as_u8()).collect();
+                    let scale_pcs: HashSet<u8> = scale
+                        .pitch_classes_in_traversal_order()
+                        .into_iter()
+                        .collect();
 
                     if input_pcs.is_subset(&scale_pcs) {
                         matches.push((tonic, mode, scale_pcs.len()));
@@ -147,6 +286,10 @@ impl Scale {
         matches.into_iter().map(|(p, m, _)| (p, m)).collect()
     }
 
+    /// Return the ascending-prefix distances in the stored interval recipe.
+    ///
+    /// For descending scales this retains its historical ascending meaning;
+    /// it does not describe the directed traversal.
     pub fn absolute_intervals(&self) -> Vec<Interval> {
         let mut qualities = Vec::new();
         let mut sum = 0;
@@ -159,41 +302,37 @@ impl Scale {
 }
 
 impl Notes for Scale {
-    fn notes(&self) -> Vec<Note> {
-        use crate::note::KeySignature;
-        use Direction::*;
+    type Error = ScaleError;
 
-        let root_note = Note {
-            octave: self.octave,
-            pitch: self.tonic,
-        };
+    fn notes(&self) -> Result<Vec<Note>, Self::Error> {
+        self.spelled_targets()
+            .into_iter()
+            .map(|(pitch, target)| {
+                crate::note::note_from_spelling_and_absolute(pitch, target)
+                    .map_err(ScaleError::Note)
+            })
+            .collect()
+    }
+}
 
-        let intervals_clone = self.intervals.clone();
-
-        // Create a key signature for proper enharmonic spelling.
-        // When mode is None, infer it from scale_type for correct spelling context.
-        let effective_mode = self.mode.or(match self.scale_type {
-            ScaleType::HarmonicMinor => Some(Mode::HarmonicMinor),
-            ScaleType::MelodicMinor => Some(Mode::MelodicMinor),
-            ScaleType::Blues => Some(Mode::Blues),
-            ScaleType::PentatonicMinor => Some(Mode::PentatonicMinor),
-            _ => None,
-        });
-        let key_signature = KeySignature::new_with_mode(self.tonic, effective_mode);
-
-        let mut notes = match &self.direction {
-            Ascending => Interval::to_notes(root_note, intervals_clone),
-            Descending => Interval::to_notes_reverse(root_note, intervals_clone),
-        };
-
-        // Apply proper enharmonic spelling based on key signature.
-        // The tonic (index 0) is preserved as-is — it was specified by the user.
-        for note in &mut notes[1..] {
-            let preferred_spelling = key_signature.get_preferred_spelling(note.pitch);
-            note.pitch = crate::note::Pitch::from(preferred_spelling);
+fn mode_is_compatible(scale_type: ScaleType, mode: Option<Mode>) -> bool {
+    use Mode::*;
+    match scale_type {
+        ScaleType::Diatonic => {
+            mode.is_none()
+                || matches!(
+                    mode,
+                    Some(Ionian | Dorian | Phrygian | Lydian | Mixolydian | Aeolian | Locrian)
+                )
         }
-
-        notes
+        ScaleType::HarmonicMinor => mode.is_none() || mode == Some(HarmonicMinor),
+        ScaleType::MelodicMinor => mode.is_none() || mode == Some(MelodicMinor),
+        ScaleType::PentatonicMajor => mode.is_none() || mode == Some(PentatonicMajor),
+        ScaleType::PentatonicMinor => mode.is_none() || mode == Some(PentatonicMinor),
+        ScaleType::Blues => mode.is_none() || mode == Some(Blues),
+        ScaleType::Chromatic => mode.is_none() || mode == Some(Chromatic),
+        ScaleType::WholeTone => mode.is_none() || mode == Some(WholeTone),
+        ScaleType::Octatonic => mode.is_none(),
     }
 }
 
@@ -210,5 +349,228 @@ impl Default for Scale {
             Direction::Ascending,
         )
         .unwrap()
+    }
+}
+
+#[cfg(feature = "serde")]
+fn deserialize_required_mode<'de, D>(deserializer: D) -> Result<Option<Mode>, D::Error>
+where
+    D: serde::Deserializer<'de>,
+{
+    <Option<Mode> as serde::Deserialize>::deserialize(deserializer)
+}
+
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for Scale {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        #[derive(serde::Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Wire {
+            tonic: Pitch,
+            octave: u8,
+            scale_type: ScaleType,
+            #[serde(deserialize_with = "deserialize_required_mode")]
+            mode: Option<Mode>,
+            intervals: Vec<Interval>,
+            direction: Direction,
+        }
+
+        use serde::de::Error as _;
+        let wire = Wire::deserialize(deserializer)?;
+        let canonical = Scale::new(
+            wire.scale_type,
+            wire.tonic,
+            wire.octave,
+            wire.mode,
+            wire.direction,
+        )
+        .map_err(D::Error::custom)?;
+        if wire.intervals != canonical.intervals {
+            return Err(D::Error::custom(
+                "scale intervals do not match its type, mode, and direction",
+            ));
+        }
+        Ok(Self {
+            tonic: wire.tonic,
+            octave: wire.octave,
+            scale_type: wire.scale_type,
+            mode: wire.mode,
+            intervals: wire.intervals,
+            direction: wire.direction,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::note::NoteLetter;
+    use strum::IntoEnumIterator;
+
+    fn allowed(scale_type: ScaleType, mode: Option<Mode>) -> bool {
+        match scale_type {
+            ScaleType::Diatonic => {
+                mode.is_none()
+                    || matches!(
+                        mode,
+                        Some(
+                            Mode::Ionian
+                                | Mode::Dorian
+                                | Mode::Phrygian
+                                | Mode::Lydian
+                                | Mode::Mixolydian
+                                | Mode::Aeolian
+                                | Mode::Locrian
+                        )
+                    )
+            }
+            ScaleType::HarmonicMinor => mode.is_none() || mode == Some(Mode::HarmonicMinor),
+            ScaleType::MelodicMinor => mode.is_none() || mode == Some(Mode::MelodicMinor),
+            ScaleType::PentatonicMajor => mode.is_none() || mode == Some(Mode::PentatonicMajor),
+            ScaleType::PentatonicMinor => mode.is_none() || mode == Some(Mode::PentatonicMinor),
+            ScaleType::Blues => mode.is_none() || mode == Some(Mode::Blues),
+            ScaleType::Chromatic => mode.is_none() || mode == Some(Mode::Chromatic),
+            ScaleType::WholeTone => mode.is_none() || mode == Some(Mode::WholeTone),
+            ScaleType::Octatonic => mode.is_none(),
+        }
+    }
+
+    #[test]
+    fn core_sound_contract_scale_matrix_views_and_atomic_pattern() {
+        let modes = std::iter::once(None)
+            .chain(Mode::iter().map(Some))
+            .collect::<Vec<_>>();
+        let mut accepted = 0;
+        let mut rejected = 0;
+        for scale_type in ScaleType::iter() {
+            for mode in modes.iter().copied() {
+                for direction in [Direction::Ascending, Direction::Descending] {
+                    let valid = allowed(scale_type, mode);
+                    let result =
+                        Scale::new(scale_type, Pitch::new(NoteLetter::C, 0), 4, mode, direction);
+                    assert_eq!(
+                        result.is_ok(),
+                        valid,
+                        "{scale_type:?} {mode:?} {direction:?}"
+                    );
+                    if valid {
+                        accepted += 1;
+                    } else {
+                        rejected += 1;
+                        assert!(matches!(result, Err(ScaleError::IncompatibleMode { .. })));
+                    }
+                }
+            }
+        }
+        assert_eq!((accepted, rejected), (46, 224));
+
+        let mut scale = Scale::new(
+            ScaleType::Diatonic,
+            Pitch::new(NoteLetter::G, 0),
+            4,
+            Some(Mode::Ionian),
+            Direction::Ascending,
+        )
+        .unwrap();
+        let before = scale.clone();
+        assert!(scale
+            .set_pattern(
+                ScaleType::Diatonic,
+                Some(Mode::PentatonicMajor),
+                Direction::Descending
+            )
+            .is_err());
+        assert_eq!(scale, before);
+        let notes = scale.notes().unwrap();
+        assert_eq!(
+            notes.iter().map(|n| n.pitch.as_u8()).collect::<Vec<_>>(),
+            scale.pitch_classes_in_traversal_order()
+        );
+
+        let mut high = scale.clone();
+        high.set_octave(u8::MAX);
+        assert!(high.notes().is_err());
+        assert_eq!(high.pitch_classes_in_traversal_order().len(), 8);
+
+        let c_sharp = Scale::new(
+            ScaleType::Diatonic,
+            Pitch::new(NoteLetter::C, 1),
+            4,
+            Some(Mode::Ionian),
+            Direction::Ascending,
+        )
+        .unwrap();
+        assert_eq!(
+            c_sharp.notes().unwrap()[6],
+            Note::new(Pitch::new(NoteLetter::B, 1), 4)
+        );
+        let g_flat = Scale::new(
+            ScaleType::Diatonic,
+            Pitch::new(NoteLetter::G, -1),
+            4,
+            Some(Mode::Ionian),
+            Direction::Ascending,
+        )
+        .unwrap();
+        assert_eq!(
+            g_flat.notes().unwrap()[3],
+            Note::new(Pitch::new(NoteLetter::C, -1), 5)
+        );
+    }
+
+    #[cfg(feature = "serde")]
+    #[test]
+    fn core_sound_contract_scale_dependent_wire_validation() {
+        let scale = Scale::new(
+            ScaleType::Diatonic,
+            Pitch::new(NoteLetter::C, 0),
+            4,
+            None,
+            Direction::Ascending,
+        )
+        .unwrap();
+        let value = serde_json::to_value(&scale).unwrap();
+        assert!(serde_json::from_value::<Scale>(value.clone()).is_ok());
+        let mut missing_mode = value.clone();
+        missing_mode.as_object_mut().unwrap().remove("mode");
+        assert!(serde_json::from_value::<Scale>(missing_mode).is_err());
+        let mut unknown = value.clone();
+        unknown["extra"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<Scale>(unknown).is_err());
+        let mut incompatible = value.clone();
+        incompatible["mode"] = serde_json::json!("PentatonicMajor");
+        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
+        let mut noncanonical = value.clone();
+        noncanonical["intervals"][0]["quality"] = serde_json::json!("Minor");
+        assert!(serde_json::from_value::<Scale>(noncanonical).is_err());
+        let mut equivalent = value;
+        equivalent["mode"] = serde_json::json!("Ionian");
+        assert!(serde_json::from_value::<Scale>(equivalent).is_ok());
+
+        let ascending = Scale::new(
+            ScaleType::MelodicMinor,
+            Pitch::new(NoteLetter::C, 0),
+            4,
+            Some(Mode::MelodicMinor),
+            Direction::Ascending,
+        )
+        .unwrap();
+        let mut stale = serde_json::to_value(ascending).unwrap();
+        stale["direction"] = serde_json::json!("Descending");
+        assert!(serde_json::from_value::<Scale>(stale).is_err());
+        let diatonic = Scale::new(
+            ScaleType::Diatonic,
+            Pitch::new(NoteLetter::C, 0),
+            4,
+            None,
+            Direction::Ascending,
+        )
+        .unwrap();
+        let mut equivalent_direction = serde_json::to_value(diatonic).unwrap();
+        equivalent_direction["direction"] = serde_json::json!("Descending");
+        assert!(serde_json::from_value::<Scale>(equivalent_direction).is_ok());
     }
 }

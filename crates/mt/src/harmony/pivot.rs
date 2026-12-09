@@ -1,7 +1,7 @@
 use crate::analysis::{roman_numeral, RomanNumeral};
 use crate::chord::Chord;
 use crate::harmony::diatonic_triads;
-use crate::note::{Notes, Pitch};
+use crate::note::Pitch;
 use crate::scale::Mode;
 use std::collections::HashSet;
 
@@ -28,10 +28,18 @@ pub fn pivot_chords(
     let mut results = Vec::new();
 
     for dc_a in &chords_a {
-        let pcs_a: HashSet<u8> = dc_a.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+        let pcs_a: HashSet<u8> = dc_a
+            .chord
+            .pitch_classes_in_chord_order()
+            .into_iter()
+            .collect();
 
         for dc_b in &chords_b {
-            let pcs_b: HashSet<u8> = dc_b.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+            let pcs_b: HashSet<u8> = dc_b
+                .chord
+                .pitch_classes_in_chord_order()
+                .into_iter()
+                .collect();
 
             if pcs_a == pcs_b {
                 if let (Some(rn_a), Some(rn_b)) = (

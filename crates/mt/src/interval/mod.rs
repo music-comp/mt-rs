@@ -4,7 +4,8 @@ mod errors;
 
 pub use errors::IntervalError;
 
-use crate::note::{Note, Pitch};
+use crate::note::note_from_spelling_and_absolute;
+use crate::note::{Note, NoteError, Pitch};
 use std::fmt;
 use std::fmt::Display;
 use strum_macros::Display;
@@ -119,7 +120,7 @@ impl Interval {
     ///
     /// # Errors
     ///
-    /// Fails if `sc` is greater than 12.
+    /// Fails if any interval exceeds 24 semitones.
     pub fn from_semitones(semi_tones: &[u8]) -> Result<Vec<Self>, IntervalError> {
         let mut intervals: Vec<Interval> = vec![];
 
@@ -139,7 +140,7 @@ impl Interval {
     ///
     /// # Errors
     ///
-    /// Fails if `sc` is greater than 12.
+    /// Fails if `sc` exceeds 24 semitones.
     pub fn from_semitone(sc: u8) -> Result<Self, IntervalError> {
         let (number, quality, mut step): (Number, Quality, Option<Step>);
         step = None;
@@ -237,10 +238,15 @@ impl Interval {
     /// Returns the simple (within-octave) equivalent of a compound interval.
     pub fn simple(&self) -> Interval {
         if self.semitone_count <= 12 {
-            *self
-        } else {
-            Interval::from_semitone(self.semitone_count - 12).unwrap_or(*self)
+            return *self;
         }
+        let simple = self.semitone_count % 12;
+        Interval::from_semitone(if simple == 0 && self.semitone_count > 0 {
+            12
+        } else {
+            simple
+        })
+        .unwrap_or(*self)
     }
 
     /// Calculate the interval between two pitches using letter names to
@@ -325,55 +331,67 @@ impl Interval {
         if self.semitone_count == 12 {
             Self::from_semitone(12)
         } else {
-            let adjusted = (12 + (12i16 - self.semitone_count as i16)) % 12;
-            Self::from_semitone(adjusted as u8)
+            let adjusted = (12 - self.semitone_count % 12) % 12;
+            Self::from_semitone(adjusted)
         }
     }
 
     /// Move the given note up by this interval.
-    pub fn second_note_from(self, first_note: Note) -> Note {
-        let pitch = Pitch::from_interval(first_note.pitch, self);
-        let octave = first_note.octave;
-        let excess_octave = (first_note.pitch.as_u8() + self.semitone_count) / 12;
-
-        Note {
-            octave: octave + excess_octave,
-            pitch,
+    ///
+    /// # Errors
+    ///
+    /// Returns a note error if the chosen canonical spelling cannot fit in a written octave.
+    pub fn second_note_from(self, first_note: Note) -> Result<Note, NoteError> {
+        if self.semitone_count == 0 {
+            return Ok(first_note);
         }
+        let target = i32::from(first_note.absolute_semitones()) + i32::from(self.semitone_count);
+        let pitch = Pitch::from_u8(target.rem_euclid(12) as u8);
+        note_from_spelling_and_absolute(pitch, target)
     }
 
     /// Move the given note down by this interval.
-    pub fn second_note_down_from(self, first_note: Note) -> Note {
-        let pitch = Pitch::from_interval_down(first_note.pitch, self);
-        let octave = first_note.octave;
-        let raw_diff = first_note.pitch.as_u8() as i16 - self.semitone_count as i16;
-        let excess_octave = (raw_diff / -12) + if raw_diff < 0 { 1 } else { 0 };
-
-        Note {
-            octave: octave - excess_octave as u8,
-            pitch,
+    ///
+    /// # Errors
+    ///
+    /// Returns a note error if the chosen canonical spelling cannot fit in a written octave.
+    pub fn second_note_down_from(self, first_note: Note) -> Result<Note, NoteError> {
+        if self.semitone_count == 0 {
+            return Ok(first_note);
         }
+        let target = i32::from(first_note.absolute_semitones()) - i32::from(self.semitone_count);
+        let pitch = Pitch::from_u8(target.rem_euclid(12) as u8);
+        note_from_spelling_and_absolute(pitch, target)
     }
 
     /// Produce the list of notes that have had each interval applied in order.
-    pub fn to_notes(root: Note, intervals: impl IntoIterator<Item = Interval>) -> Vec<Note> {
+    ///
+    /// # Errors
+    ///
+    /// Returns the first note error; no partial sequence is returned.
+    pub fn to_notes(
+        root: Note,
+        intervals: impl IntoIterator<Item = Interval>,
+    ) -> Result<Vec<Note>, NoteError> {
         let mut notes = vec![root];
 
         for interval in intervals {
-            let last_note = notes.last().unwrap();
-            let interval_first_note = Note::new(last_note.pitch, last_note.octave);
-            let interval_second_note = interval.second_note_from(interval_first_note);
+            let interval_second_note = interval.second_note_from(notes.last().unwrap().clone())?;
             notes.push(interval_second_note);
         }
 
-        notes
+        Ok(notes)
     }
 
     /// Produce the list of notes that have had each interval applied in order.
+    ///
+    /// # Errors
+    ///
+    /// Returns the first note error; no partial sequence is returned.
     pub fn to_notes_reverse(
         root: Note,
         intervals: impl IntoIterator<Item = Interval>,
-    ) -> Vec<Note> {
+    ) -> Result<Vec<Note>, NoteError> {
         let mut notes = vec![root];
 
         let reversed = intervals
@@ -382,13 +400,12 @@ impl Interval {
             .into_iter()
             .rev();
         for interval in reversed {
-            let last_note = notes.last().unwrap();
-            let interval_first_note = Note::new(last_note.pitch, last_note.octave);
-            let interval_second_note = interval.second_note_down_from(interval_first_note);
+            let interval_second_note =
+                interval.second_note_down_from(notes.last().unwrap().clone())?;
             notes.push(interval_second_note);
         }
 
-        notes
+        Ok(notes)
     }
 }
 
@@ -432,5 +449,74 @@ impl Display for Interval {
             } => write!(f, "1"),
             _ => write!(f, "{}{}", self.quality, self.number),
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::note::NoteLetter;
+
+    #[test]
+    fn core_sound_contract_interval_physical_sound_zero_and_bounds() {
+        let c4 = Note::new(Pitch::new(NoteLetter::C, 0), 4);
+        assert_eq!(
+            Interval::from_semitone(7)
+                .unwrap()
+                .second_note_from(c4.clone())
+                .unwrap()
+                .absolute_semitones(),
+            67
+        );
+        assert_eq!(
+            Interval::from_semitone(12)
+                .unwrap()
+                .second_note_down_from(c4)
+                .unwrap()
+                .absolute_semitones(),
+            48
+        );
+        let unusual = Note::new(Pitch::new(NoteLetter::C, 13), 7);
+        assert_eq!(
+            Interval::default()
+                .second_note_from(unusual.clone())
+                .unwrap(),
+            unusual
+        );
+        assert!(Interval::from_semitone(1)
+            .unwrap()
+            .second_note_down_from(Note::new(Pitch::new(NoteLetter::C, 0), 0))
+            .is_err());
+        let root = Note::new(Pitch::new(NoteLetter::B, 0), u8::MAX);
+        assert!(Interval::to_notes(
+            root,
+            [Interval::default(), Interval::from_semitone(1).unwrap()]
+        )
+        .is_err());
+    }
+
+    #[test]
+    fn core_sound_contract_raw_interval_simple_and_inversion_extremes() {
+        let raw_simple = Interval::new(5, Quality::Augmented, Number::Second, Some(Step::Half));
+        assert_eq!(raw_simple.simple(), raw_simple);
+        for (raw, simple) in [(13, 1), (24, 12), (25, 1), (255, 3)] {
+            let value = Interval::new(raw, Quality::Major, Number::Second, None).simple();
+            assert_eq!(value.semitone_count, simple);
+        }
+        assert_eq!(
+            Interval::from_semitone(12)
+                .unwrap()
+                .invert()
+                .unwrap()
+                .semitone_count,
+            12
+        );
+        assert_eq!(
+            Interval::new(24, Quality::Perfect, Number::Octave, None)
+                .invert()
+                .unwrap()
+                .semitone_count,
+            0
+        );
     }
 }

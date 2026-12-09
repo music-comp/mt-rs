@@ -5,9 +5,14 @@ use std::fmt;
 /// An error while parsing a chord.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum ChordError {
+    /// A chord expression did not match the accepted grammar.
     InvalidRegex,
+    /// A named note in the chord was invalid.
     InvalidNote(String),
+    /// The supplied interval pattern has no named chord kind.
     UnknownIntervalPattern(Vec<u8>),
+    /// Chord-note production failed.
+    Note(NoteError),
 }
 
 impl fmt::Display for ChordError {
@@ -18,15 +23,23 @@ impl fmt::Display for ChordError {
             ChordError::UnknownIntervalPattern(intervals) => {
                 write!(f, "unknown chord interval pattern: {:?}", intervals)
             }
+            ChordError::Note(error) => write!(f, "{}", error),
         }
     }
 }
 
-impl error::Error for ChordError {}
+impl error::Error for ChordError {
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
+        match self {
+            Self::Note(error) => Some(error),
+            _ => None,
+        }
+    }
+}
 
 impl From<NoteError> for ChordError {
-    fn from(_: NoteError) -> Self {
-        ChordError::InvalidRegex
+    fn from(error: NoteError) -> Self {
+        ChordError::Note(error)
     }
 }
 

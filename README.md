@@ -33,11 +33,11 @@ use music_comp_mt::interval::Interval;
 
 // Notes and chords
 let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
-assert_eq!(chord.format_notes(), "Notes:\n  1: C\n  2: E\n  3: G\n");
+assert_eq!(chord.format_notes().unwrap(), "Notes:\n  1: C\n  2: E\n  3: G\n");
 
 // Correct enharmonic spelling everywhere
 let gm = Chord::new(Pitch::from(G), Quality::Minor, Number::Triad);
-let notes = gm.notes();  // G, Bb, D — not G, A#, D
+let notes = gm.notes().unwrap();  // G, Bb, D — not G, A#, D
 
 // Identify chords from notes
 let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
@@ -154,11 +154,94 @@ The `quintal` and `quartal` modules implement the voice-leading geometry from *"
 
 | Flag | Description |
 |------|-------------|
-| `midi` | Enables `Note::midi_pitch()` for MIDI pitch number conversion |
+| `midi` | Enables checked `Note::midi_pitch() -> Result<u8, NoteError>` conversion |
 | `serde` | Derives `Serialize`/`Deserialize` on all public types |
 
 ```toml
 music-comp-mt = { version = "0.6", features = ["serde", "midi"] }
+```
+
+## Core Note API in 0.7
+
+`Note` is a spelled pitch plus its written octave. `absolute_semitones()` gives its signed sound coordinate; MIDI conversion is separate, feature-gated, and checked with a `Result`. The `Notes` trait now has an associated error type, and `notes()`, `format_notes()`, and `print_notes()` are fallible. Handle those results with `?` or a match instead of assuming every symbolic value has a physical note.
+
+Chord and Scale state fields are private. Use their getters and setters, and use the ordered pitch-class views when a register-free result is what you need:
+
+```rust
+use std::error::Error;
+use music_comp_mt::chord::{Chord, Number, Quality};
+use music_comp_mt::note::{Notes, Pitch, PitchSymbol::*};
+use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let mut chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+    let chord_notes = chord.notes()?;
+    assert_eq!(chord_notes.len(), 3);
+    assert_eq!(chord.pitch_classes_in_chord_order(), [0, 4, 7]);
+    chord.set_octave(5);
+    assert_eq!(chord.octave(), 5);
+    assert_eq!(chord.root(), Pitch::from(C));
+
+    let mut scale = Scale::new(
+        ScaleType::Diatonic,
+        Pitch::from(C),
+        4,
+        Some(Mode::Ionian),
+        Direction::Ascending,
+    )?;
+    let scale_notes = scale.notes()?;
+    assert_eq!(scale_notes.len(), 8);
+    assert_eq!(scale.pitch_classes_in_traversal_order(), [0, 2, 4, 5, 7, 9, 11, 0]);
+    scale.set_octave(5);
+    assert_eq!(scale.octave(), 5);
+    Ok(())
+}
+```
+
+The getters expose read-only state such as `Chord::intervals()` and `Scale::intervals()`; setters preserve each type's invariants. These public accesses compile:
+
+```rust
+use music_comp_mt::chord::{Chord, Number, Quality};
+use music_comp_mt::note::{Pitch, PitchSymbol::*};
+use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+
+let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+assert_eq!(chord.root(), Pitch::from(C));
+assert_eq!(chord.intervals().len(), 2);
+
+let scale = Scale::new(
+    ScaleType::Diatonic,
+    Pitch::from(C),
+    4,
+    Some(Mode::Ionian),
+    Direction::Ascending,
+).unwrap();
+assert_eq!(scale.tonic(), Pitch::from(C));
+assert_eq!(scale.intervals().len(), 7);
+```
+
+Direct field access is intentionally rejected outside the library:
+
+```compile_fail
+use music_comp_mt::chord::{Chord, Number, Quality};
+use music_comp_mt::note::{Pitch, PitchSymbol::*};
+
+let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+let _root = chord.root;
+```
+
+```compile_fail
+use music_comp_mt::note::{Pitch, PitchSymbol::*};
+use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+
+let mut scale = Scale::new(
+    ScaleType::Diatonic,
+    Pitch::from(C),
+    4,
+    Some(Mode::Ionian),
+    Direction::Ascending,
+).unwrap();
+scale.intervals[0] = scale.intervals[1];
 ```
 
 ## Examples
@@ -501,7 +584,7 @@ make check-all    # Build + lint + coverage + docs
 
 ## Project Structure
 
-```
+```text
 Cargo.toml              workspace root
 crates/
   mt/                   library crate (music-comp-mt)

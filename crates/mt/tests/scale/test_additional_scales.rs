@@ -3,7 +3,7 @@ use theory::note::{Notes, Pitch, PitchSymbol::*};
 use theory::scale::{Direction, Mode, Scale, ScaleType};
 
 fn assert_scale_notes(expected: &[theory::note::PitchSymbol], scale: Scale) {
-    let notes = scale.notes();
+    let notes = scale.notes().unwrap();
     assert_eq!(notes.len(), expected.len(), "Scale length mismatch");
     for (i, expected_pitch) in expected.iter().enumerate() {
         assert_eq!(
@@ -151,7 +151,7 @@ mod additional_scale_tests {
             Direction::Ascending,
         )
         .unwrap();
-        let notes = scale.notes();
+        let notes = scale.notes().unwrap();
         assert_eq!(
             notes.len(),
             13,
@@ -194,7 +194,7 @@ mod additional_scale_tests {
             Direction::Ascending,
         )
         .unwrap();
-        let notes = scale.notes();
+        let notes = scale.notes().unwrap();
         assert_eq!(
             notes.len(),
             7,
@@ -206,31 +206,31 @@ mod additional_scale_tests {
     fn test_scale_from_regex_new_types() {
         // Test pentatonic major parsing
         let scale = Scale::from_regex("C pentatonic major").unwrap();
-        assert_eq!(scale.scale_type, ScaleType::PentatonicMajor);
-        assert_eq!(scale.mode, Some(Mode::PentatonicMajor));
+        assert_eq!(scale.scale_type(), ScaleType::PentatonicMajor);
+        assert_eq!(scale.mode(), Some(Mode::PentatonicMajor));
         assert_scale_notes(&[C, D, E, G, A, C], scale);
 
         // Test pentatonic minor parsing
         let scale = Scale::from_regex("A pentatonic minor").unwrap();
-        assert_eq!(scale.scale_type, ScaleType::PentatonicMinor);
-        assert_eq!(scale.mode, Some(Mode::PentatonicMinor));
+        assert_eq!(scale.scale_type(), ScaleType::PentatonicMinor);
+        assert_eq!(scale.mode(), Some(Mode::PentatonicMinor));
         assert_scale_notes(&[A, C, D, E, G, A], scale);
 
         // Test blues parsing
         let scale = Scale::from_regex("E blues").unwrap();
-        assert_eq!(scale.scale_type, ScaleType::Blues);
-        assert_eq!(scale.mode, Some(Mode::Blues));
+        assert_eq!(scale.scale_type(), ScaleType::Blues);
+        assert_eq!(scale.mode(), Some(Mode::Blues));
         assert_scale_notes(&[E, G, A, As, B, D, E], scale);
 
         // Test chromatic parsing
         let scale = Scale::from_regex("F chromatic").unwrap();
-        assert_eq!(scale.scale_type, ScaleType::Chromatic);
-        assert_eq!(scale.mode, Some(Mode::Chromatic));
+        assert_eq!(scale.scale_type(), ScaleType::Chromatic);
+        assert_eq!(scale.mode(), Some(Mode::Chromatic));
 
         // Test whole tone parsing
         let scale = Scale::from_regex("G whole tone").unwrap();
-        assert_eq!(scale.scale_type, ScaleType::WholeTone);
-        assert_eq!(scale.mode, Some(Mode::WholeTone));
+        assert_eq!(scale.scale_type(), ScaleType::WholeTone);
+        assert_eq!(scale.mode(), Some(Mode::WholeTone));
     }
 
     #[test]
@@ -238,18 +238,18 @@ mod additional_scale_tests {
         // Test abbreviated forms
         let scale1 = Scale::from_regex("C pent maj").unwrap();
         let scale2 = Scale::from_regex("C pentatonic major").unwrap();
-        assert_eq!(scale1.scale_type, scale2.scale_type);
-        assert_eq!(scale1.mode, scale2.mode);
+        assert_eq!(scale1.scale_type(), scale2.scale_type());
+        assert_eq!(scale1.mode(), scale2.mode());
 
         let scale1 = Scale::from_regex("A pent min").unwrap();
         let scale2 = Scale::from_regex("A pentatonic minor").unwrap();
-        assert_eq!(scale1.scale_type, scale2.scale_type);
-        assert_eq!(scale1.mode, scale2.mode);
+        assert_eq!(scale1.scale_type(), scale2.scale_type());
+        assert_eq!(scale1.mode(), scale2.mode());
 
         let scale1 = Scale::from_regex("D wholetone").unwrap();
         let scale2 = Scale::from_regex("D whole tone").unwrap();
-        assert_eq!(scale1.scale_type, scale2.scale_type);
-        assert_eq!(scale1.mode, scale2.mode);
+        assert_eq!(scale1.scale_type(), scale2.scale_type());
+        assert_eq!(scale1.mode(), scale2.mode());
     }
 
     #[test]
@@ -264,7 +264,7 @@ mod additional_scale_tests {
         )
         .unwrap();
 
-        let notes = scale.notes();
+        let notes = scale.notes().unwrap();
         assert_eq!(notes.len(), 6); // Should include the octave
 
         // First and last notes should be the same pitch (C)
@@ -284,7 +284,7 @@ mod additional_scale_tests {
         )
         .unwrap();
 
-        let notes = scale.notes();
+        let notes = scale.notes().unwrap();
         // F# Major Pentatonic should use sharps, not flats
         // F# G# A# C# D#
         assert_eq!(notes[0].pitch, Pitch::from(Fs));
@@ -292,5 +292,67 @@ mod additional_scale_tests {
         assert_eq!(notes[2].pitch, Pitch::from(As));
         assert_eq!(notes[3].pitch, Pitch::from(Cs));
         assert_eq!(notes[4].pitch, Pitch::from(Ds));
+    }
+
+    #[test]
+    fn core_sound_contract_key_signature_spelling_preserves_written_sound() {
+        let c_sharp_major = Scale::new(
+            ScaleType::Diatonic,
+            Pitch::new(theory::note::NoteLetter::C, 1),
+            4,
+            Some(Mode::Ionian),
+            Direction::Ascending,
+        )
+        .unwrap();
+        let c_sharp_notes = c_sharp_major.notes().unwrap();
+        assert_eq!(
+            c_sharp_notes
+                .iter()
+                .map(|note| note.pitch.to_string())
+                .collect::<Vec<_>>(),
+            ["C#", "D#", "E#", "F#", "G#", "A#", "B#", "C#"]
+        );
+        assert_eq!(
+            c_sharp_notes
+                .iter()
+                .map(|note| note.octave)
+                .collect::<Vec<_>>(),
+            [4, 4, 4, 4, 4, 4, 4, 5]
+        );
+        assert_eq!(c_sharp_notes[6].absolute_semitones(), 72);
+        assert_eq!(
+            c_sharp_major.pitch_classes_in_traversal_order(),
+            [1, 3, 5, 6, 8, 10, 0, 1]
+        );
+
+        let g_flat_major = Scale::new(
+            ScaleType::Diatonic,
+            Pitch::new(theory::note::NoteLetter::G, -1),
+            4,
+            Some(Mode::Ionian),
+            Direction::Ascending,
+        )
+        .unwrap();
+        let g_flat_notes = g_flat_major.notes().unwrap();
+        assert_eq!(
+            g_flat_notes
+                .iter()
+                .map(|note| note.pitch.to_string())
+                .collect::<Vec<_>>(),
+            ["Gb", "Ab", "Bb", "Cb", "Db", "Eb", "F", "Gb"]
+        );
+        assert_eq!(g_flat_notes[3].octave, 5);
+        assert_eq!(g_flat_notes[3].absolute_semitones(), 71);
+        assert_eq!(
+            g_flat_notes
+                .iter()
+                .map(|note| note.absolute_semitones())
+                .collect::<Vec<_>>(),
+            [66, 68, 70, 71, 73, 75, 77, 78]
+        );
+        assert_eq!(
+            g_flat_major.pitch_classes_in_traversal_order(),
+            [6, 8, 10, 11, 1, 3, 5, 6]
+        );
     }
 }

@@ -4,7 +4,7 @@ use theory::chord::{Chord, Number::*, Quality::*};
 use theory::note::{NoteLetter, Notes, Pitch, PitchSymbol::*};
 
 fn assert_chord_notes(expected: &[theory::note::PitchSymbol], chord: Chord) {
-    let notes = chord.notes();
+    let notes = chord.notes().unwrap();
     assert_eq!(
         notes.len(),
         expected.len(),
@@ -165,14 +165,14 @@ mod chord_enharmonic_tests {
 
         // First inversion: Bb Db Gb
         let first_inv = Chord::with_inversion(root, Major, Triad, 1);
-        let first_inv_notes = first_inv.notes();
+        let first_inv_notes = first_inv.notes().unwrap();
         assert_eq!(Pitch::from(Bb), first_inv_notes[0].pitch);
         assert_eq!(Pitch::from(Db), first_inv_notes[1].pitch);
         assert_eq!(Pitch::from(Gb), first_inv_notes[2].pitch);
 
         // Second inversion: Db Gb Bb
         let second_inv = Chord::with_inversion(root, Major, Triad, 2);
-        let second_inv_notes = second_inv.notes();
+        let second_inv_notes = second_inv.notes().unwrap();
         assert_eq!(Pitch::from(Db), second_inv_notes[0].pitch);
         assert_eq!(Pitch::from(Gb), second_inv_notes[1].pitch);
         assert_eq!(Pitch::from(Bb), second_inv_notes[2].pitch);
@@ -187,8 +187,8 @@ mod chord_enharmonic_tests {
         let fs_major = Chord::new(Pitch::new(NoteLetter::F, 1), Major, Triad);
         let gb_major = Chord::new(Pitch::new(NoteLetter::G, -1), Major, Triad);
 
-        let fs_notes = fs_major.notes();
-        let gb_notes = gb_major.notes();
+        let fs_notes = fs_major.notes().unwrap();
+        let gb_notes = gb_major.notes().unwrap();
 
         // Same semitone content
         let fs_semitones: Vec<u8> = fs_notes.iter().map(|n| n.pitch.as_u8()).collect();

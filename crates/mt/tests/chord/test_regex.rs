@@ -5,9 +5,9 @@ use theory::note::{NoteLetter::*, Pitch};
 fn assert_chords(table: Vec<(&str, Pitch, Quality, Number)>) {
     for (string, pitch, quality, number) in table {
         let chord = Chord::from_regex(string).unwrap();
-        assert_eq!(chord.quality, quality);
-        assert_eq!(chord.root, pitch);
-        assert_eq!(chord.number, number);
+        assert_eq!(chord.quality(), quality);
+        assert_eq!(chord.root(), pitch);
+        assert_eq!(chord.number(), number);
     }
 }
 

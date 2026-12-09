@@ -28,19 +28,19 @@ pub fn secondary_dominant(
     key_mode: Mode,
     chord: &Chord,
 ) -> Option<SecondaryDominant> {
-    if !matches!(chord.quality, Quality::Major | Quality::Dominant) {
+    if !matches!(chord.quality(), Quality::Major | Quality::Dominant) {
         return None;
     }
 
     let diatonic = diatonic_triads(key_tonic, key_mode);
-    let chord_root_pc = chord.root.as_u8();
+    let chord_root_pc = chord.root().as_u8();
 
     for dc in &diatonic {
         let target_pc = dc.root.as_u8();
         let dominant_of_target = (target_pc + 7) % 12;
 
         if chord_root_pc == dominant_of_target && dc.degree != 1 {
-            let seventh_suffix = match chord.number {
+            let seventh_suffix = match chord.number() {
                 Number::Seventh => "7",
                 Number::Ninth => "9",
                 _ => "",

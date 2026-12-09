@@ -165,4 +165,45 @@ mod set_class_tests {
         assert_eq!(pcs.prime_form(), Vec::<u8>::new());
         assert_eq!(pcs.forte_number(), None);
     }
+
+    #[test]
+    fn core_sound_contract_pitch_class_raw_arithmetic_and_wire_boundary() {
+        assert_eq!(PitchClassSet::new(&[255]), PitchClassSet::new(&[3]));
+        let set = PitchClassSet::new(&[0, 11]);
+        assert_eq!(set.transpose(u8::MAX), PitchClassSet::new(&[2, 3]));
+        assert_eq!(set.invert(u8::MAX), PitchClassSet::new(&[3, 4]));
+    }
+
+    #[cfg(feature = "serde")]
+    #[test]
+    fn core_sound_contract_pitch_class_set_dependent_wire_validation() {
+        let set = PitchClassSet::new(&[0, 2, 7]);
+        let value = serde_json::to_value(&set).unwrap();
+        assert_eq!(value.as_object().unwrap().len(), 1);
+        assert_eq!(
+            serde_json::from_value::<PitchClassSet>(value.clone()).unwrap(),
+            set
+        );
+
+        let unsorted_repeated = serde_json::json!({ "pcs": [7, 0, 7, 2] });
+        assert_eq!(
+            serde_json::from_value::<PitchClassSet>(unsorted_repeated).unwrap(),
+            set
+        );
+
+        let with_unknown = serde_json::json!({ "pcs": [0, 2, 7], "ignored": true });
+        assert_eq!(
+            serde_json::from_value::<PitchClassSet>(with_unknown).unwrap(),
+            set
+        );
+
+        let out_of_range = serde_json::json!({ "pcs": [255] });
+        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+        let missing = serde_json::json!({});
+        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+
+        let json = serde_json::to_string(&value).unwrap();
+        let duplicate = format!("{{\"pcs\":[],{}}}", &json[1..json.len() - 1]);
+        assert!(serde_json::from_str::<PitchClassSet>(&duplicate).is_err());
+    }
 }

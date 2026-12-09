@@ -7,6 +7,18 @@ use std::str::FromStr;
 use std::sync::LazyLock;
 use strum_macros::EnumIter;
 
+pub(crate) fn natural_semitone(letter: NoteLetter) -> i32 {
+    match letter {
+        NoteLetter::C => 0,
+        NoteLetter::D => 2,
+        NoteLetter::E => 4,
+        NoteLetter::F => 5,
+        NoteLetter::G => 7,
+        NoteLetter::A => 9,
+        NoteLetter::B => 11,
+    }
+}
+
 static REGEX_PITCH: LazyLock<Regex> =
     LazyLock::new(|| Regex::new("^[ABCDEFGabcdefg][b♭#s𝄪x]*").unwrap());
 
@@ -84,13 +96,13 @@ impl Pitch {
     /// Transpose this pitch up by the given interval.
     /// Returns a new pitch using natural note spelling (via from_u8).
     pub fn transpose_up(&self, interval: &crate::interval::Interval) -> Pitch {
-        Pitch::from_u8((self.as_u8() + interval.semitone_count) % 12)
+        Pitch::from_u8((self.as_u8() + interval.semitone_count % 12) % 12)
     }
 
     /// Transpose this pitch down by the given interval.
     /// Returns a new pitch using natural note spelling (via from_u8).
     pub fn transpose_down(&self, interval: &crate::interval::Interval) -> Pitch {
-        Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count) % 12)
+        Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count % 12) % 12)
     }
 
     /// Create a pitch from an integer, where 0 is C and everything climbs up from there,
@@ -185,26 +197,13 @@ impl Pitch {
 
     /// Convert the pitch into its corresponding integer, where 0 is C and 11 is B.
     pub fn as_u8(&self) -> u8 {
-        use NoteLetter::*;
-        let base = match self.letter {
-            C => 0,
-            D => 2,
-            E => 4,
-            F => 5,
-            G => 7,
-            A => 9,
-            B => 11,
-        };
-
-        // Handle negative accidentals correctly by adding 12 first
-
-        ((base as i8 + self.accidental + 12) % 12) as u8
+        (natural_semitone(self.letter) + i32::from(self.accidental)).rem_euclid(12) as u8
     }
 
     /// Create a pitch by moving up the given pitch by an interval.
     pub fn from_interval(pitch: Self, interval: Interval) -> Self {
         let current_pitch = pitch.as_u8();
-        let new_pitch = current_pitch + interval.semitone_count;
+        let new_pitch = (current_pitch + interval.semitone_count % 12) % 12;
 
         Self::from_u8(new_pitch)
     }
@@ -212,9 +211,9 @@ impl Pitch {
     /// Create a pitch by moving down the given pitch by an interval.
     pub fn from_interval_down(pitch: Self, interval: Interval) -> Self {
         let current_pitch = pitch.as_u8();
-        let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;
+        let new_pitch = (current_pitch + 12 - interval.semitone_count % 12) % 12;
 
-        Self::from_u8(new_pitch as u8)
+        Self::from_u8(new_pitch)
     }
 
     /// Create a pitch by moving up the given pitch by an interval with scale context.
@@ -225,7 +224,7 @@ impl Pitch {
         direction: Direction,
     ) -> Self {
         let current_pitch = pitch.as_u8();
-        let new_pitch = current_pitch + interval.semitone_count;
+        let new_pitch = (current_pitch + interval.semitone_count % 12) % 12;
         Self::from_u8_with_scale_context(new_pitch, mode, direction)
     }
 
@@ -237,8 +236,8 @@ impl Pitch {
         direction: Direction,
     ) -> Self {
         let current_pitch = pitch.as_u8();
-        let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;
-        Self::from_u8_with_scale_context(new_pitch as u8, mode, direction)
+        let new_pitch = (current_pitch + 12 - interval.semitone_count % 12) % 12;
+        Self::from_u8_with_scale_context(new_pitch, mode, direction)
     }
 
     /// Attempt to parse a pitch from a string. It should contain the name of the note in either
@@ -260,7 +259,7 @@ impl Pitch {
             _ => return None,
         };
 
-        let mut accidental: i8 = 0;
+        let mut accidental: i16 = 0;
         let mut direction: Option<i8> = None; // None = undecided, Some(1) = sharps, Some(-1) = flats
         for ch in characters {
             match ch {
@@ -270,6 +269,9 @@ impl Pitch {
                     }
                     direction = Some(1);
                     accidental += 1;
+                    if accidental > i16::from(i8::MAX) {
+                        return None;
+                    }
                 }
                 '𝄪' | 'x' => {
                     if direction == Some(-1) {
@@ -277,6 +279,9 @@ impl Pitch {
                     }
                     direction = Some(1);
                     accidental += 2;
+                    if accidental > i16::from(i8::MAX) {
+                        return None;
+                    }
                 }
                 'b' | '♭' => {
                     if direction == Some(1) {
@@ -284,11 +289,15 @@ impl Pitch {
                     }
                     direction = Some(-1);
                     accidental -= 1;
+                    if accidental < i16::from(i8::MIN) {
+                        return None;
+                    }
                 }
                 _ => return None,
             }
         }
 
+        let accidental = i8::try_from(accidental).ok()?;
         Some(Pitch { letter, accidental })
     }
 
@@ -307,7 +316,7 @@ impl fmt::Display for Pitch {
     fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
         write!(fmt, "{}", self.letter)?;
         let acc_char = if self.accidental < 0 { 'b' } else { '#' };
-        for _ in 0..self.accidental.abs() {
+        for _ in 0..self.accidental.unsigned_abs() {
             write!(fmt, "{}", acc_char)?;
         }
         Ok(())

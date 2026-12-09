@@ -14,23 +14,129 @@ use Number::Triad;
 
 /// A chord.
 #[derive(Debug, Clone, PartialEq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct Chord {
-    /// The root note of the chord.
-    pub root: Pitch,
-    /// The octave of the root note of the chord.
-    pub octave: u8,
-    /// The intervals within the chord.
-    pub intervals: Vec<Interval>,
-    /// The quality of the chord: major, minor, diminished, etc.
-    pub quality: Quality,
-    /// The superscript number of the chord: 3, 7, maj7, etc.
-    pub number: Number,
-    /// The inversion of the chord: 0=root position, 1=first inversion, etc.
-    pub inversion: u8,
+    root: Pitch,
+    octave: u8,
+    intervals: Vec<Interval>,
+    quality: Quality,
+    number: Number,
+    inversion: u8,
 }
 
 impl Chord {
+    /// Return the root pitch spelling.
+    pub fn root(&self) -> Pitch {
+        self.root
+    }
+    /// Return the written bass/root octave.
+    pub fn octave(&self) -> u8 {
+        self.octave
+    }
+    /// Return the chord quality.
+    pub fn quality(&self) -> Quality {
+        self.quality
+    }
+    /// Return the chord number.
+    pub fn number(&self) -> Number {
+        self.number
+    }
+    /// Return the inversion index.
+    pub fn inversion(&self) -> u8 {
+        self.inversion
+    }
+    /// Return the ordered compound interval recipe.
+    pub fn intervals(&self) -> &[Interval] {
+        &self.intervals
+    }
+
+    /// Replace the root spelling.
+    pub fn set_root(&mut self, root: Pitch) {
+        self.root = root;
+    }
+    /// Replace the written bass/root octave.
+    pub fn set_octave(&mut self, octave: u8) {
+        self.octave = octave;
+    }
+    /// Replace chord kind and rebuild its canonical intervals.
+    pub fn set_kind(&mut self, quality: Quality, number: Number) {
+        self.quality = quality;
+        self.number = number;
+        self.intervals = Self::chord_intervals(quality, number);
+        self.inversion %= (self.intervals.len() + 1) as u8;
+    }
+    /// Replace inversion, reducing it modulo the available chord tones.
+    pub fn set_inversion(&mut self, inversion: u8) {
+        self.inversion = inversion % (self.intervals.len() + 1) as u8;
+    }
+
+    /// Return pitch classes in chord-tone order, retaining extension duplicates.
+    pub fn pitch_classes_in_chord_order(&self) -> Vec<u8> {
+        let mut tones = self.spelled_tones();
+        tones.rotate_left(self.inversion as usize);
+        tones.into_iter().map(|pitch| pitch.as_u8()).collect()
+    }
+
+    pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
+        let mut tones = Vec::with_capacity(self.intervals.len() + 1);
+        tones.push(self.root);
+        let letter_offsets: &[u8] = match self.quality {
+            Quality::Suspended2 => &[0, 1, 4, 6, 1, 3, 5],
+            Quality::Suspended4 => &[0, 3, 4, 6, 1, 3, 5],
+            _ => &[0, 2, 4, 6, 1, 3, 5],
+        };
+        let mut cumulative = 0u16;
+        for (index, interval) in self.intervals.iter().enumerate() {
+            cumulative += u16::from(interval.semitone_count);
+            let pc = (self.root.as_u8() + (cumulative % 12) as u8) % 12;
+            let offset = letter_offsets
+                .get(index + 1)
+                .copied()
+                .unwrap_or(((index + 1) as u8 * 2) % 7);
+            let letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);
+            let natural = i16::from(Pitch::new(letter, 0).as_u8());
+            let mut diff = i16::from(pc) - natural;
+            if diff > 6 {
+                diff -= 12;
+            }
+            if diff < -6 {
+                diff += 12;
+            }
+            tones.push(if diff.abs() <= 1 {
+                Pitch::new(letter, diff as i8)
+            } else {
+                Pitch::from_u8(pc)
+            });
+        }
+        tones
+    }
+
+    fn spelled_targets(&self) -> Vec<(Pitch, i32)> {
+        let tones = self.spelled_tones();
+        let root_sound = i32::from(Note::new(self.root, self.octave).absolute_semitones());
+        let mut spelled = Vec::with_capacity(tones.len());
+        spelled.push((tones[0], root_sound));
+        let mut cumulative = 0i32;
+        for (index, interval) in self.intervals.iter().enumerate() {
+            cumulative += i32::from(interval.semitone_count);
+            spelled.push((tones[index + 1], root_sound + cumulative));
+        }
+        spelled.rotate_left(self.inversion as usize);
+        let anchor = i32::from(Note::new(spelled[0].0, self.octave).absolute_semitones());
+        let translation = anchor - spelled[0].1;
+        let mut previous = None;
+        for (_, target) in &mut spelled {
+            *target += translation;
+            if let Some(last) = previous {
+                while *target <= last {
+                    *target += 12;
+                }
+            }
+            previous = Some(*target);
+        }
+        spelled
+    }
+
     /// Create a new chord.
     pub fn new(root: Pitch, quality: Quality, number: Number) -> Self {
         Self::with_inversion(root, quality, number, 0)
@@ -141,8 +247,7 @@ impl Chord {
                 // Determine inversion: which chord tone is the bass (first input pitch)?
                 let bass_pc = pcs[0];
                 let root_chord = Self::new(root, chord.quality, chord.number);
-                let chord_pcs: Vec<u8> =
-                    root_chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+                let chord_pcs = root_chord.pitch_classes_in_chord_order();
                 let inversion = chord_pcs.iter().position(|&pc| pc == bass_pc).unwrap_or(0);
 
                 let mut chord = chord;
@@ -212,7 +317,10 @@ impl Chord {
 
     /// Parse a chord using a regex.
     pub fn from_regex(string: &str) -> Result<Self, ChordError> {
-        let (pitch, pitch_match) = Pitch::from_regex(string)?;
+        let (pitch, pitch_match) = Pitch::from_regex(string).map_err(|error| match error {
+            NoteError::InvalidPitch => ChordError::InvalidRegex,
+            other => ChordError::Note(other),
+        })?;
 
         let slash_option = string.find('/');
         let bass_note_result = if let Some(slash) = slash_option {
@@ -242,10 +350,10 @@ impl Chord {
             Chord::with_inversion(pitch, quality, number, inversion_num_option.unwrap_or(0));
 
         if let Ok((bass_note, _)) = bass_note_result {
-            let inversion = chord
-                .notes()
+            let tones = chord.spelled_tones();
+            let inversion = tones
                 .iter()
-                .position(|note| note.pitch == bass_note)
+                .position(|pitch| *pitch == bass_note)
                 .unwrap_or(0);
 
             if inversion != 0 {
@@ -263,67 +371,16 @@ impl Chord {
 }
 
 impl Notes for Chord {
-    fn notes(&self) -> Vec<Note> {
-        let root_note = Note {
-            pitch: self.root,
-            octave: self.octave,
-        };
-        let mut notes = Interval::to_notes(root_note, self.intervals.clone());
+    type Error = ChordError;
 
-        // Apply letter-based chord spelling. Each chord tone gets the letter
-        // name determined by its position in the chord's third-stack.
-        // Suspended chords have different letter patterns since their 2nd tone
-        // is a 2nd or 4th, not a 3rd.
-        //
-        // Standard (thirds): root, 3rd, 5th, 7th, 9th, 11th, 13th
-        // Letter offsets:     0,    2,   4,   6,   1,   3,    5
-        // Sus2:               root, 2nd, 5th, ...
-        // Sus4:               root, 4th, 5th, ...
-        let letter_offsets: &[u8] = match self.quality {
-            Quality::Suspended2 => &[0, 1, 4, 6, 1, 3, 5],
-            Quality::Suspended4 => &[0, 3, 4, 6, 1, 3, 5],
-            _ => &[0, 2, 4, 6, 1, 3, 5],
-        };
-
-        // Root (index 0) is preserved as-is.
-        for (i, note) in notes.iter_mut().enumerate().skip(1) {
-            let offset = letter_offsets.get(i).copied().unwrap_or((i as u8 * 2) % 7);
-            let target_letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);
-            let natural_semitone = Pitch::new(target_letter, 0).as_u8() as i8;
-            let tone_semitone = note.pitch.as_u8() as i8;
-            let mut diff = tone_semitone - natural_semitone;
-            if diff > 6 {
-                diff -= 12;
-            }
-            if diff < -6 {
-                diff += 12;
-            }
-
-            if diff.abs() <= 1 {
-                note.pitch = Pitch::new(target_letter, diff);
-            } else {
-                // Double accidental — use enharmonic simplification
-                note.pitch = Pitch::from_u8(note.pitch.as_u8());
-            }
-        }
-
-        notes.rotate_left(self.inversion as usize);
-
-        // Normalize to the correct octave
-        if notes[0].octave > self.octave {
-            let diff = notes[0].octave - self.octave;
-            notes.iter_mut().for_each(|note| note.octave -= diff);
-        }
-
-        // Ensure that octave increments at the right notes
-        for i in 1..notes.len() {
-            if notes[i].pitch.as_u8() <= notes[i - 1].pitch.as_u8() {
-                notes[i].octave = notes[i - 1].octave + 1;
-            } else if notes[i].octave < notes[i - 1].octave {
-                notes[i].octave = notes[i - 1].octave;
-            }
-        }
-        notes
+    fn notes(&self) -> Result<Vec<Note>, Self::Error> {
+        self.spelled_targets()
+            .into_iter()
+            .map(|(pitch, target)| {
+                crate::note::note_from_spelling_and_absolute(pitch, target)
+                    .map_err(ChordError::Note)
+            })
+            .collect()
     }
 }
 
@@ -342,5 +399,149 @@ impl Default for Chord {
             number,
             inversion: 0,
         }
+    }
+}
+
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for Chord {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: serde::Deserializer<'de>,
+    {
+        #[derive(serde::Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Wire {
+            root: Pitch,
+            octave: u8,
+            intervals: Vec<Interval>,
+            quality: Quality,
+            number: Number,
+            inversion: u8,
+        }
+
+        use serde::de::Error as _;
+        let wire = Wire::deserialize(deserializer)?;
+        let canonical = Chord::chord_intervals(wire.quality, wire.number);
+        if wire.intervals != canonical {
+            return Err(D::Error::custom("chord intervals do not match its kind"));
+        }
+        if usize::from(wire.inversion) > canonical.len() {
+            return Err(D::Error::custom(
+                "chord inversion is outside its tone count",
+            ));
+        }
+        Ok(Self {
+            root: wire.root,
+            octave: wire.octave,
+            intervals: wire.intervals,
+            quality: wire.quality,
+            number: wire.number,
+            inversion: wire.inversion,
+        })
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::note::NoteLetter;
+
+    #[test]
+    fn core_sound_contract_chord_spelling_inversion_and_pc_order() {
+        let cb_major = Chord::new(Pitch::new(NoteLetter::C, -1), Quality::Major, Number::Triad);
+        let notes = cb_major.notes().unwrap();
+        assert_eq!(
+            notes
+                .iter()
+                .map(|note| note.pitch.to_string())
+                .collect::<Vec<_>>(),
+            ["Cb", "Eb", "Gb"]
+        );
+        assert_eq!(
+            notes
+                .iter()
+                .map(|note| note.absolute_semitones())
+                .collect::<Vec<_>>(),
+            [59, 63, 66]
+        );
+
+        let mut ab_minor = Chord::with_inversion(
+            Pitch::new(NoteLetter::A, -1),
+            Quality::Minor,
+            Number::Triad,
+            1,
+        );
+        ab_minor.set_octave(0);
+        let notes = ab_minor.notes().unwrap();
+        assert_eq!(
+            notes
+                .iter()
+                .map(|note| note.pitch.to_string())
+                .collect::<Vec<_>>(),
+            ["Cb", "Eb", "Ab"]
+        );
+        assert_eq!(
+            notes
+                .iter()
+                .map(|note| note.absolute_semitones())
+                .collect::<Vec<_>>(),
+            [11, 15, 20]
+        );
+        assert_eq!(ab_minor.pitch_classes_in_chord_order(), [11, 3, 8]);
+
+        let diminished = Chord::new(
+            Pitch::new(NoteLetter::C, 0),
+            Quality::Diminished,
+            Number::Thirteenth,
+        );
+        assert_eq!(
+            diminished.pitch_classes_in_chord_order(),
+            [0, 3, 6, 9, 2, 5, 9]
+        );
+        let mut inversion = diminished.clone();
+        inversion.set_inversion(1);
+        assert_eq!(
+            inversion.pitch_classes_in_chord_order(),
+            [3, 6, 9, 2, 5, 9, 0]
+        );
+
+        let mut changed = Chord::with_inversion(
+            Pitch::new(NoteLetter::G, 0),
+            Quality::Major,
+            Number::Ninth,
+            4,
+        );
+        changed.set_kind(Quality::Major, Number::Triad);
+        assert_eq!(changed.inversion(), 1);
+        assert_eq!(
+            changed
+                .intervals()
+                .iter()
+                .map(|i| i.semitone_count)
+                .collect::<Vec<_>>(),
+            [4, 3]
+        );
+    }
+
+    #[cfg(feature = "serde")]
+    #[test]
+    fn core_sound_contract_chord_dependent_wire_validation() {
+        let value = serde_json::to_value(Chord::default()).unwrap();
+        assert!(serde_json::from_value::<Chord>(value.clone()).is_ok());
+        let mut missing = value.clone();
+        missing.as_object_mut().unwrap().remove("inversion");
+        assert!(serde_json::from_value::<Chord>(missing).is_err());
+        let mut unknown = value.clone();
+        unknown["extra"] = serde_json::json!(true);
+        assert!(serde_json::from_value::<Chord>(unknown).is_err());
+        let mut stale = value.clone();
+        stale["intervals"][0]["quality"] = serde_json::json!("Minor");
+        assert!(serde_json::from_value::<Chord>(stale).is_err());
+        let mut inversion = value.clone();
+        inversion["inversion"] = serde_json::json!(255);
+        assert!(serde_json::from_value::<Chord>(inversion).is_err());
+        let mut equivalent = value;
+        equivalent["quality"] = serde_json::json!("Dominant");
+        assert!(serde_json::from_value::<Chord>(equivalent).is_ok());
     }
 }
