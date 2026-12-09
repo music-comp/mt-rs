@@ -1,5 +1,7 @@
 # Independent metadata/graph verification
 
+Current verdict: **candidate 2 accepted for the bounded A11 slice capability on 2026-12-09**, under the complete final gate below. Candidate 1's failed review and all original evidence remain preserved. Exact source integration and higher-scale acceptance remain root/Operator duties.
+
 ## Candidate 1 — not accepted; first refinement required
 
 Reviewer: CDC `/root/cdc`, OpenAI GPT 6.1 Sol High, independent of CC `/root/cc` OpenAI GPT 6 Luna High. Operator-selected Autonomous Mode, two-contributor arrangement; root owns source/Git integration. Date: 2026-12-08 America/Chicago (execution logs cross into 2026-12-09 UTC). This reviews immutable initial assignment `cc-prompt.md` at planning `3e63f6f610dbd91db74ecb884e174fd4ddae0748`. Root preserved the returned candidate/attestations at planning `38faceb` before this verdict.
@@ -78,3 +80,65 @@ Three reproduced rows do not constitute slice acceptance. No row is deferred/no-
 3. **Scope diff:** all nine original rows are explicitly dispositioned above. Runtime success is distinguished from missing deliverables; I1-01..04 account for the entire outstanding assignment diff. Core/harmonization RUST-003, centrality RUST-004, CLI RUST-011, examples/package and whole-project/release/Operator gates retain their existing owners. See `cdc-retrospective.md` for current review learning; it is not acceptance.
 
 For the prescribed test/rustdoc-only refinement, root approved retaining candidate 1's independent unchanged-executable/public-consumer/coverage proof **only after actual token/input/test equivalence review**. The historical 95.49% stays identified as candidate 1/date, never a fresh candidate 2 measurement. Fresh workspace, all four isolated TEST states, fmt/lint/docs and complete debug/release metadata suites are still binding. Any executable/API/schema/feature/dependency/README/input change invalidates affected retention and requires root review before expansion. No source/build process remains active; review target is released, source remains root-owned/read-only pending dispatch.
+
+## Candidate 2 — accepted after refinement 1, 2026-12-09
+
+Reviewer remains independent CDC `/root/cdc`, OpenAI GPT 6.1 Sol High. The exact issued correction is `cc-prompt-iteration01.md` at planning `8a9b7dc771d27e03f11ee1dcc28830ae215e50be`, SHA256 `9da3934031c2dbf79566937f295355e67055c6ce52ec51525f5671d5c558451e`. Root preserved the complete frozen CC return at planning `b5153044f2a00e0b61927ad8a96d4359e23db89c` before clerical consolidation. This is one refinement and two candidate attempts within the existing loop; no reset or new source repair was introduced.
+
+**Exact accepted state:** source baseline remains `87f3d086df0ca023aa904a87db2cde8c0ff364da` with the same eight-path overlay. Root's all-164-input tree is `1a2bc4ecf169205be78de739f3fd3c109a592fcd0dff069da810fd730ab819cb`; overlay patch SHA256 `4aac1feefeaf044ffee9d5d490a9db23ac6473e20f1123444ea516ed53e55b7f`; ignored lock stays `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`. Independent complete-file before/after size/hash checks pass (`artifacts/cdc-review-iteration-2/identity-before.json`, `identity-after.json`). This is acceptance of these exact uncommitted bytes for the bounded slice, not an invented new source commit or published release.
+
+### Full correction and retained-test review
+
+CDC independently validated every reconstructed candidate-1 file against its original manifest, compared all 164 inputs to candidate 2 and inspected the complete three-file correction. Only `quintal/modes.rs` and the two allowed integration test files differ; the other 161 inputs are byte-identical. Removing only `///` rustdoc lines makes the entire modes owner identical. The permitted public prose now states Ionian-template root and standalone pattern versus target containment accurately. Production executable **tokens**, signatures, schemas, features, dependencies and inputs are unchanged; compiled binaries are not claimed byte-identical. See `equivalence.json`.
+
+All original graph tests and the valid indexed-isomorphism control remain. Existing raw-target wildcard/Some assertions are strengthened into exact outer and downcast inner errors, which imply the old conditions; no meaningful old assertion is weakened or dropped. Five added metadata test functions cover the assigned omissions. The portable range test keeps its existing `[0,1,2,255]` input and now asserts the exact 255 error/source; this is equivalent to the recipe's `[0,2,7,255]` because PcChord's first raw-range validation precedes any set/template query. The latter literal also remains independently proved by candidate-1's unchanged-executable public consumer. No consequential input policy is changed by retaining that valid in-range prefix.
+
+| Topic | Correction actually inspected and reproduced |
+| --- | --- |
+| I1-01 | Exact nested duplicate/range error plus Error::source downcast; root-0 empty cardinality; valid C# pentatonic then non-containment rejection; four dependent-array length failures; paired equivalent fractions 8/10, 1/2, 1/3; four complete valid other-orbit collision mode vectors; otherwise-valid raw duplicate-key snapshot; exact Summit root-0/5 and same-PCS whole-tone root-0/2 subsets. Original composite-invalid inputs remain additional negatives, not the discriminating proof. |
+| I1-02 | Distinct successfully validated but non-OTH vertex; adjacency-row deletion/addition alone; both-empty and each single empty vector; otherwise-canonical raw duplicate-key graph. Old edge/index/order/normalization/isomorphic tests remain. |
+| I1-03 | Only ParentScale type/new/root rustdoc changes, accurately distinguishing existing Ionian basis, named-pattern validity and separate target/representative containment. |
+| I1-04 | Exact full-source replay now matches doer bytes: 344 metadata hits/8 paths and 283 graph hits/38 paths. Candidate-1 stale 280/264 versus independently observed 302/275 is explicitly preserved and reconciled. Current close is at the canonical slice-root path after independently reviewed root consolidation. |
+
+### Fresh candidate-2 gates
+
+All nine required commands freshly executed serially in `/tmp/mt-rs-cdc-review-target`; `.7/target` was not used. Complete commands/exits/logs/populations are in `artifacts/cdc-review-iteration-2/native-gates.py`, `native-results.json`, `native-summary.json` and corresponding logs. Every exit is 0; no mandatory gate is unrun or substituted with compilation:
+
+| Gate | Actual fresh result |
+| --- | --- |
+| Workspace all-feature locked/offline TEST | 75 unit + 86 coverage + 681 integration + 35 CLI unit + 6 CLI integration + 46 doctests = 929 passing |
+| Isolated default TEST | 70 + 86 + 672 integration + 46 doctests passing |
+| Isolated midi TEST | 75 + 86 + 672 integration + 46 doctests passing |
+| Isolated serde TEST | 70 + 86 + 681 integration + 46 doctests passing |
+| Isolated all-feature TEST | 75 + 86 + 681 integration + 46 doctests passing |
+| Native `make lint` | fmt/default and all-feature all-target Clippy pass, warnings denied |
+| Native `make docs` | warning-denying library/CLI docs pass |
+| Complete debug and release `metadata_` TEST suites | 11 actual integration tests pass in each profile, 670 filtered; other targets' zero selections are not counted as proof |
+
+### Explicit retention and independently checked record consolidation
+
+The inspected equivalence establishes the correction-retention conditions: unchanged executable tokens, actual README and CLI entire input bytes, graph algorithms/topology/dependencies/features, all old meaningful tests retained or strengthened, and no finding undermining prior methods. Fresh tests exercise every changed/new case. Therefore retain candidate 1's independently measured **95.49% lines / 95.92% regions / 97.11% functions**, its five complete actual README executions, six real full CLI/oracle processes, both-profile public boundary consumers and the precisely qualified historical geometry proof. Original identities/dates/logs above remain authoritative. These were **not rerun** and are **not new candidate-2 coverage/public/all-pairs measurements**. No binding fresh gate was skipped: the issued correction expressly permits this limited retention and mandates the nine fresh checks just executed.
+
+Root authored a clerical consolidation, not a production repair. CDC inspected its complete actual old/new records: canonical `closing-report.md` SHA256 `650b45874ad65fe4a68b7d2d409d8ae9ef1b5a77d7109e1e74792e479e6b2a1b`; original submitted addendum stays byte-identical `64c0e877565ee7c968f4f03f4111c6ed24d5f6acbf80bcc9e73e7f408ec28049` at its historical path and preserved commit. Candidate-1 report text remains verbatim. The full current identity/commands/inventory/nine-row proposal/freeze/three-part bubble-up is now at the canonical close; root attribution corrects false candidate-1 acceptance and binary-byte wording, with no changed test result, requirement or verdict. CDC separately accepts that editorial delta (`canonical-record.diff`, `canonical-record-review.json`); root did not self-accept it. All nine first-five ledger columns and the immutable correction prompt match both issue snapshots exactly (`query-reconciliation.json`).
+
+### Final nine-row gate
+
+| ID | Final status/strength | Evidence and exact scope |
+| --- | --- | --- |
+| S01 | done — reproduced/reconciled | All source/lock identities, current exact queries, full returned record/readback and original columns checked. CC reading remains attributed attestation; independent source/behavior/query reproduction is distinct. |
+| S02 | done — reproduced | Fresh complete rotation/formula and both-profile suites preserve 56/52/14, symmetric M3 and exact invalid 4/255 behavior; candidate-1 proof remains applicable. |
+| S03 | done — reproduced | Full named pattern/root/precedence sweeps plus new exact nested errors/source, valid-root empty, standalone/target distinction and finite unreduced coverage pass feature/profile gates. |
+| S04 | done — reproduced | Fresh full ordered witnesses and all 14 counts remain; exact source tie policy and independently reproduced CLI complete-record oracle retain applicability. No default PCS tie key added. |
+| S05 | done — reproduced | Entire old/new real serde matrix and individually valid child/subset/duplicate/equivalent-cache discriminators pass in both profiles. Valid wire shapes and symmetric standalone rotations remain. |
+| S06 | done — reproduced/reconciled | Complete portable graph matrix, new independent-shape cases, canonical 228/600 topology and safe pre-traversal equality pass. Exact historical all-pairs applicability is retained at its original identity, not freshly claimed. |
+| S07 | done — reproduced/reconciled | Current typed callers/public root prose and all quartal mappings verified; actual unchanged README/CLI byte/input equivalence retains prior complete public executions and 52/14/parent facts. |
+| S08 | done — reproduced with explicit retention | All nine current mandatory native gates pass. Native 90% line floor remains supported by identified candidate-1 independent 95.49% evidence under inspected correction equivalence, not a new percentage. |
+| S09 | done — reconciled | All nine original IDs and columns retained; failed gate/prompts/logs preserved; exact current close and root clerical delta independently verified; retrospective and bounded arc bubble-up complete. Source integration and higher gates remain separate. |
+
+No row is open, deferred or no-op for this slice. No acceptance wording was softened to fit tests. There is no second source correction or reset; root's independently reviewed record consolidation is explicitly attributed.
+
+### Final bubble-up to the arc
+
+1. **A11 capability:** accept this exact candidate as checked mode/parent construction, trustworthy metadata ingestion and canonical indexed graph wire, with preserved usable public behavior and portable regression proof. Root integrates only the pinned 164-input tree; integration commit/push remains pending at this gate. A01/A02/A11 are bounded accepted capabilities, not a release verdict.
+2. **Unexpected dependency/scope:** none requiring structural arc amendment or another slice. One first refinement completed existing obligations; root's record-only consolidation repaired canonical placement/terminology without a source/API/schema change. Update current arc/project status/evidence and version history, retaining the approved operations/metadata split and core sizing.
+3. **Specified versus delivered:** all nine original slice criteria are met with fresh or explicitly valid retained evidence; no scope silently dropped. Remaining A03–A10 work, core/harmonization RUST-003, full finding dispositions/001 and P08 composition, later CLI/examples/package/CI/publication, arc/project gates and final Operator acceptance remain open with their established owners. P01 stays done; P02–P08 stay open. Complete source and every CDC process are frozen; root owns integration and the next source/target transfer.

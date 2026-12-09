@@ -1,0 +1,90 @@
+{
+  "queries": [
+    {
+      "name": "metadata",
+      "command": [
+        "git",
+        "-C",
+        ".worktrees/release-0.7.x",
+        "grep",
+        "-n",
+        "-E",
+        "OthMode|ParentScale|OrbitModes|ModeError|parent_scales|orbit_modes|all_modes|modes_by_opening_interval|modes_in_cluster",
+        "--"
+      ],
+      "exit": 0,
+      "hits": 344,
+      "paths": [
+        "README.md",
+        "crates/mt-cli/src/cli.rs",
+        "crates/mt/src/quartal/mod.rs",
+        "crates/mt/src/quartal/modes.rs",
+        "crates/mt/src/quintal/mod.rs",
+        "crates/mt/src/quintal/modes.rs",
+        "crates/mt/tests/quartal/test_modes.rs",
+        "crates/mt/tests/quintal/test_modes.rs"
+      ],
+      "sha256": "a07f661cebd587ff01e0beafae7a2ffe9768918580a60e978d08a8a97c660b2e",
+      "matches_CC_returned_query_bytes": true
+    },
+    {
+      "name": "graph",
+      "command": [
+        "git",
+        "-C",
+        ".worktrees/release-0.7.x",
+        "grep",
+        "-n",
+        "-E",
+        "BaseSpace|neighbors_by_index|degree_distribution|is_connected",
+        "--"
+      ],
+      "exit": 0,
+      "hits": 283,
+      "paths": [
+        "CLAUDE.md",
+        "README.md",
+        "crates/mt-cli/src/cli.rs",
+        "crates/mt/examples/distance_matrix.rs",
+        "crates/mt/examples/farthest.rs",
+        "crates/mt/examples/geodesic.rs",
+        "crates/mt/examples/orbit_progression.rs",
+        "crates/mt/examples/oth_ridge_verify.rs",
+        "crates/mt/src/harmonize/candidates.rs",
+        "crates/mt/src/harmonize/functional.rs",
+        "crates/mt/src/harmonize/mod.rs",
+        "crates/mt/src/quartal/centrality.rs",
+        "crates/mt/src/quartal/constructors.rs",
+        "crates/mt/src/quartal/mod.rs",
+        "crates/mt/src/quartal/verification.rs",
+        "crates/mt/src/quintal/base_space.rs",
+        "crates/mt/src/quintal/centrality.rs",
+        "crates/mt/src/quintal/display.rs",
+        "crates/mt/src/quintal/distance.rs",
+        "crates/mt/src/quintal/duality.rs",
+        "crates/mt/src/quintal/geodesics.rs",
+        "crates/mt/src/quintal/mod.rs",
+        "crates/mt/src/quintal/verification.rs",
+        "crates/mt/tests/quartal/test_constructors.rs",
+        "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+        "crates/mt/tests/quartal/test_root_constructors.rs",
+        "crates/mt/tests/quartal/test_voicing.rs",
+        "crates/mt/tests/quintal/test_base_space.rs",
+        "crates/mt/tests/quintal/test_centrality.rs",
+        "crates/mt/tests/quintal/test_constructors.rs",
+        "crates/mt/tests/quintal/test_display.rs",
+        "crates/mt/tests/quintal/test_distance.rs",
+        "crates/mt/tests/quintal/test_distance_matrix.rs",
+        "crates/mt/tests/quintal/test_duality.rs",
+        "crates/mt/tests/quintal/test_fiber_orbits.rs",
+        "crates/mt/tests/quintal/test_geodesics.rs",
+        "crates/mt/tests/quintal/test_orbit.rs",
+        "crates/mt/tests/quintal/test_verification.rs"
+      ],
+      "sha256": "80e5fc4f9ddb2e996778fcbae0ccb305b493cecc7daf49b50b1a640c2edb769d",
+      "matches_CC_returned_query_bytes": true
+    }
+  ],
+  "both_issued_snapshots_first_five_columns_of_all9_rows_verbatim": true,
+  "issued_refinement_prompt_exact": true
+}

@@ -1,0 +1,190 @@
+[
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--all-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:58:50.144602+00:00",
+    "end_utc": "2026-12-09T05:59:04.328162+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 681 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s",
+      "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.41s"
+    ]
+  },
+  {
+    "name": "default",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:59:04.328459+00:00",
+    "end_utc": "2026-12-09T05:59:16.517970+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 70 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 672 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.11s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.59s"
+    ]
+  },
+  {
+    "name": "midi",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "midi",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:59:16.518252+00:00",
+    "end_utc": "2026-12-09T05:59:28.745568+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 672 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.51s"
+    ]
+  },
+  {
+    "name": "serde",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "serde",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:59:28.745914+00:00",
+    "end_utc": "2026-12-09T05:59:41.392083+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 70 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 681 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.19s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.45s"
+    ]
+  },
+  {
+    "name": "all",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:59:41.392368+00:00",
+    "end_utc": "2026-12-09T05:59:54.299525+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 681 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.18s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.64s"
+    ]
+  },
+  {
+    "name": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:59:54.299883+00:00",
+    "end_utc": "2026-12-09T05:59:57.769676+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": []
+  },
+  {
+    "name": "docs",
+    "command": [
+      "make",
+      "docs"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:59:57.769953+00:00",
+    "end_utc": "2026-12-09T05:59:58.540833+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": []
+  },
+  {
+    "name": "metadata-debug",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "metadata_",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:59:58.541192+00:00",
+    "end_utc": "2026-12-09T06:00:00.724274+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 2.12s"
+    ]
+  },
+  {
+    "name": "metadata-release",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "--release",
+      "metadata_",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T06:00:00.724607+00:00",
+    "end_utc": "2026-12-09T06:00:05.591723+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s",
+      "test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 0.07s"
+    ]
+  }
+]
