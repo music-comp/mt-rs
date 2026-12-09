@@ -1,0 +1,28 @@
+{
+  "created_utc": "2026-12-09T10:58:06.592387+00:00",
+  "author": "Root; clerical transport correction before independent review, not CC implementation or acceptance",
+  "reason": "Two current record phrases disagreed with the already correct narrative/actual gate receipts. No source/validation defect observed.",
+  "source_tree_unchanged": "fae436e6de260a4941a8a6d47f5840b37a95c2afdf01522230b032b30e257888",
+  "corrections": [
+    {
+      "path": "closing-report.md",
+      "pre_correction_sha256": "3b9776a9e643182f216a7eec64eb7f9929b4db232419deb9544f0866b58beeeb",
+      "original_exact_phrase": "Corrected iteration02 intake and semantic checkpoint precede the README edit; this does not change C1's failed chronology.",
+      "corrected_exact_phrase": "The checked iteration02 intake precedes the README edit; the semantic checkpoint follows that edit and precedes validation. C1's failed chronology is unchanged.",
+      "basis": "Checked intake9be before explicit edit transfer3b1571a; actual post-edit checkpointfe35 then root validation release4cef760, followed by recorded commands. Earlier C1/C2 entire prefix remains byte-identical. Current closing report includes explicit root attribution before freeze/bubble-up.",
+      "post_correction_sha256": "31b74e72d4fc19f42076e3dead421f6a25e1b610ea5230dfd693d64fda1dbeb6",
+      "inserted_root_attribution_exact": "Root clerical corrigendum before final review: the S01 row originally described both intake and semantic checkpoint as before the README edit. The actual supported sequence is intake before edit, then semantic checkpoint before validation; the narrative already recorded that sequence correctly. Root also corrected \u201cfive isolated\u201d to \u201cfour isolated\u201d in the current self-review. Original exact phrases and pre-correction hashes are preserved in `artifacts/root-candidate3-record-corrigendum.json`; no source byte, native result, or criterion changed.\n\n",
+      "inverse_reconstruction_of_original_full_bytes_verified": true
+    },
+    {
+      "path": "artifacts/iteration02/candidate3-self-review.md",
+      "pre_correction_sha256": "5f4200fff1bcd8bf0ecb56bbaa940bc3e17bd56e3eaf35ef4196ad5029e7cded",
+      "original_exact_phrase": "The five isolated library feature test states include 46 passing doctests each.",
+      "corrected_exact_phrase": "The four isolated library feature test states include 46 passing doctests each.",
+      "basis": "Native gates2\u20135 are four isolated states; gate1 is the workspace run. Raw receipts unchanged. Corresponding evidence-inventory hash/bytes refreshed.",
+      "post_correction_sha256": "4294c0fbbf6c25ec80d06d864ad890d159e767f652786d0be1a8aa8dc5375145",
+      "inverse_reconstruction_of_original_full_bytes_verified": true
+    }
+  ],
+  "limits": "All raw logs, checkpoints, issued prompts, ledger first-five fields and product inputs remain unchanged; no native rerun is needed for this record-only correction. CDC must inspect the actual correction independently. No source/slice acceptance."
+}

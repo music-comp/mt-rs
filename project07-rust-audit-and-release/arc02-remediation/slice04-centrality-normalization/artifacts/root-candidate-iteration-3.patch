@@ -1,0 +1,664 @@
+diff --git a/README.md b/README.md
+index 0bc2499..8ce70a7 100644
+--- a/README.md
++++ b/README.md
+@@ -230,9 +230,17 @@ let inverted = major_triad.invert(0);       // I_0
+ 
+ ### Quintal Voice-Leading Geometry
+ 
++Betweenness centrality uses unordered endpoint pairs. For each pair `{s, t}`
++and interior chord `v`, the raw score `B(v)` adds the fraction of shortest
++`s`-to-`t` paths that pass through `v`; the normalized score is
++`b(v) = B(v) / C(n-1, 2)`. In the 0.7.0 migration, these normalized values
++are half the doubled values returned by the previous implementation.
++
++Only the numeric normalization changes: the canonical graph, public API shape, ranking and tie policies are preserved.
++
+ ```rust
+ use music_comp_mt::quintal::{
+-    BaseSpace, PcChord, VoicedChord, Orbit,
++    BaseSpace, PcChord, VoicedChord, Orbit, betweenness_centrality,
+     enumerate_all, classify_orbit, distance, diameter, center,
+     saddle_chords, count_geodesics, geodesic_distribution,
+     render_chord_dashed, render_pcset_dashed,
+@@ -257,6 +265,15 @@ assert_eq!(distance(&space, &cgda, &saddle), Some(2));
+ // 6 saddle chords with highest betweenness centrality
+ // (legacy `crossroads_chords` is still available as a deprecated alias)
+ assert_eq!(saddle_chords(&space).len(), 6);
++// For each unordered endpoint pair {s, t}, s != t and v != s and v != t,
++// sigma(s,t) counts shortest paths and sigma(s,t;v) those through v.
++// Raw B(v) sums sigma(s,t;v) / sigma(s,t) over those pairs.
++// Two tied shortest paths with only one through v contribute 1/2.
++// Public normalized b(v) = B(v) / C(n-1,2).
++// Brandes accumulates 2B(v), so its divisor is (n-1)(n-2).
++// At n=228, C(n-1,2)=25,651 and (n-1)(n-2)=51,302.
++let centrality = betweenness_centrality(&space);
++assert!((centrality[&saddle] - 0.045638334234672145).abs() < 1e-12);
+ 
+ // Single-source geodesic-distribution profile (one BFS pass).
+ // `per_chord` excludes the source itself — one row per *other* chord.
+diff --git a/crates/mt/src/quartal/centrality.rs b/crates/mt/src/quartal/centrality.rs
+index 62f98e3..5b2e193 100644
+--- a/crates/mt/src/quartal/centrality.rs
++++ b/crates/mt/src/quartal/centrality.rs
+@@ -55,8 +55,9 @@ pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalInterval
+         .collect()
+ }
+ 
+-/// All 14 quartal orbits ranked by maximum betweenness centrality of any
+-/// member chord (descending).
++/// All 14 quartal orbits ranked by maximum normalized betweenness centrality
++/// of any member chord (descending). Values are the same unordered-endpoint
++/// fractions returned by [`crate::quintal::betweenness_centrality`].
+ ///
+ /// Ties are broken by the natural ordering of [`QuartalOrbit`] (its
+ /// variant declaration order).
+diff --git a/crates/mt/src/quintal/centrality.rs b/crates/mt/src/quintal/centrality.rs
+index 1117e42..538de9d 100644
+--- a/crates/mt/src/quintal/centrality.rs
++++ b/crates/mt/src/quintal/centrality.rs
+@@ -1,8 +1,8 @@
+ //! Betweenness centrality for the quintal base space graph.
+ //!
+-//! Implements Brandes' algorithm for betweenness centrality on the
+-//! 228-vertex base space, identifying the "saddle" chords that lie on
+-//! the greatest fraction of shortest paths.
++//! Implements Brandes' algorithm for normalized undirected betweenness
++//! centrality on the 228-vertex base space, identifying the "saddle" chords
++//! that lie on the greatest fraction of shortest paths.
+ 
+ use std::collections::{HashMap, VecDeque};
+ 
+@@ -12,9 +12,12 @@ use super::PcChord;
+ /// Compute the normalized betweenness centrality for every chord in the
+ /// base space using Brandes' algorithm.
+ ///
+-/// Betweenness centrality measures how often a chord lies on shortest
+-/// paths between other chords. The result is normalized for an undirected
+-/// graph by dividing by `(n-1)(n-2)/2`, so values fall in `[0, 1]`.
++/// Betweenness centrality measures how often a chord lies on shortest paths
++/// between other chords. For each unordered endpoint pair `{s, t}` with
++/// `s != t` and `v` distinct from both endpoints, the raw score `B(v)` adds
++/// the fraction of shortest `s`-to-`t` paths that pass through `v`. The
++/// returned normalized score is `b(v) = B(v) / C(n-1, 2)`, so values fall in
++/// `[0, 1]` for an undirected graph.
+ ///
+ /// # Examples
+ ///
+@@ -69,8 +72,9 @@ pub fn betweenness_centrality(space: &BaseSpace) -> HashMap<PcChord, f64> {
+         }
+     }
+ 
+-    // Normalize for undirected graph: divide by (n-1)(n-2)/2
+-    let norm = ((n - 1) * (n - 2)) as f64 / 2.0;
++    // Brandes accumulates both endpoint directions (2B); divide by the
++    // corresponding ordered-pair denominator (n-1)(n-2) to return b(v).
++    let norm = ((n - 1) * (n - 2)) as f64;
+ 
+     let mut result = HashMap::new();
+     for (i, &val) in cb.iter().enumerate() {
+@@ -84,7 +88,7 @@ pub fn betweenness_centrality(space: &BaseSpace) -> HashMap<PcChord, f64> {
+ /// In the quintal base space these are the chords that act as critical
+ /// junctions, lying on the greatest proportion of shortest paths. They
+ /// are expected to belong to the Q686 ("augmented analogue") orbit with
+-/// a centrality of approximately 0.139.
++/// a normalized centrality of approximately 0.045638.
+ ///
+ /// # Examples
+ ///
+@@ -111,3 +115,33 @@ pub fn saddle_chords(space: &BaseSpace) -> Vec<PcChord> {
+ pub fn crossroads_chords(space: &BaseSpace) -> Vec<PcChord> {
+     saddle_chords(space)
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::{betweenness_centrality, BaseSpace};
++
++    #[test]
++    fn centrality_global_unordered_identity() {
++        let space = BaseSpace::new();
++        let centrality = betweenness_centrality(&space);
++        let total: f64 = centrality.values().sum();
++
++        assert!(
++            (total - 94_686.0 / 25_651.0).abs() < 1e-10,
++            "global normalized centrality {total} != unordered identity {}",
++            94_686.0 / 25_651.0
++        );
++    }
++
++    #[test]
++    fn centrality_maximum_matches_independent_oracle() {
++        let space = BaseSpace::new();
++        let centrality = betweenness_centrality(&space);
++        let maximum = centrality.values().copied().fold(0.0, f64::max);
++
++        assert!(
++            (maximum - 0.045638334234672145).abs() < 1e-12,
++            "maximum normalized centrality {maximum} != 0.045638334234672145"
++        );
++    }
++}
+diff --git a/crates/mt/src/quintal/distance.rs b/crates/mt/src/quintal/distance.rs
+index 7b7c7ba..3aea40d 100644
+--- a/crates/mt/src/quintal/distance.rs
++++ b/crates/mt/src/quintal/distance.rs
+@@ -1,9 +1,8 @@
+ //! Shortest-path distance and eccentricity computations on the base space graph.
+ //!
+ //! All functions operate on the [`BaseSpace`] graph using BFS (breadth-first
+-//! search), which is optimal for unweighted graphs. The base space has 228
+-//! vertices and approximately 828 edges, so even full all-pairs BFS completes
+-//! in microseconds.
++//! search), which is optimal for unweighted graphs. The canonical base space
++//! has 228 vertices and 600 undirected edges.
+ 
+ use std::collections::{HashMap, VecDeque};
+ 
+diff --git a/crates/mt/tests/quartal/test_centrality.rs b/crates/mt/tests/quartal/test_centrality.rs
+index cf1e0ad..d569914 100644
+--- a/crates/mt/tests/quartal/test_centrality.rs
++++ b/crates/mt/tests/quartal/test_centrality.rs
+@@ -1,5 +1,7 @@
+ extern crate music_comp_mt as theory;
+ 
++use std::collections::BTreeSet;
++
+ use theory::quartal::{
+     base_space, quartal_orbits_by_betweenness, quartal_saddle_chords, QuartalIntervalStructure,
+     QuartalOrbit,
+@@ -27,11 +29,17 @@ fn test_quartal_saddle_chords_match_quintal() {
+     // The PcChord set returned by quartal_saddle_chords (drop the IS) must
+     // equal the Vec<PcChord> returned by quintal::saddle_chords.
+     let space = base_space();
+-    let quartal_pcs: Vec<PcChord> = quartal_saddle_chords(&space)
+-        .into_iter()
+-        .map(|(chord, _)| chord)
++    let quartal_saddle = quartal_saddle_chords(&space);
++    let quartal_pcs: BTreeSet<[u8; 4]> = quartal_saddle
++        .iter()
++        .map(|(chord, _)| chord.pcs())
+         .collect();
+-    let quintal_pcs = quintal_saddle_chords(&space);
++    let quintal_saddle = quintal_saddle_chords(&space);
++    let quintal_pcs: BTreeSet<[u8; 4]> = quintal_saddle.iter().map(PcChord::pcs).collect();
++    assert_eq!(quartal_saddle.len(), 6);
++    assert_eq!(quintal_saddle.len(), 6);
++    assert_eq!(quartal_pcs.len(), 6);
++    assert_eq!(quintal_pcs.len(), 6);
+     assert_eq!(quartal_pcs, quintal_pcs);
+ }
+ 
+@@ -47,14 +55,44 @@ fn test_quartal_orbits_by_betweenness_top_is_saddle() {
+     let space = base_space();
+     let ranked = quartal_orbits_by_betweenness(&space);
+     assert_eq!(ranked[0].0, QuartalOrbit::Q646);
+-    // The saddle's max betweenness is documented as ~0.139; be generous and
+-    // assert it's noticeably above the next-highest orbit's value.
+     assert!(
+         ranked[0].1 > ranked[1].1,
+         "Saddle (Q646) betweenness should strictly exceed the next orbit's"
+     );
+ }
+ 
++#[test]
++fn test_quartal_orbit_ranks_and_maxima_match_independent_oracle() {
++    let space = base_space();
++    let ranked = quartal_orbits_by_betweenness(&space);
++    let expected = [
++        (QuartalOrbit::Q646, 0.045638334234672145),
++        (QuartalOrbit::Q545, 0.038_897_850_599_097_56),
++        (QuartalOrbit::Q555, 0.0366986492157284),
++        (QuartalOrbit::Q645, 0.032_563_624_841_639_03),
++        (QuartalOrbit::Q446, 0.022618115879325343),
++        (QuartalOrbit::Q554, 0.016157074294484083),
++        (QuartalOrbit::Q655, 0.013829027317922448),
++        (QuartalOrbit::Q654, 0.009_493_034_231_625_94),
++        (QuartalOrbit::Q445, 0.008_205_636_582_834_776),
++        (QuartalOrbit::Q656, 0.008111126352590611),
++        (QuartalOrbit::Q564, 0.005_040_902_215_936_321),
++        (QuartalOrbit::Q454, 0.004_792_174_973_320_422),
++        (QuartalOrbit::Q464, 0.003_788_726_429_217_65),
++        (QuartalOrbit::Q565, 0.0033609934131226264),
++    ];
++    assert_eq!(ranked.len(), expected.len());
++    for ((actual_orbit, actual_score), (expected_orbit, expected_score)) in
++        ranked.iter().zip(expected)
++    {
++        assert_eq!(*actual_orbit, expected_orbit);
++        assert!(
++            (*actual_score - expected_score).abs() < 1e-12,
++            "{actual_orbit:?}: actual {actual_score}, expected {expected_score}"
++        );
++    }
++}
++
+ #[test]
+ fn test_quartal_orbits_by_betweenness_descending() {
+     let space = base_space();
+diff --git a/crates/mt/tests/quintal/test_centrality.rs b/crates/mt/tests/quintal/test_centrality.rs
+index e322571..ecd63d0 100644
+--- a/crates/mt/tests/quintal/test_centrality.rs
++++ b/crates/mt/tests/quintal/test_centrality.rs
+@@ -1,7 +1,10 @@
+ extern crate music_comp_mt as theory;
+ 
++use std::collections::{BTreeMap, BTreeSet};
++
+ use theory::quintal::{
+-    betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, Orbit, PcChord,
++    all_distances_from, betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, Orbit,
++    PcChord,
+ };
+ 
+ #[test]
+@@ -25,24 +28,148 @@ fn test_saddle_are_q686() {
+ }
+ 
+ #[test]
+-fn test_saddle_centrality_approx() {
++fn test_saddle_centrality_normalized_value() {
+     let space = BaseSpace::new();
+     let bc = betweenness_centrality(&space);
+     let saddle = saddle_chords(&space);
+     for chord in &saddle {
+         let c = bc[chord];
+-        // Paper reports ~13.9% using a different normalization convention.
+-        // With standard Brandes normalization (n-1)(n-2)/2, saddle
+-        // centrality is ~0.091. All 6 saddle chords should match.
+         assert!(
+-            (c - 0.091).abs() < 0.005,
+-            "Saddle chord {:?} centrality {} not near 0.091",
++            (c - 0.045638334234672145).abs() < 1e-12,
++            "Saddle chord {:?} centrality {} not near 0.045638334234672145",
+             chord,
+             c
+         );
+     }
+ }
+ 
++#[test]
++fn centrality_all_scores_match_independent_oracle() {
++    let fixture: serde_json::Value =
++        serde_json::from_str(include_str!("centrality_expected.json")).unwrap();
++    let provenance = &fixture["provenance"];
++    assert_eq!(provenance["vertices"].as_u64(), Some(228));
++    assert_eq!(provenance["undirected_edges"].as_u64(), Some(600));
++    assert_eq!(
++        provenance["unordered_endpoint_denominator"].as_u64(),
++        Some(25_651)
++    );
++    assert_eq!(provenance["projection_date"].as_str(), Some("2026-12-09"));
++    assert_eq!(
++        provenance["exact_oracle_sha256"].as_str(),
++        Some("d504d7ad485941d0f18f34e472343926d1e458b5371378fe6890858cf3eb566c")
++    );
++    assert_eq!(
++        provenance["construction"].as_str(),
++        Some("Independent C(12,4) legal-set/permutation and shared-three-PC/single-semitone graph enumeration; no production Rust outputs or Brandes recurrence.")
++    );
++    assert_eq!(
++        provenance["method"].as_str(),
++        Some("Unordered s<t, endpoints exclude v; distance additivity identifies through-v shortest paths; exact rational sigma(s,v)*sigma(v,t)/sigma(s,t), normalized by C(n-1,2). No Brandes recurrence.")
++    );
++
++    let rows = fixture["scores"].as_array().expect("scores array");
++    assert_eq!(rows.len(), 228);
++    let mut expected = BTreeMap::new();
++    let mut previous_pcs = None;
++    for row in rows {
++        let pcs: [u8; 4] = serde_json::from_value(row["pcs"].clone())
++            .expect("each fixture key contains exactly four pitch classes");
++        assert!(
++            pcs.iter().all(|pc| *pc < 12) && pcs.windows(2).all(|pair| pair[0] < pair[1]),
++            "fixture PCS key is not a canonical set: {pcs:?}"
++        );
++        if let Some(previous) = previous_pcs {
++            assert!(
++                previous < pcs,
++                "fixture rows are not sorted: {previous:?} then {pcs:?}"
++            );
++        }
++        previous_pcs = Some(pcs);
++        let value = row["normalized_float"]
++            .as_f64()
++            .expect("normalized_float must be a JSON number");
++        assert!(value.is_finite() && (0.0..=1.0).contains(&value));
++        assert!(
++            expected.insert(pcs, value).is_none(),
++            "duplicate fixture key {pcs:?}"
++        );
++    }
++
++    let space = BaseSpace::new();
++    let actual: BTreeMap<[u8; 4], f64> = betweenness_centrality(&space)
++        .into_iter()
++        .map(|(chord, value)| (chord.pcs(), value))
++        .collect();
++    assert_eq!(actual.len(), 228);
++    assert_eq!(
++        actual.keys().collect::<Vec<_>>(),
++        expected.keys().collect::<Vec<_>>()
++    );
++    for (pcs, expected_value) in expected {
++        let actual_value = actual[&pcs];
++        assert!(
++            actual_value.is_finite() && (actual_value - expected_value).abs() < 1e-12,
++            "centrality for {pcs:?}: actual {actual_value}, expected {expected_value}"
++        );
++    }
++}
++
++#[test]
++fn test_saddle_membership_matches_independent_sets() {
++    let space = BaseSpace::new();
++    let saddle = saddle_chords(&space);
++    let actual: BTreeSet<[u8; 4]> = saddle.iter().map(PcChord::pcs).collect();
++    let expected: BTreeSet<[u8; 4]> = [
++        [0, 2, 6, 8],
++        [0, 4, 6, 10],
++        [1, 3, 7, 9],
++        [1, 5, 7, 11],
++        [2, 4, 8, 10],
++        [3, 5, 9, 11],
++    ]
++    .into_iter()
++    .collect();
++    assert_eq!(saddle.len(), 6);
++    assert_eq!(actual, expected);
++}
++
++#[test]
++fn centrality_unordered_distance_identity() {
++    let space = BaseSpace::new();
++    let chords = space.chords();
++    let centrality = betweenness_centrality(&space);
++    let mut interior_positions = 0_u64;
++
++    for (source_index, source) in chords.iter().enumerate() {
++        let distances = all_distances_from(&space, source);
++        assert_eq!(
++            distances.len(),
++            chords.len(),
++            "incomplete distances from {source:?}"
++        );
++        for target in &chords[source_index + 1..] {
++            let distance = distances
++                .get(target)
++                .copied()
++                .expect("canonical connected graph contains every target");
++            assert!(
++                distance > 0,
++                "distinct endpoints have zero distance: {source:?}, {target:?}"
++            );
++            interior_positions += u64::from(distance - 1);
++        }
++    }
++
++    assert_eq!(interior_positions, 94_686);
++    let total: f64 = centrality.values().sum();
++    assert!(
++        (total - interior_positions as f64 / 25_651.0).abs() < 1e-10,
++        "global centrality {total} differs from distance identity {}",
++        interior_positions as f64 / 25_651.0
++    );
++}
++
+ #[test]
+ fn test_centrality_nonnegative() {
+     let space = BaseSpace::new();
+@@ -155,5 +282,13 @@ fn test_saddle_have_max_centrality() {
+ fn test_crossroads_chords_alias_matches_saddle_chords() {
+     use theory::quintal::crossroads_chords;
+     let space = BaseSpace::new();
+-    assert_eq!(crossroads_chords(&space), saddle_chords(&space));
++    let crossroads_vec = crossroads_chords(&space);
++    let saddle_vec = saddle_chords(&space);
++    assert_eq!(crossroads_vec.len(), 6);
++    assert_eq!(saddle_vec.len(), 6);
++    let crossroads: BTreeSet<[u8; 4]> = crossroads_vec.iter().map(PcChord::pcs).collect();
++    let saddle: BTreeSet<[u8; 4]> = saddle_vec.iter().map(PcChord::pcs).collect();
++    assert_eq!(crossroads.len(), 6, "alias has duplicate saddle members");
++    assert_eq!(saddle.len(), 6, "saddle result has duplicate members");
++    assert_eq!(crossroads, saddle);
+ }
+diff --git a/crates/mt/tests/quintal/centrality_expected.json b/crates/mt/tests/quintal/centrality_expected.json
+new file mode 100644
+index 0000000..7fab337
+--- /dev/null
++++ b/crates/mt/tests/quintal/centrality_expected.json
+@@ -0,0 +1,233 @@
++{
++  "provenance": {"author": "CDC / OpenAI GPT 6.1 Sol High", "construction": "Independent C(12,4) legal-set/permutation and shared-three-PC/single-semitone graph enumeration; no production Rust outputs or Brandes recurrence.", "derivation_sha256": "30e678de05cbbf2dc9fbb60e0dda62bbd2e24e9aab764138445604b5995579fe", "exact_oracle_sha256": "d504d7ad485941d0f18f34e472343926d1e458b5371378fe6890858cf3eb566c", "method": "Unordered s<t, endpoints exclude v; distance additivity identifies through-v shortest paths; exact rational sigma(s,v)*sigma(v,t)/sigma(s,t), normalized by C(n-1,2). No Brandes recurrence.", "projection_date": "2026-12-09", "undirected_edges": 600, "unordered_endpoint_denominator": 25651, "vertices": 228},
++  "scores": [
++    {"pcs":[0,1,4,6],"normalized_float":0.005040902215936321},
++    {"pcs":[0,1,4,7],"normalized_float":0.00949303423162594},
++    {"pcs":[0,1,4,8],"normalized_float":0.008205636582834776},
++    {"pcs":[0,1,4,9],"normalized_float":0.004792174973320422},
++    {"pcs":[0,1,5,6],"normalized_float":0.0033609934131226264},
++    {"pcs":[0,1,5,7],"normalized_float":0.013829027317922448},
++    {"pcs":[0,1,5,9],"normalized_float":0.008205636582834776},
++    {"pcs":[0,1,6,7],"normalized_float":0.008111126352590611},
++    {"pcs":[0,1,6,8],"normalized_float":0.013829027317922448},
++    {"pcs":[0,1,6,9],"normalized_float":0.00949303423162594},
++    {"pcs":[0,1,7,8],"normalized_float":0.0033609934131226264},
++    {"pcs":[0,1,7,9],"normalized_float":0.005040902215936321},
++    {"pcs":[0,2,4,6],"normalized_float":0.00378872642921765},
++    {"pcs":[0,2,4,7],"normalized_float":0.016157074294484083},
++    {"pcs":[0,2,4,8],"normalized_float":0.022618115879325343},
++    {"pcs":[0,2,4,9],"normalized_float":0.016157074294484083},
++    {"pcs":[0,2,4,10],"normalized_float":0.00378872642921765},
++    {"pcs":[0,2,5,6],"normalized_float":0.005040902215936321},
++    {"pcs":[0,2,5,7],"normalized_float":0.0366986492157284},
++    {"pcs":[0,2,5,8],"normalized_float":0.03256362484163903},
++    {"pcs":[0,2,5,9],"normalized_float":0.03889785059909756},
++    {"pcs":[0,2,5,10],"normalized_float":0.016157074294484083},
++    {"pcs":[0,2,6,7],"normalized_float":0.013829027317922448},
++    {"pcs":[0,2,6,8],"normalized_float":0.045638334234672145},
++    {"pcs":[0,2,6,9],"normalized_float":0.03256362484163903},
++    {"pcs":[0,2,6,10],"normalized_float":0.022618115879325343},
++    {"pcs":[0,2,7,8],"normalized_float":0.013829027317922448},
++    {"pcs":[0,2,7,9],"normalized_float":0.0366986492157284},
++    {"pcs":[0,2,7,10],"normalized_float":0.016157074294484083},
++    {"pcs":[0,2,8,9],"normalized_float":0.005040902215936321},
++    {"pcs":[0,2,8,10],"normalized_float":0.00378872642921765},
++    {"pcs":[0,3,4,7],"normalized_float":0.004792174973320422},
++    {"pcs":[0,3,4,8],"normalized_float":0.008205636582834776},
++    {"pcs":[0,3,4,9],"normalized_float":0.00949303423162594},
++    {"pcs":[0,3,4,10],"normalized_float":0.005040902215936321},
++    {"pcs":[0,3,5,7],"normalized_float":0.016157074294484083},
++    {"pcs":[0,3,5,8],"normalized_float":0.03889785059909756},
++    {"pcs":[0,3,5,9],"normalized_float":0.03256362484163903},
++    {"pcs":[0,3,5,10],"normalized_float":0.0366986492157284},
++    {"pcs":[0,3,5,11],"normalized_float":0.005040902215936321},
++    {"pcs":[0,3,6,7],"normalized_float":0.00949303423162594},
++    {"pcs":[0,3,6,8],"normalized_float":0.03256362484163903},
++    {"pcs":[0,3,6,10],"normalized_float":0.03256362484163903},
++    {"pcs":[0,3,6,11],"normalized_float":0.00949303423162594},
++    {"pcs":[0,3,7,9],"normalized_float":0.03256362484163903},
++    {"pcs":[0,3,7,10],"normalized_float":0.03889785059909756},
++    {"pcs":[0,3,7,11],"normalized_float":0.008205636582834776},
++    {"pcs":[0,3,8,9],"normalized_float":0.00949303423162594},
++    {"pcs":[0,3,8,10],"normalized_float":0.016157074294484083},
++    {"pcs":[0,3,8,11],"normalized_float":0.004792174973320422},
++    {"pcs":[0,4,5,8],"normalized_float":0.008205636582834776},
++    {"pcs":[0,4,5,10],"normalized_float":0.013829027317922448},
++    {"pcs":[0,4,5,11],"normalized_float":0.0033609934131226264},
++    {"pcs":[0,4,6,8],"normalized_float":0.022618115879325343},
++    {"pcs":[0,4,6,9],"normalized_float":0.03256362484163903},
++    {"pcs":[0,4,6,10],"normalized_float":0.045638334234672145},
++    {"pcs":[0,4,6,11],"normalized_float":0.013829027317922448},
++    {"pcs":[0,4,7,8],"normalized_float":0.008205636582834776},
++    {"pcs":[0,4,7,9],"normalized_float":0.03889785059909756},
++    {"pcs":[0,4,7,10],"normalized_float":0.03256362484163903},
++    {"pcs":[0,4,8,9],"normalized_float":0.008205636582834776},
++    {"pcs":[0,4,8,10],"normalized_float":0.022618115879325343},
++    {"pcs":[0,4,8,11],"normalized_float":0.008205636582834776},
++    {"pcs":[0,5,6,9],"normalized_float":0.00949303423162594},
++    {"pcs":[0,5,6,10],"normalized_float":0.013829027317922448},
++    {"pcs":[0,5,6,11],"normalized_float":0.008111126352590611},
++    {"pcs":[0,5,7,9],"normalized_float":0.016157074294484083},
++    {"pcs":[0,5,7,10],"normalized_float":0.0366986492157284},
++    {"pcs":[0,5,7,11],"normalized_float":0.013829027317922448},
++    {"pcs":[0,5,8,9],"normalized_float":0.004792174973320422},
++    {"pcs":[0,5,8,10],"normalized_float":0.016157074294484083},
++    {"pcs":[0,5,8,11],"normalized_float":0.00949303423162594},
++    {"pcs":[0,6,7,10],"normalized_float":0.005040902215936321},
++    {"pcs":[0,6,7,11],"normalized_float":0.0033609934131226264},
++    {"pcs":[0,6,8,10],"normalized_float":0.00378872642921765},
++    {"pcs":[0,6,8,11],"normalized_float":0.005040902215936321},
++    {"pcs":[1,2,5,7],"normalized_float":0.005040902215936321},
++    {"pcs":[1,2,5,8],"normalized_float":0.00949303423162594},
++    {"pcs":[1,2,5,9],"normalized_float":0.008205636582834776},
++    {"pcs":[1,2,5,10],"normalized_float":0.004792174973320422},
++    {"pcs":[1,2,6,7],"normalized_float":0.0033609934131226264},
++    {"pcs":[1,2,6,8],"normalized_float":0.013829027317922448},
++    {"pcs":[1,2,6,10],"normalized_float":0.008205636582834776},
++    {"pcs":[1,2,7,8],"normalized_float":0.008111126352590611},
++    {"pcs":[1,2,7,9],"normalized_float":0.013829027317922448},
++    {"pcs":[1,2,7,10],"normalized_float":0.00949303423162594},
++    {"pcs":[1,2,8,9],"normalized_float":0.0033609934131226264},
++    {"pcs":[1,2,8,10],"normalized_float":0.005040902215936321},
++    {"pcs":[1,3,5,7],"normalized_float":0.00378872642921765},
++    {"pcs":[1,3,5,8],"normalized_float":0.016157074294484083},
++    {"pcs":[1,3,5,9],"normalized_float":0.022618115879325343},
++    {"pcs":[1,3,5,10],"normalized_float":0.016157074294484083},
++    {"pcs":[1,3,5,11],"normalized_float":0.00378872642921765},
++    {"pcs":[1,3,6,7],"normalized_float":0.005040902215936321},
++    {"pcs":[1,3,6,8],"normalized_float":0.0366986492157284},
++    {"pcs":[1,3,6,9],"normalized_float":0.03256362484163903},
++    {"pcs":[1,3,6,10],"normalized_float":0.03889785059909756},
++    {"pcs":[1,3,6,11],"normalized_float":0.016157074294484083},
++    {"pcs":[1,3,7,8],"normalized_float":0.013829027317922448},
++    {"pcs":[1,3,7,9],"normalized_float":0.045638334234672145},
++    {"pcs":[1,3,7,10],"normalized_float":0.03256362484163903},
++    {"pcs":[1,3,7,11],"normalized_float":0.022618115879325343},
++    {"pcs":[1,3,8,9],"normalized_float":0.013829027317922448},
++    {"pcs":[1,3,8,10],"normalized_float":0.0366986492157284},
++    {"pcs":[1,3,8,11],"normalized_float":0.016157074294484083},
++    {"pcs":[1,3,9,10],"normalized_float":0.005040902215936321},
++    {"pcs":[1,3,9,11],"normalized_float":0.00378872642921765},
++    {"pcs":[1,4,5,8],"normalized_float":0.004792174973320422},
++    {"pcs":[1,4,5,9],"normalized_float":0.008205636582834776},
++    {"pcs":[1,4,5,10],"normalized_float":0.00949303423162594},
++    {"pcs":[1,4,5,11],"normalized_float":0.005040902215936321},
++    {"pcs":[1,4,6,8],"normalized_float":0.016157074294484083},
++    {"pcs":[1,4,6,9],"normalized_float":0.03889785059909756},
++    {"pcs":[1,4,6,10],"normalized_float":0.03256362484163903},
++    {"pcs":[1,4,6,11],"normalized_float":0.0366986492157284},
++    {"pcs":[1,4,7,8],"normalized_float":0.00949303423162594},
++    {"pcs":[1,4,7,9],"normalized_float":0.03256362484163903},
++    {"pcs":[1,4,7,11],"normalized_float":0.03256362484163903},
++    {"pcs":[1,4,8,10],"normalized_float":0.03256362484163903},
++    {"pcs":[1,4,8,11],"normalized_float":0.03889785059909756},
++    {"pcs":[1,4,9,10],"normalized_float":0.00949303423162594},
++    {"pcs":[1,4,9,11],"normalized_float":0.016157074294484083},
++    {"pcs":[1,5,6,9],"normalized_float":0.008205636582834776},
++    {"pcs":[1,5,6,11],"normalized_float":0.013829027317922448},
++    {"pcs":[1,5,7,9],"normalized_float":0.022618115879325343},
++    {"pcs":[1,5,7,10],"normalized_float":0.03256362484163903},
++    {"pcs":[1,5,7,11],"normalized_float":0.045638334234672145},
++    {"pcs":[1,5,8,9],"normalized_float":0.008205636582834776},
++    {"pcs":[1,5,8,10],"normalized_float":0.03889785059909756},
++    {"pcs":[1,5,8,11],"normalized_float":0.03256362484163903},
++    {"pcs":[1,5,9,10],"normalized_float":0.008205636582834776},
++    {"pcs":[1,5,9,11],"normalized_float":0.022618115879325343},
++    {"pcs":[1,6,7,10],"normalized_float":0.00949303423162594},
++    {"pcs":[1,6,7,11],"normalized_float":0.013829027317922448},
++    {"pcs":[1,6,8,10],"normalized_float":0.016157074294484083},
++    {"pcs":[1,6,8,11],"normalized_float":0.0366986492157284},
++    {"pcs":[1,6,9,10],"normalized_float":0.004792174973320422},
++    {"pcs":[1,6,9,11],"normalized_float":0.016157074294484083},
++    {"pcs":[1,7,8,11],"normalized_float":0.005040902215936321},
++    {"pcs":[1,7,9,11],"normalized_float":0.00378872642921765},
++    {"pcs":[2,3,6,8],"normalized_float":0.005040902215936321},
++    {"pcs":[2,3,6,9],"normalized_float":0.00949303423162594},
++    {"pcs":[2,3,6,10],"normalized_float":0.008205636582834776},
++    {"pcs":[2,3,6,11],"normalized_float":0.004792174973320422},
++    {"pcs":[2,3,7,8],"normalized_float":0.0033609934131226264},
++    {"pcs":[2,3,7,9],"normalized_float":0.013829027317922448},
++    {"pcs":[2,3,7,11],"normalized_float":0.008205636582834776},
++    {"pcs":[2,3,8,9],"normalized_float":0.008111126352590611},
++    {"pcs":[2,3,8,10],"normalized_float":0.013829027317922448},
++    {"pcs":[2,3,8,11],"normalized_float":0.00949303423162594},
++    {"pcs":[2,3,9,10],"normalized_float":0.0033609934131226264},
++    {"pcs":[2,3,9,11],"normalized_float":0.005040902215936321},
++    {"pcs":[2,4,6,8],"normalized_float":0.00378872642921765},
++    {"pcs":[2,4,6,9],"normalized_float":0.016157074294484083},
++    {"pcs":[2,4,6,10],"normalized_float":0.022618115879325343},
++    {"pcs":[2,4,6,11],"normalized_float":0.016157074294484083},
++    {"pcs":[2,4,7,8],"normalized_float":0.005040902215936321},
++    {"pcs":[2,4,7,9],"normalized_float":0.0366986492157284},
++    {"pcs":[2,4,7,10],"normalized_float":0.03256362484163903},
++    {"pcs":[2,4,7,11],"normalized_float":0.03889785059909756},
++    {"pcs":[2,4,8,9],"normalized_float":0.013829027317922448},
++    {"pcs":[2,4,8,10],"normalized_float":0.045638334234672145},
++    {"pcs":[2,4,8,11],"normalized_float":0.03256362484163903},
++    {"pcs":[2,4,9,10],"normalized_float":0.013829027317922448},
++    {"pcs":[2,4,9,11],"normalized_float":0.0366986492157284},
++    {"pcs":[2,4,10,11],"normalized_float":0.005040902215936321},
++    {"pcs":[2,5,6,9],"normalized_float":0.004792174973320422},
++    {"pcs":[2,5,6,10],"normalized_float":0.008205636582834776},
++    {"pcs":[2,5,6,11],"normalized_float":0.00949303423162594},
++    {"pcs":[2,5,7,9],"normalized_float":0.016157074294484083},
++    {"pcs":[2,5,7,10],"normalized_float":0.03889785059909756},
++    {"pcs":[2,5,7,11],"normalized_float":0.03256362484163903},
++    {"pcs":[2,5,8,9],"normalized_float":0.00949303423162594},
++    {"pcs":[2,5,8,10],"normalized_float":0.03256362484163903},
++    {"pcs":[2,5,9,11],"normalized_float":0.03256362484163903},
++    {"pcs":[2,5,10,11],"normalized_float":0.00949303423162594},
++    {"pcs":[2,6,7,10],"normalized_float":0.008205636582834776},
++    {"pcs":[2,6,8,10],"normalized_float":0.022618115879325343},
++    {"pcs":[2,6,8,11],"normalized_float":0.03256362484163903},
++    {"pcs":[2,6,9,10],"normalized_float":0.008205636582834776},
++    {"pcs":[2,6,9,11],"normalized_float":0.03889785059909756},
++    {"pcs":[2,6,10,11],"normalized_float":0.008205636582834776},
++    {"pcs":[2,7,8,11],"normalized_float":0.00949303423162594},
++    {"pcs":[2,7,9,11],"normalized_float":0.016157074294484083},
++    {"pcs":[2,7,10,11],"normalized_float":0.004792174973320422},
++    {"pcs":[3,4,7,9],"normalized_float":0.005040902215936321},
++    {"pcs":[3,4,7,10],"normalized_float":0.00949303423162594},
++    {"pcs":[3,4,7,11],"normalized_float":0.008205636582834776},
++    {"pcs":[3,4,8,9],"normalized_float":0.0033609934131226264},
++    {"pcs":[3,4,8,10],"normalized_float":0.013829027317922448},
++    {"pcs":[3,4,9,10],"normalized_float":0.008111126352590611},
++    {"pcs":[3,4,9,11],"normalized_float":0.013829027317922448},
++    {"pcs":[3,4,10,11],"normalized_float":0.0033609934131226264},
++    {"pcs":[3,5,7,9],"normalized_float":0.00378872642921765},
++    {"pcs":[3,5,7,10],"normalized_float":0.016157074294484083},
++    {"pcs":[3,5,7,11],"normalized_float":0.022618115879325343},
++    {"pcs":[3,5,8,9],"normalized_float":0.005040902215936321},
++    {"pcs":[3,5,8,10],"normalized_float":0.0366986492157284},
++    {"pcs":[3,5,8,11],"normalized_float":0.03256362484163903},
++    {"pcs":[3,5,9,10],"normalized_float":0.013829027317922448},
++    {"pcs":[3,5,9,11],"normalized_float":0.045638334234672145},
++    {"pcs":[3,5,10,11],"normalized_float":0.013829027317922448},
++    {"pcs":[3,6,7,10],"normalized_float":0.004792174973320422},
++    {"pcs":[3,6,7,11],"normalized_float":0.008205636582834776},
++    {"pcs":[3,6,8,10],"normalized_float":0.016157074294484083},
++    {"pcs":[3,6,8,11],"normalized_float":0.03889785059909756},
++    {"pcs":[3,6,9,10],"normalized_float":0.00949303423162594},
++    {"pcs":[3,6,9,11],"normalized_float":0.03256362484163903},
++    {"pcs":[3,7,8,11],"normalized_float":0.008205636582834776},
++    {"pcs":[3,7,9,11],"normalized_float":0.022618115879325343},
++    {"pcs":[3,7,10,11],"normalized_float":0.008205636582834776},
++    {"pcs":[4,5,8,10],"normalized_float":0.005040902215936321},
++    {"pcs":[4,5,8,11],"normalized_float":0.00949303423162594},
++    {"pcs":[4,5,9,10],"normalized_float":0.0033609934131226264},
++    {"pcs":[4,5,9,11],"normalized_float":0.013829027317922448},
++    {"pcs":[4,5,10,11],"normalized_float":0.008111126352590611},
++    {"pcs":[4,6,8,10],"normalized_float":0.00378872642921765},
++    {"pcs":[4,6,8,11],"normalized_float":0.016157074294484083},
++    {"pcs":[4,6,9,10],"normalized_float":0.005040902215936321},
++    {"pcs":[4,6,9,11],"normalized_float":0.0366986492157284},
++    {"pcs":[4,6,10,11],"normalized_float":0.013829027317922448},
++    {"pcs":[4,7,8,11],"normalized_float":0.004792174973320422},
++    {"pcs":[4,7,9,11],"normalized_float":0.016157074294484083},
++    {"pcs":[4,7,10,11],"normalized_float":0.00949303423162594},
++    {"pcs":[5,6,9,11],"normalized_float":0.005040902215936321},
++    {"pcs":[5,6,10,11],"normalized_float":0.0033609934131226264},
++    {"pcs":[5,7,9,11],"normalized_float":0.00378872642921765},
++    {"pcs":[5,7,10,11],"normalized_float":0.005040902215936321}
++  ]
++}

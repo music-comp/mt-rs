@@ -1,0 +1,235 @@
+{
+  "source_tree_sha256": "fae436e6de260a4941a8a6d47f5840b37a95c2afdf01522230b032b30e257888",
+  "readme_sha256": "5b0afd9c51da99a7bc7ae27ed27b45f2fc128b6eb51202d72f7787d5f118365c",
+  "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+  "native_gates": [
+    {
+      "log": "verified-gate-01-workspace.log",
+      "sha256": "348ec95cd6154e000317a962985d47a537049b90e828c30d400a2e4972673583",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "cargo test --workspace --all-features --locked",
+      "start_utc": "2026-12-09T10:36:22Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:36:37Z",
+      "test_results": [
+        "ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 685 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.19s",
+        "ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s",
+        "ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.23s"
+      ],
+      "coverage_total": null
+    },
+    {
+      "log": "verified-gate-02-no-default.log",
+      "sha256": "d42cb25791bdba719e37eb59c13edb6cc757ef91c02419def666d02cfff17b72",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "cargo test -p music-comp-mt --no-default-features --locked",
+      "start_utc": "2026-12-09T10:36:52Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:37:05Z",
+      "test_results": [
+        "ok. 72 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 676 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.11s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.29s"
+      ],
+      "coverage_total": null
+    },
+    {
+      "log": "verified-gate-03-midi.log",
+      "sha256": "0ff4348a8a1ee34085f6c915f74b5834889ab47936cca2a961c3f77a0dadc96e",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "cargo test -p music-comp-mt --no-default-features --features midi --locked",
+      "start_utc": "2026-12-09T10:37:11Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:37:24Z",
+      "test_results": [
+        "ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 676 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.14s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.34s"
+      ],
+      "coverage_total": null
+    },
+    {
+      "log": "verified-gate-04-serde.log",
+      "sha256": "955c77bedd8a0b984464a94996e766424762a7c36f053a13a1dbe68eb4b188ae",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "cargo test -p music-comp-mt --no-default-features --features serde --locked",
+      "start_utc": "2026-12-09T10:37:31Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:37:45Z",
+      "test_results": [
+        "ok. 72 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 685 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.20s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.64s"
+      ],
+      "coverage_total": null
+    },
+    {
+      "log": "verified-gate-05-library-all-features.log",
+      "sha256": "ede5c42e75b1ce63aa9c9d518ca7b33dc296d3673929da9c46aefedc54df831e",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "cargo test -p music-comp-mt --all-features --locked",
+      "start_utc": "2026-12-09T10:37:51Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:38:05Z",
+      "test_results": [
+        "ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "ok. 685 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.24s",
+        "ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.27s"
+      ],
+      "coverage_total": null
+    },
+    {
+      "log": "verified-gate-06-lint.log",
+      "sha256": "cb5799f46ce5f9354a11b50498aa7c04d700adfc2d5747bc52f7c0ecb4ba3f7d",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "make lint",
+      "start_utc": "2026-12-09T10:38:58Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:39:02Z",
+      "test_results": [],
+      "coverage_total": null
+    },
+    {
+      "log": "verified-gate-07-docs.log",
+      "sha256": "4a5038501bf643e81b98339a5f703484baef579ad8b3b8d46c65a2d40d7fad3e",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "make docs",
+      "start_utc": "2026-12-09T10:39:08Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:39:09Z",
+      "test_results": [],
+      "coverage_total": null
+    },
+    {
+      "log": "verified-gate-08-coverage.log",
+      "sha256": "1a765b833af1e333d8e2fc7c2f77f11faf1b4953d16f242a848fbb675f9e08e3",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90",
+      "start_utc": "2026-12-09T10:39:15Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:44:44Z",
+      "test_results": [
+        "ok. 77 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 22.77s",
+        "ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s",
+        "ok. 685 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 292.61s",
+        "ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.54s",
+        "ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s"
+      ],
+      "coverage_total": "8592               349    95.94%         625                18    97.12%        5514               248    95.50%           0                 0         -"
+    },
+    {
+      "log": "verified-gate-09-centrality-debug.log",
+      "sha256": "6d994a155b91d8ce86f6de6f37790eeb5bd2703f4459124edad2aff2f288546c",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "cargo test -p music-comp-mt --all-features --locked centrality -- --nocapture",
+      "start_utc": "2026-12-09T10:44:54Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:44:55Z",
+      "test_results": [
+        "ok. 2 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.15s",
+        "ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s",
+        "ok. 21 passed; 0 failed; 0 ignored; 0 measured; 664 filtered out; finished in 0.26s"
+      ],
+      "coverage_total": null
+    },
+    {
+      "log": "verified-gate-10-centrality-release.log",
+      "sha256": "0235a329fe0bebb72271490ff64fd80df1648a57b8b6a4afd11b8d386633d66f",
+      "cargo_target_dir": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "command": "cargo test -p music-comp-mt --all-features --locked --release centrality -- --nocapture",
+      "start_utc": "2026-12-09T10:45:02Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:45:06Z",
+      "test_results": [
+        "ok. 2 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.01s",
+        "ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s",
+        "ok. 21 passed; 0 failed; 0 ignored; 0 measured; 664 filtered out; finished in 0.02s"
+      ],
+      "coverage_total": null
+    }
+  ],
+  "readme_consumers": [
+    {
+      "log": "verified-readme-consumers.log",
+      "sha256": "862df2bb59200a199ed4018fa90733ae514568631ee59fab0cd600e29a2b3927",
+      "command": "python3 /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/readme_consumers.py /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/iteration02/readme-consumers /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "start_utc": "2026-12-09T10:45:25Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:45:27Z"
+    },
+    {
+      "log": "verified-consumer-farthest.log",
+      "sha256": "c28b539eacab1020b0a994000ea9317ab3a067261301b9f31785091ccdceee2b",
+      "command": "cargo run -p music-comp-mt --example farthest --locked",
+      "start_utc": "2026-12-09T10:45:39Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:45:40Z"
+    },
+    {
+      "log": "verified-consumer-ridge-release.log",
+      "sha256": "edfc8bf98255d3857c5ebbe28e8a57e999bbd33fb76dd4d4979083064537bfb3",
+      "command": "cargo run --release -p music-comp-mt --example oth_ridge_verify --locked",
+      "start_utc": "2026-12-09T10:45:48Z",
+      "exit": 0,
+      "end_utc": "2026-12-09T10:45:50Z"
+    }
+  ],
+  "fences": [
+    {
+      "name": "fence01",
+      "source_lines": [
+        242,
+        304
+      ],
+      "sha256": "8fdec5affd6cfd9f26e22f6ce34c6c36a1e788814c9b293d43a1e32578451114"
+    },
+    {
+      "name": "fence02",
+      "source_lines": [
+        310,
+        339
+      ],
+      "sha256": "fa2b216d53595937348f142a0b94a6992e93d3b4c7af29c9b5d61c6b0fab6e3b"
+    },
+    {
+      "name": "fence03",
+      "source_lines": [
+        345,
+        366
+      ],
+      "sha256": "ae2102920c7e6445a8418d701245fafe37ada06a5af0e7f64b1a9594f6859656"
+    },
+    {
+      "name": "fence04",
+      "source_lines": [
+        376,
+        416
+      ],
+      "sha256": "476eba67776e17b8313a8f7d0d049ded3164289ebb56254b1e4c5a4baa58d425"
+    },
+    {
+      "name": "fence05",
+      "source_lines": [
+        426,
+        438
+      ],
+      "sha256": "07f5a4edaa109b42c1545b2d9608696f864821d9e77138916cb6d551b7ac2b4b"
+    }
+  ],
+  "readme_rlib": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib",
+  "readme_features": [
+    "default",
+    "midi",
+    "serde"
+  ],
+  "ridge_known_fail_count": 1,
+  "all_gates_exit_zero": true,
+  "all_consumers_exit_zero": true
+}

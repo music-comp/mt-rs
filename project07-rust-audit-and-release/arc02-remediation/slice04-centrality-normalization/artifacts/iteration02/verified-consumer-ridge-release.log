@@ -1,0 +1,193 @@
+CARGO_TARGET_DIR=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target
+COMMAND: cargo run --release -p music-comp-mt --example oth_ridge_verify --locked
+START_UTC=2026-12-09T10:45:48Z
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `release` profile [optimized] target(s) in 1.66s
+     Running `target/release/examples/oth_ridge_verify`
+
+=== Layer 1 — base-space cardinality and orbits ===
+|B| = 228
+  [PASS] |B| = 228
+  [PASS] # orbits = 14
+  [PASS] orbit sizes sum to 228
+
+--- orbit table (size, declared degree, recipe) ---
+  [PASS] Q(7,7,7) [major] declared size 12 matches actual 12
+  [PASS] Q(7,7,7) [major] all chords have degree 8 (saw {8})
+  Q777  size=12 degree=8 recipe=(7,7,7)
+  [PASS] Q(7,6,7) declared size 12 matches actual 12
+  [PASS] Q(7,6,7) all chords have degree 4 (saw {4})
+  Q767  size=12 degree=4 recipe=(7,6,7)
+  [PASS] Q(7,8,7) [minor] declared size 12 matches actual 12
+  [PASS] Q(7,8,7) [minor] all chords have degree 8 (saw {8})
+  Q787  size=12 degree=8 recipe=(7,8,7)
+  [PASS] Q(6,7,6) [diminished] declared size 6 matches actual 6
+  [PASS] Q(6,7,6) [diminished] all chords have degree 4 (saw {4})
+  Q676  size= 6 degree=4 recipe=(6,7,6)
+  [PASS] Q(6,8,6) [augmented] declared size 6 matches actual 6
+  [PASS] Q(6,8,6) [augmented] all chords have degree 8 (saw {8})
+  Q686  size= 6 degree=8 recipe=(6,8,6)
+  [PASS] Q(8,7,8) declared size 12 matches actual 12
+  [PASS] Q(8,7,8) all chords have degree 4 (saw {4})
+  Q878  size=12 degree=4 recipe=(8,7,8)
+  [PASS] Q(8,6,8) declared size 12 matches actual 12
+  [PASS] Q(8,6,8) all chords have degree 4 (saw {4})
+  Q868  size=12 degree=4 recipe=(8,6,8)
+  [PASS] Q(7,7,6) declared size 24 matches actual 24
+  [PASS] Q(7,7,6) all chords have degree 5 (saw {5})
+  Q776  size=24 degree=5 recipe=(7,7,6)
+  [PASS] Q(8,7,7) declared size 24 matches actual 24
+  [PASS] Q(8,7,7) all chords have degree 6 (saw {6})
+  Q877  size=24 degree=6 recipe=(8,7,7)
+  [PASS] Q(8,6,7) declared size 24 matches actual 24
+  [PASS] Q(8,6,7) all chords have degree 4 (saw {4})
+  Q867  size=24 degree=4 recipe=(8,6,7)
+  [PASS] Q(8,7,6) declared size 24 matches actual 24
+  [PASS] Q(8,7,6) all chords have degree 5 (saw {5})
+  Q876  size=24 degree=5 recipe=(8,7,6)
+  [PASS] Q(7,8,8) declared size 24 matches actual 24
+  [PASS] Q(7,8,8) all chords have degree 4 (saw {4})
+  Q788  size=24 degree=4 recipe=(7,8,8)
+  [PASS] Q(7,8,6) declared size 24 matches actual 24
+  [PASS] Q(7,8,6) all chords have degree 6 (saw {6})
+  Q786  size=24 degree=6 recipe=(7,8,6)
+  [PASS] Q(6,8,8) declared size 12 matches actual 12
+  [PASS] Q(6,8,8) all chords have degree 6 (saw {6})
+  Q688  size=12 degree=6 recipe=(6,8,8)
+size distribution: {6: 2, 12: 6, 24: 6}
+
+=== Layer 2 — Summit + ridge identification ===
+  [PASS] max orbit degree = 8
+degree-8 orbits: [Q777, Q787, Q686]
+  [PASS] degree-8 orbits = {Q777, Q787, Q686}
+|ridge| (sum of degree-8 orbit sizes) = 30
+  [PASS] |ridge| = 30 (= 12 + 12 + 6)
+  NOTE: 'Summit' is not the unique max-degree orbit — three orbits tie at degree 8.
+        The Summit / Plateau / Saddle distinction must come from another property.
+
+=== Layer 3 — Saddle triple-property check ===
+
+--- orbit-level betweenness (mean over orbit) ---
+  Q686  0.045638
+  Q787  0.038898
+  Q777  0.036699
+  Q786  0.032564
+  Q688  0.022618
+  Q877  0.016157
+  Q776  0.013829
+  Q876  0.009493
+  Q788  0.008206
+  Q676  0.008111
+  Q867  0.005041
+  Q878  0.004792
+  Q868  0.003789
+  Q767  0.003361
+orbit of max mean betweenness: Q686
+  [PASS] max-betweenness orbit is Q686 (Saddle)
+
+--- inversion stability per orbit (count of inversions whose stacking is legal) ---
+  Q777  recipe=(7,7,7)  inversions-in-B=1
+  Q767  recipe=(7,6,7)  inversions-in-B=1
+  Q787  recipe=(7,8,7)  inversions-in-B=1
+  Q676  recipe=(6,7,6)  inversions-in-B=2
+  Q686  recipe=(6,8,6)  inversions-in-B=2
+  Q878  recipe=(8,7,8)  inversions-in-B=1
+  Q868  recipe=(8,6,8)  inversions-in-B=1
+  Q776  recipe=(7,7,6)  inversions-in-B=1
+  Q877  recipe=(8,7,7)  inversions-in-B=1
+  Q867  recipe=(8,6,7)  inversions-in-B=1
+  Q876  recipe=(8,7,6)  inversions-in-B=1
+  Q788  recipe=(7,8,8)  inversions-in-B=1
+  Q786  recipe=(7,8,6)  inversions-in-B=1
+  Q688  recipe=(6,8,8)  inversions-in-B=2
+max inversion stability = 2 achieved by: [Q676, Q686, Q688]
+  [PASS] Q686 attains max inversion stability
+  [FAIL] Q686 is the *unique* max-inversion-stability orbit
+Q686 degree = 8, global max degree = 8
+  [PASS] Q686 has max degree (tied with Q777, Q787)
+
+=== Layer 4 — orbit-adjacency multigraph ===
+
+--- sanity: sum of per-chord neighbor counts = declared degree ---
+  [PASS] Q777 per-chord neighbor sum = 8
+  [PASS] Q767 per-chord neighbor sum = 4
+  [PASS] Q787 per-chord neighbor sum = 8
+  [PASS] Q676 per-chord neighbor sum = 4
+  [PASS] Q686 per-chord neighbor sum = 8
+  [PASS] Q878 per-chord neighbor sum = 4
+  [PASS] Q868 per-chord neighbor sum = 4
+  [PASS] Q776 per-chord neighbor sum = 5
+  [PASS] Q877 per-chord neighbor sum = 6
+  [PASS] Q867 per-chord neighbor sum = 4
+  [PASS] Q876 per-chord neighbor sum = 5
+  [PASS] Q788 per-chord neighbor sum = 4
+  [PASS] Q786 per-chord neighbor sum = 6
+  [PASS] Q688 per-chord neighbor sum = 6
+
+=== Layer 5 — connector-profile theorem (Theorem D) ===
+
+--- per-chord neighbor counts FROM each connector orbit TO each ridge orbit ---
+   from |   Q777   Q787   Q686
+   Q776 |   1.00   0.00   1.00
+   Q786 |   1.00   2.00   1.00
+   Q867 |   1.00   0.00   0.00
+   Q877 |   1.00   1.00   0.00
+
+--- verifying Theorem D values exactly ---
+  [PASS] Q776 -> (Summit=1.00, Plateau=0.00, Saddle=1.00) expected (1, 0, 1)
+  [PASS] Q786 -> (Summit=1.00, Plateau=2.00, Saddle=1.00) expected (1, 2, 1)
+  [PASS] Q867 -> (Summit=1.00, Plateau=0.00, Saddle=0.00) expected (1, 0, 0)
+  [PASS] Q877 -> (Summit=1.00, Plateau=1.00, Saddle=0.00) expected (1, 1, 0)
+
+=== Layer 6 — ridge-edge theorem + length-2 ridge walks ===
+|ridge_set| = 30
+  [PASS] no atomic edges between ridge chords (ridge-edge theorem)
+
+--- length-2 ordered walks by (endpoint-orbit-pair, connector orbit) ---
+  {Q777, Q787} via Q786  count = 96
+  {Q787, Q686} via Q786  count = 96
+  {Q777, Q787} via Q877  count = 48
+  {Q777, Q686} via Q776  count = 48
+  {Q777, Q686} via Q786  count = 48
+  {Q787, Q787} via Q786  count = 48
+total ordered length-2 ridge walks = 384
+  [PASS] total ordered length-2 ridge walks = 384
+  [PASS] # distinct walk types = 6
+ordered walks via Q786 = 288 / 384 = 0.7500
+  [PASS] Q786 mediates 75% of all length-2 ridge walks (NOT 87.5%)
+
+=== Layer 7 — recipe-perturbation reachability per orbit ===
+
+--- R(orbit) := {orbit' : exists chord in orbit with a B-neighbor in orbit'} ---
+  R(Q777) = {Q776, Q877, Q867, Q786}
+  R(Q767) = {Q776, Q867}
+  R(Q787) = {Q877, Q788, Q786}
+  R(Q676) = {Q776}
+  R(Q686) = {Q776, Q786}
+  R(Q878) = {Q877, Q788}
+  R(Q868) = {Q877, Q867}
+  R(Q776) = {Q777, Q767, Q676, Q686, Q876}
+  R(Q877) = {Q777, Q787, Q878, Q868, Q876, Q688}
+  R(Q867) = {Q777, Q767, Q868, Q876}
+  R(Q876) = {Q776, Q877, Q867, Q788, Q786}
+  R(Q788) = {Q787, Q878, Q876, Q688}
+  R(Q786) = {Q777, Q787, Q686, Q876, Q688}
+  R(Q688) = {Q877, Q788, Q786}
+R(Q777) ∩ R(Q787) ∩ R(Q686) = [Q786]
+  [PASS] Q786 is the unique orbit reachable from all three ridge orbits in 1 step
+  [PASS] Saddle (Q686) cannot reach Q877 in one step (wing asymmetry)
+
+=== Layer 8 — pcset adjacency vs single-voice register-stable voicing motion ===
+of 240 pcset edges out of ridge chords, 48 require fiber rotation at the voicing level
+  [PASS] AT LEAST ONE pcset edge needs voicing rotation (pcset-vs-voicing distinction is real)
+
+--- witness pairs (pcset adjacency requiring fiber rotation) ---
+  Q787  pcs=[0, 2, 5, 9] -- atomic --> Q786  pcs=[0, 2, 5, 8]
+  Q787  pcs=[0, 2, 5, 9] -- atomic --> Q786  pcs=[0, 2, 6, 9]
+  Q686  pcs=[0, 2, 6, 8] -- atomic --> Q786  pcs=[0, 2, 5, 8]
+  Q686  pcs=[0, 2, 6, 8] -- atomic --> Q776  pcs=[0, 2, 6, 7]
+  Q686  pcs=[0, 2, 6, 8] -- atomic --> Q786  pcs=[0, 3, 6, 8]
+
+Done.
+EXIT=0
+END_UTC=2026-12-09T10:45:50Z

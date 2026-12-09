@@ -1,0 +1,50 @@
+{
+  "pattern": "betweenness|saddle_chords|crossroads_chords|0\\.139|0\\.091276|0\\.045638",
+  "argv": [
+    "git",
+    "grep",
+    "-n",
+    "-i",
+    "-E",
+    "betweenness|saddle_chords|crossroads_chords|0\\.139|0\\.091276|0\\.045638",
+    "--"
+  ],
+  "tracked_hits": 126,
+  "tracked_paths": 13,
+  "hit_counts_by_path": {
+    "CLAUDE.md": 2,
+    "README.md": 10,
+    "crates/mt/examples/farthest.rs": 4,
+    "crates/mt/examples/oth_ridge_verify.rs": 7,
+    "crates/mt/src/quartal/centrality.rs": 18,
+    "crates/mt/src/quartal/mod.rs": 3,
+    "crates/mt/src/quintal/centrality.rs": 23,
+    "crates/mt/src/quintal/mod.rs": 2,
+    "crates/mt/tests/quartal/test_centrality.rs": 21,
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs": 2,
+    "crates/mt/tests/quintal/test_centrality.rs": 24,
+    "crates/mt/tests/quintal/test_display.rs": 4,
+    "crates/mt/tests/quintal/test_geodesics.rs": 6
+  },
+  "numeric_pattern_hits": [
+    "README.md:276:assert!((centrality[&saddle] - 0.045638334234672145).abs() < 1e-12);",
+    "crates/mt/src/quintal/centrality.rs:91:/// a normalized centrality of approximately 0.045638.",
+    "crates/mt/src/quintal/centrality.rs:143:            (maximum - 0.045638334234672145).abs() < 1e-12,",
+    "crates/mt/src/quintal/centrality.rs:144:            \"maximum normalized centrality {maximum} != 0.045638334234672145\"",
+    "crates/mt/tests/quartal/test_centrality.rs:69:        (QuartalOrbit::Q646, 0.045638334234672145),",
+    "crates/mt/tests/quintal/test_centrality.rs:38:            (c - 0.045638334234672145).abs() < 1e-12,",
+    "crates/mt/tests/quintal/test_centrality.rs:39:            \"Saddle chord {:?} centrality {} not near 0.045638334234672145\","
+  ],
+  "fixture_hits": 6,
+  "fixture_hit_lines": [
+    "crates/mt/tests/quintal/centrality_expected.json:27:    {\"pcs\":[0,2,6,8],\"normalized_float\":0.045638334234672145},",
+    "crates/mt/tests/quintal/centrality_expected.json:59:    {\"pcs\":[0,4,6,10],\"normalized_float\":0.045638334234672145},",
+    "crates/mt/tests/quintal/centrality_expected.json:103:    {\"pcs\":[1,3,7,9],\"normalized_float\":0.045638334234672145},",
+    "crates/mt/tests/quintal/centrality_expected.json:130:    {\"pcs\":[1,5,7,11],\"normalized_float\":0.045638334234672145},",
+    "crates/mt/tests/quintal/centrality_expected.json:165:    {\"pcs\":[2,4,8,10],\"normalized_float\":0.045638334234672145},",
+    "crates/mt/tests/quintal/centrality_expected.json:204:    {\"pcs\":[3,5,9,11],\"normalized_float\":0.045638334234672145},"
+  ],
+  "combined_hits": 132,
+  "combined_paths": 14,
+  "classification": "Tracked matches are API/source/documentation/caller/test references inspected in their exact owner; the six fixture matches are expected normalized_float data, not stale assertions. Numeric matches on tracked files are current 0.045638 references; no active 0.139 or 0.091276 assertion hit."
+}

@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-09",
+  "type": "record-only query correction; no product edit or validation rerun",
+  "initial_attempt": {
+    "operation": "Removed the seven comment lines and sentence text but did not remove both surrounding line boundaries.",
+    "observed_sha256": "c2ecaf0cdefe966b88a90b1c0142146d29331152fc771aba8ee11616c2bf001a",
+    "observed_bytes": 22693,
+    "result": false
+  },
+  "corrected_attempt": {
+    "operation": "Removed exactly the seven-line block and the sentence together with its exact surrounding line breaks, then hashed reconstructed README bytes.",
+    "expected_c2_sha256": "99ccff9fef5450d53e83a88d2804199cedf728317a090b6f7f7d195cd635666b",
+    "observed_sha256": "99ccff9fef5450d53e83a88d2804199cedf728317a090b6f7f7d195cd635666b",
+    "observed_bytes": 22692,
+    "result": true
+  },
+  "product_changed": false,
+  "validation_result_changed": false
+}
