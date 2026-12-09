@@ -56,3 +56,26 @@ The original patterns, denominators, and hashes remain in `artifacts/source-and-
 ## Stop
 
 Phase0 is complete under Root ownership. No source/build transfer is implied by this record. I stop here and return the intake to Root for independent scope/headroom review.
+
+## Dated receipt clarification — 2026-12-09
+
+This addendum supplements, and does not rewrite or backdate, the original 58-line phase0 record above. It makes three manifest/prompt receipts explicit after Root/CDC identified that the original summary was too implicit.
+
+### Parent planning scopes and routing matrix
+
+The complete current project-plan normative extent, lines 1–81 of 107, the complete arc-plan normative extent, lines 1–39 of 124, and both complete parent ledgers (project ledger 1–17 and arc ledger 1–19) were first loaded during the initial phase0 pass before compaction. Their exact pinned matrix identities are project plan SHA-256 `fb64b9e41fcf5dbea33777fe89699846f45a32eb9e33700ea6f56f59318bb3a0`, arc plan `a72857f7d8adff5263d1443ff0c2a90bccf384a8f942527b6596ed92ecb58334`, project ledger `5f4ab2339f13266eaff36051114ca502b680bc9df8d51415dc6fc3f6529f3b4e`, and arc ledger `ff6f3bba66acf78e277f26f6b0bbcdb3d1446d72add814fb9aa200e862e53d26`. I rechecked these pinned extents against the complete current routing manifest during this clarification; this does not change the actual first-load chronology.
+
+I parsed and accounted for all 97 entries in `artifacts/reading-and-scope.json` (2,088 lines, 81,410 bytes, SHA-256 `0fbc8c6feb590811e77a187ea857fe92d549ac8e2a0346008da7af695d1cfae1`): 38 `phase0-universal`, 9 `phase0-production`, 18 `conditional-production`, 4 `before-close`, 1 `before-native`, 1 `conditional-docs`, and 26 `conditional-component`. The 38 universal and 9 production entries were loaded at their assigned full/section extents; all 18 production-conditional bodies were loaded before the related dependent editing step (and were reloaded after compaction where relevant). The before-close/native and B-specific docs/test entries remain conditional and have not been represented as loaded. The routing manifest names 40 existing product paths, split 20/20 between A and B, and permits no new product source files. Its three required-data entries are the full 165-source/148-query population with five exact queries, the complete Slice05 oracle file, and the complete prerequisite literal-oracle file; all three populations were traversed/read as described above. Structured routing/query processing is reported separately from prose loading.
+
+For exact selected Rust section receipts, the installed rust-guidelines 2.0.0 entries were loaded at: API-design 02 ranges 537–564, 607–655, 710–747, 1029–1062, 1221–1260, 1321–1352 (API-18/20/23/33/39/42); error-handling 03 ranges 6–44, 90–126, 127–167, 329–369, 370–401, 529–565 (EH-01/03/04/09/10/14); type-design 05 ranges 89–141, 168–209, 1006–1042 (TD-03/05/27); traits 06 range 266–304 (TR-07); documentation 13 ranges 6–36, 93–141, 142–167 (DC-01/04/05). These are complete named sections including their examples/rationales, not whole-guide claims. The remaining 01-engineering-methodology assigned extents were 1–153 and 326–660, actually loaded before compaction. The selected-reading hashes, source line totals, purposes, and applicability above were checked against the exact matrix entries.
+
+### MIDI example error-policy owners
+
+The prompt’s required current MIDI example bodies had not been included in my earlier prose receipt, so I loaded them in this clarification from the accepted source at the exact assigned extents: `crates/mt/examples/geodesic.rs` lines 349–479 and `crates/mt/examples/orbit_progression.rs` lines 293–414. Both `main` functions currently call `parse_midi_pitch` and convert failures with their existing application-facing string mappings (`invalid --start-pitch` / `invalid --end-pitch`, and `invalid --root-pitch`). Preserve these mappings while the library parser gains its typed range error. Their argument, parse, and propagation bodies are now in context; there is no authorization to edit these example files or pull Slice12 repairs into Slice05.
+
+No source, example, Cargo, formatter, build, Git/index, or external action accompanied this clarification. The earlier unknown-headroom statement remains unchanged: configured model/window telemetry is not available, and the approximate manifest ratios are not measurements.
+
+
+### Attributed transcription correction — 2026-12-09
+
+Root identified and corrected a one-character transcription error in the routing-manifest SHA above. The former receipt said `0fbc8c6feb590811e77e187ea857fe92d549ac8e2a0346008da7af695d1cfae1`; the verified current SHA is `0fbc8c6feb590811e77a187ea857fe92d549ac8e2a0346008da7af695d1cfae1`. This is a record-only correction; no reading chronology or scope claim changed.
