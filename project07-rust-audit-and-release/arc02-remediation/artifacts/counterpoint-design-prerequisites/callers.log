@@ -1,0 +1,44 @@
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:13:This library covers music-theoretic fundamentals through graduate-level theory: notes, intervals, chords, scales, harmony analysis, voice leading, neo-Riemannian transformations, pitch-class set theory, counterpoint, figured bass, and a complete quintal/quartal voice-leading geometry based on the fiber bundle framework.
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:128:| `counterpoint` | First-species rule checking (parallel 5ths/8ves, consonance, voice crossing) |
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:489:      neo_riemannian/, set_class/, counterpoint/, figured_bass/
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:3:/// A counterpoint rule violation.
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:6:pub struct Violation {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:15:/// Result of a counterpoint check.
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:18:pub struct CounterpointResult {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:20:    pub violations: Vec<Violation>,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:33:/// P4(5) is consonant when the counterpoint is above.
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:43:/// Check two voices against first-species (note-against-note) counterpoint rules.
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:50:/// 5. No voice crossing (counterpoint should stay above or below cantus firmus)
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:51:pub fn check_first_species(cantus_firmus: &[Note], counterpoint: &[Note]) -> CounterpointResult {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:52:    let n = cantus_firmus.len().min(counterpoint.len());
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:54:        return CounterpointResult {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:62:    // Determine if counterpoint starts above or below
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:63:    let cp_above = absolute_pitch(&counterpoint[0]) >= absolute_pitch(&cantus_firmus[0]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:66:        let ic = interval_class(&cantus_firmus[i], &counterpoint[i]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:70:            violations.push(Violation {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:78:        let cp_pitch = absolute_pitch(&counterpoint[i]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:82:            violations.push(Violation {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:91:    let first_ic = interval_class(&cantus_firmus[0], &counterpoint[0]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:93:        violations.push(Violation {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:105:        let last_ic = interval_class(&cantus_firmus[n - 1], &counterpoint[n - 1]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:107:            violations.push(Violation {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:120:        let prev_ic = interval_class(&cantus_firmus[i - 1], &counterpoint[i - 1]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:121:        let curr_ic = interval_class(&cantus_firmus[i], &counterpoint[i]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:124:            violations.push(Violation {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/counterpoint/mod.rs:137:    CounterpointResult {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/lib.rs:39:pub mod counterpoint;
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/mod.rs:1:mod test_counterpoint;
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:2:use theory::counterpoint::check_first_species;
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:6:mod counterpoint_tests {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:14:    fn test_valid_counterpoint() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:30:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:39:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:51:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:64:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:74:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:82:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:90:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:96:        let result = check_first_species(&[], &[]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:105:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/counterpoint/test_counterpoint.rs:115:        let result = check_first_species(&cf, &cp);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/tests.rs:1:mod counterpoint;

@@ -1,0 +1,51 @@
+{
+  "source_commit": "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+  "author": "CDC OpenAI GPT 6.1 Sol High",
+  "date": "2026-12-08",
+  "command": [
+    "git",
+    "grep",
+    "-n",
+    "-E",
+    "check_first_species|CounterpointResult|Violation|counterpoint",
+    "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+    "--"
+  ],
+  "exit": 0,
+  "hits": 44,
+  "paths": [
+    "README.md",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/tests/counterpoint/mod.rs",
+    "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "crates/mt/tests/tests.rs"
+  ],
+  "projection": "Every tracked path at immutable87f; no exclusions. Lexical overapproximation, not compiler-derived call graph.",
+  "source_bodies": [
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "lines": 141,
+      "sha256": "b448e1d4608df3131faca1f2d7cd053e02c2342718593139695bbfe17a9ee155",
+      "loaded": "Complete body and tests"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "lines": 118,
+      "sha256": "fc3cfe00ee7bf432717d1fc995efdcf5a0d543e41bc6de600b57b90542f67402",
+      "loaded": "Complete body and tests"
+    },
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "lines": 225,
+      "sha256": "1ba0339e752e5248276713f456e9f7f2705ce5f00718842cdd4631b7d209d0f0",
+      "loaded": "Complete body and tests"
+    }
+  ],
+  "additional_loaded": {
+    "path": "crates/mt/src/note/pitch.rs",
+    "lines": "1\u2013170",
+    "purpose": "NoteLetter staff/natural definitions; symbolic Pitch fields; no claim to reload full Pitch module"
+  },
+  "source_and_runtime": "No live .7 reads, source edits, Rust builds or executions. Root observations retain their own .6 pin/method/default-debug limits. Mathematical future expectations are derived, not candidate behavior."
+}
