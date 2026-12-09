@@ -1,0 +1,274 @@
+temporary_consumer=/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka
+README fences: 16 total, 14 runnable +2 intended privacy compile_fail; external path dependency on current Source, midi+serde enabled; CARGO_TARGET_DIR=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target
+
+$ cargo generate-lockfile --offline
+exit=0; expectation=pass; accepted=True
+     Locking 19 packages to latest compatible versions
+
+
+$ cargo run --offline --locked --bin fence-02
+exit=0; expectation=pass; accepted=True
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+warning: unused imports: `Direction`, `Mode`, and `ScaleType`
+ --> src/bin/fence-02.rs:4:35
+  |
+4 | use music_comp_mt::scale::{Scale, ScaleType, Mode, Direction};
+  |                                   ^^^^^^^^^  ^^^^  ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `notes`
+  --> src/bin/fence-02.rs:13:5
+   |
+13 | let notes = gm.notes().unwrap();  // G, Bb, D — not G, A#, D
+   |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_notes`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `matches`
+  --> src/bin/fence-02.rs:16:5
+   |
+16 | let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_matches`
+
+warning: unused variable: `interval`
+  --> src/bin/fence-02.rs:20:5
+   |
+20 | let interval = Interval::between(
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interval`
+
+warning: unused variable: `scales`
+  --> src/bin/fence-02.rs:27:5
+   |
+27 | let scales = Scale::identify(&[
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_scales`
+
+warning: `mt-rs-slice07-readme-consumer` (bin "fence-02") generated 5 warnings (run `cargo fix --bin "fence-02" -p mt-rs-slice07-readme-consumer` to apply 5 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.74s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-02`
+
+
+$ cargo run --offline --locked --bin fence-05
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-05`
+
+
+$ cargo run --offline --locked --bin fence-07
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-07`
+
+
+$ cargo run --offline --locked --bin fence-08
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-08`
+
+
+$ cargo run --offline --locked --bin fence-09
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-09`
+
+
+$ cargo check --offline --locked --bin fence-10
+exit=101; expectation=compile_fail; accepted=True
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+error[E0616]: field `root` of struct `Chord` is private
+ --> src/bin/fence-10.rs:6:19
+  |
+6 | let _root = chord.root;
+  |                   ^^^^ private field
+  |
+help: a method `root` also exists, call it with parentheses
+  |
+6 | let _root = chord.root();
+  |                       ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `mt-rs-slice07-readme-consumer` (bin "fence-10") due to 1 previous error
+
+
+$ cargo check --offline --locked --bin fence-11
+exit=101; expectation=compile_fail; accepted=True
+    Checking mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/bin/fence-11.rs:12:7
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |       ^^^^^^^^^ private field
+
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/bin/fence-11.rs:12:28
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |                            ^^^^^^^^^ private field
+   |
+help: a method `intervals` also exists, call it with parentheses
+   |
+12 | scale.intervals[0] = scale.intervals()[1];
+   |                                     ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `mt-rs-slice07-readme-consumer` (bin "fence-11") due to 2 previous errors
+
+
+$ cargo run --offline --locked --bin fence-12
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-12`
+
+
+$ cargo run --offline --locked --bin fence-13
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+warning: unused variable: `chords`
+ --> src/bin/fence-13.rs:9:5
+  |
+9 | let chords = harmony::diatonic_triads(Pitch::from(C), Mode::Ionian);
+  |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_chords`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `pivots`
+  --> src/bin/fence-13.rs:23:5
+   |
+23 | let pivots = harmony::pivot_chords(
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_pivots`
+
+warning: `mt-rs-slice07-readme-consumer` (bin "fence-13") generated 2 warnings (run `cargo fix --bin "fence-13" -p mt-rs-slice07-readme-consumer` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-13`
+
+
+$ cargo run --offline --locked --bin fence-14
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+warning: unused variable: `c_minor`
+ --> src/bin/fence-14.rs:9:5
+  |
+9 | let c_minor = transform(&c_major, NROperation::P).unwrap();
+  |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_c_minor`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `a_minor`
+  --> src/bin/fence-14.rs:12:5
+   |
+12 | let a_minor = transform(&c_major, NROperation::R).unwrap();
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_a_minor`
+
+warning: unused variable: `path`
+  --> src/bin/fence-14.rs:15:5
+   |
+15 | let path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperation::L]).unwrap();
+   |     ^^^^ help: if this is intentional, prefix it with an underscore: `_path`
+
+warning: `mt-rs-slice07-readme-consumer` (bin "fence-14") generated 3 warnings (run `cargo fix --bin "fence-14" -p mt-rs-slice07-readme-consumer` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-14`
+
+
+$ cargo run --offline --locked --bin fence-15
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+warning: unused variable: `transposed`
+  --> src/bin/fence-15.rs:10:5
+   |
+10 | let transposed = major_triad.transpose(5);  // T_5
+   |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transposed`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `inverted`
+  --> src/bin/fence-15.rs:11:5
+   |
+11 | let inverted = major_triad.invert(0);       // I_0
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_inverted`
+
+warning: `mt-rs-slice07-readme-consumer` (bin "fence-15") generated 2 warnings (run `cargo fix --bin "fence-15" -p mt-rs-slice07-readme-consumer` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-15`
+
+
+$ cargo run --offline --locked --bin fence-16
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+warning: unused imports: `count_geodesics`, `enumerate_all`, `l1_distance`, and `t1`
+ --> src/bin/fence-16.rs:4:5
+  |
+4 |     enumerate_all, classify_orbit, distance, diameter, center,
+  |     ^^^^^^^^^^^^^
+5 |     saddle_chords, count_geodesics, geodesic_distribution,
+  |                    ^^^^^^^^^^^^^^^
+6 |     render_chord_dashed, render_pcset_dashed,
+7 |     chord_scale, inversion_cycle, l1_distance, t1,
+  |                                   ^^^^^^^^^^^  ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `mt-rs-slice07-readme-consumer` (bin "fence-16") generated 1 warning (run `cargo fix --bin "fence-16" -p mt-rs-slice07-readme-consumer` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-16`
+
+
+$ cargo run --offline --locked --bin fence-17
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+warning: unused imports: `PcChord`, `from_stacked_fourths`, `quartal_inversion_cycle`, and `quintal_to_quartal_structure`
+ --> src/bin/fence-17.rs:4:25
+  |
+4 |     pure_quartal_stack, from_stacked_fourths,
+  |                         ^^^^^^^^^^^^^^^^^^^^
+5 |     quartal_inversion_cycle, quartal_l1_distances,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+6 |     quintal_to_quartal_structure, pc_chord_quartal_intervals,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |     BaseSpace, PcChord,
+  |                ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `self`
+ --> src/bin/fence-17.rs:9:30
+  |
+9 | use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+  |                              ^^^^
+
+warning: `mt-rs-slice07-readme-consumer` (bin "fence-17") generated 2 warnings (run `cargo fix --bin "fence-17" -p mt-rs-slice07-readme-consumer` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-17`
+
+
+$ cargo run --offline --locked --bin fence-18
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-18`
+
+
+$ cargo run --offline --locked --bin fence-19
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.24s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-19`
+
+
+$ cargo run --offline --locked --bin fence-20
+exit=0; expectation=pass; accepted=True
+   Compiling mt-rs-slice07-readme-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-77ys0vka)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.23s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/fence-20`
+Best progression: 10 semitones total movement
+  [45, 50, 56, 60]
+  [45, 50, 58, 64]
+  [45, 50, 59, 67]
+

@@ -1,0 +1,123 @@
+# Slice07 CC execution log
+Date: 2026-12-09
+
+## Authority and identity
+
+- Issued prompt `cc-prompt.md`, SHA-256 `ef75119e6f444b2a7b04124c38a6fbdf5ecccfee6e63f00fbc9e94ae8ba6809e`; initial issued open set, zero refinements used, cap five.
+- Canonical slice home: `.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice07-exact-voice-assignment`.
+- Source `.worktrees/release-0.7.x`, HEAD `7b265370c4e8c96c7800fb174867cfd4812b486e`, branch `release/0.7.x`, accepted tree `fd7daa5962be0100e0f34e76f09963bb63af90cd77bd6872a7f753b1450e80fd`. Initial working tree clean and index empty. Root delegated exclusive target `.worktrees/release-0.7.x/target`. Root alone retains Git/index/ref/remote/integration.
+- Source Cargo.lock SHA-256 `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`; parsed all package/version records from TOML below. No lock or manifest changes are allowed.
+- Root promotion record `artifacts/root-promotion/promotion.json` was read fully in ranges 1–90, 91–180, 181–270, 271–360, 361–410. It confirms accepted15, 165 tracked /150 Rust+Markdown, 20 protected owner/gate paths identical to accepted06, and only the two allowed test owners call generic API. Root’s originally overbroad Pitch guard was reconciled against accepted06’s approved parser/docs change; required Note/Pitch/sound representation stayed unchanged.
+
+## Required text and current input extents
+
+- Issued `cc-prompt.md` complete in ranges 1–25, 26–55, 56–105, 106–166; `slice-plan.md` complete in ranges 1–25, 26–50, 51–80; slice ledger complete (all 9 open rows); arc ledger complete. Parent project plan/ledger and arc plan were completely loaded during retained CC07 preparation; arc plan recovered in ranges 1–60, 61–120, 121–180. Planning-root AGENTS.md was read in that preparation. Full required static skill/guideline/methodology/topic/testing/WV ranges and core design §8/readiness are in `/tmp/mt-rs-cc07-preparation.md`; that is this CC context’s actual read record, not another contributor’s receipt.
+- Current Source: full generic `voice_leading/mod.rs` (74 lines), full protected `min_l1.rs` (56 lines), full test owners (123 and85 lines), full test wiring (2 and50 lines). Read Note core (1–130); Pitch/natural table and from_u8 (1–126); complete NoteError and QuintalError; complete VoicedChord definition/constructors/accessors/serde `types.rs` (145–296); `fiber.rs` imports and `l1_distance` (1–25,215–240). Read full Viterbi (tests included), harmonize metric/docs and Harmonization record (module 1–80,156–190), geodesic imports/render/printer (1–32,154–280), orbit imports/pick_next and progression total context (1–35,156–220,380–410); complete relevant quintal/quartal exports and library module declarations.
+- Current Source docs/manifests: `CLAUDE.md` complete (1–95); README content through pre-Examples complete (1–318), all 15 Rust-class fence bodies loaded individually/currently (13 runnable,2 compile_fail; physical blocks 2,5,7–19); complete workspace/lib/CLI manifests; Makefile variables plus test/lint/format/coverage and docs definitions (1–24,180–270,296–330). README parser/scientific-octave sections are protected. Cargo.lock parsed as structured TOML; complete package/version list below.
+- Structured oracle input whole-object SHA-256 `9c6dde1f175e2cc7c99418a4ef493e3667ca8516be50ff5db02fddbb1050d4f7`, 752 lines. Parsed/schema checked: 14 literal cases,3 sorted four-voice controls,3 length errors,3 private checked-total controls; exhaustive model metadata 4,465 vectors /52,753 permutations /0 mismatches. All literal records were inspected in lossless two batches; this is author-model evidence, not Rust execution. Generator SHA-256 `e953c7d37046c0fe7e3a39f65f33dbec1a941c93ddd38df468ca652cd10b2d47`, complete 63 lines previously read; not run. `queries.json` SHA-256 `13fa6d78f1c2bc0d31245e339cde0475f4d43c42bd3d80eb04346457bc36c077` parsed; its original150-path population was revalidated against current tracked Source and root-promotion argv.
+
+## Exact current query projections
+
+- Revalidated `git ls-files -z`:165 tracked, sorted `.rs`/`.md` subset=150. Exact path-set equality with both root-promotion argv populations and queries.json population; tracked hidden/reference paths included. Used exact argv arrays from `root-promotion/promotion.json` (rg `--no-ignore --hidden --line-number --with-filename --no-heading --color never` with `--` and all150 paths), Source cwd. Full stdout retained in `query-1.stdout` / `query-2.stdout` here.
+- Query1 `minimal_movement|VoiceLeading|VoiceMovement|min_voiced_chord_l1`: exit0,50 lines/10 paths. Generic owner `voice_leading/mod.rs` lines3,10,20,34,36,65,72; generic callers only allowed test owners `test_voice_leading.rs` (3,20,37,63,81,89,97,103,120) and `test_min_l1.rs` (5,46,54,60,77). Bounded metric docs/implementation and exports: `min_l1.rs`43,45; `quintal/mod.rs`20; `quartal/mod.rs`67. Protected fixed-matcher consumers: geodesic29,164,203,232,250; orbit27,184,390,447,453; Viterbi2,40,91,126–129; harmonize docs21,71. Exact line bodies are in raw output. No additional generic caller.
+- Query2 `total_distance|\.semitones|voice_leading|positional|PERMS`: exit0,45 lines/14 paths. Generic owner’s width/current truncation lines `voice_leading/mod.rs`23,38,74; generic test calls are above. Fixed matcher/docs `min_l1.rs`5,36,47; protected exports `lib.rs`50, `quintal/mod.rs`20, `quartal/mod.rs`67; fixed consumers/imports in geodesic29, orbit27, Viterbi2. README docs lines120,665; test wiring `tests/voice_leading/mod.rs`2 and `tests/tests.rs`21. Remaining matches are the two test owners (including a misleading test/prose and current `as u32` comparisons) and specific calls in the protected consumer/test contexts above. Every matched line is preserved without truncation in raw output and categorized as owner/caller/consumer/export/docs/wiring/unrelated lexical hit.
+- Local recorder correction preserved: initial NUL-split counted trailing empty as166; filtering empty entries yielded165. First recorder destination was noncanonical repo-root `planning/`; only its two generated outputs were removed and empty directories removed, then query rerun to the canonical artifact home. No Source path was written by the attempt; clean Source was rechecked before implementation.
+
+## Source-grounded readback before edits
+
+- `Note::absolute_semitones() -> i16` directly represents spelled sound; source and accepted05/06/15 boundaries give symbolic range −116..3210. Pair difference magnitude≤3326 fits signed i16; each absolute movement fits u16 and aggregate uses checked u64.
+- Generic call currently empties if either side is empty, truncates to min cardinality, recursively permutes targets, narrows movement to i8 and saturates total to u8. Required Result checks equal length first, then both-empty; rank-pairs `(sound,index)`, maps sorted ranks to original target indices, emits in source input order with exact Note clones. C4,C#4→D#4,D4 gives `[1,0]`, movements `[2,2]`, total4; equal-sound enharmonics use original-index order. A common +12 MIDI helper error shifts both sides and can preserve pair distances, so sound controls detect it.
+- Only `min_voiced_chord_l1` has consumers in harmonization, geodesic/orbit examples, exports and comparison tests. It accepts strictly ascending physical MIDI `VoicedChord`; uncrossing on sorted 1D coordinates proves positional L1 equals the fixed matcher minimum. Preserve exact matcher function/body, all24 `PERMS`, exports and consumers; correct false docs only. Result records stay passive serde with old keys/unknown-field behavior; widths change numeric decode boundary only; no error serde/cache validation.
+- README module description is the only generic public claim; immediate migration subsection will teach Result, equality-before-empty, full sound, signed i16/u64, source order, rank ties, preserved spelling and fixed four-voice positional equivalence. Current scientific octave/parser sections and every previous fence remain unchanged.
+
+## Cargo.lock package/version records
+
+```text
+aho-corasick 1.1.5
+anstream 1.0.1
+anstyle 1.0.15
+anstyle-parse 1.0.1
+anstyle-query 1.1.6
+anstyle-wincon 3.0.11
+clap 4.6.10
+clap_builder 4.6.10
+clap_derive 4.6.9
+clap_lex 1.1.2
+colorchoice 1.0.6
+crossbeam-deque 0.8.8
+crossbeam-epoch 0.9.21
+crossbeam-utils 0.8.23
+either 1.19.0
+heck 0.5.0
+is_terminal_polyfill 1.70.2
+itoa 1.0.19
+memchr 2.8.3
+midly 0.5.3
+music-comp-mt 0.6.1
+music-comp-mt-cli 0.6.0
+once_cell_polyfill 1.70.2
+proc-macro2 1.0.107
+quote 1.0.47
+rayon 1.12.0
+rayon-core 1.13.0
+regex 1.13.2
+regex-automata 0.4.19
+regex-syntax 0.8.12
+serde 1.0.229
+serde_core 1.0.229
+serde_derive 1.0.229
+serde_json 1.0.154
+strsim 0.11.1
+strum 0.28.0
+strum_macros 0.28.0
+syn 2.0.119
+syn 3.0.10
+thiserror 2.0.21
+thiserror-impl 2.0.21
+unicode-ident 1.0.27
+utf8parse 0.2.2
+windows-link 0.2.1
+windows-sys 0.61.2
+zmij 1.0.23
+```
+
+## Implementation and later evidence
+Pending at pre-edit checkpoint. Append actual edits, raw command argv/exits, selected feature/test names/counts, coverage header/value, README external-consumer source/manifest/lock/output, self-review, five-path diff guard, artifact inventory and stopped handback. This log does not establish gate success, independent acceptance, integration or higher-scale acceptance.
+
+## Receipt correction — baseline generic owner extent
+
+Root identified a bad line count in the initial intake summary: it said the baseline `voice_leading/mod.rs` had74 lines. Correction: the full pre-edit `cat` of the actual Source owner had returned the file through the complete old `permute` helper and closing brace; that entire 107-line owner was received before the first dependent edit. The 74-line figure mistakenly described the shorter post-edit replacement and is not a valid baseline extent; the original entry above is retained as history and superseded here. To remove any ambiguity, after Root’s message I also recovered the immutable accepted15 version directly with `git show 7b265370c4e8c96c7800fb174867cfd4812b486e:crates/mt/src/voice_leading/mod.rs | sed -n '1,120p'`, receiving all107 lines including the full helper; `wc -l` confirmed107. This repeat is explicitly now, not backdated. There is no missing required contract/helper text.
+
+
+## Final implementation, checks and reconciliation
+
+- Implemented the issued Result API and stable O(n log n)/O(n) rank pairing in `crates/mt/src/voice_leading/mod.rs`: exhaustive `LengthMismatch { from, to }` / `DistanceOverflow`; length check precedes both-empty; `i16` movement and `u64` total; stable rank key `(absolute_semitones, original_index)`; rank-to-original-target mapping, then original-source-order exact Note clones; checked `u64` accumulation is performed by the private helper used by production. No factorial recursion, generic fixed voice bound, MIDI conversion or saturation remains.
+- Migrated the two existing generic-call test owners. Added 14 literal cases, typed unequal-length and both-empty behavior, exact mapping/spelling/tie/input-preservation assertions, standard Error/Display/source/downcast consumer, passive serde width/unknown-field controls, 820 ordered bounded cost comparisons for n=0..3 against an independent cost oracle, literal costs through n=6, exact n5/n6 extensions, and private real overflow controls. `test_min_l1.rs` now asserts its fixture helper's 12..=127 input and uses scientific octave `midi/12-1`; direct raw MIDI 0/11 tests remain. Added three positional/fixed matcher literal controls. The fixed `PERMS` constant and matcher function body were byte-guarded against accepted15: `PERMS` SHA-256 `ba78da34b4b30e4a495f7b000f545c2b146b83ca0103756f4d62471455f9ca82`; matcher function SHA-256 `b35036f6047930276c5d1242bec25b83a06d6efc27394935a5ecc8bb8d8acd3d`. Only the false positional-equivalence documentation changed in `min_l1.rs`.
+- Added a concise README migration section and executable example; no other protected README teaching was edited. Final README fence population is **16** Rust-class blocks (14 runnable, 2 expected privacy `compile_fail`), not the 15-block pre-edit population recorded above. This correction is additive: earlier text describes the pre-edit Source snapshot; after adding the Slice07 snippet, all current final bodies were extracted to `readme-consumers-final/src/bin/fence-02.rs` through `fence-20.rs` (physical indices retain gaps for text blocks), with manifest/lock snapshots alongside, and executed externally against this Source with `midi` and `serde`. `readme-consumers-final.log` records each run. All 14 runnable blocks passed; both privacy cases failed as intended with E0616. Existing fence02 emitted unused-import/variable warnings but succeeded; no warning was suppressed. External temporary project: `/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-slice07-readme-final-vl19r3ky`.
+- Final prescribed command lines and outputs (all exit0): `cargo test --workspace --all-features --locked` (library90 unit +86 coverage integration +722 integration; CLI35 unit +11 integration;46 doctests); `cargo test -p music-comp-mt --no-default-features --locked` (82/86/707/46); `cargo test -p music-comp-mt --features midi --locked` (87/86/708/46); `cargo test -p music-comp-mt --features serde --locked` (85/86/721/46); `cargo test -p music-comp-mt --all-features --locked` (90/86/722/46); `cargo test -p music-comp-mt assignment_contract --locked` in debug and `cargo test -p music-comp-mt assignment_contract --release --locked` (private helper unit and all nine focused integration tests pass in each); `cargo test -p music-comp-mt-cli --locked --test cli_tests --release` (11 pass); `make lint` (format, default and all-feature clippy); `make docs`; direct `cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90` (exit0; TOTAL9,877 lines,96.29% line coverage). Logs are the matching `*-final.log` files in this directory. PF01 benchmark has the explicit adopted contextual/source-complexity exception; no benchmark/hang or speed claim is made.
+- Earlier nonfinal failures remain preserved: focused serde fixture was corrected after its expectation did not match constructed notes (`focused-debug.log`, `focused-debug-r2.log`); an intermediate focused compile typo was corrected (`focused-debug-r3.log`); the initial format check failed before `cargo fmt --all` and the final format gate passes (`format-check-initial.log`, `format-run.log`, `format-final.log`). A first local query recorder wrote only its two generated outputs beneath a noncanonical repository `planning/` path; both outputs and empty directories were removed, the failed attempt wrote no Source path, and exact query commands were rerun to this artifact home. Initial NUL split counted one terminal empty entry; filtering it restored the exact 165 tracked /150 Rust+Markdown population. These retained failed observations are not presented as successes.
+
+### Query2 full path classification correction
+
+The current Source query2 raw output contains exactly these 45 lexical matching lines across14 paths. This file/line accounting supersedes the earlier high-level “remaining matches” wording above:
+
+- `README.md:120,665`: API overview and repository layout docs.
+- `crates/mt/src/quintal/mod.rs:20`, `quartal/mod.rs:67`, `lib.rs:50`: protected exports/module wiring.
+- `crates/mt/examples/orbit_progression.rs:27,184,390,447,453`; `examples/geodesic.rs:29,164,203,232,250`; `harmonize/viterbi.rs:2,40,91,126-129`; `harmonize/mod.rs:21,71`: fixed `min_voiced_chord_l1` consumers/imports, metric docs and calls. Protected from Slice07 implementation edits.
+- `crates/mt/src/voice_leading/min_l1.rs:5,36,47`: fixed `PERMS`, corrected explanatory prose, unchanged function body.
+- `crates/mt/src/voice_leading/mod.rs:23,38,74`: generic owner field/empty result/old narrowing and saturation targeted for migration.
+- `crates/mt/tests/voice_leading/mod.rs:2`, `crates/mt/tests/tests.rs:21`: test module wiring, unchanged.
+- `crates/mt/tests/voice_leading/test_min_l1.rs:5,35,36,39,42,46,50,54,56,60,73,77,80,81,82`: only existing generic test owner; misleading positional/fixed-matcher prose and old `u32` comparison adjusted, bounded fixed-matcher tests retained.
+- `crates/mt/tests/voice_leading/test_voice_leading.rs:3,6,20,21,37,41,43,63,64,81,82,89,90,97,98,103,104,120,121`: only other existing generic test owner.
+
+The added generic README snippet is a newly introduced documented consumer and is accounted separately by full external execution. Query1 has50 matching lines/10 paths, with the full raw stdout retained above; only its two existing test owners call the generic function. The 150-file projections are lexical overapproximations, not a call graph.
+
+## Artifact inventory and candidate self-review
+
+Supporting evidence retained under this `artifacts/` directory: Root's `root-promotion/` promotion/query/fence data; current full stdout query projections; complete external README source/manifests/lock and run log for both the pre-final and final README passes; focused debug/release runs and preserved failure diagnostics; workspace, isolated feature, CLI, lint, docs, format and direct coverage logs, including initial/final observations; this consolidated execution log; static CC preparation record. No other durable slice-produced supporting file location is used. First-class issued `cc-prompt.md`, `slice-plan.md`, `ledger.md` and this `closing-report.md` are not supporting artifacts.
+
+Final Source is the uncommitted five-path working-tree candidate against accepted15 HEAD `7b265370c4e8c96c7800fb174867cfd4812b486e`, branch `release/0.7.x`; `git status --short` showed exactly README, generic owner, docs-only bounded owner, and the two existing test owners. `git diff --check` returned0. Diff is 779 insertions/112 deletions across those five paths. Cargo.lock hash remains `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`; no manifest, dependency, feature, CLI/parser/scientific/Note/Pitch/export/production matcher or unrelated Source change appears in the candidate. No Source commit exists; Root alone owns Git changes. Candidate is unaccepted pending distinct CDC and Root pin/integration.
+
+## Stopped handback
+
+After writing the closing report and the last-three-column proposal below, no further Source/native/target process will be started by CC07. Target remains exclusively at `.worktrees/release-0.7.x/target` for Root/CDC under their next dispatch. Source stays at accepted15 HEAD with the above five uncommitted paths; all Git/index/ref/remote actions remain with Root. The candidate and evidence are returned for independent review, not called accepted or released.

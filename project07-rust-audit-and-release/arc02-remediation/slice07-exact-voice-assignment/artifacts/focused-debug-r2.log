@@ -1,0 +1,15 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+error[E0425]: cannot find value `positive_extreme` in this scope
+   --> crates/mt/tests/voice_leading/test_voice_leading.rs:480:20
+    |
+480 |         assert_eq!(positive_extreme.movements[0].semitones, 3326);
+    |                    ^^^^^^^^^^^^^^^^ not found in this scope
+
+error[E0425]: cannot find value `negative_extreme` in this scope
+   --> crates/mt/tests/voice_leading/test_voice_leading.rs:481:20
+    |
+481 |         assert_eq!(negative_extreme.movements[0].semitones, -3326);
+    |                    ^^^^^^^^^^^^^^^^ not found in this scope
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `music-comp-mt` (test "tests") due to 2 previous errors
