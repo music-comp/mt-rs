@@ -7,8 +7,9 @@ static NUMBER_REGEXES: LazyLock<Vec<(Regex, Number)>> = LazyLock::new(|| {
     use Number::*;
     vec![
         (Regex::new("(?i)(triad)").unwrap(), Triad),
-        (Regex::new("(?i)(seventh)").unwrap(), Seventh),
+        // This must precede Seventh because its existing token contains that word.
         (Regex::new(r"(?i)(major\s*seventh)").unwrap(), MajorSeventh),
+        (Regex::new("(?i)(seventh)").unwrap(), Seventh),
         (Regex::new("(?i)(ninth)").unwrap(), Ninth),
         (Regex::new("(?i)(eleventh)").unwrap(), Eleventh),
         (Regex::new("(?i)(thirteenth)").unwrap(), Thirteenth),
@@ -28,7 +29,15 @@ pub enum Number {
 }
 
 impl Number {
-    /// Parse the number using a regex.
+    /// Parse a chord extension from anywhere in the supplied suffix.
+    ///
+    /// The returned optional match borrows from the supplied string and its byte range indexes
+    /// that exact suffix. Existing alternatives are checked in priority order.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ChordError::InvalidRegex`] when no
+    /// extension is recognized.
     pub fn from_regex(string: &str) -> Result<(Self, Option<Match<'_>>), ChordError> {
         for (regex, number_enum) in &*NUMBER_REGEXES {
             let mode = regex.find(string);

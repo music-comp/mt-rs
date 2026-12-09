@@ -330,6 +330,66 @@ mod test_note {
     }
 
     #[test]
+    fn parser_contract_pitch_matches_are_original_prefixes() {
+        use theory::note::NoteError;
+
+        let cases = [
+            ("C♯minor", Pitch::new(C, 1), "C♯", 0, 4),
+            ("CSminor", Pitch::new(C, 1), "CS", 0, 2),
+            ("C𝄪minor", Pitch::new(C, 2), "C𝄪", 0, 5),
+            ("C♭major", Pitch::new(C, -1), "C♭", 0, 4),
+            ("C#minor", Pitch::new(C, 1), "C#", 0, 2),
+            ("Csus2", Pitch::new(C, 1), "Cs", 0, 2),
+        ];
+        for (input, expected, token, start, end) in cases {
+            let (pitch, matched) = Pitch::from_regex(input).unwrap();
+            assert_eq!(pitch, expected, "{input}");
+            assert_eq!(matched.as_str(), token, "{input}");
+            assert_eq!((matched.start(), matched.end()), (start, end), "{input}");
+            assert_eq!(&input[matched.start()..matched.end()], token, "{input}");
+        }
+
+        for input in ["C#minor", "C♯minor"] {
+            assert_eq!(Pitch::try_parse(input), None, "{input}");
+            assert_eq!(
+                input.parse::<Pitch>(),
+                Err(NoteError::InvalidPitch),
+                "{input}"
+            );
+        }
+        assert_eq!(
+            Pitch::from_regex("C#b").unwrap_err(),
+            NoteError::InvalidPitch
+        );
+        assert_eq!(
+            Pitch::from_regex("C♯b").unwrap_err(),
+            NoteError::InvalidPitch
+        );
+        assert_eq!(
+            Pitch::from_regex(" C#").unwrap_err(),
+            NoteError::InvalidPitch
+        );
+
+        let flat_text = format!("C{}", "b".repeat(128));
+        let flat_input = format!("{flat_text}tail");
+        let (flat, matched) = Pitch::from_regex(&flat_input).unwrap();
+        assert_eq!(flat.accidental, i8::MIN);
+        assert_eq!(matched.end(), flat_text.len());
+        assert_eq!(
+            Pitch::from_regex(&format!("{flat_text}#tail")).unwrap_err(),
+            NoteError::InvalidPitch
+        );
+        assert_eq!(
+            Pitch::from_regex(&format!("C{}", "b".repeat(129))).unwrap_err(),
+            NoteError::InvalidPitch
+        );
+        assert_eq!(
+            Pitch::from_regex(&format!("C{}", "#".repeat(128))).unwrap_err(),
+            NoteError::InvalidPitch
+        );
+    }
+
+    #[test]
     #[cfg(feature = "serde")]
     fn test_pitch_serde_round_trip() {
         let pitch = Pitch::new(NoteLetter::C, 1);

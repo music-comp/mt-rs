@@ -229,14 +229,24 @@ impl Scale {
         })
     }
 
-    /// Parse a scale from a regex.
+    /// Parse a scale from a tonic and mode, using the requested direction.
+    ///
+    /// The complete input is trimmed once. The tonic parser reads its maximal prefix; mode
+    /// recognition receives the exact remaining suffix, including any separator whitespace.
+    /// The returned scale starts in octave 4.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ScaleError::InvalidRegex`] for an invalid tonic prefix, or
+    /// [`ScaleError::ModeFromRegex`]
+    /// when no supported mode is recognized.
     pub fn from_regex_in_direction(string: &str, direction: Direction) -> Result<Self, ScaleError> {
-        let (tonic, tonic_match) =
-            Pitch::from_regex(string.trim()).map_err(|error| match error {
-                crate::note::NoteError::InvalidPitch => ScaleError::InvalidRegex,
-                other => ScaleError::Note(other),
-            })?;
-        let mode_string = &string[tonic_match.end()..].trim();
+        let input = string.trim();
+        let (tonic, tonic_match) = Pitch::from_regex(input).map_err(|error| match error {
+            crate::note::NoteError::InvalidPitch => ScaleError::InvalidRegex,
+            other => ScaleError::Note(other),
+        })?;
+        let mode_string = &input[tonic_match.end()..];
         let (mode, _) = Mode::from_regex(mode_string)?;
         let scale_type = ScaleType::from_mode(mode);
         let octave = 4;
@@ -244,6 +254,15 @@ impl Scale {
         Ok(scale)
     }
 
+    /// Parse an ascending scale from a tonic and mode.
+    ///
+    /// This is the ascending-direction convenience wrapper for
+    /// [`from_regex_in_direction`](Self::from_regex_in_direction).
+    ///
+    /// # Errors
+    ///
+    /// Returns the tonic or mode recognition errors documented by
+    /// [`from_regex_in_direction`](Self::from_regex_in_direction).
     pub fn from_regex(string: &str) -> Result<Self, ScaleError> {
         Self::from_regex_in_direction(string, Direction::Ascending)
     }

@@ -53,7 +53,7 @@ chord + scale (both build on intervals, both impl Notes)
 
 ### Regex Parsing Pattern
 
-Each theory type has a `from_regex()` constructor that parses natural-language music notation strings (e.g., "C# dominant seventh", "D Locrian"). These use `std::sync::LazyLock` compiled regexes. The CLI binary delegates to these parsers.
+Each theory type has a `from_regex()` constructor that recognizes the library's existing natural-language music notation vocabulary (e.g., "C# dominant seventh", "D Locrian"). These use `std::sync::LazyLock` compiled regexes. Returned `regex::Match` values borrow from the exact helper argument, and their ranges are UTF-8 byte offsets into that argument. `Pitch::from_regex` reads one maximal prefix at byte zero; `Pitch::try_parse` and `FromStr` validate the complete token. Quality and mode helpers retain their anchored and unanchored searches, order, and documented defaults; chord parsing stops at the first slash and searches extensions after the matched quality. Use typed constructors such as `Chord::new` and `Scale::new` when program logic already knows the kind. The CLI binary delegates to these parsers.
 
 ### Feature Flags
 

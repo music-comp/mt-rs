@@ -8,7 +8,7 @@ use strum_macros::{Display, EnumIter};
 static MODE_REGEXES: LazyLock<Vec<(Regex, Mode)>> = LazyLock::new(|| {
     vec![
         (
-            Regex::new(r"^(M\s+|M$|(?i)maj|major|ionian)").unwrap(),
+            Regex::new(r"^\s*((?:M\s+|M$|(?i)maj|major|ionian))").unwrap(),
             Ionian,
         ),
         (
@@ -36,14 +36,14 @@ static MODE_REGEXES: LazyLock<Vec<(Regex, Mode)>> = LazyLock::new(|| {
             WholeTone,
         ),
         (
-            Regex::new(r"^(m\s+|m$|(?i)min|minor|aeolian)").unwrap(),
+            Regex::new(r"^\s*((?:m\s+|m$|(?i)min|minor|aeolian))").unwrap(),
             Aeolian,
         ),
-        (Regex::new(r"(?i)^(dorian)").unwrap(), Dorian),
-        (Regex::new(r"(?i)^(locrian)").unwrap(), Locrian),
-        (Regex::new(r"(?i)^(mixolydian)").unwrap(), Mixolydian),
-        (Regex::new(r"(?i)^(phrygian)").unwrap(), Phrygian),
-        (Regex::new(r"(?i)^(lydian)").unwrap(), Lydian),
+        (Regex::new(r"(?i)^\s*((?:dorian))").unwrap(), Dorian),
+        (Regex::new(r"(?i)^\s*((?:locrian))").unwrap(), Locrian),
+        (Regex::new(r"(?i)^\s*((?:mixolydian))").unwrap(), Mixolydian),
+        (Regex::new(r"(?i)^\s*((?:phrygian))").unwrap(), Phrygian),
+        (Regex::new(r"(?i)^\s*((?:lydian))").unwrap(), Lydian),
     ]
 });
 
@@ -70,10 +70,20 @@ pub enum Mode {
 }
 
 impl Mode {
-    /// Parse a mode using a regex.
+    /// Parse a scale mode from a string, preserving the existing search and priority rules.
+    ///
+    /// The returned match borrows from `string`; its byte range indexes that exact input.
+    /// Diatonic names are recognized at the beginning after optional whitespace, while the
+    /// existing searches for other scale types retain their unanchored behavior.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ScaleError::ModeFromRegex`] when no
+    /// supported mode is recognized.
     pub fn from_regex(string: &str) -> Result<(Self, Match<'_>), ScaleError> {
+        let input = string.trim_end();
         for (regex, mode_enum) in &*MODE_REGEXES {
-            let mode = regex.find(string.trim());
+            let mode = regex.captures(input).and_then(|captures| captures.get(1));
 
             if let Some(mode_match) = mode {
                 return Ok((*mode_enum, mode_match));

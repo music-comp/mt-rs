@@ -220,6 +220,48 @@ assert_eq!(scale.tonic(), Pitch::from(C));
 assert_eq!(scale.intervals().len(), 7);
 ```
 
+### Reading symbolic notation
+
+The regex constructors recognize the library's existing notation vocabulary. Their `Match`
+values borrow from the exact string passed to that helper, and `start()`/`end()` are UTF-8 byte
+offsets into that string. `Pitch::from_regex` reads a maximal prefix at byte zero; it does not
+trim leading whitespace or require the rest of the string to be a pitch. `Pitch::try_parse` and
+`FromStr` instead validate the complete string. Use typed constructors such as `Chord::new` and
+`Scale::new` when the kind is already known by your program.
+
+Chord recognition keeps its prefix and fallback rules: the first slash starts the bass or
+inversion suffix, an unrecognized quality defaults to Major/Triad, and extension search begins
+after a recognized quality. An unrecognized extension defaults to Triad.
+
+The trimmed slash suffix is accepted as a `u8` inversion when possible and reduced modulo the
+chord's tone count. Otherwise, a recognized maximal pitch prefix selects the first exactly equal
+spelled tone; trailing text after a valid pitch prefix is tolerated, so `C/G trailing` selects G.
+An empty suffix, an invalid or unrecognized pitch prefix, a nonmember bass, or a number outside
+`u8` falls back to root position (inversion zero).
+
+Because `s` is a supported sharp spelling, `C sus2` is a suspended chord while `Csus2` starts with
+C-sharp and uses the default Major/Triad. Write the separator when you mean the suspended quality.
+
+```rust
+use music_comp_mt::chord::{Chord, Number, Quality};
+use music_comp_mt::note::{Notes, Pitch};
+use std::str::FromStr;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let chord = Chord::from_regex(" C♯ minor major seventh ")?;
+    assert_eq!(chord.root(), Pitch::from_str("C#")?);
+    assert_eq!(chord.quality(), Quality::Minor);
+    assert_eq!(chord.number(), Number::MajorSeventh);
+    let notes = chord.notes()?;
+    assert_eq!(notes.iter().map(|note| note.pitch.to_string()).collect::<Vec<_>>(), ["C#", "E", "G#", "B#"]);
+
+    let major_seventh = Chord::from_regex("C Major Seventh")?;
+    assert_eq!(major_seventh.quality(), Quality::Major);
+    assert_eq!(major_seventh.number(), Number::Seventh);
+    Ok(())
+}
+```
+
 Direct field access is intentionally rejected outside the library:
 
 ```compile_fail

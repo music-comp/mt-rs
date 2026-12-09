@@ -1,6 +1,6 @@
 extern crate music_comp_mt as theory;
 use theory::chord::{Chord, Number, Number::*, Quality, Quality::*};
-use theory::note::{NoteLetter::*, Pitch};
+use theory::note::{NoteLetter::*, Notes, Pitch};
 
 fn assert_chords(table: Vec<(&str, Pitch, Quality, Number)>) {
     for (string, pitch, quality, number) in table {
@@ -215,5 +215,81 @@ mod chord_regex_tests {
         ];
 
         assert_chords(table);
+    }
+
+    #[test]
+    fn parser_contract_composed_chords_and_slash_boundaries() {
+        let cases = [
+            (
+                "C minor major seventh",
+                Pitch::new(C, 0),
+                Minor,
+                MajorSeventh,
+                0,
+            ),
+            (
+                " C♯ minor major seventh ",
+                Pitch::new(C, 1),
+                Minor,
+                MajorSeventh,
+                0,
+            ),
+            ("CSminor", Pitch::new(C, 1), Minor, Triad, 0),
+            ("C Major Seventh", Pitch::new(C, 0), Major, Seventh, 0),
+            ("C sus2", Pitch::new(C, 0), Suspended2, Triad, 0),
+            ("Csus2", Pitch::new(C, 1), Major, Triad, 0),
+            ("C nonsense ninth", Pitch::new(C, 0), Major, Triad, 0),
+            ("C major nonsense ninth", Pitch::new(C, 0), Major, Ninth, 0),
+            ("C/G trailing", Pitch::new(C, 0), Major, Triad, 2),
+            ("C/Fb", Pitch::new(C, 0), Major, Triad, 0),
+            ("C/7", Pitch::new(C, 0), Major, Triad, 1),
+            ("C/255", Pitch::new(C, 0), Major, Triad, 0),
+            ("C/256", Pitch::new(C, 0), Major, Triad, 0),
+            ("C/", Pitch::new(C, 0), Major, Triad, 0),
+            ("C//G", Pitch::new(C, 0), Major, Triad, 0),
+        ];
+        for (input, root, quality, number, inversion) in cases {
+            let chord = Chord::from_regex(input).unwrap();
+            assert_eq!(chord.root(), root, "{input}");
+            assert_eq!(chord.quality(), quality, "{input}");
+            assert_eq!(chord.number(), number, "{input}");
+            assert_eq!(chord.inversion(), inversion, "{input}");
+        }
+
+        let c_major_g_seventh = Chord::from_regex("C major/G seventh").unwrap();
+        assert_eq!(c_major_g_seventh.quality(), Major);
+        assert_eq!(c_major_g_seventh.number(), Triad);
+        assert_eq!(c_major_g_seventh.inversion(), 2);
+        let g_sharp_bass = Chord::from_regex("C major/Gseventh").unwrap();
+        assert_eq!(g_sharp_bass.quality(), Major);
+        assert_eq!(g_sharp_bass.number(), Triad);
+        assert_eq!(g_sharp_bass.inversion(), 0);
+
+        let chord = Chord::from_regex(" C♯ minor major seventh ").unwrap();
+        let notes = chord.notes().unwrap();
+        assert_eq!(
+            notes
+                .iter()
+                .map(|note| note.pitch.to_string())
+                .collect::<Vec<_>>(),
+            ["C#", "E", "G#", "B#"]
+        );
+        assert_eq!(
+            notes
+                .iter()
+                .map(|note| note.absolute_semitones())
+                .collect::<Vec<_>>(),
+            [61, 64, 68, 72]
+        );
+        assert!(notes.iter().all(|note| note.octave == 4));
+
+        use theory::chord::ChordError;
+        for input in ["", "Q minor", "C#b minor"] {
+            assert_eq!(
+                Chord::from_regex(input).unwrap_err(),
+                ChordError::InvalidRegex,
+                "{input}"
+            );
+        }
     }
 }

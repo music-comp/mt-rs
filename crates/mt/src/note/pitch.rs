@@ -20,7 +20,7 @@ pub(crate) fn natural_semitone(letter: NoteLetter) -> i32 {
 }
 
 static REGEX_PITCH: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new("^[ABCDEFGabcdefg][b♭#s𝄪x]*").unwrap());
+    LazyLock::new(|| Regex::new("^[ABCDEFGabcdefg][b♭#sS♯𝄪x]*").unwrap());
 
 /// A note letter without an accidental.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, EnumIter, Hash)]
@@ -240,9 +240,11 @@ impl Pitch {
         Self::from_u8_with_scale_context(new_pitch, mode, direction)
     }
 
-    /// Attempt to parse a pitch from a string. It should contain the name of the note in either
-    /// uppercase or lowercase, followed by `#`, `s`, `S`, or `♯` for sharps and `b` or `♭` for
-    /// flats.
+    /// Attempt to parse a complete pitch token from a string. It should contain the name of the
+    /// note in either uppercase or lowercase, followed by `#`, `s`, `S`, or `♯` for sharps and
+    /// `b` or `♭` for flats.
+    /// Returns `None` unless the entire string is a valid pitch token whose accidental can be
+    /// represented by `i8`.
     pub fn try_parse(string: &str) -> Option<Self> {
         use NoteLetter::*;
         let mut characters = string.chars();
@@ -301,7 +303,16 @@ impl Pitch {
         Some(Pitch { letter, accidental })
     }
 
-    /// Parse the pitch using a regex, with the same algorithm as described in `from_str`.
+    /// Parse the maximal pitch prefix using a regex.
+    ///
+    /// The returned match borrows from `string`; its byte range indexes that exact input. The
+    /// entire maximal prefix must be a valid pitch, so a longer invalid accidental sequence is
+    /// not shortened to an earlier valid pitch.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`NoteError::InvalidPitch`] if there is no
+    /// valid maximal pitch prefix or if that prefix cannot be represented by the pitch type.
     pub fn from_regex(string: &str) -> Result<(Self, Match<'_>), NoteError> {
         let pitch_match = REGEX_PITCH.find(string).ok_or(NoteError::InvalidPitch)?;
 

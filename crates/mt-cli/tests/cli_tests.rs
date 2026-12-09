@@ -84,3 +84,91 @@ fn core_sound_contract_cli_reports_physical_scale_failure() {
         );
     }
 }
+
+#[test]
+fn parser_contract_cli_recognizes_unicode_minor_major_seventh() {
+    let output = mt()
+        .args(["chord", " C♯", "minor", "major", "seventh "])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(output.stderr, b"");
+    assert_eq!(
+        output.stdout,
+        "Notes:\n  1: C#\n  2: E\n  3: G#\n  4: B#\n".as_bytes()
+    );
+}
+
+#[test]
+fn parser_contract_cli_preserves_major_seventh_and_slash_boundaries() {
+    let major_seventh = mt()
+        .args(["chord", "C", "Major", "Seventh"])
+        .output()
+        .unwrap();
+    assert_eq!(major_seventh.status.code(), Some(0));
+    assert_eq!(major_seventh.stderr, b"");
+    assert_eq!(
+        major_seventh.stdout,
+        "Notes:\n  1: C\n  2: E\n  3: G\n  4: B\n".as_bytes()
+    );
+
+    let slash_tone = mt()
+        .args(["chord", "C", "major/G", "seventh"])
+        .output()
+        .unwrap();
+    assert_eq!(slash_tone.status.code(), Some(0));
+    assert_eq!(slash_tone.stderr, b"");
+    assert_eq!(
+        slash_tone.stdout,
+        "Notes:\n  1: G\n  2: C\n  3: E\n".as_bytes()
+    );
+
+    let slash_non_tone = mt()
+        .args(["chord", "C", "major/Gseventh"])
+        .output()
+        .unwrap();
+    assert_eq!(slash_non_tone.status.code(), Some(0));
+    assert_eq!(slash_non_tone.stderr, b"");
+    assert_eq!(
+        slash_non_tone.stdout,
+        "Notes:\n  1: C\n  2: E\n  3: G\n".as_bytes()
+    );
+
+    let tolerated_suffix = mt().args(["chord", "C/G", "trailing"]).output().unwrap();
+    assert_eq!(tolerated_suffix.status.code(), Some(0));
+    assert_eq!(tolerated_suffix.stderr, b"");
+    assert_eq!(
+        tolerated_suffix.stdout,
+        "Notes:\n  1: G\n  2: C\n  3: E\n".as_bytes()
+    );
+}
+
+#[test]
+fn parser_contract_cli_preserves_unicode_scale_direction() {
+    let output = mt()
+        .args(["scale", "--descending", " C♯", "dorian "])
+        .output()
+        .unwrap();
+    assert_eq!(output.status.code(), Some(0));
+    assert_eq!(output.stderr, b"");
+    assert_eq!(
+        output.stdout,
+        "Notes:\n  1: C#\n  2: B\n  3: A#\n  4: G#\n  5: F#\n  6: E\n  7: D#\n  8: C#\n".as_bytes()
+    );
+}
+
+#[test]
+fn parser_contract_cli_reports_recognition_errors_on_stderr() {
+    let invalid_root = mt().args(["chord", "Q", "minor"]).output().unwrap();
+    assert_eq!(invalid_root.status.code(), Some(1));
+    assert_eq!(invalid_root.stdout, b"");
+    assert_eq!(invalid_root.stderr, b"error: invalid regex\n");
+
+    let invalid_mode = mt()
+        .args(["scale", "C", "nonsense", "dorian"])
+        .output()
+        .unwrap();
+    assert_eq!(invalid_mode.status.code(), Some(1));
+    assert_eq!(invalid_mode.stdout, b"");
+    assert_eq!(invalid_mode.stderr, b"error: cannot determine mode\n");
+}

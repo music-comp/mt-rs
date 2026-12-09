@@ -315,31 +315,51 @@ impl Chord {
         .unwrap()
     }
 
-    /// Parse a chord using a regex.
+    /// Parse a chord from a symbolic prefix, with an optional slash inversion or bass note.
+    ///
+    /// Leading and trailing whitespace around the complete input is ignored. The first slash
+    /// ends the chord prefix; the root is read first, quality is recognized at the beginning of
+    /// the exact remaining prefix, and the extension search starts after that quality match.
+    /// Unrecognized quality text retains the Major/Triad default. An unrecognized extension
+    /// after a recognized quality defaults to Triad.
+    ///
+    /// The trimmed slash suffix is accepted as a `u8` inversion when possible and reduced modulo
+    /// the chord's tone count. Otherwise, a recognized maximal pitch prefix selects the first
+    /// exactly equal spelled tone; trailing text after a valid pitch prefix is tolerated.
+    /// An empty suffix, an invalid or unrecognized pitch prefix, a nonmember bass, or a number
+    /// outside `u8` falls back to root position (inversion zero).
+    /// Parsing recognizes symbolic pitches and does not realize physical notes.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ChordError::InvalidRegex`] when the
+    /// root prefix is not a pitch. Physical note generation errors are reported later by
+    /// [`Notes::notes`], not by this method.
     pub fn from_regex(string: &str) -> Result<Self, ChordError> {
-        let (pitch, pitch_match) = Pitch::from_regex(string).map_err(|error| match error {
+        let input = string.trim();
+        let slash_option = input.find('/');
+        let head = &input[..slash_option.unwrap_or(input.len())];
+        let (pitch, pitch_match) = Pitch::from_regex(head).map_err(|error| match error {
             NoteError::InvalidPitch => ChordError::InvalidRegex,
             other => ChordError::Note(other),
         })?;
 
-        let slash_option = string.find('/');
         let bass_note_result = if let Some(slash) = slash_option {
-            Pitch::from_regex(string[slash + 1..].trim())
+            Pitch::from_regex(input[slash + 1..].trim())
         } else {
             Err(NoteError::InvalidPitch)
         };
         let inversion_num_option = if let Some(slash) = slash_option {
-            string[slash + 1..].trim().parse::<u8>().ok()
+            input[slash + 1..].trim().parse::<u8>().ok()
         } else {
             None
         };
 
-        let (quality, quality_match_option) = Quality::from_regex(
-            string[pitch_match.end()..slash_option.unwrap_or(string.len())].trim(),
-        )?;
+        let quality_input = &head[pitch_match.end()..];
+        let (quality, quality_match_option) = Quality::from_regex(quality_input)?;
 
         let number = if let Some(quality_match) = quality_match_option {
-            Number::from_regex(&string[quality_match.end()..])
+            Number::from_regex(&quality_input[quality_match.end()..])
                 .unwrap_or((Triad, None))
                 .0
         } else {
