@@ -1,0 +1,94 @@
+--- CC-final-claim
++++ CDC-frozen-candidate
+@@ -245,36 +245,58 @@
+ crates/mt/tests/quintal/test_modes.rs:707:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+ crates/mt/tests/quintal/test_modes.rs:710:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+ crates/mt/tests/quintal/test_modes.rs:713:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:714:    assert!(serde_json::from_str::<OthMode>(
+-crates/mt/tests/quintal/test_modes.rs:719:    let parent = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0]).unwrap();
+-crates/mt/tests/quintal/test_modes.rs:722:        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),
+-crates/mt/tests/quintal/test_modes.rs:727:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:730:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:733:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:736:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:739:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:741:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0])
+-crates/mt/tests/quintal/test_modes.rs:747:    let om = orbit_modes(&Orbit::Q686);
+-crates/mt/tests/quintal/test_modes.rs:750:        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),
+-crates/mt/tests/quintal/test_modes.rs:755:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:758:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:761:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:764:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:766:    subset["parent_scales"] = json!([
+-crates/mt/tests/quintal/test_modes.rs:770:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+-crates/mt/tests/quintal/test_modes.rs:771:    assert_eq!(restored.parent_scales().len(), 2);
+-crates/mt/tests/quintal/test_modes.rs:772:    assert_eq!(restored.parent_scales()[0].root(), 0);
+-crates/mt/tests/quintal/test_modes.rs:773:    let q777_parents = parent_scales(&[0, 2, 7, 9]).unwrap();
+-crates/mt/tests/quintal/test_modes.rs:774:    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+-crates/mt/tests/quintal/test_modes.rs:775:    subset["parent_scales"] = json!([
+-crates/mt/tests/quintal/test_modes.rs:780:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+-crates/mt/tests/quintal/test_modes.rs:783:            .parent_scales()
+-crates/mt/tests/quintal/test_modes.rs:785:            .map(ParentScale::cardinality)
+-crates/mt/tests/quintal/test_modes.rs:790:        restored.parent_scales()[0].scale_type(),
+-crates/mt/tests/quintal/test_modes.rs:794:        restored.parent_scales()[1].scale_type(),
+-crates/mt/tests/quintal/test_modes.rs:798:    bad["parent_scales"] = json!([parent_json.clone()]);
+-crates/mt/tests/quintal/test_modes.rs:799:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:801:    bad["parent_scales"] = json!([parent_json.clone(), parent_json]);
+-crates/mt/tests/quintal/test_modes.rs:802:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+-crates/mt/tests/quintal/test_modes.rs:803:    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+-crates/mt/tests/quintal/test_modes.rs:805:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:716:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:719:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:720:    assert!(serde_json::from_str::<OthMode>(
++crates/mt/tests/quintal/test_modes.rs:724:    assert!(serde_json::from_str::<OthMode>(
++crates/mt/tests/quintal/test_modes.rs:728:    let q686_r2 = OthMode::new(Orbit::Q686, 2).unwrap();
++crates/mt/tests/quintal/test_modes.rs:731:        serde_json::from_value::<OthMode>(q686_wire).unwrap(),
++crates/mt/tests/quintal/test_modes.rs:735:    let parent = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0]).unwrap();
++crates/mt/tests/quintal/test_modes.rs:738:        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),
++crates/mt/tests/quintal/test_modes.rs:743:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:759:            serde_json::from_value::<ParentScale>(invalid).is_err(),
++crates/mt/tests/quintal/test_modes.rs:765:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:768:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:769:    assert!(serde_json::from_str::<ParentScale>(
++crates/mt/tests/quintal/test_modes.rs:775:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:778:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:781:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:783:        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0])
++crates/mt/tests/quintal/test_modes.rs:789:        ParentScale::new(ScaleType::Chromatic, 7, (0..12).collect()).unwrap(),
++crates/mt/tests/quintal/test_modes.rs:790:        ParentScale::new(ScaleType::Octatonic, 3, vec![3, 4, 6, 7, 9, 10, 0, 1]).unwrap(),
++crates/mt/tests/quintal/test_modes.rs:791:        ParentScale::new(ScaleType::Octatonic, 3, vec![3, 5, 6, 8, 9, 11, 0, 2]).unwrap(),
++crates/mt/tests/quintal/test_modes.rs:794:        assert_eq!(serde_json::from_value::<ParentScale>(wire).unwrap(), scale);
++crates/mt/tests/quintal/test_modes.rs:798:        let snapshot = orbit_modes(orbit);
++crates/mt/tests/quintal/test_modes.rs:801:            serde_json::from_value::<theory::quintal::OrbitModes>(wire).unwrap(),
++crates/mt/tests/quintal/test_modes.rs:807:    let om = orbit_modes(&Orbit::Q686);
++crates/mt/tests/quintal/test_modes.rs:810:        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),
++crates/mt/tests/quintal/test_modes.rs:815:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:819:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:822:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:825:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:828:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:829:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(
++crates/mt/tests/quintal/test_modes.rs:830:        r#"{"orbit":"Q686","orbit":"Q686","step_size_multiset":[2,2,4,4],"step_cluster":"Balanced","modes":[],"parent_scales":[]}"#
++crates/mt/tests/quintal/test_modes.rs:835:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:838:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:840:    subset["parent_scales"] = json!([
++crates/mt/tests/quintal/test_modes.rs:844:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
++crates/mt/tests/quintal/test_modes.rs:845:    assert_eq!(restored.parent_scales().len(), 2);
++crates/mt/tests/quintal/test_modes.rs:846:    assert_eq!(restored.parent_scales()[0].root(), 0);
++crates/mt/tests/quintal/test_modes.rs:847:    let q777_parents = parent_scales(&[0, 2, 7, 9]).unwrap();
++crates/mt/tests/quintal/test_modes.rs:848:    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
++crates/mt/tests/quintal/test_modes.rs:849:    subset["parent_scales"] = json!([
++crates/mt/tests/quintal/test_modes.rs:854:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
++crates/mt/tests/quintal/test_modes.rs:857:            .parent_scales()
++crates/mt/tests/quintal/test_modes.rs:859:            .map(ParentScale::cardinality)
++crates/mt/tests/quintal/test_modes.rs:864:        restored.parent_scales()[0].scale_type(),
++crates/mt/tests/quintal/test_modes.rs:868:        restored.parent_scales()[1].scale_type(),
++crates/mt/tests/quintal/test_modes.rs:871:    let mut duplicate_contained = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
++crates/mt/tests/quintal/test_modes.rs:873:    duplicate_contained["parent_scales"] = json!([valid_parent.clone(), valid_parent]);
++crates/mt/tests/quintal/test_modes.rs:874:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(duplicate_contained).is_err());
++crates/mt/tests/quintal/test_modes.rs:876:    bad["parent_scales"] = json!([parent_json.clone()]);
++crates/mt/tests/quintal/test_modes.rs:877:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:879:    bad["parent_scales"] = json!([parent_json.clone(), parent_json]);
++crates/mt/tests/quintal/test_modes.rs:880:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++crates/mt/tests/quintal/test_modes.rs:881:    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
++crates/mt/tests/quintal/test_modes.rs:883:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());

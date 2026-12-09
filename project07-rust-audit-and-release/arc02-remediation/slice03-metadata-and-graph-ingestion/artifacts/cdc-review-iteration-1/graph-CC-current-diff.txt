@@ -1,0 +1,88 @@
+--- CC-final-claim
++++ CDC-frozen-candidate
+@@ -136,40 +136,51 @@
+ crates/mt/tests/quartal/test_voicing.rs:112:    let space = BaseSpace::new();
+ crates/mt/tests/quartal/test_voicing.rs:214:    let space = theory::quartal::BaseSpace::new();
+ crates/mt/tests/quartal/test_voicing.rs:220:    let space = theory::quartal::BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:3:use theory::quintal::{distance, enumerate_all, is_adjacent, BaseSpace, PcChord};
+-crates/mt/tests/quintal/test_base_space.rs:121:    // --- BaseSpace ---
+-crates/mt/tests/quintal/test_base_space.rs:125:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:131:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:137:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:145:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:153:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:159:    fn test_degree_distribution() {
+-crates/mt/tests/quintal/test_base_space.rs:160:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:161:        let dist = space.degree_distribution();
+-crates/mt/tests/quintal/test_base_space.rs:171:    fn test_is_connected() {
+-crates/mt/tests/quintal/test_base_space.rs:172:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:173:        assert!(space.is_connected());
+-crates/mt/tests/quintal/test_base_space.rs:178:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:185:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:192:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:205:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:213:        let space = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:236:        let original = BaseSpace::new();
+-crates/mt/tests/quintal/test_base_space.rs:238:        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();
+-crates/mt/tests/quintal/test_base_space.rs:241:        assert_eq!(decoded.is_connected(), original.is_connected());
+-crates/mt/tests/quintal/test_base_space.rs:243:            decoded.degree_distribution(),
+-crates/mt/tests/quintal/test_base_space.rs:244:            original.degree_distribution()
+-crates/mt/tests/quintal/test_base_space.rs:247:            decoded.degree_distribution(),
+-crates/mt/tests/quintal/test_base_space.rs:252:                .degree_distribution()
+-crates/mt/tests/quintal/test_base_space.rs:278:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+-crates/mt/tests/quintal/test_base_space.rs:281:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+-crates/mt/tests/quintal/test_base_space.rs:284:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+-crates/mt/tests/quintal/test_base_space.rs:287:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+-crates/mt/tests/quintal/test_base_space.rs:290:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+-crates/mt/tests/quintal/test_base_space.rs:306:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+-crates/mt/tests/quintal/test_base_space.rs:309:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+-crates/mt/tests/quintal/test_base_space.rs:314:        let normalized: BaseSpace = serde_json::from_value(value).unwrap();
+-crates/mt/tests/quintal/test_base_space.rs:317:            normalized.degree_distribution().values().sum::<usize>(),
++crates/mt/tests/quintal/test_base_space.rs:5:use theory::quintal::{enumerate_all, is_adjacent, BaseSpace, PcChord};
++crates/mt/tests/quintal/test_base_space.rs:123:    // --- BaseSpace ---
++crates/mt/tests/quintal/test_base_space.rs:127:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:133:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:139:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:147:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:155:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:161:    fn test_degree_distribution() {
++crates/mt/tests/quintal/test_base_space.rs:162:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:163:        let dist = space.degree_distribution();
++crates/mt/tests/quintal/test_base_space.rs:173:    fn test_is_connected() {
++crates/mt/tests/quintal/test_base_space.rs:174:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:175:        assert!(space.is_connected());
++crates/mt/tests/quintal/test_base_space.rs:180:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:187:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:194:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:207:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:215:        let space = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:238:        let original = BaseSpace::new();
++crates/mt/tests/quintal/test_base_space.rs:240:        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();
++crates/mt/tests/quintal/test_base_space.rs:243:        assert_eq!(decoded.is_connected(), original.is_connected());
++crates/mt/tests/quintal/test_base_space.rs:245:            decoded.degree_distribution(),
++crates/mt/tests/quintal/test_base_space.rs:246:            original.degree_distribution()
++crates/mt/tests/quintal/test_base_space.rs:249:            decoded.degree_distribution(),
++crates/mt/tests/quintal/test_base_space.rs:254:                .degree_distribution()
++crates/mt/tests/quintal/test_base_space.rs:280:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:283:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:286:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:289:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:292:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:295:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:301:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:311:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:323:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:326:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:330:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:340:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:343:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:346:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:362:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:365:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:368:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++crates/mt/tests/quintal/test_base_space.rs:370:            serde_json::from_str::<BaseSpace>(r#"{"chords":[],"chords":[],"adjacency":[]}"#)
++crates/mt/tests/quintal/test_base_space.rs:377:        let normalized: BaseSpace = serde_json::from_value(value).unwrap();
++crates/mt/tests/quintal/test_base_space.rs:380:            normalized.degree_distribution().values().sum::<usize>(),
+ crates/mt/tests/quintal/test_centrality.rs:4:    betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, Orbit, PcChord,
+ crates/mt/tests/quintal/test_centrality.rs:9:    let space = BaseSpace::new();
+ crates/mt/tests/quintal/test_centrality.rs:15:    let space = BaseSpace::new();

@@ -1,0 +1,19 @@
+[
+  {
+    "name": "public-boundaries-debug-compile",
+    "command": [
+      "rustc",
+      "--edition=2021",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs",
+      "--extern",
+      "music_comp_mt=/tmp/mt-rs-cdc-review-target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib",
+      "--extern",
+      "serde_json=/tmp/mt-rs-cdc-review-target/debug/deps/libserde_json-6e904160be34478d.rlib",
+      "-L",
+      "dependency=/tmp/mt-rs-cdc-review-target/debug/deps",
+      "-o",
+      "/tmp/mt-rs-cdc-metadata-boundaries-debug"
+    ],
+    "exit": 1
+  }
+]

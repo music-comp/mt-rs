@@ -1,0 +1,225 @@
+[
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--all-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:16:41.740025+00:00",
+    "end_utc": "2026-12-09T05:16:56.488226+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 676 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.15s",
+      "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.41s"
+    ],
+    "coverage_total": null
+  },
+  {
+    "name": "default",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:16:56.488539+00:00",
+    "end_utc": "2026-12-09T05:17:09.116127+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 70 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 671 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.13s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.37s"
+    ],
+    "coverage_total": null
+  },
+  {
+    "name": "midi",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "midi",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:09.116424+00:00",
+    "end_utc": "2026-12-09T05:17:21.696832+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 671 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.16s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.32s"
+    ],
+    "coverage_total": null
+  },
+  {
+    "name": "serde",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "serde",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:21.697128+00:00",
+    "end_utc": "2026-12-09T05:17:35.410239+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 70 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 676 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.14s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.40s"
+    ],
+    "coverage_total": null
+  },
+  {
+    "name": "all",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:35.410573+00:00",
+    "end_utc": "2026-12-09T05:17:49.286553+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 676 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.17s",
+      "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.55s"
+    ],
+    "coverage_total": null
+  },
+  {
+    "name": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:49.286922+00:00",
+    "end_utc": "2026-12-09T05:17:54.087098+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [],
+    "coverage_total": null
+  },
+  {
+    "name": "docs",
+    "command": [
+      "make",
+      "docs"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:54.087377+00:00",
+    "end_utc": "2026-12-09T05:17:55.205121+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [],
+    "coverage_total": null
+  },
+  {
+    "name": "metadata-debug",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "metadata_",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:55.205387+00:00",
+    "end_utc": "2026-12-09T05:17:57.337912+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 2.08s"
+    ],
+    "coverage_total": null
+  },
+  {
+    "name": "metadata-release",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "--release",
+      "metadata_",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:57.338266+00:00",
+    "end_utc": "2026-12-09T05:18:02.058958+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s",
+      "test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 0.06s"
+    ],
+    "coverage_total": null
+  },
+  {
+    "name": "coverage",
+    "command": [
+      "cargo",
+      "llvm-cov",
+      "--workspace",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "--summary-only",
+      "--fail-under-lines",
+      "90"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:18:02.059287+00:00",
+    "end_utc": "2026-12-09T05:22:13.150222+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "test_summaries": [
+      "test result: ok. 75 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 17.84s",
+      "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+      "test result: ok. 676 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 219.94s",
+      "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.69s",
+      "test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s"
+    ],
+    "coverage_total": "TOTAL                                   8564               349    95.92%         623                18    97.11%        5500               248    95.49%           0                 0         -"
+  }
+]

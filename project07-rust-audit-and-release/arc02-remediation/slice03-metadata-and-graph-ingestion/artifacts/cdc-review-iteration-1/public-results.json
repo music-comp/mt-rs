@@ -1,0 +1,49 @@
+[
+  {
+    "name": "public-boundaries-debug",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-consumer/Cargo.toml",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "public-boundaries-release",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-consumer/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--release"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "readme-consumers",
+    "command": [
+      "python3",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/readme_consumers.py",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "/tmp/mt-rs-cdc-metadata-readme",
+      "/tmp/mt-rs-cdc-review-target"
+    ],
+    "exit": 0
+  },
+  {
+    "name": "cli-consumers-replay",
+    "command": [
+      "python3",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/cli_consumers.py",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "/tmp/mt-rs-cdc-review-target",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/metadata-prerequisites/oracles.json"
+    ],
+    "exit": 0
+  }
+]

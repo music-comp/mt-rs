@@ -1,0 +1,164 @@
+[
+  {
+    "name": "workspace",
+    "command": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--all-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:16:41.740025+00:00",
+    "end_utc": "2026-12-09T05:16:56.488226+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "default",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:16:56.488539+00:00",
+    "end_utc": "2026-12-09T05:17:09.116127+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "midi",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "midi",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:09.116424+00:00",
+    "end_utc": "2026-12-09T05:17:21.696832+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "serde",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "serde",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:21.697128+00:00",
+    "end_utc": "2026-12-09T05:17:35.410239+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "all",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:35.410573+00:00",
+    "end_utc": "2026-12-09T05:17:49.286553+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "lint",
+    "command": [
+      "make",
+      "lint"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:49.286922+00:00",
+    "end_utc": "2026-12-09T05:17:54.087098+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "docs",
+    "command": [
+      "make",
+      "docs"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:54.087377+00:00",
+    "end_utc": "2026-12-09T05:17:55.205121+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "metadata-debug",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "metadata_",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:55.205387+00:00",
+    "end_utc": "2026-12-09T05:17:57.337912+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "metadata-release",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "--release",
+      "metadata_",
+      "--",
+      "--nocapture"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:17:57.338266+00:00",
+    "end_utc": "2026-12-09T05:18:02.058958+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  },
+  {
+    "name": "coverage",
+    "command": [
+      "cargo",
+      "llvm-cov",
+      "--workspace",
+      "--all-features",
+      "--locked",
+      "--offline",
+      "--summary-only",
+      "--fail-under-lines",
+      "90"
+    ],
+    "exit": 0,
+    "start_utc": "2026-12-09T05:18:02.059287+00:00",
+    "end_utc": "2026-12-09T05:22:13.150222+00:00",
+    "target": "/tmp/mt-rs-cdc-review-target"
+  }
+]

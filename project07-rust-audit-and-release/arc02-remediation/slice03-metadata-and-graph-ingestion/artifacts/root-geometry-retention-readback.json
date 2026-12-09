@@ -25,5 +25,13 @@
     "maximum_geodesic_count": 1136,
     "method": "independent legal-set/adjacency enumeration, complete BFS distances then predecessor-layer counts; library distance/count APIs cross-compared in Rust consumer"
   },
-  "diagnostic_failure": "Initial reader incorrectly assumed object and printed list while attempting keys; raised AttributeError. Corrected reader asserts array and projects summaries only. No source or historical artifact changed."
+  "diagnostic_failure": "Initial reader incorrectly assumed object and printed list while attempting keys; raised AttributeError. Corrected reader asserts array and projects summaries only. No source or historical artifact changed.",
+  "isomorphic_swap_readback": {
+    "method": "Adjacency independently recovered from all historical d=1 relations; apply exactly authored swap0/1, row swap and index relabel without sorting",
+    "adjacent0_1": true,
+    "rows_with_both0_and1": 0,
+    "every_remapped_row_already_sorted": true,
+    "all_remapped_edges_symmetric": true,
+    "conclusion": "Authored isomorphic mutation already preserves neighbor sorting. Root initial confounding concern was incorrect: canonical graph is bipartite, so adjacent0/1 have no common neighbor. No regression gap on this point."
+  }
 }

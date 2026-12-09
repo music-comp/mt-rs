@@ -1,0 +1,1215 @@
+CDC independent public reproduction; command ['rustc', '--edition=2021', '/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs', '--extern', 'music_comp_mt=/tmp/mt-rs-cdc-review-target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib', '--extern', 'serde_json=/tmp/mt-rs-cdc-review-target/debug/deps/libserde_json-6e904160be34478d.rlib', '-L', 'dependency=/tmp/mt-rs-cdc-review-target/debug/deps', '-o', '/tmp/mt-rs-cdc-metadata-boundaries-debug']
+error[E0277]: the trait bound `music_comp_mt::quintal::OrbitModes: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:11:34
+    |
+ 11 |  let summit=serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+    |             -------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::OrbitModes`
+    |             |
+    |             required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::OrbitModes` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:12:46
+    |
+ 12 |  let mut v=summit.clone();v["parent_scales"]=json!([standalone]);assert!(serde_json::from_value::<OrbitModes>(v).is_err());
+    |                                              ^^^^^^^^^^^^^^^^^^^
+    |                                              |
+    |                                              the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::ParentScale`
+    |                                              required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::ParentScale` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+    = note: required for `&music_comp_mt::quintal::ParentScale` to implement `serde_core::ser::Serialize`
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+    = note: this error originates in the macro `$crate::json_internal` which comes from the expansion of the macro `json` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OrbitModes: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:12:99
+     |
+  12 |  let mut v=summit.clone();v["parent_scales"]=json!([standalone]);assert!(serde_json::from_value::<OrbitModes>(v).is_err());
+     |                                                                                                   ^^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quintal::OrbitModes`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quintal::OrbitModes` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:14:34
+    |
+ 14 |   let mut v=serde_json::to_value(ParentScale::new(kind,0,pcs).unwrap()).unwrap();v["coverage_num"]=json!(num);v["coverage_den"]=jso...
+    |             -------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::ParentScale`
+    |             |
+    |             required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::ParentScale` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:14:173
+     |
+  14 | ..."]=json!(den);assert!(serde_json::from_value::<ParentScale>(v).is_err());
+     |                                                   ^^^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quintal::ParentScale`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quintal::ParentScale` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OthMode: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:16:32
+    |
+ 16 |  let mode=serde_json::to_value(OthMode::new(Orbit::Q777,0).unwrap()).unwrap();
+    |           -------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::OthMode`
+    |           |
+    |           required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::OthMode` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OthMode: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:17:137
+     |
+  17 | ...e::<OthMode>(v).is_err());}}
+     |        ^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quintal::OthMode`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quintal::OthMode` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OrbitModes: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:19:194
+    |
+ 19 | ... v=serde_json::to_value(aa).unwrap();v["modes"]=serde_json::to_value(bb.modes()).unwrap();assert!(serde_json::from_value::<Orbit...
+    |       -------------------- ^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::OrbitModes`
+    |       |
+    |       required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::OrbitModes` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OthMode: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:19:239
+    |
+ 19 | ...json::to_value(aa).unwrap();v["modes"]=serde_json::to_value(bb.modes()).unwrap();assert!(serde_json::from_value::<OrbitModes>(v)...
+    |                                           -------------------- ^^^^^^^^^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::OthMode`
+    |                                           |
+    |                                           required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::OthMode` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+    = note: required for `[music_comp_mt::quintal::OthMode]` to implement `serde_core::ser::Serialize`
+    = note: 1 redundant requirement hidden
+    = note: required for `&[music_comp_mt::quintal::OthMode]` to implement `serde_core::ser::Serialize`
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OrbitModes: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:19:293
+     |
+  19 | ...s()).unwrap();assert!(serde_json::from_value::<OrbitModes>(v).is_err());}
+     |                                                   ^^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quintal::OrbitModes`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quintal::OrbitModes` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:20:50
+    |
+ 20 | ..."]=json!([ParentScale::new(ScaleType::PentatonicMajor,5,vec![0,2,5,7,9]).unwrap(),ParentScale::new(ScaleType::PentatonicMajor,0,vec![0,2,4,7,9]).unwrap()]);le...
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |       |
+    |       the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::ParentScale`
+    |       required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::ParentScale` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+    = note: required for `&music_comp_mt::quintal::ParentScale` to implement `serde_core::ser::Serialize`
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+    = note: this error originates in the macro `$crate::json_internal` which comes from the expansion of the macro `json` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:20:50
+    |
+ 20 | ..."]=json!([ParentScale::new(ScaleType::PentatonicMajor,5,vec![0,2,5,7,9]).unwrap(),ParentScale::new(ScaleType::PentatonicMajor,0,vec![0,2,4,7,9]).unwrap()]);le...
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |       |
+    |       the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::ParentScale`
+    |       required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::ParentScale` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+    = note: required for `&music_comp_mt::quintal::ParentScale` to implement `serde_core::ser::Serialize`
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+    = note: this error originates in the macro `$crate::json_internal` which comes from the expansion of the macro `json` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OrbitModes: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:20:226
+     |
+  20 | ...,9]).unwrap()]);let decoded:OrbitModes=serde_json::from_value(sub).unwrap();assert_eq!(decoded.parent_scales().iter().map(Paren...
+     |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quintal::OrbitModes`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quintal::OrbitModes` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OrbitModes: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:21:35
+    |
+ 21 |  let mut sub=serde_json::to_value(orbit_modes(&Orbit::Q686)).unwrap();sub["parent_scales"]=json!([ParentScale::new(ScaleType::Whole...
+    |              -------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::OrbitModes`
+    |              |
+    |              required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::OrbitModes` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:21:92
+    |
+ 21 | ..."]=json!([ParentScale::new(ScaleType::WholeTone,2,vec![0,2,4,6,8,10]).unwrap(),ParentScale::new(ScaleType::WholeTone,0,vec![0,2,4,6,8,10]).unwrap()]);le...
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |       |
+    |       the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::ParentScale`
+    |       required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::ParentScale` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+    = note: required for `&music_comp_mt::quintal::ParentScale` to implement `serde_core::ser::Serialize`
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+    = note: this error originates in the macro `$crate::json_internal` which comes from the expansion of the macro `json` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:21:92
+    |
+ 21 | ..."]=json!([ParentScale::new(ScaleType::WholeTone,2,vec![0,2,4,6,8,10]).unwrap(),ParentScale::new(ScaleType::WholeTone,0,vec![0,2,4,6,8,10]).unwrap()]);le...
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |       |
+    |       the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::ParentScale`
+    |       required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::ParentScale` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+    = note: required for `&music_comp_mt::quintal::ParentScale` to implement `serde_core::ser::Serialize`
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+    = note: this error originates in the macro `$crate::json_internal` which comes from the expansion of the macro `json` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OrbitModes: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:21:262
+     |
+  21 | ...10]).unwrap()]);let decoded:OrbitModes=serde_json::from_value(sub).unwrap();assert_eq!(decoded.parent_scales().iter().map(Paren...
+     |                                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quintal::OrbitModes`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quintal::OrbitModes` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:22:33
+    |
+ 22 |  let graph=serde_json::to_value(BaseSpace::new()).unwrap();
+    |            -------------------- ^^^^^^^^^^^^^^^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quartal::BaseSpace`
+    |            |
+    |            required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quartal::BaseSpace` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:23:103
+     |
+  23 |  let mut bad=graph.clone();bad["chords"][0]=json!({"pcs":[0,1,2,3]});assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+     |                                                                                                       ^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quartal::BaseSpace` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:24:108
+     |
+  24 |  let mut bad=graph.clone();bad["adjacency"].as_array_mut().unwrap().pop();assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+     |                                                                                                            ^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quartal::BaseSpace` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:25:118
+     |
+  25 | ...sh(json!([]));assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+     |                                                   ^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quartal::BaseSpace` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:26:119
+     |
+  26 | ...ld]=json!([]);assert!(serde_json::from_value::<BaseSpace>(bad).is_err());}
+     |                                                   ^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quartal::BaseSpace` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:27:35
+     |
+  27 |  assert!(serde_json::from_value::<BaseSpace>(json!({"chords":[],"adjacency":[]})).is_err());
+     |                                   ^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quartal::BaseSpace` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:30:35
+     |
+  30 |  assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+     |                                   ^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quartal::BaseSpace` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OthMode: serde::Deserialize<'de>` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:32:10
+     |
+  32 |  strict!(OthMode,mode,"orbit");strict!(ParentScale,serde_json::to_value(ParentScale::new(ScaleType::PentatonicMajor,0,vec![0,2,4,7...
+     |          ^^^^^^^ the trait `serde_core::de::Deserialize<'_>` is not implemented for `music_comp_mt::quintal::OthMode`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `music_comp_mt::quintal::OthMode` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+note: required by a bound in `serde_json::from_str`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/de.rs:2711:8
+     |
+2709 | pub fn from_str<'a, T>(s: &'a str) -> Result<T>
+     |        -------- required by a bound in this function
+2710 | where
+2711 |     T: de::Deserialize<'a>,
+     |        ^^^^^^^^^^^^^^^^^^^ required by this bound in `from_str`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::Serialize` is not satisfied
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:32:73
+    |
+ 32 | ...t!(ParentScale,serde_json::to_value(ParentScale::new(ScaleType::PentatonicMajor,0,vec![0,2,4,7,9]).unwrap()).unwrap(),"root");st...
+    |                   -------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quintal::ParentScale`
+    |                   |
+    |                   required by a bound introduced by this call
+    |
+    = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quintal::ParentScale` type
+    = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ------------------- this is the found trait
+    |
+   ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+    |
+234 | pub trait Serialize {
+    | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+    = help: you can use `cargo tree` to explore your dependency tree
+    = help: the following other types implement trait `serde_core::ser::Serialize`:
+              &'a T
+              &'a mut T
+              ()
+              (T,)
+              (T0, T1)
+              (T0, T1, T2)
+              (T0, T1, T2, T3)
+              (T0, T1, T2, T3, T4)
+            and 128 others
+note: required by a bound in `to_value`
+   --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:997:8
+    |
+995 | pub fn to_value<T>(value: T) -> Result<Value, Error>
+    |        -------- required by a bound in this function
+996 | where
+997 |     T: Serialize,
+    |        ^^^^^^^^^ required by this bound in `to_value`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::ParentScale: serde::Deserialize<'de>` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:32:40
+     |
+  32 | ...ict!(ParentScale,serde_json::to_value(ParentScale::new(ScaleType::PentatonicMajor,0,vec![0,2,4,7,9]).unwrap()).unwrap(),"root")...
+     |         ^^^^^^^^^^^ the trait `serde_core::de::Deserialize<'_>` is not implemented for `music_comp_mt::quintal::ParentScale`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `music_comp_mt::quintal::ParentScale` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+note: required by a bound in `serde_json::from_str`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/de.rs:2711:8
+     |
+2709 | pub fn from_str<'a, T>(s: &'a str) -> Result<T>
+     |        -------- required by a bound in this function
+2710 | where
+2711 |     T: de::Deserialize<'a>,
+     |        ^^^^^^^^^^^^^^^^^^^ required by this bound in `from_str`
+
+error[E0277]: the trait bound `music_comp_mt::quintal::OrbitModes: serde::Deserialize<'de>` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:32:171
+     |
+  32 | ...rict!(OrbitModes,summit,"orbit");strict!(BaseSpace,graph.clone(),"adjacency");
+     |          ^^^^^^^^^^ the trait `serde_core::de::Deserialize<'_>` is not implemented for `music_comp_mt::quintal::OrbitModes`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `music_comp_mt::quintal::OrbitModes` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+note: required by a bound in `serde_json::from_str`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/de.rs:2711:8
+     |
+2709 | pub fn from_str<'a, T>(s: &'a str) -> Result<T>
+     |        -------- required by a bound in this function
+2710 | where
+2711 |     T: de::Deserialize<'a>,
+     |        ^^^^^^^^^^^^^^^^^^^ required by this bound in `from_str`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::Deserialize<'de>` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:32:206
+     |
+  32 | ...trict!(BaseSpace,graph.clone(),"adjacency");
+     |           ^^^^^^^^^ the trait `serde_core::de::Deserialize<'_>` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |
+     = note: for local types consider adding `#[derive(serde::Deserialize)]` to your `music_comp_mt::quartal::BaseSpace` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+note: required by a bound in `serde_json::from_str`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/de.rs:2711:8
+     |
+2709 | pub fn from_str<'a, T>(s: &'a str) -> Result<T>
+     |        -------- required by a bound in this function
+2710 | where
+2711 |     T: de::Deserialize<'a>,
+     |        ^^^^^^^^^^^^^^^^^^^ required by this bound in `from_str`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::de::DeserializeOwned` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:34:85
+     |
+  34 |  println!("CANONICAL_GRAPH_JSON={}",serde_json::to_string(&serde_json::from_value::<BaseSpace>(graph).unwrap()).unwrap());
+     |                                                                                     ^^^^^^^^^ the trait `for<'de> serde_core::de::Deserialize<'de>` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | --------------------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/de/mod.rs:554:1
+     |
+ 554 | pub trait Deserialize<'de>: Sized {
+     | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::de::Deserialize<'de>`:
+               &'a Path
+               &'a [u8]
+               &'a str
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+             and 140 others
+     = note: required for `music_comp_mt::quartal::BaseSpace` to implement `serde_core::de::DeserializeOwned`
+note: required by a bound in `from_value`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/value/mod.rs:1039:8
+     |
+1037 | pub fn from_value<T>(value: Value) -> Result<T, Error>
+     |        ---------- required by a bound in this function
+1038 | where
+1039 |     T: DeserializeOwned,
+     |        ^^^^^^^^^^^^^^^^ required by this bound in `from_value`
+
+error[E0277]: the trait bound `music_comp_mt::quartal::BaseSpace: serde::Serialize` is not satisfied
+    --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice03-metadata-and-graph-ingestion/artifacts/cdc-review-iteration-1/public-boundaries.rs:34:59
+     |
+  34 |  println!("CANONICAL_GRAPH_JSON={}",serde_json::to_string(&serde_json::from_value::<BaseSpace>(graph).unwrap()).unwrap());
+     |                                     --------------------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ the trait `serde_core::ser::Serialize` is not implemented for `music_comp_mt::quartal::BaseSpace`
+     |                                     |
+     |                                     required by a bound introduced by this call
+     |
+     = note: for local types consider adding `#[derive(serde::Serialize)]` to your `music_comp_mt::quartal::BaseSpace` type
+     = note: for types from other crates check whether the crate offers a `serde` feature flag
+note: there are multiple different versions of crate `serde_core` in the dependency graph
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+     |
+ 234 | pub trait Serialize {
+     | ------------------- this is the found trait
+     |
+    ::: /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_core-1.0.229/src/ser/mod.rs:234:1
+     |
+ 234 | pub trait Serialize {
+     | ^^^^^^^^^^^^^^^^^^^ this is the expected trait
+     = help: you can use `cargo tree` to explore your dependency tree
+     = help: the following other types implement trait `serde_core::ser::Serialize`:
+               &'a T
+               &'a mut T
+               ()
+               (T,)
+               (T0, T1)
+               (T0, T1, T2)
+               (T0, T1, T2, T3)
+               (T0, T1, T2, T3, T4)
+             and 128 others
+note: required by a bound in `serde_json::to_string`
+    --> /Users/oubiwann/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/serde_json-1.0.154/src/ser.rs:2247:17
+     |
+2245 | pub fn to_string<T>(value: &T) -> Result<String>
+     |        --------- required by a bound in this function
+2246 | where
+2247 |     T: ?Sized + Serialize,
+     |                 ^^^^^^^^^ required by this bound in `to_string`
+
+error: aborting due to 31 previous errors
+
+For more information about this error, try `rustc --explain E0277`.

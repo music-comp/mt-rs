@@ -1,0 +1,28 @@
+CDC independent review; target=/tmp/mt-rs-cdc-review-target
+COMMAND ['cargo', 'test', '-p', 'music-comp-mt', '--all-features', '--locked', '--offline', '--release', 'metadata_', '--', '--nocapture']
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `release` profile [optimized] target(s) in 4.17s
+     Running unittests src/lib.rs (/tmp/mt-rs-cdc-review-target/release/deps/music_comp_mt-2e24bdd0c4ecd22b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.00s
+
+     Running tests/coverage.rs (/tmp/mt-rs-cdc-review-target/release/deps/coverage-6b0f09bf3c75875c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s
+
+     Running tests/tests.rs (/tmp/mt-rs-cdc-review-target/release/deps/tests-18852186095050f5)
+
+running 6 tests
+test quintal::test_modes::metadata_parent_factory_checks_precedence_and_patterns ... ok
+test quintal::test_modes::metadata_mode_all_56_rotations_derive_independent_arrays ... ok
+test quintal::test_modes::metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie ... ok
+test quintal::test_modes::metadata_parent_queries_match_complete_ordered_oracles ... ok
+test quintal::test_modes::metadata_serde_checks_mode_parent_and_orbit_snapshots ... ok
+test quintal::test_base_space::base_space_tests::metadata_base_space_serde_accepts_only_canonical_indexed_graph ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 670 filtered out; finished in 0.06s
+

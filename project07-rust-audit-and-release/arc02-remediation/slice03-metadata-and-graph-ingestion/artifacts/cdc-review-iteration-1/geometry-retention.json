@@ -1,0 +1,24 @@
+{
+  "historical_execution_source": "30e9aaf14a8663bb00b085672ca579e27daad944 code-equivalent12dc; original audit CDC run and independent root review; not a fresh all-pairs candidate execution",
+  "historical_log_sha256": "855522e81520ced9b03f36fe9db569b1c130bcffdb1f4f106bdca6fa1b540f0c",
+  "fresh_public_roundtrip_graph_matches_all228_historical_vertex_indices": true,
+  "fresh_public_adjacency_equals_every_historical_distance1_relation": true,
+  "vertices": 228,
+  "edges": 600,
+  "historical_distance_cells": 51984,
+  "historical_count_cells": 51984,
+  "historical_diagonals": "all distances0 and counts1",
+  "protected_algorithm_sources": [
+    {
+      "path": "crates/mt/src/quintal/distance.rs",
+      "sha256": "0a46b1b2858baf4107f90eb4db4ee87c4493da6cded124a63e13d1dfd02a9f2d",
+      "unchanged_since_accepted87f": true
+    },
+    {
+      "path": "crates/mt/src/quintal/geodesics.rs",
+      "sha256": "8433ae13d48f6ea512a5c5ba61cc1f18083c3420e8a3bb889ca73806e68359dd",
+      "unchanged_since_accepted87f": true
+    }
+  ],
+  "limitation": "No fresh all-pairs distance/count API execution; exact current roundtrip graph input matches historical data, and source algorithms remain accepted87f. 30e9-to87f algorithm delta inspected separately."
+}
