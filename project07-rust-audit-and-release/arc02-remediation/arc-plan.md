@@ -44,3 +44,6 @@ Additional core witnesses, 2026-12-08: the same report/index supplements RUST-00
 
 
 - 2026-12-08 v1.4 — Current status reconciled with the committed first source repair and active slice 02 dispatch. Earlier dated pending/prepare records remain historical. Core coordinate prerequisites and root readback preserved at planning 6b953a6; these do not accept source repairs.
+
+
+- 2026-12-08 v1.5 — Slice 02 candidate 1 independently reviewed with changes required; complete 48-path review and 95.33% native coverage did not settle its boundary, policy, documentation and retained-proof gaps. First preserved correction issued at planning 5dbfcd1; A02 remains open. No architecture, sequence or finding-count change. Metadata A11 and every later remediation/release obligation remain owned as before.
