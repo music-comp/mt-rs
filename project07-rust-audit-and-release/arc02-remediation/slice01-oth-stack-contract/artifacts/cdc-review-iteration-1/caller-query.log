@@ -1,0 +1,39 @@
+.worktrees/release-0.7.x/README.md:297:    quintal_to_quartal_structure, pc_chord_quartal_intervals,
+.worktrees/release-0.7.x/README.md:316:assert_eq!(QuartalOrbit::Q555.to_quintal(), Orbit::Q777);  // major analogue
+.worktrees/release-0.7.x/README.md:351:Migration: replace removed `quintal_reading` / `quartal_reading` calls with the named `PcChord` stack selector, `PcStack::dual`, or physical MIDI gap accessors according to the meaning required. Replace free `to_quartal` with `QuartalVoicedChord::from_voiced`; extract the physical value with `into_voiced`. The unrelated `QuartalOrbit::to_quintal` mapping remains available.
+.worktrees/release-0.7.x/crates/mt/src/quartal/functional.rs:38:    /// Delegates via [`QuartalOrbit::to_quintal`] to maintain a single source
+.worktrees/release-0.7.x/crates/mt/src/quartal/functional.rs:55:        self.to_quintal().functional_region()
+.worktrees/release-0.7.x/crates/mt/src/quartal/mod.rs:39:    quartal_to_quintal_interval, quartal_to_quintal_structure, quintal_to_quartal_interval,
+.worktrees/release-0.7.x/crates/mt/src/quartal/mod.rs:40:    quintal_to_quartal_structure,
+.worktrees/release-0.7.x/crates/mt/src/quartal/interval.rs:9:pub fn quintal_to_quartal_interval(semitones: u8) -> u8 {
+.worktrees/release-0.7.x/crates/mt/src/quartal/interval.rs:15:/// This is the same function as [`quintal_to_quartal_interval`] because
+.worktrees/release-0.7.x/crates/mt/src/quartal/interval.rs:17:pub fn quartal_to_quintal_interval(semitones: u8) -> u8 {
+.worktrees/release-0.7.x/crates/mt/src/quartal/interval.rs:27:pub fn quintal_to_quartal_structure(qs: &IntervalStructure) -> QuartalIntervalStructure {
+.worktrees/release-0.7.x/crates/mt/src/quartal/interval.rs:33:/// This is the same transformation as [`quintal_to_quartal_structure`]
+.worktrees/release-0.7.x/crates/mt/src/quartal/interval.rs:35:pub fn quartal_to_quintal_structure(qs: &QuartalIntervalStructure) -> IntervalStructure {
+.worktrees/release-0.7.x/crates/mt/src/quartal/orbit.rs:103:        self.to_quintal().size()
+.worktrees/release-0.7.x/crates/mt/src/quartal/orbit.rs:110:        self.to_quintal().degree()
+.worktrees/release-0.7.x/crates/mt/src/quartal/orbit.rs:151:    pub fn to_quintal(&self) -> Orbit {
+.worktrees/release-0.7.x/crates/mt/src/quartal/verification.rs:32:        match pc_chord_to_quartal_voiced(&chord) {
+.worktrees/release-0.7.x/crates/mt/src/quartal/verification.rs:65:                if let Some(qvc) = pc_chord_to_quartal_voiced(&chord) {
+.worktrees/release-0.7.x/crates/mt/src/quartal/verification.rs:95:fn pc_chord_to_quartal_voiced(chord: &PcChord) -> Option<QuartalVoicedChord> {
+.worktrees/release-0.7.x/crates/mt/src/quartal/verification.rs:126:        let qvc = pc_chord_to_quartal_voiced(&pc).unwrap();
+.worktrees/release-0.7.x/crates/mt/src/quartal/modes.rs:15:    orbit_modes(&orbit.to_quintal())
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_quartal_quintal_identity.rs:40:        assert_eq!(q4_orbit.to_quintal(), q5_orbit);
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_voicing.rs:149:        let back = quartal.to_quintal();
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_modes.rs:18:        let quintal = orbit_modes(&q_orbit.to_quintal());
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_modes.rs:25:            q_orbit.to_quintal()
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_modes.rs:33:        let quintal = orbit_modes(&q_orbit.to_quintal());
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:4:    pc_chord_quartal_intervals, quartal_to_quintal_interval, quartal_to_quintal_structure,
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:5:    quintal_to_quartal_interval, quintal_to_quartal_structure, QuartalError,
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:14:    assert_eq!(quintal_to_quartal_interval(7), 5);
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:19:    assert_eq!(quintal_to_quartal_interval(6), 6); // tritone self-dual
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:24:    assert_eq!(quintal_to_quartal_interval(8), 4);
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:31:            quintal_to_quartal_interval(quartal_to_quintal_interval(i)),
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:37:            quartal_to_quintal_interval(quintal_to_quartal_interval(i)),
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:48:    let qr = quintal_to_quartal_structure(&q);
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:55:    let qr = quintal_to_quartal_structure(&q);
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:62:    let quartal = quintal_to_quartal_structure(&original);
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:63:    let back = quartal_to_quintal_structure(&quartal);
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:122:fn test_to_quartal_round_trip() {
+.worktrees/release-0.7.x/crates/mt/tests/quartal/test_types.rs:189:fn test_quartal_voiced_quintal_interval_structure() {

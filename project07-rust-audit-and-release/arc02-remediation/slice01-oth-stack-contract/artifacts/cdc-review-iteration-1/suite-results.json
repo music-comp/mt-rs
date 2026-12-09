@@ -1,0 +1,77 @@
+[
+  {
+    "label": "quintal-suite",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--offline",
+      "--test",
+      "tests",
+      "quintal::"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "quartal-suite",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--offline",
+      "--test",
+      "tests",
+      "quartal::"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "doctests",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--offline",
+      "--doc"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "no-default-stack",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--offline",
+      "--test",
+      "tests",
+      "quintal::test_stack_contract"
+    ],
+    "exit": 0
+  },
+  {
+    "label": "serde-only-stack",
+    "command": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "serde",
+      "--offline",
+      "--test",
+      "tests",
+      "quintal::test_stack_contract"
+    ],
+    "exit": 0
+  }
+]

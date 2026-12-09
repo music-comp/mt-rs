@@ -2,11 +2,13 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| S01 | Assignment/source/reading/role intake coherent | Exact state, required text/data, applied contract readback | correctness-grade | Framework | open | Draft packet | Root transfer before builds |
-| S02 | Set and validated directed stack distinct | Exact public API and constructor domains/oracles | serious |001/P08 | open | Planned | Root/order preserved by stack |
-| S03 | Stack schema/serde cannot bypass invariants | Actual valid/invalid JSON ingestion and no-feature build | serious |003/P08 | open | Planned | Existing-type serde remains02 |
-| S04 | Physical voice direction and cycle wrapper explicit | Native/asymmetric/descending/nonroot examples, removed aliases | serious |001/P08 | open | Planned | No false physical fourths |
-| S05 | Canonical/root/render policies retained |495sets/228legal/13differences, matching renderer/accessor/fallback | serious |001/P08 | open | Planned | Two quartal policies distinct |
-| S06 | Active consumers/docs/migration usable | Public integration tests/doctests and correct MCPcaller example | serious |001/P08 | open | Planned | No external implementation |
-| S07 | Native gates and behavior preserved | Scoped regressions, workspace/feature/lint/docs/direct coverage | serious | Project DoD | open | Planned | Known other findings remain open |
-| S08 | Independent verification, closure/retrospective/bubble-up | CDC row walk and actual evidence, not CCattestation alone | correctness-grade | Framework | open | Pending | No self acceptance |
+| S01 | Assignment/source/reading/role intake coherent | Exact state, required text/data, applied contract readback | correctness-grade | Framework | proposed-done | closing-report.md intake, caller query, contract readback | CDC to reproduce |
+| S02 | Set and validated directed stack distinct | Exact public API and constructor domains/oracles | serious |001/P08 | proposed-done | closing-report.md: independent 495-set oracle and validation tests | 228 legal per kind |
+| S03 | Stack schema/serde cannot bypass invariants | Actual valid/invalid JSON ingestion and no-feature build | serious |003/P08 | open | cdc-verification.md I1-03; initial closing-report.md serde/matrix attestation retained | Add promised valid both-kind/nonzero-root regression; existing-type serde remains02/03 |
+| S04 | Physical voice direction and cycle wrapper explicit | Native/asymmetric/descending/nonroot examples, removed aliases | serious |001/P08 | open | cdc-verification.md I1-02/I1-03 and independent public probes | Correct active prose and retain actual asymmetric/native/nonroot regression |
+| S05 | Canonical/root/render policies retained |495sets/228legal/13differences, matching renderer/accessor/fallback | serious |001/P08 | proposed-done | closing-report.md: 495/228/13 oracle and retained display/root suites | Two quartal policies distinct |
+| S06 | Active consumers/docs/migration usable | Public integration tests/doctests and correct MCPcaller example | serious |001/P08 | open | cdc-verification.md I1-01/I1-02; readme-check.log E0599 | Actual README consumer fails; correction required, no external implementation |
+| S07 | Native gates and behavior preserved | Scoped regressions, workspace/feature/lint/docs/direct coverage | serious | Project DoD | open | closing-report.md native gate attestation; cdc-verification.md scoped reproduction and limits | Fresh affected correction gates required; unchanged native evidence may be retained explicitly |
+| S08 | Independent verification, closure/retrospective/bubble-up | CDC row walk and actual evidence, not CCattestation alone | correctness-grade | Framework | open | cdc-verification.md initial failed review; cc-prompt-iteration01.md prepared | No self acceptance or current slice close |
+
+2026-12-08 independent review: eight rows preserved. S01/S02/S05have supported independent evidence, retained conditionally if governing inputs/production algorithms remain unchanged; final candidate acceptance is pending. S03/S04/S06/S07remain open for first refinement, S08for independent closure. Earlier proposed-done claims remain in closing-report.md and the first-attempt review rather than being erased.

@@ -13,3 +13,12 @@ First design resolves the Operator's explicit lowest-level OTH semantics. Delibe
 ## Version history
 
 - 2026-12-08 v1.0 — Nine finding-derived increments; first OTH contract detailed before dispatch.
+
+
+## Approved sizing refinement for increment02
+
+Root approved splitting roadmap increment02 into two usable deliveries, without adding scope: slice02 checked OTH storage/operations and caller Result migration; slice03 dependent metadata/graph serde. Remaining planned slices shift to04centrality,05core,06harmonization,07figured-bass,08counterpoint,09CLI/examples,10package/gates. The nine finding-derived roadmap increments remain the same; increment02 has two independently accepted slices. Existing ledger A03–A10 IDs remain stable, with A11 added for metadata rather than renumbering prior criteria. Full002/003 disposition must account for both deliveries and the already-assigned core/Harmonization003 boundaries.
+
+The source-grounded proposed contract is checked-oth-design.md. It uses immutable12dc43f baseline reconnaissance while CC owns source/target for01. All signatures/callers that may change in01 must be revalidated against its independently accepted commit before the next prompt is issued. No source edits or concurrent CCdispatch are authorized by this sizing record.
+
+- 2026-12-08 v1.1 — Root-approved split of increment02 preserves one-context/fix-loop headroom and all findings; next actual source is accepted01, not a guessed in-progress tree.

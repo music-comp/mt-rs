@@ -1,0 +1,94 @@
+{
+  "reviewer": "CDC, OpenAI GPT 6.1 Sol High",
+  "date": "2026-12-08",
+  "readme_original_check_exit": 101,
+  "readme_fixed_consumer_exit": 0,
+  "public_contract_consumer_exit": 0,
+  "valid_json_roundtrips": 504,
+  "stack_tests": {
+    "passed": 5,
+    "failed": 0,
+    "ignored": 0
+  },
+  "suite_results": [
+    {
+      "label": "quintal-suite",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--offline",
+        "--test",
+        "tests",
+        "quintal::"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "quartal-suite",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--offline",
+        "--test",
+        "tests",
+        "quartal::"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "doctests",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--offline",
+        "--doc"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "no-default-stack",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--offline",
+        "--test",
+        "tests",
+        "quintal::test_stack_contract"
+      ],
+      "exit": 0
+    },
+    {
+      "label": "serde-only-stack",
+      "command": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "serde",
+        "--offline",
+        "--test",
+        "tests",
+        "quintal::test_stack_contract"
+      ],
+      "exit": 0
+    }
+  ],
+  "caller_query_exit": 0,
+  "final_changed_hashes_match": true,
+  "target": "/tmp/mt-rs-cdc-review-target",
+  "limits": "No source mutation; no independent whole-workspace lint/coverage repetition for this failed candidate. CC native gate attestation remains separate; source usability blocks acceptance."
+}
