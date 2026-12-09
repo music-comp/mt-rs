@@ -1,0 +1,119 @@
+CLAUDE.md:71:- **Perspective-specific views** (rendering, centrality narration, functional-grammar narration, etc.) live in their topical submodule and are re-exported via that submodule's `pub use` block in `quartal/mod.rs`. Example: `quartal::display::render_quartal_chord_dashed`, `quartal::centrality::quartal_saddle_chords`.
+CLAUDE.md:72:- **Perspective-invariant infrastructure** (`BaseSpace`, the bare `betweenness_centrality` function, `enumerate_all`, etc.) continues to live in the bottom-of-file `pub use crate::quintal::*` block in `quartal/mod.rs`.
+README.md:143:- **Betweenness centrality** — Brandes' algorithm identifies 6 saddle chords as the most structurally important
+README.md:233:Betweenness centrality uses unordered endpoint pairs. For each pair `{s, t}`
+README.md:241:    BaseSpace, PcChord, VoicedChord, Orbit, betweenness_centrality,
+README.md:243:    saddle_chords, count_geodesics, geodesic_distribution,
+README.md:263:// 6 saddle chords with highest betweenness centrality
+README.md:264:// (legacy `crossroads_chords` is still available as a deprecated alias)
+README.md:265:assert_eq!(saddle_chords(&space).len(), 6);
+README.md:266:let centrality = betweenness_centrality(&space);
+README.md:467:# chords with their betweenness centrality.
+crates/mt/examples/farthest.rs:2:    all_distances_from, betweenness_centrality, count_geodesics, saddle_chords, BaseSpace, PcChord,
+crates/mt/examples/farthest.rs:39:    // Saddle betweenness
+crates/mt/examples/farthest.rs:40:    let bc = betweenness_centrality(&space);
+crates/mt/examples/farthest.rs:41:    let cr = saddle_chords(&space);
+crates/mt/examples/oth_ridge_verify.rs:8://! `classify_orbit`, `betweenness_centrality`, `inversion_cycle`).
+crates/mt/examples/oth_ridge_verify.rs:19:    betweenness_centrality, classify_orbit, inversion_cycle, BaseSpace, IntervalStructure, Orbit,
+crates/mt/examples/oth_ridge_verify.rs:163:    let bc: HashMap<PcChord, f64> = betweenness_centrality(&space);
+crates/mt/examples/oth_ridge_verify.rs:165:    // Aggregate betweenness by orbit.
+crates/mt/examples/oth_ridge_verify.rs:173:    section("orbit-level betweenness (mean over orbit)");
+crates/mt/examples/oth_ridge_verify.rs:184:    println!("orbit of max mean betweenness: {:?}", max_bc_orbit);
+crates/mt/examples/oth_ridge_verify.rs:186:        "max-betweenness orbit is Q686 (Saddle)",
+crates/mt/src/quartal/centrality.rs:4://! The mathematical content (Brandes' algorithm, betweenness centrality
+crates/mt/src/quartal/centrality.rs:13:use crate::quintal::{betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, PcChord};
+crates/mt/src/quartal/centrality.rs:21:/// Identical PcChord set to [`crate::quintal::saddle_chords`] (the top six
+crates/mt/src/quartal/centrality.rs:22:/// chords by betweenness centrality — all members of the Saddle orbit
+crates/mt/src/quartal/centrality.rs:40:/// use music_comp_mt::quartal::{base_space, quartal_saddle_chords};
+crates/mt/src/quartal/centrality.rs:43:/// let saddle = quartal_saddle_chords(&space);
+crates/mt/src/quartal/centrality.rs:47:pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalIntervalStructure)> {
+crates/mt/src/quartal/centrality.rs:48:    saddle_chords(space)
+crates/mt/src/quartal/centrality.rs:58:/// All 14 quartal orbits ranked by maximum normalized betweenness centrality
+crates/mt/src/quartal/centrality.rs:60:/// fractions returned by [`crate::quintal::betweenness_centrality`].
+crates/mt/src/quartal/centrality.rs:67:/// 1. Compute [`crate::quintal::betweenness_centrality`] once — `O(V·E)`.
+crates/mt/src/quartal/centrality.rs:71:/// 3. Aggregate per `QuartalOrbit`: keep the maximum betweenness across
+crates/mt/src/quartal/centrality.rs:73:/// 4. Sort by descending betweenness, with ties broken by the natural
+crates/mt/src/quartal/centrality.rs:77:/// `betweenness_centrality` produces non-negative finite values
+crates/mt/src/quartal/centrality.rs:84:/// use music_comp_mt::quartal::{base_space, quartal_orbits_by_betweenness, QuartalOrbit};
+crates/mt/src/quartal/centrality.rs:87:/// let ranked = quartal_orbits_by_betweenness(&space);
+crates/mt/src/quartal/centrality.rs:93:pub fn quartal_orbits_by_betweenness(space: &BaseSpace) -> Vec<(QuartalOrbit, f64)> {
+crates/mt/src/quartal/centrality.rs:94:    let bc = betweenness_centrality(space);
+crates/mt/src/quartal/mod.rs:24:pub use centrality::{quartal_orbits_by_betweenness, quartal_saddle_chords};
+crates/mt/src/quartal/mod.rs:61:pub use crate::quintal::crossroads_chords;
+crates/mt/src/quartal/mod.rs:63:pub use crate::quintal::{betweenness_centrality, saddle_chords};
+crates/mt/src/quintal/centrality.rs:1://! Betweenness centrality for the quintal base space graph.
+crates/mt/src/quintal/centrality.rs:3://! Implements Brandes' algorithm for normalized undirected betweenness
+crates/mt/src/quintal/centrality.rs:12:/// Compute the normalized betweenness centrality for every chord in the
+crates/mt/src/quintal/centrality.rs:15:/// Betweenness centrality measures how often a chord lies on shortest paths
+crates/mt/src/quintal/centrality.rs:25:/// use music_comp_mt::quintal::{betweenness_centrality, BaseSpace};
+crates/mt/src/quintal/centrality.rs:28:/// let bc = betweenness_centrality(&space);
+crates/mt/src/quintal/centrality.rs:31:pub fn betweenness_centrality(space: &BaseSpace) -> HashMap<PcChord, f64> {
+crates/mt/src/quintal/centrality.rs:86:/// Return the top 6 chords by betweenness centrality (the "saddle" chords).
+crates/mt/src/quintal/centrality.rs:96:/// use music_comp_mt::quintal::{saddle_chords, BaseSpace};
+crates/mt/src/quintal/centrality.rs:99:/// let saddle = saddle_chords(&space);
+crates/mt/src/quintal/centrality.rs:102:pub fn saddle_chords(space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/src/quintal/centrality.rs:103:    let bc = betweenness_centrality(space);
+crates/mt/src/quintal/centrality.rs:109:/// Deprecated alias for [`saddle_chords`].
+crates/mt/src/quintal/centrality.rs:113:/// New code should call [`saddle_chords`] directly.
+crates/mt/src/quintal/centrality.rs:114:#[deprecated(since = "0.5.2", note = "renamed to `saddle_chords`")]
+crates/mt/src/quintal/centrality.rs:115:pub fn crossroads_chords(space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/src/quintal/centrality.rs:116:    saddle_chords(space)
+crates/mt/src/quintal/centrality.rs:121:    use super::{betweenness_centrality, BaseSpace};
+crates/mt/src/quintal/centrality.rs:126:        let centrality = betweenness_centrality(&space);
+crates/mt/src/quintal/centrality.rs:139:        let centrality = betweenness_centrality(&space);
+crates/mt/src/quintal/mod.rs:23:pub use centrality::crossroads_chords;
+crates/mt/src/quintal/mod.rs:24:pub use centrality::{betweenness_centrality, saddle_chords};
+crates/mt/tests/quartal/test_centrality.rs:6:    base_space, quartal_orbits_by_betweenness, quartal_saddle_chords, QuartalIntervalStructure,
+crates/mt/tests/quartal/test_centrality.rs:9:use theory::quintal::{saddle_chords as quintal_saddle_chords, PcChord};
+crates/mt/tests/quartal/test_centrality.rs:12:fn test_quartal_saddle_chords_count_and_is() {
+crates/mt/tests/quartal/test_centrality.rs:14:    let saddle = quartal_saddle_chords(&space);
+crates/mt/tests/quartal/test_centrality.rs:28:fn test_quartal_saddle_chords_match_quintal() {
+crates/mt/tests/quartal/test_centrality.rs:29:    // The PcChord set returned by quartal_saddle_chords (drop the IS) must
+crates/mt/tests/quartal/test_centrality.rs:30:    // equal the Vec<PcChord> returned by quintal::saddle_chords.
+crates/mt/tests/quartal/test_centrality.rs:32:    let quartal_saddle = quartal_saddle_chords(&space);
+crates/mt/tests/quartal/test_centrality.rs:37:    let quintal_saddle = quintal_saddle_chords(&space);
+crates/mt/tests/quartal/test_centrality.rs:47:fn test_quartal_orbits_by_betweenness_count() {
+crates/mt/tests/quartal/test_centrality.rs:49:    let ranked = quartal_orbits_by_betweenness(&space);
+crates/mt/tests/quartal/test_centrality.rs:54:fn test_quartal_orbits_by_betweenness_top_is_saddle() {
+crates/mt/tests/quartal/test_centrality.rs:56:    let ranked = quartal_orbits_by_betweenness(&space);
+crates/mt/tests/quartal/test_centrality.rs:60:        "Saddle (Q646) betweenness should strictly exceed the next orbit's"
+crates/mt/tests/quartal/test_centrality.rs:67:    let ranked = quartal_orbits_by_betweenness(&space);
+crates/mt/tests/quartal/test_centrality.rs:97:fn test_quartal_orbits_by_betweenness_descending() {
+crates/mt/tests/quartal/test_centrality.rs:99:    let ranked = quartal_orbits_by_betweenness(&space);
+crates/mt/tests/quartal/test_centrality.rs:103:            "betweenness must be non-strictly descending: {:?} < {:?}",
+crates/mt/tests/quartal/test_centrality.rs:111:fn test_quartal_orbits_by_betweenness_no_duplicates() {
+crates/mt/tests/quartal/test_centrality.rs:113:    let ranked = quartal_orbits_by_betweenness(&space);
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:8:    self, classify_orbit, enumerate_all, inversion_cycle, saddle_chords, BaseSpace, Orbit, PcChord,
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:120:    let saddle = saddle_chords(&space);
+crates/mt/tests/quintal/test_centrality.rs:6:    all_distances_from, betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, Orbit,
+crates/mt/tests/quintal/test_centrality.rs:13:    assert_eq!(saddle_chords(&space).len(), 6);
+crates/mt/tests/quintal/test_centrality.rs:19:    let saddle = saddle_chords(&space);
+crates/mt/tests/quintal/test_centrality.rs:33:    let bc = betweenness_centrality(&space);
+crates/mt/tests/quintal/test_centrality.rs:34:    let saddle = saddle_chords(&space);
+crates/mt/tests/quintal/test_centrality.rs:100:    let actual: BTreeMap<[u8; 4], f64> = betweenness_centrality(&space)
+crates/mt/tests/quintal/test_centrality.rs:121:    let saddle = saddle_chords(&space);
+crates/mt/tests/quintal/test_centrality.rs:141:    let centrality = betweenness_centrality(&space);
+crates/mt/tests/quintal/test_centrality.rs:176:    let bc = betweenness_centrality(&space);
+crates/mt/tests/quintal/test_centrality.rs:185:    let bc = betweenness_centrality(&space);
+crates/mt/tests/quintal/test_centrality.rs:194:    let bc = betweenness_centrality(&space);
+crates/mt/tests/quintal/test_centrality.rs:202:    let bc = betweenness_centrality(&space);
+crates/mt/tests/quintal/test_centrality.rs:224:    let bc = betweenness_centrality(&space);
+crates/mt/tests/quintal/test_centrality.rs:251:    let saddle = saddle_chords(&space);
+crates/mt/tests/quintal/test_centrality.rs:259:    let bc = betweenness_centrality(&space);
+crates/mt/tests/quintal/test_centrality.rs:260:    let saddle = saddle_chords(&space);
+crates/mt/tests/quintal/test_centrality.rs:276:/// Backward-compat smoke test: the deprecated `crossroads_chords` alias still
+crates/mt/tests/quintal/test_centrality.rs:277:/// exists and returns the same result as `saddle_chords`. Without this we'd
+crates/mt/tests/quintal/test_centrality.rs:282:fn test_crossroads_chords_alias_matches_saddle_chords() {
+crates/mt/tests/quintal/test_centrality.rs:283:    use theory::quintal::crossroads_chords;
+crates/mt/tests/quintal/test_centrality.rs:285:    let crossroads_vec = crossroads_chords(&space);
+crates/mt/tests/quintal/test_centrality.rs:286:    let saddle_vec = saddle_chords(&space);
+crates/mt/tests/quintal/test_display.rs:4:    classify_orbit, render_chord_dashed, render_pcset_dashed, saddle_chords, BaseSpace, Orbit,
+crates/mt/tests/quintal/test_display.rs:75:/// `saddle_chords` member: pull a saddle representative from the library
+crates/mt/tests/quintal/test_display.rs:80:fn render_chord_dashed_saddle_chords_all_render_in_stack_form() {
+crates/mt/tests/quintal/test_display.rs:82:    for chord in saddle_chords(&space) {
+crates/mt/tests/quintal/test_geodesics.rs:5:    geodesics, is_adjacent, passing_chords, saddle_chords, transpose, BaseSpace, Orbit, PcChord,
+crates/mt/tests/quintal/test_geodesics.rs:326:    /// representative from `saddle_chords` rather than hard-coding [0,2,6,8],
+crates/mt/tests/quintal/test_geodesics.rs:328:    /// `saddle_chords` surfaces here, not as a silent test-strength regression.
+crates/mt/tests/quintal/test_geodesics.rs:333:        let saddle = *saddle_chords(&space)
+crates/mt/tests/quintal/test_geodesics.rs:335:            .expect("saddle_chords always returns 6 members");
+crates/mt/tests/quintal/test_geodesics.rs:339:            "saddle_chords should pick from the Saddle (Q686) orbit",

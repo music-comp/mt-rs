@@ -1,0 +1,52 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling crossbeam-utils v0.8.23
+   Compiling crossbeam-epoch v0.9.21
+   Compiling crossbeam-deque v0.8.8
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling rayon-core v1.13.0
+   Compiling zmij v1.0.23
+   Compiling thiserror v2.0.21
+   Compiling regex-syntax v0.8.12
+   Compiling serde v1.0.229
+   Compiling either v1.19.0
+   Compiling heck v0.5.0
+   Compiling serde_json v1.0.154
+   Compiling itoa v1.0.19
+   Compiling strum v0.28.0
+   Compiling aho-corasick v1.1.5
+   Compiling regex-automata v0.4.19
+   Compiling rayon v1.12.0
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling regex v1.13.2
+   Compiling midly v0.5.3
+   Compiling strum_macros v0.28.0
+   Compiling thiserror-impl v2.0.21
+   Compiling serde_derive v1.0.229
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.09s
+     Running unittests src/lib.rs (.7/target/debug/deps/music_comp_mt-b840a6d3d531706a)
+
+running 2 tests
+
+thread 'quintal::centrality::tests::centrality_maximum_matches_independent_oracle' (374402961) panicked at crates/mt/src/quintal/centrality.rs:138:9:
+maximum normalized centrality 0.09127666846934437 != 0.045638334234672145
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'quintal::centrality::tests::centrality_global_unordered_identity' (374402960) panicked at crates/mt/src/quintal/centrality.rs:125:9:
+global normalized centrality 7.382636154535883 != unordered identity 3.6913180772679426
+test quintal::centrality::tests::centrality_maximum_matches_independent_oracle ... FAILED
+test quintal::centrality::tests::centrality_global_unordered_identity ... FAILED
+
+failures:
+
+failures:
+    quintal::centrality::tests::centrality_global_unordered_identity
+    quintal::centrality::tests::centrality_maximum_matches_independent_oracle
+
+test result: FAILED. 0 passed; 2 failed; 0 ignored; 0 measured; 75 filtered out; finished in 0.14s
+
+error: test failed, to rerun pass `-p music-comp-mt --lib`

@@ -1,0 +1,76 @@
+{
+  "utc": "2026-12-09T09:32:49.582970+00:00",
+  "observer": "Root; inflight record accuracy check only, no source acceptance/native execution",
+  "source_head": "89a727e7455292b350a92fdb9b397129194b61ee",
+  "source_state": "CC owns frozen product bytes and is still running final native gates; root has no source/build/index process",
+  "observed_query_sha256": "9a68b1b5b6abc237b9ae8245d2e86ad8a5f124f43a7b09ea7b7356a68d571d8c",
+  "observed_query": {
+    "source_head": "89a727e7455292b350a92fdb9b397129194b61ee",
+    "command": [
+      "git",
+      "grep",
+      "-n",
+      "-i",
+      "-E",
+      "betweenness|saddle_chords|crossroads_chords|0\\\\.139|0\\\\.091276|0\\\\.045638",
+      "--"
+    ],
+    "exit": 0,
+    "stderr": "",
+    "hits": 119,
+    "paths": 13,
+    "path_counts": {
+      "CLAUDE.md": 2,
+      "README.md": 9,
+      "crates/mt/examples/farthest.rs": 4,
+      "crates/mt/examples/oth_ridge_verify.rs": 7,
+      "crates/mt/src/quartal/centrality.rs": 18,
+      "crates/mt/src/quartal/mod.rs": 3,
+      "crates/mt/src/quintal/centrality.rs": 20,
+      "crates/mt/src/quintal/mod.rs": 2,
+      "crates/mt/tests/quartal/test_centrality.rs": 20,
+      "crates/mt/tests/quartal/test_quartal_quintal_identity.rs": 2,
+      "crates/mt/tests/quintal/test_centrality.rs": 22,
+      "crates/mt/tests/quintal/test_display.rs": 4,
+      "crates/mt/tests/quintal/test_geodesics.rs": 6
+    },
+    "tracked_output_sha256": "7eb6d0feb12e80bca72f17db79124e8ca92580e8bf4194ae10cfcfcf773fcbf5",
+    "fixture_path": "crates/mt/tests/quintal/centrality_expected.json",
+    "fixture_bytes": 15178,
+    "fixture_sha256": "d8e57174272719a0a87c1641c2b251ba7a4a05dcb37a4e3aa02bf36e019a9b7c",
+    "fixture_query_hits": [],
+    "fixture_records": 228,
+    "population_note": "Complete current tracked working-tree git grep, plus explicit regex scan of the approved untracked fixture."
+  },
+  "original_pattern": "betweenness|saddle_chords|crossroads_chords|0\\.139|0\\.091276|0\\.045638",
+  "numeric_literal_probes": {
+    "0.139": {
+      "original": true,
+      "attempt": false
+    },
+    "0.091276": {
+      "original": true,
+      "attempt": false
+    },
+    "0.045638": {
+      "original": true,
+      "attempt": false
+    }
+  },
+  "exact_original_replay": {
+    "tracked_hits": 126,
+    "tracked_paths": 13,
+    "fixture_hits": [
+      "27:    {\"pcs\":[0,2,6,8],\"normalized_float\":0.045638334234672145},",
+      "59:    {\"pcs\":[0,4,6,10],\"normalized_float\":0.045638334234672145},",
+      "103:    {\"pcs\":[1,3,7,9],\"normalized_float\":0.045638334234672145},",
+      "130:    {\"pcs\":[1,5,7,11],\"normalized_float\":0.045638334234672145},",
+      "165:    {\"pcs\":[2,4,8,10],\"normalized_float\":0.045638334234672145},",
+      "204:    {\"pcs\":[3,5,9,11],\"normalized_float\":0.045638334234672145},"
+    ],
+    "old_numeric_lines": []
+  },
+  "observed_self_review_sha256": "8a67160f8b8c5fd20a7f845170832e8e49807a512c29731770f30cfa78df3516",
+  "self_review_chronology_issue": "Self-review explicitly precedes final gate sequence but already describes S08 and consumers as final-byte passed. Current agent progress says final coverage/debug/release still pending. Previous successful receipts belong to earlier product bytes.",
+  "directive": "Preserve exact prior observations; correct query using original recorded pattern directly, classify all actual hits including6fixture rows; mark premature self-review claims explicitly and record final results after observation. No source edit, acceptance waiver, backdating or new refinement."
+}

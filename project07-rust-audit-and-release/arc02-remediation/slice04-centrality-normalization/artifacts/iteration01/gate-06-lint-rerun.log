@@ -1,0 +1,131 @@
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+[1;32m✓ Format check passed[0m
+[1;36m• Running clippy (default features)...[0m
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+    Checking itoa v1.0.19
+    Checking strum v0.28.0
+    Checking either v1.19.0
+    Checking utf8parse v0.2.2
+    Checking is_terminal_polyfill v1.70.2
+    Checking anstyle v1.0.15
+    Checking anstyle-query v1.1.6
+    Checking colorchoice v1.0.6
+    Checking clap_lex v1.1.2
+    Checking strsim v0.11.1
+    Checking serde_core v1.0.229
+    Checking crossbeam-utils v0.8.23
+    Checking zmij v1.0.23
+    Checking thiserror v2.0.21
+    Checking anstyle-parse v1.0.1
+    Checking anstream v1.0.1
+    Checking aho-corasick v1.1.5
+    Checking crossbeam-epoch v0.9.21
+    Checking clap_builder v4.6.10
+    Checking crossbeam-deque v0.8.8
+    Checking rayon-core v1.13.0
+    Checking rayon v1.12.0
+    Checking regex-automata v0.4.19
+    Checking clap v4.6.10
+    Checking serde v1.0.229
+    Checking serde_json v1.0.154
+    Checking midly v0.5.3
+    Checking regex v1.13.2
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+error: float has excessive precision
+  --> crates/mt/tests/quartal/test_centrality.rs:70:30
+   |
+70 |         (QuartalOrbit::Q545, 0.038897850599097561),
+   |                              ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#excessive_precision
+   = note: `-D clippy::excessive-precision` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::excessive_precision)]`
+help: consider changing the type or truncating it to
+   |
+70 -         (QuartalOrbit::Q545, 0.038897850599097561),
+70 +         (QuartalOrbit::Q545, 0.038_897_850_599_097_56),
+   |
+
+error: float has excessive precision
+  --> crates/mt/tests/quartal/test_centrality.rs:72:30
+   |
+72 |         (QuartalOrbit::Q645, 0.032563624841639029),
+   |                              ^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#excessive_precision
+help: consider changing the type or truncating it to
+   |
+72 -         (QuartalOrbit::Q645, 0.032563624841639029),
+72 +         (QuartalOrbit::Q645, 0.032_563_624_841_639_03),
+   |
+
+error: float has excessive precision
+  --> crates/mt/tests/quartal/test_centrality.rs:76:30
+   |
+76 |         (QuartalOrbit::Q654, 0.0094930342316259398),
+   |                              ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#excessive_precision
+help: consider changing the type or truncating it to
+   |
+76 -         (QuartalOrbit::Q654, 0.0094930342316259398),
+76 +         (QuartalOrbit::Q654, 0.009_493_034_231_625_94),
+   |
+
+error: float has excessive precision
+  --> crates/mt/tests/quartal/test_centrality.rs:77:30
+   |
+77 |         (QuartalOrbit::Q445, 0.0082056365828347758),
+   |                              ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#excessive_precision
+help: consider changing the type or truncating it to
+   |
+77 -         (QuartalOrbit::Q445, 0.0082056365828347758),
+77 +         (QuartalOrbit::Q445, 0.008_205_636_582_834_776),
+   |
+
+error: float has excessive precision
+  --> crates/mt/tests/quartal/test_centrality.rs:79:30
+   |
+79 |         (QuartalOrbit::Q564, 0.0050409022159363208),
+   |                              ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#excessive_precision
+help: consider changing the type or truncating it to
+   |
+79 -         (QuartalOrbit::Q564, 0.0050409022159363208),
+79 +         (QuartalOrbit::Q564, 0.005_040_902_215_936_321),
+   |
+
+error: float has excessive precision
+  --> crates/mt/tests/quartal/test_centrality.rs:80:30
+   |
+80 |         (QuartalOrbit::Q454, 0.0047921749733204223),
+   |                              ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#excessive_precision
+help: consider changing the type or truncating it to
+   |
+80 -         (QuartalOrbit::Q454, 0.0047921749733204223),
+80 +         (QuartalOrbit::Q454, 0.004_792_174_973_320_422),
+   |
+
+error: float has excessive precision
+  --> crates/mt/tests/quartal/test_centrality.rs:81:30
+   |
+81 |         (QuartalOrbit::Q464, 0.0037887264292176502),
+   |                              ^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#excessive_precision
+help: consider changing the type or truncating it to
+   |
+81 -         (QuartalOrbit::Q464, 0.0037887264292176502),
+81 +         (QuartalOrbit::Q464, 0.003_788_726_429_217_65),
+   |
+
+error: could not compile `music-comp-mt` (test "tests") due to 7 previous errors
+make: *** [lint] Error 101

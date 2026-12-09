@@ -1,0 +1,38 @@
+{
+  "source_head": "89a727e7455292b350a92fdb9b397129194b61ee",
+  "command": [
+    "git",
+    "grep",
+    "-n",
+    "-i",
+    "-E",
+    "betweenness|saddle_chords|crossroads_chords|0\\\\.139|0\\\\.091276|0\\\\.045638",
+    "--"
+  ],
+  "exit": 0,
+  "stderr": "",
+  "hits": 119,
+  "paths": 13,
+  "path_counts": {
+    "CLAUDE.md": 2,
+    "README.md": 9,
+    "crates/mt/examples/farthest.rs": 4,
+    "crates/mt/examples/oth_ridge_verify.rs": 7,
+    "crates/mt/src/quartal/centrality.rs": 18,
+    "crates/mt/src/quartal/mod.rs": 3,
+    "crates/mt/src/quintal/centrality.rs": 20,
+    "crates/mt/src/quintal/mod.rs": 2,
+    "crates/mt/tests/quartal/test_centrality.rs": 20,
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs": 2,
+    "crates/mt/tests/quintal/test_centrality.rs": 22,
+    "crates/mt/tests/quintal/test_display.rs": 4,
+    "crates/mt/tests/quintal/test_geodesics.rs": 6
+  },
+  "tracked_output_sha256": "7eb6d0feb12e80bca72f17db79124e8ca92580e8bf4194ae10cfcfcf773fcbf5",
+  "fixture_path": "crates/mt/tests/quintal/centrality_expected.json",
+  "fixture_bytes": 15178,
+  "fixture_sha256": "d8e57174272719a0a87c1641c2b251ba7a4a05dcb37a4e3aa02bf36e019a9b7c",
+  "fixture_query_hits": [],
+  "fixture_records": 228,
+  "population_note": "Complete current tracked working-tree git grep, plus explicit regex scan of the approved untracked fixture."
+}

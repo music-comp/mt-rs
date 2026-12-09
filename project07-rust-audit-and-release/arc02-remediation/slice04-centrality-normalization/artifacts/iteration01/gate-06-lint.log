@@ -1,0 +1,73 @@
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:50:
+     let provenance = &fixture["provenance"];
+     assert_eq!(provenance["vertices"].as_u64(), Some(228));
+     assert_eq!(provenance["undirected_edges"].as_u64(), Some(600));
+-    assert_eq!(provenance["unordered_endpoint_denominator"].as_u64(), Some(25_651));
++    assert_eq!(
++        provenance["unordered_endpoint_denominator"].as_u64(),
++        Some(25_651)
++    );
+     assert_eq!(provenance["projection_date"].as_str(), Some("2026-12-09"));
+     assert_eq!(
+         provenance["exact_oracle_sha256"].as_str(),
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:75:
+             .as_f64()
+             .expect("normalized_float must be a JSON number");
+         assert!(value.is_finite() && (0.0..=1.0).contains(&value));
+-        assert!(expected.insert(pcs, value).is_none(), "duplicate fixture key {pcs:?}");
++        assert!(
++            expected.insert(pcs, value).is_none(),
++            "duplicate fixture key {pcs:?}"
++        );
+     }
+ 
+     let space = BaseSpace::new();
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:84:
+         .map(|(chord, value)| (chord.pcs(), value))
+         .collect();
+     assert_eq!(actual.len(), 228);
+-    assert_eq!(actual.keys().collect::<Vec<_>>(), expected.keys().collect::<Vec<_>>());
++    assert_eq!(
++        actual.keys().collect::<Vec<_>>(),
++        expected.keys().collect::<Vec<_>>()
++    );
+     for (pcs, expected_value) in expected {
+         let actual_value = actual[&pcs];
+         assert!(
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:122:
+ 
+     for (source_index, source) in chords.iter().enumerate() {
+         let distances = all_distances_from(&space, source);
+-        assert_eq!(distances.len(), chords.len(), "incomplete distances from {source:?}");
++        assert_eq!(
++            distances.len(),
++            chords.len(),
++            "incomplete distances from {source:?}"
++        );
+         for target in &chords[source_index + 1..] {
+             let distance = distances
+                 .get(target)
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:129:
+                 .copied()
+                 .expect("canonical connected graph contains every target");
+-            assert!(distance > 0, "distinct endpoints have zero distance: {source:?}, {target:?}");
++            assert!(
++                distance > 0,
++                "distinct endpoints have zero distance: {source:?}, {target:?}"
++            );
+             interior_positions += u64::from(distance - 1);
+         }
+     }
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/quintal/test_centrality.rs:254:
+ fn test_crossroads_chords_alias_matches_saddle_chords() {
+     use theory::quintal::crossroads_chords;
+     let space = BaseSpace::new();
+-    let crossroads: BTreeSet<[u8; 4]> = crossroads_chords(&space).iter().map(PcChord::pcs).collect();
++    let crossroads: BTreeSet<[u8; 4]> =
++        crossroads_chords(&space).iter().map(PcChord::pcs).collect();
+     let saddle: BTreeSet<[u8; 4]> = saddle_chords(&space).iter().map(PcChord::pcs).collect();
+     assert_eq!(crossroads.len(), 6);
+     assert_eq!(saddle.len(), 6);
+make: *** [lint] Error 1

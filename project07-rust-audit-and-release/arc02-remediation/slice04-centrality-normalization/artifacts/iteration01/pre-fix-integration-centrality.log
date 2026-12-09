@@ -1,0 +1,40 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/tests.rs (.7/target/debug/deps/tests-e7084e7db06f9f28)
+
+running 19 tests
+test quintal::test_centrality::test_saddle_are_q686 ... ok
+test quintal::test_centrality::test_centrality_bounded ... ok
+test quintal::test_centrality::test_centrality_all_228 ... ok
+test quartal::test_centrality::test_quartal_orbits_by_betweenness_top_is_saddle ... ok
+test quartal::test_centrality::test_quartal_orbits_by_betweenness_count ... ok
+test quintal::test_centrality::test_saddle_count ... ok
+test quartal::test_centrality::test_quartal_saddle_chords_count_and_is ... ok
+test quartal::test_centrality::test_quartal_orbits_by_betweenness_descending ... ok
+
+thread 'quintal::test_centrality::centrality_all_scores_match_independent_oracle' (374403145) panicked at crates/mt/tests/quintal/test_centrality.rs:88:9:
+centrality for [0, 1, 4, 6]: actual 0.010081804431872643, expected 0.005040902215936321
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test quintal::test_centrality::centrality_all_scores_match_independent_oracle ... FAILED
+test quintal::test_centrality::test_saddle_centrality_approx ... ok
+test quintal::test_centrality::test_saddle_includes_known ... ok
+test quartal::test_centrality::test_quartal_orbits_by_betweenness_no_duplicates ... ok
+test quintal::test_centrality::test_centrality_nonnegative ... ok
+test quintal::test_centrality::test_orbit_invariant_centrality ... ok
+test quintal::test_centrality::test_crossroads_chords_alias_matches_saddle_chords ... ok
+test quintal::test_centrality::test_saddle_have_max_centrality ... ok
+test quartal::test_centrality::test_quartal_saddle_chords_match_quintal ... ok
+
+thread 'quintal::test_centrality::centrality_unordered_distance_identity' (374403146) panicked at crates/mt/tests/quintal/test_centrality.rs:117:5:
+global centrality 7.382636154535881 differs from distance identity 3.6913180772679426
+test quintal::test_centrality::centrality_unordered_distance_identity ... FAILED
+test quintal::test_centrality::test_orbit_invariant_all_orbits ... ok
+
+failures:
+
+failures:
+    quintal::test_centrality::centrality_all_scores_match_independent_oracle
+    quintal::test_centrality::centrality_unordered_distance_identity
+
+test result: FAILED. 17 passed; 2 failed; 0 ignored; 0 measured; 664 filtered out; finished in 0.24s
+
+error: test failed, to rerun pass `-p music-comp-mt --test tests`

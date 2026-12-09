@@ -83,3 +83,10 @@ CDC's independent read identified two remaining denominator/wording errors in th
 - Historical geometry population: 228 adjacency rows encode 600 undirected edges, or 1,200 neighbor entries. The preceding wording “all 600 adjacency rows” was wrong; all 228 rows and all 1,200 neighbor entries were compared. The public roundtrip/topology equivalence is retained Slice03 evidence. No Rust command or fresh Rust roundtrip was run in this phase-0 intake; the historical GRAPH_JSON population was checked with the independent Python oracle described above.
 
 These corrections were made after CDC review, before any phase-1 transfer. Source/build/Git/index ownership remains with root; this does not accept source or authorize implementation.
+
+
+## Phase-1 transfer acknowledgement — 2026-12-09
+
+Root explicitly transferred exclusive edits to the immutable seven-path source scope and builds in `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/.7/target` to `/root/cc04_recovery` at 2026-12-09T08:57:36.761277Z, recorded in `artifacts/root-iteration01-phase1-transfer.json`. The transfer references issue planning commit `567cc701ee7bac115446e468dc0b86405f45cfb2`, immutable prompt SHA256 `bcbff69f38a3f07e194e998de73ca214c6f6e6c710695019128452c883612b4b`, checked intake SHA256 `2a285d8c493c660c1dbad765b6849cc51ae83c239d356e3d38d5379fd1963392`, and root/CDC checkpoint SHA256 `a4cdb8359dd9c59230fa949745d16dc8a38531f0d59acf3f13c2a9af27843cb4`. Planning snapshot `3e59b9fcfd06b484798b0383230cbe8d829d72fe` is committed/pushed; current slice plan is v1.5.
+
+Immediately before my first source edit, I rechecked branch `release/0.7.x`, clean accepted HEAD `89a727e7455292b350a92fdb9b397129194b61ee`, exact bytes for all 164 tracked paths, ignored lock SHA256 `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`, and absence of `crates/mt/tests/quintal/centrality_expected.json`. All checks passed. This acknowledgement records actual phase-1 transfer; C1 remains rejected and no candidate acceptance is inferred. Root retains all Git/index/ref/commit/push/publication and external authority.
