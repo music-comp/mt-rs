@@ -1,0 +1,185 @@
+{
+  "author": "CDC OpenAI GPT 6.1 Sol High",
+  "date": "2026-12-08",
+  "source_commit": "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+  "original_fixture": "../../artifacts/metadata-prerequisites/oracles.json",
+  "original_fixture_sha256": "b6559a3cc4ea3db649f945cc4a3f6a59070ae4d8bdfb8427a3183e49fcc737d2",
+  "method": "Executed the retained Python derivation in a temporary directory with only PIN changed to accepted87f and OUT redirected. Entire semantic result excluding provenance equals retained c5 oracle. No Rust/build/serde execution.",
+  "semantic_result_equal": true,
+  "source_files": [
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "sha256": "caf134352f722602b2c5d532982d9850f81bd997c460ee54230f6de25320906a",
+      "lines": 802
+    },
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "sha256": "4c6e4416dc061b9047b1e916b5eb7c14f437d4bd268c09221593178754c9a4c6",
+      "lines": 183
+    },
+    {
+      "path": "crates/mt/src/quintal/orbit.rs",
+      "sha256": "794959d034b9b9de984a1aba3d14c175bb8704c2a7488c6bc74324cdc1fcb864",
+      "lines": 261
+    },
+    {
+      "path": "crates/mt/src/scale/scale_type.rs",
+      "sha256": "74e473d156f4b2d262348acc89b285367a4c2cd97e319960bd6e02ccf500a94c",
+      "lines": 36
+    },
+    {
+      "path": "crates/mt/src/quartal/modes.rs",
+      "sha256": "548f8b39d15d22a6813d8ad2fbfc0ac970d761a43c7c5ada7798cf54ce1dd0e8",
+      "lines": 16
+    },
+    {
+      "path": "crates/mt/src/quintal/mod.rs",
+      "sha256": "2eb46a20ad311b6613c9c313c49dd856f5eb761e615bad61cf389019813d44dc",
+      "lines": 53
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "sha256": "4d57425c9bbbe5fa3559a204e65494c7cee7b0d2dadacf819b9dbc0559f310ce",
+      "lines": 1130
+    }
+  ],
+  "controls": {
+    "standalone_rotations": 56,
+    "canonical_distinct_modes": 52,
+    "orbits": 14,
+    "parent_counts": [
+      13,
+      16,
+      20,
+      20
+    ],
+    "vertices": 228,
+    "undirected_edges": 600
+  },
+  "actual_loaded_full_files": [
+    {
+      "path": "CLAUDE.md",
+      "lines": 75,
+      "sha256": "823463f421095c7b1604c51819df43430d3f18da6a632d4ead761ecdcc553718"
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "lines": 802,
+      "sha256": "caf134352f722602b2c5d532982d9850f81bd997c460ee54230f6de25320906a"
+    },
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "lines": 183,
+      "sha256": "4c6e4416dc061b9047b1e916b5eb7c14f437d4bd268c09221593178754c9a4c6"
+    },
+    {
+      "path": "crates/mt/src/quintal/types.rs",
+      "lines": 296,
+      "sha256": "d26a5603d399b5510b89db23c5a3e7c686d840d4a95508292d007c4d22e06b5e"
+    },
+    {
+      "path": "crates/mt/src/quintal/error.rs",
+      "lines": 48,
+      "sha256": "c088be3d34ec5b386f2beb63d58cc9bfa4bf98c6313614ee6785dfdd0a842913"
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "lines": 234,
+      "sha256": "ba5bcbd84109eef6ca8307a0f2ca9bbac055ce990f0beff36b9beae53916e6b5"
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "lines": 275,
+      "sha256": "e3c6a6a3887c383a371287089ab505f3b0501af20ec7b3b051a90d3da4d6ab8a"
+    },
+    {
+      "path": "crates/mt/src/quintal/mod.rs",
+      "lines": 53,
+      "sha256": "2eb46a20ad311b6613c9c313c49dd856f5eb761e615bad61cf389019813d44dc"
+    },
+    {
+      "path": "crates/mt/src/quartal/types.rs",
+      "lines": 105,
+      "sha256": "af75f5cb6771b6ec2901a359ac6e6e586a3ac2d7a17ef74b4ccf6fb177a6be8d"
+    },
+    {
+      "path": "crates/mt/src/quartal/error.rs",
+      "lines": 91,
+      "sha256": "7730940cd60a586bc4734efe1264e78b4544c30a35dff1feaffe97f119986d69"
+    },
+    {
+      "path": "crates/mt/src/quartal/modes.rs",
+      "lines": 16,
+      "sha256": "548f8b39d15d22a6813d8ad2fbfc0ac970d761a43c7c5ada7798cf54ce1dd0e8"
+    },
+    {
+      "path": "crates/mt/src/quartal/mod.rs",
+      "lines": 67,
+      "sha256": "89d8a64c4a468387085a6e2ae49552ea64e1268d07a041a6ad6a659188ba496d"
+    },
+    {
+      "path": "crates/mt/src/scale/scale_type.rs",
+      "lines": 36,
+      "sha256": "74e473d156f4b2d262348acc89b285367a4c2cd97e319960bd6e02ccf500a94c"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_modes.rs",
+      "lines": 376,
+      "sha256": "65e87c9ae9ecef54cdef44baea9726622c6bd2d7d261dfc599ccfff506768f7d"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_base_space.rs",
+      "lines": 231,
+      "sha256": "d4bfd563d81898d0eca8ec1d250379d6f05d61c47bdec6a6502125c4916f1dee"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_modes.rs",
+      "lines": 37,
+      "sha256": "f3a8454eeae3cd68c1b4cd23e77b3c19e7233dceddd776ed5759e71c2e78eaf6"
+    },
+    {
+      "path": "Cargo.toml",
+      "lines": 3,
+      "sha256": "f80e950fe3b73a22c68cee2c6f82a96e923355dd28fe83b5b1e83f07ea2d4239"
+    },
+    {
+      "path": "crates/mt/Cargo.toml",
+      "lines": 31,
+      "sha256": "9be3b2c636d677cbc3dfcb18b5d47a8209e0124fddd8de01e45c8f736116022e"
+    },
+    {
+      "path": "crates/mt-cli/Cargo.toml",
+      "lines": 24,
+      "sha256": "d20ae0afdaabe9e38e2f81b60b5d9a6e5726ef400f7c43d48ab219f842b1199a"
+    }
+  ],
+  "actual_loaded_source_sections": [
+    {
+      "path": "crates/mt/src/quintal/orbit.rs",
+      "range": "1\u2013140",
+      "meaning": "Orbit enum, ALL_ORBITS, full representative/size/degree/analogy bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "range": "1\u2013180,285\u2013650,810\u2013915",
+      "meaning": "CLI/type/DTO declarations, full OTH dispatch/modes/orbits/parents/export/verification owners, metadata tests"
+    },
+    {
+      "path": "README.md",
+      "range": "350\u2013414",
+      "meaning": "Accepted migration prose and complete mode-analysis fence"
+    },
+    {
+      "path": "Makefile",
+      "range": "196\u2013220,239\u2013252,303\u2013318",
+      "meaning": "Native test/lint/docs and fragile coverage wrapper context"
+    }
+  ],
+  "preflight": {
+    "head": "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+    "status": "",
+    "lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+    "rust_skill_authority": "Installed r0 rust-guidelines2.0.0; full SKILL/chapter11 and named sections actually reloaded for this packet. Repository symlink complementary.",
+    "source_builds": "None during packet preparation."
+  }
+}

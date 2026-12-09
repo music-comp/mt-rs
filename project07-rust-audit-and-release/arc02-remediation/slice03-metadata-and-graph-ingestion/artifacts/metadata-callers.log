@@ -1,0 +1,162 @@
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:360:    orbit_modes, orbit_step_sequence, step_vocabulary_cluster,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:361:    all_modes, parent_scales, verify_fiber_mode_connection,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:370:let om = orbit_modes(&Orbit::Q777);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:383:let total: usize = all_modes().iter().map(|om| om.modes().len()).sum();
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:387:let scales = parent_scales(&[0, 2, 7, 9]);  // Summit PCs
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:5:    all_modes, geodesic_distribution, modes_by_opening_interval, modes_in_cluster, orbit_modes,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:123:    ParentScales {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:289:        OthAction::ParentScales { orbit } => run_oth_parent_scales(orbit),
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:307:        let modes = modes_by_opening_interval(opening);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:328:        let om = orbit_modes(&orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:360:    let all = all_modes();
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:374:        let in_cluster = modes_in_cluster(*cluster);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:416:        let om = orbit_modes(orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:431:fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliError> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:432:    use music_comp_mt::quintal::{all_parent_scales, parent_scales};
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:436:        let om = orbit_modes(&orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:438:        let scales = parent_scales(&repr_pcs);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:454:    let all = all_parent_scales();
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:475:    use music_comp_mt::quintal::parent_scales;
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:508:        parent_scales: Vec<ExportParentScale>,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:513:    struct ExportParentScale {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:552:    let all = all_modes();
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:568:            let scales = parent_scales(&repr_pcs);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:570:            let export_scales: Vec<ExportParentScale> = scales
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:572:                .map(|ps| ExportParentScale {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:602:                parent_scales: export_scales,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:841:    fn test_run_oth_modes_by_opening_interval() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:858:    // ─── run_oth_parent_scales ──────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:861:    fn test_run_oth_parent_scales_all() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:862:        let output = run_oth_parent_scales(None).unwrap();
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:867:    fn test_run_oth_parent_scales_by_orbit() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt-cli/src/cli.rs:868:        let output = run_oth_parent_scales(Some("Q777".into())).unwrap();
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quartal/mod.rs:43:pub use modes::quartal_orbit_modes;
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quartal/modes.rs:8:use crate::quintal::modes::{orbit_modes, OrbitModes};
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quartal/modes.rs:14:pub fn quartal_orbit_modes(orbit: &QuartalOrbit) -> OrbitModes {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quartal/modes.rs:15:    orbit_modes(&orbit.to_quintal())
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/mod.rs:42:    all_modes, all_parent_scales, modes_by_opening_interval, modes_in_cluster, orbit_modes,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/mod.rs:43:    orbit_step_sequence, parent_scales, step_size_multiset, step_vocabulary_cluster,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/mod.rs:44:    verify_fiber_mode_connection, verify_multiset_uniqueness, ModeError, OrbitModes, OthMode,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/mod.rs:45:    ParentScale, StepVocabularyCluster,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:13:pub enum ModeError {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:35:impl fmt::Display for ModeError {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:38:            ModeError::FiberModeMismatch {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:50:            ModeError::MultisetCollision { a, b, multiset } => {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:57:            ModeError::InvalidStepSum { orbit, steps, sum } => {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:68:impl error::Error for ModeError {}
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:107:// ─── OthMode ────────────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:116:pub struct OthMode {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:123:impl OthMode {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:156:impl fmt::Display for OthMode {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:243:// ─── ParentScale ────────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:251:pub struct ParentScale {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:260:impl ParentScale {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:301:// ─── OrbitModes ─────────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:308:pub struct OrbitModes {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:312:    modes: Vec<OthMode>,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:313:    parent_scales: Vec<ParentScale>,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:316:impl OrbitModes {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:337:    pub fn modes(&self) -> &[OthMode] {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:346:    pub fn parent_scales(&self) -> &[ParentScale] {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:347:        &self.parent_scales
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:351:// ─── orbit_modes ────────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:358:pub fn orbit_modes(orbit: &Orbit) -> OrbitModes {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:379:        modes.push(OthMode::new(*orbit, rot, steps, pcs));
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:382:    OrbitModes {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:387:        parent_scales: Vec::new(),
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:394:pub fn all_modes() -> Vec<OrbitModes> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:395:    Orbit::all().iter().map(orbit_modes).collect()
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:399:/// Returns owned OthMode values (OthMode is Copy).
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:400:pub fn modes_by_opening_interval(interval: u8) -> Vec<OthMode> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:403:        let om = orbit_modes(orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:416:pub fn verify_multiset_uniqueness() -> Result<(), ModeError> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:423:                return Err(ModeError::MultisetCollision {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:443:pub fn verify_fiber_mode_connection() -> Result<(), ModeError> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:456:            let cs = chord_scale(&current).map_err(|_| ModeError::FiberModeMismatch {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:469:                    .ok_or(ModeError::FiberModeMismatch {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:480:                return Err(ModeError::FiberModeMismatch {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:487:            current = t1(&current).map_err(|_| ModeError::FiberModeMismatch {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:529:pub fn parent_scales(pcs: &[u8; 4]) -> Vec<ParentScale> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:540:                results.push(ParentScale::new(*scale_type, root, pcs_vec));
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:558:pub fn all_parent_scales() -> Vec<(Orbit, Vec<ParentScale>)> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:563:            (*orbit, parent_scales(&repr.pcs()))
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:569:pub fn modes_in_cluster(cluster: StepVocabularyCluster) -> Vec<OrbitModes> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:570:    all_modes()
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:580:    // ─── OthMode ────────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:584:        let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:594:        let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:621:    // ─── ModeError display ──────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:625:        let err = ModeError::FiberModeMismatch {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:638:        let err = ModeError::MultisetCollision {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:649:        let err = ModeError::InvalidStepSum {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:660:        let err = ModeError::InvalidStepSum {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:669:    // ─── ParentScale ────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:673:        let ps = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 9]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:682:    // ─── OrbitModes ─────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:685:    fn test_orbit_modes_accessors() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:686:        let om = orbit_modes(&Orbit::Q777);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:696:        // parent_scales is empty by default (populated separately)
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:697:        assert!(om.parent_scales().is_empty());
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:724:            .map(|o| orbit_modes(o).distinct_count() as u32)
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:730:    fn test_all_modes_returns_14_orbits() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:731:        assert_eq!(all_modes().len(), 14);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:735:    fn test_modes_by_opening_interval() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:736:        let m = modes_by_opening_interval(1);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:744:    fn test_modes_in_cluster_even() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:745:        let even = modes_in_cluster(StepVocabularyCluster::EvenStepsOnly);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:763:    fn test_parent_scales_summit() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:764:        let scales = parent_scales(&[0, 2, 7, 9]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:773:    fn test_all_parent_scales_covers_14_orbits() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/quintal/modes.rs:774:        let all = all_parent_scales();
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:3:use theory::quartal::{quartal_orbit_modes, QuartalOrbit};
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:4:use theory::quintal::{orbit_modes, Orbit};
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:6:// ─── quartal_orbit_modes ────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:10:    let quintal = orbit_modes(&Orbit::Q777);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:11:    let quartal = quartal_orbit_modes(&QuartalOrbit::Q555);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:18:        let quintal = orbit_modes(&q_orbit.to_quintal());
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:19:        let quartal = quartal_orbit_modes(q_orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:33:        let quintal = orbit_modes(&q_orbit.to_quintal());
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quartal/test_modes.rs:34:        let quartal = quartal_orbit_modes(q_orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:4:    all_modes, modes_by_opening_interval, modes_in_cluster, orbit_modes, orbit_step_sequence,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:5:    parent_scales, step_size_multiset, step_vocabulary_cluster, verify_fiber_mode_connection,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:6:    verify_multiset_uniqueness, Orbit, OthMode, StepVocabularyCluster,
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:10:// ─── OthMode construction and accessors ─────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:14:    let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:28:    let mode = OthMode::new(Orbit::Q686, 1, [4, 2, 4, 2], [0, 4, 6, 10]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:34:    let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:116:// ─── orbit_modes ────────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:119:fn test_orbit_modes_summit_has_4_modes() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:120:    let om = orbit_modes(&Orbit::Q777);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:126:fn test_orbit_modes_saddle_has_2_modes() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:127:    let om = orbit_modes(&Orbit::Q686);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:132:fn test_orbit_modes_narrows_has_2_modes() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:133:    let om = orbit_modes(&Orbit::Q676);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:138:fn test_orbit_modes_summit_first_mode_steps() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:139:    let om = orbit_modes(&Orbit::Q777);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:147:fn test_all_modes_pcs_start_with_zero() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:149:        let om = orbit_modes(orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:165:        let om = orbit_modes(orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:185:        let om = orbit_modes(o);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:198:fn test_orbit_modes_forte_number_summit() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:199:    let om = orbit_modes(&Orbit::Q777);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:265:fn test_cluster_matches_orbit_modes_step_cluster() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:268:        let om = orbit_modes(orbit);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:272:            "step_vocabulary_cluster and orbit_modes.step_cluster() should agree for {}",
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:278:// ─── all_modes, modes_by_opening_interval, modes_in_cluster ─────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:281:fn test_all_modes_returns_14_orbits() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:282:    assert_eq!(all_modes().len(), 14);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:286:fn test_all_modes_52_total() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:287:    let total: usize = all_modes().iter().map(|om| om.modes().len()).sum();
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:292:fn test_modes_by_opening_interval_all_match() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:293:    let semitone_modes = modes_by_opening_interval(1);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:304:fn test_modes_in_cluster_even_steps_only() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:305:    let even = modes_in_cluster(StepVocabularyCluster::EvenStepsOnly);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:333:// ─── parent_scales ──────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:336:fn test_parent_scales_summit_includes_pentatonic() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:337:    let scales = parent_scales(&[0, 2, 7, 9]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:349:fn test_parent_scales_saddle_includes_whole_tone() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:350:    let scales = parent_scales(&[0, 2, 6, 8]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:359:fn test_parent_scales_sorted_by_coverage_desc() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:360:    let scales = parent_scales(&[0, 2, 7, 9]);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:369:// ─── OthMode display ────────────────────────────────────────────────────
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/quintal/test_modes.rs:373:    let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
