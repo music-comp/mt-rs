@@ -1,0 +1,57 @@
+crates/mt/src/quartal/functional.rs:102:/// assert_eq!(stops[0].0, FunctionalRegion::Saddle);
+crates/mt/src/quartal/functional.rs:104:/// assert_eq!(stops[2].0, FunctionalRegion::Summit);
+crates/mt/src/quartal/centrality.rs:89:/// assert_eq!(ranked[0].0, QuartalOrbit::Q646);
+crates/mt/src/quartal/centrality.rs:114:            .then_with(|| a.0.cmp(&b.0))
+crates/mt/src/quartal/interval.rs:31:        (12 - qs.0 % 12) % 12,
+crates/mt/src/quartal/interval.rs:43:        (12 - qs.0 % 12) % 12,
+crates/mt/src/quartal/orbit.rs:182:        write!(f, "[{},{},{}]", name(is.0), name(is.1), name(is.2))?;
+crates/mt/examples/orbit_progression.rs:362:    let first = place_first_chord(orbit_sequence[0].0, root_midi, &space)?;
+crates/mt/examples/orbit_progression.rs:366:        let next = pick_next_chord(&progression[i - 1], orbit_sequence[i].0, &space)?;
+crates/mt/examples/orbit_progression.rs:387:        let orbit = orbit_sequence[i].0;
+crates/mt/src/quartal/verification.rs:104:            base + is.0,
+crates/mt/src/quartal/verification.rs:105:            base + is.0 + is.1,
+crates/mt/src/quartal/verification.rs:106:            base + is.0 + is.1 + is.2,
+crates/mt/src/quartal/types.rs:22:        (4..=6).contains(&self.0) && (4..=6).contains(&self.1) && (4..=6).contains(&self.2)
+crates/mt/src/quartal/types.rs:27:        [self.0, self.1, self.2]
+crates/mt/src/quartal/types.rs:39:pub struct QuartalVoicedChord(VoicedChord);
+crates/mt/src/quartal/types.rs:47:        Ok(QuartalVoicedChord(vc))
+crates/mt/src/quartal/types.rs:62:        self.0
+crates/mt/src/quartal/types.rs:67:        self.0.pitches()
+crates/mt/src/quartal/types.rs:75:        self.0.adjacent_intervals_upward()
+crates/mt/src/quartal/types.rs:80:        self.0.to_pc_chord().map_err(QuartalError::from)
+crates/mt/src/quartal/types.rs:85:        &self.0
+crates/mt/src/quartal/types.rs:90:        &self.0
+crates/mt/tests/quartal/test_root_constructors.rs:45:            (12 - quintal_is.0) % 12,
+crates/mt/src/quartal/display.rs:68:    format!("{}–{}–{}", is.0, is.1, is.2)
+crates/mt/examples/farthest.rs:44:        let v = bc.get(c).copied().unwrap_or(0.0);
+crates/mt/examples/oth_ridge_verify.rs:48:            base + is.0,
+crates/mt/examples/oth_ridge_verify.rs:49:            base + is.0 + is.1,
+crates/mt/examples/oth_ridge_verify.rs:50:            base + is.0 + is.1 + is.2,
+crates/mt/examples/oth_ridge_verify.rs:68:    format!("({},{},{})", is.0, is.1, is.2)
+crates/mt/examples/oth_ridge_verify.rs:170:        *orbit_bc_sum.entry(o).or_insert(0.0) += val;
+crates/mt/examples/oth_ridge_verify.rs:183:    let max_bc_orbit = orbit_bc_mean[0].0;
+crates/mt/examples/oth_ridge_verify.rs:304:        (Orbit::Q776, [1.0, 0.0, 1.0]),
+crates/mt/examples/oth_ridge_verify.rs:305:        (Orbit::Q786, [1.0, 2.0, 1.0]),
+crates/mt/examples/oth_ridge_verify.rs:306:        (Orbit::Q867, [1.0, 0.0, 0.0]),
+crates/mt/examples/oth_ridge_verify.rs:307:        (Orbit::Q877, [1.0, 1.0, 0.0]),
+crates/mt/examples/oth_ridge_verify.rs:372:                *walk_catalog.entry((pair.0, pair.1, om)).or_insert(0) += 1;
+crates/mt/examples/oth_ridge_verify.rs:511:                        IntervalStructure(is.0, is.1, is.2),
+crates/mt/examples/oth_ridge_verify.rs:512:                        IntervalStructure(is.1, is.2, is.0),
+crates/mt/examples/oth_ridge_verify.rs:513:                        IntervalStructure(is.2, is.0, is.1),
+crates/mt/examples/oth_ridge_verify.rs:523:                                base + rot.0,
+crates/mt/examples/oth_ridge_verify.rs:524:                                base + rot.0 + rot.1,
+crates/mt/examples/oth_ridge_verify.rs:525:                                base + rot.0 + rot.1 + rot.2,
+crates/mt/tests/quartal/test_centrality.rs:49:    assert_eq!(ranked[0].0, QuartalOrbit::Q646);
+crates/mt/tests/quartal/test_functional.rs:164:    assert_eq!(stops[0].0, FunctionalRegion::Saddle);
+crates/mt/tests/quartal/test_functional.rs:166:    assert_eq!(stops[1].0, FunctionalRegion::Slope);
+crates/mt/tests/quartal/test_functional.rs:168:    assert_eq!(stops[2].0, FunctionalRegion::Summit);
+crates/mt/tests/quartal/test_functional.rs:176:    assert_eq!(stops[0].0, FunctionalRegion::Summit);
+crates/mt/tests/quartal/test_functional.rs:178:    assert_eq!(stops[1].0, FunctionalRegion::Plateau);
+crates/mt/tests/quartal/test_functional.rs:180:    assert_eq!(stops[2].0, FunctionalRegion::Slope);
+crates/mt/tests/quartal/test_functional.rs:182:    assert_eq!(stops[3].0, FunctionalRegion::Saddle);
+crates/mt/tests/quartal/test_functional.rs:201:                stops[i].0, expected_region,
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:25:        assert_eq!(q4.0, (12 - q5.2) % 12);
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:27:        assert_eq!(q4.2, (12 - q5.0) % 12);
+crates/mt/tests/quartal/test_voicing.rs:121:                    base + is.0,
+crates/mt/tests/quartal/test_voicing.rs:122:                    base + is.0 + is.1,
+crates/mt/tests/quartal/test_voicing.rs:123:                    base + is.0 + is.1 + is.2,

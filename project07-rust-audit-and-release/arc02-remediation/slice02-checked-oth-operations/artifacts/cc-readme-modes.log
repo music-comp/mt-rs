@@ -1,0 +1,13 @@
+   Compiling s02-readme-consumer v0.1.0 (/tmp/s02-readme-consumer)
+error: expected item, found keyword `let`
+ --> src/bin/readme_modes.rs:8:1
+  |
+8 | let summit_steps = orbit_step_sequence(&Orbit::Q777);
+  | ^^^
+  | |
+  | `let` cannot be used for global variables
+  | help: consider using `static` or `const` instead of `let`
+  |
+  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>
+
+error: could not compile `s02-readme-consumer` (bin "readme_modes") due to 1 previous error

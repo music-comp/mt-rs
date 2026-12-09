@@ -1,0 +1,26 @@
+{
+  "reviewer": "root",
+  "date": "2026-12-08",
+  "candidate_digest": "0212938028606bbffe9291612cea71d155a9a09a4a3865f0dd8dea7e29fd5635",
+  "method": "Independently calculated Python integer nearest-successor/predecessor expectations, then compiled a public path-dependent Rust consumer calling actual quintal_root/t1/t_minus1 and compared all tuples. No library implementation was copied into the expected calculation.",
+  "sets_compared": 228,
+  "ordered_quintal_walks_in_expected_population": 252,
+  "successor_steps_per_set": 4,
+  "predecessor_steps_per_set": 4,
+  "all_roots_and_tuples_match": true,
+  "observed_reference_range": [
+    36,
+    94
+  ],
+  "low_expected_predecessor": [
+    -3,
+    2,
+    12,
+    19
+  ],
+  "consumer_command": "CARGO_TARGET_DIR=/tmp/mt-rs-root-review-target cargo run --quiet --offline --manifest-path /tmp/mt-rs-checked-review/Cargo.toml",
+  "consumer_exit": 0,
+  "setup_failure": "Initial temporary manifest targeted the virtual workspace root and exited 101 before compiling the library. Corrected only temporary path to crates/mt, then actual run passed. No product defect or source change.",
+  "source_and_lock_identity_after_run": "All 164 candidate files and ignored lock exactly unchanged",
+  "limit": "Public default-feature tuple behavior at safe reference block 4. CDC independently owns complete feature/boundary/caller/native-gate and nine-row acceptance."
+}

@@ -1,0 +1,70 @@
+   Compiling s02-readme-consumer v0.1.0 (/tmp/s02-readme-consumer)
+error[E0252]: the name `PcChord` is defined multiple times
+  --> src/bin/readme_quartal.rs:33:30
+   |
+ 7 |     BaseSpace, PcChord,
+   |                ------- previous import of the type `PcChord` here
+...
+33 | use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};
+   |                              ^^^^^^^--
+   |                              |
+   |                              `PcChord` reimported here
+   |                              help: remove unnecessary import
+   |
+   = note: `PcChord` must be defined only once in the type namespace of this block
+
+error[E0252]: the name `VoicedChord` is defined multiple times
+  --> src/bin/readme_quartal.rs:33:59
+   |
+ 9 | use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+   |                                           ----------- previous import of the type `VoicedChord` here
+...
+33 | use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};
+   |                                                           ^^^^^^^^^^^ `VoicedChord` reimported here
+   |
+   = note: `VoicedChord` must be defined only once in the type namespace of this block
+
+error[E0252]: the name `QuartalVoicedChord` is defined multiple times
+  --> src/bin/readme_quartal.rs:34:5
+   |
+ 3 |     QuartalVoicedChord, QuartalOrbit, QuartalIntervalStructure,
+   |     ------------------ previous import of the type `QuartalVoicedChord` here
+...
+34 | use music_comp_mt::quartal::QuartalVoicedChord;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `QuartalVoicedChord` reimported here
+   |
+   = note: `QuartalVoicedChord` must be defined only once in the type namespace of this block
+
+warning: unused imports: `from_stacked_fourths`, `quartal_inversion_cycle`, and `quintal_to_quartal_structure`
+ --> src/bin/readme_quartal.rs:4:25
+  |
+4 |     pure_quartal_stack, from_stacked_fourths,
+  |                         ^^^^^^^^^^^^^^^^^^^^
+5 |     quartal_inversion_cycle, quartal_l1_distances,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+6 |     quintal_to_quartal_structure, pc_chord_quartal_intervals,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `self`
+ --> src/bin/readme_quartal.rs:9:30
+  |
+9 | use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+  |                              ^^^^
+
+warning: unused imports: `PcChord` and `VoicedChord`
+  --> src/bin/readme_quartal.rs:33:30
+   |
+33 | use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};
+   |                              ^^^^^^^                      ^^^^^^^^^^^
+
+warning: unused import: `music_comp_mt::quartal::QuartalVoicedChord`
+  --> src/bin/readme_quartal.rs:34:5
+   |
+34 | use music_comp_mt::quartal::QuartalVoicedChord;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0252`.
+warning: `s02-readme-consumer` (bin "readme_quartal") generated 4 warnings
+error: could not compile `s02-readme-consumer` (bin "readme_quartal") due to 3 previous errors; 4 warnings emitted

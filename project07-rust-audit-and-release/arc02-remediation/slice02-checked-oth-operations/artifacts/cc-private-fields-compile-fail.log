@@ -1,0 +1,50 @@
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+    Checking strum v0.28.0
+    Checking thiserror v2.0.21
+    Checking aho-corasick v1.1.5
+    Checking regex-automata v0.4.19
+    Checking regex v1.13.2
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking s02-readme-consumer v0.1.0 (/tmp/s02-readme-consumer)
+error[E0616]: field `pcs` of struct `PcChord` is private
+ --> src/bin/private_fields.rs:9:17
+  |
+9 |     let _ = pcs.pcs;
+  |                 ^^^ private field
+  |
+help: a method `pcs` also exists, call it with parentheses
+  |
+9 |     let _ = pcs.pcs();
+  |                    ++
+
+error[E0616]: field `pitches` of struct `VoicedChord` is private
+  --> src/bin/private_fields.rs:10:19
+   |
+10 |     let _ = voice.pitches;
+   |                   ^^^^^^^ private field
+   |
+help: a method `pitches` also exists, call it with parentheses
+   |
+10 |     let _ = voice.pitches();
+   |                          ++
+
+error[E0616]: field `0` of struct `QuartalVoicedChord` is private
+  --> src/bin/private_fields.rs:11:21
+   |
+11 |     let _ = quartal.0;
+   |                     ^ private field
+
+error[E0616]: field `steps` of struct `ChordScale` is private
+  --> src/bin/private_fields.rs:12:19
+   |
+12 |     let _ = scale.steps;
+   |                   ^^^^^ private field
+   |
+help: a method `steps` also exists, call it with parentheses
+   |
+12 |     let _ = scale.steps();
+   |                        ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `s02-readme-consumer` (bin "private_fields") due to 4 previous errors

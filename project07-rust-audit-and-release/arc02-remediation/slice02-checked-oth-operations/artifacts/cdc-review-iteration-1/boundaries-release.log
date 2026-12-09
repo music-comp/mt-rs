@@ -1,0 +1,31 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling zmij v1.0.23
+   Compiling thiserror v2.0.21
+   Compiling regex-syntax v0.8.12
+   Compiling serde_json v1.0.154
+   Compiling heck v0.5.0
+   Compiling strum v0.28.0
+   Compiling itoa v1.0.19
+   Compiling aho-corasick v1.1.5
+   Compiling regex-automata v0.4.19
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling strum_macros v0.28.0
+   Compiling regex v1.13.2
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling mt-cdc-s02-review v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-1/public-consumer)
+    Finished `release` profile [optimized] target(s) in 4.98s
+     Running `/tmp/mt-rs-cdc-review-target/release/boundaries`
+SEED [10, 17, 24, 31] U=[[10, 17, 24, 31], [12, 19, 29, 34], [17, 22, 31, 36], [19, 24, 34, 41]] D=[[10, 17, 24, 31], [7, 12, 22, 29], [5, 10, 19, 24], [0, 7, 17, 22]] relation=true checker=Err(MidiPitchOutOfRange { voice: 0, pitch: -2 }) quartal_checker=Err(MidiPitchOutOfRange { voice: 0, pitch: -2 })
+SEED [96, 103, 110, 117] U=[[96, 103, 110, 117], [98, 105, 115, 120], [103, 108, 117, 122], [105, 110, 120, 127]] D=[[96, 103, 110, 117], [93, 98, 108, 115], [91, 96, 105, 110], [86, 93, 103, 108]] relation=true checker=Err(MidiPitchOutOfRange { voice: 3, pitch: 129 }) quartal_checker=Err(MidiPitchOutOfRange { voice: 3, pitch: 129 })
+TOP14 QuintalOnly Err(NoCandidatesForPosition { position: 0, top_midi: 14 })
+TOP14 QuartalOnly Ok([[[0, 4, 6, 14]]])
+TOP14 Both Ok([[[0, 4, 6, 14]]])
+Independent signed complement oracle: all 256 inputs passed

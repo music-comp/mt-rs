@@ -1,0 +1,43 @@
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking mt-cdc-s02-review v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice02-checked-oth-operations/artifacts/cdc-review-iteration-1/public-consumer)
+error[E0616]: field `pcs` of struct `PcChord` is private
+ --> src/bin/privacy.rs:3:52
+  |
+3 |  let pc=PcChord::new([0,2,7,9]).unwrap(); let _=pc.pcs;
+  |                                                    ^^^ private field
+  |
+help: a method `pcs` also exists, call it with parentheses
+  |
+3 |  let pc=PcChord::new([0,2,7,9]).unwrap(); let _=pc.pcs();
+  |                                                       ++
+
+error[E0616]: field `pitches` of struct `VoicedChord` is private
+ --> src/bin/privacy.rs:4:57
+  |
+4 |  let v=VoicedChord::new([48,55,62,69]).unwrap();let _=v.pitches;
+  |                                                         ^^^^^^^ private field
+  |
+help: a method `pitches` also exists, call it with parentheses
+  |
+4 |  let v=VoicedChord::new([48,55,62,69]).unwrap();let _=v.pitches();
+  |                                                                ++
+
+error[E0616]: field `0` of struct `QuartalVoicedChord` is private
+ --> src/bin/privacy.rs:5:51
+  |
+5 |  let q=QuartalVoicedChord::from_voiced(v);let _=q.0;
+  |                                                   ^ private field
+
+error[E0616]: field `steps` of struct `ChordScale` is private
+ --> src/bin/privacy.rs:6:54
+  |
+6 |  let cs=ChordScale::new([0,2,7,9]).unwrap();let _=cs.steps;
+  |                                                      ^^^^^ private field
+  |
+help: a method `steps` also exists, call it with parentheses
+  |
+6 |  let cs=ChordScale::new([0,2,7,9]).unwrap();let _=cs.steps();
+  |                                                           ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `mt-cdc-s02-review` (bin "privacy") due to 4 previous errors
