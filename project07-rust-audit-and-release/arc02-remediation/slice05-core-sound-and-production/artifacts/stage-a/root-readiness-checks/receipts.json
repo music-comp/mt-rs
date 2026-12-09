@@ -1,0 +1,71 @@
+{
+  "actor": "Root readiness reproduction, not final independent slice acceptance",
+  "source_tree": "832b4169bee64f62e33097bf31ffc87b24723630ea52fe656df8b2785a8244f9",
+  "checks": [
+    {
+      "name": "workspace-check",
+      "argv": [
+        "cargo",
+        "check",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "target": "/tmp/mt-rs-root-review-target",
+      "started_utc": "2026-12-09T12:43:38.784930+00:00",
+      "finished_utc": "2026-12-09T12:43:42.161047+00:00",
+      "exit": 0,
+      "log": "workspace-check.log",
+      "sha256": "abc9810991ef3e8db486941d582cb150b174ec0a8d8ef07c473a6f49ae7970c1",
+      "test_results": []
+    },
+    {
+      "name": "library-unit",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--lib",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "target": "/tmp/mt-rs-root-review-target",
+      "started_utc": "2026-12-09T12:43:42.161455+00:00",
+      "finished_utc": "2026-12-09T12:43:44.323505+00:00",
+      "exit": 0,
+      "log": "library-unit.log",
+      "sha256": "a7d387f50205bf56f918863d0d496e4685cfb897605cfcbb85874b8b238279e5",
+      "test_results": [
+        "test result: ok. 89 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s"
+      ]
+    },
+    {
+      "name": "private-contract",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--lib",
+        "--all-features",
+        "--locked",
+        "core_sound_contract",
+        "--",
+        "--nocapture"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "target": "/tmp/mt-rs-root-review-target",
+      "started_utc": "2026-12-09T12:43:44.323827+00:00",
+      "finished_utc": "2026-12-09T12:43:44.372718+00:00",
+      "exit": 0,
+      "log": "private-contract.log",
+      "sha256": "ea337ddaf72f02a948dc27814dafb3e8a5e0a7ccabbc9eae3fded3ea0aabfff1",
+      "test_results": [
+        "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 0.00s"
+      ]
+    }
+  ]
+}
