@@ -1,0 +1,9 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.02s
+     Running tests/tests.rs (target/debug/deps/tests-e7084e7db06f9f28)
+
+thread 'note::test_note::note_tests::core_sound_contract_written_note_midi_range_is_checked' (375140971) panicked at crates/mt/tests/note/test_note.rs:51:9:
+assertion `left == right` failed
+  left: Ok(11)
+ right: Err(MidiPitchOutOfRange { absolute_semitones: -1 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+error: test failed, to rerun pass `-p music-comp-mt --test tests`
