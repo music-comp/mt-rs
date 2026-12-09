@@ -137,6 +137,35 @@ $ ./bin/mt chord list
 
 The `quintal` and `quartal` modules implement the voice-leading geometry from *"Quintal Harmony as a Fiber Bundle"*. Both use the same pitch-class-set base space. Quintal and quartal stacks are ordered traversals with positive upward modular steps; the quartal dual reverses the selected traversal and complements its steps. `VoicedChord` and `QuartalVoicedChord` instead expose physical gaps between ascending MIDI voices:
 
+The OTH root factories `quintal_root` and `quartal_root` take signed scientific
+octaves for the selected bottom pitch class: MIDI is `12 * (octave + 1) + pc`.
+Thus C4 is MIDI 60 and octave −1 covers MIDI 0–11. Quartal root position is
+derived by reversing and complementing the selected quintal stack. The raw
+`from_stacked_fourths_voiced` constructor still takes an absolute MIDI root;
+for example, root 57 remains MIDI `[57, 62, 67, 72]`. When migrating an old
+MIDI-block argument `b`, use scientific octave `b − 1` (convert to a wider
+signed integer before subtracting if `b` is a variable).
+
+```rust
+use music_comp_mt::quartal::{from_stacked_fourths_voiced, quartal_root};
+use music_comp_mt::quintal::{quintal_root, PcChord};
+
+let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+assert_eq!(quintal_root(&cgda, 4).unwrap().pitches(), [60, 67, 74, 81]);
+assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);
+assert_eq!(quintal_root(&cgda, -1).unwrap().pitches(), [0, 7, 14, 21]);
+
+// C–F–Bb–Eb is a different set with a C-rooted selected quartal stack.
+let c_f_bb_eb = PcChord::new([0, 3, 5, 10]).unwrap();
+assert_eq!(quartal_root(&c_f_bb_eb, 4).unwrap().pitches(), [60, 65, 70, 75]);
+
+// This constructor's root is absolute MIDI and remains unchanged.
+assert_eq!(
+    from_stacked_fourths_voiced(57, &[5, 5, 5]).unwrap().pitches(),
+    [57, 62, 67, 72]
+);
+```
+
 - **228-chord base space B** — all four-note pitch-class sets admitting an ordered stack with upward modular steps in {d5, P5, A5} (quintal) / {d4, P4, A4} (quartal), with full adjacency graph (600 edges, degree distribution {4:90, 5:48, 6:60, 8:30})
 - **14 T/I orbits** — classification under the 24-element T/I group, with dual labeling (quintal Q777 = quartal Q555, etc.) and structural analogies to major/minor/augmented/diminished
 - **Metric space** — BFS shortest-path distance (diameter 8), eccentricity (range 7-8), 54-chord center, geodesic enumeration (up to 298 shortest paths), passing chords, single-source geodesic-distribution profiles (`geodesic_distribution`, `distances_and_geodesic_counts`)

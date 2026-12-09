@@ -79,10 +79,10 @@ fn place_first_chord(
     let orbit_chords = chords_in_orbit(orbit, space);
 
     // Find all PcChords in the orbit whose quintal root starts at root_pc
-    // (i.e., quintal_root(pc, n).pitches[0] % 12 == root_pc)
+    // (i.e., quintal_root(pc, octave).pitches[0] % 12 == root_pc)
     let mut matching_chords: Vec<&PcChord> = Vec::new();
     for pc_chord in &orbit_chords {
-        let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
         if root.pitches()[0] % 12 == root_pc {
             matching_chords.push(pc_chord);
         }
@@ -92,7 +92,7 @@ fn place_first_chord(
     // translated to the exact requested register.
     matching_chords.sort_by_key(|pc| pc.pcs());
     for pc_chord in &matching_chords {
-        let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
         if let Some(shifted) = translate_bottom(&root, root_pitch) {
             return Ok(shifted);
         }
@@ -128,7 +128,7 @@ fn place_first_chord(
     }
     let mut has_matching_inversion = false;
     for pc_chord in has_pc {
-        let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
         let cycle = inversion_cycle(&root).map_err(|e| e.to_string())?;
         if let Some(candidate) = cycle.iter().find(|inv| inv.pitches()[0] % 12 == root_pc) {
             has_matching_inversion = true;
@@ -159,19 +159,18 @@ fn pick_next_chord(
     space: &BaseSpace,
 ) -> Result<VoicedChord, String> {
     let orbit_chords = chords_in_orbit(orbit, space);
-    let low_octave = (prev.pitches()[0] / 12).saturating_sub(1);
-    let high_octave = (prev.pitches()[3] / 12) + 1;
+    let low_octave = (i16::from(prev.pitches()[0]) / 12 - 2).max(-1);
+    let high_octave = i16::from(prev.pitches()[3]) / 12;
 
     let mut best: Option<(u32, VoicedChord, [u8; 4])> = None;
 
     for pc_chord in &orbit_chords {
         for base_octave in low_octave..=high_octave {
-            let reference = match quintal_root(pc_chord, 4) {
+            let reference = match quintal_root(pc_chord, 3) {
                 Ok(r) => r,
                 Err(_) => continue,
             };
-            let target_bottom =
-                12u16 * u16::from(base_octave) + u16::from(reference.pitches()[0] % 12);
+            let target_bottom = 12 * (base_octave + 1) + i16::from(reference.pitches()[0] % 12);
             let Ok(target_bottom) = u8::try_from(target_bottom) else {
                 continue;
             };
@@ -411,4 +410,46 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scientific_octave_contract_places_c4_and_c_minus_one_and_rejects_g9() {
+        let space = BaseSpace::new();
+        assert_eq!(
+            place_first_chord(Orbit::Q777, 60, &space)
+                .unwrap()
+                .pitches(),
+            [60, 67, 74, 81]
+        );
+        assert_eq!(
+            place_first_chord(Orbit::Q777, 48, &space)
+                .unwrap()
+                .pitches(),
+            [48, 55, 62, 69]
+        );
+        assert_eq!(
+            place_first_chord(Orbit::Q777, 0, &space).unwrap().pitches(),
+            [0, 7, 14, 21]
+        );
+        assert!(place_first_chord(Orbit::Q777, 127, &space).is_err());
+    }
+
+    #[test]
+    fn scientific_octave_contract_dynamic_search_includes_lowest_octave() {
+        let space = BaseSpace::new();
+        let previous = VoicedChord::new([0, 7, 14, 21]).unwrap();
+        let selected = pick_next_chord(&previous, Orbit::Q777, &space).unwrap();
+        assert_eq!(selected.pitches(), [0, 7, 14, 21]);
+        assert_eq!(min_voiced_chord_l1(&previous, &selected), 0);
+
+        let high_previous = VoicedChord::new([106, 113, 120, 127]).unwrap();
+        assert_eq!(high_previous.to_pc_chord().unwrap().pcs(), [0, 5, 7, 10]);
+        let high_selected = pick_next_chord(&high_previous, Orbit::Q777, &space).unwrap();
+        assert_eq!(high_selected.pitches(), [106, 113, 120, 127]);
+        assert_eq!(min_voiced_chord_l1(&high_previous, &high_selected), 0);
+    }
 }

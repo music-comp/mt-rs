@@ -138,15 +138,16 @@ pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
 ///
 /// The returned physical MIDI voices ascend from the selected quintal stack's
 /// final PC in the reversed, complementary modular steps. `base_octave` is a
-/// MIDI block index multiplied by 12, not a scientific note-octave label
-/// (where C4 is MIDI 60).
+/// signed scientific octave: the bottom voice is `12 * (base_octave + 1)` plus
+/// its selected pitch class. Thus octave `4` places C at MIDI 60, and octave
+/// `-1` covers MIDI pitches 0 through 11.
 ///
 /// # Errors
 ///
 /// Returns [`QuartalError::NoLegalStacking`] if the PcChord has no legal
 /// quintal stacking (from which the quartal stacking is derived), or
 /// [`QuartalError::MidiPitchOutOfRange`] for the first computed voice outside
-/// MIDI 0..=127. The selected stack and base MIDI block are preserved.
+/// MIDI 0..=127. The selected stack and scientific octave are preserved.
 ///
 /// # Examples
 ///
@@ -155,11 +156,12 @@ pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
 ///
 /// let chord = PcChord::new([0, 2, 7, 9]).unwrap();
 /// let voiced = quartal_root(&chord, 4).unwrap();
-/// assert_eq!(voiced.pitches(), [57, 62, 67, 72]);
+/// assert_eq!(voiced.pitches(), [69, 74, 79, 84]);
+/// assert_eq!(quartal_root(&chord, -1).unwrap().pitches(), [9, 14, 19, 24]);
 /// ```
 pub fn quartal_root(
     pc_chord: &PcChord,
-    base_octave: u8,
+    base_octave: i8,
 ) -> Result<QuartalVoicedChord, QuartalError> {
     let stack = pc_chord
         .quartal_stack_from_quintal()
@@ -168,7 +170,7 @@ pub fn quartal_root(
     let quartal_bottom_pc = stack.pitch_classes_in_stack_order()[0];
     let [qi1, qi2, qi3] = stack.intervals_upward_mod12();
 
-    let root_midi = 12i16 * i16::from(base_octave) + i16::from(quartal_bottom_pc);
+    let root_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(quartal_bottom_pc);
     let pitches = [
         root_midi,
         root_midi + i16::from(qi1),

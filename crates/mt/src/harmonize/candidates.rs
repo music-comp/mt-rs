@@ -17,13 +17,13 @@ pub(crate) fn candidates_for_top(
     space: &BaseSpace,
     position: usize,
 ) -> Result<Vec<VoicedChord>, HarmonizeError> {
-    // Build roots at octave 4 so the full inversion cycle stays in valid MIDI
-    // range. For a safe root r, T1^4(r) is cumulatively r + [12; 4]; this is
+    // Build roots at scientific octave 3 so the full inversion cycle stays
+    // in valid MIDI range. For a safe root r, T1^4(r) is cumulatively r + [12; 4]; this is
     // distinct from the nonuniform U3 -> U4 transition. The first three steps
     // have aggregate L1 movement 36, not a 36-semitone shift of each voice.
-    // Octave 4 (bottom >= 48) gives headroom in both directions. The
+    // The C3 bottom (MIDI 48) gives headroom in both directions. The
     // shift_to_top call afterward moves each candidate to the actual target.
-    const BASE_OCTAVE: u8 = 4;
+    const BASE_OCTAVE: i8 = 3;
 
     let target_pc = target_top_midi % 12;
     let mut candidates = Vec::new();

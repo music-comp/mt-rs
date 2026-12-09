@@ -41,9 +41,9 @@ fn orbit_and_inversion(chord: &VoicedChord) -> (String, String) {
     let chord_pcs: [u8; 4] = chord.pitches().map(|p| p % 12);
 
     // Check quintal cycle
-    let q_root = quintal_root(&pc_chord, 4).expect("legal chord");
+    let q_root = quintal_root(&pc_chord, 3).expect("legal chord");
     let q_cycle =
-        inversion_cycle(&q_root).expect("closed reference-block chord has a safe full cycle");
+        inversion_cycle(&q_root).expect("scientific octave 3 chord has a safe full cycle");
     if let Some(idx) = q_cycle
         .iter()
         .position(|vc| vc.pitches().map(|p| p % 12) == chord_pcs)
@@ -52,9 +52,9 @@ fn orbit_and_inversion(chord: &VoicedChord) -> (String, String) {
     }
 
     // Check quartal cycle
-    let qv_root = quartal_root(&pc_chord, 4).expect("legal chord");
+    let qv_root = quartal_root(&pc_chord, 3).expect("legal chord");
     let qv_cycle = quartal_inversion_cycle(&qv_root)
-        .expect("closed reference-block chord has a safe full quartal cycle");
+        .expect("scientific octave 3 chord has a safe full quartal cycle");
     if let Some(idx) = qv_cycle
         .iter()
         .position(|vc| vc.as_voiced().pitches().map(|p| p % 12) == chord_pcs)
@@ -428,4 +428,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scientific_octave_contract_keeps_both_stack_labels_on_midi_seed() {
+        let quintal = VoicedChord::new([60, 67, 74, 81]).unwrap();
+        assert_eq!(
+            orbit_and_inversion(&quintal),
+            ("Q(7,7,7) [major]".into(), "quintal inv 0".into())
+        );
+
+        let quartal = VoicedChord::new([69, 74, 79, 84]).unwrap();
+        assert_eq!(
+            orbit_and_inversion(&quartal),
+            ("Q(7,7,7) [major]".into(), "quartal inv 0".into())
+        );
+    }
 }

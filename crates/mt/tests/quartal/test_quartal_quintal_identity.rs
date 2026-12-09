@@ -67,8 +67,8 @@ fn test_fiber_cycles_match_under_uniform_octave_shift() {
 #[test]
 fn selected_root_cycles_are_distinct_finite_representatives() {
     let set = PcChord::new([0, 2, 7, 9]).unwrap();
-    let q5_root = quintal::quintal_root(&set, 4).unwrap();
-    let q4_root = quartal::quartal_root(&set, 4).unwrap();
+    let q5_root = quintal::quintal_root(&set, 3).unwrap();
+    let q4_root = quartal::quartal_root(&set, 3).unwrap();
     let q5: std::collections::BTreeSet<_> = inversion_cycle(&q5_root)
         .unwrap()
         .map(|chord| chord.pitches())

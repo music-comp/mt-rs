@@ -60,6 +60,15 @@ Each theory type has a `from_regex()` constructor that recognizes the library's 
 - **No default features**: Core library has zero dependencies beyond strum, regex, and clap
 - **`midi`**: Gates `Note::midi_pitch()` for MIDI pitch number conversion (no external deps)
 
+### OTH Factory Octaves
+
+`quintal_root` and `quartal_root` take signed scientific octave labels for the
+selected bottom pitch class: C4 is MIDI 60, and octave −1 spans MIDI 0–11.
+Quartal root position is derived from the selected quintal stack. Raw-MIDI
+constructors such as `from_stacked_fourths_voiced` continue to take an absolute
+MIDI pitch; migrating an old MIDI-block argument `b` to a root factory uses
+scientific octave `b − 1`.
+
 ### Test Organization
 
 Integration tests live in `crates/mt/tests/` organized by module (`tests/chord/`, `tests/scale/`, `tests/note/`, `tests/interval/`, `tests/quintal/`, `tests/quartal/`). The entry point is `tests/tests.rs` which declares submodules.

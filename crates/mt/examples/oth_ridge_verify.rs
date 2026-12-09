@@ -39,17 +39,20 @@ fn check(label: &str, ok: bool) {
 /// as the bottom note and checking that the inherited stacking lies in
 /// {6, 7, 8}. Mirrors the private `pc_chord_to_voiced` helper in
 /// `verification.rs` but exposed locally so we can reason about it.
-fn pc_to_voicing(chord: &PcChord, base_octave: u8) -> Option<VoicedChord> {
+fn pc_to_voicing(chord: &PcChord, base_octave: i8) -> Option<VoicedChord> {
     let is = chord.interval_structure()?;
     for &start_pc in &chord.pcs() {
-        let base = base_octave * 12 + start_pc;
+        let base = 12 * (i16::from(base_octave) + 1) + i16::from(start_pc);
         let pitches = [
             base,
-            base + is.0,
-            base + is.0 + is.1,
-            base + is.0 + is.1 + is.2,
+            base + i16::from(is.0),
+            base + i16::from(is.0) + i16::from(is.1),
+            base + i16::from(is.0) + i16::from(is.1) + i16::from(is.2),
         ];
-        if let Ok(vc) = VoicedChord::new(pitches) {
+        if pitches.iter().any(|pitch| !(0..=127).contains(pitch)) {
+            continue;
+        }
+        if let Ok(vc) = VoicedChord::new(pitches.map(|pitch| pitch as u8)) {
             if let Ok(pc) = vc.to_pc_chord() {
                 if pc == *chord {
                     return Some(vc);
@@ -194,9 +197,9 @@ fn main() {
     let mut inv_in_base: BTreeMap<Orbit, usize> = BTreeMap::new();
     for o in Orbit::all() {
         let rep_pc = orbit_chords[o][0];
-        let voicing = pc_to_voicing(&rep_pc, 4).expect("orbit reps voice cleanly at C4");
+        let voicing = pc_to_voicing(&rep_pc, 3).expect("orbit reps voice cleanly from C3");
         let cycle = inversion_cycle(&voicing)
-            .expect("fixed reference block 4 is within the proven full-cycle MIDI bounds");
+            .expect("scientific octave 3 is within the proven full-cycle MIDI bounds");
         let count = cycle
             .iter()
             .filter(|v| v.interval_structure().is_legal())
@@ -468,7 +471,7 @@ fn main() {
     // 8. Pcset-vs-voicing distinction at the [6,8] level.
     // ------------------------------------------------------------------
     header("Layer 8 — pcset adjacency vs single-voice register-stable voicing motion");
-    // For each ridge chord, build a [6,8] voicing at C4. Then for each
+    // For each ridge chord, build a [6,8] voicing from the retained C3 anchor. Then for each
     // pcset-neighbor (single-voice perturbation in B), determine whether
     // *some* [6,8] voicing of the neighbor is reachable from the source
     // voicing by changing exactly one voice (i.e., 3 of the 4 voicing
@@ -478,17 +481,17 @@ fn main() {
     let mut requires_rotation = 0usize;
     let mut sample_witnesses: Vec<(PcChord, PcChord, [u8; 4], [u8; 4])> = Vec::new();
     for &src in &ridge_set {
-        let src_v = pc_to_voicing(&src, 4).unwrap();
+        let src_v = pc_to_voicing(&src, 3).unwrap();
         for &nidx in space.neighbors(&src).unwrap() {
             total_pcset_edges += 1;
             let dst = space.chords()[nidx];
             // Try every legal stacking of dst at every base octave that is
             // close enough; for our purpose, accept "single-voice motion"
-            // if ANY [6,8] voicing of dst at base-octave 3, 4, or 5 differs
+            // if ANY [6,8] voicing of dst at scientific octave 2, 3, or 4 differs
             // from src_v in exactly one of the four pitch positions
             // (treating the four positions as bottom..top order).
             let mut found_single_voice = false;
-            'outer: for octave in 3..=5u8 {
+            'outer: for octave in 2..=4i8 {
                 if let Some(dst_v) = pc_to_voicing(&dst, octave) {
                     let diff = src_v
                         .pitches()
@@ -517,14 +520,17 @@ fn main() {
                             continue;
                         }
                         for &start_pc in &dst.pcs() {
-                            let base = octave * 12 + start_pc;
+                            let base = 12 * (i16::from(octave) + 1) + i16::from(start_pc);
                             let pitches = [
                                 base,
-                                base + rot.0,
-                                base + rot.0 + rot.1,
-                                base + rot.0 + rot.1 + rot.2,
+                                base + i16::from(rot.0),
+                                base + i16::from(rot.0) + i16::from(rot.1),
+                                base + i16::from(rot.0) + i16::from(rot.1) + i16::from(rot.2),
                             ];
-                            if let Ok(vc) = VoicedChord::new(pitches) {
+                            if pitches.iter().any(|pitch| !(0..=127).contains(pitch)) {
+                                continue;
+                            }
+                            if let Ok(vc) = VoicedChord::new(pitches.map(|pitch| pitch as u8)) {
                                 if let Ok(pc) = vc.to_pc_chord() {
                                     if pc == dst {
                                         let diff = src_v
@@ -577,4 +583,19 @@ fn main() {
     }
 
     println!("\nDone.");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scientific_octave_contract_manual_voicing_bounds_and_seed() {
+        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+        assert_eq!(pc_to_voicing(&cgda, 3).unwrap().pitches(), [48, 55, 62, 69]);
+        assert_eq!(pc_to_voicing(&cgda, 4).unwrap().pitches(), [60, 67, 74, 81]);
+        assert_eq!(pc_to_voicing(&cgda, -1).unwrap().pitches(), [0, 7, 14, 21]);
+        assert!(pc_to_voicing(&cgda, i8::MIN).is_none());
+        assert!(pc_to_voicing(&cgda, i8::MAX).is_none());
+    }
 }

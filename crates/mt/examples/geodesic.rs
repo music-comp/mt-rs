@@ -75,7 +75,7 @@ fn resolve_endpoint(
                 continue;
             }
             has_matching_pc = true;
-            let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+            let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
             let cycle = inversion_cycle(&root).map_err(|e| e.to_string())?;
             for inv in cycle {
                 if inv.pitches()[0] % 12 == target_pc {
@@ -113,10 +113,11 @@ fn resolve_endpoint(
             names.join(", ")
         ))
     } else {
-        // Root position only; search safely at block 4 and translate exactly.
+        // Root position only; search at scientific octave 3 / MIDI 48 and
+        // translate exactly to the requested absolute MIDI pitch.
         let mut has_matching_root = false;
         for pc_chord in &orbit_chords {
-            let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+            let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
             if root.pitches()[0] % 12 == target_pc {
                 has_matching_root = true;
                 if let Some(shifted) = translate_bottom(&root, pitch) {
@@ -136,7 +137,7 @@ fn resolve_endpoint(
         let valid_pcs: std::collections::BTreeSet<u8> = orbit_chords
             .iter()
             .filter_map(|pc| {
-                let root = quintal_root(pc, 4).ok()?;
+                let root = quintal_root(pc, 3).ok()?;
                 Some(root.pitches()[0] % 12)
             })
             .collect();
@@ -171,13 +172,13 @@ fn render_geodesic(
     let last_idx = path.len() - 1;
     for pc_chord in &path[1..last_idx] {
         let prev = voicings.last().unwrap();
-        let low_octave = (prev.pitches()[0] / 12).saturating_sub(1);
-        let high_octave = (prev.pitches()[3] / 12) + 1;
+        let low_octave = (i16::from(prev.pitches()[0]) / 12 - 2).max(-1);
+        let high_octave = i16::from(prev.pitches()[3]) / 12;
 
         let mut best: Option<(u32, VoicedChord)> = None;
 
         for base_octave in low_octave..=high_octave {
-            let root = match quintal_root(pc_chord, 4) {
+            let root = match quintal_root(pc_chord, 3) {
                 Ok(r) => r,
                 Err(_) => continue,
             };
@@ -191,7 +192,7 @@ fn render_geodesic(
                 vec![root]
             };
 
-            let shift = 12i16 * (i16::from(base_octave) - 4);
+            let shift = 12i16 * (base_octave - 3);
             for candidate in candidates.into_iter().filter_map(|candidate| {
                 let wide = candidate.pitches().map(|pitch| i16::from(pitch) + shift);
                 if wide.iter().any(|pitch| !(0..=127).contains(pitch)) {
@@ -476,4 +477,70 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     }
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn scientific_octave_contract_endpoint_uses_absolute_c3_and_lowest_c() {
+        let space = BaseSpace::new();
+        let (set, c3) = resolve_endpoint(Orbit::Q777, 48, false, &space).unwrap();
+        assert_eq!(c3.pitches(), [48, 55, 62, 69]);
+        assert_eq!(classify_orbit(&set), Some(Orbit::Q777));
+
+        let (_, low_c) = resolve_endpoint(Orbit::Q777, 0, false, &space).unwrap();
+        assert_eq!(low_c.pitches(), [0, 7, 14, 21]);
+
+        for allow_inversions in [false, true] {
+            let (c4_set, c4) = resolve_endpoint(Orbit::Q777, 60, allow_inversions, &space).unwrap();
+            assert_eq!(c4.pitches()[0], 60);
+            assert_eq!(c4.to_pc_chord().unwrap(), c4_set);
+            assert_eq!(classify_orbit(&c4_set), Some(Orbit::Q777));
+            if !allow_inversions {
+                assert_eq!(c4.pitches(), [60, 67, 74, 81]);
+            }
+
+            let (low_set, low) =
+                resolve_endpoint(Orbit::Q777, 0, allow_inversions, &space).unwrap();
+            assert_eq!(low.pitches()[0], 0);
+            assert_eq!(low.to_pc_chord().unwrap(), low_set);
+            assert_eq!(classify_orbit(&low_set), Some(Orbit::Q777));
+
+            assert!(resolve_endpoint(Orbit::Q777, 127, allow_inversions, &space).is_err());
+        }
+    }
+
+    #[test]
+    fn scientific_octave_contract_render_search_preserves_each_path_set() {
+        let space = BaseSpace::new();
+        let (start, start_vc) = resolve_endpoint(Orbit::Q777, 0, false, &space).unwrap();
+        let (end, end_vc) = resolve_endpoint(Orbit::Q686, 0, false, &space).unwrap();
+        let path = geodesics(&space, &start, &end).remove(0);
+        let (voicings, _) = render_geodesic(&path, &start_vc, &end_vc, false).unwrap();
+        assert_eq!(voicings.len(), path.len());
+        for (voicing, expected_set) in voicings.iter().zip(path) {
+            assert_eq!(voicing.to_pc_chord().unwrap(), expected_set);
+        }
+
+        let fixed_path = [
+            PcChord::new([0, 2, 7, 9]).unwrap(),
+            PcChord::new([0, 2, 6, 9]).unwrap(),
+            PcChord::new([0, 2, 6, 8]).unwrap(),
+        ];
+        let fixed_start = VoicedChord::new([0, 7, 14, 21]).unwrap();
+        let fixed_end = VoicedChord::new([0, 6, 14, 20]).unwrap();
+        let (fixed_voicings, total_movement) =
+            render_geodesic(&fixed_path, &fixed_start, &fixed_end, false).unwrap();
+        assert_eq!(fixed_voicings.len(), 3);
+        assert_eq!(
+            fixed_voicings
+                .iter()
+                .map(VoicedChord::pitches)
+                .collect::<Vec<_>>(),
+            vec![[0, 7, 14, 21], [0, 6, 14, 21], [0, 6, 14, 20]]
+        );
+        assert_eq!(total_movement, 2);
+    }
 }

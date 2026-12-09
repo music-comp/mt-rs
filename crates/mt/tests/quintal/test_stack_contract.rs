@@ -1,9 +1,10 @@
 use theory::quartal::{
-    from_stacked_fourths, from_stacked_fourths_voiced, t_quartal, QuartalError, QuartalVoicedChord,
+    from_stacked_fourths, from_stacked_fourths_voiced, quartal_root, t_quartal, QuartalError,
+    QuartalVoicedChord,
 };
 use theory::quintal::{
-    enumerate_all, inversion_cycle, quintal_root, t1, t_minus1, PcChord, PcStack, QuintalError,
-    StackError, StackKind, VoicedChord,
+    enumerate_all, inversion_cycle, quintal_root, t1, t_minus1, BaseSpace, PcChord, PcStack,
+    QuintalError, StackError, StackKind, VoicedChord,
 };
 
 extern crate music_comp_mt as theory;
@@ -35,6 +36,109 @@ fn oracle_stack(mut pcs: [u8; 4], kind: StackKind) -> Option<[u8; 4]> {
     }
     walks.sort_unstable();
     walks.into_iter().next()
+}
+
+fn expected_physical(octave: i8, walk: [u8; 4]) -> [i32; 4] {
+    let mut pitches = [0; 4];
+    pitches[0] = 12 * (i32::from(octave) + 1) + i32::from(walk[0]);
+    for index in 1..4 {
+        let step = (i32::from(walk[index]) - i32::from(walk[index - 1])).rem_euclid(12);
+        pitches[index] = pitches[index - 1] + step;
+    }
+    pitches
+}
+
+fn expected_historical_block_four(walk: [u8; 4]) -> [i32; 4] {
+    let mut pitches = [0; 4];
+    pitches[0] = 48 + i32::from(walk[0]);
+    for index in 1..4 {
+        let step = (i32::from(walk[index]) - i32::from(walk[index - 1])).rem_euclid(12);
+        pitches[index] = pitches[index - 1] + step;
+    }
+    pitches
+}
+
+fn assert_quintal_domain_result(chord: &PcChord, octave: i8, expected: [i32; 4]) {
+    let first_invalid = expected.iter().position(|pitch| !(0..=127).contains(pitch));
+    match theory::quintal::quintal_root(chord, octave) {
+        Ok(actual) => {
+            assert_eq!(first_invalid, None, "expected {expected:?}");
+            assert_eq!(actual.pitches().map(i32::from), expected);
+        }
+        Err(QuintalError::MidiPitchOutOfRange { voice, pitch }) => {
+            let index = first_invalid.expect("only range failures are expected");
+            assert_eq!(voice, index, "expected {expected:?}");
+            assert_eq!(i32::from(pitch), expected[index], "expected {expected:?}");
+        }
+        Err(error) => panic!("unexpected quintal error at {octave}: {error:?}"),
+    }
+}
+
+fn assert_quartal_domain_result(chord: &PcChord, octave: i8, expected: [i32; 4]) {
+    let first_invalid = expected.iter().position(|pitch| !(0..=127).contains(pitch));
+    match quartal_root(chord, octave) {
+        Ok(actual) => {
+            assert_eq!(first_invalid, None, "expected {expected:?}");
+            assert_eq!(actual.pitches().map(i32::from), expected);
+        }
+        Err(QuartalError::MidiPitchOutOfRange { voice, pitch }) => {
+            let index = first_invalid.expect("only range failures are expected");
+            assert_eq!(voice, index, "expected {expected:?}");
+            assert_eq!(i32::from(pitch), expected[index], "expected {expected:?}");
+        }
+        Err(error) => panic!("unexpected quartal error at {octave}: {error:?}"),
+    }
+}
+
+#[test]
+fn scientific_octave_contract_matches_independent_domain_oracle() {
+    let space = BaseSpace::new();
+    assert_eq!(space.chords().len(), 228);
+    let mut observations = 0;
+    for chord in space.chords() {
+        let selected = oracle_stack(chord.pcs(), StackKind::Quintal)
+            .expect("every BaseSpace chord has a legal quintal stack");
+        let derived_quartal = [selected[3], selected[2], selected[1], selected[0]];
+        assert_eq!(
+            expected_physical(3, selected),
+            expected_historical_block_four(selected),
+            "scientific octave 3 preserves the historical block-4 quintal tuple"
+        );
+        assert_eq!(
+            expected_physical(3, derived_quartal),
+            expected_historical_block_four(derived_quartal),
+            "scientific octave 3 preserves the historical block-4 quartal tuple"
+        );
+        for octave in -1..=9 {
+            assert_quintal_domain_result(chord, octave, expected_physical(octave, selected));
+            assert_quartal_domain_result(chord, octave, expected_physical(octave, derived_quartal));
+            observations += 2;
+        }
+    }
+    assert_eq!(observations, 5_016);
+}
+
+#[test]
+fn scientific_octave_contract_cgda_signed_i8_sweep_and_first_invalid_order() {
+    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+    for octave in i8::MIN..=i8::MAX {
+        let q5 = expected_physical(octave, [0, 7, 2, 9]);
+        let q4 = expected_physical(octave, [9, 2, 7, 0]);
+        assert_quintal_domain_result(&cgda, octave, q5);
+        assert_quartal_domain_result(&cgda, octave, q4);
+    }
+
+    let illegal = PcChord::new([0, 1, 2, 3]).unwrap();
+    for octave in [i8::MIN, i8::MAX] {
+        assert_eq!(
+            theory::quintal::quintal_root(&illegal, octave),
+            Err(QuintalError::NoLegalStacking)
+        );
+        assert_eq!(
+            quartal_root(&illegal, octave),
+            Err(QuartalError::NoLegalStacking)
+        );
+    }
 }
 
 #[test]
@@ -360,7 +464,7 @@ fn modular_transforms_normalize_every_u8_input() {
 fn root_factories_report_exact_high_register_errors() {
     let chord = PcChord::new([0, 2, 7, 9]).unwrap();
     assert_eq!(
-        quintal_root(&chord, 22),
+        quintal_root(&chord, 21),
         Err(QuintalError::MidiPitchOutOfRange {
             voice: 0,
             pitch: 264,
@@ -379,6 +483,37 @@ fn root_factories_report_exact_high_register_errors() {
             voice: 2,
             pitch: 130,
         })
+    );
+}
+
+#[test]
+fn scientific_octave_contract_raw_midi_constructor_stays_absolute() {
+    for root in 0u8..=127 {
+        let expected = [
+            i16::from(root),
+            i16::from(root) + 5,
+            i16::from(root) + 10,
+            i16::from(root) + 15,
+        ];
+        let first_invalid = expected.iter().position(|pitch| !(0..=127).contains(pitch));
+        match from_stacked_fourths_voiced(root, &[5, 5, 5]) {
+            Ok(actual) => {
+                assert_eq!(first_invalid, None);
+                assert_eq!(actual.pitches().map(i16::from), expected);
+            }
+            Err(QuartalError::MidiPitchOutOfRange { voice, pitch }) => {
+                let index = first_invalid.expect("only range failures are expected");
+                assert_eq!(voice, index);
+                assert_eq!(pitch, expected[index]);
+            }
+            Err(error) => panic!("unexpected absolute-MIDI error: {error:?}"),
+        }
+    }
+    assert_eq!(
+        from_stacked_fourths_voiced(57, &[5, 5, 5])
+            .unwrap()
+            .pitches(),
+        [57, 62, 67, 72]
     );
 }
 

@@ -162,14 +162,14 @@ mod tests {
     fn test_trajectory_ascent() {
         // Degrees: 4, 5, 6, 8
         // Q867=4, Q776=5, Q877=6, Q777=8
-        // Need chords from each orbit. Use quintal_root at octave 4.
+        // Need chords from each orbit. Use quintal_root at scientific octave 3.
         use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
         let space = BaseSpace::new();
 
         let find_chord_in_orbit = |target_orbit: Orbit| -> [u8; 4] {
             for pc in space.chords() {
                 if classify_orbit(pc) == Some(target_orbit) {
-                    let vc = quintal_root(pc, 4).unwrap();
+                    let vc = quintal_root(pc, 3).unwrap();
                     return vc.pitches();
                 }
             }
@@ -193,7 +193,7 @@ mod tests {
         let find_chord_in_orbit = |target_orbit: Orbit| -> [u8; 4] {
             for pc in space.chords() {
                 if classify_orbit(pc) == Some(target_orbit) {
-                    return quintal_root(pc, 4).unwrap().pitches();
+                    return quintal_root(pc, 3).unwrap().pitches();
                 }
             }
             panic!("no chord found in orbit {:?}", target_orbit);
@@ -216,7 +216,7 @@ mod tests {
         let mut degree_6_chords: Vec<[u8; 4]> = Vec::new();
         for pc in space.chords() {
             if classify_orbit(pc) == Some(Orbit::Q877) {
-                degree_6_chords.push(quintal_root(pc, 4).unwrap().pitches());
+                degree_6_chords.push(quintal_root(pc, 3).unwrap().pitches());
                 if degree_6_chords.len() == 3 {
                     break;
                 }
@@ -235,7 +235,7 @@ mod tests {
         let find_chord_in_orbit = |target_orbit: Orbit| -> [u8; 4] {
             for pc in space.chords() {
                 if classify_orbit(pc) == Some(target_orbit) {
-                    return quintal_root(pc, 4).unwrap().pitches();
+                    return quintal_root(pc, 3).unwrap().pitches();
                 }
             }
             panic!("no chord found in orbit {:?}", target_orbit);
@@ -258,7 +258,7 @@ mod tests {
         let find_chord_in_orbit = |target_orbit: Orbit| -> [u8; 4] {
             for pc in space.chords() {
                 if classify_orbit(pc) == Some(target_orbit) {
-                    return quintal_root(pc, 4).unwrap().pitches();
+                    return quintal_root(pc, 3).unwrap().pitches();
                 }
             }
             panic!("no chord found in orbit {:?}", target_orbit);
@@ -287,7 +287,7 @@ mod tests {
         let find_chord_in_orbit = |target_orbit: Orbit| -> [u8; 4] {
             for pc in space.chords() {
                 if classify_orbit(pc) == Some(target_orbit) {
-                    return quintal_root(pc, 4).unwrap().pitches();
+                    return quintal_root(pc, 3).unwrap().pitches();
                 }
             }
             panic!("no chord found in orbit {:?}", target_orbit);

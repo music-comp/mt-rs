@@ -140,8 +140,8 @@ pub struct HarmonizeOptions {
     /// Semitone offset from each melody pitch to that chord's top voice.
     /// Negative pulls the harmony below the melody. Default: -12 (one octave).
     pub top_voice_offset: i8,
-    /// Used only with [`MelodyInput::PitchClasses`]: the octave to place the
-    /// implied melody in before applying `top_voice_offset`. Default: 5.
+    /// Used only with [`MelodyInput::PitchClasses`]: the scientific octave to
+    /// place the implied melody in before applying `top_voice_offset`. Default: 5.
     pub melody_octave: i8,
     /// Voicing perspective(s) to draw from. Default: [`DualityScope::Both`].
     pub duality: DualityScope,
