@@ -1,0 +1,29 @@
+{
+  "reviewer": "root",
+  "observed_utc": "2026-12-09T05:19:14.967506+00:00",
+  "claim": "Readback of historical geometry output only; no fresh candidate runtime/all-pairs reproduction",
+  "log": "project07-rust-audit-and-release/arc01-diagnosis/slice01-oth-representation/artifacts/cdc-public-probe/geometry-release.log",
+  "log_sha256": "855522e81520ced9b03f36fe9db569b1c130bcffdb1f4f106bdca6fa1b540f0c",
+  "records": 1,
+  "vertices": 228,
+  "distance_cells": 51984,
+  "count_cells": 51984,
+  "distance_diagonal": [
+    0
+  ],
+  "count_diagonal": [
+    1
+  ],
+  "diameter": 8,
+  "maximum_geodesic_count": 1136,
+  "original_oracle_summary": {
+    "vertices": 228,
+    "edges": 600,
+    "ordered_pairs_verified": 51984,
+    "distance_and_path_count_mismatches": 0,
+    "diameter": 8,
+    "maximum_geodesic_count": 1136,
+    "method": "independent legal-set/adjacency enumeration, complete BFS distances then predecessor-layer counts; library distance/count APIs cross-compared in Rust consumer"
+  },
+  "diagnostic_failure": "Initial reader incorrectly assumed object and printed list while attempting keys; raised AttributeError. Corrected reader asserts array and projects summaries only. No source or historical artifact changed."
+}

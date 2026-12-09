@@ -1,0 +1,1579 @@
+diff --git a/README.md b/README.md
+index 32b7a0c..0bc2499 100644
+--- a/README.md
++++ b/README.md
+@@ -362,6 +362,8 @@ use music_comp_mt::quintal::{
+     Orbit, StepVocabularyCluster,
+ };
+ 
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++
+ // Step sequence: chromatic intervals between sorted PCs of orbit representative
+ let summit_steps = orbit_step_sequence(&Orbit::Q777);
+ assert_eq!(summit_steps, [2, 5, 2, 3]);  // from {C, D, G, A}
+@@ -384,7 +386,7 @@ let total: usize = all_modes().iter().map(|om| om.modes().len()).sum();
+ assert_eq!(total, 52);
+ 
+ // Parent-scale analysis: which traditional scales contain the orbit's PC set?
+-let scales = parent_scales(&[0, 2, 7, 9]);  // Summit PCs
++let scales = parent_scales(&[0, 2, 7, 9])?;  // Summit PCs; malformed sets return ParentScaleError
+ let pentatonic = scales.iter().find(|s| {
+     s.scale_type() == music_comp_mt::scale::ScaleType::PentatonicMajor && s.root() == 0
+ });
+@@ -392,9 +394,13 @@ assert!(pentatonic.is_some());
+ assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes
+ 
+ // Fiber-mode connection: mode rotation = projection of t₁ fiber action
+-assert!(verify_fiber_mode_connection().is_ok());
++verify_fiber_mode_connection()?;
++Ok(())
++}
+ ```
+ 
++`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.
++
+ ### Melody Harmonization
+ 
+ The `harmonize` module finds optimal voice-led chord progressions for a given melody, drawing candidates from the full 228-chord OTH base space in both quintal and quartal voicings. Progressions are ranked by total semitone movement across all four voices.
+diff --git a/crates/mt-cli/src/cli.rs b/crates/mt-cli/src/cli.rs
+index b8772bf..ac39fed 100644
+--- a/crates/mt-cli/src/cli.rs
++++ b/crates/mt-cli/src/cli.rs
+@@ -435,7 +435,8 @@ fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliErro
+         let orbit = parse_orbit(&orbit_str)?;
+         let om = orbit_modes(&orbit);
+         let repr_pcs = om.modes()[0].pcs_from_c();
+-        let scales = parent_scales(&repr_pcs);
++        let scales = parent_scales(&repr_pcs)
++            .map_err(|e| CliError::Oth(format!("parent-scale analysis failed: {e}")))?;
+         let mut output = format!("Parent scales for {} (PCs {:?}):\n\n", orbit, repr_pcs);
+         for ps in &scales {
+             output.push_str(&format!(
+@@ -565,7 +566,8 @@ fn run_oth_export() -> Result<String, CliError> {
+         let mut orbits = Vec::new();
+         for om in &in_cluster {
+             let repr_pcs = om.modes()[0].pcs_from_c();
+-            let scales = parent_scales(&repr_pcs);
++            let scales = parent_scales(&repr_pcs)
++                .map_err(|e| CliError::Oth(format!("parent-scale analysis failed: {e}")))?;
+ 
+             let export_scales: Vec<ExportParentScale> = scales
+                 .iter()
+@@ -870,6 +872,33 @@ mod tests {
+         assert!(output.contains("PentatonicMajor"));
+     }
+ 
++    #[test]
++    fn metadata_cli_parent_results_keep_checked_counts_and_context() {
++        let q777 = run_oth_parent_scales(Some("Q777".into())).unwrap();
++        assert!(q777.starts_with("Parent scales for Q(7,7,7)"));
++        assert_eq!(
++            q777.lines().filter(|line| line.starts_with("  ")).count(),
++            13
++        );
++        let q686 = run_oth_parent_scales(Some("Q686".into())).unwrap();
++        assert!(q686.starts_with("Parent scales for Q(6,8,6)"));
++        assert_eq!(
++            q686.lines().filter(|line| line.starts_with("  ")).count(),
++            16
++        );
++
++        let all = run_oth_parent_scales(None).unwrap();
++        let counts: Vec<usize> = all
++            .lines()
++            .filter_map(|line| {
++                line.split_once(" — ")
++                    .and_then(|(_, rest)| rest.split_once(" parent scales"))
++                    .and_then(|(count, _)| count.parse().ok())
++            })
++            .collect();
++        assert_eq!(counts, [13, 2, 16, 8, 16, 10, 9, 4, 8, 11, 9, 3, 14, 9]);
++    }
++
+     // ─── run_oth_export ─────────────────────────────────────────────────
+ 
+     #[test]
+diff --git a/crates/mt/src/quartal/modes.rs b/crates/mt/src/quartal/modes.rs
+index d8a8362..db7155d 100644
+--- a/crates/mt/src/quartal/modes.rs
++++ b/crates/mt/src/quartal/modes.rs
+@@ -1,16 +1,20 @@
+ //! Quartal-native mode computation.
+ //!
+-//! Modes depend on pitch-class sets, not stacking direction, so quartal modes
+-//! are identical to quintal modes. This module provides a quartal-native API
+-//! that accepts `QuartalOrbit` and delegates to `quintal::modes`.
++//! Modes use the orbit representative's sorted pitch-class set to derive cyclic
++//! scale-step rotations normalized to C. They do not represent quartal stack
++//! traversal order or physical MIDI voice order. This module provides a
++//! quartal-native API that accepts `QuartalOrbit` and delegates to `quintal::modes`.
+ 
+ use super::QuartalOrbit;
+ use crate::quintal::modes::{orbit_modes, OrbitModes};
+ 
+ /// Compute modes for a quartal orbit, natively.
+ ///
+-/// Returns the same modes as the quintal computation (because modes depend
+-/// on the PC set, not the stacking direction), but the API is quartal-native.
++/// Returns the same normalized-C modal snapshot as its mapped quintal orbit.
++///
++/// The returned arrays describe sorted-set scale gaps and cumulative normalized-C
++/// pitch classes. They do not select a quartal stack traversal or describe physical
++/// MIDI pitch direction; use the stack and voicing APIs for those contracts.
+ pub fn quartal_orbit_modes(orbit: &QuartalOrbit) -> OrbitModes {
+     orbit_modes(&orbit.to_quintal())
+ }
+diff --git a/crates/mt/src/quintal/base_space.rs b/crates/mt/src/quintal/base_space.rs
+index 95339db..0b273d7 100644
+--- a/crates/mt/src/quintal/base_space.rs
++++ b/crates/mt/src/quintal/base_space.rs
+@@ -1,3 +1,5 @@
++#[cfg(feature = "serde")]
++use serde::{Deserialize, Deserializer};
+ use std::collections::{BTreeMap, VecDeque};
+ 
+ use super::PcChord;
+@@ -62,14 +64,39 @@ pub fn is_adjacent(a: &PcChord, b: &PcChord) -> bool {
+ ///
+ /// Each chord is connected to its neighbors by edges representing
+ /// the minimal voice-leading motion of a single pitch class moving
+-/// by one semitone.
++/// by one semitone. Serde input is accepted only when its indexed vertices and
++/// adjacency rows exactly match this canonical graph.
+ #[derive(Debug, Clone)]
+-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct BaseSpace {
+     chords: Vec<PcChord>,
+     adjacency: Vec<Vec<usize>>,
+ }
+ 
++#[cfg(feature = "serde")]
++impl<'de> Deserialize<'de> for BaseSpace {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: Deserializer<'de>,
++    {
++        #[derive(Deserialize)]
++        #[serde(deny_unknown_fields)]
++        struct Wire {
++            chords: Vec<PcChord>,
++            adjacency: Vec<Vec<usize>>,
++        }
++
++        let wire = Wire::deserialize(deserializer)?;
++        let canonical = Self::new();
++        if wire.chords != canonical.chords || wire.adjacency != canonical.adjacency {
++            return Err(serde::de::Error::custom(
++                "BaseSpace vertices and adjacency must match the canonical indexed graph",
++            ));
++        }
++        Ok(canonical)
++    }
++}
++
+ impl BaseSpace {
+     /// Build the complete base space by enumerating all legal chords
+     /// and computing the full adjacency graph.
+diff --git a/crates/mt/src/quintal/mod.rs b/crates/mt/src/quintal/mod.rs
+index 4cb0f04..875e27a 100644
+--- a/crates/mt/src/quintal/mod.rs
++++ b/crates/mt/src/quintal/mod.rs
+@@ -42,7 +42,7 @@ pub use modes::{
+     all_modes, all_parent_scales, modes_by_opening_interval, modes_in_cluster, orbit_modes,
+     orbit_step_sequence, parent_scales, step_size_multiset, step_vocabulary_cluster,
+     verify_fiber_mode_connection, verify_multiset_uniqueness, ModeError, OrbitModes, OthMode,
+-    ParentScale, StepVocabularyCluster,
++    ParentScale, ParentScaleError, StepVocabularyCluster,
+ };
+ pub use orbit::{classify_all, classify_orbit, Orbit};
+ pub use stack::{PcStack, StackError, StackKind};
+diff --git a/crates/mt/src/quintal/modes.rs b/crates/mt/src/quintal/modes.rs
+index 7cdeeca..1da5727 100644
+--- a/crates/mt/src/quintal/modes.rs
++++ b/crates/mt/src/quintal/modes.rs
+@@ -4,13 +4,17 @@
+ use std::error;
+ use std::fmt;
+ 
+-use super::{chord_scale, t1, Orbit, PcChord, VoicedChord};
++use super::{chord_scale, t1, Orbit, PcChord, QuintalError, VoicedChord};
+ use crate::scale::ScaleType;
+ use crate::set_class::PitchClassSet;
++#[cfg(feature = "serde")]
++use serde::{Deserialize, Deserializer, Serialize, Serializer};
+ 
+ /// An error arising from OTH mode computation or verification.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub enum ModeError {
++    /// A mode rotation must be one of the orbit's four step positions.
++    InvalidRotation(u8),
+     /// The fiber-mode connection failed for a specific orbit and rotation.
+     FiberModeMismatch {
+         orbit: Orbit,
+@@ -35,6 +39,9 @@ pub enum ModeError {
+ impl fmt::Display for ModeError {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+         match self {
++            ModeError::InvalidRotation(rotation) => {
++                write!(f, "invalid OTH mode rotation {rotation} (expected 0..=3)")
++            }
+             ModeError::FiberModeMismatch {
+                 orbit,
+                 rotation,
+@@ -110,9 +117,10 @@ impl fmt::Display for StepVocabularyCluster {
+ ///
+ /// `rotation` is 0-3, indicating which PC of the representative chord-scale
+ /// is treated as the starting note. The opening interval is derived from
+-/// `steps[0]` and is not independently settable.
++/// `steps[0]` and is not independently settable. `pcs_from_c` is the cumulative
++/// pitch-class projection of those steps, normalized to C; it is not stack order.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct OthMode {
+     orbit: Orbit,
+     rotation: u8,
+@@ -121,14 +129,37 @@ pub struct OthMode {
+ }
+ 
+ impl OthMode {
+-    /// Create a new OTH mode.
+-    pub fn new(orbit: Orbit, rotation: u8, steps: [u8; 4], pcs_from_c: [u8; 4]) -> Self {
+-        Self {
++    /// Creates an OTH mode by deriving its step and normalized-C pitch-class arrays.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`ModeError::InvalidRotation`] when `rotation` is outside `0..=3`.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use music_comp_mt::quintal::{Orbit, OthMode};
++    /// let mode = OthMode::new(Orbit::Q777, 0)?;
++    /// assert_eq!(mode.steps(), [2, 5, 2, 3]);
++    /// # Ok::<(), music_comp_mt::quintal::ModeError>(())
++    /// ```
++    pub fn new(orbit: Orbit, rotation: u8) -> Result<Self, ModeError> {
++        if rotation > 3 {
++            return Err(ModeError::InvalidRotation(rotation));
++        }
++        let steps = rotate_steps(&orbit_step_sequence(&orbit), rotation as usize);
++        let pcs_from_c = [
++            0,
++            steps[0],
++            steps[0] + steps[1],
++            steps[0] + steps[1] + steps[2],
++        ];
++        Ok(Self {
+             orbit,
+             rotation,
+             steps,
+             pcs_from_c,
+-        }
++        })
+     }
+ 
+     pub fn orbit(&self) -> Orbit {
+@@ -143,6 +174,7 @@ impl OthMode {
+         self.steps
+     }
+ 
++    /// Returns the cumulative pitch-class projection normalized to C.
+     pub fn pcs_from_c(&self) -> [u8; 4] {
+         self.pcs_from_c
+     }
+@@ -159,6 +191,32 @@ impl fmt::Display for OthMode {
+     }
+ }
+ 
++#[cfg(feature = "serde")]
++impl<'de> Deserialize<'de> for OthMode {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: Deserializer<'de>,
++    {
++        #[derive(Deserialize)]
++        #[serde(deny_unknown_fields)]
++        struct Wire {
++            orbit: Orbit,
++            rotation: u8,
++            steps: [u8; 4],
++            pcs_from_c: [u8; 4],
++        }
++
++        let wire = Wire::deserialize(deserializer)?;
++        let mode = Self::new(wire.orbit, wire.rotation).map_err(serde::de::Error::custom)?;
++        if mode.steps != wire.steps || mode.pcs_from_c != wire.pcs_from_c {
++            return Err(serde::de::Error::custom(
++                "OTH mode steps and normalized-C pitch classes must match its orbit and rotation",
++            ));
++        }
++        Ok(mode)
++    }
++}
++
+ // ─── Core computation functions ─────────────────────────────────────────
+ 
+ /// Build the representative `PcChord` for an orbit by stacking its interval
+@@ -242,69 +300,216 @@ pub fn step_vocabulary_cluster(orbit: &Orbit) -> StepVocabularyCluster {
+ 
+ // ─── ParentScale ────────────────────────────────────────────────────────
+ 
+-/// A traditional scale that contains an orbit's PC set.
++/// A validated named scale pattern at a pitch-class root.
+ ///
+-/// Uses structured types instead of stringly-typed fields.
+-/// Coverage stored as exact integer ratio to avoid f32 imprecision.
++/// The pitch classes are stored as a sorted set. Cardinality and the unreduced
++/// coverage ratio `4 / cardinality` are derived from that set.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+ pub struct ParentScale {
+     scale_type: ScaleType,
+     root: u8,
+-    cardinality: u8,
+     pcs: Vec<u8>,
+-    coverage_num: u8,
+-    coverage_den: u8,
++}
++
++/// A failure while constructing a named parent scale or finding parents for a target set.
++#[derive(Debug, Clone, PartialEq, Eq)]
++pub enum ParentScaleError {
++    /// A scale root must be a pitch class in `0..=11`.
++    RootOutOfRange(u8),
++    /// A named scale pattern requires an exact number of pitch classes.
++    WrongCardinality { expected: u8, actual: usize },
++    /// A raw pitch-class value must be in `0..=11`.
++    PitchClassOutOfRange(u8),
++    /// A named scale cannot contain duplicate pitch classes.
++    DuplicatePitchClasses,
++    /// The supplied pitch-class set is not the named pattern at this root.
++    PatternMismatch { scale_type: ScaleType, root: u8 },
++    /// The target pitch-class chord could not be validated.
++    InvalidTarget(QuintalError),
++}
++
++impl fmt::Display for ParentScaleError {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::RootOutOfRange(root) => write!(f, "scale root {root} is outside 0..=11"),
++            Self::WrongCardinality { expected, actual } => {
++                write!(f, "scale requires {expected} pitch classes, got {actual}")
++            }
++            Self::PitchClassOutOfRange(pc) => write!(f, "pitch class {pc} is outside 0..=11"),
++            Self::DuplicatePitchClasses => f.write_str("scale pitch classes must be distinct"),
++            Self::PatternMismatch { scale_type, root } => {
++                write!(f, "pitch classes do not match {scale_type} at root {root}")
++            }
++            Self::InvalidTarget(source) => write!(f, "invalid parent-scale target: {source}"),
++        }
++    }
++}
++
++impl error::Error for ParentScaleError {
++    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
++        match self {
++            Self::InvalidTarget(source) => Some(source),
++            _ => None,
++        }
++    }
++}
++
++impl From<QuintalError> for ParentScaleError {
++    fn from(value: QuintalError) -> Self {
++        Self::InvalidTarget(value)
++    }
+ }
+ 
+ impl ParentScale {
+-    /// Create a new parent scale. Coverage is computed as `4 / cardinality`.
+-    pub fn new(scale_type: ScaleType, root: u8, pcs: Vec<u8>) -> Self {
+-        let cardinality = pcs.len() as u8;
+-        Self {
++    /// Constructs a named scale after validating its root, size, pitch classes and pattern.
++    ///
++    /// The input pitch classes may be unordered; the stored set is sorted. Coverage is the
++    /// unreduced ratio `4 / cardinality`. Values are raw pitch classes, never modulo-normalized.
++    /// Validation checks root, cardinality, pitch-class range, duplicates, then named pattern.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`ParentScaleError`] for an invalid root, cardinality, pitch class, duplicate,
++    /// or a set that does not match the named pattern at that root.
++    ///
++    /// # Examples
++    ///
++    /// ```
++    /// # use music_comp_mt::{quintal::ParentScale, scale::ScaleType};
++    /// let scale = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 0, 7, 2, 4])?;
++    /// assert_eq!(scale.pcs(), &[0, 2, 4, 7, 9]);
++    /// # Ok::<(), music_comp_mt::quintal::ParentScaleError>(())
++    /// ```
++    pub fn new(
++        scale_type: ScaleType,
++        root: u8,
++        mut pcs: Vec<u8>,
++    ) -> Result<Self, ParentScaleError> {
++        if root > 11 {
++            return Err(ParentScaleError::RootOutOfRange(root));
++        }
++        let expected = pattern_cardinality(scale_type);
++        if pcs.len() != expected as usize {
++            return Err(ParentScaleError::WrongCardinality {
++                expected,
++                actual: pcs.len(),
++            });
++        }
++        if let Some(&pc) = pcs.iter().find(|&&pc| pc > 11) {
++            return Err(ParentScaleError::PitchClassOutOfRange(pc));
++        }
++        pcs.sort_unstable();
++        if pcs.windows(2).any(|pair| pair[0] == pair[1]) {
++            return Err(ParentScaleError::DuplicatePitchClasses);
++        }
++        if !pattern_matches(scale_type, root, &pcs) {
++            return Err(ParentScaleError::PatternMismatch { scale_type, root });
++        }
++        Ok(Self {
+             scale_type,
+             root,
+-            cardinality,
+             pcs,
+-            coverage_num: 4,
+-            coverage_den: cardinality,
+-        }
++        })
+     }
+ 
++    /// Returns the named scale type.
+     pub fn scale_type(&self) -> ScaleType {
+         self.scale_type
+     }
+ 
++    /// Returns the recorded root pitch class.
+     pub fn root(&self) -> u8 {
+         self.root
+     }
+ 
++    /// Returns the number of distinct pitch classes in this scale.
+     pub fn cardinality(&self) -> u8 {
+-        self.cardinality
++        self.pcs.len() as u8
+     }
+ 
++    /// Returns the sorted pitch-class set.
+     pub fn pcs(&self) -> &[u8] {
+         &self.pcs
+     }
+ 
+-    /// Coverage as a float ratio (e.g. 4/5 = 0.8). For display only.
++    /// Returns coverage as a float ratio (for example, 4/5 = 0.8), for display only.
+     pub fn coverage(&self) -> f32 {
+-        self.coverage_num as f32 / self.coverage_den as f32
++        4.0 / self.pcs.len() as f32
+     }
+ 
+-    /// Coverage as exact integer ratio (numerator, denominator).
++    /// Returns the exact, unreduced integer coverage ratio `(4, cardinality)`.
+     pub fn coverage_ratio(&self) -> (u8, u8) {
+-        (self.coverage_num, self.coverage_den)
++        (4, self.pcs.len() as u8)
++    }
++}
++
++#[cfg(feature = "serde")]
++impl Serialize for ParentScale {
++    fn serialize<S>(&self, serializer: S) -> Result<S::Ok, S::Error>
++    where
++        S: Serializer,
++    {
++        #[derive(Serialize)]
++        struct Wire<'a> {
++            scale_type: ScaleType,
++            root: u8,
++            cardinality: u8,
++            pcs: &'a [u8],
++            coverage_num: u8,
++            coverage_den: u8,
++        }
++        Wire {
++            scale_type: self.scale_type,
++            root: self.root,
++            cardinality: self.cardinality(),
++            pcs: &self.pcs,
++            coverage_num: 4,
++            coverage_den: self.cardinality(),
++        }
++        .serialize(serializer)
++    }
++}
++
++#[cfg(feature = "serde")]
++impl<'de> Deserialize<'de> for ParentScale {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: Deserializer<'de>,
++    {
++        #[derive(Deserialize)]
++        #[serde(deny_unknown_fields)]
++        struct Wire {
++            scale_type: ScaleType,
++            root: u8,
++            cardinality: u8,
++            pcs: Vec<u8>,
++            coverage_num: u8,
++            coverage_den: u8,
++        }
++
++        let wire = Wire::deserialize(deserializer)?;
++        let canonical = Self::new(wire.scale_type, wire.root, wire.pcs.clone())
++            .map_err(serde::de::Error::custom)?;
++        if canonical.pcs != wire.pcs
++            || wire.cardinality != canonical.cardinality()
++            || wire.coverage_num != 4
++            || wire.coverage_den != canonical.cardinality()
++        {
++            return Err(serde::de::Error::custom(
++                "parent scale fields and coverage must match the canonical named scale",
++            ));
++        }
++        Ok(canonical)
+     }
+ }
+ 
+ // ─── OrbitModes ─────────────────────────────────────────────────────────
+ 
+-/// Complete mode data for one orbit.
++/// Canonical mode data for one orbit, with an optional validated parent-scale subset.
+ ///
+ /// Cannot derive `Copy` because of `Vec` fields.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct OrbitModes {
+     orbit: Orbit,
+     step_size_multiset: [u8; 4],
+@@ -343,11 +548,65 @@ impl OrbitModes {
+         self.modes.len() as u8
+     }
+ 
++    /// Returns the supplied parent subset; canonical generation leaves it empty.
+     pub fn parent_scales(&self) -> &[ParentScale] {
+         &self.parent_scales
+     }
+ }
+ 
++#[cfg(feature = "serde")]
++impl<'de> Deserialize<'de> for OrbitModes {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: Deserializer<'de>,
++    {
++        #[derive(Deserialize)]
++        #[serde(deny_unknown_fields)]
++        struct Wire {
++            orbit: Orbit,
++            step_size_multiset: [u8; 4],
++            step_cluster: StepVocabularyCluster,
++            modes: Vec<OthMode>,
++            parent_scales: Vec<ParentScale>,
++        }
++
++        let mut wire = Wire::deserialize(deserializer)?;
++        let mut canonical = orbit_modes(&wire.orbit);
++        if canonical.step_size_multiset != wire.step_size_multiset
++            || canonical.step_cluster != wire.step_cluster
++            || canonical.modes != wire.modes
++        {
++            return Err(serde::de::Error::custom(
++                "orbit modes must exactly match the canonical orbit snapshot",
++            ));
++        }
++
++        let target = representative_pc_chord(&wire.orbit).pcs();
++        let mut identities = std::collections::BTreeSet::new();
++        for parent in &wire.parent_scales {
++            if !target.iter().all(|pc| parent.pcs.binary_search(pc).is_ok()) {
++                return Err(serde::de::Error::custom(
++                    "nested parent scales must contain the orbit representative pitch classes",
++                ));
++            }
++            if !identities.insert((parent.scale_type, parent.root, parent.pcs.clone())) {
++                return Err(serde::de::Error::custom(
++                    "nested parent scales must not repeat a type/root/pitch-class identity",
++                ));
++            }
++        }
++        wire.parent_scales.sort_by(|a, b| {
++            a.cardinality()
++                .cmp(&b.cardinality())
++                .then_with(|| a.scale_type().cmp(&b.scale_type()))
++                .then_with(|| a.root().cmp(&b.root()))
++                .then_with(|| a.pcs().cmp(b.pcs()))
++        });
++        canonical.parent_scales = wire.parent_scales;
++        Ok(canonical)
++    }
++}
++
+ // ─── orbit_modes ────────────────────────────────────────────────────────
+ 
+ /// Compute all distinct modes for an orbit.
+@@ -370,13 +629,8 @@ pub fn orbit_modes(orbit: &Orbit) -> OrbitModes {
+         }
+         seen_steps.push(steps);
+ 
+-        // Compute pcs_from_c by cumulative sum from 0
+-        let mut pcs = [0u8; 4];
+-        for i in 1..4 {
+-            pcs[i] = pcs[i - 1] + steps[i - 1];
+-        }
+-
+-        modes.push(OthMode::new(*orbit, rot, steps, pcs));
++        // The loop's closed range proves every generated rotation is in 0..=3.
++        modes.push(OthMode::new(*orbit, rot).expect("orbit_modes only uses rotations 0..=3"));
+     }
+ 
+     OrbitModes {
+@@ -497,70 +751,113 @@ pub fn verify_fiber_mode_connection() -> Result<(), ModeError> {
+ 
+ // ─── Parent-scale analysis ───────────────────────────────────────────────
+ 
+-/// Scale patterns as intervals from root (used for subset checking).
+-/// Each entry: (ScaleType, interval pattern from root).
+-fn scale_library() -> Vec<(ScaleType, Vec<u8>)> {
++/// Scale patterns as offsets from their root, in the legacy search order.
++fn scale_library() -> &'static [(ScaleType, &'static [u8])] {
+     use ScaleType::*;
+-    vec![
+-        // Pentatonic
+-        (PentatonicMajor, vec![0, 2, 4, 7, 9]),
+-        (PentatonicMinor, vec![0, 3, 5, 7, 10]),
+-        // Diatonic (Ionian mode; other modes covered by transposition)
+-        (Diatonic, vec![0, 2, 4, 5, 7, 9, 11]),
+-        // Melodic minor (ascending)
+-        (MelodicMinor, vec![0, 2, 3, 5, 7, 9, 11]),
+-        // Harmonic minor
+-        (HarmonicMinor, vec![0, 2, 3, 5, 7, 8, 11]),
+-        // Whole-tone
+-        (WholeTone, vec![0, 2, 4, 6, 8, 10]),
+-        // Blues
+-        (Blues, vec![0, 3, 5, 6, 7, 10]),
+-        // Octatonic (half-whole)
+-        (Octatonic, vec![0, 1, 3, 4, 6, 7, 9, 10]),
+-        // Octatonic (whole-half)
+-        (Octatonic, vec![0, 2, 3, 5, 6, 8, 9, 11]),
+-    ]
++    const PATTERNS: &[(ScaleType, &[u8])] = &[
++        (PentatonicMajor, &[0, 2, 4, 7, 9]),
++        (PentatonicMinor, &[0, 3, 5, 7, 10]),
++        (Diatonic, &[0, 2, 4, 5, 7, 9, 11]),
++        (MelodicMinor, &[0, 2, 3, 5, 7, 9, 11]),
++        (HarmonicMinor, &[0, 2, 3, 5, 7, 8, 11]),
++        (WholeTone, &[0, 2, 4, 6, 8, 10]),
++        (Blues, &[0, 3, 5, 6, 7, 10]),
++        (Octatonic, &[0, 1, 3, 4, 6, 7, 9, 10]),
++        (Octatonic, &[0, 2, 3, 5, 6, 8, 9, 11]),
++    ];
++    PATTERNS
++}
++
++fn pattern_cardinality(scale_type: ScaleType) -> u8 {
++    if scale_type == ScaleType::Chromatic {
++        12
++    } else {
++        scale_library()
++            .iter()
++            .find_map(|(kind, pattern)| (*kind == scale_type).then_some(pattern.len() as u8))
++            .expect("every searchable ScaleType has a pattern")
++    }
++}
++
++fn transposed_pattern(offsets: &[u8], root: u8) -> Vec<u8> {
++    let mut pcs: Vec<_> = offsets.iter().map(|&step| (root + step) % 12).collect();
++    pcs.sort_unstable();
++    pcs
++}
++
++fn pattern_matches(scale_type: ScaleType, root: u8, pcs: &[u8]) -> bool {
++    if scale_type == ScaleType::Chromatic {
++        return pcs == (0..12).collect::<Vec<_>>();
++    }
++    scale_library()
++        .iter()
++        .any(|(kind, offsets)| *kind == scale_type && transposed_pattern(offsets, root) == pcs)
+ }
+ 
+ /// Identify all traditional scales that contain the given 4-PC set as a subset.
+ ///
+-/// Generates all 12 transpositions of each scale type, checks subset containment,
+-/// and returns results sorted by coverage (descending), then by scale_type + root.
+-pub fn parent_scales(pcs: &[u8; 4]) -> Vec<ParentScale> {
+-    let target: std::collections::BTreeSet<u8> = pcs.iter().copied().collect();
++/// Finds named parent scales that contain a valid four-pitch-class target.
++///
++/// Results retain the historical template/root tie order after sorting by ascending
++/// cardinality and [`ScaleType`] declaration order. This query order is distinct from
++/// the normalization of caller-supplied nested parent subsets in [`OrbitModes`] serde.
++///
++/// # Errors
++///
++/// Returns [`ParentScaleError::InvalidTarget`] when `pcs` is not a valid distinct
++/// four-PC chord. Valid non-OTH pitch-class sets are supported.
++///
++/// # Examples
++///
++/// ```
++/// # use music_comp_mt::quintal::parent_scales;
++/// let parents = parent_scales(&[0, 2, 7, 9])?;
++/// assert_eq!(parents.len(), 13);
++/// # Ok::<(), music_comp_mt::quintal::ParentScaleError>(())
++/// ```
++pub fn parent_scales(pcs: &[u8; 4]) -> Result<Vec<ParentScale>, ParentScaleError> {
++    let target = PcChord::new(*pcs)?;
++    let target = target.pcs();
+     let mut results = Vec::new();
+ 
+-    for (scale_type, base_intervals) in &scale_library() {
++    for (scale_type, base_intervals) in scale_library() {
+         for root in 0..12u8 {
+-            let scale_pcs: std::collections::BTreeSet<u8> =
+-                base_intervals.iter().map(|&iv| (root + iv) % 12).collect();
++            let scale_pcs = transposed_pattern(base_intervals, root);
+ 
+-            if target.is_subset(&scale_pcs) {
+-                let pcs_vec: Vec<u8> = scale_pcs.into_iter().collect();
+-                results.push(ParentScale::new(*scale_type, root, pcs_vec));
++            if target.iter().all(|pc| scale_pcs.binary_search(pc).is_ok()) {
++                results.push(
++                    ParentScale::new(*scale_type, root, scale_pcs)
++                        .expect("closed scale template/root produces a valid parent scale"),
++                );
+             }
+         }
+     }
+ 
+-    // Sort by coverage descending, then by scale_type + root for stability
++    // Sort by cardinality, then type and root; stable ties preserve template order.
+     results.sort_by(|a, b| {
+-        b.coverage()
+-            .partial_cmp(&a.coverage())
+-            .unwrap_or(std::cmp::Ordering::Equal)
++        a.cardinality()
++            .cmp(&b.cardinality())
+             .then_with(|| a.scale_type().cmp(&b.scale_type()))
+             .then_with(|| a.root().cmp(&b.root()))
+     });
+ 
+-    results
++    Ok(results)
+ }
+ 
+-/// Compute parent scales for all 14 orbits.
++/// Compute parent scales for all 14 orbit representatives.
++///
++/// Each closed orbit recipe produces a valid distinct four-PC representative, so
++/// the validated parent query cannot fail for these internal targets.
+ pub fn all_parent_scales() -> Vec<(Orbit, Vec<ParentScale>)> {
+     Orbit::all()
+         .iter()
+         .map(|orbit| {
+             let repr = representative_pc_chord(orbit);
+-            (*orbit, parent_scales(&repr.pcs()))
++            (
++                *orbit,
++                parent_scales(&repr.pcs())
++                    .expect("an OTH representative is a valid four-PC parent-scale target"),
++            )
+         })
+         .collect()
+ }
+@@ -581,7 +878,7 @@ mod tests {
+ 
+     #[test]
+     fn test_oth_mode_new_and_accessors() {
+-        let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
++        let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+         assert_eq!(mode.orbit(), Orbit::Q777);
+         assert_eq!(mode.rotation(), 0);
+         assert_eq!(mode.steps(), [2, 5, 2, 3]);
+@@ -591,7 +888,7 @@ mod tests {
+ 
+     #[test]
+     fn test_oth_mode_display() {
+-        let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
++        let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+         let s = format!("{}", mode);
+         assert!(s.contains("M1"));
+     }
+@@ -670,7 +967,7 @@ mod tests {
+ 
+     #[test]
+     fn test_parent_scale_accessors() {
+-        let ps = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 9]);
++        let ps = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 9]).unwrap();
+         assert_eq!(ps.scale_type(), ScaleType::PentatonicMajor);
+         assert_eq!(ps.root(), 0);
+         assert_eq!(ps.cardinality(), 5);
+@@ -761,7 +1058,7 @@ mod tests {
+ 
+     #[test]
+     fn test_parent_scales_summit() {
+-        let scales = parent_scales(&[0, 2, 7, 9]);
++        let scales = parent_scales(&[0, 2, 7, 9]).unwrap();
+         let pent = scales
+             .iter()
+             .find(|s| s.scale_type() == ScaleType::PentatonicMajor && s.root() == 0);
+diff --git a/crates/mt/tests/quintal/test_base_space.rs b/crates/mt/tests/quintal/test_base_space.rs
+index 9c619fc..5ec7bf6 100644
+--- a/crates/mt/tests/quintal/test_base_space.rs
++++ b/crates/mt/tests/quintal/test_base_space.rs
+@@ -1,5 +1,7 @@
+ extern crate music_comp_mt as theory;
+ 
++#[cfg(feature = "serde")]
++use theory::quintal::distance;
+ use theory::quintal::{enumerate_all, is_adjacent, BaseSpace, PcChord};
+ 
+ #[cfg(test)]
+@@ -228,4 +230,155 @@ mod base_space_tests {
+             }
+         }
+     }
++
++    #[cfg(feature = "serde")]
++    #[test]
++    fn metadata_base_space_serde_accepts_only_canonical_indexed_graph() {
++        use serde_json::json;
++        let original = BaseSpace::new();
++        let mut value = serde_json::to_value(&original).unwrap();
++        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();
++        assert_eq!(decoded.len(), 228);
++        assert_eq!(decoded.chords(), original.chords());
++        assert_eq!(decoded.is_connected(), original.is_connected());
++        assert_eq!(
++            decoded.degree_distribution(),
++            original.degree_distribution()
++        );
++        assert_eq!(
++            decoded.degree_distribution(),
++            BTreeMap::from([(4, 90), (5, 48), (6, 60), (8, 30)])
++        );
++        assert_eq!(
++            decoded
++                .degree_distribution()
++                .iter()
++                .map(|(degree, count)| degree * count)
++                .sum::<usize>()
++                / 2,
++            600
++        );
++        assert_eq!(decoded.chords()[0].pcs(), [0, 1, 4, 6]);
++        assert_eq!(
++            decoded.neighbors(&decoded.chords()[0]).unwrap(),
++            &[1, 4, 12, 114]
++        );
++        assert!(decoded
++            .neighbors(&decoded.chords()[1])
++            .unwrap()
++            .contains(&0));
++        assert!(!decoded
++            .neighbors(&decoded.chords()[2])
++            .unwrap()
++            .contains(&0));
++        let summit = PcChord::new([0, 2, 7, 9]).unwrap();
++        let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
++        assert_eq!(distance(&decoded, &summit, &saddle), Some(2));
++
++        let mut bad = value.clone();
++        bad["adjacency"][0] = json!([228]);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["adjacency"][0] = json!([1, 1, 4, 12, 114]);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["adjacency"][0] = json!([0, 1, 4, 12, 114]);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["adjacency"][0] = json!("not an adjacency row");
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["adjacency"][0] = json!([1, 4, 12]);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["adjacency"][0] = json!([4, 1, 12, 114]);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["adjacency"][0]
++            .as_array_mut()
++            .unwrap()
++            .retain(|index| index != 1);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["adjacency"][0]
++            .as_array_mut()
++            .unwrap()
++            .retain(|index| index != 1);
++        bad["adjacency"][1]
++            .as_array_mut()
++            .unwrap()
++            .retain(|index| index != 0);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["adjacency"][0].as_array_mut().unwrap().push(json!(2));
++        bad["adjacency"][0]
++            .as_array_mut()
++            .unwrap()
++            .sort_by_key(|index| index.as_u64());
++        bad["adjacency"][2].as_array_mut().unwrap().push(json!(0));
++        bad["adjacency"][2]
++            .as_array_mut()
++            .unwrap()
++            .sort_by_key(|index| index.as_u64());
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["chords"].as_array_mut().unwrap().swap(0, 1);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["chords"].as_array_mut().unwrap().pop();
++        bad["adjacency"].as_array_mut().unwrap().pop();
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["chords"]
++            .as_array_mut()
++            .unwrap()
++            .push(value["chords"][0].clone());
++        bad["adjacency"]
++            .as_array_mut()
++            .unwrap()
++            .push(value["adjacency"][0].clone());
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["chords"][0] = bad["chords"][1].clone();
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["chords"][0]["pcs"] = json!([0, 1, 1, 4]);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++
++        // Apply a vertex permutation and the corresponding index remap: this remains
++        // an isomorphic graph, but cannot be accepted as the canonical indexed wire.
++        let mut bad = value.clone();
++        bad["chords"].as_array_mut().unwrap().swap(0, 1);
++        bad["adjacency"].as_array_mut().unwrap().swap(0, 1);
++        for row in bad["adjacency"].as_array_mut().unwrap() {
++            for index in row.as_array_mut().unwrap() {
++                if index.as_u64() == Some(0) {
++                    *index = json!(1);
++                } else if index.as_u64() == Some(1) {
++                    *index = json!(0);
++                }
++            }
++        }
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad["extra"] = json!(1);
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        let mut bad = value.clone();
++        bad.as_object_mut().unwrap().remove("adjacency");
++        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
++        assert!(
++            serde_json::from_str::<BaseSpace>(r#"{"chords":[],"chords":[],"adjacency":[]}"#)
++                .is_err()
++        );
++
++        // The existing PcChord wire accepts unordered pitch classes and normalizes them.
++        let first = value["chords"][0]["pcs"].as_array_mut().unwrap();
++        first.reverse();
++        let normalized: BaseSpace = serde_json::from_value(value).unwrap();
++        assert_eq!(normalized.chords(), original.chords());
++        assert_eq!(
++            normalized.degree_distribution().values().sum::<usize>(),
++            228
++        );
++    }
+ }
+diff --git a/crates/mt/tests/quintal/test_modes.rs b/crates/mt/tests/quintal/test_modes.rs
+index b43d208..f286923 100644
+--- a/crates/mt/tests/quintal/test_modes.rs
++++ b/crates/mt/tests/quintal/test_modes.rs
+@@ -3,7 +3,8 @@ extern crate music_comp_mt as theory;
+ use theory::quintal::{
+     all_modes, modes_by_opening_interval, modes_in_cluster, orbit_modes, orbit_step_sequence,
+     parent_scales, step_size_multiset, step_vocabulary_cluster, verify_fiber_mode_connection,
+-    verify_multiset_uniqueness, Orbit, OthMode, StepVocabularyCluster,
++    verify_multiset_uniqueness, Orbit, OthMode, ParentScale, ParentScaleError,
++    StepVocabularyCluster,
+ };
+ use theory::scale::ScaleType;
+ 
+@@ -11,7 +12,7 @@ use theory::scale::ScaleType;
+ 
+ #[test]
+ fn test_oth_mode_new_and_accessors() {
+-    let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
++    let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+     assert_eq!(mode.orbit(), Orbit::Q777);
+     assert_eq!(mode.rotation(), 0);
+     assert_eq!(mode.steps(), [2, 5, 2, 3]);
+@@ -25,13 +26,13 @@ fn test_oth_mode_new_and_accessors() {
+ 
+ #[test]
+ fn test_oth_mode_opening_interval_derived_from_steps() {
+-    let mode = OthMode::new(Orbit::Q686, 1, [4, 2, 4, 2], [0, 4, 6, 10]);
++    let mode = OthMode::new(Orbit::Q686, 1).unwrap();
+     assert_eq!(mode.opening_interval(), 4);
+ }
+ 
+ #[test]
+ fn test_oth_mode_is_copy() {
+-    let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
++    let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+     let copy = mode;
+     assert_eq!(mode, copy);
+ }
+@@ -334,7 +335,7 @@ fn test_verify_fiber_mode_connection_passes() {
+ 
+ #[test]
+ fn test_parent_scales_summit_includes_pentatonic() {
+-    let scales = parent_scales(&[0, 2, 7, 9]);
++    let scales = parent_scales(&[0, 2, 7, 9]).unwrap();
+     let pentatonic = scales
+         .iter()
+         .find(|s| s.scale_type() == ScaleType::PentatonicMajor && s.root() == 0);
+@@ -347,7 +348,7 @@ fn test_parent_scales_summit_includes_pentatonic() {
+ 
+ #[test]
+ fn test_parent_scales_saddle_includes_whole_tone() {
+-    let scales = parent_scales(&[0, 2, 6, 8]);
++    let scales = parent_scales(&[0, 2, 6, 8]).unwrap();
+     let wt = scales
+         .iter()
+         .find(|s| s.scale_type() == ScaleType::WholeTone);
+@@ -357,7 +358,7 @@ fn test_parent_scales_saddle_includes_whole_tone() {
+ 
+ #[test]
+ fn test_parent_scales_sorted_by_coverage_desc() {
+-    let scales = parent_scales(&[0, 2, 7, 9]);
++    let scales = parent_scales(&[0, 2, 7, 9]).unwrap();
+     for pair in scales.windows(2) {
+         assert!(
+             pair[0].coverage() >= pair[1].coverage(),
+@@ -370,7 +371,514 @@ fn test_parent_scales_sorted_by_coverage_desc() {
+ 
+ #[test]
+ fn test_oth_mode_display() {
+-    let mode = OthMode::new(Orbit::Q777, 0, [2, 5, 2, 3], [0, 2, 7, 9]);
++    let mode = OthMode::new(Orbit::Q777, 0).unwrap();
+     let s = format!("{}", mode);
+     assert!(s.contains("M1"), "Display should include M1 for rotation 0");
+ }
++
++#[test]
++fn metadata_mode_all_56_rotations_derive_independent_arrays() {
++    let mut distinct = 0;
++    for orbit in Orbit::all() {
++        let intervals = orbit.representative().intervals();
++        let raw = [
++            0,
++            intervals[0],
++            (intervals[0] + intervals[1]) % 12,
++            (intervals[0] + intervals[1] + intervals[2]) % 12,
++        ];
++        let mut pcs = raw;
++        pcs.sort_unstable();
++        let base = [
++            pcs[1] - pcs[0],
++            pcs[2] - pcs[1],
++            pcs[3] - pcs[2],
++            pcs[0] + 12 - pcs[3],
++        ];
++        let mut canonical_steps = Vec::new();
++        for rotation in 0..4u8 {
++            let mut expected_steps = [0; 4];
++            for i in 0..4 {
++                expected_steps[i] = base[(i + rotation as usize) % 4];
++            }
++            let expected_pcs = [
++                0,
++                expected_steps[0],
++                expected_steps[0] + expected_steps[1],
++                expected_steps[0] + expected_steps[1] + expected_steps[2],
++            ];
++            let mode = OthMode::new(*orbit, rotation).unwrap();
++            assert_eq!(mode.steps(), expected_steps, "{orbit} rotation {rotation}");
++            assert_eq!(
++                mode.pcs_from_c(),
++                expected_pcs,
++                "{orbit} rotation {rotation}"
++            );
++            if !canonical_steps.contains(&expected_steps) {
++                canonical_steps.push(expected_steps);
++            }
++        }
++        distinct += canonical_steps.len();
++        assert_eq!(orbit_modes(orbit).modes().len(), canonical_steps.len());
++    }
++    assert_eq!(distinct, 52);
++    assert_eq!(
++        OthMode::new(Orbit::Q686, 2).unwrap().to_string(),
++        "Q(6,8,6) [augmented] M3 [2, 4, 2, 4]"
++    );
++    for rotation in [4, 255] {
++        let error = OthMode::new(Orbit::Q777, rotation).unwrap_err();
++        assert_eq!(error, theory::quintal::ModeError::InvalidRotation(rotation));
++        assert!(format!("{error}").contains("rotation"));
++    }
++}
++
++#[test]
++fn metadata_parent_factory_checks_precedence_and_patterns() {
++    fn assert_public_error<E: std::error::Error + Send + Sync + 'static>() {}
++    assert_public_error::<ParentScaleError>();
++    let patterns: &[(ScaleType, &[u8])] = &[
++        (ScaleType::PentatonicMajor, &[0, 2, 4, 7, 9]),
++        (ScaleType::PentatonicMinor, &[0, 3, 5, 7, 10]),
++        (ScaleType::Diatonic, &[0, 2, 4, 5, 7, 9, 11]),
++        (ScaleType::MelodicMinor, &[0, 2, 3, 5, 7, 9, 11]),
++        (ScaleType::HarmonicMinor, &[0, 2, 3, 5, 7, 8, 11]),
++        (ScaleType::WholeTone, &[0, 2, 4, 6, 8, 10]),
++        (ScaleType::Blues, &[0, 3, 5, 6, 7, 10]),
++        (ScaleType::Octatonic, &[0, 1, 3, 4, 6, 7, 9, 10]),
++        (ScaleType::Octatonic, &[0, 2, 3, 5, 6, 8, 9, 11]),
++    ];
++    for (kind, offsets) in patterns {
++        for root in 0..12u8 {
++            let mut pcs: Vec<_> = offsets.iter().map(|step| (root + step) % 12).collect();
++            pcs.reverse();
++            let scale = ParentScale::new(*kind, root, pcs).unwrap();
++            let mut expected: Vec<_> = offsets.iter().map(|step| (root + step) % 12).collect();
++            expected.sort_unstable();
++            assert_eq!(scale.pcs(), expected);
++            assert_eq!(scale.cardinality() as usize, expected.len());
++            assert_eq!(scale.coverage_ratio(), (4, expected.len() as u8));
++            assert!(scale.coverage().is_finite());
++        }
++    }
++    let chromatic = ParentScale::new(ScaleType::Chromatic, 7, (0..12).rev().collect()).unwrap();
++    assert_eq!(chromatic.root(), 7);
++    assert_eq!(chromatic.pcs(), &(0..12).collect::<Vec<_>>());
++    for root in 0..12 {
++        assert_eq!(
++            ParentScale::new(ScaleType::Chromatic, root, (0..12).collect())
++                .unwrap()
++                .root(),
++            root
++        );
++    }
++
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 12, vec![]),
++        Err(ParentScaleError::RootOutOfRange(12))
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 255, vec![]),
++        Err(ParentScaleError::RootOutOfRange(255))
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0; 256]),
++        Err(ParentScaleError::WrongCardinality {
++            expected: 5,
++            actual: 256
++        })
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 255]),
++        Err(ParentScaleError::PitchClassOutOfRange(255))
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 2, 4, 7, 12]),
++        Err(ParentScaleError::PitchClassOutOfRange(12))
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 14, 4, 7, 255]),
++        Err(ParentScaleError::PitchClassOutOfRange(14))
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 0, 4, 7, 9]),
++        Err(ParentScaleError::DuplicatePitchClasses)
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 1, 4, 7, 9]),
++        Err(ParentScaleError::PatternMismatch {
++            scale_type: ScaleType::PentatonicMajor,
++            root: 0
++        })
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 255]),
++        Err(ParentScaleError::WrongCardinality {
++            expected: 5,
++            actual: 2
++        })
++    );
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![0, 255, 0, 0, 0]),
++        Err(ParentScaleError::PitchClassOutOfRange(255))
++    );
++}
++
++#[test]
++fn metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie() {
++    use std::error::Error;
++    let error = parent_scales(&[0, 0, 2, 7]).unwrap_err();
++    match &error {
++        ParentScaleError::InvalidTarget(_) => {}
++        other => panic!("unexpected error: {other:?}"),
++    }
++    assert!(error.source().is_some());
++    let source = match error.clone() {
++        ParentScaleError::InvalidTarget(source) => source,
++        _ => unreachable!(),
++    };
++    assert_eq!(ParentScaleError::from(source), error);
++    assert!(parent_scales(&[0, 1, 2, 3]).unwrap().is_empty());
++    assert!(matches!(
++        parent_scales(&[0, 1, 2, 255]),
++        Err(ParentScaleError::InvalidTarget(_))
++    ));
++    let tie = parent_scales(&[1, 4, 7, 10]).unwrap();
++    let oct: Vec<_> = tie
++        .iter()
++        .filter(|p| p.scale_type() == ScaleType::Octatonic && p.root() == 1)
++        .map(|p| p.pcs().to_vec())
++        .collect();
++    assert_eq!(
++        oct,
++        vec![
++            vec![1, 2, 4, 5, 7, 8, 10, 11],
++            vec![0, 1, 3, 4, 6, 7, 9, 10]
++        ]
++    );
++}
++
++#[test]
++fn metadata_parent_queries_match_complete_ordered_oracles() {
++    fn scale_type(name: &str) -> ScaleType {
++        match name {
++            "PentatonicMajor" => ScaleType::PentatonicMajor,
++            "PentatonicMinor" => ScaleType::PentatonicMinor,
++            "Blues" => ScaleType::Blues,
++            "Diatonic" => ScaleType::Diatonic,
++            "MelodicMinor" => ScaleType::MelodicMinor,
++            "HarmonicMinor" => ScaleType::HarmonicMinor,
++            "WholeTone" => ScaleType::WholeTone,
++            "Octatonic" => ScaleType::Octatonic,
++            _ => unreachable!(),
++        }
++    }
++    type ParentFixture<'a> = (&'a str, u8, &'a [u8]);
++    let fixtures: &[(&[u8; 4], &[ParentFixture<'_>])] = &[
++        (
++            &[0, 2, 7, 9],
++            &[
++                ("PentatonicMajor", 0, &[0, 2, 4, 7, 9]),
++                ("PentatonicMajor", 5, &[0, 2, 5, 7, 9]),
++                ("PentatonicMinor", 2, &[0, 2, 5, 7, 9]),
++                ("PentatonicMinor", 9, &[0, 2, 4, 7, 9]),
++                ("Blues", 2, &[0, 2, 5, 7, 8, 9]),
++                ("Blues", 9, &[0, 2, 3, 4, 7, 9]),
++                ("Diatonic", 0, &[0, 2, 4, 5, 7, 9, 11]),
++                ("Diatonic", 5, &[0, 2, 4, 5, 7, 9, 10]),
++                ("Diatonic", 7, &[0, 2, 4, 6, 7, 9, 11]),
++                ("Diatonic", 10, &[0, 2, 3, 5, 7, 9, 10]),
++                ("MelodicMinor", 0, &[0, 2, 3, 5, 7, 9, 11]),
++                ("MelodicMinor", 7, &[0, 2, 4, 6, 7, 9, 10]),
++                ("HarmonicMinor", 7, &[0, 2, 3, 6, 7, 9, 10]),
++            ],
++        ),
++        (
++            &[0, 2, 6, 8],
++            &[
++                ("WholeTone", 0, &[0, 2, 4, 6, 8, 10]),
++                ("WholeTone", 2, &[0, 2, 4, 6, 8, 10]),
++                ("WholeTone", 4, &[0, 2, 4, 6, 8, 10]),
++                ("WholeTone", 6, &[0, 2, 4, 6, 8, 10]),
++                ("WholeTone", 8, &[0, 2, 4, 6, 8, 10]),
++                ("WholeTone", 10, &[0, 2, 4, 6, 8, 10]),
++                ("MelodicMinor", 3, &[0, 2, 3, 5, 6, 8, 10]),
++                ("MelodicMinor", 9, &[0, 2, 4, 6, 8, 9, 11]),
++                ("Octatonic", 0, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 2, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 3, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 5, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 6, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 8, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 9, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 11, &[0, 2, 3, 5, 6, 8, 9, 11]),
++            ],
++        ),
++        (
++            &[0, 3, 6, 9],
++            &[
++                ("HarmonicMinor", 1, &[0, 1, 3, 4, 6, 8, 9]),
++                ("HarmonicMinor", 4, &[0, 3, 4, 6, 7, 9, 11]),
++                ("HarmonicMinor", 7, &[0, 2, 3, 6, 7, 9, 10]),
++                ("HarmonicMinor", 10, &[0, 1, 3, 5, 6, 9, 10]),
++                ("Octatonic", 0, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 0, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 1, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 2, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 3, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 3, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 4, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 5, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 6, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 6, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 7, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 8, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 9, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 9, &[0, 2, 3, 5, 6, 8, 9, 11]),
++                ("Octatonic", 10, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 11, &[0, 2, 3, 5, 6, 8, 9, 11]),
++            ],
++        ),
++        (
++            &[1, 4, 7, 10],
++            &[
++                ("HarmonicMinor", 2, &[1, 2, 4, 5, 7, 9, 10]),
++                ("HarmonicMinor", 5, &[0, 1, 4, 5, 7, 8, 10]),
++                ("HarmonicMinor", 8, &[1, 3, 4, 7, 8, 10, 11]),
++                ("HarmonicMinor", 11, &[1, 2, 4, 6, 7, 10, 11]),
++                ("Octatonic", 0, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 1, &[1, 2, 4, 5, 7, 8, 10, 11]),
++                ("Octatonic", 1, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 2, &[1, 2, 4, 5, 7, 8, 10, 11]),
++                ("Octatonic", 3, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 4, &[1, 2, 4, 5, 7, 8, 10, 11]),
++                ("Octatonic", 4, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 5, &[1, 2, 4, 5, 7, 8, 10, 11]),
++                ("Octatonic", 6, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 7, &[1, 2, 4, 5, 7, 8, 10, 11]),
++                ("Octatonic", 7, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 8, &[1, 2, 4, 5, 7, 8, 10, 11]),
++                ("Octatonic", 9, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 10, &[1, 2, 4, 5, 7, 8, 10, 11]),
++                ("Octatonic", 10, &[0, 1, 3, 4, 6, 7, 9, 10]),
++                ("Octatonic", 11, &[1, 2, 4, 5, 7, 8, 10, 11]),
++            ],
++        ),
++    ];
++    for (target, expected) in fixtures {
++        let actual = parent_scales(target).unwrap();
++        assert_eq!(actual.len(), expected.len());
++        for (parent, (kind, root, pcs)) in actual.iter().zip(*expected) {
++            assert_eq!(parent.scale_type(), scale_type(kind));
++            assert_eq!(parent.root(), *root);
++            assert_eq!(parent.pcs(), *pcs);
++            assert_eq!(parent.cardinality() as usize, pcs.len());
++            assert_eq!(parent.coverage_ratio(), (4, pcs.len() as u8));
++        }
++    }
++    let counts: Vec<_> = theory::quintal::all_parent_scales()
++        .iter()
++        .map(|(_, rows)| rows.len())
++        .collect();
++    assert_eq!(counts, [13, 2, 16, 8, 16, 10, 9, 4, 8, 11, 9, 3, 14, 9]);
++}
++
++#[cfg(feature = "serde")]
++#[test]
++fn metadata_serde_checks_mode_parent_and_orbit_snapshots() {
++    use serde_json::json;
++    let mode = OthMode::new(Orbit::Q777, 0).unwrap();
++    let mode_json = serde_json::to_value(mode).unwrap();
++    assert_eq!(
++        serde_json::from_value::<OthMode>(mode_json.clone()).unwrap(),
++        mode
++    );
++    for field in ["steps", "pcs_from_c"] {
++        let mut bad = mode_json.clone();
++        bad[field] = if field == "steps" {
++            json!([1, 2, 3, 6])
++        } else {
++            json!([0, 1, 3, 6])
++        };
++        assert!(serde_json::from_value::<OthMode>(bad).is_err());
++    }
++    let mut bad = mode_json.clone();
++    bad["rotation"] = json!(255);
++    assert!(serde_json::from_value::<OthMode>(bad).is_err());
++    let mut bad = mode_json.clone();
++    bad["orbit"] = json!("Q676");
++    assert!(serde_json::from_value::<OthMode>(bad).is_err());
++    let mut bad = mode_json.clone();
++    bad["rotation"] = json!("zero");
++    assert!(serde_json::from_value::<OthMode>(bad).is_err());
++    let mut bad = mode_json.clone();
++    bad["extra"] = json!(0);
++    assert!(serde_json::from_value::<OthMode>(bad).is_err());
++    let mut bad = mode_json.clone();
++    bad.as_object_mut().unwrap().remove("pcs_from_c");
++    assert!(serde_json::from_value::<OthMode>(bad).is_err());
++    assert!(serde_json::from_str::<OthMode>(
++        r#"{"orbit":"Q777","orbit":"Q777","rotation":0,"steps":[2,5,2,3],"pcs_from_c":[0,2,7,9]}"#
++    )
++    .is_err());
++    assert!(serde_json::from_str::<OthMode>(
++        r#"{"orbit":"Q777","rotation":0,"steps":[2,5,2,3],"pcs_from_c":[0,2,7,9]}"#
++    )
++    .is_ok());
++    let q686_r2 = OthMode::new(Orbit::Q686, 2).unwrap();
++    let q686_wire = serde_json::to_value(q686_r2).unwrap();
++    assert_eq!(
++        serde_json::from_value::<OthMode>(q686_wire).unwrap(),
++        q686_r2
++    );
++
++    let parent = ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0]).unwrap();
++    let parent_json = serde_json::to_value(&parent).unwrap();
++    assert_eq!(
++        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),
++        parent
++    );
++    let mut bad = parent_json.clone();
++    bad["coverage_num"] = json!(8);
++    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++    for (field, replacement) in [
++        ("root", json!(255)),
++        ("pcs", json!([0, 2, 4, 7, 12])),
++        ("pcs", json!([0, 0, 4, 7, 9])),
++        ("pcs", json!([0, 1, 4, 7, 9])),
++        ("scale_type", json!("not-a-scale")),
++        ("cardinality", json!("five")),
++        ("coverage_den", json!(8)),
++        ("coverage_num", json!(1)),
++        ("coverage_den", json!(2)),
++        ("coverage_den", json!(3)),
++    ] {
++        let mut invalid = parent_json.clone();
++        invalid[field] = replacement;
++        assert!(
++            serde_json::from_value::<ParentScale>(invalid).is_err(),
++            "{field}"
++        );
++    }
++    let mut bad = parent_json.clone();
++    bad["coverage_den"] = json!(10);
++    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++    let mut bad = parent_json.clone();
++    bad.as_object_mut().unwrap().remove("root");
++    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++    assert!(serde_json::from_str::<ParentScale>(
++        r#"{"scale_type":"PentatonicMajor","root":0,"root":0,"cardinality":5,"pcs":[0,2,4,7,9],"coverage_num":4,"coverage_den":5}"#
++    )
++    .is_err());
++    let mut bad = parent_json.clone();
++    bad["cardinality"] = json!(6);
++    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++    let mut bad = parent_json.clone();
++    bad["pcs"] = json!([9, 7, 4, 2, 0]);
++    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++    let mut bad = parent_json.clone();
++    bad["extra"] = json!(1);
++    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
++    assert_eq!(
++        ParentScale::new(ScaleType::PentatonicMajor, 0, vec![9, 7, 4, 2, 0])
++            .unwrap()
++            .pcs(),
++        &[0, 2, 4, 7, 9]
++    );
++    for scale in [
++        ParentScale::new(ScaleType::Chromatic, 7, (0..12).collect()).unwrap(),
++        ParentScale::new(ScaleType::Octatonic, 3, vec![3, 4, 6, 7, 9, 10, 0, 1]).unwrap(),
++        ParentScale::new(ScaleType::Octatonic, 3, vec![3, 5, 6, 8, 9, 11, 0, 2]).unwrap(),
++    ] {
++        let wire = serde_json::to_value(&scale).unwrap();
++        assert_eq!(serde_json::from_value::<ParentScale>(wire).unwrap(), scale);
++    }
++
++    for orbit in Orbit::all() {
++        let snapshot = orbit_modes(orbit);
++        let wire = serde_json::to_value(&snapshot).unwrap();
++        assert_eq!(
++            serde_json::from_value::<theory::quintal::OrbitModes>(wire).unwrap(),
++            snapshot,
++            "{}",
++            orbit
++        );
++    }
++    let om = orbit_modes(&Orbit::Q686);
++    let value = serde_json::to_value(&om).unwrap();
++    assert_eq!(
++        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),
++        om
++    );
++    let mut bad = value.clone();
++    bad["modes"].as_array_mut().unwrap().reverse();
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    let mut bad = value.clone();
++    let first_mode = bad["modes"][0].clone();
++    bad["modes"].as_array_mut().unwrap().push(first_mode);
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    let mut bad = value.clone();
++    bad["modes"].as_array_mut().unwrap().pop();
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    let mut bad = value.clone();
++    bad["modes"][0]["orbit"] = json!("Q877");
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    let mut bad = value.clone();
++    bad["step_size_multiset"] = json!([1, 2, 3, 6]);
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(
++        r#"{"orbit":"Q686","orbit":"Q686","step_size_multiset":[2,2,4,4],"step_cluster":"Balanced","modes":[],"parent_scales":[]}"#
++    )
++    .is_err());
++    let mut bad = value.clone();
++    bad["step_cluster"] = json!("ContainsTritoneStep");
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    let mut bad = value.clone();
++    bad["extra"] = json!(1);
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    let mut subset = value.clone();
++    subset["parent_scales"] = json!([
++        {"scale_type":"Octatonic","root":2,"cardinality":8,"pcs":[0,2,3,5,6,8,9,11],"coverage_num":4,"coverage_den":8},
++        {"scale_type":"Octatonic","root":0,"cardinality":8,"pcs":[0,2,3,5,6,8,9,11],"coverage_num":4,"coverage_den":8}
++    ]);
++    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
++    assert_eq!(restored.parent_scales().len(), 2);
++    assert_eq!(restored.parent_scales()[0].root(), 0);
++    let q777_parents = parent_scales(&[0, 2, 7, 9]).unwrap();
++    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
++    subset["parent_scales"] = json!([
++        serde_json::to_value(&q777_parents[4]).unwrap(),
++        serde_json::to_value(&q777_parents[2]).unwrap(),
++        serde_json::to_value(&q777_parents[0]).unwrap()
++    ]);
++    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
++    assert_eq!(
++        restored
++            .parent_scales()
++            .iter()
++            .map(ParentScale::cardinality)
++            .collect::<Vec<_>>(),
++        [5, 5, 6]
++    );
++    assert_eq!(
++        restored.parent_scales()[0].scale_type(),
++        ScaleType::PentatonicMajor
++    );
++    assert_eq!(
++        restored.parent_scales()[1].scale_type(),
++        ScaleType::PentatonicMinor
++    );
++    let mut duplicate_contained = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
++    let valid_parent = serde_json::to_value(&q777_parents[0]).unwrap();
++    duplicate_contained["parent_scales"] = json!([valid_parent.clone(), valid_parent]);
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(duplicate_contained).is_err());
++    let mut bad = value.clone();
++    bad["parent_scales"] = json!([parent_json.clone()]);
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    let mut bad = value.clone();
++    bad["parent_scales"] = json!([parent_json.clone(), parent_json]);
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
++    bad.as_object_mut().unwrap().remove("modes");
++    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
++}
