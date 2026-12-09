@@ -1,0 +1,1202 @@
+[
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 40,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "                        .notes(),"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 64,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            .notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 77,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let chord = Chord::from_regex(\"F major\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 80,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        assert_notes(&[F, A, C], chord.notes());"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 86,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let chord = Chord::from_regex(\"F/C\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 87,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let chord_num = Chord::from_regex(\"F/2\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 92,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        assert_notes(&[C, F, A], chord.notes());"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 93,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        assert_notes(&[C, F, A], chord_num.notes());"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 100,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let c = Pitch::try_parse(\"C\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 132,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "                Chord::from_regex(invalid_chord).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 152,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "            let result = Chord::from_interval(root, &pattern);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 174,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = c_major.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 185,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let major_triad = Chord::from_interval(root, &[4, 3]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 186,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = major_triad.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 193,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let minor_triad = Chord::from_interval(root, &[3, 4]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 194,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = minor_triad.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 201,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let dom7 = Chord::from_interval(root, &[4, 3, 3]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 202,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = dom7.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 7,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let notes = chord.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 11,
+    "groups": [
+      "core_models"
+    ],
+    "text": "        \"Chord {} should have {} notes, got {}\","
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 168,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let first_inv_notes = first_inv.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 175,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let second_inv_notes = second_inv.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 190,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let fs_notes = fs_major.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 191,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let gb_notes = gb_major.notes();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 28,
+    "groups": [
+      "core_models"
+    ],
+    "text": "            && c.inversion == 1));"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 66,
+    "groups": [
+      "core_models"
+    ],
+    "text": "            && c.inversion == 2));"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_number.rs",
+    "line": 11,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let (number, _) = Number::from_regex(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_number.rs",
+    "line": 18,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let (number, _) = Number::from_regex(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_quality.rs",
+    "line": 11,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let (number, _) = Number::from_regex(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_quality.rs",
+    "line": 18,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let (number, _) = Number::from_regex(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_regex.rs",
+    "line": 7,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let chord = Chord::from_regex(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 31,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let err = Pitch::from_regex(\"!!!\").unwrap_err();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 38,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let err = Chord::from_regex(\"!!!\").unwrap_err();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 53,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let err = Chord::from_interval(root, &[1, 2]).unwrap_err();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 225,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let pitch = Pitch::try_parse(\"C##\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 231,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let pitch = Pitch::try_parse(\"Bbb\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 237,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let pitch = Pitch::try_parse(\"G\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 243,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    assert!(Pitch::try_parse(\"\").is_none());"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 244,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    assert!(Pitch::try_parse(\"123\").is_none());"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 249,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let pitch = Pitch::try_parse(\"E\u266d\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 292,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let chord = Chord::from_regex(\"C/E\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 298,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let chord = Chord::from_regex(\"C/2\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 304,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let chord = Chord::from_regex(\"C dominant seventh\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 311,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let chord = Chord::from_regex(\"B diminished\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 456,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let scale = Scale::from_regex(\"C harmonic minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 462,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let scale = Scale::from_regex(\"C melodic minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 507,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 519,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let notes = chord.notes();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 547,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let formatted = chord.format_notes();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 557,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let formatted = scale.format_notes();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 570,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    chord.print_notes();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 661,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "// Chord::notes() \u2014 cover letter-based spelling edge cases"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 672,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let notes = chord.notes();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 683,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let notes = chord.notes();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 694,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let notes = chord.notes();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 786,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        Pitch::from_interval_with_context(c, interval, Some(Mode::Ionian), Direction::Ascending);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 794,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "    let result = Pitch::from_interval_down_with_context("
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 21,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            let next_note = major_second.second_note_from(notes[i].clone());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 39,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            let next_note = major_second.second_note_down_from(notes[i].clone());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 53,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            let next_note = octave_interval.second_note_from(note.clone());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 66,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let result = major_third.second_note_down_from(e4);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 76,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let result = p5.second_note_down_from(g4);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 171,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = Interval::to_notes(root.clone(), intervals);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 201,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = Interval::to_notes_reverse(root.clone(), intervals);"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 57,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let result = c.transpose_up(&interval);"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 65,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let result = g.transpose_down(&interval);"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 73,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let result = b.transpose_up(&interval);"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 81,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let result = c.transpose_down(&interval);"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 89,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let result = c.transpose_up(&interval);"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 13,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let c_major = Chord::from_regex(\"C major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 14,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = c_major.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 25,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let c_major_scale = Scale::from_regex(\"C major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 26,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = c_major_scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 42,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let g_major_scale = Scale::from_regex(\"G major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 43,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = g_major_scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 58,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let f_major_scale = Scale::from_regex(\"F major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 59,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = f_major_scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 74,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let d_minor = Chord::from_regex(\"D minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 75,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = d_minor.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 83,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let fs_major = Chord::from_regex(\"F# major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 84,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = fs_major.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 95,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let c_major = Scale::from_regex(\"C major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 96,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = c_major.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 113,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let c_maj7 = Chord::from_regex(\"C major seventh\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 114,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = c_maj7.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 126,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let b_dim = Chord::from_regex(\"B diminished\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 127,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = b_dim.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 138,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let c_chromatic = Scale::from_regex(\"C chromatic\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 139,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = c_chromatic.notes();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 141,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        // Chromatic scale has 13 notes (12 semitones + octave)"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 42,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "            let p = Pitch::try_parse(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 51,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "            assert!(Pitch::try_parse(string).is_none());"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 207,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let high_e = major_third.second_note_from(very_high.clone());"
+  },
+  {
+    "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "line": 20,
+    "groups": [
+      "core_models"
+    ],
+    "text": "        assert!(q5_is.is_some(), \"Chord {:?} has no quintal IS\", chord);"
+  },
+  {
+    "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "line": 21,
+    "groups": [
+      "core_models"
+    ],
+    "text": "        assert!(q4_is.is_some(), \"Chord {:?} has no quartal IS\", chord);"
+  },
+  {
+    "path": "crates/mt/tests/quartal/test_types.rs",
+    "line": 104,
+    "groups": [
+      "core_models"
+    ],
+    "text": "            \"Chord {:?} has no selected quartal stack\","
+  },
+  {
+    "path": "crates/mt/tests/quartal/test_types.rs",
+    "line": 109,
+    "groups": [
+      "core_models"
+    ],
+    "text": "            \"Chord {:?} selected quartal modular steps not in [4,6]\","
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 29,
+    "groups": [
+      "core_models"
+    ],
+    "text": "            assert!(c.is_legal(), \"Chord {:?} is not legal\", c);"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_distance.rs",
+    "line": 261,
+    "groups": [
+      "core_models"
+    ],
+    "text": "                \"Chord {:?} has eccentricity {} < center eccentricity {}\","
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_distance.rs",
+    "line": 280,
+    "groups": [
+      "core_models"
+    ],
+    "text": "                    \"Chord {:?} has min eccentricity but is not in center\","
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 6,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 145,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        // F Chromatic should also have 13 notes (including octave)"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 154,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 188,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        // Whole tone scales should have exactly 7 notes (including octave)"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 197,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 208,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale = Scale::from_regex(\"C pentatonic major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 214,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale = Scale::from_regex(\"A pentatonic minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 220,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale = Scale::from_regex(\"E blues\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 226,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale = Scale::from_regex(\"F chromatic\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 231,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale = Scale::from_regex(\"G whole tone\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 239,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale1 = Scale::from_regex(\"C pent maj\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 240,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale2 = Scale::from_regex(\"C pentatonic major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 244,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale1 = Scale::from_regex(\"A pent min\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 245,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale2 = Scale::from_regex(\"A pentatonic minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 249,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale1 = Scale::from_regex(\"D wholetone\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 250,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "        let scale2 = Scale::from_regex(\"D whole tone\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 267,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 287,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 7,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "    let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 11,
+    "groups": [
+      "core_models"
+    ],
+    "text": "        \"Scale {:?} should have {} notes, got {}\","
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 46,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 50,
+    "groups": [
+      "core_models"
+    ],
+    "text": "                \"Scale {:?} should have 8 notes\","
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 68,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            let notes = scale.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 78,
+    "groups": [
+      "core_models"
+    ],
+    "text": "                \"Scale {:?} should use each letter name exactly once in its 7 unique pitches\","
+  },
+  {
+    "path": "crates/mt/tests/scale/test_regex.rs",
+    "line": 83,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "            let scale = Scale::from_regex(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 42,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            assert_notes(pitches, scale_ascending.notes());"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 51,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "                assert_notes(&pitches_descending, scale_descending.notes());"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 71,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        assert_notes(&[C, Bb, Ab, G, F, Eb, D, C], mel_minor_desc.notes());"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 85,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        for (i, note) in scale.notes().iter().enumerate() {"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 100,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let intervals = scale.absolute_intervals();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 292,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            let notes1: Vec<u8> = scale1.notes().iter().map(|n| n.pitch.as_u8()).collect();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 293,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "            let notes2: Vec<u8> = scale2.notes().iter().map(|n| n.pitch.as_u8()).collect();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 302,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "                scale1.absolute_intervals(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 303,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "                scale2.absolute_intervals(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 324,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "                Scale::from_regex(invalid_scale).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 344,
+    "groups": [
+      "pitch_operations"
+    ],
+    "text": "            Scale::from_regex_in_direction(\"C major\", Direction::Descending).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 345,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = c_major_desc.notes();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 370,
+    "groups": [
+      "notes_and_absolute"
+    ],
+    "text": "        let notes = dorian.notes();"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "line": 5,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "use theory::voice_leading::{min_voiced_chord_l1, minimal_movement};"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "line": 46,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "    // Let's just verify correctness via the minimal_movement round-trip."
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "line": 54,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "    let vl = minimal_movement(&a_notes, &b_notes);"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "line": 77,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "        let vl = minimal_movement(&a_notes, &b_notes);"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "line": 81,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "            \"mismatch for {:?} \u2192 {:?}: min_l1={}, minimal_movement={}\","
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 20,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "        let vl = voice_leading::minimal_movement(&chord, &chord);"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 39,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "        let vl = voice_leading::minimal_movement(&from, &to);"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 57,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "        let vl = voice_leading::minimal_movement(&from, &to);"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 65,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "        let vl = voice_leading::minimal_movement(&from, &to);"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 73,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "        let vl = voice_leading::minimal_movement(&from, &to);"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 79,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "        let vl = voice_leading::minimal_movement(&[], &[]);"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 96,
+    "groups": [
+      "voice_assignment"
+    ],
+    "text": "        let vl = voice_leading::minimal_movement(&from, &to);"
+  }
+]

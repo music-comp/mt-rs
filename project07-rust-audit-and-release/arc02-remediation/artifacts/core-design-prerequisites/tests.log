@@ -1,0 +1,150 @@
+crates/mt/tests/chord/test_chord.rs:40: [notes_and_absolute]                         .notes(),
+crates/mt/tests/chord/test_chord.rs:64: [notes_and_absolute]             .notes();
+crates/mt/tests/chord/test_chord.rs:77: [pitch_operations]         let chord = Chord::from_regex("F major");
+crates/mt/tests/chord/test_chord.rs:80: [notes_and_absolute]         assert_notes(&[F, A, C], chord.notes());
+crates/mt/tests/chord/test_chord.rs:86: [pitch_operations]         let chord = Chord::from_regex("F/C");
+crates/mt/tests/chord/test_chord.rs:87: [pitch_operations]         let chord_num = Chord::from_regex("F/2");
+crates/mt/tests/chord/test_chord.rs:92: [notes_and_absolute]         assert_notes(&[C, F, A], chord.notes());
+crates/mt/tests/chord/test_chord.rs:93: [notes_and_absolute]         assert_notes(&[C, F, A], chord_num.notes());
+crates/mt/tests/chord/test_chord.rs:100: [pitch_operations]         let c = Pitch::try_parse("C").unwrap();
+crates/mt/tests/chord/test_chord.rs:132: [pitch_operations]                 Chord::from_regex(invalid_chord).is_err(),
+crates/mt/tests/chord/test_chord.rs:152: [pitch_operations]             let result = Chord::from_interval(root, &pattern);
+crates/mt/tests/chord/test_chord.rs:174: [notes_and_absolute]         let notes = c_major.notes();
+crates/mt/tests/chord/test_chord.rs:185: [pitch_operations]         let major_triad = Chord::from_interval(root, &[4, 3]).unwrap();
+crates/mt/tests/chord/test_chord.rs:186: [notes_and_absolute]         let notes = major_triad.notes();
+crates/mt/tests/chord/test_chord.rs:193: [pitch_operations]         let minor_triad = Chord::from_interval(root, &[3, 4]).unwrap();
+crates/mt/tests/chord/test_chord.rs:194: [notes_and_absolute]         let notes = minor_triad.notes();
+crates/mt/tests/chord/test_chord.rs:201: [pitch_operations]         let dom7 = Chord::from_interval(root, &[4, 3, 3]).unwrap();
+crates/mt/tests/chord/test_chord.rs:202: [notes_and_absolute]         let notes = dom7.notes();
+crates/mt/tests/chord/test_enharmonics.rs:7: [notes_and_absolute]     let notes = chord.notes();
+crates/mt/tests/chord/test_enharmonics.rs:11: [core_models]         "Chord {} should have {} notes, got {}",
+crates/mt/tests/chord/test_enharmonics.rs:168: [notes_and_absolute]         let first_inv_notes = first_inv.notes();
+crates/mt/tests/chord/test_enharmonics.rs:175: [notes_and_absolute]         let second_inv_notes = second_inv.notes();
+crates/mt/tests/chord/test_enharmonics.rs:190: [notes_and_absolute]         let fs_notes = fs_major.notes();
+crates/mt/tests/chord/test_enharmonics.rs:191: [notes_and_absolute]         let gb_notes = gb_major.notes();
+crates/mt/tests/chord/test_identify.rs:28: [core_models]             && c.inversion == 1));
+crates/mt/tests/chord/test_identify.rs:66: [core_models]             && c.inversion == 2));
+crates/mt/tests/chord/test_number.rs:11: [pitch_operations]         let (number, _) = Number::from_regex(string).unwrap();
+crates/mt/tests/chord/test_number.rs:18: [pitch_operations]         let (number, _) = Number::from_regex(string).unwrap();
+crates/mt/tests/chord/test_quality.rs:11: [pitch_operations]         let (number, _) = Number::from_regex(string).unwrap();
+crates/mt/tests/chord/test_quality.rs:18: [pitch_operations]         let (number, _) = Number::from_regex(string).unwrap();
+crates/mt/tests/chord/test_regex.rs:7: [pitch_operations]         let chord = Chord::from_regex(string).unwrap();
+crates/mt/tests/coverage.rs:31: [pitch_operations]     let err = Pitch::from_regex("!!!").unwrap_err();
+crates/mt/tests/coverage.rs:38: [pitch_operations]     let err = Chord::from_regex("!!!").unwrap_err();
+crates/mt/tests/coverage.rs:53: [pitch_operations]     let err = Chord::from_interval(root, &[1, 2]).unwrap_err();
+crates/mt/tests/coverage.rs:225: [pitch_operations]     let pitch = Pitch::try_parse("C##").unwrap();
+crates/mt/tests/coverage.rs:231: [pitch_operations]     let pitch = Pitch::try_parse("Bbb").unwrap();
+crates/mt/tests/coverage.rs:237: [pitch_operations]     let pitch = Pitch::try_parse("G").unwrap();
+crates/mt/tests/coverage.rs:243: [pitch_operations]     assert!(Pitch::try_parse("").is_none());
+crates/mt/tests/coverage.rs:244: [pitch_operations]     assert!(Pitch::try_parse("123").is_none());
+crates/mt/tests/coverage.rs:249: [pitch_operations]     let pitch = Pitch::try_parse("E♭").unwrap();
+crates/mt/tests/coverage.rs:292: [pitch_operations]     let chord = Chord::from_regex("C/E").unwrap();
+crates/mt/tests/coverage.rs:298: [pitch_operations]     let chord = Chord::from_regex("C/2").unwrap();
+crates/mt/tests/coverage.rs:304: [pitch_operations]     let chord = Chord::from_regex("C dominant seventh").unwrap();
+crates/mt/tests/coverage.rs:311: [pitch_operations]     let chord = Chord::from_regex("B diminished").unwrap();
+crates/mt/tests/coverage.rs:456: [pitch_operations]     let scale = Scale::from_regex("C harmonic minor").unwrap();
+crates/mt/tests/coverage.rs:462: [pitch_operations]     let scale = Scale::from_regex("C melodic minor").unwrap();
+crates/mt/tests/coverage.rs:507: [notes_and_absolute]     let notes = scale.notes();
+crates/mt/tests/coverage.rs:519: [notes_and_absolute]     let notes = chord.notes();
+crates/mt/tests/coverage.rs:547: [notes_and_absolute]     let formatted = chord.format_notes();
+crates/mt/tests/coverage.rs:557: [notes_and_absolute]     let formatted = scale.format_notes();
+crates/mt/tests/coverage.rs:570: [notes_and_absolute]     chord.print_notes();
+crates/mt/tests/coverage.rs:661: [notes_and_absolute] // Chord::notes() — cover letter-based spelling edge cases
+crates/mt/tests/coverage.rs:672: [notes_and_absolute]     let notes = chord.notes();
+crates/mt/tests/coverage.rs:683: [notes_and_absolute]     let notes = chord.notes();
+crates/mt/tests/coverage.rs:694: [notes_and_absolute]     let notes = chord.notes();
+crates/mt/tests/coverage.rs:786: [pitch_operations]         Pitch::from_interval_with_context(c, interval, Some(Mode::Ionian), Direction::Ascending);
+crates/mt/tests/coverage.rs:794: [pitch_operations]     let result = Pitch::from_interval_down_with_context(
+crates/mt/tests/interval/test_interval.rs:21: [notes_and_absolute]             let next_note = major_second.second_note_from(notes[i].clone());
+crates/mt/tests/interval/test_interval.rs:39: [notes_and_absolute]             let next_note = major_second.second_note_down_from(notes[i].clone());
+crates/mt/tests/interval/test_interval.rs:53: [notes_and_absolute]             let next_note = octave_interval.second_note_from(note.clone());
+crates/mt/tests/interval/test_interval.rs:66: [notes_and_absolute]         let result = major_third.second_note_down_from(e4);
+crates/mt/tests/interval/test_interval.rs:76: [notes_and_absolute]         let result = p5.second_note_down_from(g4);
+crates/mt/tests/interval/test_interval.rs:171: [notes_and_absolute]         let notes = Interval::to_notes(root.clone(), intervals);
+crates/mt/tests/interval/test_interval.rs:201: [notes_and_absolute]         let notes = Interval::to_notes_reverse(root.clone(), intervals);
+crates/mt/tests/note/test_enharmonic.rs:57: [pitch_operations]         let result = c.transpose_up(&interval);
+crates/mt/tests/note/test_enharmonic.rs:65: [pitch_operations]         let result = g.transpose_down(&interval);
+crates/mt/tests/note/test_enharmonic.rs:73: [pitch_operations]         let result = b.transpose_up(&interval);
+crates/mt/tests/note/test_enharmonic.rs:81: [pitch_operations]         let result = c.transpose_down(&interval);
+crates/mt/tests/note/test_enharmonic.rs:89: [pitch_operations]         let result = c.transpose_up(&interval);
+crates/mt/tests/note/test_notes_trait.rs:13: [pitch_operations]         let c_major = Chord::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:14: [notes_and_absolute]         let notes = c_major.notes();
+crates/mt/tests/note/test_notes_trait.rs:25: [pitch_operations]         let c_major_scale = Scale::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:26: [notes_and_absolute]         let notes = c_major_scale.notes();
+crates/mt/tests/note/test_notes_trait.rs:42: [pitch_operations]         let g_major_scale = Scale::from_regex("G major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:43: [notes_and_absolute]         let notes = g_major_scale.notes();
+crates/mt/tests/note/test_notes_trait.rs:58: [pitch_operations]         let f_major_scale = Scale::from_regex("F major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:59: [notes_and_absolute]         let notes = f_major_scale.notes();
+crates/mt/tests/note/test_notes_trait.rs:74: [pitch_operations]         let d_minor = Chord::from_regex("D minor").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:75: [notes_and_absolute]         let notes = d_minor.notes();
+crates/mt/tests/note/test_notes_trait.rs:83: [pitch_operations]         let fs_major = Chord::from_regex("F# major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:84: [notes_and_absolute]         let notes = fs_major.notes();
+crates/mt/tests/note/test_notes_trait.rs:95: [pitch_operations]         let c_major = Scale::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:96: [notes_and_absolute]         let notes = c_major.notes();
+crates/mt/tests/note/test_notes_trait.rs:113: [pitch_operations]         let c_maj7 = Chord::from_regex("C major seventh").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:114: [notes_and_absolute]         let notes = c_maj7.notes();
+crates/mt/tests/note/test_notes_trait.rs:126: [pitch_operations]         let b_dim = Chord::from_regex("B diminished").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:127: [notes_and_absolute]         let notes = b_dim.notes();
+crates/mt/tests/note/test_notes_trait.rs:138: [pitch_operations]         let c_chromatic = Scale::from_regex("C chromatic").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:139: [notes_and_absolute]         let notes = c_chromatic.notes();
+crates/mt/tests/note/test_notes_trait.rs:141: [notes_and_absolute]         // Chromatic scale has 13 notes (12 semitones + octave)
+crates/mt/tests/note/test_pitch.rs:42: [pitch_operations]             let p = Pitch::try_parse(string).unwrap();
+crates/mt/tests/note/test_pitch.rs:51: [pitch_operations]             assert!(Pitch::try_parse(string).is_none());
+crates/mt/tests/note/test_pitch.rs:207: [notes_and_absolute]         let high_e = major_third.second_note_from(very_high.clone());
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:20: [core_models]         assert!(q5_is.is_some(), "Chord {:?} has no quintal IS", chord);
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:21: [core_models]         assert!(q4_is.is_some(), "Chord {:?} has no quartal IS", chord);
+crates/mt/tests/quartal/test_types.rs:104: [core_models]             "Chord {:?} has no selected quartal stack",
+crates/mt/tests/quartal/test_types.rs:109: [core_models]             "Chord {:?} selected quartal modular steps not in [4,6]",
+crates/mt/tests/quintal/test_base_space.rs:29: [core_models]             assert!(c.is_legal(), "Chord {:?} is not legal", c);
+crates/mt/tests/quintal/test_distance.rs:261: [core_models]                 "Chord {:?} has eccentricity {} < center eccentricity {}",
+crates/mt/tests/quintal/test_distance.rs:280: [core_models]                     "Chord {:?} has min eccentricity but is not in center",
+crates/mt/tests/scale/test_additional_scales.rs:6: [notes_and_absolute]     let notes = scale.notes();
+crates/mt/tests/scale/test_additional_scales.rs:145: [notes_and_absolute]         // F Chromatic should also have 13 notes (including octave)
+crates/mt/tests/scale/test_additional_scales.rs:154: [notes_and_absolute]         let notes = scale.notes();
+crates/mt/tests/scale/test_additional_scales.rs:188: [notes_and_absolute]         // Whole tone scales should have exactly 7 notes (including octave)
+crates/mt/tests/scale/test_additional_scales.rs:197: [notes_and_absolute]         let notes = scale.notes();
+crates/mt/tests/scale/test_additional_scales.rs:208: [pitch_operations]         let scale = Scale::from_regex("C pentatonic major").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:214: [pitch_operations]         let scale = Scale::from_regex("A pentatonic minor").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:220: [pitch_operations]         let scale = Scale::from_regex("E blues").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:226: [pitch_operations]         let scale = Scale::from_regex("F chromatic").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:231: [pitch_operations]         let scale = Scale::from_regex("G whole tone").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:239: [pitch_operations]         let scale1 = Scale::from_regex("C pent maj").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:240: [pitch_operations]         let scale2 = Scale::from_regex("C pentatonic major").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:244: [pitch_operations]         let scale1 = Scale::from_regex("A pent min").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:245: [pitch_operations]         let scale2 = Scale::from_regex("A pentatonic minor").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:249: [pitch_operations]         let scale1 = Scale::from_regex("D wholetone").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:250: [pitch_operations]         let scale2 = Scale::from_regex("D whole tone").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:267: [notes_and_absolute]         let notes = scale.notes();
+crates/mt/tests/scale/test_additional_scales.rs:287: [notes_and_absolute]         let notes = scale.notes();
+crates/mt/tests/scale/test_exotic_scales.rs:7: [notes_and_absolute]     let notes = scale.notes();
+crates/mt/tests/scale/test_exotic_scales.rs:11: [core_models]         "Scale {:?} should have {} notes, got {}",
+crates/mt/tests/scale/test_exotic_scales.rs:46: [notes_and_absolute]             let notes = scale.notes();
+crates/mt/tests/scale/test_exotic_scales.rs:50: [core_models]                 "Scale {:?} should have 8 notes",
+crates/mt/tests/scale/test_exotic_scales.rs:68: [notes_and_absolute]             let notes = scale.notes();
+crates/mt/tests/scale/test_exotic_scales.rs:78: [core_models]                 "Scale {:?} should use each letter name exactly once in its 7 unique pitches",
+crates/mt/tests/scale/test_regex.rs:83: [pitch_operations]             let scale = Scale::from_regex(string).unwrap();
+crates/mt/tests/scale/test_scale.rs:42: [notes_and_absolute]             assert_notes(pitches, scale_ascending.notes());
+crates/mt/tests/scale/test_scale.rs:51: [notes_and_absolute]                 assert_notes(&pitches_descending, scale_descending.notes());
+crates/mt/tests/scale/test_scale.rs:71: [notes_and_absolute]         assert_notes(&[C, Bb, Ab, G, F, Eb, D, C], mel_minor_desc.notes());
+crates/mt/tests/scale/test_scale.rs:85: [notes_and_absolute]         for (i, note) in scale.notes().iter().enumerate() {
+crates/mt/tests/scale/test_scale.rs:100: [notes_and_absolute]         let intervals = scale.absolute_intervals();
+crates/mt/tests/scale/test_scale.rs:292: [notes_and_absolute]             let notes1: Vec<u8> = scale1.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/tests/scale/test_scale.rs:293: [notes_and_absolute]             let notes2: Vec<u8> = scale2.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/tests/scale/test_scale.rs:302: [notes_and_absolute]                 scale1.absolute_intervals(),
+crates/mt/tests/scale/test_scale.rs:303: [notes_and_absolute]                 scale2.absolute_intervals(),
+crates/mt/tests/scale/test_scale.rs:324: [pitch_operations]                 Scale::from_regex(invalid_scale).is_err(),
+crates/mt/tests/scale/test_scale.rs:344: [pitch_operations]             Scale::from_regex_in_direction("C major", Direction::Descending).unwrap();
+crates/mt/tests/scale/test_scale.rs:345: [notes_and_absolute]         let notes = c_major_desc.notes();
+crates/mt/tests/scale/test_scale.rs:370: [notes_and_absolute]         let notes = dorian.notes();
+crates/mt/tests/voice_leading/test_min_l1.rs:5: [voice_assignment] use theory::voice_leading::{min_voiced_chord_l1, minimal_movement};
+crates/mt/tests/voice_leading/test_min_l1.rs:46: [voice_assignment]     // Let's just verify correctness via the minimal_movement round-trip.
+crates/mt/tests/voice_leading/test_min_l1.rs:54: [voice_assignment]     let vl = minimal_movement(&a_notes, &b_notes);
+crates/mt/tests/voice_leading/test_min_l1.rs:77: [voice_assignment]         let vl = minimal_movement(&a_notes, &b_notes);
+crates/mt/tests/voice_leading/test_min_l1.rs:81: [voice_assignment]             "mismatch for {:?} → {:?}: min_l1={}, minimal_movement={}",
+crates/mt/tests/voice_leading/test_voice_leading.rs:20: [voice_assignment]         let vl = voice_leading::minimal_movement(&chord, &chord);
+crates/mt/tests/voice_leading/test_voice_leading.rs:39: [voice_assignment]         let vl = voice_leading::minimal_movement(&from, &to);
+crates/mt/tests/voice_leading/test_voice_leading.rs:57: [voice_assignment]         let vl = voice_leading::minimal_movement(&from, &to);
+crates/mt/tests/voice_leading/test_voice_leading.rs:65: [voice_assignment]         let vl = voice_leading::minimal_movement(&from, &to);
+crates/mt/tests/voice_leading/test_voice_leading.rs:73: [voice_assignment]         let vl = voice_leading::minimal_movement(&from, &to);
+crates/mt/tests/voice_leading/test_voice_leading.rs:79: [voice_assignment]         let vl = voice_leading::minimal_movement(&[], &[]);
+crates/mt/tests/voice_leading/test_voice_leading.rs:96: [voice_assignment]         let vl = voice_leading::minimal_movement(&from, &to);

@@ -1,0 +1,14 @@
+{
+  "revision": "c5b8af857c3bfff3639cb44eff716b249dd5ce48",
+  "method": "All tracked crates/**/*.rs, crates/**/*.md and README.md at the revision; one record per matched line; lexical overapproximation, not a Rust semantic call graph. Full result inspection and owning-body reasoning required.",
+  "patterns": {
+    "notes_and_absolute": "\\b(?:midi_pitch|parse_midi_pitch|absolute_pitch|second_note_from|second_note_down_from|to_notes|to_notes_reverse|absolute_intervals|format_notes|print_notes|notes)\\s*\\(",
+    "pitch_operations": "\\b(?:transpose_up|transpose_down|from_interval_down_with_context|from_interval_with_context|from_interval_down|from_interval|from_regex_in_direction|try_parse|from_regex)\\s*\\(",
+    "voice_assignment": "\\b(?:minimal_movement|VoiceMovement|VoiceLeading)\\b",
+    "core_models": "\\b(?:Chord|Scale|Interval|PitchClassSet)\\s*\\{|\\.(?:inversion|intervals|octave)\\s*(?:=|\\+=|-=)"
+  },
+  "population_files": 164,
+  "records": 306,
+  "additional_model_pattern": "\\b(?:Chord|Scale|Interval|PitchClassSet)::[A-Za-z_]+|\\.(?:root|tonic|quality|number|inversion|intervals|scale_type|mode|direction|semitone_count|step)\\b",
+  "additional_model_records": 658
+}

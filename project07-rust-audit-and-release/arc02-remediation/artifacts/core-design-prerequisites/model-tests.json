@@ -1,0 +1,2552 @@
+[
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 14,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 23,
+    "text": "        let chord = Chord::new(Pitch::from(G), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 32,
+    "text": "        let chord = Chord::new(Pitch::from(A), Quality::Minor, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 41,
+    "text": "        let chord = Chord::new(Pitch::from(B), Quality::Diminished, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 50,
+    "text": "        let chord = Chord::new(Pitch::from(G), Quality::Dominant, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 58,
+    "text": "        let chord = Chord::new(Pitch::from(B), Quality::HalfDiminished, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 66,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::MajorSeventh);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 74,
+    "text": "        let chord = Chord::new(Pitch::new(NoteLetter::F, 1), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 83,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_secondary.rs",
+    "line": 13,
+    "text": "        let chord = Chord::new(Pitch::from(D), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_secondary.rs",
+    "line": 22,
+    "text": "        let chord = Chord::new(Pitch::from(E), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_secondary.rs",
+    "line": 31,
+    "text": "        let chord = Chord::new(Pitch::from(D), Quality::Dominant, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_secondary.rs",
+    "line": 39,
+    "text": "        let chord = Chord::new(Pitch::from(A), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_secondary.rs",
+    "line": 49,
+    "text": "        let chord = Chord::new(Pitch::from(G), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_secondary.rs",
+    "line": 56,
+    "text": "        let chord = Chord::new(Pitch::from(D), Quality::Minor, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_secondary.rs",
+    "line": 63,
+    "text": "        let chord = Chord::new(Pitch::from(B), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 39,
+    "text": "                    Chord::with_inversion(Pitch::from(chord.0), chord.1, chord.2, inversion as u8)"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 58,
+    "text": "            let notes = Chord::with_inversion("
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 77,
+    "text": "        let chord = Chord::from_regex(\"F major\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 81,
+    "text": "        assert_eq!(chord.inversion, 0);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 86,
+    "text": "        let chord = Chord::from_regex(\"F/C\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 87,
+    "text": "        let chord_num = Chord::from_regex(\"F/2\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 94,
+    "text": "        assert_eq!(chord.inversion, 2);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 95,
+    "text": "        assert_eq!(chord_num.inversion, 2);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 119,
+    "text": "            let chord = Chord::from_string(chord_pair.1).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 120,
+    "text": "            let (root, quality, number) = (chord.root, chord.quality, chord.number);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 132,
+    "text": "                Chord::from_regex(invalid_chord).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 152,
+    "text": "            let result = Chord::from_interval(root, &pattern);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 163,
+    "text": "        let default_chord = Chord::default();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 166,
+    "text": "        assert_eq!(default_chord.root, Pitch::new(NoteLetter::C, 0));"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 168,
+    "text": "        assert_eq!(default_chord.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 169,
+    "text": "        assert_eq!(default_chord.number, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 170,
+    "text": "        assert_eq!(default_chord.inversion, 0);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 173,
+    "text": "        let c_major = Chord::new(Pitch::new(NoteLetter::C, 0), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 185,
+    "text": "        let major_triad = Chord::from_interval(root, &[4, 3]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 193,
+    "text": "        let minor_triad = Chord::from_interval(root, &[3, 4]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 201,
+    "text": "        let dom7 = Chord::from_interval(root, &[4, 3, 3]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 210,
+    "text": "        let major_triad_intervals = Chord::chord_intervals(Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 212,
+    "text": "        assert_eq!(major_triad_intervals[0].semitone_count, 4);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 213,
+    "text": "        assert_eq!(major_triad_intervals[1].semitone_count, 3);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 215,
+    "text": "        let minor_seventh_intervals = Chord::chord_intervals(Quality::Minor, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 217,
+    "text": "        assert_eq!(minor_seventh_intervals[0].semitone_count, 3);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 218,
+    "text": "        assert_eq!(minor_seventh_intervals[1].semitone_count, 4);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 219,
+    "text": "        assert_eq!(minor_seventh_intervals[2].semitone_count, 3);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 221,
+    "text": "        let dim_triad_intervals = Chord::chord_intervals(Quality::Diminished, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 223,
+    "text": "        assert_eq!(dim_triad_intervals[0].semitone_count, 3);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 224,
+    "text": "        assert_eq!(dim_triad_intervals[1].semitone_count, 3);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 47,
+    "text": "            let chord = Chord::new(root, Major, Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 66,
+    "text": "            let chord = Chord::new(root, Major, Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 105,
+    "text": "            let chord = Chord::new(root, Minor, Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 127,
+    "text": "            let chord_maj7 = Chord::new(root, Major, MajorSeventh);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 130,
+    "text": "                let chord_dom7 = Chord::new(root, Dominant, Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 152,
+    "text": "            let chord = Chord::new(root, quality, Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 163,
+    "text": "        let root_pos = Chord::with_inversion(root, Major, Triad, 0);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 167,
+    "text": "        let first_inv = Chord::with_inversion(root, Major, Triad, 1);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 174,
+    "text": "        let second_inv = Chord::with_inversion(root, Major, Triad, 2);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 187,
+    "text": "        let fs_major = Chord::new(Pitch::new(NoteLetter::F, 1), Major, Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 188,
+    "text": "        let gb_major = Chord::new(Pitch::new(NoteLetter::G, -1), Major, Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 236,
+    "text": "            let chord = Chord::new(root, quality, number);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 12,
+    "text": "        let matches = Chord::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 15,
+    "text": "        assert_eq!(first.root.letter, NoteLetter::C);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 16,
+    "text": "        assert_eq!(first.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 17,
+    "text": "        assert_eq!(first.number, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 18,
+    "text": "        assert_eq!(first.inversion, 0);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 25,
+    "text": "        let matches = Chord::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 26,
+    "text": "        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::C"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 27,
+    "text": "            && c.quality == Quality::Major"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 28,
+    "text": "            && c.inversion == 1));"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 35,
+    "text": "        let matches = Chord::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 38,
+    "text": "            .any(|c| c.root.letter == NoteLetter::C && c.quality == Quality::Major));"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 44,
+    "text": "        let matches = Chord::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 47,
+    "text": "            .any(|c| c.root.letter == NoteLetter::A && c.quality == Quality::Minor));"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 53,
+    "text": "        let matches = Chord::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 54,
+    "text": "        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::G"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 55,
+    "text": "            && c.quality == Quality::Dominant"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 56,
+    "text": "            && c.number == Number::Seventh));"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 63,
+    "text": "        let matches = Chord::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 64,
+    "text": "        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::C"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 65,
+    "text": "            && c.quality == Quality::Major"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 66,
+    "text": "            && c.inversion == 2));"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 71,
+    "text": "        let matches = Chord::identify(&[]);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 78,
+    "text": "        let matches = Chord::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_regex.rs",
+    "line": 7,
+    "text": "        let chord = Chord::from_regex(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_regex.rs",
+    "line": 8,
+    "text": "        assert_eq!(chord.quality, quality);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_regex.rs",
+    "line": 9,
+    "text": "        assert_eq!(chord.root, pitch);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_regex.rs",
+    "line": 10,
+    "text": "        assert_eq!(chord.number, number);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 17,
+    "text": "    let err = Interval::from_semitone(99).unwrap_err();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 24,
+    "text": "    let err = Interval::from_semitone(99).unwrap_err();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 38,
+    "text": "    let err = Chord::from_regex(\"!!!\").unwrap_err();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 45,
+    "text": "    let err = Chord::from_string(\"X Y Z\").unwrap_err();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 53,
+    "text": "    let err = Chord::from_interval(root, &[1, 2]).unwrap_err();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 134,
+    "text": "    let tritone = Interval::from_semitone(6).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 140,
+    "text": "    let unison = Interval::from_semitone(0).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 146,
+    "text": "    let octave = Interval::from_semitone(12).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 152,
+    "text": "    let m3 = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 158,
+    "text": "    let m7 = Interval::from_semitone(10).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 164,
+    "text": "    let p5 = Interval::from_semitone(7).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 170,
+    "text": "    let m9 = Interval::from_semitone(14).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 292,
+    "text": "    let chord = Chord::from_regex(\"C/E\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 293,
+    "text": "    assert_eq!(chord.inversion, 1);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 298,
+    "text": "    let chord = Chord::from_regex(\"C/2\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 299,
+    "text": "    assert_eq!(chord.inversion, 2);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 304,
+    "text": "    let chord = Chord::from_regex(\"C dominant seventh\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 305,
+    "text": "    assert_eq!(chord.quality, ChordQuality::Dominant);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 306,
+    "text": "    assert_eq!(chord.number, ChordNumber::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 311,
+    "text": "    let chord = Chord::from_regex(\"B diminished\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 312,
+    "text": "    assert_eq!(chord.quality, ChordQuality::Diminished);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 318,
+    "text": "    let result = Chord::from_string(\"C G\");"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 324,
+    "text": "    let chord = Chord::from_string(\"C E G\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 325,
+    "text": "    assert_eq!(chord.root.letter, NoteLetter::C);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 326,
+    "text": "    assert_eq!(chord.quality, ChordQuality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 331,
+    "text": "    assert!(Chord::from_string(\"C\").is_err());"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 354,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 368,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 380,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 392,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 404,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 416,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 428,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 446,
+    "text": "    assert_eq!(chords[0].quality, ChordQuality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 447,
+    "text": "    assert_eq!(chords[1].quality, ChordQuality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 456,
+    "text": "    let scale = Scale::from_regex(\"C harmonic minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 457,
+    "text": "    assert_eq!(scale.scale_type, ScaleType::HarmonicMinor);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 462,
+    "text": "    let scale = Scale::from_regex(\"C melodic minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 463,
+    "text": "    assert_eq!(scale.scale_type, ScaleType::MelodicMinor);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 467,
+    "text": "// Interval::between edge cases"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 474,
+    "text": "    let interval = Interval::between(&c, &gs).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 475,
+    "text": "    assert_eq!(interval.quality, IntervalQuality::Augmented);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 476,
+    "text": "    assert_eq!(interval.number, IntervalNumber::Fifth);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 484,
+    "text": "    let interval = Interval::between(&cs, &eb).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 485,
+    "text": "    assert_eq!(interval.quality, IntervalQuality::Diminished);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 486,
+    "text": "    assert_eq!(interval.number, IntervalNumber::Third);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 495,
+    "text": "    let octave = Interval::from_semitone(12).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 497,
+    "text": "    assert_eq!(inverted.semitone_count, 12);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 506,
+    "text": "    let scale = Scale::default();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 518,
+    "text": "    let chord = Chord::default();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 530,
+    "text": "    let interval = Interval::default();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 531,
+    "text": "    assert_eq!(interval.semitone_count, 0);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 532,
+    "text": "    assert_eq!(interval.quality, IntervalQuality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 533,
+    "text": "    assert_eq!(interval.number, IntervalNumber::Unison);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 542,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 556,
+    "text": "    let scale = Scale::default();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 565,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 610,
+    "text": "        let interval = Interval::from_semitone(i).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 611,
+    "text": "        assert_eq!(interval.semitone_count, i);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 618,
+    "text": "        let interval = Interval::from_semitone(i).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 619,
+    "text": "        assert_eq!(interval.semitone_count, i);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 627,
+    "text": "        let interval = Interval::from_semitone(i).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 630,
+    "text": "            assert_eq!(inverted.semitone_count, 12);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 632,
+    "text": "            assert_eq!(inverted.semitone_count, 12 - i);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 636,
+    "text": "    let unison = Interval::from_semitone(0).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 638,
+    "text": "    assert_eq!(inverted.semitone_count, 0);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 644,
+    "text": "    let a4 = Interval::new(6, IntervalQuality::Augmented, IntervalNumber::Fourth, None);"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 661,
+    "text": "// Chord::notes() \u2014 cover letter-based spelling edge cases"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 667,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 678,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 689,
+    "text": "    let chord = Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 784,
+    "text": "    let interval = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 793,
+    "text": "    let interval = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_compatibility.rs",
+    "line": 13,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_compatibility.rs",
+    "line": 25,
+    "text": "        let chord = Chord::new(Pitch::from(D), Quality::Minor, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_compatibility.rs",
+    "line": 34,
+    "text": "        let chord = Chord::new(Pitch::from(G), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 19,
+    "text": "        assert_eq!(chords[0].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 20,
+    "text": "        assert_eq!(chords[0].root.letter, NoteLetter::C);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 23,
+    "text": "        assert_eq!(chords[1].quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 24,
+    "text": "        assert_eq!(chords[1].root.letter, NoteLetter::D);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 27,
+    "text": "        assert_eq!(chords[2].quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 30,
+    "text": "        assert_eq!(chords[3].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 33,
+    "text": "        assert_eq!(chords[4].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 36,
+    "text": "        assert_eq!(chords[5].quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 39,
+    "text": "        assert_eq!(chords[6].quality, Quality::Diminished);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 48,
+    "text": "        assert_eq!(chords[0].root.letter, NoteLetter::G);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 49,
+    "text": "        assert_eq!(chords[0].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 51,
+    "text": "        assert_eq!(chords[4].root.letter, NoteLetter::D);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 52,
+    "text": "        assert_eq!(chords[4].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 62,
+    "text": "        assert_eq!(chords[0].quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 64,
+    "text": "        assert_eq!(chords[1].quality, Quality::Diminished);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 66,
+    "text": "        assert_eq!(chords[2].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 67,
+    "text": "        assert_eq!(chords[2].root.letter, NoteLetter::C);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 69,
+    "text": "        assert_eq!(chords[3].quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 71,
+    "text": "        assert_eq!(chords[4].quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 73,
+    "text": "        assert_eq!(chords[5].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 75,
+    "text": "        assert_eq!(chords[6].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 85,
+    "text": "        assert_eq!(chords[0].quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 86,
+    "text": "        assert_eq!(chords[0].number, Number::MajorSeventh);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 88,
+    "text": "        assert_eq!(chords[1].quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 89,
+    "text": "        assert_eq!(chords[1].number, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 91,
+    "text": "        assert_eq!(chords[4].quality, Quality::Dominant);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 92,
+    "text": "        assert_eq!(chords[4].number, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 94,
+    "text": "        assert_eq!(chords[6].quality, Quality::HalfDiminished);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 95,
+    "text": "        assert_eq!(chords[6].number, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 12,
+    "text": "        let interval = Interval::between(&c, &c).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 13,
+    "text": "        assert_eq!(interval.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 14,
+    "text": "        assert_eq!(interval.number, Number::Unison);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 15,
+    "text": "        assert_eq!(interval.semitone_count, 0);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 22,
+    "text": "        let interval = Interval::between(&c, &e).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 23,
+    "text": "        assert_eq!(interval.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 24,
+    "text": "        assert_eq!(interval.number, Number::Third);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 25,
+    "text": "        assert_eq!(interval.semitone_count, 4);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 32,
+    "text": "        let interval = Interval::between(&c, &eb).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 33,
+    "text": "        assert_eq!(interval.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 34,
+    "text": "        assert_eq!(interval.number, Number::Third);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 35,
+    "text": "        assert_eq!(interval.semitone_count, 3);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 43,
+    "text": "        let interval = Interval::between(&f, &b).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 44,
+    "text": "        assert_eq!(interval.quality, Quality::Augmented);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 45,
+    "text": "        assert_eq!(interval.number, Number::Fourth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 46,
+    "text": "        assert_eq!(interval.semitone_count, 6);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 54,
+    "text": "        let interval = Interval::between(&f, &cb).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 55,
+    "text": "        assert_eq!(interval.quality, Quality::Diminished);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 56,
+    "text": "        assert_eq!(interval.number, Number::Fifth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 57,
+    "text": "        assert_eq!(interval.semitone_count, 6);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 64,
+    "text": "        let interval = Interval::between(&c, &g).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 65,
+    "text": "        assert_eq!(interval.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 66,
+    "text": "        assert_eq!(interval.number, Number::Fifth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 67,
+    "text": "        assert_eq!(interval.semitone_count, 7);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 74,
+    "text": "        let interval = Interval::between(&e, &f).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 75,
+    "text": "        assert_eq!(interval.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 76,
+    "text": "        assert_eq!(interval.number, Number::Second);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 77,
+    "text": "        assert_eq!(interval.semitone_count, 1);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 84,
+    "text": "        let interval = Interval::between(&c, &d).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 85,
+    "text": "        assert_eq!(interval.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 86,
+    "text": "        assert_eq!(interval.number, Number::Second);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 87,
+    "text": "        assert_eq!(interval.semitone_count, 2);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 95,
+    "text": "        let interval = Interval::between(&fs, &bb).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 96,
+    "text": "        assert_eq!(interval.number, Number::Fourth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 97,
+    "text": "        assert_eq!(interval.semitone_count, 4);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 98,
+    "text": "        assert_eq!(interval.quality, Quality::Diminished);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 106,
+    "text": "        let interval = Interval::between(&c, &cs).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 107,
+    "text": "        assert_eq!(interval.quality, Quality::Augmented);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 108,
+    "text": "        assert_eq!(interval.number, Number::Unison);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 109,
+    "text": "        assert_eq!(interval.semitone_count, 1);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 116,
+    "text": "        let interval = Interval::between(&c, &b).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 117,
+    "text": "        assert_eq!(interval.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 118,
+    "text": "        assert_eq!(interval.number, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 119,
+    "text": "        assert_eq!(interval.semitone_count, 11);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 126,
+    "text": "        let interval = Interval::between(&c, &bb).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 127,
+    "text": "        assert_eq!(interval.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 128,
+    "text": "        assert_eq!(interval.number, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 129,
+    "text": "        assert_eq!(interval.semitone_count, 10);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 136,
+    "text": "        let interval = Interval::between(&c, &c).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 137,
+    "text": "        assert_eq!(interval.number, Number::Unison);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 10,
+    "text": "        let interval = Interval::from_semitone(13).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 11,
+    "text": "        assert_eq!(interval.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 12,
+    "text": "        assert_eq!(interval.number, Number::Ninth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 13,
+    "text": "        assert_eq!(interval.semitone_count, 13);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 18,
+    "text": "        let interval = Interval::from_semitone(14).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 19,
+    "text": "        assert_eq!(interval.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 20,
+    "text": "        assert_eq!(interval.number, Number::Ninth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 25,
+    "text": "        let interval = Interval::from_semitone(15).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 26,
+    "text": "        assert_eq!(interval.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 27,
+    "text": "        assert_eq!(interval.number, Number::Tenth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 32,
+    "text": "        let interval = Interval::from_semitone(17).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 33,
+    "text": "        assert_eq!(interval.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 34,
+    "text": "        assert_eq!(interval.number, Number::Eleventh);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 40,
+    "text": "        let interval = Interval::from_semitone(18).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 41,
+    "text": "        assert_eq!(interval.quality, Quality::Diminished);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 42,
+    "text": "        assert_eq!(interval.number, Number::Twelfth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 47,
+    "text": "        let interval = Interval::from_semitone(19).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 48,
+    "text": "        assert_eq!(interval.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 49,
+    "text": "        assert_eq!(interval.number, Number::Twelfth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 54,
+    "text": "        let interval = Interval::from_semitone(21).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 55,
+    "text": "        assert_eq!(interval.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 56,
+    "text": "        assert_eq!(interval.number, Number::Thirteenth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 61,
+    "text": "        let interval = Interval::from_semitone(24).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 62,
+    "text": "        assert_eq!(interval.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 63,
+    "text": "        assert_eq!(interval.number, Number::Fifteenth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 68,
+    "text": "        let simple = Interval::from_semitone(7).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 70,
+    "text": "        let compound = Interval::from_semitone(14).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 72,
+    "text": "        let octave = Interval::from_semitone(12).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 78,
+    "text": "        let compound = Interval::from_semitone(14).unwrap(); // Major 9th"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 80,
+    "text": "        assert_eq!(simple.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 81,
+    "text": "        assert_eq!(simple.number, Number::Second);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 82,
+    "text": "        assert_eq!(simple.semitone_count, 2);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 87,
+    "text": "        let interval = Interval::from_semitone(7).unwrap(); // P5"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 94,
+    "text": "        assert!(Interval::from_semitone(25).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 19,
+    "text": "        let major_second = Interval::from_semitone(2).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 37,
+    "text": "        let major_second = Interval::from_semitone(2).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 47,
+    "text": "        let octave_interval = Interval::from_semitone(12).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 61,
+    "text": "        let major_third = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 71,
+    "text": "        let p5 = Interval::from_semitone(7).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 83,
+    "text": "        let unison = Interval::from_semitone(0).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 86,
+    "text": "        assert_eq!(inverted.unwrap().semitone_count, unison.semitone_count);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 94,
+    "text": "            let interval = Interval::from_semitone(list[i]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 97,
+    "text": "            assert_eq!(inverted.unwrap().semitone_count, list[list.len() - i - 1]);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 104,
+    "text": "            (Interval::from_semitone(0).unwrap(), \"1\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 105,
+    "text": "            (Interval::from_semitone(1).unwrap(), \"m2\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 106,
+    "text": "            (Interval::from_semitone(2).unwrap(), \"M2\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 107,
+    "text": "            (Interval::from_semitone(3).unwrap(), \"m3\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 108,
+    "text": "            (Interval::from_semitone(4).unwrap(), \"M3\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 109,
+    "text": "            (Interval::from_semitone(5).unwrap(), \"P4\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 110,
+    "text": "            (Interval::from_semitone(6).unwrap(), \"T\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 111,
+    "text": "            (Interval::from_semitone(7).unwrap(), \"P5\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 112,
+    "text": "            (Interval::from_semitone(8).unwrap(), \"m6\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 113,
+    "text": "            (Interval::from_semitone(9).unwrap(), \"M6\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 114,
+    "text": "            (Interval::from_semitone(10).unwrap(), \"m7\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 115,
+    "text": "            (Interval::from_semitone(11).unwrap(), \"M7\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 116,
+    "text": "            (Interval::from_semitone(12).unwrap(), \"1\"),"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 127,
+    "text": "        assert!(Interval::from_semitone(13).is_ok());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 128,
+    "text": "        assert!(Interval::from_semitone(24).is_ok());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 129,
+    "text": "        assert!(Interval::from_semitone(25).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 130,
+    "text": "        assert!(Interval::from_semitone(100).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 131,
+    "text": "        assert!(Interval::from_semitone(255).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 138,
+    "text": "        let result = Interval::from_semitones(&semitones);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 143,
+    "text": "            assert_eq!(intervals[i].semitone_count, semitone);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 148,
+    "text": "        assert!(Interval::from_semitones(&empty).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 152,
+    "text": "        assert!(Interval::from_semitones(&invalid_semitones).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 156,
+    "text": "        assert!(Interval::from_semitones(&compound_semitones).is_ok());"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 167,
+    "text": "        let major_third = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 168,
+    "text": "        let minor_third = Interval::from_semitone(3).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 171,
+    "text": "        let notes = Interval::to_notes(root.clone(), intervals);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 197,
+    "text": "        let perfect_fifth = Interval::from_semitone(7).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 198,
+    "text": "        let perfect_fourth = Interval::from_semitone(5).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 201,
+    "text": "        let notes = Interval::to_notes_reverse(root.clone(), intervals);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 222,
+    "text": "        let unison = Interval::from_semitone(0).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 223,
+    "text": "        assert_eq!(unison.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 224,
+    "text": "        assert_eq!(unison.number, Number::Unison);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 226,
+    "text": "        let perfect_fourth = Interval::from_semitone(5).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 227,
+    "text": "        assert_eq!(perfect_fourth.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 228,
+    "text": "        assert_eq!(perfect_fourth.number, Number::Fourth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 230,
+    "text": "        let perfect_fifth = Interval::from_semitone(7).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 231,
+    "text": "        assert_eq!(perfect_fifth.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 232,
+    "text": "        assert_eq!(perfect_fifth.number, Number::Fifth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 234,
+    "text": "        let octave = Interval::from_semitone(12).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 235,
+    "text": "        assert_eq!(octave.quality, Quality::Perfect);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 236,
+    "text": "        assert_eq!(octave.number, Number::Octave);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 239,
+    "text": "        let major_second = Interval::from_semitone(2).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 240,
+    "text": "        assert_eq!(major_second.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 241,
+    "text": "        assert_eq!(major_second.number, Number::Second);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 243,
+    "text": "        let major_third = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 244,
+    "text": "        assert_eq!(major_third.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 245,
+    "text": "        assert_eq!(major_third.number, Number::Third);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 248,
+    "text": "        let minor_second = Interval::from_semitone(1).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 249,
+    "text": "        assert_eq!(minor_second.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 250,
+    "text": "        assert_eq!(minor_second.number, Number::Second);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 252,
+    "text": "        let minor_third = Interval::from_semitone(3).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 253,
+    "text": "        assert_eq!(minor_third.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 254,
+    "text": "        assert_eq!(minor_third.number, Number::Third);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 257,
+    "text": "        let tritone = Interval::from_semitone(6).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 258,
+    "text": "        assert_eq!(tritone.quality, Quality::Diminished);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 259,
+    "text": "        assert_eq!(tritone.number, Number::Fifth);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 267,
+    "text": "        let minor_second = Interval::from_semitone(1).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 268,
+    "text": "        assert_eq!(minor_second.step, Some(Step::Half));"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 270,
+    "text": "        let major_second = Interval::from_semitone(2).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 271,
+    "text": "        assert_eq!(major_second.step, Some(Step::Whole));"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 273,
+    "text": "        let tritone = Interval::from_semitone(6).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 274,
+    "text": "        assert_eq!(tritone.step, Some(Step::Tritone));"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 277,
+    "text": "        let major_third = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 278,
+    "text": "        assert_eq!(major_third.step, None);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 280,
+    "text": "        let perfect_fifth = Interval::from_semitone(7).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 281,
+    "text": "        assert_eq!(perfect_fifth.step, None);"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 288,
+    "text": "        let result = Interval::from_semitones(empty);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 12,
+    "text": "        let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 14,
+    "text": "        assert_eq!(result.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 15,
+    "text": "        assert_eq!(result.root.as_u8(), 0);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 20,
+    "text": "        let c_minor = Chord::new(Pitch::from(C), Quality::Minor, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 22,
+    "text": "        assert_eq!(result.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 23,
+    "text": "        assert_eq!(result.root.as_u8(), 0);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 28,
+    "text": "        let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 30,
+    "text": "        assert_eq!(result.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 31,
+    "text": "        assert_eq!(result.root.as_u8(), 9); // A"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 36,
+    "text": "        let a_minor = Chord::new(Pitch::from(A), Quality::Minor, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 38,
+    "text": "        assert_eq!(result.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 39,
+    "text": "        assert_eq!(result.root.as_u8(), 0); // C"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 44,
+    "text": "        let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 46,
+    "text": "        assert_eq!(result.quality, Quality::Minor);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 47,
+    "text": "        assert_eq!(result.root.as_u8(), 4); // E"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 52,
+    "text": "        let e_minor = Chord::new(Pitch::from(E), Quality::Minor, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 54,
+    "text": "        assert_eq!(result.quality, Quality::Major);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 55,
+    "text": "        assert_eq!(result.root.as_u8(), 0); // C"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 60,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 63,
+    "text": "        assert_eq!(result.root.as_u8(), chord.root.as_u8());"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 64,
+    "text": "        assert_eq!(result.quality, chord.quality);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 69,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 72,
+    "text": "        assert_eq!(result.root.as_u8(), chord.root.as_u8());"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 73,
+    "text": "        assert_eq!(result.quality, chord.quality);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 78,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 81,
+    "text": "        assert_eq!(result.root.as_u8(), chord.root.as_u8());"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 82,
+    "text": "        assert_eq!(result.quality, chord.quality);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 87,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 91,
+    "text": "        assert_eq!(chain[0].root.as_u8(), 0); // C major"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 92,
+    "text": "        assert_eq!(chain[1].quality, Quality::Minor); // C minor (after P)"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 97,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Seventh);"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 103,
+    "text": "        let chord = Chord::new(Pitch::from(C), Quality::Diminished, Number::Triad);"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 56,
+    "text": "        let interval = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 64,
+    "text": "        let interval = Interval::from_semitone(7).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 72,
+    "text": "        let interval = Interval::from_semitone(1).unwrap(); // minor second"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 80,
+    "text": "        let interval = Interval::from_semitone(1).unwrap(); // minor second"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 88,
+    "text": "        let interval = Interval::from_semitone(6).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 13,
+    "text": "        let c_major = Chord::from_regex(\"C major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 25,
+    "text": "        let c_major_scale = Scale::from_regex(\"C major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 42,
+    "text": "        let g_major_scale = Scale::from_regex(\"G major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 58,
+    "text": "        let f_major_scale = Scale::from_regex(\"F major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 74,
+    "text": "        let d_minor = Chord::from_regex(\"D minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 83,
+    "text": "        let fs_major = Chord::from_regex(\"F# major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 95,
+    "text": "        let c_major = Scale::from_regex(\"C major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 113,
+    "text": "        let c_maj7 = Chord::from_regex(\"C major seventh\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 126,
+    "text": "        let b_dim = Chord::from_regex(\"B diminished\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 138,
+    "text": "        let c_chromatic = Scale::from_regex(\"C chromatic\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 206,
+    "text": "        let major_third = Interval::from_semitone(4).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 233,
+    "text": "        let chord = theory::chord::Chord::new("
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 240,
+    "text": "        assert_eq!(chord.root, deserialized.root);"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 241,
+    "text": "        assert_eq!(chord.quality, deserialized.quality);"
+  },
+  {
+    "path": "crates/mt/tests/quartal/test_types.rs",
+    "line": 92,
+    "text": "    assert_eq!(qis.intervals(), [4, 5, 6]);"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 340,
+    "text": "        .find(|s| s.scale_type() == ScaleType::PentatonicMajor && s.root() == 0);"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 353,
+    "text": "        .find(|s| s.scale_type() == ScaleType::WholeTone);"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_orbit.rs",
+    "line": 249,
+    "text": "        let [a, b, c] = is.intervals();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_types.rs",
+    "line": 120,
+    "text": "        assert_eq!(is.intervals(), [6, 7, 8]);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 27,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 38,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 49,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 63,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 74,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 85,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 99,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 110,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 121,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 135,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 146,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 167,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 178,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 189,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 208,
+    "text": "        let scale = Scale::from_regex(\"C pentatonic major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 209,
+    "text": "        assert_eq!(scale.scale_type, ScaleType::PentatonicMajor);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 210,
+    "text": "        assert_eq!(scale.mode, Some(Mode::PentatonicMajor));"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 214,
+    "text": "        let scale = Scale::from_regex(\"A pentatonic minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 215,
+    "text": "        assert_eq!(scale.scale_type, ScaleType::PentatonicMinor);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 216,
+    "text": "        assert_eq!(scale.mode, Some(Mode::PentatonicMinor));"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 220,
+    "text": "        let scale = Scale::from_regex(\"E blues\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 221,
+    "text": "        assert_eq!(scale.scale_type, ScaleType::Blues);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 222,
+    "text": "        assert_eq!(scale.mode, Some(Mode::Blues));"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 226,
+    "text": "        let scale = Scale::from_regex(\"F chromatic\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 227,
+    "text": "        assert_eq!(scale.scale_type, ScaleType::Chromatic);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 228,
+    "text": "        assert_eq!(scale.mode, Some(Mode::Chromatic));"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 231,
+    "text": "        let scale = Scale::from_regex(\"G whole tone\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 232,
+    "text": "        assert_eq!(scale.scale_type, ScaleType::WholeTone);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 233,
+    "text": "        assert_eq!(scale.mode, Some(Mode::WholeTone));"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 239,
+    "text": "        let scale1 = Scale::from_regex(\"C pent maj\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 240,
+    "text": "        let scale2 = Scale::from_regex(\"C pentatonic major\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 241,
+    "text": "        assert_eq!(scale1.scale_type, scale2.scale_type);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 242,
+    "text": "        assert_eq!(scale1.mode, scale2.mode);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 244,
+    "text": "        let scale1 = Scale::from_regex(\"A pent min\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 245,
+    "text": "        let scale2 = Scale::from_regex(\"A pentatonic minor\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 246,
+    "text": "        assert_eq!(scale1.scale_type, scale2.scale_type);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 247,
+    "text": "        assert_eq!(scale1.mode, scale2.mode);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 249,
+    "text": "        let scale1 = Scale::from_regex(\"D wholetone\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 250,
+    "text": "        let scale2 = Scale::from_regex(\"D whole tone\").unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 251,
+    "text": "        assert_eq!(scale1.scale_type, scale2.scale_type);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 252,
+    "text": "        assert_eq!(scale1.mode, scale2.mode);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 258,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 278,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 45,
+    "text": "                Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 67,
+    "text": "                Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 110,
+    "text": "                Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_identify.rs",
+    "line": 16,
+    "text": "        let matches = Scale::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_identify.rs",
+    "line": 28,
+    "text": "        let matches = Scale::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_identify.rs",
+    "line": 42,
+    "text": "        let matches = Scale::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_identify.rs",
+    "line": 55,
+    "text": "        let matches = Scale::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_identify.rs",
+    "line": 63,
+    "text": "        let matches = Scale::identify(&[]);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_identify.rs",
+    "line": 71,
+    "text": "        let matches = Scale::identify(&notes);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_regex.rs",
+    "line": 83,
+    "text": "            let scale = Scale::from_regex(string).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_regex.rs",
+    "line": 84,
+    "text": "            assert_eq!(scale.mode.unwrap(), mode);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_regex.rs",
+    "line": 85,
+    "text": "            assert_eq!(scale.tonic, pitch);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_regex.rs",
+    "line": 86,
+    "text": "            assert_eq!(scale.scale_type, scale_type);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 41,
+    "text": "                Scale::new(*scale_type, Pitch::from(C), 4, *mode, Direction::Ascending).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 47,
+    "text": "                    Scale::new(*scale_type, Pitch::from(C), 4, *mode, Direction::Descending)"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 54,
+    "text": "            if scale_ascending.scale_type == Diatonic {"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 55,
+    "text": "                if let Some(mode) = scale_ascending.mode {"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 62,
+    "text": "        let mel_minor_desc = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 76,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 92,
+    "text": "        let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 104,
+    "text": "                Interval::from_semitone(0).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 105,
+    "text": "                Interval::from_semitone(2).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 106,
+    "text": "                Interval::from_semitone(4).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 107,
+    "text": "                Interval::from_semitone(5).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 108,
+    "text": "                Interval::from_semitone(7).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 109,
+    "text": "                Interval::from_semitone(9).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 110,
+    "text": "                Interval::from_semitone(11).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 273,
+    "text": "            let scale1 = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 282,
+    "text": "            let scale2 = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 324,
+    "text": "                Scale::from_regex(invalid_scale).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 333,
+    "text": "        let default_scale = Scale::default();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 334,
+    "text": "        assert_eq!(default_scale.tonic, Pitch::new(NoteLetter::C, 0));"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 336,
+    "text": "        assert_eq!(default_scale.scale_type, ScaleType::Diatonic);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 337,
+    "text": "        assert_eq!(default_scale.mode, Some(Mode::Ionian));"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 338,
+    "text": "        assert_eq!(default_scale.direction, Direction::Ascending);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 344,
+    "text": "            Scale::from_regex_in_direction(\"C major\", Direction::Descending).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 361,
+    "text": "        let dorian = Scale::new("
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 10,
+    "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 19,
+    "text": "        let pcs = PitchClassSet::new(&[13, 16, 19]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 28,
+    "text": "        let pcs = PitchClassSet::new(&[0, 0, 4, 7, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 34,
+    "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 43,
+    "text": "        let pcs = PitchClassSet::new(&[10, 11]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 52,
+    "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 61,
+    "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 67,
+    "text": "        let pcs = PitchClassSet::new(&[7, 0, 4]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 73,
+    "text": "        let pcs = PitchClassSet::new(&[11, 0, 1]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 80,
+    "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 86,
+    "text": "        let pcs = PitchClassSet::new(&[0, 3, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 93,
+    "text": "        let c = PitchClassSet::new(&[0, 4, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 94,
+    "text": "        let d = PitchClassSet::new(&[2, 6, 9]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 103,
+    "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 111,
+    "text": "        let pcs = PitchClassSet::new(&[0, 1, 2]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 118,
+    "text": "        let pcs = PitchClassSet::new(&[0, 6]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 124,
+    "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 130,
+    "text": "        let pcs = PitchClassSet::new(&[0, 3, 6]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 136,
+    "text": "        let pcs = PitchClassSet::new(&[0, 4, 8]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 142,
+    "text": "        let pcs = PitchClassSet::new(&[0, 1, 2]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 149,
+    "text": "        let pcs = PitchClassSet::new(&[0, 3, 6, 9]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 156,
+    "text": "        let pcs = PitchClassSet::new(&[2, 6, 9]);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 162,
+    "text": "        let pcs = PitchClassSet::new(&[]);"
+  }
+]

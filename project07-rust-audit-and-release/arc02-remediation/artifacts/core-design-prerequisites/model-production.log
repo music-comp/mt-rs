@@ -1,0 +1,137 @@
+crates/mt-cli/src/cli.rs:214:     match Scale::from_regex_in_direction(&scale_args, direction) {
+crates/mt-cli/src/cli.rs:236:     match Chord::from_regex(&chord_args) {
+crates/mt-cli/src/cli.rs:443:                 ps.scale_type(),
+crates/mt-cli/src/cli.rs:444:                 pc_to_note_name(ps.root()),
+crates/mt-cli/src/cli.rs:461:                 ps.scale_type(),
+crates/mt-cli/src/cli.rs:462:                 pc_to_note_name(ps.root()),
+crates/mt-cli/src/cli.rs:573:                     scale_type: format!("{}", ps.scale_type()),
+crates/mt-cli/src/cli.rs:574:                     root: ps.root(),
+crates/mt/src/analysis/roman.rs:31:         .find(|dc| dc.root.as_u8() == chord.root.as_u8())?;
+crates/mt/src/analysis/roman.rs:36:     let base = match chord.quality {
+crates/mt/src/analysis/roman.rs:42:     let suffix = match (&chord.quality, &chord.number) {
+crates/mt/src/analysis/roman.rs:61:         quality: chord.quality,
+crates/mt/src/analysis/roman.rs:62:         number: chord.number,
+crates/mt/src/analysis/secondary.rs:31:     if !matches!(chord.quality, Quality::Major | Quality::Dominant) {
+crates/mt/src/analysis/secondary.rs:36:     let chord_root_pc = chord.root.as_u8();
+crates/mt/src/analysis/secondary.rs:39:         let target_pc = dc.root.as_u8();
+crates/mt/src/analysis/secondary.rs:43:             let seventh_suffix = match chord.number {
+crates/mt/src/analysis/secondary.rs:49:             let target_label = match dc.quality {
+crates/mt/src/chord/mod.rs:71:         Chord::from_interval(notes[0], &intervals)
+crates/mt/src/chord/mod.rs:143:                 let root_chord = Self::new(root, chord.quality, chord.number);
+crates/mt/src/chord/mod.rs:149:                 chord.inversion = inversion as u8;
+crates/mt/src/chord/mod.rs:162:             (Major, Triad) | (Dominant, Triad) => Interval::from_semitones(&[4, 3]),
+crates/mt/src/chord/mod.rs:163:             (Minor, Triad) => Interval::from_semitones(&[3, 4]),
+crates/mt/src/chord/mod.rs:164:             (Suspended2, Triad) => Interval::from_semitones(&[2, 5]),
+crates/mt/src/chord/mod.rs:165:             (Suspended4, Triad) => Interval::from_semitones(&[5, 2]),
+crates/mt/src/chord/mod.rs:166:             (Augmented, Triad) => Interval::from_semitones(&[4, 4]),
+crates/mt/src/chord/mod.rs:167:             (Diminished, Triad) | (HalfDiminished, Triad) => Interval::from_semitones(&[3, 3]),
+crates/mt/src/chord/mod.rs:169:             (Major, Seventh) | (Major, MajorSeventh) => Interval::from_semitones(&[4, 3, 4]),
+crates/mt/src/chord/mod.rs:170:             (Minor, Seventh) => Interval::from_semitones(&[3, 4, 3]),
+crates/mt/src/chord/mod.rs:171:             (Augmented, Seventh) => Interval::from_semitones(&[4, 4, 2]),
+crates/mt/src/chord/mod.rs:172:             (Augmented, MajorSeventh) => Interval::from_semitones(&[4, 4, 3]),
+crates/mt/src/chord/mod.rs:173:             (Diminished, Seventh) => Interval::from_semitones(&[3, 3, 3]),
+crates/mt/src/chord/mod.rs:174:             (HalfDiminished, Seventh) => Interval::from_semitones(&[3, 3, 4]),
+crates/mt/src/chord/mod.rs:175:             (Minor, MajorSeventh) => Interval::from_semitones(&[3, 4, 4]),
+crates/mt/src/chord/mod.rs:176:             (Dominant, Seventh) => Interval::from_semitones(&[4, 3, 3]),
+crates/mt/src/chord/mod.rs:178:             (Dominant, MajorSeventh) => Interval::from_semitones(&[4, 3, 4]),
+crates/mt/src/chord/mod.rs:180:                 Interval::from_semitones(&[3, 3, 5])
+crates/mt/src/chord/mod.rs:183:             (Dominant, Ninth) => Interval::from_semitones(&[4, 3, 3, 4]),
+crates/mt/src/chord/mod.rs:184:             (Major, Ninth) => Interval::from_semitones(&[4, 3, 4, 3]),
+crates/mt/src/chord/mod.rs:185:             (Minor, Ninth) => Interval::from_semitones(&[3, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:186:             (Augmented, Ninth) => Interval::from_semitones(&[4, 4, 2, 4]),
+crates/mt/src/chord/mod.rs:187:             (Diminished, Ninth) => Interval::from_semitones(&[3, 3, 3, 5]),
+crates/mt/src/chord/mod.rs:188:             (HalfDiminished, Ninth) => Interval::from_semitones(&[3, 3, 4, 4]),
+crates/mt/src/chord/mod.rs:190:             (Dominant, Eleventh) => Interval::from_semitones(&[4, 3, 3, 4, 3]),
+crates/mt/src/chord/mod.rs:191:             (Major, Eleventh) => Interval::from_semitones(&[4, 3, 4, 3, 3]),
+crates/mt/src/chord/mod.rs:192:             (Minor, Eleventh) => Interval::from_semitones(&[3, 4, 3, 4, 3]),
+crates/mt/src/chord/mod.rs:193:             (Augmented, Eleventh) => Interval::from_semitones(&[4, 4, 2, 4, 3]),
+crates/mt/src/chord/mod.rs:194:             (Diminished, Eleventh) => Interval::from_semitones(&[3, 3, 3, 5, 3]),
+crates/mt/src/chord/mod.rs:195:             (HalfDiminished, Eleventh) => Interval::from_semitones(&[3, 3, 4, 4, 3]),
+crates/mt/src/chord/mod.rs:197:             (Dominant, Thirteenth) => Interval::from_semitones(&[4, 3, 3, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:198:             (Major, Thirteenth) => Interval::from_semitones(&[4, 3, 4, 3, 3, 4]),
+crates/mt/src/chord/mod.rs:199:             (Minor, Thirteenth) => Interval::from_semitones(&[3, 4, 3, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:200:             (Augmented, Thirteenth) => Interval::from_semitones(&[4, 4, 2, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:201:             (Diminished, Thirteenth) => Interval::from_semitones(&[3, 3, 3, 5, 3, 4]),
+crates/mt/src/chord/mod.rs:202:             (HalfDiminished, Thirteenth) => Interval::from_semitones(&[3, 3, 4, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:204:             (Suspended2, Seventh) => Interval::from_semitones(&[2, 5, 3]),
+crates/mt/src/chord/mod.rs:205:             (Suspended4, Seventh) => Interval::from_semitones(&[5, 2, 3]),
+crates/mt/src/chord/mod.rs:207:             (Suspended2, _) => Interval::from_semitones(&[2, 5]),
+crates/mt/src/chord/mod.rs:208:             (Suspended4, _) => Interval::from_semitones(&[5, 2]),
+crates/mt/src/chord/mod.rs:242:             Chord::with_inversion(pitch, quality, number, inversion_num_option.unwrap_or(0));
+crates/mt/src/chord/mod.rs:252:                 return Ok(Chord::with_inversion(
+crates/mt/src/chord/mod.rs:268:             pitch: self.root,
+crates/mt/src/chord/mod.rs:271:         let mut notes = Interval::to_notes(root_note, self.intervals.clone());
+crates/mt/src/chord/mod.rs:282:         let letter_offsets: &[u8] = match self.quality {
+crates/mt/src/chord/mod.rs:291:             let target_letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);
+crates/mt/src/chord/mod.rs:310:         notes.rotate_left(self.inversion as usize);
+crates/mt/src/figured_bass/mod.rs:100:     if let Ok(scale) = Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending) {
+crates/mt/src/harmony/compatibility.rs:9:     Scale::identify(&chord_pitches)
+crates/mt/src/harmony/diatonic.rs:39:     let scale = match Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending) {
+crates/mt/src/harmony/diatonic.rs:76:         let chord = Chord::new(root, quality, number);
+crates/mt/src/interval/mod.rs:206:                 number = match simple.number {
+crates/mt/src/interval/mod.rs:217:                 quality = simple.quality;
+crates/mt/src/interval/mod.rs:234:         self.semitone_count > 12
+crates/mt/src/interval/mod.rs:239:         if self.semitone_count <= 12 {
+crates/mt/src/interval/mod.rs:242:             Interval::from_semitone(self.semitone_count - 12).unwrap_or(*self)
+crates/mt/src/interval/mod.rs:325:         if self.semitone_count == 12 {
+crates/mt/src/interval/mod.rs:328:             let adjusted = (12 + (12i16 - self.semitone_count as i16)) % 12;
+crates/mt/src/interval/mod.rs:337:         let excess_octave = (first_note.pitch.as_u8() + self.semitone_count) / 12;
+crates/mt/src/interval/mod.rs:349:         let raw_diff = first_note.pitch.as_u8() as i16 - self.semitone_count as i16;
+crates/mt/src/interval/mod.rs:433:             _ => write!(f, "{}{}", self.quality, self.number),
+crates/mt/src/lib.rs:21: //! let scale = Scale::new(
+crates/mt/src/lib.rs:32: //! let chord = Chord::new(Pitch::from(C), ChordQuality::Major, ChordNumber::Triad);
+crates/mt/src/neo_riemannian/mod.rs:32:     if chord.number != Number::Triad || !matches!(chord.quality, Quality::Major | Quality::Minor) {
+crates/mt/src/neo_riemannian/mod.rs:38:     let root_pc = chord.root.as_u8();
+crates/mt/src/neo_riemannian/mod.rs:39:     let (new_root_pc, new_quality) = match (chord.quality, op) {
+crates/mt/src/neo_riemannian/mod.rs:57:     Ok(Chord::new(
+crates/mt/src/note/key_signature.rs:217:         let prefer_sharps = self.tonic.accidental > 0
+crates/mt/src/note/key_signature.rs:218:             || (self.tonic.accidental >= 0
+crates/mt/src/note/key_signature.rs:220:                     self.tonic.letter,
+crates/mt/src/note/key_signature.rs:255:         match self.mode {
+crates/mt/src/note/key_signature.rs:259:                 let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;
+crates/mt/src/note/key_signature.rs:263:                 let relative_major_semitones = (self.tonic.as_u8() + 12 - 2) % 12;
+crates/mt/src/note/key_signature.rs:267:                 let relative_major_semitones = (self.tonic.as_u8() + 12 - 4) % 12;
+crates/mt/src/note/key_signature.rs:271:                 let relative_major_semitones = (self.tonic.as_u8() + 12 - 5) % 12;
+crates/mt/src/note/key_signature.rs:275:                 let relative_major_semitones = (self.tonic.as_u8() + 12 - 7) % 12;
+crates/mt/src/note/key_signature.rs:279:                 let relative_major_semitones = (self.tonic.as_u8() + 12 - 11) % 12;
+crates/mt/src/note/key_signature.rs:284:                 let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;
+crates/mt/src/note/key_signature.rs:289:                 (self.tonic.letter, self.tonic.accidental)
+crates/mt/src/note/pitch.rs:87:         Pitch::from_u8((self.as_u8() + interval.semitone_count) % 12)
+crates/mt/src/note/pitch.rs:93:         Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count) % 12)
+crates/mt/src/note/pitch.rs:207:         let new_pitch = current_pitch + interval.semitone_count;
+crates/mt/src/note/pitch.rs:215:         let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;
+crates/mt/src/note/pitch.rs:228:         let new_pitch = current_pitch + interval.semitone_count;
+crates/mt/src/note/pitch.rs:240:         let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;
+crates/mt/src/quintal/modes.rs:168:     let intervals = is.intervals();
+crates/mt/src/quintal/modes.rs:275:         self.scale_type
+crates/mt/src/quintal/modes.rs:279:         self.root
+crates/mt/src/quintal/modes.rs:324:         let pcs_set = PitchClassSet::new(&repr.pcs);
+crates/mt/src/quintal/modes.rs:530:             .then_with(|| a.scale_type().cmp(&b.scale_type()))
+crates/mt/src/quintal/modes.rs:531:             .then_with(|| a.root().cmp(&b.root()))
+crates/mt/src/quintal/modes.rs:654:         assert_eq!(ps.scale_type(), ScaleType::PentatonicMajor);
+crates/mt/src/quintal/modes.rs:655:         assert_eq!(ps.root(), 0);
+crates/mt/src/quintal/modes.rs:747:             .find(|s| s.scale_type() == ScaleType::PentatonicMajor && s.root() == 0);
+crates/mt/src/quintal/types.rs:183:         self.interval_structure().intervals()
+crates/mt/src/scale/mod.rs:52:             ScaleType::Diatonic => Interval::from_semitones(&[2, 2, 1, 2, 2, 2, 1]),
+crates/mt/src/scale/mod.rs:53:             ScaleType::HarmonicMinor => Interval::from_semitones(&[2, 1, 2, 2, 1, 3, 1]),
+crates/mt/src/scale/mod.rs:56:                 Interval::from_semitones(&[2, 1, 2, 2, 1, 2, 2])
+crates/mt/src/scale/mod.rs:58:             ScaleType::MelodicMinor => Interval::from_semitones(&[2, 1, 2, 2, 2, 2, 1]),
+crates/mt/src/scale/mod.rs:59:             ScaleType::PentatonicMajor => Interval::from_semitones(&[2, 2, 3, 2, 3]),
+crates/mt/src/scale/mod.rs:60:             ScaleType::PentatonicMinor => Interval::from_semitones(&[3, 2, 2, 3, 2]),
+crates/mt/src/scale/mod.rs:61:             ScaleType::Blues => Interval::from_semitones(&[3, 2, 1, 1, 3, 2]),
+crates/mt/src/scale/mod.rs:62:             ScaleType::Chromatic => Interval::from_semitones(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+crates/mt/src/scale/mod.rs:63:             ScaleType::WholeTone => Interval::from_semitones(&[2, 2, 2, 2, 2, 2]),
+crates/mt/src/scale/mod.rs:64:             ScaleType::Octatonic => Interval::from_semitones(&[1, 2, 1, 2, 1, 2, 1, 2]),
+crates/mt/src/scale/mod.rs:106:         let scale = Scale::new(scale_type, tonic, octave, Some(mode), direction)?;
+crates/mt/src/scale/mod.rs:133:                     Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending)
+crates/mt/src/scale/mod.rs:153:         for interval in &self.intervals {
+crates/mt/src/scale/mod.rs:154:             qualities.push(Interval::from_semitone(sum).unwrap());
+crates/mt/src/scale/mod.rs:155:             sum += interval.semitone_count;
+crates/mt/src/scale/mod.rs:168:             pitch: self.tonic,
+crates/mt/src/scale/mod.rs:171:         let intervals_clone = self.intervals.clone();
+crates/mt/src/scale/mod.rs:175:         let effective_mode = self.mode.or(match self.scale_type {
+crates/mt/src/scale/mod.rs:182:         let key_signature = KeySignature::new_with_mode(self.tonic, effective_mode);
+crates/mt/src/scale/mod.rs:184:         let mut notes = match &self.direction {
+crates/mt/src/scale/mod.rs:185:             Ascending => Interval::to_notes(root_note, intervals_clone),
+crates/mt/src/scale/mod.rs:186:             Descending => Interval::to_notes_reverse(root_note, intervals_clone),
+crates/mt/src/scale/mod.rs:202:         Scale::new(

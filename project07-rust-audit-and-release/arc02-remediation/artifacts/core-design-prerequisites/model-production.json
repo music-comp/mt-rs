@@ -1,0 +1,687 @@
+[
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 214,
+    "text": "    match Scale::from_regex_in_direction(&scale_args, direction) {"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 236,
+    "text": "    match Chord::from_regex(&chord_args) {"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 443,
+    "text": "                ps.scale_type(),"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 444,
+    "text": "                pc_to_note_name(ps.root()),"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 461,
+    "text": "                ps.scale_type(),"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 462,
+    "text": "                pc_to_note_name(ps.root()),"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 573,
+    "text": "                    scale_type: format!(\"{}\", ps.scale_type()),"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 574,
+    "text": "                    root: ps.root(),"
+  },
+  {
+    "path": "crates/mt/src/analysis/roman.rs",
+    "line": 31,
+    "text": "        .find(|dc| dc.root.as_u8() == chord.root.as_u8())?;"
+  },
+  {
+    "path": "crates/mt/src/analysis/roman.rs",
+    "line": 36,
+    "text": "    let base = match chord.quality {"
+  },
+  {
+    "path": "crates/mt/src/analysis/roman.rs",
+    "line": 42,
+    "text": "    let suffix = match (&chord.quality, &chord.number) {"
+  },
+  {
+    "path": "crates/mt/src/analysis/roman.rs",
+    "line": 61,
+    "text": "        quality: chord.quality,"
+  },
+  {
+    "path": "crates/mt/src/analysis/roman.rs",
+    "line": 62,
+    "text": "        number: chord.number,"
+  },
+  {
+    "path": "crates/mt/src/analysis/secondary.rs",
+    "line": 31,
+    "text": "    if !matches!(chord.quality, Quality::Major | Quality::Dominant) {"
+  },
+  {
+    "path": "crates/mt/src/analysis/secondary.rs",
+    "line": 36,
+    "text": "    let chord_root_pc = chord.root.as_u8();"
+  },
+  {
+    "path": "crates/mt/src/analysis/secondary.rs",
+    "line": 39,
+    "text": "        let target_pc = dc.root.as_u8();"
+  },
+  {
+    "path": "crates/mt/src/analysis/secondary.rs",
+    "line": 43,
+    "text": "            let seventh_suffix = match chord.number {"
+  },
+  {
+    "path": "crates/mt/src/analysis/secondary.rs",
+    "line": 49,
+    "text": "            let target_label = match dc.quality {"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 71,
+    "text": "        Chord::from_interval(notes[0], &intervals)"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 143,
+    "text": "                let root_chord = Self::new(root, chord.quality, chord.number);"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 149,
+    "text": "                chord.inversion = inversion as u8;"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 162,
+    "text": "            (Major, Triad) | (Dominant, Triad) => Interval::from_semitones(&[4, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 163,
+    "text": "            (Minor, Triad) => Interval::from_semitones(&[3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 164,
+    "text": "            (Suspended2, Triad) => Interval::from_semitones(&[2, 5]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 165,
+    "text": "            (Suspended4, Triad) => Interval::from_semitones(&[5, 2]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 166,
+    "text": "            (Augmented, Triad) => Interval::from_semitones(&[4, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 167,
+    "text": "            (Diminished, Triad) | (HalfDiminished, Triad) => Interval::from_semitones(&[3, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 169,
+    "text": "            (Major, Seventh) | (Major, MajorSeventh) => Interval::from_semitones(&[4, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 170,
+    "text": "            (Minor, Seventh) => Interval::from_semitones(&[3, 4, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 171,
+    "text": "            (Augmented, Seventh) => Interval::from_semitones(&[4, 4, 2]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 172,
+    "text": "            (Augmented, MajorSeventh) => Interval::from_semitones(&[4, 4, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 173,
+    "text": "            (Diminished, Seventh) => Interval::from_semitones(&[3, 3, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 174,
+    "text": "            (HalfDiminished, Seventh) => Interval::from_semitones(&[3, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 175,
+    "text": "            (Minor, MajorSeventh) => Interval::from_semitones(&[3, 4, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 176,
+    "text": "            (Dominant, Seventh) => Interval::from_semitones(&[4, 3, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 178,
+    "text": "            (Dominant, MajorSeventh) => Interval::from_semitones(&[4, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 180,
+    "text": "                Interval::from_semitones(&[3, 3, 5])"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 183,
+    "text": "            (Dominant, Ninth) => Interval::from_semitones(&[4, 3, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 184,
+    "text": "            (Major, Ninth) => Interval::from_semitones(&[4, 3, 4, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 185,
+    "text": "            (Minor, Ninth) => Interval::from_semitones(&[3, 4, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 186,
+    "text": "            (Augmented, Ninth) => Interval::from_semitones(&[4, 4, 2, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 187,
+    "text": "            (Diminished, Ninth) => Interval::from_semitones(&[3, 3, 3, 5]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 188,
+    "text": "            (HalfDiminished, Ninth) => Interval::from_semitones(&[3, 3, 4, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 190,
+    "text": "            (Dominant, Eleventh) => Interval::from_semitones(&[4, 3, 3, 4, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 191,
+    "text": "            (Major, Eleventh) => Interval::from_semitones(&[4, 3, 4, 3, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 192,
+    "text": "            (Minor, Eleventh) => Interval::from_semitones(&[3, 4, 3, 4, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 193,
+    "text": "            (Augmented, Eleventh) => Interval::from_semitones(&[4, 4, 2, 4, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 194,
+    "text": "            (Diminished, Eleventh) => Interval::from_semitones(&[3, 3, 3, 5, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 195,
+    "text": "            (HalfDiminished, Eleventh) => Interval::from_semitones(&[3, 3, 4, 4, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 197,
+    "text": "            (Dominant, Thirteenth) => Interval::from_semitones(&[4, 3, 3, 4, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 198,
+    "text": "            (Major, Thirteenth) => Interval::from_semitones(&[4, 3, 4, 3, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 199,
+    "text": "            (Minor, Thirteenth) => Interval::from_semitones(&[3, 4, 3, 4, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 200,
+    "text": "            (Augmented, Thirteenth) => Interval::from_semitones(&[4, 4, 2, 4, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 201,
+    "text": "            (Diminished, Thirteenth) => Interval::from_semitones(&[3, 3, 3, 5, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 202,
+    "text": "            (HalfDiminished, Thirteenth) => Interval::from_semitones(&[3, 3, 4, 4, 3, 4]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 204,
+    "text": "            (Suspended2, Seventh) => Interval::from_semitones(&[2, 5, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 205,
+    "text": "            (Suspended4, Seventh) => Interval::from_semitones(&[5, 2, 3]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 207,
+    "text": "            (Suspended2, _) => Interval::from_semitones(&[2, 5]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 208,
+    "text": "            (Suspended4, _) => Interval::from_semitones(&[5, 2]),"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 242,
+    "text": "            Chord::with_inversion(pitch, quality, number, inversion_num_option.unwrap_or(0));"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 252,
+    "text": "                return Ok(Chord::with_inversion("
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 268,
+    "text": "            pitch: self.root,"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 271,
+    "text": "        let mut notes = Interval::to_notes(root_note, self.intervals.clone());"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 282,
+    "text": "        let letter_offsets: &[u8] = match self.quality {"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 291,
+    "text": "            let target_letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 310,
+    "text": "        notes.rotate_left(self.inversion as usize);"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 100,
+    "text": "    if let Ok(scale) = Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending) {"
+  },
+  {
+    "path": "crates/mt/src/harmony/compatibility.rs",
+    "line": 9,
+    "text": "    Scale::identify(&chord_pitches)"
+  },
+  {
+    "path": "crates/mt/src/harmony/diatonic.rs",
+    "line": 39,
+    "text": "    let scale = match Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending) {"
+  },
+  {
+    "path": "crates/mt/src/harmony/diatonic.rs",
+    "line": 76,
+    "text": "        let chord = Chord::new(root, quality, number);"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 206,
+    "text": "                number = match simple.number {"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 217,
+    "text": "                quality = simple.quality;"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 234,
+    "text": "        self.semitone_count > 12"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 239,
+    "text": "        if self.semitone_count <= 12 {"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 242,
+    "text": "            Interval::from_semitone(self.semitone_count - 12).unwrap_or(*self)"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 325,
+    "text": "        if self.semitone_count == 12 {"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 328,
+    "text": "            let adjusted = (12 + (12i16 - self.semitone_count as i16)) % 12;"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 337,
+    "text": "        let excess_octave = (first_note.pitch.as_u8() + self.semitone_count) / 12;"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 349,
+    "text": "        let raw_diff = first_note.pitch.as_u8() as i16 - self.semitone_count as i16;"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 433,
+    "text": "            _ => write!(f, \"{}{}\", self.quality, self.number),"
+  },
+  {
+    "path": "crates/mt/src/lib.rs",
+    "line": 21,
+    "text": "//! let scale = Scale::new("
+  },
+  {
+    "path": "crates/mt/src/lib.rs",
+    "line": 32,
+    "text": "//! let chord = Chord::new(Pitch::from(C), ChordQuality::Major, ChordNumber::Triad);"
+  },
+  {
+    "path": "crates/mt/src/neo_riemannian/mod.rs",
+    "line": 32,
+    "text": "    if chord.number != Number::Triad || !matches!(chord.quality, Quality::Major | Quality::Minor) {"
+  },
+  {
+    "path": "crates/mt/src/neo_riemannian/mod.rs",
+    "line": 38,
+    "text": "    let root_pc = chord.root.as_u8();"
+  },
+  {
+    "path": "crates/mt/src/neo_riemannian/mod.rs",
+    "line": 39,
+    "text": "    let (new_root_pc, new_quality) = match (chord.quality, op) {"
+  },
+  {
+    "path": "crates/mt/src/neo_riemannian/mod.rs",
+    "line": 57,
+    "text": "    Ok(Chord::new("
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 217,
+    "text": "        let prefer_sharps = self.tonic.accidental > 0"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 218,
+    "text": "            || (self.tonic.accidental >= 0"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 220,
+    "text": "                    self.tonic.letter,"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 255,
+    "text": "        match self.mode {"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 259,
+    "text": "                let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 263,
+    "text": "                let relative_major_semitones = (self.tonic.as_u8() + 12 - 2) % 12;"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 267,
+    "text": "                let relative_major_semitones = (self.tonic.as_u8() + 12 - 4) % 12;"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 271,
+    "text": "                let relative_major_semitones = (self.tonic.as_u8() + 12 - 5) % 12;"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 275,
+    "text": "                let relative_major_semitones = (self.tonic.as_u8() + 12 - 7) % 12;"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 279,
+    "text": "                let relative_major_semitones = (self.tonic.as_u8() + 12 - 11) % 12;"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 284,
+    "text": "                let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 289,
+    "text": "                (self.tonic.letter, self.tonic.accidental)"
+  },
+  {
+    "path": "crates/mt/src/note/pitch.rs",
+    "line": 87,
+    "text": "        Pitch::from_u8((self.as_u8() + interval.semitone_count) % 12)"
+  },
+  {
+    "path": "crates/mt/src/note/pitch.rs",
+    "line": 93,
+    "text": "        Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count) % 12)"
+  },
+  {
+    "path": "crates/mt/src/note/pitch.rs",
+    "line": 207,
+    "text": "        let new_pitch = current_pitch + interval.semitone_count;"
+  },
+  {
+    "path": "crates/mt/src/note/pitch.rs",
+    "line": 215,
+    "text": "        let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;"
+  },
+  {
+    "path": "crates/mt/src/note/pitch.rs",
+    "line": 228,
+    "text": "        let new_pitch = current_pitch + interval.semitone_count;"
+  },
+  {
+    "path": "crates/mt/src/note/pitch.rs",
+    "line": 240,
+    "text": "        let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 168,
+    "text": "    let intervals = is.intervals();"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 275,
+    "text": "        self.scale_type"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 279,
+    "text": "        self.root"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 324,
+    "text": "        let pcs_set = PitchClassSet::new(&repr.pcs);"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 530,
+    "text": "            .then_with(|| a.scale_type().cmp(&b.scale_type()))"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 531,
+    "text": "            .then_with(|| a.root().cmp(&b.root()))"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 654,
+    "text": "        assert_eq!(ps.scale_type(), ScaleType::PentatonicMajor);"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 655,
+    "text": "        assert_eq!(ps.root(), 0);"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 747,
+    "text": "            .find(|s| s.scale_type() == ScaleType::PentatonicMajor && s.root() == 0);"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 183,
+    "text": "        self.interval_structure().intervals()"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 52,
+    "text": "            ScaleType::Diatonic => Interval::from_semitones(&[2, 2, 1, 2, 2, 2, 1]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 53,
+    "text": "            ScaleType::HarmonicMinor => Interval::from_semitones(&[2, 1, 2, 2, 1, 3, 1]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 56,
+    "text": "                Interval::from_semitones(&[2, 1, 2, 2, 1, 2, 2])"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 58,
+    "text": "            ScaleType::MelodicMinor => Interval::from_semitones(&[2, 1, 2, 2, 2, 2, 1]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 59,
+    "text": "            ScaleType::PentatonicMajor => Interval::from_semitones(&[2, 2, 3, 2, 3]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 60,
+    "text": "            ScaleType::PentatonicMinor => Interval::from_semitones(&[3, 2, 2, 3, 2]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 61,
+    "text": "            ScaleType::Blues => Interval::from_semitones(&[3, 2, 1, 1, 3, 2]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 62,
+    "text": "            ScaleType::Chromatic => Interval::from_semitones(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 63,
+    "text": "            ScaleType::WholeTone => Interval::from_semitones(&[2, 2, 2, 2, 2, 2]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 64,
+    "text": "            ScaleType::Octatonic => Interval::from_semitones(&[1, 2, 1, 2, 1, 2, 1, 2]),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 106,
+    "text": "        let scale = Scale::new(scale_type, tonic, octave, Some(mode), direction)?;"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 133,
+    "text": "                    Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending)"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 153,
+    "text": "        for interval in &self.intervals {"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 154,
+    "text": "            qualities.push(Interval::from_semitone(sum).unwrap());"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 155,
+    "text": "            sum += interval.semitone_count;"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 168,
+    "text": "            pitch: self.tonic,"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 171,
+    "text": "        let intervals_clone = self.intervals.clone();"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 175,
+    "text": "        let effective_mode = self.mode.or(match self.scale_type {"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 182,
+    "text": "        let key_signature = KeySignature::new_with_mode(self.tonic, effective_mode);"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 184,
+    "text": "        let mut notes = match &self.direction {"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 185,
+    "text": "            Ascending => Interval::to_notes(root_note, intervals_clone),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 186,
+    "text": "            Descending => Interval::to_notes_reverse(root_note, intervals_clone),"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 202,
+    "text": "        Scale::new("
+  }
+]

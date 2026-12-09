@@ -1,0 +1,150 @@
+crates/mt-cli/src/cli.rs:69: [core_models]     Scale {
+crates/mt-cli/src/cli.rs:82: [core_models]     Chord {
+crates/mt-cli/src/cli.rs:178: [core_models]         Commands::Scale {
+crates/mt-cli/src/cli.rs:183: [core_models]         Commands::Chord { action, args } => run_chord(action, args),
+crates/mt-cli/src/cli.rs:214: [pitch_operations]     match Scale::from_regex_in_direction(&scale_args, direction) {
+crates/mt-cli/src/cli.rs:215: [notes_and_absolute]         Ok(scale) => Ok(scale.format_notes()),
+crates/mt-cli/src/cli.rs:236: [pitch_operations]     match Chord::from_regex(&chord_args) {
+crates/mt-cli/src/cli.rs:237: [notes_and_absolute]         Ok(chord) => Ok(chord.format_notes()),
+crates/mt/src/chord/mod.rs:18: [core_models] pub struct Chord {
+crates/mt/src/chord/mod.rs:33: [core_models] impl Chord {
+crates/mt/src/chord/mod.rs:43: [core_models]         Chord {
+crates/mt/src/chord/mod.rs:57: [pitch_operations]             .map(|x| Pitch::try_parse(x).ok_or_else(|| ChordError::InvalidNote(x.to_string())))
+crates/mt/src/chord/mod.rs:71: [pitch_operations]         Chord::from_interval(notes[0], &intervals)
+crates/mt/src/chord/mod.rs:74: [pitch_operations]     pub fn from_interval(root: Pitch, interval: &[u8]) -> Result<Self, ChordError> {
+crates/mt/src/chord/mod.rs:140: [pitch_operations]             if let Ok(chord) = Self::from_interval(root, &steps) {
+crates/mt/src/chord/mod.rs:145: [notes_and_absolute]                     root_chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/src/chord/mod.rs:149: [core_models]                 chord.inversion = inversion as u8;
+crates/mt/src/chord/mod.rs:214: [pitch_operations]     pub fn from_regex(string: &str) -> Result<Self, ChordError> {
+crates/mt/src/chord/mod.rs:215: [pitch_operations]         let (pitch, pitch_match) = Pitch::from_regex(string)?;
+crates/mt/src/chord/mod.rs:219: [pitch_operations]             Pitch::from_regex(string[slash + 1..].trim())
+crates/mt/src/chord/mod.rs:229: [pitch_operations]         let (quality, quality_match_option) = Quality::from_regex(
+crates/mt/src/chord/mod.rs:234: [pitch_operations]             Number::from_regex(&string[quality_match.end()..])
+crates/mt/src/chord/mod.rs:246: [notes_and_absolute]                 .notes()
+crates/mt/src/chord/mod.rs:265: [core_models] impl Notes for Chord {
+crates/mt/src/chord/mod.rs:266: [notes_and_absolute]     fn notes(&self) -> Vec<Note> {
+crates/mt/src/chord/mod.rs:271: [notes_and_absolute]         let mut notes = Interval::to_notes(root_note, self.intervals.clone());
+crates/mt/src/chord/mod.rs:315: [core_models]             notes.iter_mut().for_each(|note| note.octave -= diff);
+crates/mt/src/chord/mod.rs:321: [core_models]                 notes[i].octave = notes[i - 1].octave + 1;
+crates/mt/src/chord/mod.rs:323: [core_models]                 notes[i].octave = notes[i - 1].octave;
+crates/mt/src/chord/mod.rs:330: [core_models] impl Default for Chord {
+crates/mt/src/chord/mod.rs:334: [core_models]         Chord {
+crates/mt/src/chord/number.rs:32: [pitch_operations]     pub fn from_regex(string: &str) -> Result<(Self, Option<Match<'_>>), ChordError> {
+crates/mt/src/chord/quality.rs:52: [pitch_operations]     pub fn from_regex(string: &str) -> Result<(Self, Option<Match<'_>>), ChordError> {
+crates/mt/src/counterpoint/mod.rs:23: [notes_and_absolute] fn absolute_pitch(note: &Note) -> i16 {
+crates/mt/src/counterpoint/mod.rs:28: [notes_and_absolute]     let diff = (absolute_pitch(b) - absolute_pitch(a)).unsigned_abs() as u8;
+crates/mt/src/counterpoint/mod.rs:63: [notes_and_absolute]     let cp_above = absolute_pitch(&counterpoint[0]) >= absolute_pitch(&cantus_firmus[0]);
+crates/mt/src/counterpoint/mod.rs:78: [notes_and_absolute]         let cp_pitch = absolute_pitch(&counterpoint[i]);
+crates/mt/src/counterpoint/mod.rs:79: [notes_and_absolute]         let cf_pitch = absolute_pitch(&cantus_firmus[i]);
+crates/mt/src/figured_bass/mod.rs:101: [notes_and_absolute]         scale.notes().iter().map(|n| n.pitch.as_u8()).collect()
+crates/mt/src/harmony/compatibility.rs:8: [notes_and_absolute]     let chord_pitches: Vec<Pitch> = chord.notes().iter().map(|n| n.pitch).collect();
+crates/mt/src/harmony/diatonic.rs:44: [notes_and_absolute]     let scale_notes = scale.notes();
+crates/mt/src/harmony/pivot.rs:31: [notes_and_absolute]         let pcs_a: HashSet<u8> = dc_a.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/src/harmony/pivot.rs:34: [notes_and_absolute]             let pcs_b: HashSet<u8> = dc_b.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/src/interval/mod.rs:96: [core_models] pub struct Interval {
+crates/mt/src/interval/mod.rs:107: [core_models] impl Interval {
+crates/mt/src/interval/mod.rs:110: [core_models]         Interval {
+crates/mt/src/interval/mod.rs:224: [core_models]         Ok(Interval {
+crates/mt/src/interval/mod.rs:238: [core_models]     pub fn simple(&self) -> Interval {
+crates/mt/src/interval/mod.rs:314: [core_models]         Ok(Interval {
+crates/mt/src/interval/mod.rs:334: [notes_and_absolute]     pub fn second_note_from(self, first_note: Note) -> Note {
+crates/mt/src/interval/mod.rs:335: [pitch_operations]         let pitch = Pitch::from_interval(first_note.pitch, self);
+crates/mt/src/interval/mod.rs:346: [notes_and_absolute]     pub fn second_note_down_from(self, first_note: Note) -> Note {
+crates/mt/src/interval/mod.rs:347: [pitch_operations]         let pitch = Pitch::from_interval_down(first_note.pitch, self);
+crates/mt/src/interval/mod.rs:359: [notes_and_absolute]     pub fn to_notes(root: Note, intervals: impl IntoIterator<Item = Interval>) -> Vec<Note> {
+crates/mt/src/interval/mod.rs:365: [notes_and_absolute]             let interval_second_note = interval.second_note_from(interval_first_note);
+crates/mt/src/interval/mod.rs:373: [notes_and_absolute]     pub fn to_notes_reverse(
+crates/mt/src/interval/mod.rs:387: [notes_and_absolute]             let interval_second_note = interval.second_note_down_from(interval_first_note);
+crates/mt/src/interval/mod.rs:395: [core_models] impl Default for Interval {
+crates/mt/src/interval/mod.rs:397: [core_models]         Interval {
+crates/mt/src/interval/mod.rs:406: [core_models] impl Display for Interval {
+crates/mt/src/interval/mod.rs:409: [core_models]             Interval {
+crates/mt/src/interval/mod.rs:415: [core_models]             Interval {
+crates/mt/src/interval/mod.rs:421: [core_models]             Interval {
+crates/mt/src/interval/mod.rs:427: [core_models]             Interval {
+crates/mt/src/lib.rs:29: [notes_and_absolute] //! let scale_notes = scale.notes();
+crates/mt/src/lib.rs:34: [notes_and_absolute] //! let chord_notes = chord.notes();
+crates/mt/src/note/mod.rs:37: [notes_and_absolute]     pub fn midi_pitch(&self) -> u8 {
+crates/mt/src/note/mod.rs:65: [notes_and_absolute] /// assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+crates/mt/src/note/mod.rs:66: [notes_and_absolute] /// assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+crates/mt/src/note/mod.rs:67: [notes_and_absolute] /// assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+crates/mt/src/note/mod.rs:68: [notes_and_absolute] /// assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+crates/mt/src/note/mod.rs:70: [notes_and_absolute] pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
+crates/mt/src/note/mod.rs:93: [pitch_operations]     let pitch = Pitch::try_parse(pitch_part).ok_or(NoteError::InvalidPitch)?;
+crates/mt/src/note/mod.rs:106: [notes_and_absolute]     fn notes(&self) -> Vec<Note>;
+crates/mt/src/note/mod.rs:117: [notes_and_absolute]     fn format_notes(&self) -> String {
+crates/mt/src/note/mod.rs:118: [notes_and_absolute]         let notes = self.notes();
+crates/mt/src/note/mod.rs:127: [notes_and_absolute]     fn print_notes(&self) {
+crates/mt/src/note/mod.rs:128: [notes_and_absolute]         print!("{}", self.format_notes());
+crates/mt/src/note/mod.rs:140: [notes_and_absolute]         assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+crates/mt/src/note/mod.rs:141: [notes_and_absolute]         assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+crates/mt/src/note/mod.rs:142: [notes_and_absolute]         assert_eq!(parse_midi_pitch("C0").unwrap(), 12);
+crates/mt/src/note/mod.rs:143: [notes_and_absolute]         assert_eq!(parse_midi_pitch("C-1").unwrap(), 0);
+crates/mt/src/note/mod.rs:144: [notes_and_absolute]         assert_eq!(parse_midi_pitch("C9").unwrap(), 120);
+crates/mt/src/note/mod.rs:145: [notes_and_absolute]         assert_eq!(parse_midi_pitch("G9").unwrap(), 127);
+crates/mt/src/note/mod.rs:150: [notes_and_absolute]         assert_eq!(parse_midi_pitch("C#3").unwrap(), 49);
+crates/mt/src/note/mod.rs:151: [notes_and_absolute]         assert_eq!(parse_midi_pitch("F#4").unwrap(), 66);
+crates/mt/src/note/mod.rs:152: [notes_and_absolute]         assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+crates/mt/src/note/mod.rs:157: [notes_and_absolute]         assert_eq!(parse_midi_pitch("Db3").unwrap(), 49);
+crates/mt/src/note/mod.rs:158: [notes_and_absolute]         assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+crates/mt/src/note/mod.rs:163: [notes_and_absolute]         assert_eq!(parse_midi_pitch("B\u{266d}3").unwrap(), 58);
+crates/mt/src/note/mod.rs:164: [notes_and_absolute]         assert_eq!(parse_midi_pitch("D\u{266d}3").unwrap(), 49);
+crates/mt/src/note/mod.rs:169: [notes_and_absolute]         assert_eq!(parse_midi_pitch("C\u{266f}4").unwrap(), 61);
+crates/mt/src/note/mod.rs:174: [notes_and_absolute]         assert!(parse_midi_pitch("C10").is_err());
+crates/mt/src/note/mod.rs:175: [notes_and_absolute]         assert!(parse_midi_pitch("G#9").is_err());
+crates/mt/src/note/mod.rs:180: [notes_and_absolute]         assert!(parse_midi_pitch("").is_err());
+crates/mt/src/note/mod.rs:181: [notes_and_absolute]         assert!(parse_midi_pitch("X3").is_err());
+crates/mt/src/note/mod.rs:182: [notes_and_absolute]         assert!(parse_midi_pitch("C").is_err());
+crates/mt/src/note/mod.rs:183: [notes_and_absolute]         assert!(parse_midi_pitch("3C").is_err());
+crates/mt/src/note/mod.rs:190: [notes_and_absolute]         assert_eq!(note.midi_pitch(), 60);
+crates/mt/src/note/mod.rs:197: [notes_and_absolute]         assert_eq!(note.midi_pitch(), 69);
+crates/mt/src/note/mod.rs:203: [notes_and_absolute]         assert_eq!(Note::new(Pitch::from(C), 0).midi_pitch(), 12);
+crates/mt/src/note/mod.rs:204: [notes_and_absolute]         assert_eq!(Note::new(Pitch::from(C), 1).midi_pitch(), 24);
+crates/mt/src/note/mod.rs:205: [notes_and_absolute]         assert_eq!(Note::new(Pitch::from(C), 2).midi_pitch(), 36);
+crates/mt/src/note/mod.rs:206: [notes_and_absolute]         assert_eq!(Note::new(Pitch::from(C), 3).midi_pitch(), 48);
+crates/mt/src/note/mod.rs:207: [notes_and_absolute]         assert_eq!(Note::new(Pitch::from(C), 5).midi_pitch(), 72);
+crates/mt/src/note/mod.rs:213: [notes_and_absolute]         assert_eq!(Note::new(Pitch::from(Cs), 4).midi_pitch(), 61);
+crates/mt/src/note/mod.rs:214: [notes_and_absolute]         assert_eq!(Note::new(Pitch::from(Db), 4).midi_pitch(), 61);
+crates/mt/src/note/mod.rs:215: [notes_and_absolute]         assert_eq!(Note::new(Pitch::from(Fs), 4).midi_pitch(), 66);
+crates/mt/src/note/mod.rs:223: [notes_and_absolute]         assert!(note.midi_pitch() <= 127);
+crates/mt/src/note/pitch.rs:86: [pitch_operations]     pub fn transpose_up(&self, interval: &crate::interval::Interval) -> Pitch {
+crates/mt/src/note/pitch.rs:92: [pitch_operations]     pub fn transpose_down(&self, interval: &crate::interval::Interval) -> Pitch {
+crates/mt/src/note/pitch.rs:205: [pitch_operations]     pub fn from_interval(pitch: Self, interval: Interval) -> Self {
+crates/mt/src/note/pitch.rs:213: [pitch_operations]     pub fn from_interval_down(pitch: Self, interval: Interval) -> Self {
+crates/mt/src/note/pitch.rs:221: [pitch_operations]     pub fn from_interval_with_context(
+crates/mt/src/note/pitch.rs:233: [pitch_operations]     pub fn from_interval_down_with_context(
+crates/mt/src/note/pitch.rs:247: [pitch_operations]     pub fn try_parse(string: &str) -> Option<Self> {
+crates/mt/src/note/pitch.rs:296: [pitch_operations]     pub fn from_regex(string: &str) -> Result<(Self, Match<'_>), NoteError> {
+crates/mt/src/note/pitch.rs:299: [pitch_operations]         let pitch = Self::try_parse(&string[pitch_match.start()..pitch_match.end()])
+crates/mt/src/note/pitch.rs:321: [pitch_operations]         Self::try_parse(s).ok_or(NoteError::InvalidPitch)
+crates/mt/src/scale/mod.rs:27: [core_models] pub struct Scale {
+crates/mt/src/scale/mod.rs:42: [core_models] impl Scale {
+crates/mt/src/scale/mod.rs:89: [core_models]         Ok(Scale {
+crates/mt/src/scale/mod.rs:100: [pitch_operations]     pub fn from_regex_in_direction(string: &str, direction: Direction) -> Result<Self, ScaleError> {
+crates/mt/src/scale/mod.rs:101: [pitch_operations]         let (tonic, tonic_match) = Pitch::from_regex(string.trim())?;
+crates/mt/src/scale/mod.rs:103: [pitch_operations]         let (mode, _) = Mode::from_regex(mode_string)?;
+crates/mt/src/scale/mod.rs:110: [pitch_operations]     pub fn from_regex(string: &str) -> Result<Self, ScaleError> {
+crates/mt/src/scale/mod.rs:111: [pitch_operations]         Self::from_regex_in_direction(string, Direction::Ascending)
+crates/mt/src/scale/mod.rs:136: [notes_and_absolute]                         scale.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/src/scale/mod.rs:150: [notes_and_absolute]     pub fn absolute_intervals(&self) -> Vec<Interval> {
+crates/mt/src/scale/mod.rs:161: [core_models] impl Notes for Scale {
+crates/mt/src/scale/mod.rs:162: [notes_and_absolute]     fn notes(&self) -> Vec<Note> {
+crates/mt/src/scale/mod.rs:185: [notes_and_absolute]             Ascending => Interval::to_notes(root_note, intervals_clone),
+crates/mt/src/scale/mod.rs:186: [notes_and_absolute]             Descending => Interval::to_notes_reverse(root_note, intervals_clone),
+crates/mt/src/scale/mod.rs:200: [core_models] impl Default for Scale {
+crates/mt/src/scale/mode.rs:74: [pitch_operations]     pub fn from_regex(string: &str) -> Result<(Self, Match<'_>), ScaleError> {
+crates/mt/src/set_class/mod.rs:8: [core_models] pub struct PitchClassSet {
+crates/mt/src/set_class/mod.rs:12: [core_models] impl PitchClassSet {
+crates/mt/src/set_class/mod.rs:15: [core_models]         PitchClassSet {
+crates/mt/src/set_class/mod.rs:34: [core_models]         PitchClassSet {
+crates/mt/src/set_class/mod.rs:41: [core_models]         PitchClassSet {
+crates/mt/src/voice_leading/mod.rs:10: [voice_assignment] pub struct VoiceMovement {
+crates/mt/src/voice_leading/mod.rs:20: [voice_assignment] pub struct VoiceLeading {
+crates/mt/src/voice_leading/mod.rs:21: [voice_assignment]     pub movements: Vec<VoiceMovement>,
+crates/mt/src/voice_leading/mod.rs:27: [notes_and_absolute] fn absolute_pitch(note: &Note) -> i16 {
+crates/mt/src/voice_leading/mod.rs:34: [voice_assignment] pub fn minimal_movement(from: &[Note], to: &[Note]) -> VoiceLeading {
+crates/mt/src/voice_leading/mod.rs:36: [voice_assignment]         return VoiceLeading {
+crates/mt/src/voice_leading/mod.rs:63: [notes_and_absolute]         let dist = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
+crates/mt/src/voice_leading/mod.rs:65: [voice_assignment]         movements.push(VoiceMovement {
+crates/mt/src/voice_leading/mod.rs:72: [voice_assignment]     VoiceLeading {
+crates/mt/src/voice_leading/mod.rs:92: [notes_and_absolute]                 let d = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
