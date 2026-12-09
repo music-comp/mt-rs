@@ -14,7 +14,7 @@ First design resolves the Operator's explicit lowest-level OTH semantics. Delibe
 
 This body supersedes all earlier single-core slice numbering, including the original cluster map above and historical sizing records below. The original nine finding-derived clusters remain; approved operations/metadata and three-delivery core splits, the Operator-added field manual and the dated RUST-016 set-theory owner yield these planned deliveries for all 16 findings. Only the next slice has an implementation-ready open set; later numbering is planning order, not issued assignments or created directories.
 
-| Slice order | Criterion | Usable capability / current state |
+| Stable slice ID (execution order shown) | Criterion | Usable capability / current state |
 | --- | --- | --- |
 | 01 | A01 | Set/stack/physical representation — accepted source c5b8af |
 | 02 | A02 | Checked storage, finite operations and Result callers — accepted source 87f3d086 |
@@ -22,6 +22,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 04 | A03 | Normalized undirected centrality — independently accepted/integrated source 2e8cf1f |
 | 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and caller plumbing — independently accepted/integrated/pushed source1923fcf |
 | 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence with preserved recognition contracts |
+| 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation, including callers/finite boundaries/docs and release migration — execute after06before07 |
 | 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy |
 | 08 | A13 | Canonical set normal-order packing with preserved T/I/prime/Forte and OTH/export behavior |
 | 09 | A05 | Coherent finite harmonization/candidate/result repair |
@@ -30,6 +31,8 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 12 | A08 | CLI and runnable/MIDI examples |
 | 13 | A09 | Package, native gates, MSRV/dependencies/CI and legacy odm configuration retirement |
 | 14 | A12 | Comprehensive task-routed library field manual, discoverable from README/CLAUDE |
+
+The Operator-added scientific-octave repair reserves stableSlice15 and executes between06 and07. These IDs remain stable while this table defines dependency order; earlier prose saying14 deliveries is historical. There are now15 required capability deliveries for the16 existing findings plus the explicit octave amendment. No existing owner is dropped or renamed.
 
 Package/gate repair precedes the field manual so maintenance/release guidance describes actual accepted workflows. This is our sequencing decision within the new authorized docs scope, not numbering prescribed by the Operator. The earlier proposal placing skill before package was never issued. A04 retains its existing combined criterion; no finding is dropped and no future API is pre-approved by this table.
 
@@ -131,3 +134,5 @@ Slice05 independently closes all9 original rows at165-input293e820c and Root int
 A04 remains open until parser06 and assignment07 compose with this capability. No new dependency or structural change arose from05 itself. The Operator separately amended OTH octave semantics during final review; this supersedes preservation of numeric octave-block arguments and requires a new focused repair/release gate. It does not retroactively invalidate accepted05's signed core/producer proof or authorize a sixth05 refinement. Root owns its concrete CDC design and source/caller/doc migration; all16 existing findings and remaining capabilities stay owned. No package, MSRV, CI, registry/tag/release or Operator project acceptance is inferred.
 
 - 2026-12-09 v1.12 — Slice05 independently accepted/integrated/pushed1923fcf, with all9 rows/retrospective and complete source/evidence readback. Current05 table updated (was prepared/not issued); remainingA04 and later owners open. New Operator OTH scientific-octave amendment is separately required, with concrete design/placement reconciliation next.
+
+- 2026-12-09 v1.13 — Operator octave amendment supersedes numeric-block compatibility preservation. Added A14/stableSlice15 after06before07; retained existing07–14 IDs and all16 finding owners. Concrete CDC signed-octave/caller design is pending Root review before that packet; current source1923fcf still uses legacy OTH constructor semantics and cannot satisfy this new release gate. Final README/manual/release notes must teach the corrected convention.

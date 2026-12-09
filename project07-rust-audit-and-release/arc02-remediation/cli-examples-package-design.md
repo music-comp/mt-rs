@@ -94,3 +94,6 @@ This document recommends concrete bounded policies; it issues no source work. Th
 
 
 Root legacy-configuration disposition,2026-12-08: A09 also owns the already identified inactive source `odm.toml` retirement as planning-migration cleanup. Exact immutable87f bytes equal the preserved Arc01 `artifacts/legacy-odm-config/odm.toml` witness, SHA256 `6de876c6e6134c8e29625a877c2bf247acb946c89b9addca42f7d86370268e84`. Revalidate the actual final source/blob before removal; retain the archive and historical references. The audit found no active Cargo/Make/CI/documented invocation and reported no observed runtime malfunction. This is explicit cleanup ownership within the authorized migration/package work, not a new audit finding, dependency or request to rewrite archived paths.
+
+
+2026-12-09 Operator octave amendment: earlier numeric OTH MIDI-block preservation is superseded prospectively by project-plan.md Binding OTH scientific-octave correction and Arc02 A14/stableSlice15 (after06before07). Public octave4 must meanC4/MIDI60; direct MIDI arguments remain absolute. Existing source observations/accepted proofs retain historical identity. Revalidate this design's actual constructor/caller/example assumptions against accepted15 before dependent work; no present source correction or final gate is claimed by this note.
