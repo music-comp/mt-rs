@@ -1,0 +1,18 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+error[E0716]: temporary value dropped while borrowed
+   --> crates/mt/tests/note/test_pitch.rs:361:50
+    |
+361 |         let (flat, matched) = Pitch::from_regex(&format!("{flat_text}tail")).unwrap();
+    |                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^          - temporary value is freed at the end of this statement
+    |                                                  |
+    |                                                  creates a temporary value which is freed while still in use
+362 |         assert_eq!(flat.accidental, i8::MIN);
+363 |         assert_eq!(matched.end(), flat_text.len());
+    |                    ------- borrow later used here
+    |
+    = note: consider using a `let` binding to create a longer lived value
+
+For more information about this error, try `rustc --explain E0716`.
+error: could not compile `music-comp-mt` (test "tests") due to 1 previous error
+
+exit=101

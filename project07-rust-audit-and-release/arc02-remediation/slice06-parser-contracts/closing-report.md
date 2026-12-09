@@ -1,0 +1,100 @@
+# Slice06 parser contracts — CC close report
+
+**State:** CC implementation and author-side validation are complete; this is a proposed-doer return, not an acceptance verdict. All nine ledger statuses remain `open` until CDC independently checks this exact candidate. Root owns the candidate pin and subsequent Git actions.
+
+## Assignment and source identity
+
+Executed the initial issued `cc-prompt.md` (SHA-256 `e69a7b93ec39f804a4a3dd29e062f63df0968e427fc9efbb2a2e6f83dcdd8e59`) on the accepted05 source `1923fcf84f366769d9a6cc04210a3a811499d09f`, branch `release/0.7.x`, in `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x`. CC made no commit. HEAD remains the accepted base commit with the bounded uncommitted diff listed below; Root must pin those exact bytes before CDC review. The ignored `Cargo.lock` remains SHA-256 `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`. Final `git diff --check` passed.
+
+Before editing, the complete 165-path sibling05 manifest population matched the current source byte-for-byte: 165 tracked inputs, 150 Rust/Markdown paths, no missing/extra tracked inputs, no untracked nonignored inputs, and zero hash mismatches. The manifest's `baseline_commit` field names its historical overlay parent; the active accepted source was 1923fcf. The exact assigned prompt was the only implementation iteration; no refinement prompt was issued.
+
+## Scope as specified and delivered
+
+All 14 authorized existing product paths changed, solely for the prescribed parser helpers, tests and parser teaching:
+
+- `crates/mt/src/note/pitch.rs`
+- `crates/mt/src/chord/mod.rs`
+- `crates/mt/src/chord/quality.rs`
+- `crates/mt/src/chord/number.rs`
+- `crates/mt/src/scale/mod.rs`
+- `crates/mt/src/scale/mode.rs`
+- `crates/mt/tests/note/test_pitch.rs`
+- `crates/mt/tests/chord/test_quality.rs`
+- `crates/mt/tests/chord/test_number.rs`
+- `crates/mt/tests/chord/test_regex.rs`
+- `crates/mt/tests/scale/test_regex.rs`
+- `crates/mt-cli/tests/cli_tests.rs`
+- `README.md`
+- `CLAUDE.md`
+
+Pitch's maximal prefix now admits the already-supported `S` and `♯`; whole-token parsing and finite accidental checks remain unchanged. Quality/Mode return capture 1 from the original byte-zero prefix while preserving their search order, anchors, fallbacks, and terminal trimming. Number's existing MajorSeventh alternative now precedes Seventh. Chord parsing uses the once-trimmed first-slash head and exact quality suffix for extension search; Scale slices its mode from the same once-trimmed input. The CLI implementation, error enums, numeric arithmetic, spelling producers, dependencies, manifests, lockfile, Make/CI, OTH code, versions and all other source paths are unchanged.
+
+The public tests assert all 23 fixture Match cases with exact typed values, fragments, UTF-8 ranges and original slices; prefix, fallback, maximal-accidental and whole-token negatives; the literal composed chord/scale/error cases; slash-pair `C major/G seventh` versus `C major/Gseventh`; Unicode C♯ minor major-seventh spelling and absolute sound; both C♯ Dorian directions; CLI exit/stdout/stderr; and the preserved physical-production failure. Existing duplicated Number tests remain, and Quality now has direct assertions. No test is ignored or weakened.
+
+## Validation and evidence
+
+The final native set ran serially in the exclusively owned source target; every command exited 0. Full raw outputs are `artifacts/native-final-*.log`.
+
+| Command | Result |
+| --- | --- |
+| `cargo test --workspace --all-features --locked` | exit 0; 89 unit, 86 coverage, 710 integration, 35 CLI unit, 11 CLI integration, and 46 doctests passed |
+| `cargo test -p music-comp-mt --no-default-features --locked` | exit 0; unit/coverage/integration/doctests: 81/86/696/46 passed |
+| `cargo test -p music-comp-mt --no-default-features --features midi --locked` | exit 0; 86/86/697/46 passed |
+| `cargo test -p music-comp-mt --no-default-features --features serde --locked` | exit 0; 84/86/709/46 passed |
+| `cargo test -p music-comp-mt --all-features --locked` | exit 0; 89/86/710/46 passed |
+| `cargo test -p music-comp-mt --all-features --locked --test tests parser_contract` | exit 0; 5 passed, 705 filtered |
+| `cargo test -p music-comp-mt --all-features --locked --test tests --release parser_contract` | exit 0; 5 passed, 705 filtered |
+| `cargo test -p music-comp-mt-cli --locked --test cli_tests --release` | exit 0; 11 passed |
+| `make lint` | exit 0; formatting and default/all-feature clippy passed |
+| `make docs` | exit 0; rustdoc warnings denied |
+| `cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90` | exit 0; TOTAL **6,294 lines, 263 missed, 95.82%**; 695 functions, 24 missed, 96.55%; 9,877 regions, 369 missed, 96.26% |
+
+The exact current README Rust-class population is 14 fences: 12 runnable examples passed as an external consumer of the candidate crate, and both `compile_fail` fences emitted the intended E0616 private-field errors. The consumer is `/tmp/mt-rs-slice06-readme-consumer.Gq30CF`; fence ranges and outcomes are in `artifacts/readme-consumer.log`. The final rustfmt check also passed (`artifacts/passed-fmt-check.log`).
+
+### Preserved attempts and corrections
+
+All failed attempts remain available rather than being overwritten. The first temporary README consumer lacked Cargo's hyphenated package name; the corrected dependency alias passed all 14 fences. The first focused Rust compile caught a Match borrowed from a temporary test string (E0716); after binding it, a test assertion incorrectly expected Quality to search within `"C major"`; both were corrected and focused debug/release passed. The first formatting check identified rustfmt changes in authorized files; only those 12 Rust paths were formatted, then the check passed.
+
+The first final gate set caught an incorrect expected A natural in the descending C♯ Dorian CLI test (the library spells it A♯) and rustdoc redundant explicit intra-doc link targets. The expected output and links were corrected within scope. Workspace, CLI and coverage therefore failed on that first pass; the docs gate also failed on the links. The four isolated library states, focused profiles and lint had passed. All 11 commands passed on the final bytes, and the README consumer was repeated after the fixes. Initial and final gate outputs are separately retained.
+
+One final-query command attempt had a Python syntax error before scanning; it was corrected and the complete current result is `artifacts/source-query-final.txt`. In the baseline query, q2 contained 64 individual occurrences but only 58 distinct `(path,line)` rows across 18 paths; six rows held two matches. Q1 was 144 occurrences/144 rows/24 paths. Thus the baseline had 202 distinct query-line rows, matching the provisional 144+58 receipt. The first post-edit q2 pass recorded 108 occurrences across 90 rows; the exact final-candidate pass has 102 occurrences across the same 90 rows/23 paths. The six-occurrence reduction is explained by six redundant error-link targets (`InvalidRegex`, `InvalidPitch`, `ModeFromRegex`) changed to label-only links; each removed one duplicated name on a line without changing the distinct line population. Both complete baseline and final path/line projections are preserved. Queries are lexical projections, not call graphs.
+
+An earlier progress message called 9,877 regions / 369 missed / 96.26% “line coverage.” The retained coverage header shows those are **regions**; the actual lines result is 6,294 / 263 missed / 95.82%, as reported above and in the final ledger evidence.
+
+## CC row walk (9 opening rows, 9 dispositions)
+
+| ID | CC disposition | Attested evidence and limit |
+| --- | --- | --- |
+| S01 | Proposed done; status stays open | Pitch original-input, mixed-prefix, 128-flat/129-flat/128-sharp and whole-token assertions pass in both focused profiles. Independent CDC reproduction pending. |
+| S02 | Proposed done; status stays open | All direct Quality/Mode Match literals, anchored/unanchored and fallback controls pass; source-cited docs attached. CDC reproduction pending. |
+| S03 | Proposed done; status stays open | All five ordered Number Match cases and numeric-7 negative pass in both profiles. CDC reproduction pending. |
+| S04 | Proposed done; status stays open | Composed Chord/Scale literal cases, error cases, slash-pair oracle, exact physical chord spelling/sound and direction controls pass. CDC reproduction pending. |
+| S05 | Proposed done; status stays open | Changed-helper `# Errors` docs, README/CLAUDE teaching, exact CLI process cases, README external consumer and warning-denying rustdoc pass. CDC review pending. |
+| S06 | Proposed done; status stays open | All 11 final native commands exit 0; actual profile counts and 95.82% line coverage are recorded above. CDC reproduction pending. |
+| S07 | Proposed done; status stays open | Diff contains exactly the 14 assigned paths; 150 Rust/Markdown manifest paths queried; all 14 README Rust-class fences passed. Root pin and CDC source/scope review pending. |
+| S08 | Proposed done; status stays open | This row walk, source identity, artifact inventory and three-part bubble-up are recorded; this report and execution log are CC-authored/attested only. |
+| S09 | Open; not performed by CC | CDC owns independent verification, the mandatory retrospective and dated Arc02 update at Root's pinned candidate. |
+
+## Artifact inventory
+
+CC-created or updated files under this slice:
+
+- `ledger.md` (only Status/Evidence/Notes columns changed)
+- `closing-report.md`
+- `artifacts/execution.log`
+- `artifacts/source-query-initial.txt`, `artifacts/source-query-final.txt`
+- `artifacts/readme-consumer.log`
+- First-pass/final native transcripts: `native-*.log` and `native-final-*.log` (22 files)
+- Preserved setup/format/focused attempts: `failed-*.log`, `passed-*.log` (6 files)
+
+`artifacts/cdc-preparation.md` pre-existed and was not changed by CC. The consumer source, its manifest/lock, and per-fence raw logs remain under `/tmp/mt-rs-slice06-readme-consumer.Gq30CF`. No new product-side harness or validator was created.
+
+## Three-part bubble-up to Arc02
+
+1. **Bounded06 result and integration state.** The assigned 14-path parser change, public assertions, parser teaching, full current README consumer proof and final 11 gates are complete as CC-attested evidence. The source candidate is still an uncommitted working-tree diff at accepted05 HEAD `1923fcf84f366769d9a6cc04210a3a811499d09f`; no independent acceptance or integration is claimed. Source and target are returned to Root for exact pin and CDC review.
+2. **Unforeseen dependency, scope or sequence change.** No dependency, API, error, feature, algorithm or product-scope change was required. The initial test/docs/harness mistakes and their corrections are preserved above. The q2 occurrence-versus-line accounting and final six-link reduction are explained above; this does not alter parser scope. The separately planned stable15/A14 scientific-octave correction remains a distinct next capability after06 and before07; it was not implemented here.
+3. **Specified versus delivered and remaining owners.** All bounded06 duties are delivered to the issued scope; CDC's independent nine-row verdict, retrospective and dated bubble-up remain pending. A04 stays open for07. Then the current sequence preserves 08 set normal order, 09 harmony, 10 figured bass, 11 counterpoint, 12 CLI/examples, 13 package/release gates and 14 the comprehensive library manual. Project, release, Operator and other higher-scale acceptance remain open and are not implied by this return.
+
+## Ownership handback
+
+Every source and native process has exited. No commit, staging, remote, publication or independent acceptance action was performed by CC. The exact 14-path source diff and its exclusive target are now handed back to Root for candidate pinning and transfer to the assigned independent reviewer.

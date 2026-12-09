@@ -1,0 +1,74 @@
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+ Documenting music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+ Documenting music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+error: redundant explicit link target
+   --> crates/mt/src/chord/mod.rs:330:46
+    |
+330 |     /// Returns [`ChordError::InvalidRegex`](crate::chord::ChordError::InvalidRegex) when the
+    |                  --------------------------  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ explicit target is redundant
+    |                  |
+    |                  because label contains path that resolves to same destination
+    |
+    = note: when a link's destination is not specified,
+            the label is used to resolve intra-doc links
+    = note: `-D rustdoc::redundant-explicit-links` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(rustdoc::redundant_explicit_links)]`
+help: remove explicit link target
+    |
+330 -     /// Returns [`ChordError::InvalidRegex`](crate::chord::ChordError::InvalidRegex) when the
+330 +     /// Returns [`ChordError::InvalidRegex`] when the
+    |
+
+error: redundant explicit link target
+   --> crates/mt/src/chord/mod.rs:332:26
+    |
+332 |     /// [`Notes::notes`](crate::note::Notes::notes), not by this method.
+    |          --------------  ^^^^^^^^^^^^^^^^^^^^^^^^^ explicit target is redundant
+    |          |
+    |          because label contains path that resolves to same destination
+    |
+    = note: when a link's destination is not specified,
+            the label is used to resolve intra-doc links
+help: remove explicit link target
+    |
+332 -     /// [`Notes::notes`](crate::note::Notes::notes), not by this method.
+332 +     /// [`Notes::notes`], not by this method.
+    |
+
+error: redundant explicit link target
+   --> crates/mt/src/scale/mod.rs:240:46
+    |
+240 |     /// Returns [`ScaleError::InvalidRegex`](crate::scale::ScaleError::InvalidRegex) for an
+    |                  --------------------------  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ explicit target is redundant
+    |                  |
+    |                  because label contains path that resolves to same destination
+    |
+    = note: when a link's destination is not specified,
+            the label is used to resolve intra-doc links
+help: remove explicit link target
+    |
+240 -     /// Returns [`ScaleError::InvalidRegex`](crate::scale::ScaleError::InvalidRegex) for an
+240 +     /// Returns [`ScaleError::InvalidRegex`] for an
+    |
+
+error: redundant explicit link target
+   --> crates/mt/src/scale/mod.rs:241:64
+    |
+241 |     /// invalid tonic prefix, or [`ScaleError::ModeFromRegex`](crate::scale::ScaleError::ModeFromRegex)
+    |                                   ---------------------------  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ explicit target is redundant
+    |                                   |
+    |                                   because label contains path that resolves to same destination
+    |
+    = note: when a link's destination is not specified,
+            the label is used to resolve intra-doc links
+help: remove explicit link target
+    |
+241 -     /// invalid tonic prefix, or [`ScaleError::ModeFromRegex`](crate::scale::ScaleError::ModeFromRegex)
+241 +     /// invalid tonic prefix, or [`ScaleError::ModeFromRegex`]
+    |
+
+error: could not document `music-comp-mt`
+warning: build failed, waiting for other jobs to finish...
+make: *** [docs] Error 101
+
+exit=2

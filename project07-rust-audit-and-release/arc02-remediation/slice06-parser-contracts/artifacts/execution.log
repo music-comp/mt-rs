@@ -1,0 +1,161 @@
+# Slice06 author execution log
+
+## Assignment and pre-edit custody
+
+The issued prompt is `cc-prompt.md`, SHA-256 `e69a7b93ec39f804a4a3dd29e062f63df0968e427fc9efbb2a2e6f83dcdd8e59`. It authorizes the initial Slice06 parser implementation in the exact 14 method-level product paths enumerated there. Source checkout: `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x`, branch `release/0.7.x`, initial HEAD `1923fcf84f366769d9a6cc04210a3a811499d09f`. Initial `git status --porcelain=v1` was empty. The ignored `Cargo.lock` SHA-256 was `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`, matching the authorized pin. Source and native target ownership transferred to CC for this bounded implementation and serial validation; root retains Git/index/commit/remote operations.
+
+Before edits or native commands, replayed the 165-entry sibling05 `root-candidate-iteration-1.json` source manifest against the current source checkout. Results: 165 manifest entries, 165 tracked paths, zero missing, zero extra tracked paths, zero untracked nonignored paths, zero byte/hash mismatches; all 165 entries' SHA-256 values matched. Both mandated literal searches ran over all 150 `.rs`/`.md` entries, using the exact pattern sets from the prompt. Candidate output is preserved at `/tmp/mt-rs-slice06-manifest-audit.txt`; it identified existing parser entrypoints/callers and no additional product paths to change. This confirms the candidate is overlaid on the active accepted05 HEAD, despite the manifest's historical `baseline_commit=2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4`; the sibling05 integration record names the active HEAD and exact blob agreement.
+
+## Contract readback (source-cited)
+
+- Pitch parser boundary: `crates/mt/src/note/pitch.rs:22-23,246-252,305-310,326-331`; existing `FromStr` and whole-token `try_parse` remain separate from prefix-based `from_regex`. The requested prefix pattern admits S/s and U+266F; `from_regex` validates the single maximal match without shortening/retrying it. Existing overflow and whole-token rejection limits stay intact (`crates/mt/tests/note/test_pitch.rs:318-330`).
+- Quality capture: `crates/mt/src/chord/quality.rs:6-66`; current code trims the end then searches regexes and returns a `Match`. The new match must be capture 1 of the one anchored, leading-whitespace-aware pattern over the `trim_end()` prefix, so its range and text index the original borrowed input. Existing alternatives/priority remain, including the terminal M/m/sus behavior. No-quality fallback remains `Ok((Quality::Major, None))`.
+- Number precedence: `crates/mt/src/chord/number.rs:6-44`; preserve existing patterns and precedence except put `MajorSeventh` after `Triad` and before `Seventh`. Do not add a numeric-7 rule.
+- Mode capture: `crates/mt/src/scale/mode.rs:8-86`; anchored diatonic patterns become leading-whitespace-aware and return capture 1. Unanchored searches and current type/alternative order remain unchanged. Unknown mode remains `ScaleError::ModeFromRegex`.
+- Chord parse slicing and sounding behavior: `crates/mt/src/chord/mod.rs:315-355,183-218,258-307`; trim once, parse root from the pre-slash head, parse quality on the exact suffix beginning at `root_match.end()`, and search Number only after the exact Quality match on that suffix. Preserve default Major/Triad when Quality has no match, no number-only search in that branch, slash-tail trim and first-slash behavior, tolerant numeric inversion construction, and `spelled_tones`-based symbolic inversion before root-relative fallback. Physical note realization remains fallible and is not called while parsing.
+- Scale parse slicing: `crates/mt/src/scale/mod.rs:233-249,303-351`; trim once and use the same input for tonic and mode slicing; preserve mode mapping, octave 4 construction and ascending wrapper behavior.
+- Public error/docs contracts: `crates/mt/src/chord/errors.rs:1-54`, `crates/mt/src/note/errors.rs:1-50`, `crates/mt/src/scale/errors.rs:1-56`; document errors exactly at their public helpers. Quality parsing always succeeds via its fallback, so no `Err` case is to be invented. Chord parsing must not realize physical notes; Scale root/unknown-mode errors remain distinct.
+- CLI and consumer boundary: `crates/mt-cli/src/cli.rs:190-264` and `crates/mt-cli/tests/cli_tests.rs`; preserve production CLI behavior while adding process-level integration assertions for exact status/stdout/stderr. README Rust snippets have 13 existing fences (2 `compile_fail`); the consumer must execute every applicable current fence, including the added parser example, without a hardcoded pre-edit count.
+- Fixture/test sources loaded before edits: `crates/mt/tests/chord/test_quality.rs`, `test_number.rs`, `test_regex.rs`, `crates/mt/tests/scale/test_regex.rs`, `crates/mt/tests/note/test_pitch.rs`, `test_note.rs`, `test_notes_trait.rs`, and `mt-cli/tests/cli_tests.rs`. Existing duplicate Number assertions are preserved; new Quality assertions will test actual Quality behavior. Literal expected values come from the immutable sibling02/03 fixture and prompt, not regenerated output.
+
+## Required intake completed
+
+Read in full before dependent implementation: issued prompt and slice plan; all nine current ledger rows; the sibling05 manifest and source-integration record; repository and applicable planning instructions; collaboration framework, engineering methodology/autonomous-mode, project management and work-verification instructions required by the prompt; Rust guidelines, complete Rust anti-pattern and core-idiom references; the prompt-required Rust API, ownership, error-handling and documentation guidance; testing instructions; project/arc/core delivery planning and readiness records; all required parser production and error source; the affected parser/chord/scale/note/CLI tests and callers; the literal fixture JSON; README and CLAUDE snippets; Makefile gate definitions; and the pinned `regex` Match/Captures API documentation. This readback records author interpretation, not independent CDC acceptance.
+
+## Validation ownership and boundaries
+
+All native Cargo/Make operations, if reached, will be serial in the transferred source `target/`. An isolated external consumer may use a uniquely owned `/tmp/mt-rs-slice06-*` workspace and the same target serially. No native operation has started at this log entry. No Git mutation, dependency/manifest/lock change, or product path outside the issued 14 is authorized. The independent CDC gate remains open for the root/CDC.
+
+## Preserved initial focused build failure
+
+Command: `CARGO_TARGET_DIR=SOURCE/target cargo test -p music-comp-mt --all-features --locked --test tests parser_contract` (debug). Exit 101 before test execution. Compiler diagnostic E0716 at `crates/mt/tests/note/test_pitch.rs:361`: the `Match` borrowed from a temporary formatted String used by the new 128-flat prefix assertion. Corrected by binding the generated input for the borrow lifetime. Raw tool output: `/tmp/mt-rs-slice06-parser-contract-debug.log`.
+
+## Preserved second focused debug failure
+
+The repaired command compiled and selected five `parser_contract` tests. Four passed; `chord::test_quality::chord_number_tests::parser_contract_quality_captures_preserve_original_bytes` failed because its extra assertion incorrectly expected `Quality::from_regex("C major")` to search beyond the beginning. That contradicted the preserved anchored-prefix contract; the test was corrected to assert the direct token `"major"`. Raw output: `/tmp/mt-rs-slice06-parser-contract-debug-rerun.log`.
+
+## Preserved formatting check failure
+
+`cargo fmt --all -- --check` exited 1 on formatting in the edited Rust files only (e.g. multiline chained `captures`, composed assertions, and one closure indentation). No out-of-scope paths were listed. Raw output: `/tmp/mt-rs-slice06-fmt-check.log`. Corrective action is rustfmt on only the 12 authorized changed Rust paths; final `make lint` will independently rerun the repository formatting gate.
+
+## Focused parser-contract debug success
+
+After the two preserved attempts above, reran `CARGO_TARGET_DIR=SOURCE/target cargo test -p music-comp-mt --all-features --locked --test tests parser_contract`: exit 0, 5 passed, 0 failed/ignored, 705 filtered out. This selected one test family each for Pitch, Quality, Number, composed Chord, and composed Mode/Scale. Raw output: `/tmp/mt-rs-slice06-parser-contract-after-fmt.log`.
+
+## Complete accepted05 source-query receipt
+
+Replayed the prompt's two exact regex strings against each of the 150 Rust/Markdown paths in the 165-path accepted05 manifest. The initial run verified each current input hash; for paths CC had since edited, it reconstructed the pre-edit bytes read-only from `HEAD:path` and required the raw SHA-256 to match that path's manifest entry before searching. The two queries exited 0. Query 1 returned 144 rows over 24 paths; Query 2 returned 64 rows over 18 paths (208 overlapping lexical rows total). This differs from the prompt's expressly provisional earlier Query 2 count of 58; the complete byte-verified path/line results are retained in `artifacts/source-query-initial.txt`, with no count forced to the provisional value. Query output is lexical, not a call graph. After final edits, both exact searches are rerun and preserved in `artifacts/source-query-final.txt`.
+
+## Gate workspace-all-features
+Command: cargo test --workspace --all-features --locked
+Exit: 101 (raw: artifacts/native-workspace-all-features.log)
+
+## Gate library-no-default
+Command: cargo test -p music-comp-mt --no-default-features --locked
+Exit: 0 (raw: artifacts/native-library-no-default.log)
+
+## Gate library-midi-only
+Command: cargo test -p music-comp-mt --no-default-features --features midi --locked
+Exit: 0 (raw: artifacts/native-library-midi-only.log)
+
+## Gate library-serde-only
+Command: cargo test -p music-comp-mt --no-default-features --features serde --locked
+Exit: 0 (raw: artifacts/native-library-serde-only.log)
+
+## Gate library-all-features
+Command: cargo test -p music-comp-mt --all-features --locked
+Exit: 0 (raw: artifacts/native-library-all-features.log)
+
+## Gate focused-debug
+Command: cargo test -p music-comp-mt --all-features --locked --test tests parser_contract
+Exit: 0 (raw: artifacts/native-focused-debug.log)
+
+## Gate focused-release
+Command: cargo test -p music-comp-mt --all-features --locked --test tests --release parser_contract
+Exit: 0 (raw: artifacts/native-focused-release.log)
+
+## Gate cli-release
+Command: cargo test -p music-comp-mt-cli --locked --test cli_tests --release
+Exit: 101 (raw: artifacts/native-cli-release.log)
+
+## Gate lint
+Command: make lint
+Exit: 0 (raw: artifacts/native-lint.log)
+
+## Gate docs
+Command: make docs
+Exit: 2 (raw: artifacts/native-docs.log)
+
+## Gate coverage
+Command: cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90
+Exit: 1 (raw: artifacts/native-coverage.log)
+
+## Preserved initial full-suite and docs failures
+
+The initial serial final set completed all 11 commands. Workspace all-features failed only the newly added optimized-scale CLI spelling expectation: actual accepted spelling output was A# where my test expected A; fixed expected stdout to A#. The separately run full CLI release target had the same one failing assertion (10 passed, 1 failed). Raw outputs: `artifacts/native-workspace-all-features.log`, `artifacts/native-cli-release.log`.
+
+`make docs` exited 2 because rustdoc `-D warnings` rejected four redundant explicit intra-doc link targets in the new Chord/Scale docs. Replaced them with the resolvable label-only links; also removed redundant explicit target form in Pitch/Mode/Number. Raw initial output: `artifacts/native-docs.log`.
+
+The direct coverage gate exited 1 because its workspace test run included the same failing CLI assertion; no coverage percentage was emitted. Raw initial output: `artifacts/native-coverage.log`. These failures are retained; all are addressed within this slice's test/documentation allowance, and the complete final set will be rerun after the corrections.
+
+Query-count unit reconciliation (baseline): Query 2's 64 occurrences occupy 58 distinct `(path,line)` rows across 18 paths; six rows contain two regex occurrences. Query 1 has 144 occurrences on 144 distinct rows across 24 paths. Thus the baseline has the same 202 unique line rows as the provisional 144+58 receipt. The earlier difference was occurrence count versus distinct source-line count, not input bytes or changed behavior. Complete occurrences remain listed in `source-query-initial.txt`. Final current source query reports 176 Query 1 occurrences / 175 distinct rows / 25 paths and 108 Query 2 occurrences / 90 distinct rows / 23 paths (150 path denominator).
+
+## Final pre-gate formatting and README consumer
+
+`cargo fmt --all -- --check` passed (exit 0) after formatting only the 12 authorized changed Rust files; raw output is `/tmp/mt-rs-slice06-fmt-final.log`. After the source/docs corrections, reran all 14 current README Rust-class fences against the actual external `music-comp-mt` path dependency in `/tmp/mt-rs-slice06-readme-consumer.Gq30CF`, with `CARGO_TARGET_DIR=SOURCE/target`: 12 runnable fences passed (exit 0); both `compile_fail` examples failed compilation with their intended E0616 private-field diagnostic (exit 101 each). The consumer source/manifest and each raw command result remain in that `/tmp` workspace; consolidated summary is `artifacts/readme-consumer.log`.
+
+## Final gate workspace-all-features
+Command: cargo test --workspace --all-features --locked
+Exit: 0 (raw: artifacts/native-final-workspace-all-features.log)
+
+## Final gate library-no-default
+Command: cargo test -p music-comp-mt --no-default-features --locked
+Exit: 0 (raw: artifacts/native-final-library-no-default.log)
+
+## Final gate library-midi-only
+Command: cargo test -p music-comp-mt --no-default-features --features midi --locked
+Exit: 0 (raw: artifacts/native-final-library-midi-only.log)
+
+## Final gate library-serde-only
+Command: cargo test -p music-comp-mt --no-default-features --features serde --locked
+Exit: 0 (raw: artifacts/native-final-library-serde-only.log)
+
+## Final gate library-all-features
+Command: cargo test -p music-comp-mt --all-features --locked
+Exit: 0 (raw: artifacts/native-final-library-all-features.log)
+
+## Final gate focused-debug
+Command: cargo test -p music-comp-mt --all-features --locked --test tests parser_contract
+Exit: 0 (raw: artifacts/native-final-focused-debug.log)
+
+## Final gate focused-release
+Command: cargo test -p music-comp-mt --all-features --locked --test tests --release parser_contract
+Exit: 0 (raw: artifacts/native-final-focused-release.log)
+
+## Final gate cli-release
+Command: cargo test -p music-comp-mt-cli --locked --test cli_tests --release
+Exit: 0 (raw: artifacts/native-final-cli-release.log)
+
+## Final gate lint
+Command: make lint
+Exit: 0 (raw: artifacts/native-final-lint.log)
+
+## Final gate docs
+Command: make docs
+Exit: 0 (raw: artifacts/native-final-docs.log)
+
+## Final gate coverage
+Command: cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90
+Exit: 0 (raw: artifacts/native-final-coverage.log)
+
+Preserved final-query script syntax failure: the first refreshed final projection attempt exited 1 before scanning source because a malformed Python bracket in the tracked-path assertion prevented script compilation. Corrected the bracket and reran the full search; the prior complete final projection remains preserved until that successful rerun replaces it.
+
+## Final query occurrence and coverage-column reconciliation
+
+The earlier post-edit query receipt recorded 108 Query 2 occurrences across 90 distinct path-line rows; the final exact-pattern replay on the current candidate records 102 occurrences over the same 90 rows and 23 paths. Comparing the intervening source documentation diff explains six occurrences: six links to `InvalidRegex`, `InvalidPitch`, and `ModeFromRegex` were changed from a label plus redundant explicit target to a label-only link. The query matches the variant name in both label and target, so each change removes one duplicate occurrence without changing a distinct line row. The initial rustdoc gate had directly reported four redundant targets; the remaining Pitch/Mode/Number links were also converted to label-only form. `artifacts/source-query-final.txt` is the authoritative final-candidate complete path/line projection; the earlier 108 count is retained here as the prior query observation.
+
+Coverage transcript column header: `Filename | Regions | Missed Regions | Cover | Functions | Missed Functions | Executed | Lines | Missed Lines | Cover | ...`. Final TOTAL is 9,877 regions / 369 missed / 96.26%; 695 functions / 24 missed / 96.55%; 6,294 lines / 263 missed / 95.82%. My earlier progress message mislabeled the region percentage/denominator as line coverage; corrected value is 95.82% lines, above the 90% gate. The raw `native-final-coverage.log` is unchanged and authoritative.
+
+## Source/target handback
+
+CC completed the final source diff, closed the nine-row doer walk, and stopped all source/native work. All 11 final native commands and the final README consumer have exited. No process remains under CC's ownership of `SOURCE/target`; source/target ownership is returned to Root for exact candidate pin and independent CDC transfer. CC performed no Git index, commit, remote, integration, release or publication action.

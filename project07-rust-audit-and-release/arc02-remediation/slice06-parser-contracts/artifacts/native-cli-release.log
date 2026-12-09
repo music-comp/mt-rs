@@ -1,0 +1,37 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+    Finished `release` profile [optimized] target(s) in 2.77s
+     Running tests/cli_tests.rs (target/release/deps/cli_tests-9a13fa114d3bbeb2)
+
+running 11 tests
+test test_scale_list ... ok
+test test_no_args_shows_help ... ok
+test test_chord_list ... ok
+test parser_contract_cli_recognizes_unicode_minor_major_seventh ... ok
+test test_scale_c_major ... ok
+test test_chord_c_major ... ok
+test test_scale_descending ... ok
+test parser_contract_cli_preserves_unicode_scale_direction ... FAILED
+test parser_contract_cli_reports_recognition_errors_on_stderr ... ok
+test core_sound_contract_cli_reports_physical_scale_failure ... ok
+test parser_contract_cli_preserves_major_seventh_and_slash_boundaries ... ok
+
+failures:
+
+---- parser_contract_cli_preserves_unicode_scale_direction stdout ----
+
+thread 'parser_contract_cli_preserves_unicode_scale_direction' (376197584) panicked at crates/mt-cli/tests/cli_tests.rs:154:5:
+assertion `left == right` failed
+  left: [78, 111, 116, 101, 115, 58, 10, 32, 32, 49, 58, 32, 67, 35, 10, 32, 32, 50, 58, 32, 66, 10, 32, 32, 51, 58, 32, 65, 35, 10, 32, 32, 52, 58, 32, 71, 35, 10, 32, 32, 53, 58, 32, 70, 35, 10, 32, 32, 54, 58, 32, 69, 10, 32, 32, 55, 58, 32, 68, 35, 10, 32, 32, 56, 58, 32, 67, 35, 10]
+ right: [78, 111, 116, 101, 115, 58, 10, 32, 32, 49, 58, 32, 67, 35, 10, 32, 32, 50, 58, 32, 66, 10, 32, 32, 51, 58, 32, 65, 10, 32, 32, 52, 58, 32, 71, 35, 10, 32, 32, 53, 58, 32, 70, 35, 10, 32, 32, 54, 58, 32, 69, 10, 32, 32, 55, 58, 32, 68, 35, 10, 32, 32, 56, 58, 32, 67, 35, 10]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    parser_contract_cli_preserves_unicode_scale_direction
+
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+error: test failed, to rerun pass `-p music-comp-mt-cli --test cli_tests`
+
+exit=101

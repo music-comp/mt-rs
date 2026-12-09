@@ -1,0 +1,257 @@
+Population: accepted05 manifest 165 paths; queried Rust/Markdown 150; approved untracked nonignored inputs 0.
+Manifest baseline commit field: 2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4; active source HEAD was 1923fcf84f366769d9a6cc04210a3a811499d09f.
+Query 1 exact regex: \b(?:from_regex(?:_in_direction)?|try_parse|parse_midi_pitch|from_string)\s*\(|\bFromStr\b|\b(?:PITCH|QUALITY|NUMBER|MODE)_REGEX(?:ES)?\b|\bREGEX_PITCH\b
+Query 2 exact regex: \b(?:InvalidRegex|InvalidPitch|ModeFromRegex)\b|\.trim(?:_start|_end)?\s*\(|\.(?:start|end|range|as_str)\s*\(
+QUERY 1 PATH CLAUDE.md hits=1
+  L56: from_regex()` constructor that parses natural-language music notation strings (e.g., "C# dominant seventh", "D Locrian"). These use `std::sync::LazyLock` compiled regexes. The CLI binary delegates to these parsers.
+QUERY 1 PATH crates/mt-cli/src/cli.rs hits=2
+  L214: from_regex_in_direction(&scale_args, direction) {
+  L238: from_regex(&chord_args) {
+QUERY 1 PATH crates/mt-cli/tests/cli_tests.rs hits=2
+  L65: from_regex(&format!("{tonic} Ionian")).is_ok());
+  L66: from_regex(&format!("{tonic} Major")).is_ok());
+QUERY 1 PATH crates/mt/examples/geodesic.rs hits=2
+  L392: parse_midi_pitch(start_pitch_str)
+  L394: parse_midi_pitch(end_pitch_str)
+QUERY 1 PATH crates/mt/examples/orbit_progression.rs hits=1
+  L353: parse_midi_pitch(root_pitch_str)
+QUERY 1 PATH crates/mt/src/chord/mod.rs hits=7
+  L159: from_string(string: &str) -> Result<Self, ChordError> {
+  L163: try_parse(x).ok_or_else(|| ChordError::InvalidNote(x.to_string())))
+  L319: from_regex(string: &str) -> Result<Self, ChordError> {
+  L320: from_regex(string).map_err(|error| match error {
+  L327: from_regex(string[slash + 1..].trim())
+  L337: from_regex(
+  L342: from_regex(&string[quality_match.end()..])
+QUERY 1 PATH crates/mt/src/chord/number.rs hits=3
+  L6: NUMBER_REGEXES: LazyLock<Vec<(Regex, Number)>> = LazyLock::new(|| {
+  L32: from_regex(string: &str) -> Result<(Self, Option<Match<'_>>), ChordError> {
+  L33: NUMBER_REGEXES {
+QUERY 1 PATH crates/mt/src/chord/quality.rs hits=3
+  L6: QUALITY_REGEXES: LazyLock<Vec<(Regex, Quality)>> = LazyLock::new(|| {
+  L52: from_regex(string: &str) -> Result<(Self, Option<Match<'_>>), ChordError> {
+  L55: QUALITY_REGEXES {
+QUERY 1 PATH crates/mt/src/note/mod.rs hits=39
+  L83: parse_midi_pitch("C4").unwrap(), 60);
+  L84: parse_midi_pitch("A4").unwrap(), 69);
+  L85: parse_midi_pitch("F#3").unwrap(), 54);
+  L86: parse_midi_pitch("Bb3").unwrap(), 58);
+  L88: parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
+  L111: try_parse(pitch_part).ok_or(NoteError::InvalidPitch)?;
+  L241: parse_midi_pitch("C4").unwrap(), 60);
+  L242: parse_midi_pitch("A4").unwrap(), 69);
+  L243: parse_midi_pitch("C0").unwrap(), 12);
+  L244: parse_midi_pitch("C-1").unwrap(), 0);
+  L245: parse_midi_pitch("C9").unwrap(), 120);
+  L246: parse_midi_pitch("G9").unwrap(), 127);
+  L251: parse_midi_pitch("C#3").unwrap(), 49);
+  L252: parse_midi_pitch("F#4").unwrap(), 66);
+  L253: parse_midi_pitch("F#3").unwrap(), 54);
+  L258: parse_midi_pitch("Db3").unwrap(), 49);
+  L259: parse_midi_pitch("Bb3").unwrap(), 58);
+  L264: parse_midi_pitch("B\u{266d}3").unwrap(), 58);
+  L265: parse_midi_pitch("D\u{266d}3").unwrap(), 49);
+  L270: parse_midi_pitch("C\u{266f}4").unwrap(), 61);
+  L275: parse_midi_pitch("C10").is_err());
+  L276: parse_midi_pitch("G#9").is_err());
+  L281: parse_midi_pitch("").is_err());
+  L282: parse_midi_pitch("X3").is_err());
+  L283: parse_midi_pitch("C").is_err());
+  L284: parse_midi_pitch("3C").is_err());
+  L406: parse_midi_pitch("Cb4"), Ok(59));
+  L407: parse_midi_pitch("B#3"), Ok(60));
+  L408: parse_midi_pitch("B#4"), Ok(72));
+  L410: parse_midi_pitch("C10"),
+  L416: parse_midi_pitch("Cb-1"),
+  L422: parse_midi_pitch("B#9"),
+  L428: parse_midi_pitch("C32767"),
+  L434: parse_midi_pitch("C-32768"),
+  L439: parse_midi_pitch("C32768"), Err(NoteError::InvalidPitch));
+  L441: try_parse(&format!("C{}", "b".repeat(128)))
+  L446: try_parse(&format!("C{}", "b".repeat(129))).is_none());
+  L447: try_parse(&format!("C{}", "#".repeat(128))).is_none());
+  L455: try_parse("C#b").is_none());
+QUERY 1 PATH crates/mt/src/note/pitch.rs hits=8
+  L6: FromStr;
+  L22: REGEX_PITCH: LazyLock<Regex> =
+  L246: try_parse(string: &str) -> Option<Self> {
+  L305: from_regex(string: &str) -> Result<(Self, Match<'_>), NoteError> {
+  L306: REGEX_PITCH.find(string).ok_or(NoteError::InvalidPitch)?;
+  L308: try_parse(&string[pitch_match.start()..pitch_match.end()])
+  L326: FromStr for Pitch {
+  L330: try_parse(s).ok_or(NoteError::InvalidPitch)
+QUERY 1 PATH crates/mt/src/quintal/orbit.rs hits=2
+  L10: FromStr;
+  L195: FromStr for Orbit {
+QUERY 1 PATH crates/mt/src/scale/mod.rs hits=5
+  L233: from_regex_in_direction(string: &str, direction: Direction) -> Result<Self, ScaleError> {
+  L235: from_regex(string.trim()).map_err(|error| match error {
+  L240: from_regex(mode_string)?;
+  L247: from_regex(string: &str) -> Result<Self, ScaleError> {
+  L248: from_regex_in_direction(string, Direction::Ascending)
+QUERY 1 PATH crates/mt/src/scale/mode.rs hits=3
+  L8: MODE_REGEXES: LazyLock<Vec<(Regex, Mode)>> = LazyLock::new(|| {
+  L74: from_regex(string: &str) -> Result<(Self, Match<'_>), ScaleError> {
+  L75: MODE_REGEXES {
+QUERY 1 PATH crates/mt/tests/chord/test_chord.rs hits=6
+  L139: from_regex("F major");
+  L148: from_regex("F/C");
+  L149: from_regex("F/2");
+  L162: try_parse("C").unwrap();
+  L181: from_string(chord_pair.1).unwrap();
+  L194: from_regex(invalid_chord).is_err(),
+QUERY 1 PATH crates/mt/tests/chord/test_number.rs hits=2
+  L11: from_regex(string).unwrap();
+  L18: from_regex(string).unwrap();
+QUERY 1 PATH crates/mt/tests/chord/test_quality.rs hits=2
+  L11: from_regex(string).unwrap();
+  L18: from_regex(string).unwrap();
+QUERY 1 PATH crates/mt/tests/chord/test_regex.rs hits=1
+  L7: from_regex(string).unwrap();
+QUERY 1 PATH crates/mt/tests/coverage.rs hits=20
+  L31: from_regex("!!!").unwrap_err();
+  L38: from_regex("!!!").unwrap_err();
+  L45: from_string("X Y Z").unwrap_err();
+  L193: FromStr;
+  L201: FromStr;
+  L237: try_parse("C##").unwrap();
+  L243: try_parse("Bbb").unwrap();
+  L249: try_parse("G").unwrap();
+  L255: try_parse("").is_none());
+  L256: try_parse("123").is_none());
+  L261: try_parse("E♭").unwrap();
+  L304: from_regex("C/E").unwrap();
+  L310: from_regex("C/2").unwrap();
+  L316: from_regex("C dominant seventh").unwrap();
+  L323: from_regex("B diminished").unwrap();
+  L330: from_string("C G");
+  L336: from_string("C E G").unwrap();
+  L343: from_string("C").is_err());
+  L468: from_regex("C harmonic minor").unwrap();
+  L474: from_regex("C melodic minor").unwrap();
+QUERY 1 PATH crates/mt/tests/note/test_note.rs hits=3
+  L19: parse_midi_pitch(text), Ok(expected), "{text}");
+  L30: parse_midi_pitch(text),
+  L38: parse_midi_pitch(malformed),
+QUERY 1 PATH crates/mt/tests/note/test_notes_trait.rs hits=10
+  L57: from_regex("C major").unwrap();
+  L69: from_regex("C major").unwrap();
+  L86: from_regex("G major").unwrap();
+  L102: from_regex("F major").unwrap();
+  L118: from_regex("D minor").unwrap();
+  L127: from_regex("F# major").unwrap();
+  L139: from_regex("C major").unwrap();
+  L157: from_regex("C major seventh").unwrap();
+  L170: from_regex("B diminished").unwrap();
+  L182: from_regex("C chromatic").unwrap();
+QUERY 1 PATH crates/mt/tests/note/test_pitch.rs hits=8
+  L42: try_parse(string).unwrap();
+  L51: try_parse(string).is_none());
+  L322: try_parse(&flat_text).unwrap();
+  L325: try_parse(&format!("C{}", "b".repeat(129))).is_none());
+  L326: try_parse(&format!("C{}", "#".repeat(128))).is_none());
+  L327: try_parse(&format!("C{}", "x".repeat(64))).is_none());
+  L328: try_parse("C#b").is_none());
+  L329: try_parse("Cb#").is_none());
+QUERY 1 PATH crates/mt/tests/scale/test_additional_scales.rs hits=11
+  L208: from_regex("C pentatonic major").unwrap();
+  L214: from_regex("A pentatonic minor").unwrap();
+  L220: from_regex("E blues").unwrap();
+  L226: from_regex("F chromatic").unwrap();
+  L231: from_regex("G whole tone").unwrap();
+  L239: from_regex("C pent maj").unwrap();
+  L240: from_regex("C pentatonic major").unwrap();
+  L244: from_regex("A pent min").unwrap();
+  L245: from_regex("A pentatonic minor").unwrap();
+  L249: from_regex("D wholetone").unwrap();
+  L250: from_regex("D whole tone").unwrap();
+QUERY 1 PATH crates/mt/tests/scale/test_regex.rs hits=1
+  L83: from_regex(string).unwrap();
+QUERY 1 PATH crates/mt/tests/scale/test_scale.rs hits=2
+  L397: from_regex(invalid_scale).is_err(),
+  L417: from_regex_in_direction("C major", Direction::Descending).unwrap();
+QUERY 2 PATH crates/mt-cli/src/cli.rs hits=1
+  L262: .trim();
+QUERY 2 PATH crates/mt-cli/tests/cli_tests.rs hits=2
+  L69: .as_str(), "Ionian"],
+  L70: .as_str(), "Major"],
+QUERY 2 PATH crates/mt/examples/geodesic.rs hits=1
+  L355: .as_str())
+QUERY 2 PATH crates/mt/examples/orbit_progression.rs hits=3
+  L49: .trim();
+  L305: .as_str())
+  L316: .as_str())
+QUERY 2 PATH crates/mt/src/chord/errors.rs hits=3
+  L9: InvalidRegex,
+  L21: InvalidRegex => write!(f, "invalid regex"),
+  L48: InvalidRegex
+QUERY 2 PATH crates/mt/src/chord/mod.rs hits=8
+  L321: InvalidPitch => ChordError::InvalidRegex,
+  L321: InvalidRegex,
+  L327: .trim())
+  L329: InvalidPitch)
+  L332: .trim().parse::<u8>().ok()
+  L338: .end()..slash_option.unwrap_or(string.len())].trim(),
+  L338: .trim(),
+  L342: .end()..])
+QUERY 2 PATH crates/mt/src/chord/number.rs hits=1
+  L41: InvalidRegex)
+QUERY 2 PATH crates/mt/src/chord/quality.rs hits=1
+  L56: .trim());
+QUERY 2 PATH crates/mt/src/note/errors.rs hits=3
+  L9: InvalidPitch,
+  L22: InvalidPitch => write!(f, "invalid pitch class"),
+  L46: InvalidPitch
+QUERY 2 PATH crates/mt/src/note/mod.rs hits=7
+  L75: InvalidPitch`] for malformed syntax or an octave outside `i16`,
+  L89: .trim();
+  L91: InvalidPitch);
+  L105: InvalidPitch);
+  L111: InvalidPitch)?;
+  L112: InvalidPitch)?;
+  L439: InvalidPitch));
+QUERY 2 PATH crates/mt/src/note/pitch.rs hits=5
+  L306: InvalidPitch)?;
+  L308: .start()..pitch_match.end()])
+  L308: .end()])
+  L309: InvalidPitch)?;
+  L330: InvalidPitch)
+QUERY 2 PATH crates/mt/src/quintal/orbit.rs hits=2
+  L199: .trim().to_uppercase().as_str() {
+  L199: .as_str() {
+QUERY 2 PATH crates/mt/src/scale/errors.rs hits=5
+  L12: ModeFromRegex,
+  L14: InvalidRegex,
+  L27: ModeFromRegex => write!(f, "cannot determine mode"),
+  L28: InvalidRegex => write!(f, "invalid scale regex"),
+  L52: ModeFromRegex
+QUERY 2 PATH crates/mt/src/scale/mod.rs hits=5
+  L235: .trim()).map_err(|error| match error {
+  L236: InvalidPitch => ScaleError::InvalidRegex,
+  L236: InvalidRegex,
+  L239: .end()..].trim();
+  L239: .trim();
+QUERY 2 PATH crates/mt/src/scale/mode.rs hits=3
+  L2: ModeFromRegex;
+  L76: .trim());
+  L83: ModeFromRegex)
+QUERY 2 PATH crates/mt/tests/coverage.rs hits=9
+  L66: ModeFromRegex);
+  L72: InvalidRegex);
+  L92: InvalidPitch;
+  L96: InvalidPitch)
+  L105: InvalidPitch;
+  L109: InvalidPitch)
+  L595: InvalidPitch);
+  L603: InvalidRegex);
+  L611: ModeFromRegex);
+QUERY 2 PATH crates/mt/tests/note/test_note.rs hits=1
+  L39: InvalidPitch),
+QUERY 2 PATH crates/mt/tests/quintal/test_centrality.rs hits=4
+  L57: .as_str(), Some("2026-12-09"));
+  L59: .as_str(),
+  L63: .as_str(),
+  L67: .as_str(),
+Query 1 result: 144 match occurrences across 24 paths / 144 distinct (path,line) rows, denominator 150 paths.
+Query 2 result: 64 match occurrences across 18 paths / 58 distinct (path,line) rows, denominator 150 paths.
+Total overlapping lexical rows by distinct source line: 202; the queries overlap and this is a lexical projection, not a call graph.

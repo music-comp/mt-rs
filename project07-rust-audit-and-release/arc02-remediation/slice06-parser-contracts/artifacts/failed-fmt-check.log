@@ -1,0 +1,310 @@
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/chord/quality.rs:63:
+         let input = string.trim_end();
+ 
+         for (regex, quality_enum) in &*QUALITY_REGEXES {
+-            let quality = regex
+-                .captures(input)
+-                .and_then(|captures| captures.get(1));
++            let quality = regex.captures(input).and_then(|captures| captures.get(1));
+ 
+             if let Some(quality_match) = quality {
+                 return Ok((*quality_enum, Some(quality_match)));
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/scale/mod.rs:243:
+     pub fn from_regex_in_direction(string: &str, direction: Direction) -> Result<Self, ScaleError> {
+         let input = string.trim();
+         let (tonic, tonic_match) = Pitch::from_regex(input).map_err(|error| match error {
+-                crate::note::NoteError::InvalidPitch => ScaleError::InvalidRegex,
+-                other => ScaleError::Note(other),
+-            })?;
++            crate::note::NoteError::InvalidPitch => ScaleError::InvalidRegex,
++            other => ScaleError::Note(other),
++        })?;
+         let mode_string = &input[tonic_match.end()..];
+         let (mode, _) = Mode::from_regex(mode_string)?;
+         let scale_type = ScaleType::from_mode(mode);
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/scale/mode.rs:83:
+     pub fn from_regex(string: &str) -> Result<(Self, Match<'_>), ScaleError> {
+         let input = string.trim_end();
+         for (regex, mode_enum) in &*MODE_REGEXES {
+-            let mode = regex
+-                .captures(input)
+-                .and_then(|captures| captures.get(1));
++            let mode = regex.captures(input).and_then(|captures| captures.get(1));
+ 
+             if let Some(mode_match) = mode {
+                 return Ok((*mode_enum, mode_match));
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/chord/test_number.rs:22:
+     #[test]
+     fn parser_contract_number_priority_and_original_ranges() {
+         let cases = [
+-            ("major seventh", Number::MajorSeventh, "major seventh", 0, 13),
+-            ("x MAJORSEVENTH tail", Number::MajorSeventh, "MAJORSEVENTH", 2, 14),
++            (
++                "major seventh",
++                Number::MajorSeventh,
++                "major seventh",
++                0,
++                13,
++            ),
++            (
++                "x MAJORSEVENTH tail",
++                Number::MajorSeventh,
++                "MAJORSEVENTH",
++                2,
++                14,
++            ),
+             ("ninth seventh", Number::Seventh, "seventh", 6, 13),
+             ("ninth triad", Number::Triad, "triad", 6, 11),
+             ("triad major seventh", Number::Triad, "triad", 0, 5),
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/chord/test_regex.rs:220:
+     #[test]
+     fn parser_contract_composed_chords_and_slash_boundaries() {
+         let cases = [
+-            ("C minor major seventh", Pitch::new(C, 0), Minor, MajorSeventh, 0),
+-            (" C♯ minor major seventh ", Pitch::new(C, 1), Minor, MajorSeventh, 0),
++            (
++                "C minor major seventh",
++                Pitch::new(C, 0),
++                Minor,
++                MajorSeventh,
++                0,
++            ),
++            (
++                " C♯ minor major seventh ",
++                Pitch::new(C, 1),
++                Minor,
++                MajorSeventh,
++                0,
++            ),
+             ("CSminor", Pitch::new(C, 1), Minor, Triad, 0),
+             ("C Major Seventh", Pitch::new(C, 0), Major, Seventh, 0),
+             ("C sus2", Pitch::new(C, 0), Suspended2, Triad, 0),
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/chord/test_regex.rs:255:
+ 
+         let chord = Chord::from_regex(" C♯ minor major seventh ").unwrap();
+         let notes = chord.notes().unwrap();
+-        assert_eq!(notes.iter().map(|note| note.pitch.to_string()).collect::<Vec<_>>(), ["C#", "E", "G#", "B#"]);
+-        assert_eq!(notes.iter().map(|note| note.absolute_semitones()).collect::<Vec<_>>(), [61, 64, 68, 72]);
++        assert_eq!(
++            notes
++                .iter()
++                .map(|note| note.pitch.to_string())
++                .collect::<Vec<_>>(),
++            ["C#", "E", "G#", "B#"]
++        );
++        assert_eq!(
++            notes
++                .iter()
++                .map(|note| note.absolute_semitones())
++                .collect::<Vec<_>>(),
++            [61, 64, 68, 72]
++        );
+         assert!(notes.iter().all(|note| note.octave == 4));
+ 
+         use theory::chord::ChordError;
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/chord/test_regex.rs:263:
+         for input in ["", "Q minor", "C#b minor"] {
+-            assert_eq!(Chord::from_regex(input).unwrap_err(), ChordError::InvalidRegex, "{input}");
++            assert_eq!(
++                Chord::from_regex(input).unwrap_err(),
++                ChordError::InvalidRegex,
++                "{input}"
++            );
+         }
+     }
+ }
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/note/test_pitch.rs:351:
+ 
+         for input in ["C#minor", "C♯minor"] {
+             assert_eq!(Pitch::try_parse(input), None, "{input}");
+-            assert_eq!(input.parse::<Pitch>(), Err(NoteError::InvalidPitch), "{input}");
++            assert_eq!(
++                input.parse::<Pitch>(),
++                Err(NoteError::InvalidPitch),
++                "{input}"
++            );
+         }
+-        assert_eq!(Pitch::from_regex("C#b").unwrap_err(), NoteError::InvalidPitch);
+-        assert_eq!(Pitch::from_regex("C♯b").unwrap_err(), NoteError::InvalidPitch);
+-        assert_eq!(Pitch::from_regex(" C#").unwrap_err(), NoteError::InvalidPitch);
++        assert_eq!(
++            Pitch::from_regex("C#b").unwrap_err(),
++            NoteError::InvalidPitch
++        );
++        assert_eq!(
++            Pitch::from_regex("C♯b").unwrap_err(),
++            NoteError::InvalidPitch
++        );
++        assert_eq!(
++            Pitch::from_regex(" C#").unwrap_err(),
++            NoteError::InvalidPitch
++        );
+ 
+         let flat_text = format!("C{}", "b".repeat(128));
+         let flat_input = format!("{flat_text}tail");
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/note/test_pitch.rs:362:
+         let (flat, matched) = Pitch::from_regex(&flat_input).unwrap();
+         assert_eq!(flat.accidental, i8::MIN);
+         assert_eq!(matched.end(), flat_text.len());
+-        assert_eq!(Pitch::from_regex(&format!("{flat_text}#tail")).unwrap_err(), NoteError::InvalidPitch);
+-        assert_eq!(Pitch::from_regex(&format!("C{}", "b".repeat(129))).unwrap_err(), NoteError::InvalidPitch);
+-        assert_eq!(Pitch::from_regex(&format!("C{}", "#".repeat(128))).unwrap_err(), NoteError::InvalidPitch);
++        assert_eq!(
++            Pitch::from_regex(&format!("{flat_text}#tail")).unwrap_err(),
++            NoteError::InvalidPitch
++        );
++        assert_eq!(
++            Pitch::from_regex(&format!("C{}", "b".repeat(129))).unwrap_err(),
++            NoteError::InvalidPitch
++        );
++        assert_eq!(
++            Pitch::from_regex(&format!("C{}", "#".repeat(128))).unwrap_err(),
++            NoteError::InvalidPitch
++        );
+     }
+ 
+     #[test]
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/scale/test_regex.rs:94:
+             (" minor tail", Mode::Aeolian, "min", 3, 6),
+             (" dorian tail", Mode::Dorian, "dorian", 3, 9),
+             ("junk blues", Mode::Blues, "blues", 5, 10),
+-            (" junk blues harmonic minor ", Mode::HarmonicMinor, "harmonic minor", 14, 28),
++            (
++                " junk blues harmonic minor ",
++                Mode::HarmonicMinor,
++                "harmonic minor",
++                14,
++                28,
++            ),
+         ];
+         for (input, expected, token, start, end) in cases {
+             let (mode, matched) = Mode::from_regex(input).unwrap();
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/scale/test_regex.rs:103:
+             assert_eq!((matched.start(), matched.end()), (start, end), "{input}");
+             assert_eq!(&input[matched.start()..matched.end()], token, "{input}");
+         }
+-        assert_eq!(Mode::from_regex("junk dorian").unwrap_err(), ScaleError::ModeFromRegex);
++        assert_eq!(
++            Mode::from_regex("junk dorian").unwrap_err(),
++            ScaleError::ModeFromRegex
++        );
+ 
+-        let ascending = Scale::from_regex_in_direction(" C♯ dorian ", Direction::Ascending).unwrap();
+-        let descending = Scale::from_regex_in_direction(" C♯ dorian ", Direction::Descending).unwrap();
++        let ascending =
++            Scale::from_regex_in_direction(" C♯ dorian ", Direction::Ascending).unwrap();
++        let descending =
++            Scale::from_regex_in_direction(" C♯ dorian ", Direction::Descending).unwrap();
+         for scale in [&ascending, &descending] {
+             assert_eq!(scale.tonic(), Pitch::new(C, 1));
+             assert_eq!(scale.scale_type(), ScaleType::Diatonic);
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/scale/test_regex.rs:114:
+         }
+         assert_eq!(ascending.direction(), Direction::Ascending);
+         assert_eq!(descending.direction(), Direction::Descending);
+-        assert_eq!(ascending.pitch_classes_in_traversal_order(), [1, 3, 4, 6, 8, 10, 11, 1]);
+-        assert_eq!(descending.pitch_classes_in_traversal_order(), [1, 11, 10, 8, 6, 4, 3, 1]);
++        assert_eq!(
++            ascending.pitch_classes_in_traversal_order(),
++            [1, 3, 4, 6, 8, 10, 11, 1]
++        );
++        assert_eq!(
++            descending.pitch_classes_in_traversal_order(),
++            [1, 11, 10, 8, 6, 4, 3, 1]
++        );
+ 
+         let cases = [
+-            ("CS minor", Pitch::new(C, 1), ScaleType::Diatonic, Mode::Aeolian),
+-            ("C nonsense blues", Pitch::new(C, 0), ScaleType::Blues, Mode::Blues),
++            (
++                "CS minor",
++                Pitch::new(C, 1),
++                ScaleType::Diatonic,
++                Mode::Aeolian,
++            ),
++            (
++                "C nonsense blues",
++                Pitch::new(C, 0),
++                ScaleType::Blues,
++                Mode::Blues,
++            ),
+         ];
+         for (input, tonic, kind, mode) in cases {
+             let scale = Scale::from_regex(input).unwrap();
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/scale/test_regex.rs:127:
+             assert_eq!(scale.scale_type(), kind, "{input}");
+             assert_eq!(scale.mode(), Some(mode), "{input}");
+         }
+-        assert_eq!(Scale::from_regex("C nonsense dorian").unwrap_err(), ScaleError::ModeFromRegex);
++        assert_eq!(
++            Scale::from_regex("C nonsense dorian").unwrap_err(),
++            ScaleError::ModeFromRegex
++        );
+         for input in ["", " Q♯ major ", "C#b minor"] {
+-            assert_eq!(Scale::from_regex(input).unwrap_err(), ScaleError::InvalidRegex, "{input}");
++            assert_eq!(
++                Scale::from_regex(input).unwrap_err(),
++                ScaleError::InvalidRegex,
++                "{input}"
++            );
+         }
+     }
+ }
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli/tests/cli_tests.rs:101:
+ 
+ #[test]
+ fn parser_contract_cli_preserves_major_seventh_and_slash_boundaries() {
+-    let major_seventh = mt().args(["chord", "C", "Major", "Seventh"]).output().unwrap();
++    let major_seventh = mt()
++        .args(["chord", "C", "Major", "Seventh"])
++        .output()
++        .unwrap();
+     assert_eq!(major_seventh.status.code(), Some(0));
+     assert_eq!(major_seventh.stderr, b"");
+     assert_eq!(
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli/tests/cli_tests.rs:109:
+         "Notes:\n  1: C\n  2: E\n  3: G\n  4: B\n".as_bytes()
+     );
+ 
+-    let slash_tone = mt().args(["chord", "C", "major/G", "seventh"]).output().unwrap();
++    let slash_tone = mt()
++        .args(["chord", "C", "major/G", "seventh"])
++        .output()
++        .unwrap();
+     assert_eq!(slash_tone.status.code(), Some(0));
+     assert_eq!(slash_tone.stderr, b"");
+-    assert_eq!(slash_tone.stdout, "Notes:\n  1: G\n  2: C\n  3: E\n".as_bytes());
++    assert_eq!(
++        slash_tone.stdout,
++        "Notes:\n  1: G\n  2: C\n  3: E\n".as_bytes()
++    );
+ 
+-    let slash_non_tone = mt().args(["chord", "C", "major/Gseventh"]).output().unwrap();
++    let slash_non_tone = mt()
++        .args(["chord", "C", "major/Gseventh"])
++        .output()
++        .unwrap();
+     assert_eq!(slash_non_tone.status.code(), Some(0));
+     assert_eq!(slash_non_tone.stderr, b"");
+-    assert_eq!(slash_non_tone.stdout, "Notes:\n  1: C\n  2: E\n  3: G\n".as_bytes());
++    assert_eq!(
++        slash_non_tone.stdout,
++        "Notes:\n  1: C\n  2: E\n  3: G\n".as_bytes()
++    );
+ }
+ 
+ #[test]
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli/tests/cli_tests.rs:141:
+     assert_eq!(invalid_root.stdout, b"");
+     assert_eq!(invalid_root.stderr, b"error: invalid regex\n");
+ 
+-    let invalid_mode = mt().args(["scale", "C", "nonsense", "dorian"]).output().unwrap();
++    let invalid_mode = mt()
++        .args(["scale", "C", "nonsense", "dorian"])
++        .output()
++        .unwrap();
+     assert_eq!(invalid_mode.status.code(), Some(1));
+     assert_eq!(invalid_mode.stdout, b"");
+     assert_eq!(invalid_mode.stderr, b"error: cannot determine mode\n");
+
+exit=1

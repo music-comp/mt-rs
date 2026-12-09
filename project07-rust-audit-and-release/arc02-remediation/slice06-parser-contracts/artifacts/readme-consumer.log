@@ -1,0 +1,55 @@
+Consumer: /tmp/mt-rs-slice06-readme-consumer.Gq30CF
+Source dependency: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt
+Rust fences: 14 (12 runnable, 2 compile_fail)
+Target: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target (serial exclusive target)
+
+runnable 01: FAILED exit 101
+error: no matching package found
+searched package name: `music_comp_mt`
+perhaps you meant:      music-comp-mt
+location searched: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt
+required by package `mt-rs-slice06-readme-consumer v0.1.0 (/tmp/mt-rs-slice06-readme-consumer.Gq30CF)`
+As a reminder, you're using offline mode (--offline) which can sometimes cause surprising resolution failures, if this error is too confusing you may wish to retry without `--offline`.
+
+Harness correction: first attempt failed before compilation because Cargo package name was not specified; alias now maps music_comp_mt to package music-comp-mt. Repeating complete fence population.
+runnable 01: PASS exit 0
+runnable 02: PASS exit 0
+runnable 03: PASS exit 0
+runnable 04: PASS exit 0
+compile_fail 05: expected privacy diagnostic observed (exit 101)
+3:error[E0616]: field `root` of struct `Chord` is private
+7:  |                   ^^^^ private field
+14:For more information about this error, try `rustc --explain E0616`.
+compile_fail 06: expected privacy diagnostic observed (exit 101)
+2:error[E0616]: field `intervals` of struct `Scale` is private
+6:   |       ^^^^^^^^^ private field
+8:error[E0616]: field `intervals` of struct `Scale` is private
+12:   |                            ^^^^^^^^^ private field
+19:For more information about this error, try `rustc --explain E0616`.
+runnable 07: PASS exit 0
+runnable 08: PASS exit 0
+runnable 09: PASS exit 0
+runnable 10: PASS exit 0
+runnable 11: PASS exit 0
+runnable 12: PASS exit 0
+runnable 13: PASS exit 0
+runnable 14: PASS exit 0
+
+All current Rust and compile_fail README fences passed their external consumer expectations.
+
+Final candidate rerun after formatting and contract correction: 2026-12-09T19:34:58Z
+runnable 01: PASS exit 0
+runnable 02: PASS exit 0
+runnable 03: PASS exit 0
+runnable 04: PASS exit 0
+compile_fail 05: expected E0616 privacy diagnostic (exit 101)
+compile_fail 06: expected E0616 privacy diagnostic (exit 101)
+runnable 07: PASS exit 0
+runnable 08: PASS exit 0
+runnable 09: PASS exit 0
+runnable 10: PASS exit 0
+runnable 11: PASS exit 0
+runnable 12: PASS exit 0
+runnable 13: PASS exit 0
+runnable 14: PASS exit 0
+All 14 complete Rust README fences passed (12 runnable, 2 expected privacy compile_fail).

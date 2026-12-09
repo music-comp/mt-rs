@@ -1,0 +1,39 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling mt-rs-slice06-readme-consumer v0.1.0 (/tmp/mt-rs-slice06-readme-consumer.Gq30CF)
+warning: unused imports: `Direction`, `Mode`, and `ScaleType`
+ --> src/bin/readme-01.rs:4:35
+  |
+4 | use music_comp_mt::scale::{Scale, ScaleType, Mode, Direction};
+  |                                   ^^^^^^^^^  ^^^^  ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `notes`
+  --> src/bin/readme-01.rs:13:5
+   |
+13 | let notes = gm.notes().unwrap();  // G, Bb, D — not G, A#, D
+   |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_notes`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `matches`
+  --> src/bin/readme-01.rs:16:5
+   |
+16 | let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_matches`
+
+warning: unused variable: `interval`
+  --> src/bin/readme-01.rs:20:5
+   |
+20 | let interval = Interval::between(
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interval`
+
+warning: unused variable: `scales`
+  --> src/bin/readme-01.rs:27:5
+   |
+27 | let scales = Scale::identify(&[
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_scales`
+
+warning: `mt-rs-slice06-readme-consumer` (bin "readme-01") generated 5 warnings (run `cargo fix --bin "readme-01" -p mt-rs-slice06-readme-consumer` to apply 5 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.57s
+     Running `target/debug/readme-01`
