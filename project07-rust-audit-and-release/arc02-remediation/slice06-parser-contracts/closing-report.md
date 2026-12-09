@@ -102,3 +102,36 @@ Every source and native process has exited. No commit, staging, remote, publicat
 ## Intake chronology correction
 
 A Root-requested addendum to `artifacts/execution.log` corrects the pre-edit Quality baseline description and records actual required reading extents, chronology, and known gaps. In particular, the source originally used `string.trim()`; `trim_end()` was the intended Slice06 implementation. Three required bounded consumer-test bodies and two conditional PM closing guides were not loaded in the recorded pre-edit/close sequence; this is explicitly not backdated or treated as CDC evidence. All source/runtime outcomes above remain doer-attested pending independent review.
+
+
+## Iteration01 — bounded correction return (current state)
+
+The appendix above documents the original Slice06 implementation at C1; this section records the first issued prose-only refinement and is the current doer return. Root issued iteration01 at planning c9ae296. C2 consists of frozen C1 source `e2c870bcd509d3ce9c248483babb85591c9ac6bf4ef3ea98f65de429763a1bc0` plus exactly the authorized prose corrections in `crates/mt/src/chord/mod.rs` and `README.md`, at accepted HEAD `1923fcf84f366769d9a6cc04210a3a811499d09f` / branch `release/0.7.x`. It remains uncommitted and has no new C2 Git tree ID. A direct 165-input hash comparison against the retained C1 snapshot found those two changed paths only; the other 163 inputs match exactly, no inputs are missing, all 14 complete README fence bodies/tags/order match, and Cargo.lock remains SHA-256 `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`.
+
+Fresh C2 `make lint` and `make docs` exited 0. The fresh exact external consumer exited 0 for all12 runnable fences and produced expected E0616 failures for both compile-fail fences. Full raw evidence is in `artifacts/native-iteration01-*`, `artifacts/readme-consumer-iteration01/`, and the appended `artifacts/readme-consumer.log` entry. The final full-path q1/q2 query is appended in `artifacts/source-query-final.txt`: q1 176 occurrences/175 distinct rows/25 paths; q2 102 occurrences/90 rows/23 paths. Q2 matches C1's final independent population; the 108 occurrence figure was an intermediate doer query before six redundant explicit rustdoc link targets were removed. The baseline 64 occurrence /58 distinct path-line rows/18 paths difference is duplicate occurrences on six rows. The raw Q1 `wc` included one trailing blank delimiter; it is not an extra source row. The first post-query summary script's `NameError` occurred only after query capture and is preserved honestly in the execution log.
+
+The three routed Collaboration Framework posture guides were actually read in full after fresh checks and before this close; chronology and application are recorded in the current execution-log appendix. The stale baseline Quality sentence, all first-pass omissions, the earlier capped query rendering, and failed attempts remain visible and corrected only by dated appendices. Full first-load extent of planning AGENTS.md remains unestablished in the surviving trace.
+
+### Current nine-row doer disposition
+
+| ID | Current CC disposition | Evidence and limit |
+| --- | --- | --- |
+| S01 | C1 behavior attested, proposed done | Original-input prefix, mixed-maximal prefix and whole-token bounds passed C1 debug/release; conditional retention only. CDC must decide. |
+| S02 | C1 behavior attested, proposed done | Quality/Mode Match fragments, original-input ranges, search priority and terminal controls passed C1; current docs correction is bounded to S05. CDC must decide. |
+| S03 | C1 behavior attested, proposed done | MajorSeventh order and numeric-7 negative passed C1 debug/release. CDC must decide. |
+| S04 | C1 behavior attested, proposed done | Composed parser, first-slash paired oracle, exact spellings/sounds and scale directions passed C1. CDC must decide. |
+| S05 | Corrected prose proposed done | Both assigned prose regions source-reviewed; fresh C2 lint/docs and all 14 external README fence checks pass. CDC must independently inspect and accept. |
+| S06 | C1 gates retained conditionally | All11 original final gates passed C1. C2 has only the permitted prose delta and fresh lint/docs/consumer checks; no blanket C2 rerun or fresh C2 coverage claim. |
+| S07 | Current scope/projection evidence complete | Only 2 of 165 input paths differ; 163 byte-identical; all 14 fence bodies/tags/order identical; complete exact-pattern q1/q2 C2 outputs retained. Root pin and CDC independent review pending. |
+| S08 | Current doer close corrected; remains open | Source-cited readback, complete current queries, dated routed-guide chronology, known gaps, all-row walk, artifacts and three-part bubble-up are recorded in this correction and execution log. It is not independent verification. |
+| S09 | Not performed by CC | Root pins C2, then CDC independently verifies the candidate, writes the retrospective, and updates Arc02. |
+
+### Current three-part bubble-up
+
+1. **Bounded06 result and integration state:** the two assigned documentation corrections and current author-side proof are complete. C1 source behavior and its eleven-gate/coverage result remain conditionally retained at their original identity; this return adds fresh C2 lint/docs and an all14-fence consumer. Candidate remains an uncommitted working tree at accepted05 HEAD. Root owns pinning, then CDC owns review and acceptance.
+2. **Unforeseen scope, dependencies, or sequence:** no parser, API, executable, test, fence, feature, dependency, lock, algorithm, OTH, or release-scope change was made in this refinement. Count distinctions and first-load limitations are recorded without forcing receipts. Planned stable15/A14 remains a separate later capability, not part of Slice06.
+3. **Specified versus delivered and remaining owners:** the two issued prose replacements, current lint/docs, README consumer, complete current lexical query, bounded hash/fence comparison, and honest close are delivered. All nine ledger statuses remain `open`; CDC's independent S01–S09 verdict/retrospective and dated Arc02 update remain outstanding. No release, publication, integration, commit, or higher-level acceptance is claimed.
+
+### Handback
+
+All CC-launched native and consumer processes exited; no process remains under CC's ownership of SOURCE or SOURCE/target. Source and target are explicitly returned to Root for candidate pinning and CDC transfer. Root retains Git/index/remotes. CC performed no Git command, staging, commit, remote action, or independent acceptance.

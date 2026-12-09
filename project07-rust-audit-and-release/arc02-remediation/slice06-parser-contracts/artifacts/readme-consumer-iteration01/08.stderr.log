@@ -1,0 +1,24 @@
+   Compiling mt-rs-slice06-readme-consumer v0.1.0 (/private/tmp/mt-rs-slice06-iteration01-readme-consumer.23wbkgn8)
+warning: unused variable: `c_minor`
+ --> src/bin/readme-08.rs:9:5
+  |
+9 | let c_minor = transform(&c_major, NROperation::P).unwrap();
+  |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_c_minor`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `a_minor`
+  --> src/bin/readme-08.rs:12:5
+   |
+12 | let a_minor = transform(&c_major, NROperation::R).unwrap();
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_a_minor`
+
+warning: unused variable: `path`
+  --> src/bin/readme-08.rs:15:5
+   |
+15 | let path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperation::L]).unwrap();
+   |     ^^^^ help: if this is intentional, prefix it with an underscore: `_path`
+
+warning: `mt-rs-slice06-readme-consumer` (bin "readme-08") generated 3 warnings (run `cargo fix --bin "readme-08" -p mt-rs-slice06-readme-consumer` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.21s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/readme-08`

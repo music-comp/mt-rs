@@ -53,3 +53,6 @@ runnable 12: PASS exit 0
 runnable 13: PASS exit 0
 runnable 14: PASS exit 0
 All 14 complete Rust README fences passed (12 runnable, 2 expected privacy compile_fail).
+
+
+Iteration01 C2 prose correction consumer (2026-12-09): the copied README at C2 has the same 14 fence tags/order/body bytes as the frozen C1 README. New isolated workspace: `/private/tmp/mt-rs-slice06-iteration01-readme-consumer.23wbkgn8`; actual crate path dependency and C1 Cargo package alias; `--locked --offline`; sequential use of the exclusive source `target`. Twelve runnable fences exited 0; two `compile_fail` fences exited 101 and showed expected E0616 private-field errors. Start/end UTC: 2026-12-09T20:30:43.692516Z / 2026-12-09T20:30:50.987642Z. Exact line ranges, argv, outcomes, stdout/stderr and body hashes: `artifacts/readme-consumer-iteration01/consumer-results.json`, `README-fences.json`, `01..14.stdout.log` and `01..14.stderr.log`; workspace files and copied lock are beside them. Consumer lock SHA-256 `41f376b448e15dad865d8b137227885519b24c6d0d3d361150825797d5808a6a`.

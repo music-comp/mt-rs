@@ -1,0 +1,18 @@
+   Compiling mt-rs-slice06-readme-consumer v0.1.0 (/private/tmp/mt-rs-slice06-iteration01-readme-consumer.23wbkgn8)
+warning: unused variable: `chords`
+ --> src/bin/readme-07.rs:9:5
+  |
+9 | let chords = harmony::diatonic_triads(Pitch::from(C), Mode::Ionian);
+  |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_chords`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `pivots`
+  --> src/bin/readme-07.rs:23:5
+   |
+23 | let pivots = harmony::pivot_chords(
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_pivots`
+
+warning: `mt-rs-slice06-readme-consumer` (bin "readme-07") generated 2 warnings (run `cargo fix --bin "readme-07" -p mt-rs-slice06-readme-consumer` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.22s
+     Running `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/readme-07`
