@@ -1,3 +1,5 @@
+#[cfg(feature = "serde")]
+use serde::{Deserialize, Deserializer};
 use std::collections::{BTreeMap, VecDeque};
 
 use super::PcChord;
@@ -62,12 +64,37 @@ pub fn is_adjacent(a: &PcChord, b: &PcChord) -> bool {
 ///
 /// Each chord is connected to its neighbors by edges representing
 /// the minimal voice-leading motion of a single pitch class moving
-/// by one semitone.
+/// by one semitone. Serde input is accepted only when its indexed vertices and
+/// adjacency rows exactly match this canonical graph.
 #[derive(Debug, Clone)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct BaseSpace {
     chords: Vec<PcChord>,
     adjacency: Vec<Vec<usize>>,
+}
+
+#[cfg(feature = "serde")]
+impl<'de> Deserialize<'de> for BaseSpace {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        #[derive(Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Wire {
+            chords: Vec<PcChord>,
+            adjacency: Vec<Vec<usize>>,
+        }
+
+        let wire = Wire::deserialize(deserializer)?;
+        let canonical = Self::new();
+        if wire.chords != canonical.chords || wire.adjacency != canonical.adjacency {
+            return Err(serde::de::Error::custom(
+                "BaseSpace vertices and adjacency must match the canonical indexed graph",
+            ));
+        }
+        Ok(canonical)
+    }
 }
 
 impl BaseSpace {

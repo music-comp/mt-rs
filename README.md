@@ -362,6 +362,8 @@ use music_comp_mt::quintal::{
     Orbit, StepVocabularyCluster,
 };
 
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+
 // Step sequence: chromatic intervals between sorted PCs of orbit representative
 let summit_steps = orbit_step_sequence(&Orbit::Q777);
 assert_eq!(summit_steps, [2, 5, 2, 3]);  // from {C, D, G, A}
@@ -384,7 +386,7 @@ let total: usize = all_modes().iter().map(|om| om.modes().len()).sum();
 assert_eq!(total, 52);
 
 // Parent-scale analysis: which traditional scales contain the orbit's PC set?
-let scales = parent_scales(&[0, 2, 7, 9]);  // Summit PCs
+let scales = parent_scales(&[0, 2, 7, 9])?;  // Summit PCs; malformed sets return ParentScaleError
 let pentatonic = scales.iter().find(|s| {
     s.scale_type() == music_comp_mt::scale::ScaleType::PentatonicMajor && s.root() == 0
 });
@@ -392,8 +394,12 @@ assert!(pentatonic.is_some());
 assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes
 
 // Fiber-mode connection: mode rotation = projection of t₁ fiber action
-assert!(verify_fiber_mode_connection().is_ok());
+verify_fiber_mode_connection()?;
+Ok(())
+}
 ```
+
+`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.
 
 ### Melody Harmonization
 

@@ -435,7 +435,8 @@ fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliErro
         let orbit = parse_orbit(&orbit_str)?;
         let om = orbit_modes(&orbit);
         let repr_pcs = om.modes()[0].pcs_from_c();
-        let scales = parent_scales(&repr_pcs);
+        let scales = parent_scales(&repr_pcs)
+            .map_err(|e| CliError::Oth(format!("parent-scale analysis failed: {e}")))?;
         let mut output = format!("Parent scales for {} (PCs {:?}):\n\n", orbit, repr_pcs);
         for ps in &scales {
             output.push_str(&format!(
@@ -565,7 +566,8 @@ fn run_oth_export() -> Result<String, CliError> {
         let mut orbits = Vec::new();
         for om in &in_cluster {
             let repr_pcs = om.modes()[0].pcs_from_c();
-            let scales = parent_scales(&repr_pcs);
+            let scales = parent_scales(&repr_pcs)
+                .map_err(|e| CliError::Oth(format!("parent-scale analysis failed: {e}")))?;
 
             let export_scales: Vec<ExportParentScale> = scales
                 .iter()
@@ -868,6 +870,33 @@ mod tests {
         let output = run_oth_parent_scales(Some("Q777".into())).unwrap();
         assert!(output.contains("Parent scales for"));
         assert!(output.contains("PentatonicMajor"));
+    }
+
+    #[test]
+    fn metadata_cli_parent_results_keep_checked_counts_and_context() {
+        let q777 = run_oth_parent_scales(Some("Q777".into())).unwrap();
+        assert!(q777.starts_with("Parent scales for Q(7,7,7)"));
+        assert_eq!(
+            q777.lines().filter(|line| line.starts_with("  ")).count(),
+            13
+        );
+        let q686 = run_oth_parent_scales(Some("Q686".into())).unwrap();
+        assert!(q686.starts_with("Parent scales for Q(6,8,6)"));
+        assert_eq!(
+            q686.lines().filter(|line| line.starts_with("  ")).count(),
+            16
+        );
+
+        let all = run_oth_parent_scales(None).unwrap();
+        let counts: Vec<usize> = all
+            .lines()
+            .filter_map(|line| {
+                line.split_once(" — ")
+                    .and_then(|(_, rest)| rest.split_once(" parent scales"))
+                    .and_then(|(count, _)| count.parse().ok())
+            })
+            .collect();
+        assert_eq!(counts, [13, 2, 16, 8, 16, 10, 9, 4, 8, 11, 9, 3, 14, 9]);
     }
 
     // ─── run_oth_export ─────────────────────────────────────────────────

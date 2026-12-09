@@ -42,7 +42,7 @@ pub use modes::{
     all_modes, all_parent_scales, modes_by_opening_interval, modes_in_cluster, orbit_modes,
     orbit_step_sequence, parent_scales, step_size_multiset, step_vocabulary_cluster,
     verify_fiber_mode_connection, verify_multiset_uniqueness, ModeError, OrbitModes, OthMode,
-    ParentScale, StepVocabularyCluster,
+    ParentScale, ParentScaleError, StepVocabularyCluster,
 };
 pub use orbit::{classify_all, classify_orbit, Orbit};
 pub use stack::{PcStack, StackError, StackKind};
