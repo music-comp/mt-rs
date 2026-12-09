@@ -1,0 +1,40 @@
+{
+  "reviewer": "root",
+  "date": "2026-12-08",
+  "scope": "Stable provisional RUST-008/result-003 design review, not implementation acceptance",
+  "read": [
+    "Complete initial 113-line proposal and all narrowed additions to its 121-line form",
+    "Complete query metadata and derive_candidates.py",
+    "Immutable c5 complete harmonize/mod.rs and canonicalize.rs, viterbi production/early tests, functional projection consumers",
+    "Current diagnostic error bodies reviewed separately during slice 02 packet review"
+  ],
+  "query_reproduction": {
+    "symbol_lines": 217,
+    "cache_lines": 35,
+    "result": "Both recorded immutable Git commands exactly reproduced retained caller logs byte-for-byte"
+  },
+  "math_reproduction": {
+    "method": "Copied inspected pure-Python candidate derivation to a temporary directory; executed without Rust or production imports; resulting JSON exactly matched retained fixture",
+    "sha256": "b5d5db7c6c99f7ad93cd9f1a15b676ddde342d76c5351ad0c32e7a02ab103842",
+    "target_population": 128,
+    "scopes": 3,
+    "target14_counts": [
+      0,
+      31,
+      31
+    ],
+    "target20_counts": [
+      26,
+      76,
+      102
+    ],
+    "all_targets_23_through127_counts": [
+      76,
+      76,
+      152
+    ]
+  },
+  "design_review": "Raw validation before offsets, explicit local infeasibility Option versus typed invariant errors, checked private result caches and source-preserving optional diagnostic serde are coherent recommendations. Root supports checked u64 aggregate/DP costs with existing u32 edge costs and stable colex tie order, as a documented future 0.7 Rust API break. New errors retain existing serde encodings and require direct nested round-trip/source-chain proof. No change to the fixed four-voice assignment API or selected stack policies.",
+  "temporary_regression_owner": "This later coherent repair must replace slice 02 target14 retained-abort regression before release; it is not final intended 0.7 behavior.",
+  "limit": "No live .7 source read/build during CC ownership, no future assignment issued, no public API/source acceptance. Exact accepted-predecessor interfaces and full future packet readiness remain mandatory."
+}
