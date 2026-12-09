@@ -1,9 +1,8 @@
 //! Shortest-path distance and eccentricity computations on the base space graph.
 //!
 //! All functions operate on the [`BaseSpace`] graph using BFS (breadth-first
-//! search), which is optimal for unweighted graphs. The base space has 228
-//! vertices and approximately 828 edges, so even full all-pairs BFS completes
-//! in microseconds.
+//! search), which is optimal for unweighted graphs. The canonical base space
+//! has 228 vertices and 600 undirected edges.
 
 use std::collections::{HashMap, VecDeque};
 

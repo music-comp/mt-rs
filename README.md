@@ -230,9 +230,17 @@ let inverted = major_triad.invert(0);       // I_0
 
 ### Quintal Voice-Leading Geometry
 
+Betweenness centrality uses unordered endpoint pairs. For each pair `{s, t}`
+and interior chord `v`, the raw score `B(v)` adds the fraction of shortest
+`s`-to-`t` paths that pass through `v`; the normalized score is
+`b(v) = B(v) / C(n-1, 2)`. In the 0.7.0 migration, these normalized values
+are half the doubled values returned by the previous implementation.
+
+Only the numeric normalization changes: the canonical graph, public API shape, ranking and tie policies are preserved.
+
 ```rust
 use music_comp_mt::quintal::{
-    BaseSpace, PcChord, VoicedChord, Orbit,
+    BaseSpace, PcChord, VoicedChord, Orbit, betweenness_centrality,
     enumerate_all, classify_orbit, distance, diameter, center,
     saddle_chords, count_geodesics, geodesic_distribution,
     render_chord_dashed, render_pcset_dashed,
@@ -257,6 +265,15 @@ assert_eq!(distance(&space, &cgda, &saddle), Some(2));
 // 6 saddle chords with highest betweenness centrality
 // (legacy `crossroads_chords` is still available as a deprecated alias)
 assert_eq!(saddle_chords(&space).len(), 6);
+// For each unordered endpoint pair {s, t}, s != t and v != s and v != t,
+// sigma(s,t) counts shortest paths and sigma(s,t;v) those through v.
+// Raw B(v) sums sigma(s,t;v) / sigma(s,t) over those pairs.
+// Two tied shortest paths with only one through v contribute 1/2.
+// Public normalized b(v) = B(v) / C(n-1,2).
+// Brandes accumulates 2B(v), so its divisor is (n-1)(n-2).
+// At n=228, C(n-1,2)=25,651 and (n-1)(n-2)=51,302.
+let centrality = betweenness_centrality(&space);
+assert!((centrality[&saddle] - 0.045638334234672145).abs() < 1e-12);
 
 // Single-source geodesic-distribution profile (one BFS pass).
 // `per_chord` excludes the source itself — one row per *other* chord.

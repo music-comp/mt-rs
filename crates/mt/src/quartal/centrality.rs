@@ -55,8 +55,9 @@ pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalInterval
         .collect()
 }
 
-/// All 14 quartal orbits ranked by maximum betweenness centrality of any
-/// member chord (descending).
+/// All 14 quartal orbits ranked by maximum normalized betweenness centrality
+/// of any member chord (descending). Values are the same unordered-endpoint
+/// fractions returned by [`crate::quintal::betweenness_centrality`].
 ///
 /// Ties are broken by the natural ordering of [`QuartalOrbit`] (its
 /// variant declaration order).
