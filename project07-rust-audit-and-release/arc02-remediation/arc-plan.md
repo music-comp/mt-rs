@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Diagnosis composition gate accepted atceb9a76; first bounded OTH stack-contract candidate independently accepted after one refinement, source commit/integration pending root. Checked operations/storage and dependent metadata remain open, so full001/P08is not closed. Scope remains full-codebase remediation/release0.7.0; no Lykn or external MCP implementation.
+Status: active. Diagnosis composition gate accepted at ceb9a76. The first bounded OTH stack-contract repair was independently accepted after one refinement and committed/pushed as c5b8af857c3bfff3639cb44eff716b249dd5ce48. Slice 02 checked operations/storage is active under its issued immutable prompt; dependent metadata remains planned. Full 001/P08 remains open. Scope remains full-codebase remediation and release 0.7.0; no Lykn or external MCP implementation.
 
 Consume the single Arc01 findings report/index/synthesis. Nine usable increments preserve all findings:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). Detail future slices from accepted predecessor source; this is not nine pre-issued assignments. Cross-cutting IDs cannot disappear between increments.
 
@@ -41,3 +41,6 @@ Supplemental HighRUST-015(rootapproved/sourceinspected/publicrootreproduced)join
 
 
 Additional core witnesses, 2026-12-08: the same report/index supplements RUST-006 with supported Unicode sharp/uppercase S truncation through regex/chord/scale parsing, and RUST-007 with debug/release Display failure on accepted accidental -128. Root's exact consumer evidence remains in `artifacts/root-parser-edges.md`; these cases stay in A04, introduce no new finding ID and do not affect the in-progress checked OTH slice 02. Metadata prerequisite facts are separately prepared in `metadata-readiness.md` from immutable c5b8af Git objects; no slice 03 packet is issued before accepted slice 02 interfaces are revalidated.
+
+
+- 2026-12-08 v1.4 — Current status reconciled with the committed first source repair and active slice 02 dispatch. Earlier dated pending/prepare records remain historical. Core coordinate prerequisites and root readback preserved at planning 6b953a6; these do not accept source repairs.

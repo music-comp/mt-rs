@@ -2,8 +2,8 @@
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| A01 | OTH stack/voicing contract accepted | Public API/serde/render/oracle gate | serious |001/003/P08 | done | slice01-oth-stack-contract/cdc-verification.md candidateattempt2; cdc-retrospective.md | Bounded first capability accepted; root integration pending; full001/P08remain A02/A11 |
-| A02 | Checked OTH storage/operations accepted | Constructors/fiber/group/complement and caller Result migration | serious |002/003/remaining001 | open | slice02-checked-oth-operations detailed plan/ledger/cc-prompt prepared at accepted c5b8af | Not issued or implemented; A11metadata remains separate03 |
+| A01 | OTH stack/voicing contract accepted | Public API/serde/render/oracle gate | serious |001/003/P08 | done | slice01-oth-stack-contract/cdc-verification.md candidate attempt 2; cdc-retrospective.md; source c5b8af857c3bfff3639cb44eff716b249dd5ce48 committed/pushed | Bounded first capability accepted; full 001/P08 remains in A02/A11 |
+| A02 | Checked OTH storage/operations accepted | Constructors/fiber/group/complement and caller Result migration | serious |002/003/remaining001 | open | slice02-checked-oth-operations initial prompt issued from immutable planning 49faa984d276934c01b19319aa06aa5f240cd11d against c5b8af; active CC implementation | Not accepted; independent review remains required. A11 metadata remains separate slice 03 |
 | A03 | Centrality accepted | Independent normalization, topology/rankings retained | serious |004 | open | Planned | No graph rewrite |
 | A04 | Core repairs accepted | Descent/parser/serde/MIDI/totals and spelled absolute-register carry | serious |005–007/core003/015 | open | Planned core slice05; dated RUST-015supplement and artifacts/root-spelled-register.md | Trace all physical-note consumers; settle007unequalvoice-input policy |
 | A05 | Harmonization accepted |128targets/scopes,ranking oracle | serious |008/result003 | open | Planned | Checked OTH/core |
