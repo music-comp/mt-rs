@@ -1,6 +1,6 @@
 # Stable Slice 15 — scientific OTH octaves
 
-Status: complete Root-reviewed open set prepared after actual accepted06 integration at cf6d5dd554926b692d4f4f22f234d4321f616f54. Publication and explicit Root dispatch govern issue/Source transfer; all9 rows open. Earlier author preparation below remains historical evidence, not a present ownership or first-load claim.
+Status: initial CC candidate1 returned and Root-pinned at165-input treeb7d1f400 for independent review. Exactly15 of16 allowed paths changed; all9 original rows remain open, no formal refinement issued. Native/consumer outcomes are doer-attested; actual initial recipe6 proof completeness and all source/gate/closing claims require the complete independent verdict.
 
 ## Outcome and current authority
 
@@ -56,3 +56,6 @@ Whole mandatory/routed budget is explicitly carried with no capacity guarantee; 
 
 
 2026-12-09 v1.0 — Root prepares initial cc-prompt.md for publication/explicit issue to fresh selected /root/cc15 (OpenAI gpt-6-luna/high); independent reviewer /root/cdc (OpenAI gpt-6.1-sol/high), distinct context. Exact accepted06 baseline cf6d5dd554926b692d4f4f22f234d4321f616f54, clean Source/unchanged lock and accepted165-blob population. Current assignment is initial15 on actual dispatch; all9 rows open/zero refinements. Root retains Source/target until dispatch, then transfers exactly16 product paths/per-method guards and exclusive absolute Source/target plus unique owned serial /tmp consumer/specimens. Root retains Git/index/remotes and no concurrent native build. Real contract/drift/capacity gaps stop affected work; otherwise complete actual preflight/readback proceeds into implementation without an extra approval. Resulting published planning issue revision and prompt SHA are recorded in the explicit dispatch and later return.
+
+
+2026-12-09 v1.1 — Actual initial15 issue/transfer was published planning168cc6f, promptSHA61d067980877330794248fb48f81b7f52ac1a15401ab860b9947abebdc160ffc to selected /root/cc15. CC returned stopped Source/native; Root reconstructed165-input treeb7d1f4006856fe982e03be089376d466e07c9e03b990a6372a9179061887390f / patchc1ec65f6d80617444103f1cfa4325fafd378d87b30fe6c20958ba0609c6b1766 overcf6d5dd, unchanged lock/empty index. Complete15-path diff/current close/log read, original9 first-five/all-open verified; exact11focus-versus15README arithmetic correction and all failures preserved. Root verified11 specimen/process hashes and archived actual SMF consumer manifest/lock without cache. artifacts/root-review-transfer.md identifies original recipe6 literal-helper proof gaps for independent assessment, not newscope/fix. Publish this return before explicit selected /root/cdc read-onlySource/exclusive reviewtarget transfer; Root retains all Git/index/remotes. Zero formal refinements, no source acceptance/commit; next07 and all higher/Operator gates remain open.

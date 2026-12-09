@@ -1,0 +1,85 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+   Doc-tests mt_rs_slice15_readme_consumer
+
+running 15 tests
+test src/lib.rs - (line 296) - compile fail ... ok
+test src/lib.rs - (line 304) - compile fail ... ok
+test src/lib.rs - (line 353) ... ok
+test src/lib.rs - (line 322) ... ok
+test src/lib.rs - (line 232) ... ok
+test src/lib.rs - (line 149) ... ok
+test src/lib.rs - (line 28) ... ok
+test src/lib.rs - (line 372) ... ok
+test src/lib.rs - (line 498) ... ok
+test src/lib.rs - (line 463) ... ok
+test src/lib.rs - (line 199) ... ok
+test src/lib.rs - (line 529) ... ok
+test src/lib.rs - (line 579) ... ok
+test src/lib.rs - (line 274) ... ok
+test src/lib.rs - (line 395) ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.89s
+
+error: current package believes it's in a workspace when it's not:
+current:   /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice15-scientific-oth-octaves/artifacts/readme-consumer/Cargo.toml
+workspace: /Users/oubiwann/lab/music-comp/mt-rs/Cargo.toml
+
+this may be fixable by adding `.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice15-scientific-oth-octaves/artifacts/readme-consumer` to the `workspace.members` array of the manifest located at: /Users/oubiwann/lab/music-comp/mt-rs/Cargo.toml
+Alternatively, to keep it out of the workspace, add the package to the `workspace.exclude` array, or add an empty `[workspace]` table to the package's manifest.
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling serde v1.0.229
+   Compiling regex-syntax v0.8.12
+   Compiling thiserror v2.0.21
+   Compiling heck v0.5.0
+   Compiling strum v0.28.0
+   Compiling aho-corasick v1.1.5
+   Compiling regex-automata v0.4.19
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling regex v1.13.2
+   Compiling strum_macros v0.28.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling mt-rs-slice15-readme-consumer v0.1.0 (/private/tmp/mt-rs-cc15-readme-consumer-final)
+error: couldn't read `src/../README.md`: No such file or directory (os error 2)
+ --> src/lib.rs:1:10
+  |
+1 | #![doc = include_str!("../README.md")]
+  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: attribute value must be a literal
+ --> src/lib.rs:1:10
+  |
+1 | #![doc = include_str!("../README.md")]
+  |          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: could not compile `mt-rs-slice15-readme-consumer` (lib) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+   Compiling mt-rs-slice15-readme-consumer v0.1.0 (/private/tmp/mt-rs-cc15-readme-consumer-final)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.04s
+   Doc-tests mt_rs_slice15_readme_consumer
+
+running 15 tests
+test src/lib.rs - (line 296) - compile fail ... ok
+test src/lib.rs - (line 304) - compile fail ... ok
+test src/lib.rs - (line 353) ... ok
+test src/lib.rs - (line 149) ... ok
+test src/lib.rs - (line 232) ... ok
+test src/lib.rs - (line 579) ... ok
+test src/lib.rs - (line 395) ... ok
+test src/lib.rs - (line 199) ... ok
+test src/lib.rs - (line 463) ... ok
+test src/lib.rs - (line 498) ... ok
+test src/lib.rs - (line 322) ... ok
+test src/lib.rs - (line 529) ... ok
+test src/lib.rs - (line 372) ... ok
+test src/lib.rs - (line 28) ... ok
+test src/lib.rs - (line 274) ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.71s
+
