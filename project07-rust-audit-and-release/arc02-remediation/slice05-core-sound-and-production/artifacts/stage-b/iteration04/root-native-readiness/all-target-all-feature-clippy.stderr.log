@@ -1,0 +1,97 @@
+    Checking either v1.19.0
+    Checking crossbeam-utils v0.8.23
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking crossbeam-epoch v0.9.21
+    Checking crossbeam-deque v0.8.8
+    Checking rayon-core v1.13.0
+    Checking rayon v1.12.0
+    Checking music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+    Checking midly v0.5.3
+error: items after a test module
+  --> crates/mt/src/counterpoint/mod.rs:43:1
+   |
+43 | mod tests {
+   | ^^^^^^^^^
+...
+77 | pub fn check_first_species(cantus_firmus: &[Note], counterpoint: &[Note]) -> CounterpointResult {
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#items_after_test_module
+   = note: `-D clippy::items-after-test-module` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::items_after_test_module)]`
+   = help: move the items to before the test module was defined
+
+error: match expression looks like `matches!` macro
+   --> crates/mt/tests/scale/test_scale.rs:481:45
+    |
+481 |           let compatible = |scale_type, mode| match (scale_type, mode) {
+    |  _____________________________________________^
+482 | |             (ScaleType::Diatonic, None)
+483 | |             | (
+484 | |                 ScaleType::Diatonic,
+...   |
+503 | |             _ => false,
+504 | |         };
+    | |_________^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#match_like_matches_macro
+    = note: `-D clippy::match-like-matches-macro` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::match_like_matches_macro)]`
+help: use `matches!` directly
+    |
+481 ~         let compatible = |scale_type, mode| matches!((scale_type, mode), (ScaleType::Diatonic, None)
+482 +             | (
+483 +                 ScaleType::Diatonic,
+484 +                 Some(
+485 +                     Mode::Ionian
+486 +                     | Mode::Dorian
+487 +                     | Mode::Phrygian
+488 +                     | Mode::Lydian
+489 +                     | Mode::Mixolydian
+490 +                     | Mode::Aeolian
+491 +                     | Mode::Locrian,
+492 +                 ),
+493 +             )
+494 +             | (ScaleType::HarmonicMinor, None | Some(Mode::HarmonicMinor))
+495 +             | (ScaleType::MelodicMinor, None | Some(Mode::MelodicMinor))
+496 +             | (ScaleType::PentatonicMajor, None | Some(Mode::PentatonicMajor))
+497 +             | (ScaleType::PentatonicMinor, None | Some(Mode::PentatonicMinor))
+498 +             | (ScaleType::Blues, None | Some(Mode::Blues))
+499 +             | (ScaleType::Chromatic, None | Some(Mode::Chromatic))
+500 +             | (ScaleType::WholeTone, None | Some(Mode::WholeTone))
+501 ~             | (ScaleType::Octatonic, None));
+    |
+
+error: this call to `clone` can be replaced with `std::slice::from_ref`
+  --> crates/mt/tests/voice_leading/test_voice_leading.rs:37:58
+   |
+37 |             let result = voice_leading::minimal_movement(&[from.clone()], &[to.clone()]);
+   |                                                          ^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&from)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#cloned_ref_to_slice_refs
+   = note: `-D clippy::cloned-ref-to-slice-refs` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::cloned_ref_to_slice_refs)]`
+
+error: this call to `clone` can be replaced with `std::slice::from_ref`
+  --> crates/mt/tests/voice_leading/test_voice_leading.rs:37:75
+   |
+37 |             let result = voice_leading::minimal_movement(&[from.clone()], &[to.clone()]);
+   |                                                                           ^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&to)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#cloned_ref_to_slice_refs
+
+error: items after a test module
+   --> crates/mt/src/set_class/mod.rs:140:1
+    |
+140 | mod tests {
+    | ^^^^^^^^^
+...
+172 | fn zero_based(nf: &[u8]) -> Vec<u8> {
+    | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#items_after_test_module
+    = help: move the items to before the test module was defined
+
+error: could not compile `music-comp-mt` (lib test) due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `music-comp-mt` (test "tests") due to 3 previous errors
