@@ -75,7 +75,7 @@ pub fn pc_to_note_name(pc: u8) -> &'static str {
 #[must_use]
 pub fn render_pcset_dashed(chord: &PcChord) -> String {
     chord
-        .pcs
+        .pcs()
         .iter()
         .map(|&pc| pc_to_note_name(pc))
         .collect::<Vec<_>>()

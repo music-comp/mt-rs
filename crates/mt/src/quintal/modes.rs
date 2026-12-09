@@ -175,7 +175,7 @@ fn representative_pc_chord(orbit: &Orbit) -> PcChord {
 
 /// Compute the chord-scale step sequence for any PcChord (4 PCs in ascending order).
 pub fn pc_chord_step_sequence(chord: &PcChord) -> [u8; 4] {
-    let pcs = chord.pcs;
+    let pcs = chord.pcs();
     let mut steps = [0u8; 4];
     for i in 0..3 {
         steps[i] = pcs[i + 1] - pcs[i];
@@ -321,7 +321,8 @@ impl OrbitModes {
     /// Forte number computed on demand via existing set_class infrastructure.
     pub fn forte_number(&self) -> Option<String> {
         let repr = representative_pc_chord(&self.orbit);
-        let pcs_set = PitchClassSet::new(&repr.pcs);
+        let pcs = repr.pcs();
+        let pcs_set = PitchClassSet::new(&pcs);
         pcs_set.forte_number()
     }
 
@@ -443,7 +444,7 @@ pub fn verify_fiber_mode_connection() -> Result<(), ModeError> {
     for orbit in Orbit::all() {
         let base_steps = orbit_step_sequence(orbit);
         let repr = representative_pc_chord(orbit);
-        let pcs = repr.pcs;
+        let pcs = repr.pcs();
 
         let pitches: [u8; 4] = [48 + pcs[0], 48 + pcs[1], 48 + pcs[2], 48 + pcs[3]];
         let voiced = VoicedChord::new(pitches).expect("orbit representative should be valid");
@@ -451,15 +452,29 @@ pub fn verify_fiber_mode_connection() -> Result<(), ModeError> {
         let mut current = voiced;
         for rot in 0..4u8 {
             // Get the chord scale (PCs sorted ascending)
-            let cs = chord_scale(&current);
+            let expected = rotate_steps(&base_steps, rot as usize);
+            let cs = chord_scale(&current).map_err(|_| ModeError::FiberModeMismatch {
+                orbit: *orbit,
+                rotation: rot,
+                expected,
+                actual: [0; 4],
+            })?;
             // Find which rotation matches: the lowest MIDI pitch's PC tells us
             // which position in the sorted PC set is the "root" of this voicing.
-            let lowest_pc = current.pitches[0] % 12;
-            let root_idx = cs.pcs.iter().position(|&p| p == lowest_pc).unwrap();
+            let lowest_pc = current.pitches()[0] % 12;
+            let pcs = cs.pcs();
+            let root_idx =
+                pcs.iter()
+                    .position(|&p| p == lowest_pc)
+                    .ok_or(ModeError::FiberModeMismatch {
+                        orbit: *orbit,
+                        rotation: rot,
+                        expected,
+                        actual: [0; 4],
+                    })?;
 
             // The step sequence starting from root_idx should be the rotation
-            let actual_steps = rotate_steps(&cs.steps, root_idx);
-            let expected = rotate_steps(&base_steps, rot as usize);
+            let actual_steps = rotate_steps(&cs.steps(), root_idx);
 
             if actual_steps != expected {
                 return Err(ModeError::FiberModeMismatch {
@@ -469,7 +484,12 @@ pub fn verify_fiber_mode_connection() -> Result<(), ModeError> {
                     actual: actual_steps,
                 });
             }
-            current = t1(&current);
+            current = t1(&current).map_err(|_| ModeError::FiberModeMismatch {
+                orbit: *orbit,
+                rotation: rot,
+                expected,
+                actual: [0; 4],
+            })?;
         }
     }
     Ok(())
@@ -540,7 +560,7 @@ pub fn all_parent_scales() -> Vec<(Orbit, Vec<ParentScale>)> {
         .iter()
         .map(|orbit| {
             let repr = representative_pc_chord(orbit);
-            (*orbit, parent_scales(&repr.pcs))
+            (*orbit, parent_scales(&repr.pcs()))
         })
         .collect()
 }

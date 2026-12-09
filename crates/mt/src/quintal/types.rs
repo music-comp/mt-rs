@@ -31,10 +31,10 @@ impl IntervalStructure {
 /// A pitch-class chord of exactly 4 distinct pitch classes (values 0..=11),
 /// stored in sorted ascending order.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct PcChord {
     /// The four pitch classes in sorted ascending order.
-    pub pcs: [u8; 4],
+    pcs: [u8; 4],
 }
 
 impl PcChord {
@@ -42,6 +42,11 @@ impl PcChord {
     ///
     /// The input is sorted ascending internally. All values must be in 0..=11
     /// and all four must be distinct.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`QuintalError::PitchClassOutOfRange`] for a value above 11 or
+    /// [`QuintalError::DuplicatePitchClasses`] for a repeated value.
     pub fn new(mut pcs: [u8; 4]) -> Result<Self, QuintalError> {
         for &pc in &pcs {
             if pc > 11 {
@@ -61,6 +66,11 @@ impl PcChord {
     /// Create a `PcChord` from an unsorted slice of pitch classes.
     ///
     /// The slice must contain exactly 4 elements.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`QuintalError::WrongCardinality`] unless the slice has four
+    /// entries; otherwise it returns the validation error from [`Self::new`].
     pub fn from_unsorted(pcs: &[u8]) -> Result<Self, QuintalError> {
         if pcs.len() != 4 {
             return Err(QuintalError::WrongCardinality(pcs.len()));
@@ -133,19 +143,60 @@ impl PcChord {
     }
 }
 
-/// A voiced chord of exactly 4 MIDI pitches in strictly ascending order.
+/// Four physical MIDI pitches in strictly ascending order.
+///
+/// The voices may share pitch classes; projection to [`PcChord`] or a
+/// [`super::fiber::ChordScale`] can then fail independently.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct VoicedChord {
     /// The four MIDI pitches in strictly ascending order.
-    pub pitches: [u8; 4],
+    pitches: [u8; 4],
+}
+
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for PcChord {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        #[derive(serde::Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Wire {
+            pcs: [u8; 4],
+        }
+        let wire = <Wire as serde::Deserialize>::deserialize(deserializer)?;
+        PcChord::new(wire.pcs).map_err(serde::de::Error::custom)
+    }
 }
 
 impl VoicedChord {
+    pub(crate) fn from_signed(pitches: [i16; 4]) -> Result<Self, QuintalError> {
+        for (voice, pitch) in pitches.iter().copied().enumerate() {
+            if !(0..=127).contains(&pitch) {
+                return Err(QuintalError::MidiPitchOutOfRange { voice, pitch });
+            }
+        }
+        Self::new(pitches.map(|pitch| pitch as u8))
+    }
+
     /// Create a new `VoicedChord` from four MIDI pitches.
     ///
     /// The pitches must be in strictly ascending order.
+    ///
+    /// Values above MIDI 127 are rejected before checking voice order.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`QuintalError::MidiPitchOutOfRange`] for the first voice above
+    /// 127, or [`QuintalError::NotAscending`] when all values are in range but
+    /// are not strictly ascending.
     pub fn new(pitches: [u8; 4]) -> Result<Self, QuintalError> {
+        for (voice, pitch) in pitches.iter().copied().enumerate() {
+            if pitch > 127 {
+                return Err(QuintalError::MidiPitchOutOfRange {
+                    voice,
+                    pitch: i16::from(pitch),
+                });
+            }
+        }
         if pitches[0] >= pitches[1] || pitches[1] >= pitches[2] || pitches[2] >= pitches[3] {
             return Err(QuintalError::NotAscending);
         }
@@ -205,6 +256,11 @@ impl VoicedChord {
     ///
     /// Returns an error if the reduction produces duplicate pitch classes
     /// (e.g., pitches 48 and 60 both reduce to pitch class 0).
+    ///
+    /// # Errors
+    ///
+    /// Returns [`QuintalError::DuplicatePitchClasses`] if the four physical
+    /// voices do not project to four distinct pitch classes.
     pub fn to_pc_chord(&self) -> Result<PcChord, QuintalError> {
         let pcs = [
             self.pitches[0] % 12,
@@ -213,6 +269,19 @@ impl VoicedChord {
             self.pitches[3] % 12,
         ];
         PcChord::new(pcs)
+    }
+}
+
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for VoicedChord {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        #[derive(serde::Deserialize)]
+        #[serde(deny_unknown_fields)]
+        struct Wire {
+            pitches: [u8; 4],
+        }
+        let wire = <Wire as serde::Deserialize>::deserialize(deserializer)?;
+        VoicedChord::new(wire.pitches).map_err(serde::de::Error::custom)
     }
 }
 

@@ -11,14 +11,14 @@ use theory::quintal::{
 fn test_inversions_in_base_cgda() {
     // Q777: only the root position has a legal IS.
     let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    assert_eq!(inversions_in_base(&chord), vec![0]);
+    assert_eq!(inversions_in_base(&chord).unwrap(), vec![0]);
 }
 
 #[test]
 fn test_inversions_in_base_saddle() {
     // Q686: two inversions land in [6,8], at indices 0 and 2.
     let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();
-    assert_eq!(inversions_in_base(&chord), vec![0, 2]);
+    assert_eq!(inversions_in_base(&chord).unwrap(), vec![0, 2]);
 }
 
 // --- inversion_l1_distances ---
@@ -26,19 +26,19 @@ fn test_inversions_in_base_saddle() {
 #[test]
 fn test_l1_distances_cgda() {
     let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    assert_eq!(inversion_l1_distances(&chord), [12, 12, 12, 36]);
+    assert_eq!(inversion_l1_distances(&chord).unwrap(), [12, 12, 12, 36]);
 }
 
 #[test]
 fn test_l1_distances_saddle() {
     let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();
-    assert_eq!(inversion_l1_distances(&chord), [12, 12, 12, 36]);
+    assert_eq!(inversion_l1_distances(&chord).unwrap(), [12, 12, 12, 36]);
 }
 
 #[test]
 fn test_l1_distances_sum_72() {
     let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let dists = inversion_l1_distances(&chord);
+    let dists = inversion_l1_distances(&chord).unwrap();
     assert_eq!(dists.iter().sum::<u32>(), 72);
 }
 

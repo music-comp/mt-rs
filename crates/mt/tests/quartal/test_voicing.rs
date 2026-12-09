@@ -13,40 +13,40 @@ use theory::quintal::{self, inversion_cycle, BaseSpace, Orbit, VoicedChord};
 fn test_t_quartal_is_t_minus1() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
     let qvc = QuartalVoicedChord::from_voiced(vc);
-    let result = t_quartal(&qvc);
-    let expected = quintal::t_minus1(&vc);
-    assert_eq!(result.0, expected);
+    let result = t_quartal(&qvc).unwrap();
+    let expected = quintal::t_minus1(&vc).unwrap();
+    assert_eq!(result.as_voiced(), &expected);
 }
 
 #[test]
 fn test_t_quartal_reverse_is_t1() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
     let qvc = QuartalVoicedChord::from_voiced(vc);
-    let result = t_quartal_reverse(&qvc);
-    let expected = quintal::t1(&vc);
-    assert_eq!(result.0, expected);
+    let result = t_quartal_reverse(&qvc).unwrap();
+    let expected = quintal::t1(&vc).unwrap();
+    assert_eq!(result.as_voiced(), &expected);
 }
 
 #[test]
 fn test_t_quartal_round_trip() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
     let qvc = QuartalVoicedChord::from_voiced(vc);
-    let forward = t_quartal(&qvc);
-    let back = t_quartal_reverse(&forward);
-    assert_eq!(back.0.to_pc_chord().unwrap(), qvc.0.to_pc_chord().unwrap());
+    let forward = t_quartal(&qvc).unwrap();
+    let back = t_quartal_reverse(&forward).unwrap();
+    assert_eq!(back.to_pc_chord().unwrap(), qvc.to_pc_chord().unwrap());
 }
 
 #[test]
 fn test_t_quartal_fourth_is_t_minus12() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
     let qvc = QuartalVoicedChord::from_voiced(vc);
-    let q1 = t_quartal(&qvc);
-    let q2 = t_quartal(&q1);
-    let q3 = t_quartal(&q2);
-    let q4 = t_quartal(&q3);
+    let q1 = t_quartal(&qvc).unwrap();
+    let q2 = t_quartal(&q1).unwrap();
+    let q3 = t_quartal(&q2).unwrap();
+    let q4 = t_quartal(&q3).unwrap();
     // Should be original pitches - 12
     for i in 0..4 {
-        assert_eq!(q4.pitches()[i], vc.pitches[i] - 12);
+        assert_eq!(q4.pitches()[i], vc.pitches()[i] - 12);
     }
 }
 
@@ -57,24 +57,24 @@ fn test_quartal_cycle_reverses_quintal() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
     let qvc = QuartalVoicedChord::from_voiced(vc);
 
-    let q_cycle = quartal_inversion_cycle(&qvc);
-    let q5_cycle = inversion_cycle(&vc);
+    let q_cycle = quartal_inversion_cycle(&qvc).unwrap();
+    let q5_cycle = inversion_cycle(&vc).unwrap();
 
     // Quartal [inv0, inv1, inv2, inv3] = quintal [inv0, inv3, inv2, inv1]
     assert_eq!(
-        q_cycle[0].0.to_pc_chord().unwrap(),
+        q_cycle[0].to_pc_chord().unwrap(),
         q5_cycle[0].to_pc_chord().unwrap()
     );
     assert_eq!(
-        q_cycle[1].0.to_pc_chord().unwrap(),
+        q_cycle[1].to_pc_chord().unwrap(),
         q5_cycle[3].to_pc_chord().unwrap()
     );
     assert_eq!(
-        q_cycle[2].0.to_pc_chord().unwrap(),
+        q_cycle[2].to_pc_chord().unwrap(),
         q5_cycle[2].to_pc_chord().unwrap()
     );
     assert_eq!(
-        q_cycle[3].0.to_pc_chord().unwrap(),
+        q_cycle[3].to_pc_chord().unwrap(),
         q5_cycle[1].to_pc_chord().unwrap()
     );
 }
@@ -85,10 +85,12 @@ fn test_quartal_cycle_same_set_as_quintal() {
     let qvc = QuartalVoicedChord::from_voiced(vc);
 
     let q_pcs: std::collections::BTreeSet<_> = quartal_inversion_cycle(&qvc)
+        .unwrap()
         .iter()
-        .map(|c| c.0.to_pc_chord().unwrap())
+        .map(|c| c.to_pc_chord().unwrap())
         .collect();
     let q5_pcs: std::collections::BTreeSet<_> = inversion_cycle(&vc)
+        .unwrap()
         .iter()
         .map(|c| c.to_pc_chord().unwrap())
         .collect();
@@ -102,7 +104,7 @@ fn test_quartal_cycle_same_set_as_quintal() {
 fn test_quartal_l1_pattern() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
     let qvc = QuartalVoicedChord::from_voiced(vc);
-    assert_eq!(quartal_l1_distances(&qvc), [12, 12, 12, 36]);
+    assert_eq!(quartal_l1_distances(&qvc).unwrap(), [12, 12, 12, 36]);
 }
 
 #[test]
@@ -112,7 +114,7 @@ fn test_quartal_l1_all_228() {
         // Build a voiced chord for this pc chord
         if let Some(is) = chord.interval_structure() {
             // Try to build from first valid ordering
-            for &start_pc in &chord.pcs {
+            for &start_pc in &chord.pcs() {
                 let base = 48 + start_pc;
                 let pitches = [
                     base,
@@ -124,7 +126,7 @@ fn test_quartal_l1_all_228() {
                     if let Ok(pc) = vc.to_pc_chord() {
                         if pc == chord {
                             let qvc = QuartalVoicedChord::from_voiced(vc);
-                            let dists = quartal_l1_distances(&qvc);
+                            let dists = quartal_l1_distances(&qvc).unwrap();
                             assert_eq!(
                                 dists,
                                 [12, 12, 12, 36],

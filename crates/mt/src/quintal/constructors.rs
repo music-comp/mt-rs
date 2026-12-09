@@ -14,9 +14,10 @@ use super::types::{PcChord, VoicedChord};
 /// # Errors
 ///
 /// Returns [`QuintalError::NoLegalStacking`] if the PcChord has no legal
-/// quintal interval structure, or [`QuintalError::NotAscending`] if the
-/// resulting pitches overflow or are not strictly ascending (only possible
-/// for extreme `base_octave` values).
+/// quintal interval structure, or [`QuintalError::MidiPitchOutOfRange`] if a
+/// computed physical pitch is outside MIDI 0..=127. The reported voice and
+/// pitch identify the first invalid computed value; the requested MIDI block
+/// and selected stacking are not changed to force success.
 ///
 /// # Examples
 ///
@@ -25,20 +26,19 @@ use super::types::{PcChord, VoicedChord};
 ///
 /// let chord = PcChord::new([0, 2, 7, 9]).unwrap();
 /// let voiced = quintal_root(&chord, 4).unwrap();
-/// assert_eq!(voiced.pitches, [48, 55, 62, 69]);
+/// assert_eq!(voiced.pitches(), [48, 55, 62, 69]);
 /// ```
 pub fn quintal_root(pc_chord: &PcChord, base_octave: u8) -> Result<VoicedChord, QuintalError> {
     let (ordered, is) = pc_chord
         .legal_quintal_stacking()
         .ok_or(QuintalError::NoLegalStacking)?;
 
-    let bottom_midi = 12u16 * base_octave as u16 + ordered[0] as u16;
-    let pitches: [u8; 4] = [
-        bottom_midi as u8,
-        (bottom_midi + is.0 as u16) as u8,
-        (bottom_midi + is.0 as u16 + is.1 as u16) as u8,
-        (bottom_midi + is.0 as u16 + is.1 as u16 + is.2 as u16) as u8,
+    let bottom_midi = 12i16 * i16::from(base_octave) + i16::from(ordered[0]);
+    let pitches = [
+        bottom_midi,
+        bottom_midi + i16::from(is.0),
+        bottom_midi + i16::from(is.0) + i16::from(is.1),
+        bottom_midi + i16::from(is.0) + i16::from(is.1) + i16::from(is.2),
     ];
-
-    VoicedChord::new(pitches)
+    VoicedChord::from_signed(pitches)
 }

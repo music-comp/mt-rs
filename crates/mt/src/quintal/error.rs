@@ -10,6 +10,8 @@ pub enum QuintalError {
     DuplicatePitchClasses,
     /// The input slice had the wrong number of elements (expected 4).
     WrongCardinality(usize),
+    /// A computed physical MIDI pitch is outside 0..=127.
+    MidiPitchOutOfRange { voice: usize, pitch: i16 },
     /// MIDI pitches were not in strictly ascending order.
     NotAscending,
     /// The pitch-class chord has no legal quintal stacking.
@@ -28,6 +30,11 @@ impl fmt::Display for QuintalError {
             QuintalError::WrongCardinality(n) => {
                 write!(f, "wrong cardinality: expected 4, got {}", n)
             }
+            QuintalError::MidiPitchOutOfRange { voice, pitch } => write!(
+                f,
+                "MIDI pitch out of range at voice {}: {} (must be 0..=127)",
+                voice, pitch
+            ),
             QuintalError::NotAscending => {
                 write!(f, "pitches must be in strictly ascending order")
             }

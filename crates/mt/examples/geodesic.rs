@@ -34,6 +34,20 @@ fn midi_to_name(midi: u8) -> String {
     format!("{}{}", pc_to_note_name(pc), octave)
 }
 
+fn translate_bottom(chord: &VoicedChord, target: u8) -> Option<VoicedChord> {
+    let pitches = chord.pitches();
+    let delta = i16::from(target) - i16::from(pitches[0]);
+    let wide = pitches.map(|pitch| i16::from(pitch) + delta);
+    if wide.iter().any(|pitch| !(0..=127).contains(pitch)) {
+        return None;
+    }
+    let narrowed = wide
+        .map(|pitch| u8::try_from(pitch).ok())
+        .into_iter()
+        .collect::<Option<Vec<_>>>()?;
+    VoicedChord::new(narrowed.try_into().ok()?).ok()
+}
+
 fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {
     space
         .chords()
@@ -50,33 +64,48 @@ fn resolve_endpoint(
     space: &BaseSpace,
 ) -> Result<(PcChord, VoicedChord), String> {
     let target_pc = pitch % 12;
-    let target_octave = pitch / 12;
     let orbit_chords = chords_in_orbit(orbit, space);
 
     if allow_inversions {
         // Any inversion can match — find a PcChord containing target_pc
+        let mut has_matching_pc = false;
+        let mut has_matching_inversion = false;
         for pc_chord in &orbit_chords {
-            if !pc_chord.pcs.contains(&target_pc) {
+            if !pc_chord.pcs().contains(&target_pc) {
                 continue;
             }
-            let root = quintal_root(pc_chord, target_octave)
-                .expect("all BaseSpace chords have legal stackings");
-            let cycle = inversion_cycle(&root);
-            for inv in &cycle {
-                if inv.pitches[0] % 12 == target_pc {
-                    let delta = pitch as i32 - inv.pitches[0] as i32;
-                    let shifted = inv.pitches.map(|p| (p as i32 + delta) as u8);
-                    if shifted.iter().all(|&p| p <= 127) {
-                        return Ok((*pc_chord, VoicedChord { pitches: shifted }));
+            has_matching_pc = true;
+            let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+            let cycle = inversion_cycle(&root).map_err(|e| e.to_string())?;
+            for inv in cycle {
+                if inv.pitches()[0] % 12 == target_pc {
+                    has_matching_inversion = true;
+                    if let Some(shifted) = translate_bottom(&inv, pitch) {
+                        return Ok((*pc_chord, shifted));
                     }
                 }
             }
         }
         let valid_pcs: std::collections::BTreeSet<u8> = orbit_chords
             .iter()
-            .flat_map(|pc| pc.pcs.iter().copied())
+            .flat_map(|pc| pc.pcs().into_iter())
             .collect();
         let names: Vec<&str> = valid_pcs.iter().map(|&pc| pc_to_note_name(pc)).collect();
+        if has_matching_pc && has_matching_inversion {
+            return Err(format!(
+                "orbit {:?} has matching inversion bottom PC {}, but pitch {} is outside MIDI range",
+                orbit,
+                pc_to_note_name(target_pc),
+                pitch
+            ));
+        }
+        if has_matching_pc {
+            return Err(format!(
+                "orbit {:?} contains PC {}, but no permitted inversion has it as bottom voice",
+                orbit,
+                pc_to_note_name(target_pc)
+            ));
+        }
         Err(format!(
             "orbit {:?} has no chord with bottom-voice {} (with inversions); valid PCs: {}",
             orbit,
@@ -84,24 +113,31 @@ fn resolve_endpoint(
             names.join(", ")
         ))
     } else {
-        // Root position only — quintal_root bottom voice must match
+        // Root position only; search safely at block 4 and translate exactly.
+        let mut has_matching_root = false;
         for pc_chord in &orbit_chords {
-            let root = quintal_root(pc_chord, target_octave)
-                .expect("all BaseSpace chords have legal stackings");
-            if root.pitches[0] % 12 == target_pc {
-                let delta = pitch as i32 - root.pitches[0] as i32;
-                let shifted = root.pitches.map(|p| (p as i32 + delta) as u8);
-                if shifted.iter().all(|&p| p <= 127) {
-                    return Ok((*pc_chord, VoicedChord { pitches: shifted }));
+            let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+            if root.pitches()[0] % 12 == target_pc {
+                has_matching_root = true;
+                if let Some(shifted) = translate_bottom(&root, pitch) {
+                    return Ok((*pc_chord, shifted));
                 }
             }
+        }
+        if has_matching_root {
+            return Err(format!(
+                "orbit {:?} has a root-position match for {}, but pitch {} makes every matching voicing unplayable",
+                orbit,
+                pc_to_note_name(target_pc),
+                pitch
+            ));
         }
         // Error with valid root-position bottom PCs
         let valid_pcs: std::collections::BTreeSet<u8> = orbit_chords
             .iter()
             .filter_map(|pc| {
                 let root = quintal_root(pc, 4).ok()?;
-                Some(root.pitches[0] % 12)
+                Some(root.pitches()[0] % 12)
             })
             .collect();
         let names: Vec<&str> = valid_pcs.iter().map(|&pc| pc_to_note_name(pc)).collect();
@@ -119,13 +155,13 @@ fn render_geodesic(
     start_vc: &VoicedChord,
     end_vc: &VoicedChord,
     allow_inversions: bool,
-) -> (Vec<VoicedChord>, u32) {
+) -> Result<(Vec<VoicedChord>, u32), String> {
     if path.len() <= 1 {
-        return (vec![*start_vc], 0);
+        return Ok((vec![*start_vc], 0));
     }
     if path.len() == 2 {
         let cost = min_voiced_chord_l1(start_vc, end_vc);
-        return (vec![*start_vc, *end_vc], cost);
+        return Ok((vec![*start_vc, *end_vc], cost));
     }
 
     let mut voicings: Vec<VoicedChord> = Vec::with_capacity(path.len());
@@ -135,32 +171,39 @@ fn render_geodesic(
     let last_idx = path.len() - 1;
     for pc_chord in &path[1..last_idx] {
         let prev = voicings.last().unwrap();
-        let low_octave = (prev.pitches[0] / 12).saturating_sub(1);
-        let high_octave = (prev.pitches[3] / 12) + 1;
+        let low_octave = (prev.pitches()[0] / 12).saturating_sub(1);
+        let high_octave = (prev.pitches()[3] / 12) + 1;
 
         let mut best: Option<(u32, VoicedChord)> = None;
 
         for base_octave in low_octave..=high_octave {
-            let root = match quintal_root(pc_chord, base_octave) {
+            let root = match quintal_root(pc_chord, 4) {
                 Ok(r) => r,
                 Err(_) => continue,
             };
 
             let candidates: Vec<VoicedChord> = if allow_inversions {
-                inversion_cycle(&root).to_vec()
+                match inversion_cycle(&root) {
+                    Ok(cycle) => cycle.to_vec(),
+                    Err(_) => continue,
+                }
             } else {
                 vec![root]
             };
 
-            for candidate in candidates {
-                if candidate.pitches.iter().any(|&p| p > 127) {
-                    continue;
+            let shift = 12i16 * (i16::from(base_octave) - 4);
+            for candidate in candidates.into_iter().filter_map(|candidate| {
+                let wide = candidate.pitches().map(|pitch| i16::from(pitch) + shift);
+                if wide.iter().any(|pitch| !(0..=127).contains(pitch)) {
+                    return None;
                 }
+                VoicedChord::new(wide.map(|pitch| pitch as u8)).ok()
+            }) {
                 let cost = min_voiced_chord_l1(prev, &candidate);
                 let dominated = match &best {
                     Some((best_cost, best_vc)) => {
                         cost < *best_cost
-                            || (cost == *best_cost && candidate.pitches[0] < best_vc.pitches[0])
+                            || (cost == *best_cost && candidate.pitches()[0] < best_vc.pitches()[0])
                     }
                     None => true,
                 };
@@ -170,7 +213,13 @@ fn render_geodesic(
             }
         }
 
-        voicings.push(best.expect("at least one valid voicing exists").1);
+        let Some((_, selected)) = best else {
+            return Err(format!(
+                "no playable voicing for intermediate chord {:?}",
+                pc_chord.pcs()
+            ));
+        };
+        voicings.push(selected);
     }
 
     // Final position: use the resolved end voicing
@@ -182,13 +231,13 @@ fn render_geodesic(
         .map(|w| min_voiced_chord_l1(&w[0], &w[1]))
         .sum();
 
-    (voicings, total)
+    Ok((voicings, total))
 }
 
 fn print_geodesic(voicings: &[VoicedChord], _total_cost: u32, label: &str) {
     println!("{}", label);
     for (i, chord) in voicings.iter().enumerate() {
-        let names: Vec<String> = chord.pitches.iter().map(|&p| midi_to_name(p)).collect();
+        let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
         let pc_chord = chord.to_pc_chord().expect("valid chord");
         let orbit = classify_orbit(&pc_chord)
             .map(|o| format!("{}", o))
@@ -250,7 +299,7 @@ fn export_midi(
     });
 
     for chord in chords {
-        for &pitch in chord.pitches.iter() {
+        for &pitch in chord.pitches().iter() {
             track.push(TrackEvent {
                 delta: u28::new(0),
                 kind: TrackEventKind::Midi {
@@ -262,7 +311,7 @@ fn export_midi(
                 },
             });
         }
-        for (i, &pitch) in chord.pitches.iter().enumerate() {
+        for (i, &pitch) in chord.pitches().iter().enumerate() {
             let delta = if i == 0 { note_duration } else { 0 };
             track.push(TrackEvent {
                 delta: u28::new(delta),
@@ -356,20 +405,24 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let dist = distance(&space, &start_pc, &end_pc);
     let paths = geodesics(&space, &start_pc, &end_pc);
 
-    let start_names: Vec<String> = start_vc.pitches.iter().map(|&p| midi_to_name(p)).collect();
-    let end_names: Vec<String> = end_vc.pitches.iter().map(|&p| midi_to_name(p)).collect();
+    let start_names: Vec<String> = start_vc
+        .pitches()
+        .iter()
+        .map(|&p| midi_to_name(p))
+        .collect();
+    let end_names: Vec<String> = end_vc.pitches().iter().map(|&p| midi_to_name(p)).collect();
 
     println!(
         "Start: {} ({}, PCs {:?})",
         start_names.join("\u{2013}"),
         start_orbit,
-        start_pc.pcs
+        start_pc.pcs()
     );
     println!(
         "End:   {} ({}, PCs {:?})",
         end_names.join("\u{2013}"),
         end_orbit,
-        end_pc.pcs
+        end_pc.pcs()
     );
     println!(
         "Chord-graph distance: {} edge{}",
@@ -387,7 +440,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut rendered: Vec<(Vec<VoicedChord>, u32)> = paths
         .iter()
         .map(|path| render_geodesic(path, &start_vc, &end_vc, allow_inversions))
-        .collect();
+        .collect::<Result<_, _>>()?;
 
     // Sort by total cost
     rendered.sort_by_key(|(_, cost)| *cost);

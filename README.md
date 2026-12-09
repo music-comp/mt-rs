@@ -274,11 +274,11 @@ assert_eq!(render_pcset_dashed(&cgda), "C–D–G–A");        // pcset (ascend
 
 // Tymoczko inversion cycle: C3-G3-D4-A4
 let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
-let cs = chord_scale(&root);
-assert_eq!(cs.steps, [2, 5, 2, 3]);  // chord-scale step sizes
+let cs = chord_scale(&root).unwrap();
+assert_eq!(cs.steps(), [2, 5, 2, 3]);  // chord-scale step sizes
 
-let cycle = inversion_cycle(&root);
-assert_eq!(cycle[1].pitches, [50, 57, 67, 72]);  // 1st inversion
+let cycle = inversion_cycle(&root).unwrap();
+assert_eq!(cycle[1].pitches(), [50, 57, 67, 72]);  // 1st inversion
 
 // Universal L1 Law: [12, 12, 12, 36] for every chord
 assert!(verify_universal_l1_law(&space).is_ok());
@@ -306,7 +306,7 @@ assert_eq!(space.len(), 228);
 // Build a stack with ordered PCs [9,2,7,0] (sorted set [0,2,7,9])
 let quartal_a = pure_quartal_stack(9);  // {0, 2, 7, 9}
 // Same pitch-class set as quintal C-G-D-A, with a different root/order.
-assert_eq!(quartal_a.pcs, [0, 2, 7, 9]);
+assert_eq!(quartal_a.pcs(), [0, 2, 7, 9]);
 
 // Upward modular steps of the selected quintal-stack dual: (5,5,5)
 let qis = pc_chord_quartal_intervals(&quartal_a).unwrap();
@@ -318,7 +318,7 @@ assert_eq!(QuartalOrbit::Q555.to_quintal(), Orbit::Q777);  // major analogue
 // Quartal cycle has the reverse pitch-class projections
 let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
 let qvc = QuartalVoicedChord::from_voiced(root);
-let q_dists = quartal_l1_distances(&qvc);
+let q_dists = quartal_l1_distances(&qvc).unwrap();
 assert_eq!(q_dists, [12, 12, 12, 36]);  // Universal L1 Law, both directions
 ```
 
@@ -350,6 +350,8 @@ assert_eq!(quartal_direction.adjacent_intervals_upward(), [7, 7, 7]);
 ```
 
 Migration: replace removed `quintal_reading` / `quartal_reading` calls with the named `PcChord` stack selector, `PcStack::dual`, or physical MIDI gap accessors according to the meaning required. Replace free `to_quartal` with `QuartalVoicedChord::from_voiced`; extract the physical value with `into_voiced`. The unrelated `QuartalOrbit::to_quintal` mapping remains available.
+
+In 0.7, read the now-private `PcChord`, `VoicedChord`, and `ChordScale` storage through `pcs()`, `pitches()`, and `steps()`. Handle fallible fiber, cycle, projection, and distance calls with `?` or match their domain errors; a physical `VoicedChord` may still contain repeated pitch classes even when four-PC projection fails.
 
 ### Open Tone Harmony Mode Analysis
 
@@ -409,7 +411,7 @@ let results = harmonize_melody(
 // Results sorted by ascending total voice-leading cost.
 println!("Best progression: {} semitones total movement", results[0].total_movement);
 for chord in &results[0].chords {
-    println!("  {:?}", chord.pitches);
+    println!("  {:?}", chord.pitches());
 }
 ```
 

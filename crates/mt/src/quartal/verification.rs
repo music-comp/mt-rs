@@ -16,13 +16,15 @@ use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord, Voic
 /// Verify the Universal L1 Law in the quartal direction.
 ///
 /// For every legal [`QuartalVoicedChord`] derived from the 228 PcChords,
-/// [`super::voicing::quartal_l1_distances`] must return `[12, 12, 12, 36]`.
+/// [`super::voicing::quartal_l1_distances`] must return
+/// `Ok([12, 12, 12, 36])`.
 ///
 /// # Errors
 ///
-/// Returns `Err` containing the list of [`PcChord`] violators if any chord's
-/// quartal L1 pattern deviates from `[12, 12, 12, 36]` or if a chord has no
-/// legal quintal stacking from which to derive a [`QuartalVoicedChord`].
+/// Returns `Err` containing the list of [`PcChord`] violators if a checked
+/// quartal cycle fails, if its L1 pattern deviates from `[12, 12, 12, 36]`, or
+/// if a chord has no legal quintal stacking from which to derive a
+/// [`QuartalVoicedChord`].
 ///
 /// Mirrors the signature of [`crate::quintal::verify_universal_l1_law`].
 /// See plan note D-T0-001 for the rationale on this richer signature.
@@ -31,7 +33,7 @@ pub fn verify_quartal_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcCh
     for &chord in space.chords() {
         match pc_chord_to_quartal_voiced(&chord) {
             Some(qvc) => {
-                if quartal_l1_distances(&qvc) != [12, 12, 12, 36] {
+                if quartal_l1_distances(&qvc) != Ok([12, 12, 12, 36]) {
                     failures.push(chord);
                 }
             }
@@ -63,10 +65,12 @@ pub fn verify_quartal_fiber_classes(space: &BaseSpace) -> BTreeMap<Orbit, FiberC
         for &chord in space.chords() {
             if classify_orbit(&chord) == Some(orb) {
                 if let Some(qvc) = pc_chord_to_quartal_voiced(&chord) {
-                    let cycle = quartal_inversion_cycle(&qvc);
+                    let cycle = quartal_inversion_cycle(&qvc).expect(
+                        "all canonical fiber representatives lie in the proven safe register",
+                    );
                     let count = cycle
                         .iter()
-                        .filter(|qinv| qinv.0.interval_structure().is_legal())
+                        .filter(|qinv| qinv.as_voiced().interval_structure().is_legal())
                         .count();
                     let fc = match count {
                         1 => FiberClass::ClassA,
@@ -95,7 +99,7 @@ pub fn verify_quartal_fiber_classes(space: &BaseSpace) -> BTreeMap<Orbit, FiberC
 fn pc_chord_to_quartal_voiced(chord: &PcChord) -> Option<QuartalVoicedChord> {
     let is = chord.interval_structure()?;
 
-    for &start_pc in &chord.pcs {
+    for &start_pc in &chord.pcs() {
         let base = 48 + start_pc;
         let pitches = [
             base,
@@ -125,7 +129,7 @@ mod tests {
         let pc = PcChord::new([0, 2, 7, 9]).unwrap();
         let qvc = pc_chord_to_quartal_voiced(&pc).unwrap();
         // Round-trip preserves the chord through the quartal wrap.
-        assert_eq!(qvc.0.to_pc_chord().unwrap(), pc);
+        assert_eq!(qvc.as_voiced().to_pc_chord().unwrap(), pc);
         // And the chord lands in the expected orbit.
         assert_eq!(classify_orbit(&pc), Some(Orbit::Q777));
     }

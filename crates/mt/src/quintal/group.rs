@@ -11,12 +11,13 @@ use super::PcChord;
 /// The resulting chord is sorted and guaranteed to be valid since
 /// mod-12 arithmetic on valid pitch classes produces valid pitch classes.
 pub fn transpose(chord: &PcChord, n: u8) -> PcChord {
+    let n = n % 12;
     let mut pcs = [0u8; 4];
-    for (i, &pc) in chord.pcs.iter().enumerate() {
+    for (i, &pc) in chord.pcs().iter().enumerate() {
         pcs[i] = (pc + n) % 12;
     }
     pcs.sort();
-    PcChord { pcs }
+    PcChord::new(pcs).expect("transposition preserves distinct pitch classes")
 }
 
 /// Invert each pitch class: x -> (12 - x) mod 12.
@@ -25,11 +26,11 @@ pub fn transpose(chord: &PcChord, n: u8) -> PcChord {
 /// circle. Inversion is an involution: `invert(invert(chord)) == chord`.
 pub fn invert(chord: &PcChord) -> PcChord {
     let mut pcs = [0u8; 4];
-    for (i, &pc) in chord.pcs.iter().enumerate() {
+    for (i, &pc) in chord.pcs().iter().enumerate() {
         pcs[i] = (12 - pc) % 12;
     }
     pcs.sort();
-    PcChord { pcs }
+    PcChord::new(pcs).expect("inversion preserves distinct pitch classes")
 }
 
 /// Apply inversion followed by transposition by `n`: T_n . I.

@@ -15,9 +15,9 @@ fn test_harmonize_with_pitches_default_offset() {
         },
     )
     .unwrap();
-    assert_eq!(result[0].chords[0].pitches[3], 60);
-    assert_eq!(result[0].chords[1].pitches[3], 64);
-    assert_eq!(result[0].chords[2].pitches[3], 67);
+    assert_eq!(result[0].chords[0].pitches()[3], 60);
+    assert_eq!(result[0].chords[1].pitches()[3], 64);
+    assert_eq!(result[0].chords[2].pitches()[3], 67);
 }
 
 #[test]
@@ -30,9 +30,9 @@ fn test_harmonize_with_pcs_default_offset() {
         },
     )
     .unwrap();
-    assert_eq!(result[0].chords[0].pitches[3], 60);
-    assert_eq!(result[0].chords[1].pitches[3], 64);
-    assert_eq!(result[0].chords[2].pitches[3], 67);
+    assert_eq!(result[0].chords[0].pitches()[3], 60);
+    assert_eq!(result[0].chords[1].pitches()[3], 64);
+    assert_eq!(result[0].chords[2].pitches()[3], 67);
 }
 
 #[test]
@@ -48,7 +48,7 @@ fn test_candidates_for_c4_with_quintal_only() {
     .unwrap();
     assert_eq!(result.len(), 76);
     for h in &result {
-        assert_eq!(h.chords[0].pitches[3], 60);
+        assert_eq!(h.chords[0].pitches()[3], 60);
     }
 }
 
@@ -78,7 +78,7 @@ fn test_top_voice_pinned_for_short_melody() {
     let expected_tops: [u8; 3] = [60, 64, 67];
     for harmonization in &result {
         for (i, chord) in harmonization.chords.iter().enumerate() {
-            assert_eq!(chord.pitches[3], expected_tops[i]);
+            assert_eq!(chord.pitches()[3], expected_tops[i]);
         }
     }
 }
@@ -227,4 +227,31 @@ fn test_target_midi_overflow_errors() {
         result,
         Err(HarmonizeError::TargetMidiOutOfRange { .. })
     ));
+}
+
+#[test]
+fn test_first_unplayable_top_match_propagates_for_each_duality_scope() {
+    // This preserves the assigned pre-0.7 candidate-search failure policy.
+    // The complete RUST-008 policy decision remains with the later harmonization slice.
+    for duality in [
+        DualityScope::QuintalOnly,
+        DualityScope::QuartalOnly,
+        DualityScope::Both,
+    ] {
+        assert!(matches!(
+            harmonize_melody(
+                MelodyInput::Pitches(vec![14]),
+                HarmonizeOptions {
+                    top_voice_offset: 0,
+                    k: 1,
+                    duality,
+                    ..Default::default()
+                }
+            ),
+            Err(HarmonizeError::TargetMidiOutOfRange {
+                position: 0,
+                target_midi: 14,
+            })
+        ));
+    }
 }

@@ -58,9 +58,9 @@ fn main() {
                 .expect("every chord in the base space is classified into an orbit");
             println!(
                 "{},{:?},{},{:?},{}",
-                pcs_to_str(&source.pcs),
+                pcs_to_str(&source.pcs()),
                 source_orbit,
-                pcs_to_str(&target.pcs),
+                pcs_to_str(&target.pcs()),
                 target_orbit,
                 d
             );

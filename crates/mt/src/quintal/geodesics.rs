@@ -418,7 +418,7 @@ pub fn geodesic_distribution(space: &BaseSpace, source: &PcChord) -> Option<Geod
                     (*c, orbit)
                 })
                 .collect();
-            max_chords.sort_by_key(|(c, _)| c.pcs);
+            max_chords.sort_by_key(|(c, _)| c.pcs());
 
             GeodesicBucket {
                 distance,
@@ -443,7 +443,7 @@ pub fn geodesic_distribution(space: &BaseSpace, source: &PcChord) -> Option<Geod
             geodesic_count: geodesic_counts[chord],
         })
         .collect();
-    per_chord.sort_by_key(|e| (e.distance, Reverse(e.geodesic_count), e.chord.pcs));
+    per_chord.sort_by_key(|e| (e.distance, Reverse(e.geodesic_count), e.chord.pcs()));
 
     Some(GeodesicDistribution {
         source: *source,

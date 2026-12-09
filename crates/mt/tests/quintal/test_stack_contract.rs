@@ -1,6 +1,10 @@
-use theory::quartal::{from_stacked_fourths_voiced, t_quartal, QuartalVoicedChord};
-use theory::quintal::VoicedChord;
-use theory::quintal::{enumerate_all, PcChord, PcStack, StackError, StackKind};
+use theory::quartal::{
+    from_stacked_fourths, from_stacked_fourths_voiced, t_quartal, QuartalError, QuartalVoicedChord,
+};
+use theory::quintal::{
+    enumerate_all, inversion_cycle, quintal_root, t1, t_minus1, PcChord, PcStack, QuintalError,
+    StackError, StackKind, VoicedChord,
+};
 
 extern crate music_comp_mt as theory;
 
@@ -146,6 +150,40 @@ fn validation_order_and_raw_interval_errors_are_preserved() {
 }
 
 #[test]
+fn quartal_error_conversions_preserve_source_and_legacy_precedence() {
+    let stack_error = StackError::IllegalStep {
+        kind: StackKind::Quartal,
+        index: 2,
+        semitones: 19,
+    };
+    let converted = QuartalError::from(stack_error);
+    assert_eq!(converted, QuartalError::StackValidation(stack_error));
+    assert_eq!(
+        std::error::Error::source(&converted)
+            .unwrap()
+            .downcast_ref::<StackError>(),
+        Some(&stack_error)
+    );
+    assert_eq!(
+        QuartalError::from(QuintalError::WrongCardinality(2)),
+        QuartalError::WrongCardinality(2)
+    );
+
+    assert_eq!(
+        from_stacked_fourths(12, &[3]),
+        Err(QuartalError::PitchClassOutOfRange(12))
+    );
+    assert_eq!(
+        from_stacked_fourths(0, &[3]),
+        Err(QuartalError::WrongIntervalCount(1))
+    );
+    assert_eq!(
+        from_stacked_fourths(0, &[19, 5, 5]),
+        Err(QuartalError::IllegalInterval(19))
+    );
+}
+
+#[test]
 fn physical_direction_is_not_stack_duality() {
     let vc = VoicedChord::new([48, 54, 61, 69]).unwrap();
     assert_eq!(vc.adjacent_intervals_upward(), [6, 7, 8]);
@@ -172,10 +210,209 @@ fn native_fourth_and_nonroot_fiber_values_remain_physical_carriers() {
     assert_eq!(native.adjacent_intervals_upward(), [4, 5, 6]);
 
     let root = from_stacked_fourths_voiced(57, &[5, 5, 5]).unwrap();
-    let nonroot = t_quartal(&root);
+    let nonroot = t_quartal(&root).unwrap();
     assert_eq!(root.pitches(), [57, 62, 67, 72]);
     assert_eq!(nonroot.pitches(), [55, 60, 62, 69]);
     assert_eq!(nonroot.adjacent_intervals_upward(), [5, 2, 7]);
+}
+
+#[test]
+fn checked_storage_keeps_repeated_pitch_classes_physical_only() {
+    assert_eq!(PcChord::new([9, 0, 7, 2]).unwrap().pcs(), [0, 2, 7, 9]);
+    assert_eq!(
+        PcChord::new([0, 0, 7, 9]),
+        Err(QuintalError::DuplicatePitchClasses)
+    );
+    assert!(VoicedChord::new([0, 1, 126, 127]).is_ok());
+    assert!(matches!(
+        VoicedChord::new([0, 1, 2, 128]),
+        Err(QuintalError::MidiPitchOutOfRange {
+            voice: 3,
+            pitch: 128
+        })
+    ));
+    assert_eq!(
+        VoicedChord::new([128, 0, 2, 3]),
+        Err(QuintalError::MidiPitchOutOfRange {
+            voice: 0,
+            pitch: 128,
+        })
+    );
+    assert_eq!(
+        QuartalVoicedChord::new([128, 0, 2, 3]),
+        Err(QuartalError::MidiPitchOutOfRange {
+            voice: 0,
+            pitch: 128,
+        })
+    );
+    let physical = VoicedChord::new([0, 12, 24, 36]).unwrap();
+    assert_eq!(
+        physical.to_pc_chord(),
+        Err(QuintalError::DuplicatePitchClasses)
+    );
+    assert_eq!(
+        theory::quintal::chord_scale(&physical),
+        Err(QuintalError::DuplicatePitchClasses)
+    );
+}
+
+#[test]
+fn native_quartal_pc_and_physical_constructors_keep_distinct_contracts() {
+    assert_eq!(
+        from_stacked_fourths(0, &[6, 6, 6]),
+        Err(QuartalError::DuplicatePitchClasses)
+    );
+    let physical = from_stacked_fourths_voiced(48, &[6, 6, 6]).unwrap();
+    assert_eq!(physical.pitches(), [48, 54, 60, 66]);
+    assert_eq!(
+        physical.to_pc_chord(),
+        Err(QuartalError::DuplicatePitchClasses)
+    );
+    assert_eq!(
+        from_stacked_fourths_voiced(120, &[5, 5, 5]),
+        Err(QuartalError::MidiPitchOutOfRange {
+            voice: 2,
+            pitch: 130
+        })
+    );
+}
+
+#[test]
+fn finite_fiber_operations_report_exact_range_and_preserve_input() {
+    let low = VoicedChord::new([0, 7, 14, 21]).unwrap();
+    let low_before = low;
+    assert_eq!(
+        t_minus1(&low),
+        Err(QuintalError::MidiPitchOutOfRange {
+            voice: 0,
+            pitch: -3
+        })
+    );
+    assert_eq!(low, low_before);
+    let high = VoicedChord::new([120, 122, 124, 126]).unwrap();
+    let before = high;
+    assert_eq!(
+        inversion_cycle(&high),
+        Err(QuintalError::MidiPitchOutOfRange {
+            voice: 3,
+            pitch: 132
+        })
+    );
+    assert_eq!(high, before);
+    assert_eq!(
+        t1(&VoicedChord::new([48, 55, 62, 69]).unwrap())
+            .unwrap()
+            .pitches(),
+        [50, 57, 67, 72]
+    );
+}
+
+#[test]
+fn modular_transforms_normalize_every_u8_input() {
+    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+    let complement_oracle = |n: u8| (-i16::from(n)).rem_euclid(12) as u8;
+    for n in 0..=u8::MAX {
+        let expected = chord.pcs().map(|pc| (pc + n % 12) % 12);
+        let mut expected = expected;
+        expected.sort_unstable();
+        assert_eq!(theory::quintal::transpose(&chord, n).pcs(), expected);
+        let complement = theory::quartal::quintal_to_quartal_interval(n);
+        assert_eq!(complement, complement_oracle(n));
+        assert_eq!(
+            theory::quartal::quartal_to_quintal_interval(n),
+            complement_oracle(n)
+        );
+        assert_eq!(
+            theory::quartal::quartal_to_quintal_interval(complement),
+            n % 12
+        );
+        let reflected = chord.pcs().map(|pc| (12 - pc % 12 + n % 12) % 12);
+        let mut reflected = reflected;
+        reflected.sort_unstable();
+        assert_eq!(
+            theory::quintal::invert_transpose(&chord, n).pcs(),
+            reflected
+        );
+
+        let raw = theory::quintal::IntervalStructure(n, 17, u8::MAX - n);
+        let quartal = theory::quartal::quintal_to_quartal_structure(&raw);
+        assert_eq!(
+            quartal.intervals(),
+            [
+                complement_oracle(u8::MAX - n),
+                complement_oracle(17),
+                complement_oracle(n),
+            ]
+        );
+        let round_trip = theory::quartal::quartal_to_quintal_structure(&quartal);
+        assert_eq!(
+            round_trip,
+            theory::quintal::IntervalStructure(n % 12, 5, (u8::MAX - n) % 12)
+        );
+    }
+    assert_eq!(theory::quartal::quintal_to_quartal_interval(13), 11);
+    assert_eq!(theory::quartal::quartal_to_quintal_interval(13), 11);
+    assert_eq!(theory::quartal::quintal_to_quartal_interval(255), 9);
+    assert_eq!(theory::quartal::quartal_to_quintal_interval(255), 9);
+}
+
+#[test]
+fn root_factories_report_exact_high_register_errors() {
+    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+    assert_eq!(
+        quintal_root(&chord, 22),
+        Err(QuintalError::MidiPitchOutOfRange {
+            voice: 0,
+            pitch: 264,
+        })
+    );
+    assert_eq!(
+        from_stacked_fourths_voiced(250, &[5, 5, 5]),
+        Err(theory::quartal::QuartalError::MidiPitchOutOfRange {
+            voice: 0,
+            pitch: 250,
+        })
+    );
+    assert_eq!(
+        from_stacked_fourths_voiced(120, &[5, 5, 5]),
+        Err(theory::quartal::QuartalError::MidiPitchOutOfRange {
+            voice: 2,
+            pitch: 130,
+        })
+    );
+}
+
+#[cfg(feature = "serde")]
+#[test]
+fn semantic_serde_keeps_shapes_and_checks_derived_facts() {
+    let pc: PcChord = serde_json::from_str(r#"{"pcs":[9,0,7,2]}"#).unwrap();
+    assert_eq!(pc.pcs(), [0, 2, 7, 9]);
+    assert_eq!(
+        serde_json::to_value(pc).unwrap(),
+        serde_json::json!({"pcs":[0,2,7,9]})
+    );
+    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,0,7,9]}"#).is_err());
+    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,2,7,9],"extra":1}"#).is_err());
+
+    let voice: VoicedChord = serde_json::from_str(r#"{"pitches":[0,12,24,36]}"#).unwrap();
+    assert_eq!(voice.pitches(), [0, 12, 24, 36]);
+    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,2,1,3]}"#).is_err());
+    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,1,2,128]}"#).is_err());
+
+    let scale = theory::quintal::ChordScale::new([0, 2, 7, 9]).unwrap();
+    let scale_json = serde_json::to_value(scale).unwrap();
+    assert_eq!(
+        serde_json::from_value::<theory::quintal::ChordScale>(scale_json.clone()).unwrap(),
+        scale
+    );
+    assert!(serde_json::from_value::<theory::quintal::ChordScale>(
+        serde_json::json!({"pcs":[0,2,7,9],"steps":[2,5,2,2]})
+    )
+    .is_err());
+    assert!(
+        serde_json::from_value::<QuartalVoicedChord>(serde_json::json!({"pitches":[0,2,1,3]}))
+            .is_err()
+    );
 }
 
 #[cfg(feature = "serde")]

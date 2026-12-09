@@ -32,6 +32,16 @@ fn midi_to_name(midi: u8) -> String {
     format!("{}{}", pc_to_note_name(pc), octave)
 }
 
+fn translate_bottom(chord: &VoicedChord, target: u8) -> Option<VoicedChord> {
+    let pitches = chord.pitches();
+    let delta = i16::from(target) - i16::from(pitches[0]);
+    let wide = pitches.map(|pitch| i16::from(pitch) + delta);
+    if wide.iter().any(|pitch| !(0..=127).contains(pitch)) {
+        return None;
+    }
+    VoicedChord::new(wide.map(|pitch| pitch as u8)).ok()
+}
+
 fn parse_input_file(path: &str) -> Result<Vec<(Orbit, usize)>, String> {
     let content = fs::read_to_string(path).map_err(|e| format!("cannot read {}: {}", path, e))?;
     let mut orbits = Vec::new();
@@ -66,83 +76,81 @@ fn place_first_chord(
     space: &BaseSpace,
 ) -> Result<VoicedChord, String> {
     let root_pc = root_pitch % 12;
-    let root_octave = root_pitch / 12;
     let orbit_chords = chords_in_orbit(orbit, space);
 
     // Find all PcChords in the orbit whose quintal root starts at root_pc
     // (i.e., quintal_root(pc, n).pitches[0] % 12 == root_pc)
     let mut matching_chords: Vec<&PcChord> = Vec::new();
     for pc_chord in &orbit_chords {
-        let root = quintal_root(pc_chord, 4).expect("all BaseSpace chords have legal stackings");
-        if root.pitches[0] % 12 == root_pc {
+        let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+        if root.pitches()[0] % 12 == root_pc {
             matching_chords.push(pc_chord);
         }
     }
 
-    if matching_chords.is_empty() {
-        // Fall back: find chords that at least contain root_pc somewhere
-        let has_pc: Vec<&PcChord> = orbit_chords
-            .iter()
-            .filter(|pc| pc.pcs.contains(&root_pc))
-            .collect();
-        if has_pc.is_empty() {
-            let valid_pcs: std::collections::BTreeSet<u8> = orbit_chords
-                .iter()
-                .flat_map(|pc| pc.pcs.iter().copied())
-                .collect();
-            let names: Vec<&str> = valid_pcs.iter().map(|&pc| pc_to_note_name(pc)).collect();
-            return Err(format!(
-                "orbit {:?} has no chord containing PC {}; valid PCs: {}",
-                orbit,
-                pc_to_note_name(root_pc),
-                names.join(", ")
-            ));
+    // Preserve lexical matching order and skip only candidates that cannot be
+    // translated to the exact requested register.
+    matching_chords.sort_by_key(|pc| pc.pcs());
+    for pc_chord in &matching_chords {
+        let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+        if let Some(shifted) = translate_bottom(&root, root_pitch) {
+            return Ok(shifted);
         }
-        // Use the lex-smallest chord containing root_pc; root position starts
-        // from a different PC, so we build root and find the inversion with
-        // root_pc as bottom voice
-        let pc_chord = *has_pc.iter().min_by_key(|pc| pc.pcs).unwrap();
-        let root =
-            quintal_root(pc_chord, root_octave).expect("all BaseSpace chords have legal stackings");
-        let cycle = inversion_cycle(&root);
-        // Find the inversion whose bottom voice has root_pc
-        let chosen = cycle
-            .iter()
-            .find(|inv| inv.pitches[0] % 12 == root_pc)
-            .ok_or_else(|| {
-                format!(
-                    "orbit {:?} has no inversion with bottom-voice {}",
-                    orbit,
-                    pc_to_note_name(root_pc)
-                )
-            })?;
-        let delta = root_pitch as i32 - chosen.pitches[0] as i32;
-        let shifted = chosen.pitches.map(|p| (p as i32 + delta) as u8);
-        if shifted.iter().any(|&p| p > 127) {
-            return Err(format!(
-                "root pitch {} places chord out of MIDI range",
-                midi_to_name(root_pitch)
-            ));
-        }
-        return Ok(VoicedChord { pitches: shifted });
     }
-
-    // Pick the lexicographically smallest PcChord whose quintal root starts at root_pc
-    matching_chords.sort_by_key(|pc| pc.pcs);
-    let pc_chord = matching_chords[0];
-
-    // Build the quintal root at the requested octave (always root position)
-    let root =
-        quintal_root(pc_chord, root_octave).expect("all BaseSpace chords have legal stackings");
-
-    // Verify all pitches are in MIDI range
-    if root.pitches.iter().any(|&p| p > 127) {
+    if !matching_chords.is_empty() {
         return Err(format!(
-            "root pitch {} places chord out of MIDI range",
-            midi_to_name(root_pitch),
+            "orbit {:?} has a root-position match for {}, but pitch {} makes every matching voicing unplayable",
+            orbit,
+            pc_to_note_name(root_pc),
+            root_pitch
         ));
     }
-    Ok(root)
+
+    // Root position had no match. Try each containing chord in lexical order
+    // and keep the existing first matching inversion policy within that chord.
+    let mut has_pc: Vec<&PcChord> = orbit_chords
+        .iter()
+        .filter(|pc| pc.pcs().contains(&root_pc))
+        .collect();
+    has_pc.sort_by_key(|pc| pc.pcs());
+    if has_pc.is_empty() {
+        let valid_pcs: std::collections::BTreeSet<u8> = orbit_chords
+            .iter()
+            .flat_map(|pc| pc.pcs().into_iter())
+            .collect();
+        let names: Vec<&str> = valid_pcs.iter().map(|&pc| pc_to_note_name(pc)).collect();
+        return Err(format!(
+            "orbit {:?} has no chord containing PC {}; valid PCs: {}",
+            orbit,
+            pc_to_note_name(root_pc),
+            names.join(", ")
+        ));
+    }
+    let mut has_matching_inversion = false;
+    for pc_chord in has_pc {
+        let root = quintal_root(pc_chord, 4).map_err(|e| e.to_string())?;
+        let cycle = inversion_cycle(&root).map_err(|e| e.to_string())?;
+        if let Some(candidate) = cycle.iter().find(|inv| inv.pitches()[0] % 12 == root_pc) {
+            has_matching_inversion = true;
+            if let Some(shifted) = translate_bottom(candidate, root_pitch) {
+                return Ok(shifted);
+            }
+        }
+    }
+    if has_matching_inversion {
+        Err(format!(
+            "orbit {:?} has a matching inversion for {}, but pitch {} makes every matching voicing unplayable",
+            orbit,
+            pc_to_note_name(root_pc),
+            root_pitch
+        ))
+    } else {
+        Err(format!(
+            "orbit {:?} contains PC {}, but no permitted inversion has it as bottom voice",
+            orbit,
+            pc_to_note_name(root_pc)
+        ))
+    }
 }
 
 fn pick_next_chord(
@@ -151,34 +159,42 @@ fn pick_next_chord(
     space: &BaseSpace,
 ) -> Result<VoicedChord, String> {
     let orbit_chords = chords_in_orbit(orbit, space);
-    let low_octave = (prev.pitches[0] / 12).saturating_sub(1);
-    let high_octave = (prev.pitches[3] / 12) + 1;
+    let low_octave = (prev.pitches()[0] / 12).saturating_sub(1);
+    let high_octave = (prev.pitches()[3] / 12) + 1;
 
     let mut best: Option<(u32, VoicedChord, [u8; 4])> = None;
 
     for pc_chord in &orbit_chords {
         for base_octave in low_octave..=high_octave {
-            let root = match quintal_root(pc_chord, base_octave) {
+            let reference = match quintal_root(pc_chord, 4) {
                 Ok(r) => r,
                 Err(_) => continue,
             };
+            let target_bottom =
+                12u16 * u16::from(base_octave) + u16::from(reference.pitches()[0] % 12);
+            let Ok(target_bottom) = u8::try_from(target_bottom) else {
+                continue;
+            };
+            let Some(root) = translate_bottom(&reference, target_bottom) else {
+                continue;
+            };
             // Only consider root position (inversion 0) for voice-leading
-            if root.pitches.iter().any(|&p| p > 127) {
+            if root.pitches().iter().any(|&p| p > 127) {
                 continue;
             }
             let cost = min_voiced_chord_l1(prev, &root);
             let dominated = match &best {
                 Some((best_cost, best_vc, best_pcs)) => {
                     cost < *best_cost
-                        || (cost == *best_cost && root.pitches[0] < best_vc.pitches[0])
+                        || (cost == *best_cost && root.pitches()[0] < best_vc.pitches()[0])
                         || (cost == *best_cost
-                            && root.pitches[0] == best_vc.pitches[0]
-                            && pc_chord.pcs < *best_pcs)
+                            && root.pitches()[0] == best_vc.pitches()[0]
+                            && pc_chord.pcs() < *best_pcs)
                 }
                 None => true,
             };
             if dominated {
-                best = Some((cost, root, pc_chord.pcs));
+                best = Some((cost, root, pc_chord.pcs()));
             }
         }
     }
@@ -226,7 +242,7 @@ fn export_midi(
 
     for chord in chords {
         // Note-on for all 4 voices
-        for &pitch in chord.pitches.iter() {
+        for &pitch in chord.pitches().iter() {
             track.push(TrackEvent {
                 delta: u28::new(0),
                 kind: TrackEventKind::Midi {
@@ -239,7 +255,7 @@ fn export_midi(
             });
         }
         // Note-off after duration
-        for (i, &pitch) in chord.pitches.iter().enumerate() {
+        for (i, &pitch) in chord.pitches().iter().enumerate() {
             let delta = if i == 0 { note_duration } else { 0 };
             track.push(TrackEvent {
                 delta: u28::new(delta),
@@ -355,7 +371,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     if inversion > 0 {
         for chord in progression.iter_mut() {
             for _ in 0..inversion {
-                *chord = t1(chord);
+                *chord = t1(chord).map_err(|error| {
+                    format!(
+                        "requested inversion failed for {:?}: {error}",
+                        chord.pitches()
+                    )
+                })?;
             }
         }
     }
@@ -365,7 +386,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     for (i, chord) in progression.iter().enumerate() {
         let orbit = orbit_sequence[i].0;
         let region = orbit.functional_region();
-        let names: Vec<String> = chord.pitches.iter().map(|&p| midi_to_name(p)).collect();
+        let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
         let step_cost = if i > 0 {
             let c = min_voiced_chord_l1(&progression[i - 1], chord);
             total_cost += c;

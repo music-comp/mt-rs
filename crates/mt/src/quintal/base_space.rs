@@ -36,13 +36,13 @@ pub fn is_adjacent(a: &PcChord, b: &PcChord) -> bool {
     let mut only_a = Vec::new();
     let mut only_b = Vec::new();
 
-    for &pc in &a.pcs {
-        if !b.pcs.contains(&pc) {
+    for &pc in &a.pcs() {
+        if !b.pcs().contains(&pc) {
             only_a.push(pc);
         }
     }
-    for &pc in &b.pcs {
-        if !a.pcs.contains(&pc) {
+    for &pc in &b.pcs() {
+        if !a.pcs().contains(&pc) {
             only_b.push(pc);
         }
     }

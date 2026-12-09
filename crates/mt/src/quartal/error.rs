@@ -18,6 +18,12 @@ pub enum QuartalError {
     PitchClassOutOfRange(u8),
     /// The pitch-class chord has no legal quartal stacking.
     NoLegalStacking,
+    /// A computed physical MIDI pitch is outside 0..=127.
+    MidiPitchOutOfRange { voice: usize, pitch: i16 },
+    /// The input collection had the wrong number of values.
+    WrongCardinality(usize),
+    /// A checked generic stack operation failed.
+    StackValidation(StackError),
 }
 
 impl fmt::Display for QuartalError {
@@ -41,18 +47,37 @@ impl fmt::Display for QuartalError {
             QuartalError::NoLegalStacking => {
                 write!(f, "pitch-class chord has no legal quartal stacking")
             }
+            QuartalError::MidiPitchOutOfRange { voice, pitch } => write!(
+                f,
+                "MIDI pitch out of range at voice {}: {} (must be 0..=127)",
+                voice, pitch
+            ),
+            QuartalError::WrongCardinality(n) => {
+                write!(f, "wrong cardinality: expected 4, got {}", n)
+            }
+            QuartalError::StackValidation(error) => write!(f, "stack validation failed: {error}"),
         }
     }
 }
 
-impl error::Error for QuartalError {}
+impl error::Error for QuartalError {
+    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
+        match self {
+            Self::StackValidation(error) => Some(error),
+            _ => None,
+        }
+    }
+}
 
 impl From<QuintalError> for QuartalError {
     fn from(e: QuintalError) -> Self {
         match e {
             QuintalError::PitchClassOutOfRange(pc) => QuartalError::PitchClassOutOfRange(pc),
             QuintalError::DuplicatePitchClasses => QuartalError::DuplicatePitchClasses,
-            QuintalError::WrongCardinality(_) => QuartalError::WrongIntervalCount(0),
+            QuintalError::WrongCardinality(n) => QuartalError::WrongCardinality(n),
+            QuintalError::MidiPitchOutOfRange { voice, pitch } => {
+                QuartalError::MidiPitchOutOfRange { voice, pitch }
+            }
             QuintalError::NotAscending => QuartalError::NotAscending,
             QuintalError::NoLegalStacking => QuartalError::NoLegalStacking,
         }
@@ -61,10 +86,6 @@ impl From<QuintalError> for QuartalError {
 
 impl From<StackError> for QuartalError {
     fn from(error: StackError) -> Self {
-        match error {
-            StackError::PitchClassOutOfRange(pc) => Self::PitchClassOutOfRange(pc),
-            StackError::DuplicatePitchClasses => Self::DuplicatePitchClasses,
-            StackError::IllegalStep { semitones, .. } => Self::IllegalInterval(semitones),
-        }
+        Self::StackValidation(error)
     }
 }

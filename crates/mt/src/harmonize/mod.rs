@@ -37,7 +37,7 @@
 //!
 //! // Every chord's top voice matches the melody target.
 //! for chord in &results[0].chords {
-//!     assert!(chord.pitches[3] <= 127);
+//!     assert!(chord.pitches()[3] <= 127);
 //! }
 //! # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())
 //! ```

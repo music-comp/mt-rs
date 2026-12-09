@@ -49,8 +49,8 @@ fn test_min_l1_finds_better_than_positional() {
 
     let l1 = min_voiced_chord_l1(&a, &b);
 
-    let a_notes: Vec<Note> = a.pitches.iter().map(|&p| note_from_midi(p)).collect();
-    let b_notes: Vec<Note> = b.pitches.iter().map(|&p| note_from_midi(p)).collect();
+    let a_notes: Vec<Note> = a.pitches().iter().map(|&p| note_from_midi(p)).collect();
+    let b_notes: Vec<Note> = b.pitches().iter().map(|&p| note_from_midi(p)).collect();
     let vl = minimal_movement(&a_notes, &b_notes);
 
     assert_eq!(l1, vl.total_distance as u32);
@@ -72,8 +72,8 @@ fn test_min_l1_agrees_with_minimal_movement_various() {
 
         let l1 = min_voiced_chord_l1(&a, &b);
 
-        let a_notes: Vec<Note> = a.pitches.iter().map(|&p| note_from_midi(p)).collect();
-        let b_notes: Vec<Note> = b.pitches.iter().map(|&p| note_from_midi(p)).collect();
+        let a_notes: Vec<Note> = a.pitches().iter().map(|&p| note_from_midi(p)).collect();
+        let b_notes: Vec<Note> = b.pitches().iter().map(|&p| note_from_midi(p)).collect();
         let vl = minimal_movement(&a_notes, &b_notes);
 
         assert_eq!(

@@ -60,13 +60,13 @@ fn test_reverse_is_involution() {
 #[test]
 fn test_t1_reversal_cgda() {
     let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    assert!(t1_reversal_equivalence(&chord));
+    assert!(t1_reversal_equivalence(&chord).unwrap());
 }
 
 #[test]
 fn test_t1_reversal_saddle() {
     let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();
-    assert!(t1_reversal_equivalence(&chord));
+    assert!(t1_reversal_equivalence(&chord).unwrap());
 }
 
 #[test]
@@ -81,11 +81,87 @@ fn test_t1_reversal_various_chords() {
     for pitches in &chords {
         let chord = VoicedChord::new(*pitches).unwrap();
         assert!(
-            t1_reversal_equivalence(&chord),
+            t1_reversal_equivalence(&chord).unwrap(),
             "t1 reversal failed for {:?}",
             pitches
         );
     }
+}
+
+#[test]
+fn reversal_checkers_compare_only_the_required_finite_cycles() {
+    let cases = [
+        (
+            [11, 15, 17, 19],
+            [
+                [11, 15, 17, 19],
+                [15, 17, 19, 23],
+                [17, 19, 23, 27],
+                [19, 23, 27, 29],
+            ],
+            [
+                [11, 15, 17, 19],
+                [7, 11, 15, 17],
+                [5, 7, 11, 15],
+                [3, 5, 7, 11],
+            ],
+        ),
+        (
+            [108, 110, 113, 116],
+            [
+                [108, 110, 113, 116],
+                [110, 113, 116, 120],
+                [113, 116, 120, 122],
+                [116, 120, 122, 125],
+            ],
+            [
+                [108, 110, 113, 116],
+                [104, 108, 110, 113],
+                [101, 104, 108, 110],
+                [98, 101, 104, 108],
+            ],
+        ),
+    ];
+
+    for (pitches, expected_up, expected_down) in cases {
+        let root = VoicedChord::new(pitches).unwrap();
+        let up = inversion_cycle(&root).unwrap().map(|chord| chord.pitches());
+        let mut down = [root; 4];
+        for k in 1..4 {
+            down[k] = t_minus1(&down[k - 1]).unwrap();
+        }
+        let down = down.map(|chord| chord.pitches());
+        assert_eq!(up, expected_up);
+        assert_eq!(down, expected_down);
+        assert_eq!(t1_reversal_equivalence(&root), Ok(true));
+
+        let quartal = theory::quartal::QuartalVoicedChord::from_voiced(root);
+        assert_eq!(
+            theory::quartal::t_quartal_reversal_equivalence(&quartal),
+            Ok(true)
+        );
+    }
+}
+
+#[test]
+fn reversal_checker_propagates_required_step_range_failure() {
+    let root = VoicedChord::new([0, 7, 14, 21]).unwrap();
+    assert_eq!(
+        t1_reversal_equivalence(&root),
+        Err(theory::quintal::QuintalError::MidiPitchOutOfRange {
+            voice: 0,
+            pitch: -3,
+        })
+    );
+
+    let quartal = theory::quartal::QuartalVoicedChord::from_voiced(root);
+    assert_eq!(
+        theory::quartal::t_quartal_reversal_equivalence(&quartal),
+        Err(theory::quartal::QuartalError::MidiPitchOutOfRange {
+            voice: 0,
+            pitch: -3,
+        })
+    );
 }
 
 // --- orbit_self_duality ---
@@ -114,7 +190,7 @@ fn test_all_orbits_self_dual() {
 #[test]
 fn test_l1_pattern_same_both_directions() {
     let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let t1_cycle = inversion_cycle(&chord);
+    let t1_cycle = inversion_cycle(&chord).unwrap();
 
     // Forward (t1) consecutive L1 distances
     let fwd = [
@@ -125,9 +201,9 @@ fn test_l1_pattern_same_both_directions() {
     ];
 
     // Backward (t_minus1) consecutive L1 distances
-    let tm1 = t_minus1(&chord);
-    let tm2 = t_minus1(&tm1);
-    let tm3 = t_minus1(&tm2);
+    let tm1 = t_minus1(&chord).unwrap();
+    let tm2 = t_minus1(&tm1).unwrap();
+    let tm3 = t_minus1(&tm2).unwrap();
     let bwd = [
         l1_distance(&t1_cycle[0], &tm1),
         l1_distance(&tm1, &tm2),

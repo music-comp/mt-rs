@@ -3,8 +3,8 @@
 //! [`crate::quintal::PcStack::dual`] reverses an ordered pitch-class traversal
 //! and switches to its complementary interval domain. The raw
 //! [`reverse_interval_structure`] helper only reverses tuple order; it does
-//! not perform stack duality. The fiber check compares pitch-class-set
-//! projections, not equality of finite MIDI voicings.
+//! not perform stack duality. Fiber reversal checks compare checked physical
+//! tuples, including the uniform octave relation between opposite directions.
 
 use super::base_space::BaseSpace;
 use super::fiber::{inversion_cycle, t_minus1};
@@ -20,38 +20,47 @@ pub fn reverse_interval_structure(is: &IntervalStructure) -> IntervalStructure {
     IntervalStructure(is.2, is.1, is.0)
 }
 
-/// Compare the pitch-class projections of the `t1` and `t_minus1` cycles.
+/// Verify the physical tuple relation between the required finite `t1` and `t_minus1` cycles.
 ///
-/// The check compares the four sets in order `[inv0, inv3, inv2, inv1]`.
-/// It does not assert equality of absolute MIDI tuples or compare ordered
-/// physical gaps. Returns `true` when these pitch-class projections agree.
-pub fn t1_reversal_equivalence(chord: &VoicedChord) -> bool {
-    let t1_cycle = inversion_cycle(chord);
+/// It compares `D[0] == U[0]` and, for `k` from 1 through 3, compares each
+/// voice in `D[k]` with the corresponding voice in `U[4-k]` lowered by twelve
+/// semitones. It does not construct either unused fourth step.
+///
+/// # Errors
+///
+/// Returns the first range or duplicate-pitch-class error from a required
+/// member of either four-element cycle.
+///
+/// # Examples
+///
+/// ```
+/// use music_comp_mt::quintal::{t1_reversal_equivalence, VoicedChord};
+///
+/// let root = VoicedChord::new([48, 55, 62, 69])?;
+/// assert!(t1_reversal_equivalence(&root)?);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {
+    let up = inversion_cycle(chord)?;
+    let mut down = [*chord; 4];
+    for k in 1..4 {
+        down[k] = t_minus1(&down[k - 1])?;
+    }
+    Ok(physical_reversal_matches(&up, &down))
+}
 
-    // Compute t_minus1 cycle from the same starting chord.
-    let tm1 = t_minus1(chord);
-    let tm2 = t_minus1(&tm1);
-    let tm3 = t_minus1(&tm2);
-
-    // Get pc sets for t1 cycle.
-    let t1_pcs: Vec<_> = t1_cycle
-        .iter()
-        .map(|inv| inv.to_pc_chord().unwrap())
-        .collect();
-
-    // Get pc sets for t_minus1 cycle.
-    let tm_pcs = [
-        chord.to_pc_chord().unwrap(),
-        tm1.to_pc_chord().unwrap(),
-        tm2.to_pc_chord().unwrap(),
-        tm3.to_pc_chord().unwrap(),
-    ];
-
-    // t_minus1 cycle should be [inv0, inv3, inv2, inv1] in pc terms.
-    tm_pcs[0] == t1_pcs[0]
-        && tm_pcs[1] == t1_pcs[3]
-        && tm_pcs[2] == t1_pcs[2]
-        && tm_pcs[3] == t1_pcs[1]
+fn physical_reversal_matches(up: &[VoicedChord; 4], down: &[VoicedChord; 4]) -> bool {
+    if up[0].pitches() != down[0].pitches() {
+        return false;
+    }
+    for k in 1..4 {
+        let expected = up[4 - k].pitches();
+        let actual = down[k].pitches();
+        if (0..4).any(|voice| i16::from(expected[voice]) - 12 != i16::from(actual[voice])) {
+            return false;
+        }
+    }
+    true
 }
 
 /// Check if an orbit is self-dual: its interval structure reversed
@@ -91,4 +100,25 @@ pub fn verify_all_orbits_self_dual(space: &BaseSpace) -> bool {
     Orbit::all()
         .iter()
         .all(|orb| orbit_self_duality(orb, space))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::physical_reversal_matches;
+    use crate::quintal::{inversion_cycle, t_minus1, VoicedChord};
+
+    #[test]
+    fn same_pitch_class_projection_does_not_satisfy_physical_relation() {
+        let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+        let up = inversion_cycle(&root).unwrap();
+        let mut down = [root; 4];
+        for k in 1..4 {
+            down[k] = t_minus1(&down[k - 1]).unwrap();
+        }
+        let wrong = VoicedChord::new([57, 62, 72, 79]).unwrap();
+        assert_eq!(wrong.to_pc_chord(), down[1].to_pc_chord());
+        assert_ne!(wrong.pitches(), down[1].pitches());
+        down[1] = wrong;
+        assert!(!physical_reversal_matches(&up, &down));
+    }
 }

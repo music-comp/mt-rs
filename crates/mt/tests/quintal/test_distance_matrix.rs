@@ -35,7 +35,7 @@ fn test_pcs_to_str_boundary() {
 fn test_pcs_to_str_all_base_space_chords() {
     let space = BaseSpace::new();
     for chord in space.chords() {
-        let s = pcs_to_str(&chord.pcs);
+        let s = pcs_to_str(&chord.pcs());
         let parts: Vec<&str> = s.split('-').collect();
         assert_eq!(
             parts.len(),
@@ -60,7 +60,7 @@ fn test_every_base_space_chord_has_orbit() {
         assert!(
             classify_orbit(chord).is_some(),
             "chord {:?} has no orbit classification",
-            chord.pcs
+            chord.pcs()
         );
     }
 }
@@ -140,7 +140,7 @@ fn test_all_non_self_distances_positive() {
             assert!(
                 d > 0,
                 "non-self distance must be > 0, got 0 for {:?}",
-                target.pcs
+                target.pcs()
             );
         }
     }
@@ -180,9 +180,11 @@ fn test_distance_matrix_symmetry_sampled() {
         for j in (i + 1..chords.len()).step_by(15) {
             let dists_j = all_distances_from(&space, &chords[j]);
             assert_eq!(
-                dists_i[&chords[j]], dists_j[&chords[i]],
+                dists_i[&chords[j]],
+                dists_j[&chords[i]],
                 "distance asymmetry between {:?} and {:?}",
-                chords[i].pcs, chords[j].pcs
+                chords[i].pcs(),
+                chords[j].pcs()
             );
         }
     }
@@ -223,9 +225,9 @@ fn test_csv_row_format() {
         let target_orbit = classify_orbit(target).unwrap();
         let row = format!(
             "{},{:?},{},{:?},{}",
-            pcs_to_str(&source.pcs),
+            pcs_to_str(&source.pcs()),
             source_orbit,
-            pcs_to_str(&target.pcs),
+            pcs_to_str(&target.pcs()),
             target_orbit,
             d
         );
@@ -285,9 +287,9 @@ fn test_output_deterministic() {
                 let target_orbit = classify_orbit(target).unwrap();
                 rows.push(format!(
                     "{},{:?},{},{:?},{}",
-                    pcs_to_str(&source.pcs),
+                    pcs_to_str(&source.pcs()),
                     source_orbit,
-                    pcs_to_str(&target.pcs),
+                    pcs_to_str(&target.pcs()),
                     target_orbit,
                     d
                 ));
@@ -339,9 +341,9 @@ fn test_pcs_sorted_ascending_in_base_space() {
     for chord in space.chords() {
         for i in 0..3 {
             assert!(
-                chord.pcs[i] <= chord.pcs[i + 1],
+                chord.pcs()[i] <= chord.pcs()[i + 1],
                 "PcChord pcs should be sorted ascending: {:?}",
-                chord.pcs
+                chord.pcs()
             );
         }
     }

@@ -65,7 +65,10 @@ fn test_invert_zero_fixpoint() {
     // Any chord containing pc 0 should still contain pc 0 after inversion
     let chord = PcChord::new([0, 2, 7, 9]).unwrap();
     let inverted = invert(&chord);
-    assert!(inverted.pcs.contains(&0), "inversion should preserve pc 0");
+    assert!(
+        inverted.pcs().contains(&0),
+        "inversion should preserve pc 0"
+    );
 }
 
 #[test]

@@ -38,7 +38,8 @@ pub enum StackError {
         kind: StackKind,
         /// The step index, from zero through two.
         index: usize,
-        /// The computed upward modular step in semitones.
+        /// The offending semitones: a computed upward modulo-12 step from `PcStack::new`,
+        /// or the supplied raw interval from `PcStack::from_intervals`.
         semitones: u8,
     },
 }

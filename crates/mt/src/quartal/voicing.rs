@@ -23,16 +23,54 @@ use super::types::QuartalVoicedChord;
 ///
 /// Each stored voice moves down by its predecessor step in the shared cyclic
 /// chord scale; the operation does not move only the highest note.
-pub fn t_quartal(chord: &QuartalVoicedChord) -> QuartalVoicedChord {
-    QuartalVoicedChord(quintal::t_minus1(&chord.0))
+///
+/// # Errors
+///
+/// Returns [`super::QuartalError::DuplicatePitchClasses`] when the physical
+/// carrier has repeated PCs, or [`super::QuartalError::MidiPitchOutOfRange`]
+/// for the first computed voice outside MIDI 0..=127.
+///
+/// # Examples
+///
+/// ```
+/// use music_comp_mt::quartal::{t_quartal, QuartalVoicedChord};
+///
+/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
+/// assert_eq!(t_quartal(&root)?.pitches(), [55, 60, 62, 69]);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {
+    Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(
+        chord.as_voiced(),
+    )?))
 }
 
 /// One step in the reverse-quartal direction (= `t1` in quintal terms).
 ///
 /// Each stored voice moves up by its successor step in the shared cyclic
 /// chord scale; the operation does not move only the lowest note.
-pub fn t_quartal_reverse(chord: &QuartalVoicedChord) -> QuartalVoicedChord {
-    QuartalVoicedChord(quintal::t1(&chord.0))
+///
+/// # Errors
+///
+/// Returns [`super::QuartalError::DuplicatePitchClasses`] when the physical
+/// carrier has repeated PCs, or [`super::QuartalError::MidiPitchOutOfRange`]
+/// for the first computed voice outside MIDI 0..=127.
+///
+/// # Examples
+///
+/// ```
+/// use music_comp_mt::quartal::{t_quartal_reverse, QuartalVoicedChord};
+///
+/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
+/// assert_eq!(t_quartal_reverse(&root)?.pitches(), [60, 67, 69, 74]);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+pub fn t_quartal_reverse(
+    chord: &QuartalVoicedChord,
+) -> Result<QuartalVoicedChord, super::QuartalError> {
+    Ok(QuartalVoicedChord::from_voiced(quintal::t1(
+        chord.as_voiced(),
+    )?))
 }
 
 /// Quartal inversion cycle: traversed via [`t_quartal`] (= `t_minus1`).
@@ -46,12 +84,30 @@ pub fn t_quartal_reverse(chord: &QuartalVoicedChord) -> QuartalVoicedChord {
 /// [`quartal_root`](crate::quartal::quartal_root)) are disjoint, but these
 /// eight representatives do not enumerate every possible voicing of the
 /// set.
-pub fn quartal_inversion_cycle(chord: &QuartalVoicedChord) -> [QuartalVoicedChord; 4] {
+///
+/// # Errors
+///
+/// Returns the first [`super::QuartalError::DuplicatePitchClasses`] or
+/// [`super::QuartalError::MidiPitchOutOfRange`] encountered by a required
+/// quartal step; no partial cycle is returned.
+///
+/// # Examples
+///
+/// ```
+/// use music_comp_mt::quartal::{quartal_inversion_cycle, QuartalVoicedChord};
+///
+/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
+/// assert_eq!(quartal_inversion_cycle(&root)?.len(), 4);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+pub fn quartal_inversion_cycle(
+    chord: &QuartalVoicedChord,
+) -> Result<[QuartalVoicedChord; 4], super::QuartalError> {
     let inv0 = *chord;
-    let inv1 = t_quartal(&inv0);
-    let inv2 = t_quartal(&inv1);
-    let inv3 = t_quartal(&inv2);
-    [inv0, inv1, inv2, inv3]
+    let inv1 = t_quartal(&inv0)?;
+    let inv2 = t_quartal(&inv1)?;
+    let inv3 = t_quartal(&inv2)?;
+    Ok([inv0, inv1, inv2, inv3])
 }
 
 /// L1 distances between consecutive quartal inversions, closing back to root.
@@ -61,12 +117,27 @@ pub fn quartal_inversion_cycle(chord: &QuartalVoicedChord) -> [QuartalVoicedChor
 /// By the Universal L1 Law, these must be `[12, 12, 12, 36]` for every
 /// legal quartal chord — the same pattern holds in both quintal and quartal
 /// directions.
-pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> [u32; 4] {
-    let cycle = quartal_inversion_cycle(chord);
-    [
-        quintal::l1_distance(&cycle[0].0, &cycle[1].0),
-        quintal::l1_distance(&cycle[1].0, &cycle[2].0),
-        quintal::l1_distance(&cycle[2].0, &cycle[3].0),
-        quintal::l1_distance(&cycle[3].0, &cycle[0].0),
-    ]
+///
+/// # Errors
+///
+/// Returns the first [`super::QuartalError::DuplicatePitchClasses`] or
+/// [`super::QuartalError::MidiPitchOutOfRange`] from the required finite cycle.
+///
+/// # Examples
+///
+/// ```
+/// use music_comp_mt::quartal::{quartal_l1_distances, QuartalVoicedChord};
+///
+/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
+/// assert_eq!(quartal_l1_distances(&root)?, [12, 12, 12, 36]);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> Result<[u32; 4], super::QuartalError> {
+    let cycle = quartal_inversion_cycle(chord)?;
+    Ok([
+        quintal::l1_distance(cycle[0].as_voiced(), cycle[1].as_voiced()),
+        quintal::l1_distance(cycle[1].as_voiced(), cycle[2].as_voiced()),
+        quintal::l1_distance(cycle[2].as_voiced(), cycle[3].as_voiced()),
+        quintal::l1_distance(cycle[3].as_voiced(), cycle[0].as_voiced()),
+    ])
 }

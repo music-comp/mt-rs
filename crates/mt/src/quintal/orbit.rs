@@ -158,7 +158,7 @@ fn orbit_representative(orb: Orbit) -> PcChord {
     let p3 = (p2 + is.2) % 12;
     let mut pcs = [p0, p1, p2, p3];
     pcs.sort();
-    PcChord { pcs }
+    PcChord::new(pcs).expect("orbit representative is a distinct in-range pitch-class set")
 }
 
 /// Classify a single chord into its orbit type.

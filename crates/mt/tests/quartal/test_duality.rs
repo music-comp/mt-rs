@@ -31,7 +31,7 @@ fn test_t_quartal_reversal_equivalence_holds() {
     for pitches in &test_pitches {
         let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new(*pitches).unwrap());
         assert!(
-            t_quartal_reversal_equivalence(&qvc),
+            t_quartal_reversal_equivalence(&qvc).unwrap(),
             "t_quartal reversal failed for {:?}",
             pitches
         );

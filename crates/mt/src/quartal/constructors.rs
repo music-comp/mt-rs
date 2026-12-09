@@ -3,7 +3,7 @@
 //! These functions let you think in quartal terms (root + fourths upward)
 //! rather than converting from quintal voicings after the fact.
 
-use crate::quintal::{BaseSpace, PcChord, PcStack, StackKind};
+use crate::quintal::{BaseSpace, PcChord};
 
 use super::conversion::pc_chord_quartal_intervals;
 use super::error::QuartalError;
@@ -21,7 +21,7 @@ use super::types::{QuartalIntervalStructure, QuartalVoicedChord};
 ///
 /// // Ordered PCs [9,2,7,0] project to sorted set [0,2,7,9]
 /// let chord = from_stacked_fourths(9, &[5, 5, 5]).unwrap();
-/// assert_eq!(chord.pcs, [0, 2, 7, 9]);
+/// assert_eq!(chord.pcs(), [0, 2, 7, 9]);
 /// ```
 ///
 /// # Errors
@@ -38,12 +38,23 @@ pub fn from_stacked_fourths(root_pc: u8, intervals: &[u8]) -> Result<PcChord, Qu
     if intervals.len() != 3 {
         return Err(QuartalError::WrongIntervalCount(intervals.len()));
     }
-    let stack = PcStack::from_intervals(
-        StackKind::Quartal,
+    for &step in intervals {
+        if !(4..=6).contains(&step) {
+            return Err(QuartalError::IllegalInterval(step));
+        }
+    }
+    let pcs = [
         root_pc,
-        [intervals[0], intervals[1], intervals[2]],
-    )?;
-    Ok(stack.to_pc_chord())
+        (root_pc + intervals[0]) % 12,
+        (root_pc + intervals[0] + intervals[1]) % 12,
+        (root_pc + intervals[0] + intervals[1] + intervals[2]) % 12,
+    ];
+    let mut sorted = pcs;
+    sorted.sort();
+    if sorted.windows(2).any(|pair| pair[0] == pair[1]) {
+        return Err(QuartalError::DuplicatePitchClasses);
+    }
+    Ok(PcChord::new(sorted)?)
 }
 
 /// Build a [`QuartalVoicedChord`] by stacking fourths upward from a root
@@ -67,7 +78,9 @@ pub fn from_stacked_fourths(root_pc: u8, intervals: &[u8]) -> Result<PcChord, Qu
 /// # Errors
 ///
 /// Returns [`QuartalError::WrongIntervalCount`] if the slice length is not 3,
-/// or [`QuartalError::IllegalInterval`] if any interval is outside {4, 5, 6}.
+/// [`QuartalError::IllegalInterval`] if an interval is outside {4, 5, 6}, or
+/// [`QuartalError::MidiPitchOutOfRange`] for the first computed voice outside
+/// MIDI 0..=127. The absolute root is retained; it is not octave-shifted.
 pub fn from_stacked_fourths_voiced(
     root_pitch: u8,
     intervals: &[u8],
@@ -75,19 +88,25 @@ pub fn from_stacked_fourths_voiced(
     if intervals.len() != 3 {
         return Err(QuartalError::WrongIntervalCount(intervals.len()));
     }
-    PcStack::from_intervals(
-        StackKind::Quartal,
-        root_pitch % 12,
-        [intervals[0], intervals[1], intervals[2]],
-    )?;
-
+    for &step in intervals {
+        if !(4..=6).contains(&step) {
+            return Err(QuartalError::IllegalInterval(step));
+        }
+    }
+    let root = i16::from(root_pitch);
     let pitches = [
-        root_pitch,
-        root_pitch + intervals[0],
-        root_pitch + intervals[0] + intervals[1],
-        root_pitch + intervals[0] + intervals[1] + intervals[2],
+        root,
+        root + i16::from(intervals[0]),
+        root + i16::from(intervals[0]) + i16::from(intervals[1]),
+        root + i16::from(intervals[0]) + i16::from(intervals[1]) + i16::from(intervals[2]),
     ];
-    QuartalVoicedChord::new(pitches)
+    for (voice, pitch) in pitches.iter().copied().enumerate() {
+        if !(0..=127).contains(&pitch) {
+            return Err(QuartalError::MidiPitchOutOfRange { voice, pitch });
+        }
+    }
+    let voiced = crate::quintal::VoicedChord::from_signed(pitches)?;
+    Ok(QuartalVoicedChord::from_voiced(voiced))
 }
 
 /// Build a [`PcChord`] from three stacked perfect fourths (5, 5, 5).
@@ -102,7 +121,7 @@ pub fn from_stacked_fourths_voiced(
 ///
 /// // Ordered PCs [0,5,10,3] project to sorted set [0,3,5,10]
 /// let chord = pure_quartal_stack(0);
-/// assert_eq!(chord.pcs, [0, 3, 5, 10]);
+/// assert_eq!(chord.pcs(), [0, 3, 5, 10]);
 /// ```
 ///
 /// # Panics
@@ -125,7 +144,9 @@ pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
 /// # Errors
 ///
 /// Returns [`QuartalError::NoLegalStacking`] if the PcChord has no legal
-/// quintal stacking (from which the quartal stacking is derived).
+/// quintal stacking (from which the quartal stacking is derived), or
+/// [`QuartalError::MidiPitchOutOfRange`] for the first computed voice outside
+/// MIDI 0..=127. The selected stack and base MIDI block are preserved.
 ///
 /// # Examples
 ///
@@ -147,8 +168,21 @@ pub fn quartal_root(
     let quartal_bottom_pc = stack.pitch_classes_in_stack_order()[0];
     let [qi1, qi2, qi3] = stack.intervals_upward_mod12();
 
-    let root_midi = 12u16 * base_octave as u16 + quartal_bottom_pc as u16;
-    from_stacked_fourths_voiced(root_midi as u8, &[qi1, qi2, qi3])
+    let root_midi = 12i16 * i16::from(base_octave) + i16::from(quartal_bottom_pc);
+    let pitches = [
+        root_midi,
+        root_midi + i16::from(qi1),
+        root_midi + i16::from(qi1) + i16::from(qi2),
+        root_midi + i16::from(qi1) + i16::from(qi2) + i16::from(qi3),
+    ];
+    for (voice, pitch) in pitches.iter().copied().enumerate() {
+        if !(0..=127).contains(&pitch) {
+            return Err(QuartalError::MidiPitchOutOfRange { voice, pitch });
+        }
+    }
+    Ok(QuartalVoicedChord::from_voiced(
+        crate::quintal::VoicedChord::from_signed(pitches)?,
+    ))
 }
 
 /// Return the neighbors of a chord in the base space, paired with their

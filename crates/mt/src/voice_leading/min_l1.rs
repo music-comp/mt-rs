@@ -46,7 +46,7 @@ pub fn min_voiced_chord_l1(a: &VoicedChord, b: &VoicedChord) -> u32 {
     let mut best = u32::MAX;
     for perm in &PERMS {
         let dist: u32 = (0..4)
-            .map(|i| a.pitches[i].abs_diff(b.pitches[perm[i]]) as u32)
+            .map(|i| a.pitches()[i].abs_diff(b.pitches()[perm[i]]) as u32)
             .sum();
         if dist < best {
             best = dist;

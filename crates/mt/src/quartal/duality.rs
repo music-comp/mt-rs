@@ -8,14 +8,29 @@
 use super::types::QuartalVoicedChord;
 use crate::quintal;
 
-/// Compare pitch-class projections of the quartal (`t_minus1`) and quintal
-/// (`t1`) cycles in reverse order.
+/// Verify the physical tuple relation between the checked quartal and quintal directions.
 ///
-/// This delegates to [`crate::quintal::t1_reversal_equivalence`], which checks
-/// only projected sets. It does not establish equality of finite MIDI tuples
-/// or physical intervals.
-pub fn t_quartal_reversal_equivalence(chord: &QuartalVoicedChord) -> bool {
-    quintal::t1_reversal_equivalence(&chord.0)
+/// This delegates to the quintal physical tuple checker and preserves its
+/// result and error value through the quartal error conversion.
+///
+/// # Errors
+///
+/// Returns the first range or duplicate-pitch-class error from a required
+/// member of either four-element cycle.
+///
+/// # Examples
+///
+/// ```
+/// use music_comp_mt::quartal::{t_quartal_reversal_equivalence, QuartalVoicedChord};
+///
+/// let root = QuartalVoicedChord::new([48, 55, 62, 69])?;
+/// assert!(t_quartal_reversal_equivalence(&root)?);
+/// # Ok::<(), Box<dyn std::error::Error>>(())
+/// ```
+pub fn t_quartal_reversal_equivalence(
+    chord: &QuartalVoicedChord,
+) -> Result<bool, super::QuartalError> {
+    quintal::t1_reversal_equivalence(chord.as_voiced()).map_err(Into::into)
 }
 
 // Re-export the shared same-kind interval reversal and T/I orbit property.

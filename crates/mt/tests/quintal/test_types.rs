@@ -158,7 +158,7 @@ mod voiced_chord_tests {
     #[test]
     fn test_new_ascending_succeeds() {
         let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-        assert_eq!(vc.pitches, [48, 55, 62, 69]);
+        assert_eq!(vc.pitches(), [48, 55, 62, 69]);
     }
 
     #[test]

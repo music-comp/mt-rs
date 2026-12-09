@@ -99,10 +99,10 @@ mod base_space_tests {
         // Test that adjacency wraps around the 0/11 boundary.
         let chords = enumerate_all();
         let has_wrap = chords.iter().any(|a| {
-            a.pcs.contains(&0)
+            a.pcs().contains(&0)
                 && chords
                     .iter()
-                    .any(|b| b.pcs.contains(&11) && is_adjacent(a, b))
+                    .any(|b| b.pcs().contains(&11) && is_adjacent(a, b))
         });
         assert!(
             has_wrap,

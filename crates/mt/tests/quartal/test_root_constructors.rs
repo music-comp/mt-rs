@@ -21,7 +21,7 @@ fn test_quartal_root_raw_intervals_are_in_quartal_range_all_228() {
         assert!(
             (4..=6).contains(&i1) && (4..=6).contains(&i2) && (4..=6).contains(&i3),
             "PcChord {:?}: raw quartal intervals ({},{},{}) not all in {{4,5,6}}",
-            pc_chord.pcs,
+            pc_chord.pcs(),
             i1,
             i2,
             i3
@@ -46,9 +46,10 @@ fn test_quartal_root_intervals_are_reverse_complement_of_quintal_all_228() {
         );
         let actual = QuartalIntervalStructure(qi1, qi2, qi3);
         assert_eq!(
-            actual, expected,
+            actual,
+            expected,
             "PcChord {:?}: quartal raw intervals mismatch",
-            pc_chord.pcs
+            pc_chord.pcs()
         );
     }
 }
@@ -60,9 +61,10 @@ fn test_quartal_root_round_trip_pc_chord_all_228() {
         let voiced = quartal_root(pc_chord, 3).unwrap();
         let recovered = voiced.to_pc_chord().unwrap();
         assert_eq!(
-            recovered, *pc_chord,
+            recovered,
+            *pc_chord,
             "round-trip failed for {:?}",
-            pc_chord.pcs
+            pc_chord.pcs()
         );
     }
 }

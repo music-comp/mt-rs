@@ -36,12 +36,20 @@ impl QuartalIntervalStructure {
 /// impose root-stack legality on a fiber inversion.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
-pub struct QuartalVoicedChord(pub VoicedChord);
+pub struct QuartalVoicedChord(VoicedChord);
 
 impl QuartalVoicedChord {
     /// Create a new quartal voiced chord from four MIDI pitches.
     ///
     /// The pitches must be in strictly ascending order.
+    ///
+    /// Values above MIDI 127 are rejected before checking voice order.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`QuartalError::MidiPitchOutOfRange`] for the first voice above
+    /// 127, or [`QuartalError::NotAscending`] when all values are in range but
+    /// are not strictly ascending.
     pub fn new(pitches: [u8; 4]) -> Result<Self, QuartalError> {
         let vc = VoicedChord::new(pitches)?;
         Ok(QuartalVoicedChord(vc))
@@ -64,7 +72,7 @@ impl QuartalVoicedChord {
 
     /// Returns the four MIDI pitches in ascending order.
     pub fn pitches(&self) -> [u8; 4] {
-        self.0.pitches
+        self.0.pitches()
     }
 
     /// Return physical upward gaps in the underlying ascending MIDI voices.
@@ -76,6 +84,11 @@ impl QuartalVoicedChord {
     }
 
     /// Convert to a pitch-class chord by reducing each pitch mod 12.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`QuartalError::DuplicatePitchClasses`] if multiple stored
+    /// voices reduce to the same pitch class.
     pub fn to_pc_chord(&self) -> Result<crate::quintal::PcChord, QuartalError> {
         self.0.to_pc_chord().map_err(QuartalError::from)
     }

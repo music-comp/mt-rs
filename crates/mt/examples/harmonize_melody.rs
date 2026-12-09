@@ -38,24 +38,26 @@ fn orbit_and_inversion(chord: &VoicedChord) -> (String, String) {
         None => "unknown".to_string(),
     };
 
-    let chord_pcs: [u8; 4] = chord.pitches.map(|p| p % 12);
+    let chord_pcs: [u8; 4] = chord.pitches().map(|p| p % 12);
 
     // Check quintal cycle
     let q_root = quintal_root(&pc_chord, 4).expect("legal chord");
-    let q_cycle = inversion_cycle(&q_root);
+    let q_cycle =
+        inversion_cycle(&q_root).expect("closed reference-block chord has a safe full cycle");
     if let Some(idx) = q_cycle
         .iter()
-        .position(|vc| vc.pitches.map(|p| p % 12) == chord_pcs)
+        .position(|vc| vc.pitches().map(|p| p % 12) == chord_pcs)
     {
         return (orbit_label, format!("quintal inv {}", idx));
     }
 
     // Check quartal cycle
     let qv_root = quartal_root(&pc_chord, 4).expect("legal chord");
-    let qv_cycle = quartal_inversion_cycle(&qv_root);
+    let qv_cycle = quartal_inversion_cycle(&qv_root)
+        .expect("closed reference-block chord has a safe full quartal cycle");
     if let Some(idx) = qv_cycle
         .iter()
-        .position(|vc| vc.as_voiced().pitches.map(|p| p % 12) == chord_pcs)
+        .position(|vc| vc.as_voiced().pitches().map(|p| p % 12) == chord_pcs)
     {
         return (orbit_label, format!("quartal inv {}", idx));
     }
@@ -72,7 +74,7 @@ fn print_harmonization(results: &[Harmonization], label: &str) {
             h.total_movement
         );
         for (pos, chord) in h.chords.iter().enumerate() {
-            let names: Vec<String> = chord.pitches.iter().map(|&p| midi_to_name(p)).collect();
+            let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
             let (orbit, inv) = orbit_and_inversion(chord);
             println!(
                 "  Position {}: {} (Orbit: {}, {})",
@@ -150,7 +152,7 @@ fn print_harmonization_functional(results: &[Harmonization], label: &str) {
             trajectory
         );
         for (pos, chord) in h.chords.iter().enumerate() {
-            let names: Vec<String> = chord.pitches.iter().map(|&p| midi_to_name(p)).collect();
+            let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
             let (orbit, inv) = orbit_and_inversion(chord);
             let region = chord_region(chord)
                 .map(|r| format!("{}", r))
@@ -273,7 +275,7 @@ fn export_midi(
     for result in results {
         for chord in result.chords.iter() {
             // All 4 chord notes on simultaneously (delta=0 for all)
-            for &pitch in chord.pitches.iter() {
+            for &pitch in chord.pitches().iter() {
                 bass.push(TrackEvent {
                     delta: u28::new(0),
                     kind: TrackEventKind::Midi {
@@ -287,7 +289,7 @@ fn export_midi(
             }
 
             // All 4 notes off after one eighth note
-            for (voice_idx, &pitch) in chord.pitches.iter().enumerate() {
+            for (voice_idx, &pitch) in chord.pitches().iter().enumerate() {
                 let delta = if voice_idx == 0 { eighth_note } else { 0 };
 
                 bass.push(TrackEvent {

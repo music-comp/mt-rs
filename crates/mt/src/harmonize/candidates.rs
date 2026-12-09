@@ -8,7 +8,9 @@ use super::{DualityScope, HarmonizeError};
 /// For each PcChord in the base space that contains `target_top_midi % 12`,
 /// finds the inversion whose top voice has that PC and shifts it to the
 /// exact target MIDI pitch. Candidates come from quintal and/or quartal
-/// cycles depending on `duality`.
+/// cycles depending on `duality`. If the first matching inversion cannot be
+/// translated to the requested physical register, its range error is returned
+/// immediately; the search does not skip it for a later candidate.
 pub(crate) fn candidates_for_top(
     target_top_midi: u8,
     duality: DualityScope,
@@ -16,25 +18,35 @@ pub(crate) fn candidates_for_top(
     position: usize,
 ) -> Result<Vec<VoicedChord>, HarmonizeError> {
     // Build roots at octave 4 so the full inversion cycle stays in valid MIDI
-    // range. t_minus1 can underflow if applied to very low pitches (e.g., MIDI 1),
-    // and t1 applied 3 times climbs ~36 semitones above the root. Octave 4 (bottom
-    // ≥ 48) gives headroom in both directions. The shift_to_top call afterward
-    // moves to the actual target.
+    // range. For a safe root r, T1^4(r) is cumulatively r + [12; 4]; this is
+    // distinct from the nonuniform U3 -> U4 transition. The first three steps
+    // have aggregate L1 movement 36, not a 36-semitone shift of each voice.
+    // Octave 4 (bottom >= 48) gives headroom in both directions. The
+    // shift_to_top call afterward moves each candidate to the actual target.
     const BASE_OCTAVE: u8 = 4;
 
     let target_pc = target_top_midi % 12;
     let mut candidates = Vec::new();
 
     for pc_chord in space.chords() {
-        if !pc_chord.pcs.contains(&target_pc) {
+        if !pc_chord.pcs().contains(&target_pc) {
             continue;
         }
 
         if matches!(duality, DualityScope::QuintalOnly | DualityScope::Both) {
-            let q_root = quintal_root(pc_chord, BASE_OCTAVE)
-                .expect("Phase 0 verifies all 228 chords have legal stackings");
-            for inv in inversion_cycle(&q_root) {
-                if inv.pitches[3] % 12 == target_pc {
+            let q_root = quintal_root(pc_chord, BASE_OCTAVE).map_err(|_| {
+                HarmonizeError::TargetMidiOutOfRange {
+                    position,
+                    target_midi: i16::from(target_top_midi),
+                }
+            })?;
+            for inv in
+                inversion_cycle(&q_root).map_err(|_| HarmonizeError::TargetMidiOutOfRange {
+                    position,
+                    target_midi: i16::from(target_top_midi),
+                })?
+            {
+                if inv.pitches()[3] % 12 == target_pc {
                     candidates.push(shift_to_top(&inv, target_top_midi, position)?);
                     break;
                 }
@@ -42,10 +54,19 @@ pub(crate) fn candidates_for_top(
         }
 
         if matches!(duality, DualityScope::QuartalOnly | DualityScope::Both) {
-            let qv_root = quartal_root(pc_chord, BASE_OCTAVE)
-                .expect("Phase 0 verifies all 228 chords have legal stackings");
-            for inv in quartal_inversion_cycle(&qv_root) {
-                if inv.as_voiced().pitches[3] % 12 == target_pc {
+            let qv_root = quartal_root(pc_chord, BASE_OCTAVE).map_err(|_| {
+                HarmonizeError::TargetMidiOutOfRange {
+                    position,
+                    target_midi: i16::from(target_top_midi),
+                }
+            })?;
+            for inv in quartal_inversion_cycle(&qv_root).map_err(|_| {
+                HarmonizeError::TargetMidiOutOfRange {
+                    position,
+                    target_midi: i16::from(target_top_midi),
+                }
+            })? {
+                if inv.pitches()[3] % 12 == target_pc {
                     candidates.push(shift_to_top(inv.as_voiced(), target_top_midi, position)?);
                     break;
                 }
@@ -59,26 +80,23 @@ pub(crate) fn candidates_for_top(
 /// Shift a VoicedChord vertically so `pitches[3] == target_midi`.
 ///
 /// Precondition: `target_midi % 12 == chord.pitches[3] % 12` (same PC).
-/// Returns `Err(TargetMidiOutOfRange)` if the shift would push any voice
+/// Returns `Err(TargetMidiOutOfRange)` if the target or any shifted voice is
 /// outside MIDI range [0, 127].
 pub(crate) fn shift_to_top(
     chord: &VoicedChord,
     target_midi: u8,
     position: usize,
 ) -> Result<VoicedChord, HarmonizeError> {
-    let delta = target_midi as i32 - chord.pitches[3] as i32;
+    let pitches = chord.pitches();
+    let delta = i16::from(target_midi) - i16::from(pitches[3]);
     debug_assert!(delta % 12 == 0, "shift_to_top: PC mismatch");
-    // Only bottom can underflow: top_after = target_midi (u8 ≤ 127) by
-    // construction, and bottom < top for ascending chords.
-    let bottom_after = chord.pitches[0] as i32 + delta;
-    if bottom_after < 0 {
-        return Err(HarmonizeError::TargetMidiOutOfRange {
-            position,
-            target_midi: target_midi as i16,
-        });
-    }
-    let shifted = chord.pitches.map(|p| (p as i32 + delta) as u8);
-    Ok(VoicedChord { pitches: shifted })
+    // Validate every shifted voice, including the requested top pitch: `u8`
+    // can represent values above the MIDI range.
+    let shifted = pitches.map(|pitch| i16::from(pitch) + delta);
+    VoicedChord::from_signed(shifted).map_err(|_| HarmonizeError::TargetMidiOutOfRange {
+        position,
+        target_midi: i16::from(target_midi),
+    })
 }
 
 #[cfg(test)]
@@ -91,9 +109,10 @@ mod tests {
         let result = shift_to_top(&c, 69, 0).unwrap();
         eprintln!(
             "identity: input={:?}, target=69, output={:?}",
-            c.pitches, result.pitches
+            c.pitches(),
+            result.pitches()
         );
-        assert_eq!(result.pitches, c.pitches);
+        assert_eq!(result.pitches(), c.pitches());
     }
 
     #[test]
@@ -102,9 +121,10 @@ mod tests {
         let result = shift_to_top(&c, 81, 0).unwrap();
         eprintln!(
             "octave_up: input={:?}, target=81, output={:?}",
-            c.pitches, result.pitches
+            c.pitches(),
+            result.pitches()
         );
-        assert_eq!(result.pitches, [60, 67, 74, 81]);
+        assert_eq!(result.pitches(), [60, 67, 74, 81]);
     }
 
     #[test]
@@ -113,9 +133,10 @@ mod tests {
         let result = shift_to_top(&c, 57, 0).unwrap();
         eprintln!(
             "octave_down: input={:?}, target=57, output={:?}",
-            c.pitches, result.pitches
+            c.pitches(),
+            result.pitches()
         );
-        assert_eq!(result.pitches, [36, 43, 50, 57]);
+        assert_eq!(result.pitches(), [36, 43, 50, 57]);
     }
 
     #[test]
@@ -126,7 +147,8 @@ mod tests {
         let result = shift_to_top(&c, 9, 3);
         eprintln!(
             "underflow: input={:?}, target=9, result={:?}",
-            c.pitches, result
+            c.pitches(),
+            result
         );
         assert!(matches!(
             result,
@@ -138,16 +160,22 @@ mod tests {
     }
 
     #[test]
-    fn test_overflow_unreachable_for_u8_target() {
-        // For any ascending VoicedChord and any target_midi: u8 (≤ 127),
-        // top_after = target_midi ≤ 127, and bottom_after < top_after
-        // (because pitches are strictly ascending). So bottom_after ≤ 127.
-        // Overflow is structurally impossible — verified here at the upper
-        // boundary. Underflow handling is verified by `test_shift_underflow`.
+    fn test_midi_target_117_is_valid_upper_register() {
+        // MIDI 117 is a valid upper-register target for this chord.
         let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
-        // c.pitches[3] = 69, PC 9. Highest PC-9 MIDI ≤ 127 is 117.
-        // delta = +48; bottom = 96, top = 117. Both in [0, 127].
         assert!(shift_to_top(&c, 117, 0).is_ok());
+    }
+
+    #[test]
+    fn test_shift_target_above_midi_range_is_rejected() {
+        let c = VoicedChord::new([48, 55, 62, 68]).unwrap();
+        assert!(matches!(
+            shift_to_top(&c, 128, 3),
+            Err(HarmonizeError::TargetMidiOutOfRange {
+                position: 3,
+                target_midi: 128
+            })
+        ));
     }
 
     #[test]
@@ -156,12 +184,13 @@ mod tests {
         let result = shift_to_top(&c, 69, 0).unwrap();
         eprintln!(
             "ascending: input={:?}, target=69, output={:?}",
-            c.pitches, result.pitches
+            c.pitches(),
+            result.pitches()
         );
-        assert!(result.pitches[0] < result.pitches[1]);
-        assert!(result.pitches[1] < result.pitches[2]);
-        assert!(result.pitches[2] < result.pitches[3]);
-        assert_eq!(result.pitches[3], 69);
+        assert!(result.pitches()[0] < result.pitches()[1]);
+        assert!(result.pitches()[1] < result.pitches()[2]);
+        assert!(result.pitches()[2] < result.pitches()[3]);
+        assert_eq!(result.pitches()[3], 69);
     }
 
     #[test]
@@ -170,7 +199,7 @@ mod tests {
         let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &space, 0).unwrap();
         assert_eq!(candidates.len(), 76);
         for c in &candidates {
-            assert_eq!(c.pitches[3], 60);
+            assert_eq!(c.pitches()[3], 60);
         }
     }
 
@@ -180,7 +209,7 @@ mod tests {
         let candidates = candidates_for_top(60, DualityScope::QuartalOnly, &space, 0).unwrap();
         assert_eq!(candidates.len(), 76);
         for c in &candidates {
-            assert_eq!(c.pitches[3], 60);
+            assert_eq!(c.pitches()[3], 60);
         }
     }
 
@@ -190,7 +219,7 @@ mod tests {
         let space = BaseSpace::new();
         let candidates = candidates_for_top(60, DualityScope::Both, &space, 0).unwrap();
         assert_eq!(candidates.len(), 152);
-        let unique: BTreeSet<_> = candidates.iter().map(|c| c.pitches).collect();
+        let unique: BTreeSet<_> = candidates.iter().map(|c| c.pitches()).collect();
         assert_eq!(unique.len(), 152);
     }
 
@@ -202,10 +231,10 @@ mod tests {
         let cgda = candidates
             .iter()
             .find(|c| {
-                let pcs: BTreeSet<u8> = c.pitches.iter().map(|&p| p % 12).collect();
+                let pcs: BTreeSet<u8> = c.pitches().iter().map(|&p| p % 12).collect();
                 pcs == [0, 2, 7, 9].iter().copied().collect()
             })
             .expect("CGDA must be in quintal candidates for top=60");
-        assert_eq!(cgda.pitches[3], 60);
+        assert_eq!(cgda.pitches()[3], 60);
     }
 }

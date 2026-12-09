@@ -41,7 +41,7 @@ fn check(label: &str, ok: bool) {
 /// `verification.rs` but exposed locally so we can reason about it.
 fn pc_to_voicing(chord: &PcChord, base_octave: u8) -> Option<VoicedChord> {
     let is = chord.interval_structure()?;
-    for &start_pc in &chord.pcs {
+    for &start_pc in &chord.pcs() {
         let base = base_octave * 12 + start_pc;
         let pitches = [
             base,
@@ -195,7 +195,8 @@ fn main() {
     for o in Orbit::all() {
         let rep_pc = orbit_chords[o][0];
         let voicing = pc_to_voicing(&rep_pc, 4).expect("orbit reps voice cleanly at C4");
-        let cycle = inversion_cycle(&voicing);
+        let cycle = inversion_cycle(&voicing)
+            .expect("fixed reference block 4 is within the proven full-cycle MIDI bounds");
         let count = cycle
             .iter()
             .filter(|v| v.interval_structure().is_legal())
@@ -490,9 +491,9 @@ fn main() {
             'outer: for octave in 3..=5u8 {
                 if let Some(dst_v) = pc_to_voicing(&dst, octave) {
                     let diff = src_v
-                        .pitches
+                        .pitches()
                         .iter()
-                        .zip(dst_v.pitches.iter())
+                        .zip(dst_v.pitches().iter())
                         .filter(|(a, b)| a != b)
                         .count();
                     if diff == 1 {
@@ -515,7 +516,7 @@ fn main() {
                         if !rot.is_legal() {
                             continue;
                         }
-                        for &start_pc in &dst.pcs {
+                        for &start_pc in &dst.pcs() {
                             let base = octave * 12 + start_pc;
                             let pitches = [
                                 base,
@@ -527,9 +528,9 @@ fn main() {
                                 if let Ok(pc) = vc.to_pc_chord() {
                                     if pc == dst {
                                         let diff = src_v
-                                            .pitches
+                                            .pitches()
                                             .iter()
-                                            .zip(vc.pitches.iter())
+                                            .zip(vc.pitches().iter())
                                             .filter(|(a, b)| a != b)
                                             .count();
                                         if diff == 1 {
@@ -547,8 +548,8 @@ fn main() {
             if !found_single_voice {
                 requires_rotation += 1;
                 if sample_witnesses.len() < 5 {
-                    let src_pcs = src.pcs;
-                    let dst_pcs = dst.pcs;
+                    let src_pcs = src.pcs();
+                    let dst_pcs = dst.pcs();
                     sample_witnesses.push((src, dst, src_pcs, dst_pcs));
                 }
             }

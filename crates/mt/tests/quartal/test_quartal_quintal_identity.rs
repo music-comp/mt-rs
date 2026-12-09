@@ -47,13 +47,18 @@ fn test_all_orbits_same_chords() {
 fn test_fiber_cycles_match_under_uniform_octave_shift() {
     let vc = VoicedChord::new([57, 62, 67, 72]).unwrap();
     let qvc = QuartalVoicedChord::from_voiced(vc);
-    let up = inversion_cycle(&vc).map(|chord| chord.pitches());
-    let down = quartal_inversion_cycle(&qvc).map(|chord| chord.pitches());
+    let up = inversion_cycle(&vc).unwrap().map(|chord| chord.pitches());
+    let down = quartal_inversion_cycle(&qvc)
+        .unwrap()
+        .map(|chord| chord.pitches());
     assert_eq!(down[0], up[0]);
     for k in 1..4 {
         assert_eq!(down[k], up[4 - k].map(|pitch| pitch - 12));
     }
-    assert_eq!(quartal::t_quartal(&qvc).pitches(), [55, 60, 62, 69]);
+    assert_eq!(
+        quartal::t_quartal(&qvc).unwrap().pitches(),
+        [55, 60, 62, 69]
+    );
 }
 
 /// The selected quintal-rooted and derived quartal-rooted cycles are disjoint
@@ -65,10 +70,12 @@ fn selected_root_cycles_are_distinct_finite_representatives() {
     let q5_root = quintal::quintal_root(&set, 4).unwrap();
     let q4_root = quartal::quartal_root(&set, 4).unwrap();
     let q5: std::collections::BTreeSet<_> = inversion_cycle(&q5_root)
+        .unwrap()
         .map(|chord| chord.pitches())
         .into_iter()
         .collect();
     let q4: std::collections::BTreeSet<_> = quartal_inversion_cycle(&q4_root)
+        .unwrap()
         .map(|chord| chord.pitches())
         .into_iter()
         .collect();
@@ -92,12 +99,14 @@ fn test_fibers_same_chords() {
         let qvc = QuartalVoicedChord::from_voiced(vc);
 
         let q5_pcs: std::collections::BTreeSet<_> = inversion_cycle(&vc)
+            .unwrap()
             .iter()
             .map(|c| c.to_pc_chord().unwrap())
             .collect();
         let q4_pcs: std::collections::BTreeSet<_> = quartal_inversion_cycle(&qvc)
+            .unwrap()
             .iter()
-            .map(|c| c.0.to_pc_chord().unwrap())
+            .map(|c| c.to_pc_chord().unwrap())
             .collect();
 
         assert_eq!(q5_pcs, q4_pcs, "Fiber mismatch for {:?}", pitches);
@@ -142,7 +151,7 @@ fn test_quartal_root_vs_quintal_root() {
 
     // The chord contains both the quartal root (C=0) and the quintal
     // "root" (Eb=3), which are different pitch classes.
-    assert!(quartal_c.pcs.contains(&0)); // quartal root C
-    assert!(quartal_c.pcs.contains(&3)); // quintal root Eb
+    assert!(quartal_c.pcs().contains(&0)); // quartal root C
+    assert!(quartal_c.pcs().contains(&3)); // quintal root Eb
     assert_ne!(0u8, 3u8); // they are different notes
 }

@@ -9,7 +9,7 @@ use theory::quartal::{
 fn test_pure_quartal_stack_c() {
     // C with P4+P4+P4 = C-F-Bb-Eb = {0,5,10,3} = sorted [0,3,5,10]
     let chord = pure_quartal_stack(0);
-    assert_eq!(chord.pcs, [0, 3, 5, 10]);
+    assert_eq!(chord.pcs(), [0, 3, 5, 10]);
 }
 
 #[test]
@@ -17,13 +17,13 @@ fn test_pure_quartal_stack_a() {
     // A with P4+P4+P4 = A-D-G-C = {9,2,7,0} = sorted [0,2,7,9]
     // Same as quintal C-G-D-A!
     let chord = pure_quartal_stack(9);
-    assert_eq!(chord.pcs, [0, 2, 7, 9]);
+    assert_eq!(chord.pcs(), [0, 2, 7, 9]);
 }
 
 #[test]
 fn test_from_stacked_fourths_valid() {
     let chord = from_stacked_fourths(9, &[5, 5, 5]).unwrap();
-    assert_eq!(chord.pcs, [0, 2, 7, 9]);
+    assert_eq!(chord.pcs(), [0, 2, 7, 9]);
 }
 
 #[test]

@@ -35,10 +35,10 @@ const PERMUTATIONS_4: [[usize; 4]; 24] = [
 /// Extract voice-order pitch classes from a VoicedChord (octave-invariant).
 fn voice_order_pcs(vc: &VoicedChord) -> [u8; 4] {
     [
-        vc.pitches[0] % 12,
-        vc.pitches[1] % 12,
-        vc.pitches[2] % 12,
-        vc.pitches[3] % 12,
+        vc.pitches()[0] % 12,
+        vc.pitches()[1] % 12,
+        vc.pitches()[2] % 12,
+        vc.pitches()[3] % 12,
     ]
 }
 
@@ -46,6 +46,7 @@ fn voice_order_pcs(vc: &VoicedChord) -> [u8; 4] {
 /// across all 4 members of the T1 cycle.
 fn orbit_fingerprint(voiced: &VoicedChord) -> BTreeSet<[u8; 4]> {
     inversion_cycle(voiced)
+        .expect("test reference voicing has a safe full cycle")
         .iter()
         .map(voice_order_pcs)
         .collect()
@@ -79,7 +80,7 @@ fn test_exactly_two_orbits_per_pc_chord() {
     let mut failures: Vec<String> = Vec::new();
 
     for pc_chord in space.chords() {
-        let pcs = pc_chord.pcs;
+        let pcs = pc_chord.pcs();
 
         let mut quintal_voiced: Vec<VoicedChord> = Vec::new();
         let mut quartal_voiced: Vec<VoicedChord> = Vec::new();
