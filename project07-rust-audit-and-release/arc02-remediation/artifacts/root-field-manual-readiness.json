@@ -388,5 +388,18 @@
     "sha256": "dfa6bb695b9b877ad55b13e04d6a0eabd142ee13aa01dc9e8a8d646c59954b6d",
     "meaning": "BaseSpace custom Deserialize denies unknown fields, rebuilds Self::new(), and compares BOTH complete indexed chords and adjacency vectors exactly. It certifies the canonical indexed228-vertex graph, not just bounds-safe arbitrary graph data. PcChord remains a distinct carrier: validates any four distinct0..11PCs (495 sets); legal selected stack/is_legal and canonical graph membership are additional properties. Teach these separate validation scopes precisely.",
     "source_read_extent": "Entire actual file loaded by bounded1-255 read, including full Deserialize/new/accessor/BFS/default bodies; no Rust execution."
+  },
+  "core_interval_domain_readback": {
+    "utc": "2026-12-09T14:43:21.481403+00:00",
+    "state": "Read-only current protected source-body observation while B implements; provisional teaching facts, revalidate final14 accepted source. No new finding/API/algorithm change.",
+    "sources": [
+      "crates/mt/src/interval/mod.rs::Interval::between",
+      "crates/mt/src/chord/mod.rs::Chord::intervals",
+      "crates/mt/src/chord/mod.rs::Chord::spelled_targets",
+      "crates/mt/src/note/mod.rs::Note::absolute_semitones"
+    ],
+    "meaning": "Interval::between takes two Pitch references, not Notes: ascending letter distance modulo7 and semitone distance modulo12. It has no register; do not use it as an absolute Note distance. Physical interval generation operates on the raw semitone_count, with zero preserving exact Note; raw metadata is not a dependent validation certificate. Chord::intervals() exposes the canonical root-position adjacent-step recipe for its kind; inversion changes ordered PC/physical production, not that recipe. Actual inversion physical gaps therefore need not equal this getter. Teach Note signed sound, root-kind recipe, ordered PC traversal and physical gaps as separate views.",
+    "worked_symbolic_example": "C-major triad canonical recipe[4,3]; inversion1 orderedPC[4,7,0] and bass-written-octave4 notes E4/G4/C5 have sounds64/67/72 and physical gaps3/5. This is independently derived from literal natural offsets/12-octave arithmetic, not a new Rust execution or claim all wider intervals are class quantities.",
+    "read_extent": "Actual complete between() body259-326 and its method docs248-262 read; actual full Chord production/getter bodies were read in current core assessment. Formula/source distinctions are the teaching contract; existing parser/assignment/rule owners unchanged."
   }
 }
