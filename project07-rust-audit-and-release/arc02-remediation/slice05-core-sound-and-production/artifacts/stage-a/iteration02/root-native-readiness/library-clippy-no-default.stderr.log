@@ -1,0 +1,21 @@
+    Checking thiserror v2.0.21
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+error: casting to the same type is unnecessary (`u8` -> `u8`)
+   --> crates/mt/src/note/pitch.rs:216:23
+    |
+216 |         Self::from_u8(new_pitch as u8)
+    |                       ^^^^^^^^^^^^^^^ help: try: `new_pitch`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#unnecessary_cast
+    = note: `-D clippy::unnecessary-cast` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::unnecessary_cast)]`
+
+error: casting to the same type is unnecessary (`u8` -> `u8`)
+   --> crates/mt/src/note/pitch.rs:240:42
+    |
+240 |         Self::from_u8_with_scale_context(new_pitch as u8, mode, direction)
+    |                                          ^^^^^^^^^^^^^^^ help: try: `new_pitch`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#unnecessary_cast
+
+error: could not compile `music-comp-mt` (lib) due to 2 previous errors

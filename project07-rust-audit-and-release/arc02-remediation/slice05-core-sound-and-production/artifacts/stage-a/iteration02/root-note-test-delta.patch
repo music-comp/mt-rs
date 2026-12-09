@@ -1,0 +1,101 @@
+--- old832/crates/mt/src/note/mod.rs
++++ current6f22/crates/mt/src/note/mod.rs
+@@ -225,7 +225,6 @@
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    #[cfg(feature = "midi")]
+     use crate::note::PitchSymbol::*;
+ 
+     #[test]
+@@ -348,6 +347,47 @@
+                 absolute_semitones: i32::MAX
+             })
+         );
++        let c_minus_five = Pitch::new(NoteLetter::C, -5);
++        assert_eq!(
++            note_from_spelling_and_absolute(c_minus_five, i32::MAX),
++            Err(NoteError::UnrepresentableNote {
++                pitch: c_minus_five,
++                absolute_semitones: i32::MAX,
++            })
++        );
++        let c_plus_four = Pitch::new(NoteLetter::C, 4);
++        assert_eq!(
++            note_from_spelling_and_absolute(c_plus_four, i32::MIN),
++            Err(NoteError::UnrepresentableNote {
++                pitch: c_plus_four,
++                absolute_semitones: i32::MIN,
++            })
++        );
++        let c_minus_128 = Pitch::new(NoteLetter::C, i8::MIN);
++        assert_eq!(
++            note_from_spelling_and_absolute(c_minus_128, -116),
++            Ok(Note::new(c_minus_128, 0))
++        );
++        let b_plus_127 = Pitch::new(NoteLetter::B, i8::MAX);
++        assert_eq!(
++            note_from_spelling_and_absolute(b_plus_127, 3210),
++            Ok(Note::new(b_plus_127, 255))
++        );
++        let c = Pitch::new(NoteLetter::C, 0);
++        assert_eq!(
++            note_from_spelling_and_absolute(c, 0),
++            Err(NoteError::UnrepresentableNote {
++                pitch: c,
++                absolute_semitones: 0,
++            })
++        );
++        assert_eq!(
++            note_from_spelling_and_absolute(c, 3073),
++            Err(NoteError::UnrepresentableNote {
++                pitch: c,
++                absolute_semitones: 3073,
++            })
++        );
+         assert_eq!(Pitch::new(NoteLetter::C, i8::MIN).as_u8(), 4);
+         assert_eq!(Pitch::new(NoteLetter::B, i8::MAX).as_u8(), 6);
+     }
+@@ -432,6 +472,17 @@
+         }
+     }
+ 
++    struct IoProducingFailure;
++    impl Notes for IoProducingFailure {
++        type Error = io::Error;
++        fn notes(&self) -> Result<Vec<Note>, Self::Error> {
++            Err(io::Error::new(
++                io::ErrorKind::PermissionDenied,
++                "note production io failure",
++            ))
++        }
++    }
++
+     #[derive(Default)]
+     struct CountingWriter {
+         writes: usize,
+@@ -460,6 +511,24 @@
+ 
+     #[test]
+     fn core_sound_contract_writer_production_before_io_and_truthful_sources() {
++        let mut writer = CountingWriter::default();
++        let error = write_notes_to(&IoProducingFailure, &mut writer).unwrap_err();
++        let contained_error = match &error {
++            NotesOutputError::Production(error) => error,
++            NotesOutputError::Io(_) => panic!("note production error was classified as I/O"),
++        };
++        assert_eq!(contained_error.kind(), io::ErrorKind::PermissionDenied);
++        assert_eq!(contained_error.to_string(), "note production io failure");
++        assert_eq!(writer.writes, 0);
++        assert!(writer.bytes.is_empty());
++        let source = std::error::Error::source(&error)
++            .unwrap()
++            .downcast_ref::<io::Error>()
++            .unwrap();
++        assert_eq!(source.kind(), io::ErrorKind::PermissionDenied);
++        assert_eq!(source.to_string(), "note production io failure");
++        assert!(std::ptr::eq(contained_error, source));
++
+         let mut writer = CountingWriter::default();
+         let error = write_notes_to(&FailingNotes, &mut writer).unwrap_err();
+         assert!(matches!(

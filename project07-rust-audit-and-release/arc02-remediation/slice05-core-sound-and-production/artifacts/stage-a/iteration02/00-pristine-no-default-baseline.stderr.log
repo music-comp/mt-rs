@@ -1,0 +1,120 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:330:57
+    |
+330 |             note_from_spelling_and_absolute(Pitch::from(C), 12).unwrap(),
+    |                                                         ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:331:35
+    |
+331 |             Note::new(Pitch::from(C), 0)
+    |                                   ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:334:57
+    |
+334 |             note_from_spelling_and_absolute(Pitch::from(C), 3072).unwrap(),
+    |                                                         ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:335:35
+    |
+335 |             Note::new(Pitch::from(C), 255)
+    |                                   ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:338:57
+    |
+338 |             note_from_spelling_and_absolute(Pitch::from(C), i32::MIN),
+    |                                                         ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:340:36
+    |
+340 |                 pitch: Pitch::from(C),
+    |                                    ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:345:57
+    |
+345 |             note_from_spelling_and_absolute(Pitch::from(C), i32::MAX),
+    |                                                         ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:347:36
+    |
+347 |                 pitch: Pitch::from(C),
+    |                                    ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+error[E0425]: cannot find value `C` in this scope
+   --> crates/mt/src/note/mod.rs:431:43
+    |
+431 |             Ok(vec![Note::new(Pitch::from(C), 4)])
+    |                                           ^ not found in this scope
+    |
+help: consider importing one of these unit variants
+    |
+227 +     use crate::note::NoteLetter::C;
+    |
+227 +     use crate::note::PitchSymbol::C;
+    |
+
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `music-comp-mt` (lib test) due to 9 previous errors

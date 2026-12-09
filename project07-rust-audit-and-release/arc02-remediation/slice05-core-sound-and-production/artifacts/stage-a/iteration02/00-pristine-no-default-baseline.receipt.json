@@ -1,0 +1,67 @@
+{
+  "iteration": "cc-prompt-iteration02.md",
+  "phase": "untouched source baseline; before edits",
+  "argv": [
+    "cargo",
+    "test",
+    "-p",
+    "music-comp-mt",
+    "--lib",
+    "--no-default-features",
+    "--locked"
+  ],
+  "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+  "start_utc": "2026-12-09T13:48:40.797185+00:00",
+  "end_utc": "2026-12-09T13:48:41.704455+00:00",
+  "process_exit": 101,
+  "pre_edit_note_mod_sha256": "8dddba37c5ce9c8c5cd4bd0516bf52cd7eb8383bc954be77e14715efceab91e7",
+  "tests_executed": false,
+  "expected_diagnostic_markers": [
+    "error[E0425]: cannot find value `C` in this scope",
+    "error[E0425]: cannot find value `C` in this scope",
+    "error[E0425]: cannot find value `C` in this scope",
+    "error[E0425]: cannot find value `C` in this scope",
+    "error[E0425]: cannot find value `C` in this scope",
+    "error[E0425]: cannot find value `C` in this scope",
+    "error[E0425]: cannot find value `C` in this scope",
+    "error[E0425]: cannot find value `C` in this scope",
+    "error[E0425]: cannot find value `C` in this scope",
+    "error: could not compile `music-comp-mt` (lib test) due to 9 previous errors"
+  ],
+  "stdout_log": {
+    "path": "00-pristine-no-default-baseline.stdout.log",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr_log": {
+    "path": "00-pristine-no-default-baseline.stderr.log",
+    "bytes": 3826,
+    "sha256": "60f97ae2ea4c5c2846df8df6dfaeedc2ddcb8fdaebcbfe00aedc80c6fb2645fc"
+  },
+  "population": {
+    "kind": "expected compile rejection; test harness did not execute",
+    "selected_tests": 0,
+    "completed_tests": 0,
+    "passed": 0,
+    "failed_tests": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered": 0,
+    "compiler_error_count": 9,
+    "diagnostic": "E0425 cannot find value `C` in this scope",
+    "diagnostic_source_locations": [
+      330,
+      331,
+      334,
+      335,
+      338,
+      340,
+      345,
+      347,
+      431
+    ],
+    "test_result_lines": [],
+    "observed_test_names": []
+  }
+}

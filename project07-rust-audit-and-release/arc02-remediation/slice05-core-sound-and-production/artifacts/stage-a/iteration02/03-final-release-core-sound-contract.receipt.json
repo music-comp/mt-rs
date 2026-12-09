@@ -1,0 +1,59 @@
+{
+  "iteration": "cc-prompt-iteration02.md",
+  "phase": "fresh final all-feature release core_sound_contract library selector",
+  "argv": [
+    "cargo",
+    "test",
+    "-p",
+    "music-comp-mt",
+    "--lib",
+    "--all-features",
+    "--locked",
+    "--release",
+    "core_sound_contract",
+    "--",
+    "--nocapture"
+  ],
+  "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+  "start_utc": "2026-12-09T13:51:08.400414+00:00",
+  "end_utc": "2026-12-09T13:51:10.247886+00:00",
+  "process_exit": 0,
+  "population": {
+    "test_result_lines": [
+      "test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 77 filtered out; finished in 0.00s"
+    ],
+    "selected_tests": 12,
+    "completed_tests": 12,
+    "passed": 12,
+    "failed": 0,
+    "ignored": 0,
+    "measured": 0,
+    "filtered": 77,
+    "observed_test_name_count": 12,
+    "observed_test_names": [
+      "test counterpoint::tests::core_sound_contract_wide_absolute_difference_is_reduced_before_narrowing ... ok",
+      "test interval::tests::core_sound_contract_interval_physical_sound_zero_and_bounds ... ok",
+      "test interval::tests::core_sound_contract_raw_interval_simple_and_inversion_extremes ... ok",
+      "test chord::tests::core_sound_contract_chord_spelling_inversion_and_pc_order ... ok",
+      "test note::tests::core_sound_contract_absolute_domain_and_spelling_solver_extremes ... ok",
+      "test note::tests::core_sound_contract_extreme_text_coordinates_and_accidentals ... ok",
+      "test chord::tests::core_sound_contract_chord_dependent_wire_validation ... ok",
+      "test note::tests::core_sound_contract_writer_production_before_io_and_truthful_sources ... ok",
+      "test set_class::tests::core_sound_contract_pitch_class_raw_arithmetic_and_wire_boundaries ... ok",
+      "test scale::tests::core_sound_contract_scale_matrix_views_and_atomic_pattern ... ok",
+      "test scale::tests::core_sound_contract_scale_dependent_wire_validation ... ok",
+      "test set_class::tests::core_sound_contract_pitch_class_set_wire_validation ... ok"
+    ]
+  },
+  "stdout_log": {
+    "path": "03-final-release-core-sound-contract.stdout.log",
+    "bytes": 1176,
+    "sha256": "e32912f06e7770a170a32be35d5b9f8634115f0d8963431d2d5238112fd51af2"
+  },
+  "stderr_log": {
+    "path": "03-final-release-core-sound-contract.stderr.log",
+    "bytes": 257,
+    "sha256": "5639c18a845c9eee26957eda6bfda39a98984743a69d04ec44061eee3ac837f7"
+  }
+}
