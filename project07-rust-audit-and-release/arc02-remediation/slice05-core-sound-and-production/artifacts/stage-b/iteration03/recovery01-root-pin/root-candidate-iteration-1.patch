@@ -1,0 +1,3774 @@
+diff --git a/crates/mt-cli/src/cli.rs b/crates/mt-cli/src/cli.rs
+index ac39fed..b7f3837 100644
+--- a/crates/mt-cli/src/cli.rs
++++ b/crates/mt-cli/src/cli.rs
+@@ -212,7 +212,9 @@ fn run_scale(
+     };
+ 
+     match Scale::from_regex_in_direction(&scale_args, direction) {
+-        Ok(scale) => Ok(scale.format_notes()),
++        Ok(scale) => scale
++            .format_notes()
++            .map_err(|e| CliError::Scale(e.to_string())),
+         Err(e) => Err(CliError::Scale(format!("{}", e))),
+     }
+ }
+@@ -234,7 +236,9 @@ fn run_chord(action: Option<ChordAction>, args: Vec<String>) -> Result<String, C
+ 
+     let chord_args = args.join(" ");
+     match Chord::from_regex(&chord_args) {
+-        Ok(chord) => Ok(chord.format_notes()),
++        Ok(chord) => chord
++            .format_notes()
++            .map_err(|e| CliError::Chord(e.to_string())),
+         Err(e) => Err(CliError::Chord(format!("{}", e))),
+     }
+ }
+diff --git a/crates/mt/src/analysis/roman.rs b/crates/mt/src/analysis/roman.rs
+index fd5b908..7e26075 100644
+--- a/crates/mt/src/analysis/roman.rs
++++ b/crates/mt/src/analysis/roman.rs
+@@ -28,18 +28,18 @@ pub fn roman_numeral(key_tonic: Pitch, key_mode: Mode, chord: &Chord) -> Option<
+     // Find which scale degree the chord root matches
+     let degree_match = diatonic
+         .iter()
+-        .find(|dc| dc.root.as_u8() == chord.root.as_u8())?;
++        .find(|dc| dc.root.as_u8() == chord.root().as_u8())?;
+ 
+     let degree = degree_match.degree;
+     let idx = (degree - 1) as usize;
+ 
+-    let base = match chord.quality {
++    let base = match chord.quality() {
+         Quality::Major | Quality::Dominant | Quality::Augmented => ROMAN_UPPER[idx],
+         Quality::Minor | Quality::Diminished | Quality::HalfDiminished => ROMAN_LOWER[idx],
+         Quality::Suspended2 | Quality::Suspended4 => ROMAN_UPPER[idx],
+     };
+ 
+-    let suffix = match (&chord.quality, &chord.number) {
++    let suffix = match (&chord.quality(), &chord.number()) {
+         (Quality::Diminished, Number::Triad) => "°",
+         (Quality::Diminished, Number::Seventh) => "°7",
+         (Quality::HalfDiminished, Number::Seventh) => "ø7",
+@@ -58,7 +58,7 @@ pub fn roman_numeral(key_tonic: Pitch, key_mode: Mode, chord: &Chord) -> Option<
+     Some(RomanNumeral {
+         degree,
+         label,
+-        quality: chord.quality,
+-        number: chord.number,
++        quality: chord.quality(),
++        number: chord.number(),
+     })
+ }
+diff --git a/crates/mt/src/analysis/secondary.rs b/crates/mt/src/analysis/secondary.rs
+index 234c403..5aa0aff 100644
+--- a/crates/mt/src/analysis/secondary.rs
++++ b/crates/mt/src/analysis/secondary.rs
+@@ -28,19 +28,19 @@ pub fn secondary_dominant(
+     key_mode: Mode,
+     chord: &Chord,
+ ) -> Option<SecondaryDominant> {
+-    if !matches!(chord.quality, Quality::Major | Quality::Dominant) {
++    if !matches!(chord.quality(), Quality::Major | Quality::Dominant) {
+         return None;
+     }
+ 
+     let diatonic = diatonic_triads(key_tonic, key_mode);
+-    let chord_root_pc = chord.root.as_u8();
++    let chord_root_pc = chord.root().as_u8();
+ 
+     for dc in &diatonic {
+         let target_pc = dc.root.as_u8();
+         let dominant_of_target = (target_pc + 7) % 12;
+ 
+         if chord_root_pc == dominant_of_target && dc.degree != 1 {
+-            let seventh_suffix = match chord.number {
++            let seventh_suffix = match chord.number() {
+                 Number::Seventh => "7",
+                 Number::Ninth => "9",
+                 _ => "",
+diff --git a/crates/mt/src/chord/errors.rs b/crates/mt/src/chord/errors.rs
+index a778424..27c6559 100644
+--- a/crates/mt/src/chord/errors.rs
++++ b/crates/mt/src/chord/errors.rs
+@@ -5,9 +5,14 @@ use std::fmt;
+ /// An error while parsing a chord.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub enum ChordError {
++    /// A chord expression did not match the accepted grammar.
+     InvalidRegex,
++    /// A named note in the chord was invalid.
+     InvalidNote(String),
++    /// The supplied interval pattern has no named chord kind.
+     UnknownIntervalPattern(Vec<u8>),
++    /// Chord-note production failed.
++    Note(NoteError),
+ }
+ 
+ impl fmt::Display for ChordError {
+@@ -18,15 +23,23 @@ impl fmt::Display for ChordError {
+             ChordError::UnknownIntervalPattern(intervals) => {
+                 write!(f, "unknown chord interval pattern: {:?}", intervals)
+             }
++            ChordError::Note(error) => write!(f, "{}", error),
+         }
+     }
+ }
+ 
+-impl error::Error for ChordError {}
++impl error::Error for ChordError {
++    fn source(&self) -> Option<&(dyn error::Error + 'static)> {
++        match self {
++            Self::Note(error) => Some(error),
++            _ => None,
++        }
++    }
++}
+ 
+ impl From<NoteError> for ChordError {
+-    fn from(_: NoteError) -> Self {
+-        ChordError::InvalidRegex
++    fn from(error: NoteError) -> Self {
++        ChordError::Note(error)
+     }
+ }
+ 
+diff --git a/crates/mt/src/chord/mod.rs b/crates/mt/src/chord/mod.rs
+index 4eaa617..7851ff4 100644
+--- a/crates/mt/src/chord/mod.rs
++++ b/crates/mt/src/chord/mod.rs
+@@ -14,23 +14,129 @@ use Number::Triad;
+ 
+ /// A chord.
+ #[derive(Debug, Clone, PartialEq)]
+-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct Chord {
+-    /// The root note of the chord.
+-    pub root: Pitch,
+-    /// The octave of the root note of the chord.
+-    pub octave: u8,
+-    /// The intervals within the chord.
+-    pub intervals: Vec<Interval>,
+-    /// The quality of the chord: major, minor, diminished, etc.
+-    pub quality: Quality,
+-    /// The superscript number of the chord: 3, 7, maj7, etc.
+-    pub number: Number,
+-    /// The inversion of the chord: 0=root position, 1=first inversion, etc.
+-    pub inversion: u8,
++    root: Pitch,
++    octave: u8,
++    intervals: Vec<Interval>,
++    quality: Quality,
++    number: Number,
++    inversion: u8,
+ }
+ 
+ impl Chord {
++    /// Return the root pitch spelling.
++    pub fn root(&self) -> Pitch {
++        self.root
++    }
++    /// Return the written bass/root octave.
++    pub fn octave(&self) -> u8 {
++        self.octave
++    }
++    /// Return the chord quality.
++    pub fn quality(&self) -> Quality {
++        self.quality
++    }
++    /// Return the chord number.
++    pub fn number(&self) -> Number {
++        self.number
++    }
++    /// Return the inversion index.
++    pub fn inversion(&self) -> u8 {
++        self.inversion
++    }
++    /// Return the ordered compound interval recipe.
++    pub fn intervals(&self) -> &[Interval] {
++        &self.intervals
++    }
++
++    /// Replace the root spelling.
++    pub fn set_root(&mut self, root: Pitch) {
++        self.root = root;
++    }
++    /// Replace the written bass/root octave.
++    pub fn set_octave(&mut self, octave: u8) {
++        self.octave = octave;
++    }
++    /// Replace chord kind and rebuild its canonical intervals.
++    pub fn set_kind(&mut self, quality: Quality, number: Number) {
++        self.quality = quality;
++        self.number = number;
++        self.intervals = Self::chord_intervals(quality, number);
++        self.inversion %= (self.intervals.len() + 1) as u8;
++    }
++    /// Replace inversion, reducing it modulo the available chord tones.
++    pub fn set_inversion(&mut self, inversion: u8) {
++        self.inversion = inversion % (self.intervals.len() + 1) as u8;
++    }
++
++    /// Return pitch classes in chord-tone order, retaining extension duplicates.
++    pub fn pitch_classes_in_chord_order(&self) -> Vec<u8> {
++        let mut tones = self.spelled_tones();
++        tones.rotate_left(self.inversion as usize);
++        tones.into_iter().map(|pitch| pitch.as_u8()).collect()
++    }
++
++    pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
++        let mut tones = Vec::with_capacity(self.intervals.len() + 1);
++        tones.push(self.root);
++        let letter_offsets: &[u8] = match self.quality {
++            Quality::Suspended2 => &[0, 1, 4, 6, 1, 3, 5],
++            Quality::Suspended4 => &[0, 3, 4, 6, 1, 3, 5],
++            _ => &[0, 2, 4, 6, 1, 3, 5],
++        };
++        let mut cumulative = 0u16;
++        for (index, interval) in self.intervals.iter().enumerate() {
++            cumulative += u16::from(interval.semitone_count);
++            let pc = (self.root.as_u8() + (cumulative % 12) as u8) % 12;
++            let offset = letter_offsets
++                .get(index + 1)
++                .copied()
++                .unwrap_or(((index + 1) as u8 * 2) % 7);
++            let letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);
++            let natural = i16::from(Pitch::new(letter, 0).as_u8());
++            let mut diff = i16::from(pc) - natural;
++            if diff > 6 {
++                diff -= 12;
++            }
++            if diff < -6 {
++                diff += 12;
++            }
++            tones.push(if diff.abs() <= 1 {
++                Pitch::new(letter, diff as i8)
++            } else {
++                Pitch::from_u8(pc)
++            });
++        }
++        tones
++    }
++
++    fn spelled_targets(&self) -> Vec<(Pitch, i32)> {
++        let tones = self.spelled_tones();
++        let root_sound = i32::from(Note::new(self.root, self.octave).absolute_semitones());
++        let mut spelled = Vec::with_capacity(tones.len());
++        spelled.push((tones[0], root_sound));
++        let mut cumulative = 0i32;
++        for (index, interval) in self.intervals.iter().enumerate() {
++            cumulative += i32::from(interval.semitone_count);
++            spelled.push((tones[index + 1], root_sound + cumulative));
++        }
++        spelled.rotate_left(self.inversion as usize);
++        let anchor = i32::from(Note::new(spelled[0].0, self.octave).absolute_semitones());
++        let translation = anchor - spelled[0].1;
++        let mut previous = None;
++        for (_, target) in &mut spelled {
++            *target += translation;
++            if let Some(last) = previous {
++                while *target <= last {
++                    *target += 12;
++                }
++            }
++            previous = Some(*target);
++        }
++        spelled
++    }
++
+     /// Create a new chord.
+     pub fn new(root: Pitch, quality: Quality, number: Number) -> Self {
+         Self::with_inversion(root, quality, number, 0)
+@@ -141,8 +247,7 @@ impl Chord {
+                 // Determine inversion: which chord tone is the bass (first input pitch)?
+                 let bass_pc = pcs[0];
+                 let root_chord = Self::new(root, chord.quality, chord.number);
+-                let chord_pcs: Vec<u8> =
+-                    root_chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
++                let chord_pcs = root_chord.pitch_classes_in_chord_order();
+                 let inversion = chord_pcs.iter().position(|&pc| pc == bass_pc).unwrap_or(0);
+ 
+                 let mut chord = chord;
+@@ -212,7 +317,10 @@ impl Chord {
+ 
+     /// Parse a chord using a regex.
+     pub fn from_regex(string: &str) -> Result<Self, ChordError> {
+-        let (pitch, pitch_match) = Pitch::from_regex(string)?;
++        let (pitch, pitch_match) = Pitch::from_regex(string).map_err(|error| match error {
++            NoteError::InvalidPitch => ChordError::InvalidRegex,
++            other => ChordError::Note(other),
++        })?;
+ 
+         let slash_option = string.find('/');
+         let bass_note_result = if let Some(slash) = slash_option {
+@@ -242,10 +350,10 @@ impl Chord {
+             Chord::with_inversion(pitch, quality, number, inversion_num_option.unwrap_or(0));
+ 
+         if let Ok((bass_note, _)) = bass_note_result {
+-            let inversion = chord
+-                .notes()
++            let tones = chord.spelled_tones();
++            let inversion = tones
+                 .iter()
+-                .position(|note| note.pitch == bass_note)
++                .position(|pitch| *pitch == bass_note)
+                 .unwrap_or(0);
+ 
+             if inversion != 0 {
+@@ -263,67 +371,16 @@ impl Chord {
+ }
+ 
+ impl Notes for Chord {
+-    fn notes(&self) -> Vec<Note> {
+-        let root_note = Note {
+-            pitch: self.root,
+-            octave: self.octave,
+-        };
+-        let mut notes = Interval::to_notes(root_note, self.intervals.clone());
+-
+-        // Apply letter-based chord spelling. Each chord tone gets the letter
+-        // name determined by its position in the chord's third-stack.
+-        // Suspended chords have different letter patterns since their 2nd tone
+-        // is a 2nd or 4th, not a 3rd.
+-        //
+-        // Standard (thirds): root, 3rd, 5th, 7th, 9th, 11th, 13th
+-        // Letter offsets:     0,    2,   4,   6,   1,   3,    5
+-        // Sus2:               root, 2nd, 5th, ...
+-        // Sus4:               root, 4th, 5th, ...
+-        let letter_offsets: &[u8] = match self.quality {
+-            Quality::Suspended2 => &[0, 1, 4, 6, 1, 3, 5],
+-            Quality::Suspended4 => &[0, 3, 4, 6, 1, 3, 5],
+-            _ => &[0, 2, 4, 6, 1, 3, 5],
+-        };
+-
+-        // Root (index 0) is preserved as-is.
+-        for (i, note) in notes.iter_mut().enumerate().skip(1) {
+-            let offset = letter_offsets.get(i).copied().unwrap_or((i as u8 * 2) % 7);
+-            let target_letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);
+-            let natural_semitone = Pitch::new(target_letter, 0).as_u8() as i8;
+-            let tone_semitone = note.pitch.as_u8() as i8;
+-            let mut diff = tone_semitone - natural_semitone;
+-            if diff > 6 {
+-                diff -= 12;
+-            }
+-            if diff < -6 {
+-                diff += 12;
+-            }
+-
+-            if diff.abs() <= 1 {
+-                note.pitch = Pitch::new(target_letter, diff);
+-            } else {
+-                // Double accidental — use enharmonic simplification
+-                note.pitch = Pitch::from_u8(note.pitch.as_u8());
+-            }
+-        }
+-
+-        notes.rotate_left(self.inversion as usize);
+-
+-        // Normalize to the correct octave
+-        if notes[0].octave > self.octave {
+-            let diff = notes[0].octave - self.octave;
+-            notes.iter_mut().for_each(|note| note.octave -= diff);
+-        }
+-
+-        // Ensure that octave increments at the right notes
+-        for i in 1..notes.len() {
+-            if notes[i].pitch.as_u8() <= notes[i - 1].pitch.as_u8() {
+-                notes[i].octave = notes[i - 1].octave + 1;
+-            } else if notes[i].octave < notes[i - 1].octave {
+-                notes[i].octave = notes[i - 1].octave;
+-            }
+-        }
+-        notes
++    type Error = ChordError;
++
++    fn notes(&self) -> Result<Vec<Note>, Self::Error> {
++        self.spelled_targets()
++            .into_iter()
++            .map(|(pitch, target)| {
++                crate::note::note_from_spelling_and_absolute(pitch, target)
++                    .map_err(ChordError::Note)
++            })
++            .collect()
+     }
+ }
+ 
+@@ -344,3 +401,147 @@ impl Default for Chord {
+         }
+     }
+ }
++
++#[cfg(feature = "serde")]
++impl<'de> serde::Deserialize<'de> for Chord {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: serde::Deserializer<'de>,
++    {
++        #[derive(serde::Deserialize)]
++        #[serde(deny_unknown_fields)]
++        struct Wire {
++            root: Pitch,
++            octave: u8,
++            intervals: Vec<Interval>,
++            quality: Quality,
++            number: Number,
++            inversion: u8,
++        }
++
++        use serde::de::Error as _;
++        let wire = Wire::deserialize(deserializer)?;
++        let canonical = Chord::chord_intervals(wire.quality, wire.number);
++        if wire.intervals != canonical {
++            return Err(D::Error::custom("chord intervals do not match its kind"));
++        }
++        if usize::from(wire.inversion) > canonical.len() {
++            return Err(D::Error::custom(
++                "chord inversion is outside its tone count",
++            ));
++        }
++        Ok(Self {
++            root: wire.root,
++            octave: wire.octave,
++            intervals: wire.intervals,
++            quality: wire.quality,
++            number: wire.number,
++            inversion: wire.inversion,
++        })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::note::NoteLetter;
++
++    #[test]
++    fn core_sound_contract_chord_spelling_inversion_and_pc_order() {
++        let cb_major = Chord::new(Pitch::new(NoteLetter::C, -1), Quality::Major, Number::Triad);
++        let notes = cb_major.notes().unwrap();
++        assert_eq!(
++            notes
++                .iter()
++                .map(|note| note.pitch.to_string())
++                .collect::<Vec<_>>(),
++            ["Cb", "Eb", "Gb"]
++        );
++        assert_eq!(
++            notes
++                .iter()
++                .map(|note| note.absolute_semitones())
++                .collect::<Vec<_>>(),
++            [59, 63, 66]
++        );
++
++        let mut ab_minor = Chord::with_inversion(
++            Pitch::new(NoteLetter::A, -1),
++            Quality::Minor,
++            Number::Triad,
++            1,
++        );
++        ab_minor.set_octave(0);
++        let notes = ab_minor.notes().unwrap();
++        assert_eq!(
++            notes
++                .iter()
++                .map(|note| note.pitch.to_string())
++                .collect::<Vec<_>>(),
++            ["Cb", "Eb", "Ab"]
++        );
++        assert_eq!(
++            notes
++                .iter()
++                .map(|note| note.absolute_semitones())
++                .collect::<Vec<_>>(),
++            [11, 15, 20]
++        );
++        assert_eq!(ab_minor.pitch_classes_in_chord_order(), [11, 3, 8]);
++
++        let diminished = Chord::new(
++            Pitch::new(NoteLetter::C, 0),
++            Quality::Diminished,
++            Number::Thirteenth,
++        );
++        assert_eq!(
++            diminished.pitch_classes_in_chord_order(),
++            [0, 3, 6, 9, 2, 5, 9]
++        );
++        let mut inversion = diminished.clone();
++        inversion.set_inversion(1);
++        assert_eq!(
++            inversion.pitch_classes_in_chord_order(),
++            [3, 6, 9, 2, 5, 9, 0]
++        );
++
++        let mut changed = Chord::with_inversion(
++            Pitch::new(NoteLetter::G, 0),
++            Quality::Major,
++            Number::Ninth,
++            4,
++        );
++        changed.set_kind(Quality::Major, Number::Triad);
++        assert_eq!(changed.inversion(), 1);
++        assert_eq!(
++            changed
++                .intervals()
++                .iter()
++                .map(|i| i.semitone_count)
++                .collect::<Vec<_>>(),
++            [4, 3]
++        );
++    }
++
++    #[cfg(feature = "serde")]
++    #[test]
++    fn core_sound_contract_chord_dependent_wire_validation() {
++        let value = serde_json::to_value(Chord::default()).unwrap();
++        assert!(serde_json::from_value::<Chord>(value.clone()).is_ok());
++        let mut missing = value.clone();
++        missing.as_object_mut().unwrap().remove("inversion");
++        assert!(serde_json::from_value::<Chord>(missing).is_err());
++        let mut unknown = value.clone();
++        unknown["extra"] = serde_json::json!(true);
++        assert!(serde_json::from_value::<Chord>(unknown).is_err());
++        let mut stale = value.clone();
++        stale["intervals"][0]["quality"] = serde_json::json!("Minor");
++        assert!(serde_json::from_value::<Chord>(stale).is_err());
++        let mut inversion = value.clone();
++        inversion["inversion"] = serde_json::json!(255);
++        assert!(serde_json::from_value::<Chord>(inversion).is_err());
++        let mut equivalent = value;
++        equivalent["quality"] = serde_json::json!("Dominant");
++        assert!(serde_json::from_value::<Chord>(equivalent).is_ok());
++    }
++}
+diff --git a/crates/mt/src/counterpoint/mod.rs b/crates/mt/src/counterpoint/mod.rs
+index 969d57c..602b5be 100644
+--- a/crates/mt/src/counterpoint/mod.rs
++++ b/crates/mt/src/counterpoint/mod.rs
+@@ -21,12 +21,11 @@ pub struct CounterpointResult {
+ }
+ 
+ fn absolute_pitch(note: &Note) -> i16 {
+-    note.octave as i16 * 12 + note.pitch.as_u8() as i16
++    note.absolute_semitones()
+ }
+ 
+ fn interval_class(a: &Note, b: &Note) -> u8 {
+-    let diff = (absolute_pitch(b) - absolute_pitch(a)).unsigned_abs() as u8;
+-    diff % 12
++    ((i32::from(absolute_pitch(b)) - i32::from(absolute_pitch(a))).unsigned_abs() % 12) as u8
+ }
+ 
+ /// Consonant intervals in first species: P1(0), m3(3), M3(4), P5(7), m6(8), M6(9).
+@@ -40,6 +39,33 @@ fn is_perfect_consonance(ic: u8) -> bool {
+     matches!(ic, 0 | 5 | 7)
+ }
+ 
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::note::{NoteLetter, Pitch};
++
++    #[test]
++    fn core_sound_contract_wide_absolute_difference_is_reduced_before_narrowing() {
++        let c0 = Note::new(Pitch::new(NoteLetter::C, 0), 0);
++        let c22 = Note::new(Pitch::new(NoteLetter::C, 0), 22);
++        assert_eq!(interval_class(&c0, &c22), 0);
++
++        let cf = [
++            Note::new(Pitch::new(NoteLetter::C, -1), 4),
++            Note::new(Pitch::new(NoteLetter::C, 0), 4),
++        ];
++        let cp = [
++            Note::new(Pitch::new(NoteLetter::B, 0), 3),
++            Note::new(Pitch::new(NoteLetter::G, 0), 4),
++        ];
++        let result = check_first_species(&cf, &cp);
++        assert!(!result
++            .violations
++            .iter()
++            .any(|violation| violation.rule == "voice_crossing"));
++    }
++}
++
+ /// Check two voices against first-species (note-against-note) counterpoint rules.
+ ///
+ /// Rules checked:
+diff --git a/crates/mt/src/figured_bass/mod.rs b/crates/mt/src/figured_bass/mod.rs
+index d2f610c..5d0e27c 100644
+--- a/crates/mt/src/figured_bass/mod.rs
++++ b/crates/mt/src/figured_bass/mod.rs
+@@ -1,4 +1,4 @@
+-use crate::note::{Note, Notes, Pitch};
++use crate::note::{Note, Pitch};
+ use crate::scale::{Direction, Mode, Scale, ScaleType};
+ 
+ /// A single figured bass figure (interval above bass with optional accidental).
+@@ -98,7 +98,7 @@ fn resolve_figures(figs: &[Figure]) -> Vec<(u8, i8)> {
+ fn get_scale_pitch_classes(tonic: Pitch, mode: Mode) -> Vec<u8> {
+     let scale_type = ScaleType::from_mode(mode);
+     if let Ok(scale) = Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending) {
+-        scale.notes().iter().map(|n| n.pitch.as_u8()).collect()
++        scale.pitch_classes_in_traversal_order()
+     } else {
+         (0..12).collect()
+     }
+diff --git a/crates/mt/src/harmony/compatibility.rs b/crates/mt/src/harmony/compatibility.rs
+index 1e3fd3f..a626404 100644
+--- a/crates/mt/src/harmony/compatibility.rs
++++ b/crates/mt/src/harmony/compatibility.rs
+@@ -1,10 +1,14 @@
+ use crate::chord::Chord;
+-use crate::note::{Notes, Pitch};
++use crate::note::Pitch;
+ use crate::scale::{Mode, Scale};
+ 
+ /// Find all scales whose pitch-class set contains all chord tones.
+ /// Results sorted by scale size (smallest first).
+ pub fn compatible_scales(chord: &Chord) -> Vec<(Pitch, Mode)> {
+-    let chord_pitches: Vec<Pitch> = chord.notes().iter().map(|n| n.pitch).collect();
++    let chord_pitches: Vec<Pitch> = chord
++        .pitch_classes_in_chord_order()
++        .into_iter()
++        .map(Pitch::from_u8)
++        .collect();
+     Scale::identify(&chord_pitches)
+ }
+diff --git a/crates/mt/src/harmony/diatonic.rs b/crates/mt/src/harmony/diatonic.rs
+index acd4069..ccd08f8 100644
+--- a/crates/mt/src/harmony/diatonic.rs
++++ b/crates/mt/src/harmony/diatonic.rs
+@@ -1,5 +1,5 @@
+ use crate::chord::{Chord, Number, Quality};
+-use crate::note::{Notes, Pitch};
++use crate::note::Pitch;
+ use crate::scale::{Direction, Mode, Scale, ScaleType};
+ 
+ /// A chord built on a scale degree with its diatonic context.
+@@ -41,19 +41,19 @@ fn build_diatonic_chords(tonic: Pitch, mode: Mode, sevenths: bool) -> Vec<Diaton
+         Err(_) => return vec![],
+     };
+ 
+-    let scale_notes = scale.notes();
+-    // scale_notes includes octave duplicate at end; use only degrees 0..6
++    let scale_notes = scale.spelled_tones();
++    // The ordered scale traversal includes the terminal tonic; use degrees 0..6.
+     let degree_count = scale_notes.len() - 1;
+     let pitch_classes: Vec<u8> = scale_notes
+         .iter()
+         .take(degree_count)
+-        .map(|n| n.pitch.as_u8())
++        .map(|pitch| pitch.as_u8())
+         .collect();
+ 
+     let mut chords = Vec::new();
+ 
+     for degree_idx in 0..degree_count {
+-        let root = scale_notes[degree_idx].pitch;
++        let root = scale_notes[degree_idx];
+ 
+         // Stack thirds: root, 3rd (skip one), 5th (skip two), [7th (skip three)]
+         let third_pc = pitch_classes[(degree_idx + 2) % degree_count];
+diff --git a/crates/mt/src/harmony/pivot.rs b/crates/mt/src/harmony/pivot.rs
+index 96518fa..c044652 100644
+--- a/crates/mt/src/harmony/pivot.rs
++++ b/crates/mt/src/harmony/pivot.rs
+@@ -1,7 +1,7 @@
+ use crate::analysis::{roman_numeral, RomanNumeral};
+ use crate::chord::Chord;
+ use crate::harmony::diatonic_triads;
+-use crate::note::{Notes, Pitch};
++use crate::note::Pitch;
+ use crate::scale::Mode;
+ use std::collections::HashSet;
+ 
+@@ -28,10 +28,18 @@ pub fn pivot_chords(
+     let mut results = Vec::new();
+ 
+     for dc_a in &chords_a {
+-        let pcs_a: HashSet<u8> = dc_a.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
++        let pcs_a: HashSet<u8> = dc_a
++            .chord
++            .pitch_classes_in_chord_order()
++            .into_iter()
++            .collect();
+ 
+         for dc_b in &chords_b {
+-            let pcs_b: HashSet<u8> = dc_b.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
++            let pcs_b: HashSet<u8> = dc_b
++                .chord
++                .pitch_classes_in_chord_order()
++                .into_iter()
++                .collect();
+ 
+             if pcs_a == pcs_b {
+                 if let (Some(rn_a), Some(rn_b)) = (
+diff --git a/crates/mt/src/interval/mod.rs b/crates/mt/src/interval/mod.rs
+index 00ff366..8aeab6c 100644
+--- a/crates/mt/src/interval/mod.rs
++++ b/crates/mt/src/interval/mod.rs
+@@ -4,7 +4,8 @@ mod errors;
+ 
+ pub use errors::IntervalError;
+ 
+-use crate::note::{Note, Pitch};
++use crate::note::note_from_spelling_and_absolute;
++use crate::note::{Note, NoteError, Pitch};
+ use std::fmt;
+ use std::fmt::Display;
+ use strum_macros::Display;
+@@ -119,7 +120,7 @@ impl Interval {
+     ///
+     /// # Errors
+     ///
+-    /// Fails if `sc` is greater than 12.
++    /// Fails if any interval exceeds 24 semitones.
+     pub fn from_semitones(semi_tones: &[u8]) -> Result<Vec<Self>, IntervalError> {
+         let mut intervals: Vec<Interval> = vec![];
+ 
+@@ -139,7 +140,7 @@ impl Interval {
+     ///
+     /// # Errors
+     ///
+-    /// Fails if `sc` is greater than 12.
++    /// Fails if `sc` exceeds 24 semitones.
+     pub fn from_semitone(sc: u8) -> Result<Self, IntervalError> {
+         let (number, quality, mut step): (Number, Quality, Option<Step>);
+         step = None;
+@@ -237,10 +238,15 @@ impl Interval {
+     /// Returns the simple (within-octave) equivalent of a compound interval.
+     pub fn simple(&self) -> Interval {
+         if self.semitone_count <= 12 {
+-            *self
+-        } else {
+-            Interval::from_semitone(self.semitone_count - 12).unwrap_or(*self)
++            return *self;
+         }
++        let simple = self.semitone_count % 12;
++        Interval::from_semitone(if simple == 0 && self.semitone_count > 0 {
++            12
++        } else {
++            simple
++        })
++        .unwrap_or(*self)
+     }
+ 
+     /// Calculate the interval between two pitches using letter names to
+@@ -325,55 +331,67 @@ impl Interval {
+         if self.semitone_count == 12 {
+             Self::from_semitone(12)
+         } else {
+-            let adjusted = (12 + (12i16 - self.semitone_count as i16)) % 12;
+-            Self::from_semitone(adjusted as u8)
++            let adjusted = (12 - self.semitone_count % 12) % 12;
++            Self::from_semitone(adjusted)
+         }
+     }
+ 
+     /// Move the given note up by this interval.
+-    pub fn second_note_from(self, first_note: Note) -> Note {
+-        let pitch = Pitch::from_interval(first_note.pitch, self);
+-        let octave = first_note.octave;
+-        let excess_octave = (first_note.pitch.as_u8() + self.semitone_count) / 12;
+-
+-        Note {
+-            octave: octave + excess_octave,
+-            pitch,
++    ///
++    /// # Errors
++    ///
++    /// Returns a note error if the chosen canonical spelling cannot fit in a written octave.
++    pub fn second_note_from(self, first_note: Note) -> Result<Note, NoteError> {
++        if self.semitone_count == 0 {
++            return Ok(first_note);
+         }
++        let target = i32::from(first_note.absolute_semitones()) + i32::from(self.semitone_count);
++        let pitch = Pitch::from_u8(target.rem_euclid(12) as u8);
++        note_from_spelling_and_absolute(pitch, target)
+     }
+ 
+     /// Move the given note down by this interval.
+-    pub fn second_note_down_from(self, first_note: Note) -> Note {
+-        let pitch = Pitch::from_interval_down(first_note.pitch, self);
+-        let octave = first_note.octave;
+-        let raw_diff = first_note.pitch.as_u8() as i16 - self.semitone_count as i16;
+-        let excess_octave = (raw_diff / -12) + if raw_diff < 0 { 1 } else { 0 };
+-
+-        Note {
+-            octave: octave - excess_octave as u8,
+-            pitch,
++    ///
++    /// # Errors
++    ///
++    /// Returns a note error if the chosen canonical spelling cannot fit in a written octave.
++    pub fn second_note_down_from(self, first_note: Note) -> Result<Note, NoteError> {
++        if self.semitone_count == 0 {
++            return Ok(first_note);
+         }
++        let target = i32::from(first_note.absolute_semitones()) - i32::from(self.semitone_count);
++        let pitch = Pitch::from_u8(target.rem_euclid(12) as u8);
++        note_from_spelling_and_absolute(pitch, target)
+     }
+ 
+     /// Produce the list of notes that have had each interval applied in order.
+-    pub fn to_notes(root: Note, intervals: impl IntoIterator<Item = Interval>) -> Vec<Note> {
++    ///
++    /// # Errors
++    ///
++    /// Returns the first note error; no partial sequence is returned.
++    pub fn to_notes(
++        root: Note,
++        intervals: impl IntoIterator<Item = Interval>,
++    ) -> Result<Vec<Note>, NoteError> {
+         let mut notes = vec![root];
+ 
+         for interval in intervals {
+-            let last_note = notes.last().unwrap();
+-            let interval_first_note = Note::new(last_note.pitch, last_note.octave);
+-            let interval_second_note = interval.second_note_from(interval_first_note);
++            let interval_second_note = interval.second_note_from(notes.last().unwrap().clone())?;
+             notes.push(interval_second_note);
+         }
+ 
+-        notes
++        Ok(notes)
+     }
+ 
+     /// Produce the list of notes that have had each interval applied in order.
++    ///
++    /// # Errors
++    ///
++    /// Returns the first note error; no partial sequence is returned.
+     pub fn to_notes_reverse(
+         root: Note,
+         intervals: impl IntoIterator<Item = Interval>,
+-    ) -> Vec<Note> {
++    ) -> Result<Vec<Note>, NoteError> {
+         let mut notes = vec![root];
+ 
+         let reversed = intervals
+@@ -382,13 +400,12 @@ impl Interval {
+             .into_iter()
+             .rev();
+         for interval in reversed {
+-            let last_note = notes.last().unwrap();
+-            let interval_first_note = Note::new(last_note.pitch, last_note.octave);
+-            let interval_second_note = interval.second_note_down_from(interval_first_note);
++            let interval_second_note =
++                interval.second_note_down_from(notes.last().unwrap().clone())?;
+             notes.push(interval_second_note);
+         }
+ 
+-        notes
++        Ok(notes)
+     }
+ }
+ 
+@@ -434,3 +451,72 @@ impl Display for Interval {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::note::NoteLetter;
++
++    #[test]
++    fn core_sound_contract_interval_physical_sound_zero_and_bounds() {
++        let c4 = Note::new(Pitch::new(NoteLetter::C, 0), 4);
++        assert_eq!(
++            Interval::from_semitone(7)
++                .unwrap()
++                .second_note_from(c4.clone())
++                .unwrap()
++                .absolute_semitones(),
++            67
++        );
++        assert_eq!(
++            Interval::from_semitone(12)
++                .unwrap()
++                .second_note_down_from(c4)
++                .unwrap()
++                .absolute_semitones(),
++            48
++        );
++        let unusual = Note::new(Pitch::new(NoteLetter::C, 13), 7);
++        assert_eq!(
++            Interval::default()
++                .second_note_from(unusual.clone())
++                .unwrap(),
++            unusual
++        );
++        assert!(Interval::from_semitone(1)
++            .unwrap()
++            .second_note_down_from(Note::new(Pitch::new(NoteLetter::C, 0), 0))
++            .is_err());
++        let root = Note::new(Pitch::new(NoteLetter::B, 0), u8::MAX);
++        assert!(Interval::to_notes(
++            root,
++            [Interval::default(), Interval::from_semitone(1).unwrap()]
++        )
++        .is_err());
++    }
++
++    #[test]
++    fn core_sound_contract_raw_interval_simple_and_inversion_extremes() {
++        let raw_simple = Interval::new(5, Quality::Augmented, Number::Second, Some(Step::Half));
++        assert_eq!(raw_simple.simple(), raw_simple);
++        for (raw, simple) in [(13, 1), (24, 12), (25, 1), (255, 3)] {
++            let value = Interval::new(raw, Quality::Major, Number::Second, None).simple();
++            assert_eq!(value.semitone_count, simple);
++        }
++        assert_eq!(
++            Interval::from_semitone(12)
++                .unwrap()
++                .invert()
++                .unwrap()
++                .semitone_count,
++            12
++        );
++        assert_eq!(
++            Interval::new(24, Quality::Perfect, Number::Octave, None)
++                .invert()
++                .unwrap()
++                .semitone_count,
++            0
++        );
++    }
++}
+diff --git a/crates/mt/src/neo_riemannian/mod.rs b/crates/mt/src/neo_riemannian/mod.rs
+index c4499e1..4f0c497 100644
+--- a/crates/mt/src/neo_riemannian/mod.rs
++++ b/crates/mt/src/neo_riemannian/mod.rs
+@@ -17,6 +17,8 @@ pub enum NROperation {
+ #[derive(Debug)]
+ pub struct NRError(pub String);
+ 
++impl std::error::Error for NRError {}
++
+ impl std::fmt::Display for NRError {
+     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+         write!(f, "{}", self.0)
+@@ -29,14 +31,16 @@ impl std::fmt::Display for NRError {
+ /// - **R** (Relative): C major → A minor, A minor → C major
+ /// - **L** (Leading-tone): C major → E minor, E minor → C major
+ pub fn transform(chord: &Chord, op: NROperation) -> Result<Chord, NRError> {
+-    if chord.number != Number::Triad || !matches!(chord.quality, Quality::Major | Quality::Minor) {
++    if chord.number() != Number::Triad
++        || !matches!(chord.quality(), Quality::Major | Quality::Minor)
++    {
+         return Err(NRError(
+             "Neo-Riemannian operations only apply to major/minor triads".into(),
+         ));
+     }
+ 
+-    let root_pc = chord.root.as_u8();
+-    let (new_root_pc, new_quality) = match (chord.quality, op) {
++    let root_pc = chord.root().as_u8();
++    let (new_root_pc, new_quality) = match (chord.quality(), op) {
+         // P: same root, flip quality
+         (Quality::Major, NROperation::P) => (root_pc, Quality::Minor),
+         (Quality::Minor, NROperation::P) => (root_pc, Quality::Major),
+diff --git a/crates/mt/src/note/errors.rs b/crates/mt/src/note/errors.rs
+index 55efead..e9b6ede 100644
+--- a/crates/mt/src/note/errors.rs
++++ b/crates/mt/src/note/errors.rs
+@@ -1,15 +1,41 @@
++use crate::note::Pitch;
+ use std::error;
+ use std::fmt;
+ 
+ /// An error caused when parsing a note.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub enum NoteError {
++    /// The pitch text could not be parsed.
+     InvalidPitch,
++    /// The symbolic coordinate lies outside the MIDI range.
++    MidiPitchOutOfRange { absolute_semitones: i32 },
++    /// The selected spelling cannot represent the requested written coordinate.
++    UnrepresentableNote {
++        pitch: Pitch,
++        absolute_semitones: i32,
++    },
+ }
+ 
+ impl fmt::Display for NoteError {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+-        write!(f, "invalid pitch class")
++        match self {
++            Self::InvalidPitch => write!(f, "invalid pitch class"),
++            Self::MidiPitchOutOfRange { absolute_semitones } => {
++                write!(
++                    f,
++                    "absolute semitone {} is outside MIDI range 0..=127",
++                    absolute_semitones
++                )
++            }
++            Self::UnrepresentableNote {
++                pitch,
++                absolute_semitones,
++            } => write!(
++                f,
++                "pitch {} cannot represent absolute semitone {} in a written octave",
++                pitch, absolute_semitones
++            ),
++        }
+     }
+ }
+ 
+diff --git a/crates/mt/src/note/mod.rs b/crates/mt/src/note/mod.rs
+index b69322d..b29e6ea 100644
+--- a/crates/mt/src/note/mod.rs
++++ b/crates/mt/src/note/mod.rs
+@@ -10,8 +10,10 @@ pub use key_signature::KeySignature;
+ pub use pitch::{NoteLetter, Pitch};
+ pub use pitch_symbol::PitchSymbol;
+ 
++use crate::note::pitch::natural_semitone;
+ use std::fmt;
+ use std::fmt::Formatter;
++use std::io::{self, Write};
+ 
+ /// A note.
+ #[derive(Debug, Clone, PartialEq, Eq, Hash)]
+@@ -29,15 +31,31 @@ impl Note {
+         Note { pitch, octave }
+     }
+ 
++    /// Return the signed absolute sound coordinate of this written note.
++    ///
++    /// This is a MIDI-style semitone coordinate without MIDI's 0..=127 limit.
++    pub fn absolute_semitones(&self) -> i16 {
++        (12 * (i32::from(self.octave) + 1)
++            + natural_semitone(self.pitch.letter)
++            + i32::from(self.pitch.accidental)) as i16
++    }
++
+     /// Convert to MIDI pitch number (0-127).
+     ///
+     /// Middle C (C4) = 60, A4 (440Hz) = 69.
+     /// Uses standard MIDI octave convention where octave -1 starts at 0.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`NoteError::MidiPitchOutOfRange`] when this note's signed sound coordinate is outside 0..=127.
+     #[cfg(feature = "midi")]
+-    pub fn midi_pitch(&self) -> u8 {
+-        let semitone = self.pitch.as_u8();
+-        let midi_value = (self.octave as u16 + 1) * 12 + semitone as u16;
+-        midi_value.min(127) as u8
++    pub fn midi_pitch(&self) -> Result<u8, NoteError> {
++        let absolute_semitones = i32::from(self.absolute_semitones());
++        if (0..=127).contains(&absolute_semitones) {
++            Ok(absolute_semitones as u8)
++        } else {
++            Err(NoteError::MidiPitchOutOfRange { absolute_semitones })
++        }
+     }
+ }
+ 
+@@ -54,8 +72,8 @@ impl fmt::Display for Note {
+ ///
+ /// # Errors
+ ///
+-/// Returns [`NoteError::InvalidPitch`] if the string is malformed or the
+-/// resulting pitch is outside MIDI range 0–127.
++/// Returns [`NoteError::InvalidPitch`] for malformed syntax or an octave outside `i16`,
++/// and [`NoteError::MidiPitchOutOfRange`] when a valid coordinate is outside MIDI range 0–127.
+ ///
+ /// # Examples
+ ///
+@@ -93,17 +111,23 @@ pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
+     let pitch = Pitch::try_parse(pitch_part).ok_or(NoteError::InvalidPitch)?;
+     let octave: i16 = octave_part.parse().map_err(|_| NoteError::InvalidPitch)?;
+ 
+-    let midi = (octave + 1) as i32 * 12 + pitch.as_u8() as i32;
++    let midi =
++        (i32::from(octave) + 1) * 12 + natural_semitone(pitch.letter) + i32::from(pitch.accidental);
+     if !(0..=127).contains(&midi) {
+-        return Err(NoteError::InvalidPitch);
++        return Err(NoteError::MidiPitchOutOfRange {
++            absolute_semitones: midi,
++        });
+     }
+     Ok(midi as u8)
+ }
+ 
+ /// A type that can produce a sequence of notes.
+ pub trait Notes {
++    /// The concrete error returned while producing notes.
++    type Error: std::error::Error + Send + Sync + 'static;
++
+     /// Get the sequence of notes.
+-    fn notes(&self) -> Vec<Note>;
++    fn notes(&self) -> Result<Vec<Note>, Self::Error>;
+ 
+     /// Format the notes as a numbered list string.
+     ///
+@@ -114,25 +138,93 @@ pub trait Notes {
+     ///   2: E
+     ///   3: G
+     /// ```
+-    fn format_notes(&self) -> String {
+-        let notes = self.notes();
++    ///
++    /// # Errors
++    ///
++    /// Returns the note-production error from [`Notes::notes`].
++    fn format_notes(&self) -> Result<String, Self::Error> {
++        let notes = self.notes()?;
+         let mut output = String::from("Notes:\n");
+         for (i, note) in notes.iter().enumerate() {
+             output.push_str(&format!("  {}: {}\n", i + 1, note.pitch));
+         }
+-        output
++        Ok(output)
+     }
+ 
+     /// Print the sequence of notes to stdout.
+-    fn print_notes(&self) {
+-        print!("{}", self.format_notes());
++    ///
++    /// # Errors
++    ///
++    /// Returns a note-production or standard-output error.
++    fn print_notes(&self) -> Result<(), NotesOutputError<Self::Error>> {
++        let stdout = io::stdout();
++        let mut writer = stdout.lock();
++        write_notes_to(self, &mut writer)
++    }
++}
++
++/// An error while producing or writing formatted notes.
++#[derive(Debug)]
++pub enum NotesOutputError<E> {
++    /// Note production or formatting failed.
++    Production(E),
++    /// Writing formatted notes failed.
++    Io(io::Error),
++}
++
++impl<E: fmt::Display> fmt::Display for NotesOutputError<E> {
++    fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::Production(error) => write!(f, "{}", error),
++            Self::Io(error) => write!(f, "{}", error),
++        }
++    }
++}
++
++impl<E: std::error::Error + 'static> std::error::Error for NotesOutputError<E> {
++    fn source(&self) -> Option<&(dyn std::error::Error + 'static)> {
++        match self {
++            Self::Production(error) => Some(error),
++            Self::Io(error) => Some(error),
++        }
++    }
++}
++
++fn write_notes_to<W: Write, N: Notes + ?Sized>(
++    notes: &N,
++    writer: &mut W,
++) -> Result<(), NotesOutputError<N::Error>> {
++    let output = notes.format_notes().map_err(NotesOutputError::Production)?;
++    writer
++        .write_all(output.as_bytes())
++        .map_err(NotesOutputError::Io)
++}
++
++pub(crate) fn note_from_spelling_and_absolute(
++    pitch: Pitch,
++    target: i32,
++) -> Result<Note, NoteError> {
++    let pitch_offset = i64::from(natural_semitone(pitch.letter)) + i64::from(pitch.accidental);
++    let octave_coordinate = i64::from(target) - pitch_offset;
++    if octave_coordinate.rem_euclid(12) != 0 {
++        return Err(NoteError::UnrepresentableNote {
++            pitch,
++            absolute_semitones: target,
++        });
+     }
++    let octave = octave_coordinate.div_euclid(12) - 1;
++    if !(0..=i64::from(u8::MAX)).contains(&octave) {
++        return Err(NoteError::UnrepresentableNote {
++            pitch,
++            absolute_semitones: target,
++        });
++    }
++    Ok(Note::new(pitch, octave as u8))
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+-    #[cfg(feature = "midi")]
+     use crate::note::PitchSymbol::*;
+ 
+     #[test]
+@@ -187,39 +279,281 @@ mod tests {
+     #[cfg(feature = "midi")]
+     fn midi_pitch_middle_c() {
+         let note = Note::new(Pitch::from(C), 4);
+-        assert_eq!(note.midi_pitch(), 60);
++        assert_eq!(note.midi_pitch().unwrap(), 60);
+     }
+ 
+     #[test]
+     #[cfg(feature = "midi")]
+     fn midi_pitch_a440() {
+         let note = Note::new(Pitch::from(A), 4);
+-        assert_eq!(note.midi_pitch(), 69);
++        assert_eq!(note.midi_pitch().unwrap(), 69);
+     }
+ 
+     #[test]
+     #[cfg(feature = "midi")]
+     fn midi_pitch_octaves() {
+-        assert_eq!(Note::new(Pitch::from(C), 0).midi_pitch(), 12);
+-        assert_eq!(Note::new(Pitch::from(C), 1).midi_pitch(), 24);
+-        assert_eq!(Note::new(Pitch::from(C), 2).midi_pitch(), 36);
+-        assert_eq!(Note::new(Pitch::from(C), 3).midi_pitch(), 48);
+-        assert_eq!(Note::new(Pitch::from(C), 5).midi_pitch(), 72);
++        assert_eq!(Note::new(Pitch::from(C), 0).midi_pitch().unwrap(), 12);
++        assert_eq!(Note::new(Pitch::from(C), 1).midi_pitch().unwrap(), 24);
++        assert_eq!(Note::new(Pitch::from(C), 2).midi_pitch().unwrap(), 36);
++        assert_eq!(Note::new(Pitch::from(C), 3).midi_pitch().unwrap(), 48);
++        assert_eq!(Note::new(Pitch::from(C), 5).midi_pitch().unwrap(), 72);
+     }
+ 
+     #[test]
+     #[cfg(feature = "midi")]
+     fn midi_pitch_accidentals() {
+-        assert_eq!(Note::new(Pitch::from(Cs), 4).midi_pitch(), 61);
+-        assert_eq!(Note::new(Pitch::from(Db), 4).midi_pitch(), 61);
+-        assert_eq!(Note::new(Pitch::from(Fs), 4).midi_pitch(), 66);
++        assert_eq!(Note::new(Pitch::from(Cs), 4).midi_pitch().unwrap(), 61);
++        assert_eq!(Note::new(Pitch::from(Db), 4).midi_pitch().unwrap(), 61);
++        assert_eq!(Note::new(Pitch::from(Fs), 4).midi_pitch().unwrap(), 66);
+     }
+ 
+     #[test]
+     #[cfg(feature = "midi")]
+-    fn midi_pitch_clamps_to_127() {
+-        // Very high octave should clamp
++    fn midi_pitch_rejects_out_of_range() {
+         let note = Note::new(Pitch::from(G), 10);
+-        assert!(note.midi_pitch() <= 127);
++        assert_eq!(
++            note.midi_pitch(),
++            Err(NoteError::MidiPitchOutOfRange {
++                absolute_semitones: 139
++            })
++        );
++    }
++
++    #[test]
++    fn core_sound_contract_absolute_domain_and_spelling_solver_extremes() {
++        let low_pitch = Pitch::new(NoteLetter::C, i8::MIN);
++        let high_pitch = Pitch::new(NoteLetter::B, i8::MAX);
++        assert_eq!(Note::new(low_pitch, 0).absolute_semitones(), -116);
++        assert_eq!(Note::new(high_pitch, u8::MAX).absolute_semitones(), 3210);
++        assert_eq!(
++            note_from_spelling_and_absolute(Pitch::from(C), 12).unwrap(),
++            Note::new(Pitch::from(C), 0)
++        );
++        assert_eq!(
++            note_from_spelling_and_absolute(Pitch::from(C), 3072).unwrap(),
++            Note::new(Pitch::from(C), 255)
++        );
++        assert_eq!(
++            note_from_spelling_and_absolute(Pitch::from(C), i32::MIN),
++            Err(NoteError::UnrepresentableNote {
++                pitch: Pitch::from(C),
++                absolute_semitones: i32::MIN
++            })
++        );
++        assert_eq!(
++            note_from_spelling_and_absolute(Pitch::from(C), i32::MAX),
++            Err(NoteError::UnrepresentableNote {
++                pitch: Pitch::from(C),
++                absolute_semitones: i32::MAX
++            })
++        );
++        let c_minus_five = Pitch::new(NoteLetter::C, -5);
++        assert_eq!(
++            note_from_spelling_and_absolute(c_minus_five, i32::MAX),
++            Err(NoteError::UnrepresentableNote {
++                pitch: c_minus_five,
++                absolute_semitones: i32::MAX,
++            })
++        );
++        let c_plus_four = Pitch::new(NoteLetter::C, 4);
++        assert_eq!(
++            note_from_spelling_and_absolute(c_plus_four, i32::MIN),
++            Err(NoteError::UnrepresentableNote {
++                pitch: c_plus_four,
++                absolute_semitones: i32::MIN,
++            })
++        );
++        let c_minus_128 = Pitch::new(NoteLetter::C, i8::MIN);
++        assert_eq!(
++            note_from_spelling_and_absolute(c_minus_128, -116),
++            Ok(Note::new(c_minus_128, 0))
++        );
++        let b_plus_127 = Pitch::new(NoteLetter::B, i8::MAX);
++        assert_eq!(
++            note_from_spelling_and_absolute(b_plus_127, 3210),
++            Ok(Note::new(b_plus_127, 255))
++        );
++        let c = Pitch::new(NoteLetter::C, 0);
++        assert_eq!(
++            note_from_spelling_and_absolute(c, 0),
++            Err(NoteError::UnrepresentableNote {
++                pitch: c,
++                absolute_semitones: 0,
++            })
++        );
++        assert_eq!(
++            note_from_spelling_and_absolute(c, 3073),
++            Err(NoteError::UnrepresentableNote {
++                pitch: c,
++                absolute_semitones: 3073,
++            })
++        );
++        assert_eq!(Pitch::new(NoteLetter::C, i8::MIN).as_u8(), 4);
++        assert_eq!(Pitch::new(NoteLetter::B, i8::MAX).as_u8(), 6);
++    }
++
++    #[test]
++    fn core_sound_contract_extreme_text_coordinates_and_accidentals() {
++        assert_eq!(parse_midi_pitch("Cb4"), Ok(59));
++        assert_eq!(parse_midi_pitch("B#3"), Ok(60));
++        assert_eq!(parse_midi_pitch("B#4"), Ok(72));
++        assert_eq!(
++            parse_midi_pitch("C10"),
++            Err(NoteError::MidiPitchOutOfRange {
++                absolute_semitones: 132
++            })
++        );
++        assert_eq!(
++            parse_midi_pitch("Cb-1"),
++            Err(NoteError::MidiPitchOutOfRange {
++                absolute_semitones: -1
++            })
++        );
++        assert_eq!(
++            parse_midi_pitch("B#9"),
++            Err(NoteError::MidiPitchOutOfRange {
++                absolute_semitones: 132
++            })
++        );
++        assert_eq!(
++            parse_midi_pitch("C32767"),
++            Err(NoteError::MidiPitchOutOfRange {
++                absolute_semitones: 393216
++            })
++        );
++        assert_eq!(
++            parse_midi_pitch("C-32768"),
++            Err(NoteError::MidiPitchOutOfRange {
++                absolute_semitones: -393204
++            })
++        );
++        assert_eq!(parse_midi_pitch("C32768"), Err(NoteError::InvalidPitch));
++        assert_eq!(
++            Pitch::try_parse(&format!("C{}", "b".repeat(128)))
++                .unwrap()
++                .accidental,
++            i8::MIN
++        );
++        assert!(Pitch::try_parse(&format!("C{}", "b".repeat(129))).is_none());
++        assert!(Pitch::try_parse(&format!("C{}", "#".repeat(128))).is_none());
++        assert_eq!(
++            format!("C{}", "b".repeat(128))
++                .parse::<Pitch>()
++                .unwrap()
++                .to_string(),
++            format!("C{}", "b".repeat(128))
++        );
++        assert!(Pitch::try_parse("C#b").is_none());
++    }
++
++    #[derive(Debug)]
++    struct TestNoteFailure;
++
++    impl fmt::Display for TestNoteFailure {
++        fn fmt(&self, f: &mut Formatter<'_>) -> fmt::Result {
++            f.write_str("production failed")
++        }
++    }
++    impl std::error::Error for TestNoteFailure {}
++
++    struct FailingNotes;
++    impl Notes for FailingNotes {
++        type Error = TestNoteFailure;
++        fn notes(&self) -> Result<Vec<Note>, Self::Error> {
++            Err(TestNoteFailure)
++        }
++    }
++
++    struct IoNotes;
++    impl Notes for IoNotes {
++        type Error = io::Error;
++        fn notes(&self) -> Result<Vec<Note>, Self::Error> {
++            Ok(vec![Note::new(Pitch::from(C), 4)])
++        }
++    }
++
++    struct IoProducingFailure;
++    impl Notes for IoProducingFailure {
++        type Error = io::Error;
++        fn notes(&self) -> Result<Vec<Note>, Self::Error> {
++            Err(io::Error::new(
++                io::ErrorKind::PermissionDenied,
++                "note production io failure",
++            ))
++        }
++    }
++
++    #[derive(Default)]
++    struct CountingWriter {
++        writes: usize,
++        bytes: Vec<u8>,
++    }
++    impl Write for CountingWriter {
++        fn write(&mut self, bytes: &[u8]) -> io::Result<usize> {
++            self.writes += 1;
++            self.bytes.extend_from_slice(bytes);
++            Ok(bytes.len())
++        }
++        fn flush(&mut self) -> io::Result<()> {
++            Ok(())
++        }
++    }
++
++    struct BrokenWriter;
++    impl Write for BrokenWriter {
++        fn write(&mut self, _: &[u8]) -> io::Result<usize> {
++            Err(io::ErrorKind::BrokenPipe.into())
++        }
++        fn flush(&mut self) -> io::Result<()> {
++            Ok(())
++        }
++    }
++
++    #[test]
++    fn core_sound_contract_writer_production_before_io_and_truthful_sources() {
++        let mut writer = CountingWriter::default();
++        let error = write_notes_to(&IoProducingFailure, &mut writer).unwrap_err();
++        let contained_error = match &error {
++            NotesOutputError::Production(error) => error,
++            NotesOutputError::Io(_) => panic!("note production error was classified as I/O"),
++        };
++        assert_eq!(contained_error.kind(), io::ErrorKind::PermissionDenied);
++        assert_eq!(contained_error.to_string(), "note production io failure");
++        assert_eq!(writer.writes, 0);
++        assert!(writer.bytes.is_empty());
++        let source = std::error::Error::source(&error)
++            .unwrap()
++            .downcast_ref::<io::Error>()
++            .unwrap();
++        assert_eq!(source.kind(), io::ErrorKind::PermissionDenied);
++        assert_eq!(source.to_string(), "note production io failure");
++        assert!(std::ptr::eq(contained_error, source));
++
++        let mut writer = CountingWriter::default();
++        let error = write_notes_to(&FailingNotes, &mut writer).unwrap_err();
++        assert!(matches!(
++            error,
++            NotesOutputError::Production(TestNoteFailure)
++        ));
++        assert_eq!(writer.writes, 0);
++        assert!(std::error::Error::source(&error)
++            .unwrap()
++            .is::<TestNoteFailure>());
++
++        let mut writer = CountingWriter::default();
++        write_notes_to(&IoNotes, &mut writer).unwrap();
++        assert_eq!(writer.bytes, b"Notes:\n  1: C\n");
++        assert_eq!(writer.writes, 1);
++
++        let error = write_notes_to(&IoNotes, &mut BrokenWriter).unwrap_err();
++        assert!(matches!(error, NotesOutputError::Io(_)));
++        assert_eq!(
++            std::error::Error::source(&error)
++                .unwrap()
++                .downcast_ref::<io::Error>()
++                .unwrap()
++                .kind(),
++            io::ErrorKind::BrokenPipe
++        );
+     }
+ }
+diff --git a/crates/mt/src/note/pitch.rs b/crates/mt/src/note/pitch.rs
+index 72c53e7..ba3a6ee 100644
+--- a/crates/mt/src/note/pitch.rs
++++ b/crates/mt/src/note/pitch.rs
+@@ -7,6 +7,18 @@ use std::str::FromStr;
+ use std::sync::LazyLock;
+ use strum_macros::EnumIter;
+ 
++pub(crate) fn natural_semitone(letter: NoteLetter) -> i32 {
++    match letter {
++        NoteLetter::C => 0,
++        NoteLetter::D => 2,
++        NoteLetter::E => 4,
++        NoteLetter::F => 5,
++        NoteLetter::G => 7,
++        NoteLetter::A => 9,
++        NoteLetter::B => 11,
++    }
++}
++
+ static REGEX_PITCH: LazyLock<Regex> =
+     LazyLock::new(|| Regex::new("^[ABCDEFGabcdefg][b♭#s𝄪x]*").unwrap());
+ 
+@@ -84,13 +96,13 @@ impl Pitch {
+     /// Transpose this pitch up by the given interval.
+     /// Returns a new pitch using natural note spelling (via from_u8).
+     pub fn transpose_up(&self, interval: &crate::interval::Interval) -> Pitch {
+-        Pitch::from_u8((self.as_u8() + interval.semitone_count) % 12)
++        Pitch::from_u8((self.as_u8() + interval.semitone_count % 12) % 12)
+     }
+ 
+     /// Transpose this pitch down by the given interval.
+     /// Returns a new pitch using natural note spelling (via from_u8).
+     pub fn transpose_down(&self, interval: &crate::interval::Interval) -> Pitch {
+-        Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count) % 12)
++        Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count % 12) % 12)
+     }
+ 
+     /// Create a pitch from an integer, where 0 is C and everything climbs up from there,
+@@ -185,26 +197,13 @@ impl Pitch {
+ 
+     /// Convert the pitch into its corresponding integer, where 0 is C and 11 is B.
+     pub fn as_u8(&self) -> u8 {
+-        use NoteLetter::*;
+-        let base = match self.letter {
+-            C => 0,
+-            D => 2,
+-            E => 4,
+-            F => 5,
+-            G => 7,
+-            A => 9,
+-            B => 11,
+-        };
+-
+-        // Handle negative accidentals correctly by adding 12 first
+-
+-        ((base as i8 + self.accidental + 12) % 12) as u8
++        (natural_semitone(self.letter) + i32::from(self.accidental)).rem_euclid(12) as u8
+     }
+ 
+     /// Create a pitch by moving up the given pitch by an interval.
+     pub fn from_interval(pitch: Self, interval: Interval) -> Self {
+         let current_pitch = pitch.as_u8();
+-        let new_pitch = current_pitch + interval.semitone_count;
++        let new_pitch = (current_pitch + interval.semitone_count % 12) % 12;
+ 
+         Self::from_u8(new_pitch)
+     }
+@@ -212,9 +211,9 @@ impl Pitch {
+     /// Create a pitch by moving down the given pitch by an interval.
+     pub fn from_interval_down(pitch: Self, interval: Interval) -> Self {
+         let current_pitch = pitch.as_u8();
+-        let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;
++        let new_pitch = (current_pitch + 12 - interval.semitone_count % 12) % 12;
+ 
+-        Self::from_u8(new_pitch as u8)
++        Self::from_u8(new_pitch)
+     }
+ 
+     /// Create a pitch by moving up the given pitch by an interval with scale context.
+@@ -225,7 +224,7 @@ impl Pitch {
+         direction: Direction,
+     ) -> Self {
+         let current_pitch = pitch.as_u8();
+-        let new_pitch = current_pitch + interval.semitone_count;
++        let new_pitch = (current_pitch + interval.semitone_count % 12) % 12;
+         Self::from_u8_with_scale_context(new_pitch, mode, direction)
+     }
+ 
+@@ -237,8 +236,8 @@ impl Pitch {
+         direction: Direction,
+     ) -> Self {
+         let current_pitch = pitch.as_u8();
+-        let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;
+-        Self::from_u8_with_scale_context(new_pitch as u8, mode, direction)
++        let new_pitch = (current_pitch + 12 - interval.semitone_count % 12) % 12;
++        Self::from_u8_with_scale_context(new_pitch, mode, direction)
+     }
+ 
+     /// Attempt to parse a pitch from a string. It should contain the name of the note in either
+@@ -260,7 +259,7 @@ impl Pitch {
+             _ => return None,
+         };
+ 
+-        let mut accidental: i8 = 0;
++        let mut accidental: i16 = 0;
+         let mut direction: Option<i8> = None; // None = undecided, Some(1) = sharps, Some(-1) = flats
+         for ch in characters {
+             match ch {
+@@ -270,6 +269,9 @@ impl Pitch {
+                     }
+                     direction = Some(1);
+                     accidental += 1;
++                    if accidental > i16::from(i8::MAX) {
++                        return None;
++                    }
+                 }
+                 '𝄪' | 'x' => {
+                     if direction == Some(-1) {
+@@ -277,6 +279,9 @@ impl Pitch {
+                     }
+                     direction = Some(1);
+                     accidental += 2;
++                    if accidental > i16::from(i8::MAX) {
++                        return None;
++                    }
+                 }
+                 'b' | '♭' => {
+                     if direction == Some(1) {
+@@ -284,11 +289,15 @@ impl Pitch {
+                     }
+                     direction = Some(-1);
+                     accidental -= 1;
++                    if accidental < i16::from(i8::MIN) {
++                        return None;
++                    }
+                 }
+                 _ => return None,
+             }
+         }
+ 
++        let accidental = i8::try_from(accidental).ok()?;
+         Some(Pitch { letter, accidental })
+     }
+ 
+@@ -307,7 +316,7 @@ impl fmt::Display for Pitch {
+     fn fmt(&self, fmt: &mut fmt::Formatter) -> fmt::Result {
+         write!(fmt, "{}", self.letter)?;
+         let acc_char = if self.accidental < 0 { 'b' } else { '#' };
+-        for _ in 0..self.accidental.abs() {
++        for _ in 0..self.accidental.unsigned_abs() {
+             write!(fmt, "{}", acc_char)?;
+         }
+         Ok(())
+diff --git a/crates/mt/src/scale/errors.rs b/crates/mt/src/scale/errors.rs
+index bde3f4a..6c1724b 100644
+--- a/crates/mt/src/scale/errors.rs
++++ b/crates/mt/src/scale/errors.rs
+@@ -1,30 +1,49 @@
+ use crate::interval::IntervalError;
+ use crate::note::NoteError;
++use crate::scale::{Mode, ScaleType};
+ use std::error;
+ use std::fmt;
+ 
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ pub enum ScaleError {
++    /// A scale interval recipe could not be constructed.
+     InvalidInterval,
++    /// No mode was recognized in a scale expression.
+     ModeFromRegex,
++    /// A scale expression did not match the accepted grammar.
+     InvalidRegex,
++    /// A named mode is not valid for this scale type.
++    IncompatibleMode { scale_type: ScaleType, mode: Mode },
++    /// Scale-note production failed.
++    Note(NoteError),
+ }
+ 
+ impl fmt::Display for ScaleError {
+     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
+-        match *self {
++        match self {
+             ScaleError::InvalidInterval => {
+                 write!(f, "cannot determine scale intervals")
+             }
+             ScaleError::ModeFromRegex => write!(f, "cannot determine mode"),
+             ScaleError::InvalidRegex => write!(f, "invalid scale regex"),
++            ScaleError::IncompatibleMode { scale_type, mode } => {
++                write!(
++                    f,
++                    "mode {} is incompatible with scale type {}",
++                    mode, scale_type
++                )
++            }
++            ScaleError::Note(error) => write!(f, "{}", error),
+         }
+     }
+ }
+ 
+ impl error::Error for ScaleError {
+     fn source(&self) -> Option<&(dyn error::Error + 'static)> {
+-        None
++        match self {
++            Self::Note(error) => Some(error),
++            _ => None,
++        }
+     }
+ }
+ 
+@@ -35,8 +54,8 @@ impl From<regex::Error> for ScaleError {
+ }
+ 
+ impl From<NoteError> for ScaleError {
+-    fn from(_: NoteError) -> Self {
+-        ScaleError::InvalidRegex
++    fn from(error: NoteError) -> Self {
++        ScaleError::Note(error)
+     }
+ }
+ 
+diff --git a/crates/mt/src/scale/mod.rs b/crates/mt/src/scale/mod.rs
+index 65d33c7..8fba71c 100644
+--- a/crates/mt/src/scale/mod.rs
++++ b/crates/mt/src/scale/mod.rs
+@@ -23,23 +23,143 @@ pub enum Direction {
+ 
+ /// A scale.
+ #[derive(Debug, Clone, PartialEq)]
+-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct Scale {
+-    /// The root note of the scale.
+-    pub tonic: Pitch,
+-    /// The octave of the root note of the scale.
+-    pub octave: u8,
+-    /// The type of scale (diatonic, melodic minor, harmonic minor).
+-    pub scale_type: ScaleType,
+-    /// The mode of the scale.
+-    pub mode: Option<Mode>,
+-    /// The list of intervals in the scale.
+-    pub intervals: Vec<Interval>,
+-    /// The direction of the scale, ascending or descending.
+-    pub direction: Direction,
++    tonic: Pitch,
++    octave: u8,
++    scale_type: ScaleType,
++    mode: Option<Mode>,
++    intervals: Vec<Interval>,
++    direction: Direction,
+ }
+ 
+ impl Scale {
++    /// Return the tonic spelling.
++    pub fn tonic(&self) -> Pitch {
++        self.tonic
++    }
++    /// Return the written tonic octave.
++    pub fn octave(&self) -> u8 {
++        self.octave
++    }
++    /// Return the scale type.
++    pub fn scale_type(&self) -> ScaleType {
++        self.scale_type
++    }
++    /// Return the selected mode, when present.
++    pub fn mode(&self) -> Option<Mode> {
++        self.mode
++    }
++    /// Return the directed step recipe.
++    pub fn intervals(&self) -> &[Interval] {
++        &self.intervals
++    }
++    /// Return the scale traversal direction.
++    pub fn direction(&self) -> Direction {
++        self.direction
++    }
++
++    /// Replace the tonic spelling.
++    pub fn set_tonic(&mut self, tonic: Pitch) {
++        self.tonic = tonic;
++    }
++    /// Replace the written tonic octave.
++    pub fn set_octave(&mut self, octave: u8) {
++        self.octave = octave;
++    }
++
++    /// Validate and replace scale type, mode, and direction as one operation.
++    ///
++    /// # Errors
++    ///
++    /// Returns [`ScaleError::IncompatibleMode`] without changing the scale when the pair is invalid.
++    pub fn set_pattern(
++        &mut self,
++        scale_type: ScaleType,
++        mode: Option<Mode>,
++        direction: Direction,
++    ) -> Result<(), ScaleError> {
++        let replacement = Self::new(scale_type, self.tonic, self.octave, mode, direction)?;
++        self.scale_type = replacement.scale_type;
++        self.mode = replacement.mode;
++        self.direction = replacement.direction;
++        self.intervals = replacement.intervals;
++        Ok(())
++    }
++
++    /// Return pitch classes in directed traversal order, including terminal tonic.
++    pub fn pitch_classes_in_traversal_order(&self) -> Vec<u8> {
++        self.spelled_tones()
++            .into_iter()
++            .map(|pitch| pitch.as_u8())
++            .collect()
++    }
++
++    pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
++        use crate::note::KeySignature;
++        use Direction::*;
++
++        let mut pcs = vec![self.tonic.as_u8()];
++        let steps: Vec<u8> = match self.direction {
++            Ascending => self.intervals.iter().map(|i| i.semitone_count).collect(),
++            Descending => self
++                .intervals
++                .iter()
++                .rev()
++                .map(|i| i.semitone_count)
++                .collect(),
++        };
++        let mut pc = self.tonic.as_u8();
++        for step in steps {
++            pc = match self.direction {
++                Ascending => (pc + step % 12) % 12,
++                Descending => (pc + 12 - step % 12) % 12,
++            };
++            pcs.push(pc);
++        }
++        let effective_mode = self.mode.or(match self.scale_type {
++            ScaleType::HarmonicMinor => Some(Mode::HarmonicMinor),
++            ScaleType::MelodicMinor => Some(Mode::MelodicMinor),
++            ScaleType::Blues => Some(Mode::Blues),
++            ScaleType::PentatonicMinor => Some(Mode::PentatonicMinor),
++            _ => None,
++        });
++        let key_signature = KeySignature::new_with_mode(self.tonic, effective_mode);
++        pcs.into_iter()
++            .enumerate()
++            .map(|(i, pc)| {
++                if i == 0 {
++                    self.tonic
++                } else {
++                    Pitch::from(key_signature.get_preferred_spelling(Pitch::from_u8(pc)))
++                }
++            })
++            .collect()
++    }
++
++    fn spelled_targets(&self) -> Vec<(Pitch, i32)> {
++        use Direction::*;
++        let tones = self.spelled_tones();
++        let mut result = Vec::with_capacity(tones.len());
++        let mut target = i32::from(Note::new(self.tonic, self.octave).absolute_semitones());
++        result.push((tones[0], target));
++        match self.direction {
++            Ascending => {
++                for (i, interval) in self.intervals.iter().enumerate() {
++                    target += i32::from(interval.semitone_count);
++                    result.push((tones[i + 1], target));
++                }
++            }
++            Descending => {
++                for (i, interval) in self.intervals.iter().rev().enumerate() {
++                    target -= i32::from(interval.semitone_count);
++                    result.push((tones[i + 1], target));
++                }
++            }
++        }
++        result
++    }
++
+     /// Create a new scale with a given direction.
+     pub fn new(
+         scale_type: ScaleType,
+@@ -48,6 +168,11 @@ impl Scale {
+         mode: Option<Mode>,
+         direction: Direction,
+     ) -> Result<Self, ScaleError> {
++        if let Some(mode) = mode {
++            if !mode_is_compatible(scale_type, Some(mode)) {
++                return Err(ScaleError::IncompatibleMode { scale_type, mode });
++            }
++        }
+         let mut intervals = match scale_type {
+             ScaleType::Diatonic => Interval::from_semitones(&[2, 2, 1, 2, 2, 2, 1]),
+             ScaleType::HarmonicMinor => Interval::from_semitones(&[2, 1, 2, 2, 1, 3, 1]),
+@@ -98,7 +223,11 @@ impl Scale {
+ 
+     /// Parse a scale from a regex.
+     pub fn from_regex_in_direction(string: &str, direction: Direction) -> Result<Self, ScaleError> {
+-        let (tonic, tonic_match) = Pitch::from_regex(string.trim())?;
++        let (tonic, tonic_match) =
++            Pitch::from_regex(string.trim()).map_err(|error| match error {
++                crate::note::NoteError::InvalidPitch => ScaleError::InvalidRegex,
++                other => ScaleError::Note(other),
++            })?;
+         let mode_string = &string[tonic_match.end()..].trim();
+         let (mode, _) = Mode::from_regex(mode_string)?;
+         let scale_type = ScaleType::from_mode(mode);
+@@ -132,8 +261,10 @@ impl Scale {
+                 if let Ok(scale) =
+                     Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending)
+                 {
+-                    let scale_pcs: HashSet<u8> =
+-                        scale.notes().iter().map(|n| n.pitch.as_u8()).collect();
++                    let scale_pcs: HashSet<u8> = scale
++                        .pitch_classes_in_traversal_order()
++                        .into_iter()
++                        .collect();
+ 
+                     if input_pcs.is_subset(&scale_pcs) {
+                         matches.push((tonic, mode, scale_pcs.len()));
+@@ -159,41 +290,37 @@ impl Scale {
+ }
+ 
+ impl Notes for Scale {
+-    fn notes(&self) -> Vec<Note> {
+-        use crate::note::KeySignature;
+-        use Direction::*;
+-
+-        let root_note = Note {
+-            octave: self.octave,
+-            pitch: self.tonic,
+-        };
+-
+-        let intervals_clone = self.intervals.clone();
+-
+-        // Create a key signature for proper enharmonic spelling.
+-        // When mode is None, infer it from scale_type for correct spelling context.
+-        let effective_mode = self.mode.or(match self.scale_type {
+-            ScaleType::HarmonicMinor => Some(Mode::HarmonicMinor),
+-            ScaleType::MelodicMinor => Some(Mode::MelodicMinor),
+-            ScaleType::Blues => Some(Mode::Blues),
+-            ScaleType::PentatonicMinor => Some(Mode::PentatonicMinor),
+-            _ => None,
+-        });
+-        let key_signature = KeySignature::new_with_mode(self.tonic, effective_mode);
++    type Error = ScaleError;
+ 
+-        let mut notes = match &self.direction {
+-            Ascending => Interval::to_notes(root_note, intervals_clone),
+-            Descending => Interval::to_notes_reverse(root_note, intervals_clone),
+-        };
++    fn notes(&self) -> Result<Vec<Note>, Self::Error> {
++        self.spelled_targets()
++            .into_iter()
++            .map(|(pitch, target)| {
++                crate::note::note_from_spelling_and_absolute(pitch, target)
++                    .map_err(ScaleError::Note)
++            })
++            .collect()
++    }
++}
+ 
+-        // Apply proper enharmonic spelling based on key signature.
+-        // The tonic (index 0) is preserved as-is — it was specified by the user.
+-        for note in &mut notes[1..] {
+-            let preferred_spelling = key_signature.get_preferred_spelling(note.pitch);
+-            note.pitch = crate::note::Pitch::from(preferred_spelling);
++fn mode_is_compatible(scale_type: ScaleType, mode: Option<Mode>) -> bool {
++    use Mode::*;
++    match scale_type {
++        ScaleType::Diatonic => {
++            mode.is_none()
++                || matches!(
++                    mode,
++                    Some(Ionian | Dorian | Phrygian | Lydian | Mixolydian | Aeolian | Locrian)
++                )
+         }
+-
+-        notes
++        ScaleType::HarmonicMinor => mode.is_none() || mode == Some(HarmonicMinor),
++        ScaleType::MelodicMinor => mode.is_none() || mode == Some(MelodicMinor),
++        ScaleType::PentatonicMajor => mode.is_none() || mode == Some(PentatonicMajor),
++        ScaleType::PentatonicMinor => mode.is_none() || mode == Some(PentatonicMinor),
++        ScaleType::Blues => mode.is_none() || mode == Some(Blues),
++        ScaleType::Chromatic => mode.is_none() || mode == Some(Chromatic),
++        ScaleType::WholeTone => mode.is_none() || mode == Some(WholeTone),
++        ScaleType::Octatonic => mode.is_none(),
+     }
+ }
+ 
+@@ -212,3 +339,226 @@ impl Default for Scale {
+         .unwrap()
+     }
+ }
++
++#[cfg(feature = "serde")]
++fn deserialize_required_mode<'de, D>(deserializer: D) -> Result<Option<Mode>, D::Error>
++where
++    D: serde::Deserializer<'de>,
++{
++    <Option<Mode> as serde::Deserialize>::deserialize(deserializer)
++}
++
++#[cfg(feature = "serde")]
++impl<'de> serde::Deserialize<'de> for Scale {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: serde::Deserializer<'de>,
++    {
++        #[derive(serde::Deserialize)]
++        #[serde(deny_unknown_fields)]
++        struct Wire {
++            tonic: Pitch,
++            octave: u8,
++            scale_type: ScaleType,
++            #[serde(deserialize_with = "deserialize_required_mode")]
++            mode: Option<Mode>,
++            intervals: Vec<Interval>,
++            direction: Direction,
++        }
++
++        use serde::de::Error as _;
++        let wire = Wire::deserialize(deserializer)?;
++        let canonical = Scale::new(
++            wire.scale_type,
++            wire.tonic,
++            wire.octave,
++            wire.mode,
++            wire.direction,
++        )
++        .map_err(D::Error::custom)?;
++        if wire.intervals != canonical.intervals {
++            return Err(D::Error::custom(
++                "scale intervals do not match its type, mode, and direction",
++            ));
++        }
++        Ok(Self {
++            tonic: wire.tonic,
++            octave: wire.octave,
++            scale_type: wire.scale_type,
++            mode: wire.mode,
++            intervals: wire.intervals,
++            direction: wire.direction,
++        })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use crate::note::NoteLetter;
++    use strum::IntoEnumIterator;
++
++    fn allowed(scale_type: ScaleType, mode: Option<Mode>) -> bool {
++        match scale_type {
++            ScaleType::Diatonic => {
++                mode.is_none()
++                    || matches!(
++                        mode,
++                        Some(
++                            Mode::Ionian
++                                | Mode::Dorian
++                                | Mode::Phrygian
++                                | Mode::Lydian
++                                | Mode::Mixolydian
++                                | Mode::Aeolian
++                                | Mode::Locrian
++                        )
++                    )
++            }
++            ScaleType::HarmonicMinor => mode.is_none() || mode == Some(Mode::HarmonicMinor),
++            ScaleType::MelodicMinor => mode.is_none() || mode == Some(Mode::MelodicMinor),
++            ScaleType::PentatonicMajor => mode.is_none() || mode == Some(Mode::PentatonicMajor),
++            ScaleType::PentatonicMinor => mode.is_none() || mode == Some(Mode::PentatonicMinor),
++            ScaleType::Blues => mode.is_none() || mode == Some(Mode::Blues),
++            ScaleType::Chromatic => mode.is_none() || mode == Some(Mode::Chromatic),
++            ScaleType::WholeTone => mode.is_none() || mode == Some(Mode::WholeTone),
++            ScaleType::Octatonic => mode.is_none(),
++        }
++    }
++
++    #[test]
++    fn core_sound_contract_scale_matrix_views_and_atomic_pattern() {
++        let modes = std::iter::once(None)
++            .chain(Mode::iter().map(Some))
++            .collect::<Vec<_>>();
++        let mut accepted = 0;
++        let mut rejected = 0;
++        for scale_type in ScaleType::iter() {
++            for mode in modes.iter().copied() {
++                for direction in [Direction::Ascending, Direction::Descending] {
++                    let valid = allowed(scale_type, mode);
++                    let result =
++                        Scale::new(scale_type, Pitch::new(NoteLetter::C, 0), 4, mode, direction);
++                    assert_eq!(
++                        result.is_ok(),
++                        valid,
++                        "{scale_type:?} {mode:?} {direction:?}"
++                    );
++                    if valid {
++                        accepted += 1;
++                    } else {
++                        rejected += 1;
++                        assert!(matches!(result, Err(ScaleError::IncompatibleMode { .. })));
++                    }
++                }
++            }
++        }
++        assert_eq!((accepted, rejected), (46, 224));
++
++        let mut scale = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::G, 0),
++            4,
++            Some(Mode::Ionian),
++            Direction::Ascending,
++        )
++        .unwrap();
++        let before = scale.clone();
++        assert!(scale
++            .set_pattern(
++                ScaleType::Diatonic,
++                Some(Mode::PentatonicMajor),
++                Direction::Descending
++            )
++            .is_err());
++        assert_eq!(scale, before);
++        let notes = scale.notes().unwrap();
++        assert_eq!(
++            notes.iter().map(|n| n.pitch.as_u8()).collect::<Vec<_>>(),
++            scale.pitch_classes_in_traversal_order()
++        );
++
++        let mut high = scale.clone();
++        high.set_octave(u8::MAX);
++        assert!(high.notes().is_err());
++        assert_eq!(high.pitch_classes_in_traversal_order().len(), 8);
++
++        let c_sharp = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::C, 1),
++            4,
++            Some(Mode::Ionian),
++            Direction::Ascending,
++        )
++        .unwrap();
++        assert_eq!(
++            c_sharp.notes().unwrap()[6],
++            Note::new(Pitch::new(NoteLetter::B, 1), 4)
++        );
++        let g_flat = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::G, -1),
++            4,
++            Some(Mode::Ionian),
++            Direction::Ascending,
++        )
++        .unwrap();
++        assert_eq!(
++            g_flat.notes().unwrap()[3],
++            Note::new(Pitch::new(NoteLetter::C, -1), 5)
++        );
++    }
++
++    #[cfg(feature = "serde")]
++    #[test]
++    fn core_sound_contract_scale_dependent_wire_validation() {
++        let scale = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::C, 0),
++            4,
++            None,
++            Direction::Ascending,
++        )
++        .unwrap();
++        let value = serde_json::to_value(&scale).unwrap();
++        assert!(serde_json::from_value::<Scale>(value.clone()).is_ok());
++        let mut missing_mode = value.clone();
++        missing_mode.as_object_mut().unwrap().remove("mode");
++        assert!(serde_json::from_value::<Scale>(missing_mode).is_err());
++        let mut unknown = value.clone();
++        unknown["extra"] = serde_json::json!(true);
++        assert!(serde_json::from_value::<Scale>(unknown).is_err());
++        let mut incompatible = value.clone();
++        incompatible["mode"] = serde_json::json!("PentatonicMajor");
++        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
++        let mut noncanonical = value.clone();
++        noncanonical["intervals"][0]["quality"] = serde_json::json!("Minor");
++        assert!(serde_json::from_value::<Scale>(noncanonical).is_err());
++        let mut equivalent = value;
++        equivalent["mode"] = serde_json::json!("Ionian");
++        assert!(serde_json::from_value::<Scale>(equivalent).is_ok());
++
++        let ascending = Scale::new(
++            ScaleType::MelodicMinor,
++            Pitch::new(NoteLetter::C, 0),
++            4,
++            Some(Mode::MelodicMinor),
++            Direction::Ascending,
++        )
++        .unwrap();
++        let mut stale = serde_json::to_value(ascending).unwrap();
++        stale["direction"] = serde_json::json!("Descending");
++        assert!(serde_json::from_value::<Scale>(stale).is_err());
++        let diatonic = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::C, 0),
++            4,
++            None,
++            Direction::Ascending,
++        )
++        .unwrap();
++        let mut equivalent_direction = serde_json::to_value(diatonic).unwrap();
++        equivalent_direction["direction"] = serde_json::json!("Descending");
++        assert!(serde_json::from_value::<Scale>(equivalent_direction).is_ok());
++    }
++}
+diff --git a/crates/mt/src/set_class/mod.rs b/crates/mt/src/set_class/mod.rs
+index d3ca8ab..87fa8d9 100644
+--- a/crates/mt/src/set_class/mod.rs
++++ b/crates/mt/src/set_class/mod.rs
+@@ -4,7 +4,7 @@ use std::collections::BTreeSet;
+ 
+ /// An unordered set of pitch classes (integers mod 12).
+ #[derive(Debug, Clone, PartialEq, Eq)]
+-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
++#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct PitchClassSet {
+     pcs: BTreeSet<u8>,
+ }
+@@ -31,6 +31,7 @@ impl PitchClassSet {
+ 
+     /// T_n: transpose all pitch classes by n.
+     pub fn transpose(&self, n: u8) -> Self {
++        let n = n % 12;
+         PitchClassSet {
+             pcs: self.pcs.iter().map(|&pc| (pc + n) % 12).collect(),
+         }
+@@ -38,6 +39,7 @@ impl PitchClassSet {
+ 
+     /// I_n: invert then transpose. Each pc becomes (n - pc) mod 12.
+     pub fn invert(&self, n: u8) -> Self {
++        let n = n % 12;
+         PitchClassSet {
+             pcs: self.pcs.iter().map(|&pc| (n + 12 - pc) % 12).collect(),
+         }
+@@ -113,6 +115,60 @@ impl PitchClassSet {
+     }
+ }
+ 
++#[cfg(feature = "serde")]
++impl<'de> serde::Deserialize<'de> for PitchClassSet {
++    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
++    where
++        D: serde::Deserializer<'de>,
++    {
++        #[derive(serde::Deserialize)]
++        struct Wire {
++            pcs: Vec<u8>,
++        }
++        use serde::de::Error as _;
++        let wire = Wire::deserialize(deserializer)?;
++        if wire.pcs.iter().any(|pc| *pc >= 12) {
++            return Err(D::Error::custom("pitch classes must be in 0..12"));
++        }
++        Ok(Self {
++            pcs: wire.pcs.into_iter().collect(),
++        })
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn core_sound_contract_pitch_class_raw_arithmetic_and_wire_boundaries() {
++        assert_eq!(PitchClassSet::new(&[255]).pcs, [3].into_iter().collect());
++        let set = PitchClassSet::new(&[0, 11]);
++        assert_eq!(set.transpose(u8::MAX).pcs, [2, 3].into_iter().collect());
++        assert_eq!(set.invert(u8::MAX).pcs, [3, 4].into_iter().collect());
++    }
++
++    #[cfg(feature = "serde")]
++    #[test]
++    fn core_sound_contract_pitch_class_set_wire_validation() {
++        let set = PitchClassSet::new(&[0, 2, 7]);
++        let value = serde_json::to_value(set).unwrap();
++        let mut duplicate = value.clone();
++        duplicate["pcs"] = serde_json::json!([7, 0, 7, 2]);
++        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();
++        assert_eq!(decoded, PitchClassSet::new(&[0, 2, 7]));
++        let mut unknown = value.clone();
++        unknown["ignored"] = serde_json::json!(true);
++        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());
++        let mut out_of_range = value.clone();
++        out_of_range["pcs"] = serde_json::json!([255]);
++        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
++        let mut missing = value;
++        missing.as_object_mut().unwrap().remove("pcs");
++        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
++    }
++}
++
+ fn zero_based(nf: &[u8]) -> Vec<u8> {
+     if nf.is_empty() {
+         return vec![];
+diff --git a/crates/mt/src/voice_leading/mod.rs b/crates/mt/src/voice_leading/mod.rs
+index 427b537..07f44a9 100644
+--- a/crates/mt/src/voice_leading/mod.rs
++++ b/crates/mt/src/voice_leading/mod.rs
+@@ -25,7 +25,7 @@ pub struct VoiceLeading {
+ 
+ /// Convert a Note to an absolute pitch number for distance calculation.
+ fn absolute_pitch(note: &Note) -> i16 {
+-    note.octave as i16 * 12 + note.pitch.as_u8() as i16
++    note.absolute_semitones()
+ }
+ 
+ /// Find the voice assignment that minimizes total semitone movement.
+@@ -60,8 +60,8 @@ pub fn minimal_movement(from: &[Note], to: &[Note]) -> VoiceLeading {
+     let mut movements = Vec::with_capacity(n);
+     let mut total: u16 = 0;
+     for (i, &j) in best_perm.iter().enumerate() {
+-        let dist = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
+-        total += dist.unsigned_abs();
++        let dist = i32::from(absolute_pitch(&to[j])) - i32::from(absolute_pitch(&from[i]));
++        total += dist.unsigned_abs() as u16;
+         movements.push(VoiceMovement {
+             from: from[i].clone(),
+             to: to[j].clone(),
+@@ -89,8 +89,8 @@ fn permute(
+             .iter()
+             .enumerate()
+             .map(|(i, &j)| {
+-                let d = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
+-                d.unsigned_abs()
++                let d = i32::from(absolute_pitch(&to[j])) - i32::from(absolute_pitch(&from[i]));
++                d.unsigned_abs() as u16
+             })
+             .sum();
+         if dist < *best_distance {
+diff --git a/crates/mt/tests/chord/test_chord.rs b/crates/mt/tests/chord/test_chord.rs
+index 27c9cdf..4ef5b8f 100644
+--- a/crates/mt/tests/chord/test_chord.rs
++++ b/crates/mt/tests/chord/test_chord.rs
+@@ -37,7 +37,7 @@ mod chord_tests {
+                 assert_notes(
+                     symbols,
+                     Chord::with_inversion(Pitch::from(chord.0), chord.1, chord.2, inversion as u8)
+-                        .notes(),
++                        .notes().unwrap(),
+                 );
+                 symbols.rotate_left(1);
+             }
+@@ -61,7 +61,7 @@ mod chord_tests {
+                 chord_desc.2,
+                 inversion as u8,
+             )
+-            .notes();
++            .notes().unwrap();
+             assert_eq!(
+                 notes
+                     .into_iter()
+@@ -77,8 +77,8 @@ mod chord_tests {
+         let chord = Chord::from_regex("F major");
+         assert!(chord.is_ok());
+         let chord = chord.unwrap();
+-        assert_notes(&[F, A, C], chord.notes());
+-        assert_eq!(chord.inversion, 0);
++        assert_notes(&[F, A, C], chord.notes().unwrap());
++        assert_eq!(chord.inversion(), 0);
+     }
+ 
+     #[test]
+@@ -89,10 +89,10 @@ mod chord_tests {
+         assert!(chord_num.is_ok());
+         let chord = chord.unwrap();
+         let chord_num = chord_num.unwrap();
+-        assert_notes(&[C, F, A], chord.notes());
+-        assert_notes(&[C, F, A], chord_num.notes());
+-        assert_eq!(chord.inversion, 2);
+-        assert_eq!(chord_num.inversion, 2);
++        assert_notes(&[C, F, A], chord.notes().unwrap());
++        assert_notes(&[C, F, A], chord_num.notes().unwrap());
++        assert_eq!(chord.inversion(), 2);
++        assert_eq!(chord_num.inversion(), 2);
+     }
+ 
+     #[test]
+@@ -117,7 +117,7 @@ mod chord_tests {
+ 
+         for chord_pair in chord_tuples.iter() {
+             let chord = Chord::from_string(chord_pair.1).unwrap();
+-            let (root, quality, number) = (chord.root, chord.quality, chord.number);
++            let (root, quality, number) = (chord.root(), chord.quality(), chord.number());
+             assert_eq!((root, quality, number), (chord_pair.0));
+         }
+     }
+@@ -163,15 +163,15 @@ mod chord_tests {
+         let default_chord = Chord::default();
+ 
+         // Verify default chord properties
+-        assert_eq!(default_chord.root, Pitch::new(NoteLetter::C, 0));
+-        assert_eq!(default_chord.octave, 4);
+-        assert_eq!(default_chord.quality, Quality::Major);
+-        assert_eq!(default_chord.number, Number::Triad);
+-        assert_eq!(default_chord.inversion, 0);
++        assert_eq!(default_chord.root(), Pitch::new(NoteLetter::C, 0));
++        assert_eq!(default_chord.octave(), 4);
++        assert_eq!(default_chord.quality(), Quality::Major);
++        assert_eq!(default_chord.number(), Number::Triad);
++        assert_eq!(default_chord.inversion(), 0);
+ 
+         // Default chord has empty intervals, so we need to create one properly
+         let c_major = Chord::new(Pitch::new(NoteLetter::C, 0), Quality::Major, Number::Triad);
+-        let notes = c_major.notes();
++        let notes = c_major.notes().unwrap();
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::C, 0));
+         assert_eq!(notes[1].pitch, Pitch::new(NoteLetter::E, 0));
+         assert_eq!(notes[2].pitch, Pitch::new(NoteLetter::G, 0));
+@@ -183,7 +183,7 @@ mod chord_tests {
+ 
+         // Major triad intervals: [4, 3]
+         let major_triad = Chord::from_interval(root, &[4, 3]).unwrap();
+-        let notes = major_triad.notes();
++        let notes = major_triad.notes().unwrap();
+         assert_eq!(notes.len(), 3);
+         assert_eq!(notes[0].pitch, root);
+         assert_eq!(notes[1].pitch, Pitch::new(NoteLetter::E, 0));
+@@ -191,7 +191,7 @@ mod chord_tests {
+ 
+         // Minor triad intervals: [3, 4]
+         let minor_triad = Chord::from_interval(root, &[3, 4]).unwrap();
+-        let notes = minor_triad.notes();
++        let notes = minor_triad.notes().unwrap();
+         assert_eq!(notes.len(), 3);
+         assert_eq!(notes[0].pitch, root);
+         assert_eq!(notes[1].pitch.as_u8(), 3); // Eb
+@@ -199,7 +199,7 @@ mod chord_tests {
+ 
+         // Dominant seventh: [4, 3, 3]
+         let dom7 = Chord::from_interval(root, &[4, 3, 3]).unwrap();
+-        let notes = dom7.notes();
++        let notes = dom7.notes().unwrap();
+         assert_eq!(notes.len(), 4);
+         assert_eq!(notes[3].pitch.as_u8(), 10); // Bb
+     }
+@@ -223,4 +223,28 @@ mod chord_tests {
+         assert_eq!(dim_triad_intervals[0].semitone_count, 3);
+         assert_eq!(dim_triad_intervals[1].semitone_count, 3);
+     }
++
++    #[cfg(feature = "serde")]
++    #[test]
++    fn core_sound_contract_chord_triad_inversion_wire_boundary() {
++        let chord = Chord::with_inversion(Pitch::from(C), Major, Triad, 2);
++        let wire = serde_json::to_value(&chord).unwrap();
++        assert_eq!(wire.as_object().unwrap().len(), 6);
++
++        let decoded = serde_json::from_value::<Chord>(wire.clone()).unwrap();
++        assert_eq!(decoded, chord);
++        assert_eq!(decoded.inversion(), 2);
++        assert_eq!(
++            decoded
++                .intervals()
++                .iter()
++                .map(|interval| interval.semitone_count)
++                .collect::<Vec<_>>(),
++            [4, 3]
++        );
++
++        let mut invalid = wire;
++        invalid["inversion"] = serde_json::json!(3);
++        assert!(serde_json::from_value::<Chord>(invalid).is_err());
++    }
+ }
+diff --git a/crates/mt/tests/chord/test_enharmonics.rs b/crates/mt/tests/chord/test_enharmonics.rs
+index e1535de..7e100c3 100644
+--- a/crates/mt/tests/chord/test_enharmonics.rs
++++ b/crates/mt/tests/chord/test_enharmonics.rs
+@@ -4,7 +4,7 @@ use theory::chord::{Chord, Number::*, Quality::*};
+ use theory::note::{NoteLetter, Notes, Pitch, PitchSymbol::*};
+ 
+ fn assert_chord_notes(expected: &[theory::note::PitchSymbol], chord: Chord) {
+-    let notes = chord.notes();
++    let notes = chord.notes().unwrap();
+     assert_eq!(
+         notes.len(),
+         expected.len(),
+@@ -165,14 +165,14 @@ mod chord_enharmonic_tests {
+ 
+         // First inversion: Bb Db Gb
+         let first_inv = Chord::with_inversion(root, Major, Triad, 1);
+-        let first_inv_notes = first_inv.notes();
++        let first_inv_notes = first_inv.notes().unwrap();
+         assert_eq!(Pitch::from(Bb), first_inv_notes[0].pitch);
+         assert_eq!(Pitch::from(Db), first_inv_notes[1].pitch);
+         assert_eq!(Pitch::from(Gb), first_inv_notes[2].pitch);
+ 
+         // Second inversion: Db Gb Bb
+         let second_inv = Chord::with_inversion(root, Major, Triad, 2);
+-        let second_inv_notes = second_inv.notes();
++        let second_inv_notes = second_inv.notes().unwrap();
+         assert_eq!(Pitch::from(Db), second_inv_notes[0].pitch);
+         assert_eq!(Pitch::from(Gb), second_inv_notes[1].pitch);
+         assert_eq!(Pitch::from(Bb), second_inv_notes[2].pitch);
+@@ -187,8 +187,8 @@ mod chord_enharmonic_tests {
+         let fs_major = Chord::new(Pitch::new(NoteLetter::F, 1), Major, Triad);
+         let gb_major = Chord::new(Pitch::new(NoteLetter::G, -1), Major, Triad);
+ 
+-        let fs_notes = fs_major.notes();
+-        let gb_notes = gb_major.notes();
++        let fs_notes = fs_major.notes().unwrap();
++        let gb_notes = gb_major.notes().unwrap();
+ 
+         // Same semitone content
+         let fs_semitones: Vec<u8> = fs_notes.iter().map(|n| n.pitch.as_u8()).collect();
+diff --git a/crates/mt/tests/chord/test_identify.rs b/crates/mt/tests/chord/test_identify.rs
+index dfcc200..3e808b0 100644
+--- a/crates/mt/tests/chord/test_identify.rs
++++ b/crates/mt/tests/chord/test_identify.rs
+@@ -12,10 +12,10 @@ mod identify_tests {
+         let matches = Chord::identify(&notes);
+         assert!(!matches.is_empty());
+         let first = &matches[0];
+-        assert_eq!(first.root.letter, NoteLetter::C);
+-        assert_eq!(first.quality, Quality::Major);
+-        assert_eq!(first.number, Number::Triad);
+-        assert_eq!(first.inversion, 0);
++        assert_eq!(first.root().letter, NoteLetter::C);
++        assert_eq!(first.quality(), Quality::Major);
++        assert_eq!(first.number(), Number::Triad);
++        assert_eq!(first.inversion(), 0);
+     }
+ 
+     #[test]
+@@ -23,9 +23,9 @@ mod identify_tests {
+         // E G C = C major first inversion
+         let notes: Vec<Pitch> = vec![E, G, C].into_iter().map(Pitch::from).collect();
+         let matches = Chord::identify(&notes);
+-        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::C
+-            && c.quality == Quality::Major
+-            && c.inversion == 1));
++        assert!(matches.iter().any(|c| c.root().letter == NoteLetter::C
++            && c.quality() == Quality::Major
++            && c.inversion() == 1));
+     }
+ 
+     #[test]
+@@ -35,7 +35,7 @@ mod identify_tests {
+         let matches = Chord::identify(&notes);
+         assert!(matches
+             .iter()
+-            .any(|c| c.root.letter == NoteLetter::C && c.quality == Quality::Major));
++            .any(|c| c.root().letter == NoteLetter::C && c.quality() == Quality::Major));
+     }
+ 
+     #[test]
+@@ -44,16 +44,16 @@ mod identify_tests {
+         let matches = Chord::identify(&notes);
+         assert!(matches
+             .iter()
+-            .any(|c| c.root.letter == NoteLetter::A && c.quality == Quality::Minor));
++            .any(|c| c.root().letter == NoteLetter::A && c.quality() == Quality::Minor));
+     }
+ 
+     #[test]
+     fn test_identify_seventh_chord() {
+         let notes: Vec<Pitch> = vec![G, B, D, F].into_iter().map(Pitch::from).collect();
+         let matches = Chord::identify(&notes);
+-        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::G
+-            && c.quality == Quality::Dominant
+-            && c.number == Number::Seventh));
++        assert!(matches.iter().any(|c| c.root().letter == NoteLetter::G
++            && c.quality() == Quality::Dominant
++            && c.number() == Number::Seventh));
+     }
+ 
+     #[test]
+@@ -61,9 +61,9 @@ mod identify_tests {
+         // G C E = C major second inversion
+         let notes: Vec<Pitch> = vec![G, C, E].into_iter().map(Pitch::from).collect();
+         let matches = Chord::identify(&notes);
+-        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::C
+-            && c.quality == Quality::Major
+-            && c.inversion == 2));
++        assert!(matches.iter().any(|c| c.root().letter == NoteLetter::C
++            && c.quality() == Quality::Major
++            && c.inversion() == 2));
+     }
+ 
+     #[test]
+diff --git a/crates/mt/tests/chord/test_regex.rs b/crates/mt/tests/chord/test_regex.rs
+index e280b6b..44cc9c5 100644
+--- a/crates/mt/tests/chord/test_regex.rs
++++ b/crates/mt/tests/chord/test_regex.rs
+@@ -5,9 +5,9 @@ use theory::note::{NoteLetter::*, Pitch};
+ fn assert_chords(table: Vec<(&str, Pitch, Quality, Number)>) {
+     for (string, pitch, quality, number) in table {
+         let chord = Chord::from_regex(string).unwrap();
+-        assert_eq!(chord.quality, quality);
+-        assert_eq!(chord.root, pitch);
+-        assert_eq!(chord.number, number);
++        assert_eq!(chord.quality(), quality);
++        assert_eq!(chord.root(), pitch);
++        assert_eq!(chord.number(), number);
+     }
+ }
+ 
+diff --git a/crates/mt/tests/coverage.rs b/crates/mt/tests/coverage.rs
+index 7b6033c..b6f780b 100644
+--- a/crates/mt/tests/coverage.rs
++++ b/crates/mt/tests/coverage.rs
+@@ -290,26 +290,26 @@ fn test_pitch_symbol_display_fb() {
+ #[test]
+ fn test_chord_from_regex_with_slash_inversion() {
+     let chord = Chord::from_regex("C/E").unwrap();
+-    assert_eq!(chord.inversion, 1);
++    assert_eq!(chord.inversion(), 1);
+ }
+ 
+ #[test]
+ fn test_chord_from_regex_with_numeric_inversion() {
+     let chord = Chord::from_regex("C/2").unwrap();
+-    assert_eq!(chord.inversion, 2);
++    assert_eq!(chord.inversion(), 2);
+ }
+ 
+ #[test]
+ fn test_chord_from_regex_dominant() {
+     let chord = Chord::from_regex("C dominant seventh").unwrap();
+-    assert_eq!(chord.quality, ChordQuality::Dominant);
+-    assert_eq!(chord.number, ChordNumber::Seventh);
++    assert_eq!(chord.quality(), ChordQuality::Dominant);
++    assert_eq!(chord.number(), ChordNumber::Seventh);
+ }
+ 
+ #[test]
+ fn test_chord_from_regex_diminished() {
+     let chord = Chord::from_regex("B diminished").unwrap();
+-    assert_eq!(chord.quality, ChordQuality::Diminished);
++    assert_eq!(chord.quality(), ChordQuality::Diminished);
+ }
+ 
+ #[test]
+@@ -322,8 +322,8 @@ fn test_chord_from_string_two_notes_unknown_pattern() {
+ #[test]
+ fn test_chord_from_string_major_triad() {
+     let chord = Chord::from_string("C E G").unwrap();
+-    assert_eq!(chord.root.letter, NoteLetter::C);
+-    assert_eq!(chord.quality, ChordQuality::Major);
++    assert_eq!(chord.root().letter, NoteLetter::C);
++    assert_eq!(chord.quality(), ChordQuality::Major);
+ }
+ 
+ #[test]
+@@ -443,8 +443,8 @@ fn test_diatonic_triads_d_major() {
+     use theory::harmony;
+     let chords = harmony::diatonic_triads(Pitch::new(NoteLetter::D, 0), Mode::Ionian);
+     assert_eq!(chords.len(), 7);
+-    assert_eq!(chords[0].quality, ChordQuality::Major);
+-    assert_eq!(chords[1].quality, ChordQuality::Minor);
++    assert_eq!(chords[0].quality(), ChordQuality::Major);
++    assert_eq!(chords[1].quality(), ChordQuality::Minor);
+ }
+ 
+ // ============================================================
+@@ -454,13 +454,13 @@ fn test_diatonic_triads_d_major() {
+ #[test]
+ fn test_scale_from_regex_harmonic_minor() {
+     let scale = Scale::from_regex("C harmonic minor").unwrap();
+-    assert_eq!(scale.scale_type, ScaleType::HarmonicMinor);
++    assert_eq!(scale.scale_type(), ScaleType::HarmonicMinor);
+ }
+ 
+ #[test]
+ fn test_scale_from_regex_melodic_minor() {
+     let scale = Scale::from_regex("C melodic minor").unwrap();
+-    assert_eq!(scale.scale_type, ScaleType::MelodicMinor);
++    assert_eq!(scale.scale_type(), ScaleType::MelodicMinor);
+ }
+ 
+ // ============================================================
+@@ -504,7 +504,7 @@ fn test_interval_invert_octave() {
+ #[test]
+ fn test_scale_default_notes() {
+     let scale = Scale::default();
+-    let notes = scale.notes();
++    let notes = scale.notes().unwrap();
+     assert_eq!(notes.len(), 8);
+     assert_eq!(notes[0].pitch.letter, NoteLetter::C);
+ }
+@@ -516,7 +516,7 @@ fn test_scale_default_notes() {
+ #[test]
+ fn test_chord_default_notes() {
+     let chord = Chord::default();
+-    let notes = chord.notes();
++    let notes = chord.notes().unwrap();
+     assert_eq!(notes.len(), 3);
+     assert_eq!(notes[0].pitch.letter, NoteLetter::C);
+ }
+@@ -544,7 +544,7 @@ fn test_format_notes_chord() {
+         ChordQuality::Major,
+         ChordNumber::Triad,
+     );
+-    let formatted = chord.format_notes();
++    let formatted = chord.format_notes().unwrap();
+     assert!(formatted.contains("Notes:"));
+     assert!(formatted.contains("1: C"));
+     assert!(formatted.contains("2: E"));
+@@ -554,7 +554,7 @@ fn test_format_notes_chord() {
+ #[test]
+ fn test_format_notes_scale() {
+     let scale = Scale::default();
+-    let formatted = scale.format_notes();
++    let formatted = scale.format_notes().unwrap();
+     assert!(formatted.contains("Notes:"));
+     assert!(formatted.contains("1: C"));
+ }
+@@ -567,7 +567,7 @@ fn test_print_notes_calls_format() {
+         ChordQuality::Major,
+         ChordNumber::Triad,
+     );
+-    chord.print_notes();
++    chord.print_notes().unwrap();
+ }
+ 
+ // ============================================================
+@@ -669,7 +669,7 @@ fn test_chord_notes_extended_ninths() {
+         ChordQuality::Dominant,
+         ChordNumber::Ninth,
+     );
+-    let notes = chord.notes();
++    let notes = chord.notes().unwrap();
+     assert_eq!(notes.len(), 5);
+ }
+ 
+@@ -680,7 +680,7 @@ fn test_chord_notes_extended_thirteenths() {
+         ChordQuality::Dominant,
+         ChordNumber::Thirteenth,
+     );
+-    let notes = chord.notes();
++    let notes = chord.notes().unwrap();
+     assert_eq!(notes.len(), 7);
+ }
+ 
+@@ -691,7 +691,7 @@ fn test_chord_notes_sus2_seventh() {
+         ChordQuality::Suspended2,
+         ChordNumber::Seventh,
+     );
+-    let notes = chord.notes();
++    let notes = chord.notes().unwrap();
+     assert_eq!(notes.len(), 4);
+ }
+ 
+diff --git a/crates/mt/tests/interval/test_interval.rs b/crates/mt/tests/interval/test_interval.rs
+index 55fe751..3b5e429 100644
+--- a/crates/mt/tests/interval/test_interval.rs
++++ b/crates/mt/tests/interval/test_interval.rs
+@@ -18,7 +18,7 @@ mod interval_tests {
+ 
+         let major_second = Interval::from_semitone(2).unwrap();
+         for i in 0..(notes.len() - 1) {
+-            let next_note = major_second.second_note_from(notes[i].clone());
++            let next_note = major_second.second_note_from(notes[i].clone()).unwrap();
+             assert_eq!(next_note.pitch, notes[i + 1].pitch);
+             assert_eq!(next_note.octave, notes[i + 1].octave);
+         }
+@@ -36,7 +36,9 @@ mod interval_tests {
+ 
+         let major_second = Interval::from_semitone(2).unwrap();
+         for i in 0..(notes.len() - 1) {
+-            let next_note = major_second.second_note_down_from(notes[i].clone());
++            let next_note = major_second
++                .second_note_down_from(notes[i].clone())
++                .unwrap();
+             assert_eq!(next_note.pitch, notes[i + 1].pitch);
+             assert_eq!(next_note.octave, notes[i + 1].octave);
+         }
+@@ -50,7 +52,7 @@ mod interval_tests {
+                 pitch: Pitch::from(C),
+                 octave,
+             };
+-            let next_note = octave_interval.second_note_from(note.clone());
++            let next_note = octave_interval.second_note_from(note.clone()).unwrap();
+             assert_eq!(next_note.octave, note.octave + 1);
+         }
+     }
+@@ -63,7 +65,7 @@ mod interval_tests {
+             pitch: Pitch::from(E),
+             octave: 4,
+         };
+-        let result = major_third.second_note_down_from(e4);
++        let result = major_third.second_note_down_from(e4).unwrap();
+         assert_eq!(result.pitch.as_u8(), 0); // C
+         assert_eq!(result.octave, 4);
+ 
+@@ -73,7 +75,7 @@ mod interval_tests {
+             pitch: Pitch::from(G),
+             octave: 4,
+         };
+-        let result = p5.second_note_down_from(g4);
++        let result = p5.second_note_down_from(g4).unwrap();
+         assert_eq!(result.pitch.as_u8(), 0); // C
+         assert_eq!(result.octave, 4);
+     }
+@@ -168,7 +170,7 @@ mod interval_tests {
+         let minor_third = Interval::from_semitone(3).unwrap();
+         let intervals = vec![major_third, minor_third];
+ 
+-        let notes = Interval::to_notes(root.clone(), intervals);
++        let notes = Interval::to_notes(root.clone(), intervals).unwrap();
+         assert_eq!(notes.len(), 3);
+ 
+         // Check the root note
+@@ -198,7 +200,7 @@ mod interval_tests {
+         let perfect_fourth = Interval::from_semitone(5).unwrap();
+         let intervals = vec![perfect_fifth, perfect_fourth];
+ 
+-        let notes = Interval::to_notes_reverse(root.clone(), intervals);
++        let notes = Interval::to_notes_reverse(root.clone(), intervals).unwrap();
+         assert_eq!(notes.len(), 3);
+ 
+         // Check the root note (C4)
+diff --git a/crates/mt/tests/neo_riemannian/test_nr.rs b/crates/mt/tests/neo_riemannian/test_nr.rs
+index 136106b..930595a 100644
+--- a/crates/mt/tests/neo_riemannian/test_nr.rs
++++ b/crates/mt/tests/neo_riemannian/test_nr.rs
+@@ -2,6 +2,18 @@ extern crate music_comp_mt as theory;
+ use theory::chord::{Chord, Number, Quality};
+ use theory::neo_riemannian::{transform, transform_chain, NROperation};
+ use theory::note::{Pitch, PitchSymbol::*};
++use std::error::Error as StdError;
++
++fn transform_boxed(chord: &Chord, op: NROperation) -> Result<Chord, Box<dyn StdError>> {
++    Ok(transform(chord, op)?)
++}
++
++fn transform_chain_boxed(
++    chord: &Chord,
++    ops: &[NROperation],
++) -> Result<Vec<Chord>, Box<dyn StdError>> {
++    Ok(transform_chain(chord, ops)?)
++}
+ 
+ #[cfg(test)]
+ mod nr_tests {
+@@ -11,48 +23,48 @@ mod nr_tests {
+     fn test_p_major_to_minor() {
+         let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+         let result = transform(&c_major, NROperation::P).unwrap();
+-        assert_eq!(result.quality, Quality::Minor);
+-        assert_eq!(result.root.as_u8(), 0);
++        assert_eq!(result.quality(), Quality::Minor);
++        assert_eq!(result.root().as_u8(), 0);
+     }
+ 
+     #[test]
+     fn test_p_minor_to_major() {
+         let c_minor = Chord::new(Pitch::from(C), Quality::Minor, Number::Triad);
+         let result = transform(&c_minor, NROperation::P).unwrap();
+-        assert_eq!(result.quality, Quality::Major);
+-        assert_eq!(result.root.as_u8(), 0);
++        assert_eq!(result.quality(), Quality::Major);
++        assert_eq!(result.root().as_u8(), 0);
+     }
+ 
+     #[test]
+     fn test_r_c_major_to_a_minor() {
+         let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+         let result = transform(&c_major, NROperation::R).unwrap();
+-        assert_eq!(result.quality, Quality::Minor);
+-        assert_eq!(result.root.as_u8(), 9); // A
++        assert_eq!(result.quality(), Quality::Minor);
++        assert_eq!(result.root().as_u8(), 9); // A
+     }
+ 
+     #[test]
+     fn test_r_a_minor_to_c_major() {
+         let a_minor = Chord::new(Pitch::from(A), Quality::Minor, Number::Triad);
+         let result = transform(&a_minor, NROperation::R).unwrap();
+-        assert_eq!(result.quality, Quality::Major);
+-        assert_eq!(result.root.as_u8(), 0); // C
++        assert_eq!(result.quality(), Quality::Major);
++        assert_eq!(result.root().as_u8(), 0); // C
+     }
+ 
+     #[test]
+     fn test_l_c_major_to_e_minor() {
+         let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+         let result = transform(&c_major, NROperation::L).unwrap();
+-        assert_eq!(result.quality, Quality::Minor);
+-        assert_eq!(result.root.as_u8(), 4); // E
++        assert_eq!(result.quality(), Quality::Minor);
++        assert_eq!(result.root().as_u8(), 4); // E
+     }
+ 
+     #[test]
+     fn test_l_e_minor_to_c_major() {
+         let e_minor = Chord::new(Pitch::from(E), Quality::Minor, Number::Triad);
+         let result = transform(&e_minor, NROperation::L).unwrap();
+-        assert_eq!(result.quality, Quality::Major);
+-        assert_eq!(result.root.as_u8(), 0); // C
++        assert_eq!(result.quality(), Quality::Major);
++        assert_eq!(result.root().as_u8(), 0); // C
+     }
+ 
+     #[test]
+@@ -60,8 +72,8 @@ mod nr_tests {
+         let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+         let result =
+             transform(&transform(&chord, NROperation::P).unwrap(), NROperation::P).unwrap();
+-        assert_eq!(result.root.as_u8(), chord.root.as_u8());
+-        assert_eq!(result.quality, chord.quality);
++        assert_eq!(result.root().as_u8(), chord.root().as_u8());
++        assert_eq!(result.quality(), chord.quality());
+     }
+ 
+     #[test]
+@@ -69,8 +81,8 @@ mod nr_tests {
+         let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+         let result =
+             transform(&transform(&chord, NROperation::R).unwrap(), NROperation::R).unwrap();
+-        assert_eq!(result.root.as_u8(), chord.root.as_u8());
+-        assert_eq!(result.quality, chord.quality);
++        assert_eq!(result.root().as_u8(), chord.root().as_u8());
++        assert_eq!(result.quality(), chord.quality());
+     }
+ 
+     #[test]
+@@ -78,8 +90,8 @@ mod nr_tests {
+         let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+         let result =
+             transform(&transform(&chord, NROperation::L).unwrap(), NROperation::L).unwrap();
+-        assert_eq!(result.root.as_u8(), chord.root.as_u8());
+-        assert_eq!(result.quality, chord.quality);
++        assert_eq!(result.root().as_u8(), chord.root().as_u8());
++        assert_eq!(result.quality(), chord.quality());
+     }
+ 
+     #[test]
+@@ -88,8 +100,8 @@ mod nr_tests {
+         let chain =
+             transform_chain(&chord, &[NROperation::P, NROperation::R, NROperation::L]).unwrap();
+         assert_eq!(chain.len(), 4); // original + 3 transforms
+-        assert_eq!(chain[0].root.as_u8(), 0); // C major
+-        assert_eq!(chain[1].quality, Quality::Minor); // C minor (after P)
++        assert_eq!(chain[0].root().as_u8(), 0); // C major
++        assert_eq!(chain[1].quality(), Quality::Minor); // C minor (after P)
+     }
+ 
+     #[test]
+@@ -103,4 +115,37 @@ mod nr_tests {
+         let chord = Chord::new(Pitch::from(C), Quality::Diminished, Number::Triad);
+         assert!(transform(&chord, NROperation::P).is_err());
+     }
++
++    #[test]
++    fn external_boxed_error_consumer_preserves_results_and_sources() {
++        let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
++        let p = transform_boxed(&c_major, NROperation::P).unwrap();
++        assert_eq!(p.root().as_u8(), 0);
++        assert_eq!(p.quality(), Quality::Minor);
++        assert_eq!(c_major.quality(), Quality::Major);
++
++        let chain = transform_chain_boxed(&c_major, &[NROperation::P, NROperation::P]).unwrap();
++        assert_eq!(chain.len(), 3);
++        assert_eq!(chain[0], c_major);
++        assert_eq!(chain[1].quality(), Quality::Minor);
++        assert_eq!(chain[2], c_major);
++
++        for chord in [
++            Chord::new(Pitch::from(C), Quality::Diminished, Number::Triad),
++            Chord::new(Pitch::from(C), Quality::Major, Number::MajorSeventh),
++        ] {
++            for result in [
++                transform_boxed(&chord, NROperation::P),
++                transform_chain_boxed(&chord, &[NROperation::P]),
++            ] {
++                let error = result.unwrap_err();
++                let concrete = error.downcast_ref::<theory::neo_riemannian::NRError>().unwrap();
++                assert_eq!(
++                    concrete.to_string(),
++                    "Neo-Riemannian operations only apply to major/minor triads"
++                );
++                assert!(StdError::source(concrete).is_none());
++            }
++        }
++    }
+ }
+diff --git a/crates/mt/tests/note/test_notes_trait.rs b/crates/mt/tests/note/test_notes_trait.rs
+index 5216abb..3c1d833 100644
+--- a/crates/mt/tests/note/test_notes_trait.rs
++++ b/crates/mt/tests/note/test_notes_trait.rs
+@@ -11,7 +11,7 @@ mod notes_trait_tests {
+     fn test_chord_notes_trait() {
+         // Test that Chord implements Notes trait
+         let c_major = Chord::from_regex("C major").unwrap();
+-        let notes = c_major.notes();
++        let notes = c_major.notes().unwrap();
+ 
+         assert_eq!(notes.len(), 3);
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::C, 0));
+@@ -23,7 +23,7 @@ mod notes_trait_tests {
+     fn test_scale_notes_trait() {
+         // Test that Scale implements Notes trait
+         let c_major_scale = Scale::from_regex("C major").unwrap();
+-        let notes = c_major_scale.notes();
++        let notes = c_major_scale.notes().unwrap();
+ 
+         assert_eq!(notes.len(), 8); // Including the octave
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::C, 0));
+@@ -40,7 +40,7 @@ mod notes_trait_tests {
+     fn test_notes_trait_with_different_roots() {
+         // Test with G major scale
+         let g_major_scale = Scale::from_regex("G major").unwrap();
+-        let notes = g_major_scale.notes();
++        let notes = g_major_scale.notes().unwrap();
+ 
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::G, 0));
+         assert_eq!(notes[1].pitch, Pitch::new(NoteLetter::A, 0));
+@@ -56,7 +56,7 @@ mod notes_trait_tests {
+     fn test_notes_trait_with_flats() {
+         // Test with F major scale (has Bb)
+         let f_major_scale = Scale::from_regex("F major").unwrap();
+-        let notes = f_major_scale.notes();
++        let notes = f_major_scale.notes().unwrap();
+ 
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::F, 0));
+         assert_eq!(notes[1].pitch, Pitch::new(NoteLetter::G, 0));
+@@ -72,7 +72,7 @@ mod notes_trait_tests {
+     fn test_chord_notes_with_sharps_and_flats() {
+         // Test D minor chord
+         let d_minor = Chord::from_regex("D minor").unwrap();
+-        let notes = d_minor.notes();
++        let notes = d_minor.notes().unwrap();
+ 
+         assert_eq!(notes.len(), 3);
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::D, 0));
+@@ -81,7 +81,7 @@ mod notes_trait_tests {
+ 
+         // Test F# major chord
+         let fs_major = Chord::from_regex("F# major").unwrap();
+-        let notes = fs_major.notes();
++        let notes = fs_major.notes().unwrap();
+ 
+         assert_eq!(notes.len(), 3);
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::F, 1)); // F#
+@@ -93,7 +93,7 @@ mod notes_trait_tests {
+     fn test_notes_octave_progression() {
+         // Create a C major scale (default octave is 4)
+         let c_major = Scale::from_regex("C major").unwrap();
+-        let notes = c_major.notes();
++        let notes = c_major.notes().unwrap();
+ 
+         // First note should be at octave 4 (default)
+         assert_eq!(notes[0].octave, 4);
+@@ -111,7 +111,7 @@ mod notes_trait_tests {
+     fn test_seventh_chord_notes() {
+         // Test a seventh chord
+         let c_maj7 = Chord::from_regex("C major seventh").unwrap();
+-        let notes = c_maj7.notes();
++        let notes = c_maj7.notes().unwrap();
+ 
+         assert_eq!(notes.len(), 4);
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::C, 0));
+@@ -124,7 +124,7 @@ mod notes_trait_tests {
+     fn test_diminished_chord_notes() {
+         // Test a diminished chord
+         let b_dim = Chord::from_regex("B diminished").unwrap();
+-        let notes = b_dim.notes();
++        let notes = b_dim.notes().unwrap();
+ 
+         assert_eq!(notes.len(), 3);
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::B, 0));
+@@ -136,7 +136,7 @@ mod notes_trait_tests {
+     fn test_chromatic_scale_notes() {
+         // Test chromatic scale
+         let c_chromatic = Scale::from_regex("C chromatic").unwrap();
+-        let notes = c_chromatic.notes();
++        let notes = c_chromatic.notes().unwrap();
+ 
+         // Chromatic scale has 13 notes (12 semitones + octave)
+         assert_eq!(notes.len(), 13);
+diff --git a/crates/mt/tests/note/test_pitch.rs b/crates/mt/tests/note/test_pitch.rs
+index 824a934..e09d37c 100644
+--- a/crates/mt/tests/note/test_pitch.rs
++++ b/crates/mt/tests/note/test_pitch.rs
+@@ -1,5 +1,5 @@
+ extern crate music_comp_mt as theory;
+-use theory::interval::Interval;
++use theory::interval::{Interval, Number, Quality, Step};
+ use theory::note::{Note, NoteLetter, Pitch};
+ use theory::scale::Direction;
+ use NoteLetter::*;
+@@ -204,8 +204,9 @@ mod test_note {
+ 
+         // Test that intervals work across extreme octaves
+         let major_third = Interval::from_semitone(4).unwrap();
+-        let high_e = major_third.second_note_from(very_high.clone());
++        let high_e = major_third.second_note_from(very_high.clone()).unwrap();
+         assert_eq!(high_e.pitch, Pitch::new(NoteLetter::E, 0));
++        assert_eq!(high_e.octave, 127);
+     }
+ 
+     #[test]
+@@ -222,6 +223,106 @@ mod test_note {
+         assert_eq!(f_quintuple_sharp.as_u8(), 10); // F##### = Bb
+     }
+ 
++    #[test]
++    fn core_sound_contract_all_symbolic_pitch_classes_and_raw_interval_modular_operations() {
++        let letters = [C, D, E, F, G, A, B];
++        let naturals = [0i16, 2, 4, 5, 7, 9, 11];
++        for (letter_index, letter) in letters.into_iter().enumerate() {
++            for accidental in i8::MIN..=i8::MAX {
++                let pitch = Pitch::new(letter, accidental);
++                let expected = (naturals[letter_index] + i16::from(accidental)).rem_euclid(12) as u8;
++                assert_eq!(
++                    pitch.as_u8(),
++                    expected,
++                    "{}{} should reduce to pitch class {}",
++                    letter,
++                    accidental,
++                    expected
++                );
++            }
++        }
++
++        for input_pc in 0u8..12 {
++            let pitch = Pitch::from_u8(input_pc);
++            for raw in 0u8..=u8::MAX {
++                let interval = Interval::new(raw, Quality::Major, Number::Third, Some(Step::Half));
++                let reduced = raw % 12;
++                let expected_up = (input_pc + reduced) % 12;
++                let expected_down = (input_pc + 12 - reduced) % 12;
++                assert_eq!(pitch.transpose_up(&interval).as_u8(), expected_up);
++                assert_eq!(pitch.transpose_down(&interval).as_u8(), expected_down);
++                assert_eq!(Pitch::from_interval(pitch, interval).as_u8(), expected_up);
++                assert_eq!(Pitch::from_interval_down(pitch, interval).as_u8(), expected_down);
++                assert_eq!(
++                    Pitch::from_interval_with_context(
++                        pitch,
++                        interval,
++                        Some(theory::scale::Mode::Dorian),
++                        Direction::Ascending,
++                    )
++                    .as_u8(),
++                    expected_up
++                );
++                assert_eq!(
++                    Pitch::from_interval_down_with_context(
++                        pitch,
++                        interval,
++                        Some(theory::scale::Mode::Dorian),
++                        Direction::Descending,
++                    )
++                    .as_u8(),
++                    expected_down
++                );
++
++                let expected_simple = if raw <= 12 {
++                    raw
++                } else if reduced == 0 {
++                    12
++                } else {
++                    reduced
++                };
++                assert_eq!(interval.simple().semitone_count, expected_simple);
++                let expected_inverted = if raw == 12 {
++                    12
++                } else {
++                    (12 - reduced) % 12
++                };
++                assert_eq!(interval.invert().unwrap().semitone_count, expected_inverted);
++            }
++        }
++    }
++
++    #[test]
++    fn core_sound_contract_enharmonic_register_and_extreme_accidental_boundaries() {
++        let cb4 = Note::new(Pitch::new(NoteLetter::C, -1), 4);
++        let b3 = Note::new(Pitch::new(NoteLetter::B, 0), 3);
++        let b4 = Note::new(Pitch::new(NoteLetter::B, 0), 4);
++        let b_sharp3 = Note::new(Pitch::new(NoteLetter::B, 1), 3);
++        let c4 = Note::new(Pitch::new(NoteLetter::C, 0), 4);
++        let b_sharp4 = Note::new(Pitch::new(NoteLetter::B, 1), 4);
++        let c5 = Note::new(Pitch::new(NoteLetter::C, 0), 5);
++        assert_eq!(cb4.absolute_semitones(), 59);
++        assert_eq!(b3.absolute_semitones(), 59);
++        assert_eq!(b_sharp3.absolute_semitones(), 60);
++        assert_eq!(c4.absolute_semitones(), 60);
++        assert_eq!(b_sharp4.absolute_semitones(), 72);
++        assert_eq!(c5.absolute_semitones(), 72);
++        assert_eq!(cb4.pitch.as_u8(), b3.pitch.as_u8());
++        assert_ne!(cb4.pitch, b3.pitch);
++        assert_eq!(i32::from(b4.absolute_semitones()) - i32::from(cb4.absolute_semitones()), 12);
++        assert_eq!(i32::from(b_sharp4.absolute_semitones()) - i32::from(c4.absolute_semitones()), 12);
++
++        let flat_text = format!("C{}", "b".repeat(128));
++        let flat_128 = Pitch::try_parse(&flat_text).unwrap();
++        assert_eq!(flat_128.accidental, i8::MIN);
++        assert_eq!(flat_128.to_string(), flat_text);
++        assert!(Pitch::try_parse(&format!("C{}", "b".repeat(129))).is_none());
++        assert!(Pitch::try_parse(&format!("C{}", "#".repeat(128))).is_none());
++        assert!(Pitch::try_parse(&format!("C{}", "x".repeat(64))).is_none());
++        assert!(Pitch::try_parse("C#b").is_none());
++        assert!(Pitch::try_parse("Cb#").is_none());
++    }
++
+     #[test]
+     #[cfg(feature = "serde")]
+     fn test_pitch_serde_round_trip() {
+@@ -237,7 +338,7 @@ mod test_note {
+         );
+         let json = serde_json::to_string(&chord).unwrap();
+         let deserialized: theory::chord::Chord = serde_json::from_str(&json).unwrap();
+-        assert_eq!(chord.root, deserialized.root);
+-        assert_eq!(chord.quality, deserialized.quality);
++        assert_eq!(chord.root(), deserialized.root());
++        assert_eq!(chord.quality(), deserialized.quality());
+     }
+ }
+diff --git a/crates/mt/tests/scale/test_additional_scales.rs b/crates/mt/tests/scale/test_additional_scales.rs
+index 414ef44..927c4eb 100644
+--- a/crates/mt/tests/scale/test_additional_scales.rs
++++ b/crates/mt/tests/scale/test_additional_scales.rs
+@@ -3,7 +3,7 @@ use theory::note::{Notes, Pitch, PitchSymbol::*};
+ use theory::scale::{Direction, Mode, Scale, ScaleType};
+ 
+ fn assert_scale_notes(expected: &[theory::note::PitchSymbol], scale: Scale) {
+-    let notes = scale.notes();
++    let notes = scale.notes().unwrap();
+     assert_eq!(notes.len(), expected.len(), "Scale length mismatch");
+     for (i, expected_pitch) in expected.iter().enumerate() {
+         assert_eq!(
+@@ -151,7 +151,7 @@ mod additional_scale_tests {
+             Direction::Ascending,
+         )
+         .unwrap();
+-        let notes = scale.notes();
++        let notes = scale.notes().unwrap();
+         assert_eq!(
+             notes.len(),
+             13,
+@@ -194,7 +194,7 @@ mod additional_scale_tests {
+             Direction::Ascending,
+         )
+         .unwrap();
+-        let notes = scale.notes();
++        let notes = scale.notes().unwrap();
+         assert_eq!(
+             notes.len(),
+             7,
+@@ -206,31 +206,31 @@ mod additional_scale_tests {
+     fn test_scale_from_regex_new_types() {
+         // Test pentatonic major parsing
+         let scale = Scale::from_regex("C pentatonic major").unwrap();
+-        assert_eq!(scale.scale_type, ScaleType::PentatonicMajor);
+-        assert_eq!(scale.mode, Some(Mode::PentatonicMajor));
++        assert_eq!(scale.scale_type(), ScaleType::PentatonicMajor);
++        assert_eq!(scale.mode(), Some(Mode::PentatonicMajor));
+         assert_scale_notes(&[C, D, E, G, A, C], scale);
+ 
+         // Test pentatonic minor parsing
+         let scale = Scale::from_regex("A pentatonic minor").unwrap();
+-        assert_eq!(scale.scale_type, ScaleType::PentatonicMinor);
+-        assert_eq!(scale.mode, Some(Mode::PentatonicMinor));
++        assert_eq!(scale.scale_type(), ScaleType::PentatonicMinor);
++        assert_eq!(scale.mode(), Some(Mode::PentatonicMinor));
+         assert_scale_notes(&[A, C, D, E, G, A], scale);
+ 
+         // Test blues parsing
+         let scale = Scale::from_regex("E blues").unwrap();
+-        assert_eq!(scale.scale_type, ScaleType::Blues);
+-        assert_eq!(scale.mode, Some(Mode::Blues));
++        assert_eq!(scale.scale_type(), ScaleType::Blues);
++        assert_eq!(scale.mode(), Some(Mode::Blues));
+         assert_scale_notes(&[E, G, A, As, B, D, E], scale);
+ 
+         // Test chromatic parsing
+         let scale = Scale::from_regex("F chromatic").unwrap();
+-        assert_eq!(scale.scale_type, ScaleType::Chromatic);
+-        assert_eq!(scale.mode, Some(Mode::Chromatic));
++        assert_eq!(scale.scale_type(), ScaleType::Chromatic);
++        assert_eq!(scale.mode(), Some(Mode::Chromatic));
+ 
+         // Test whole tone parsing
+         let scale = Scale::from_regex("G whole tone").unwrap();
+-        assert_eq!(scale.scale_type, ScaleType::WholeTone);
+-        assert_eq!(scale.mode, Some(Mode::WholeTone));
++        assert_eq!(scale.scale_type(), ScaleType::WholeTone);
++        assert_eq!(scale.mode(), Some(Mode::WholeTone));
+     }
+ 
+     #[test]
+@@ -238,18 +238,18 @@ mod additional_scale_tests {
+         // Test abbreviated forms
+         let scale1 = Scale::from_regex("C pent maj").unwrap();
+         let scale2 = Scale::from_regex("C pentatonic major").unwrap();
+-        assert_eq!(scale1.scale_type, scale2.scale_type);
+-        assert_eq!(scale1.mode, scale2.mode);
++        assert_eq!(scale1.scale_type(), scale2.scale_type());
++        assert_eq!(scale1.mode(), scale2.mode());
+ 
+         let scale1 = Scale::from_regex("A pent min").unwrap();
+         let scale2 = Scale::from_regex("A pentatonic minor").unwrap();
+-        assert_eq!(scale1.scale_type, scale2.scale_type);
+-        assert_eq!(scale1.mode, scale2.mode);
++        assert_eq!(scale1.scale_type(), scale2.scale_type());
++        assert_eq!(scale1.mode(), scale2.mode());
+ 
+         let scale1 = Scale::from_regex("D wholetone").unwrap();
+         let scale2 = Scale::from_regex("D whole tone").unwrap();
+-        assert_eq!(scale1.scale_type, scale2.scale_type);
+-        assert_eq!(scale1.mode, scale2.mode);
++        assert_eq!(scale1.scale_type(), scale2.scale_type());
++        assert_eq!(scale1.mode(), scale2.mode());
+     }
+ 
+     #[test]
+@@ -264,7 +264,7 @@ mod additional_scale_tests {
+         )
+         .unwrap();
+ 
+-        let notes = scale.notes();
++        let notes = scale.notes().unwrap();
+         assert_eq!(notes.len(), 6); // Should include the octave
+ 
+         // First and last notes should be the same pitch (C)
+@@ -284,7 +284,7 @@ mod additional_scale_tests {
+         )
+         .unwrap();
+ 
+-        let notes = scale.notes();
++        let notes = scale.notes().unwrap();
+         // F# Major Pentatonic should use sharps, not flats
+         // F# G# A# C# D#
+         assert_eq!(notes[0].pitch, Pitch::from(Fs));
+diff --git a/crates/mt/tests/scale/test_exotic_scales.rs b/crates/mt/tests/scale/test_exotic_scales.rs
+index 6942298..b5b994f 100644
+--- a/crates/mt/tests/scale/test_exotic_scales.rs
++++ b/crates/mt/tests/scale/test_exotic_scales.rs
+@@ -4,7 +4,7 @@ use theory::note::{NoteLetter, Notes, Pitch, PitchSymbol::*};
+ use theory::scale::{Direction, Mode, Scale, ScaleType};
+ 
+ fn assert_scale_notes(expected: &[theory::note::PitchSymbol], scale: Scale) {
+-    let notes = scale.notes();
++    let notes = scale.notes().unwrap();
+     assert_eq!(
+         notes.len(),
+         expected.len(),
+@@ -43,7 +43,7 @@ mod exotic_scale_tests {
+         for (tonic, mode, expected_count) in test_cases {
+             let scale =
+                 Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();
+-            let notes = scale.notes();
++            let notes = scale.notes().unwrap();
+             assert_eq!(
+                 notes.len(),
+                 expected_count + 4, // 8 notes total
+@@ -65,7 +65,7 @@ mod exotic_scale_tests {
+         for (tonic, mode) in test_cases {
+             let scale =
+                 Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();
+-            let notes = scale.notes();
++            let notes = scale.notes().unwrap();
+ 
+             // Verify no enharmonic inconsistencies within the scale
+             let note_letters: Vec<_> = notes.iter().map(|n| n.pitch.letter).collect();
+diff --git a/crates/mt/tests/scale/test_regex.rs b/crates/mt/tests/scale/test_regex.rs
+index 240dc95..574907b 100644
+--- a/crates/mt/tests/scale/test_regex.rs
++++ b/crates/mt/tests/scale/test_regex.rs
+@@ -81,9 +81,9 @@ mod chord_regex_tests {
+ 
+         for (string, pitch, scale_type, mode) in table {
+             let scale = Scale::from_regex(string).unwrap();
+-            assert_eq!(scale.mode.unwrap(), mode);
+-            assert_eq!(scale.tonic, pitch);
+-            assert_eq!(scale.scale_type, scale_type);
++            assert_eq!(scale.mode().unwrap(), mode);
++            assert_eq!(scale.tonic(), pitch);
++            assert_eq!(scale.scale_type(), scale_type);
+         }
+     }
+ }
+diff --git a/crates/mt/tests/scale/test_scale.rs b/crates/mt/tests/scale/test_scale.rs
+index 436e68a..55b5625 100644
+--- a/crates/mt/tests/scale/test_scale.rs
++++ b/crates/mt/tests/scale/test_scale.rs
+@@ -11,6 +11,66 @@ fn assert_notes(symbols: &[PitchSymbol], notes: Vec<Note>) {
+     }
+ }
+ 
++#[cfg(feature = "serde")]
++fn duplicate_json_member(json: &str, key: &str) -> String {
++    let marker = format!("\"{key}\":");
++    let member_start = json.find(&marker).expect("serialized member exists");
++    let value_start = member_start + marker.len();
++    let bytes = json.as_bytes();
++    let mut end = value_start;
++    match bytes[value_start] {
++        b'"' => {
++            end += 1;
++            let mut escaped = false;
++            while end < bytes.len() {
++                let byte = bytes[end];
++                end += 1;
++                if escaped {
++                    escaped = false;
++                } else if byte == b'\\' {
++                    escaped = true;
++                } else if byte == b'"' {
++                    break;
++                }
++            }
++        }
++        b'{' | b'[' => {
++            let mut depth = 0usize;
++            let mut in_string = false;
++            let mut escaped = false;
++            while end < bytes.len() {
++                let byte = bytes[end];
++                end += 1;
++                if in_string {
++                    if escaped {
++                        escaped = false;
++                    } else if byte == b'\\' {
++                        escaped = true;
++                    } else if byte == b'"' {
++                        in_string = false;
++                    }
++                } else if byte == b'"' {
++                    in_string = true;
++                } else if byte == b'{' || byte == b'[' {
++                    depth += 1;
++                } else if byte == b'}' || byte == b']' {
++                    depth -= 1;
++                    if depth == 0 {
++                        break;
++                    }
++                }
++            }
++        }
++        _ => {
++            while end < bytes.len() && bytes[end] != b',' && bytes[end] != b'}' {
++                end += 1;
++            }
++        }
++    }
++    let member = &json[member_start..end];
++    format!("{{{member},{} }}", &json[1..json.len() - 1])
++}
++
+ #[cfg(test)]
+ mod scale_tests {
+     use super::*;
+@@ -39,7 +99,7 @@ mod scale_tests {
+             let (scale_type, mode) = scale_tuple;
+             let scale_ascending =
+                 Scale::new(*scale_type, Pitch::from(C), 4, *mode, Direction::Ascending).unwrap();
+-            assert_notes(pitches, scale_ascending.notes());
++            assert_notes(pitches, scale_ascending.notes().unwrap());
+ 
+             // Melodic minor descending uses natural minor — don't test as reversed ascending
+             if *scale_type != ScaleType::MelodicMinor {
+@@ -48,11 +108,11 @@ mod scale_tests {
+                         .unwrap();
+                 let mut pitches_descending = pitches.clone();
+                 pitches_descending.reverse();
+-                assert_notes(&pitches_descending, scale_descending.notes());
++                assert_notes(&pitches_descending, scale_descending.notes().unwrap());
+             }
+ 
+-            if scale_ascending.scale_type == Diatonic {
+-                if let Some(mode) = scale_ascending.mode {
++            if scale_ascending.scale_type() == Diatonic {
++                if let Some(mode) = scale_ascending.mode() {
+                     assert!(mode.is_diatonic());
+                 }
+             }
+@@ -68,7 +128,10 @@ mod scale_tests {
+         )
+         .unwrap();
+         // C descending melodic minor: C Bb Ab G F Eb D C
+-        assert_notes(&[C, Bb, Ab, G, F, Eb, D, C], mel_minor_desc.notes());
++        assert_notes(
++            &[C, Bb, Ab, G, F, Eb, D, C],
++            mel_minor_desc.notes().unwrap(),
++        );
+     }
+ 
+     #[test]
+@@ -82,7 +145,7 @@ mod scale_tests {
+         )
+         .unwrap();
+ 
+-        for (i, note) in scale.notes().iter().enumerate() {
++        for (i, note) in scale.notes().unwrap().iter().enumerate() {
+             assert_eq!(note.octave, if i <= 2 { 5 } else { 6 });
+         }
+     }
+@@ -289,8 +352,18 @@ mod scale_tests {
+             .unwrap();
+ 
+             // Verify that the semitone values are the same
+-            let notes1: Vec<u8> = scale1.notes().iter().map(|n| n.pitch.as_u8()).collect();
+-            let notes2: Vec<u8> = scale2.notes().iter().map(|n| n.pitch.as_u8()).collect();
++            let notes1: Vec<u8> = scale1
++                .notes()
++                .unwrap()
++                .iter()
++                .map(|n| n.pitch.as_u8())
++                .collect();
++            let notes2: Vec<u8> = scale2
++                .notes()
++                .unwrap()
++                .iter()
++                .map(|n| n.pitch.as_u8())
++                .collect();
+             assert_eq!(
+                 notes1, notes2,
+                 "{} should be enharmonically equivalent",
+@@ -331,18 +404,18 @@ mod scale_tests {
+     #[test]
+     fn test_scale_default() {
+         let default_scale = Scale::default();
+-        assert_eq!(default_scale.tonic, Pitch::new(NoteLetter::C, 0));
+-        assert_eq!(default_scale.octave, 4);
+-        assert_eq!(default_scale.scale_type, ScaleType::Diatonic);
+-        assert_eq!(default_scale.mode, Some(Mode::Ionian));
+-        assert_eq!(default_scale.direction, Direction::Ascending);
++        assert_eq!(default_scale.tonic(), Pitch::new(NoteLetter::C, 0));
++        assert_eq!(default_scale.octave(), 4);
++        assert_eq!(default_scale.scale_type(), ScaleType::Diatonic);
++        assert_eq!(default_scale.mode(), Some(Mode::Ionian));
++        assert_eq!(default_scale.direction(), Direction::Ascending);
+     }
+ 
+     #[test]
+     fn test_scale_descending() {
+         let c_major_desc =
+             Scale::from_regex_in_direction("C major", Direction::Descending).unwrap();
+-        let notes = c_major_desc.notes();
++        let notes = c_major_desc.notes().unwrap();
+ 
+         // In descending order, starting from C going down
+         assert_eq!(notes[0].pitch, Pitch::new(NoteLetter::C, 0));
+@@ -367,10 +440,218 @@ mod scale_tests {
+         )
+         .unwrap();
+ 
+-        let notes = dorian.notes();
++        let notes = dorian.notes().unwrap();
+         assert_eq!(notes[0].pitch, root);
+ 
+         // D Dorian has the same notes as C major
+         assert_eq!(notes[2].pitch, Pitch::new(NoteLetter::F, 0)); // Natural F, not F#
+     }
++
++    #[test]
++    fn core_sound_contract_scale_compatibility_matrix_and_ordered_views() {
++        let scale_types = [
++            ScaleType::Diatonic,
++            ScaleType::MelodicMinor,
++            ScaleType::HarmonicMinor,
++            ScaleType::PentatonicMajor,
++            ScaleType::PentatonicMinor,
++            ScaleType::Blues,
++            ScaleType::Chromatic,
++            ScaleType::WholeTone,
++            ScaleType::Octatonic,
++        ];
++        let modes = [
++            None,
++            Some(Mode::Ionian),
++            Some(Mode::Dorian),
++            Some(Mode::Phrygian),
++            Some(Mode::Lydian),
++            Some(Mode::Mixolydian),
++            Some(Mode::Aeolian),
++            Some(Mode::Locrian),
++            Some(Mode::HarmonicMinor),
++            Some(Mode::MelodicMinor),
++            Some(Mode::PentatonicMajor),
++            Some(Mode::PentatonicMinor),
++            Some(Mode::Blues),
++            Some(Mode::Chromatic),
++            Some(Mode::WholeTone),
++        ];
++        let directions = [Direction::Ascending, Direction::Descending];
++        let compatible = |scale_type, mode| match (scale_type, mode) {
++            (ScaleType::Diatonic, None)
++            | (
++                ScaleType::Diatonic,
++                Some(
++                    Mode::Ionian
++                        | Mode::Dorian
++                        | Mode::Phrygian
++                        | Mode::Lydian
++                        | Mode::Mixolydian
++                        | Mode::Aeolian
++                        | Mode::Locrian,
++                ),
++            )
++            | (ScaleType::HarmonicMinor, None | Some(Mode::HarmonicMinor))
++            | (ScaleType::MelodicMinor, None | Some(Mode::MelodicMinor))
++            | (ScaleType::PentatonicMajor, None | Some(Mode::PentatonicMajor))
++            | (ScaleType::PentatonicMinor, None | Some(Mode::PentatonicMinor))
++            | (ScaleType::Blues, None | Some(Mode::Blues))
++            | (ScaleType::Chromatic, None | Some(Mode::Chromatic))
++            | (ScaleType::WholeTone, None | Some(Mode::WholeTone))
++            | (ScaleType::Octatonic, None) => true,
++            _ => false,
++        };
++
++        let mut requests = 0;
++        let mut accepted = 0;
++        let mut rejected = 0;
++        for scale_type in scale_types {
++            for mode in modes {
++                for direction in directions {
++                    requests += 1;
++                    let allowed = compatible(scale_type, mode);
++                    let result = Scale::new(
++                        scale_type,
++                        Pitch::new(NoteLetter::C, 0),
++                        4,
++                        mode,
++                        direction,
++                    );
++                    if allowed {
++                        accepted += 1;
++                        let scale = result.unwrap();
++                        let notes = scale.notes().unwrap();
++                        let physical_pcs = notes
++                            .iter()
++                            .map(|note| note.pitch.as_u8())
++                            .collect::<Vec<_>>();
++                        assert_eq!(scale.pitch_classes_in_traversal_order(), physical_pcs);
++                    } else {
++                        rejected += 1;
++                        assert_eq!(
++                            result,
++                            Err(ScaleError::IncompatibleMode {
++                                scale_type,
++                                mode: mode.unwrap(),
++                            })
++                        );
++                    }
++                }
++            }
++        }
++        assert_eq!((requests, accepted, rejected), (270, 46, 224));
++
++        let mut scale = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::C, 0),
++            4,
++            Some(Mode::Ionian),
++            Direction::Ascending,
++        )
++        .unwrap();
++        let before = scale.clone();
++        assert_eq!(
++            scale.set_pattern(
++                ScaleType::PentatonicMajor,
++                Some(Mode::Dorian),
++                Direction::Descending,
++            ),
++            Err(ScaleError::IncompatibleMode {
++                scale_type: ScaleType::PentatonicMajor,
++                mode: Mode::Dorian,
++            })
++        );
++        assert_eq!(scale, before, "rejected set_pattern must be atomic");
++
++        let descending = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::C, 0),
++            4,
++            Some(Mode::Ionian),
++            Direction::Descending,
++        )
++        .unwrap();
++        assert_eq!(
++            descending.absolute_intervals(),
++            [0, 2, 4, 5, 7, 9, 11]
++                .into_iter()
++                .map(|value| Interval::from_semitone(value).unwrap())
++                .collect::<Vec<_>>()
++        );
++
++        let high = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::C, 0),
++            u8::MAX,
++            Some(Mode::Ionian),
++            Direction::Ascending,
++        )
++        .unwrap();
++        assert!(!high.pitch_classes_in_traversal_order().is_empty());
++        assert!(matches!(
++            high.notes(),
++            Err(ScaleError::Note(theory::note::NoteError::UnrepresentableNote { .. }))
++        ));
++    }
++
++    #[cfg(feature = "serde")]
++    #[test]
++    fn core_sound_contract_scale_dependent_wire_validation() {
++        let scale = Scale::new(
++            ScaleType::MelodicMinor,
++            Pitch::new(NoteLetter::C, 0),
++            4,
++            None,
++            Direction::Ascending,
++        )
++        .unwrap();
++        let value = serde_json::to_value(&scale).unwrap();
++        assert_eq!(value.as_object().unwrap().len(), 6);
++        assert!(value["mode"].is_null());
++        assert_eq!(serde_json::from_value::<Scale>(value.clone()).unwrap(), scale);
++
++        let json = serde_json::to_string(&value).unwrap();
++        for key in ["tonic", "octave", "scale_type", "mode", "intervals", "direction"] {
++            let mut missing = value.clone();
++            missing.as_object_mut().unwrap().remove(key);
++            assert!(serde_json::from_value::<Scale>(missing).is_err(), "missing {key}");
++            let duplicate = duplicate_json_member(&json, key);
++            assert!(serde_json::from_str::<Scale>(&duplicate).is_err(), "duplicate {key}");
++        }
++
++        let mut unknown = value.clone();
++        unknown["extra"] = serde_json::json!(true);
++        assert!(serde_json::from_value::<Scale>(unknown).is_err());
++
++        let mut incompatible = serde_json::to_value(Scale::default()).unwrap();
++        incompatible["mode"] = serde_json::json!("HarmonicMinor");
++        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
++
++        let mut stale_melodic_direction = value.clone();
++        stale_melodic_direction["direction"] = serde_json::json!("Descending");
++        assert!(serde_json::from_value::<Scale>(stale_melodic_direction).is_err());
++
++        let mut stale_recipe = serde_json::to_value(Scale::default()).unwrap();
++        stale_recipe["intervals"][0]["semitone_count"] = serde_json::json!(3);
++        assert!(serde_json::from_value::<Scale>(stale_recipe).is_err());
++
++        let mut equivalent_direction = serde_json::to_value(Scale::default()).unwrap();
++        equivalent_direction["direction"] = serde_json::json!("Descending");
++        let decoded = serde_json::from_value::<Scale>(equivalent_direction).unwrap();
++        assert_eq!(decoded.direction(), Direction::Descending);
++        assert_eq!(decoded.intervals(), Scale::default().intervals());
++
++        let high = Scale::new(
++            ScaleType::Diatonic,
++            Pitch::new(NoteLetter::C, 0),
++            u8::MAX,
++            Some(Mode::Ionian),
++            Direction::Ascending,
++        )
++        .unwrap();
++        let high_wire = serde_json::to_value(&high).unwrap();
++        assert_eq!(serde_json::from_value::<Scale>(high_wire).unwrap(), high);
++        assert!(high.notes().is_err());
++    }
+ }
