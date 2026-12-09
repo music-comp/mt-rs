@@ -1,0 +1,102 @@
+--- C1/crates/mt/examples/geodesic.rs
++++ C2/crates/mt/examples/geodesic.rs
+@@ -492,6 +492,24 @@
+ 
+         let (_, low_c) = resolve_endpoint(Orbit::Q777, 0, false, &space).unwrap();
+         assert_eq!(low_c.pitches(), [0, 7, 14, 21]);
++
++        for allow_inversions in [false, true] {
++            let (c4_set, c4) = resolve_endpoint(Orbit::Q777, 60, allow_inversions, &space).unwrap();
++            assert_eq!(c4.pitches()[0], 60);
++            assert_eq!(c4.to_pc_chord().unwrap(), c4_set);
++            assert_eq!(classify_orbit(&c4_set), Some(Orbit::Q777));
++            if !allow_inversions {
++                assert_eq!(c4.pitches(), [60, 67, 74, 81]);
++            }
++
++            let (low_set, low) =
++                resolve_endpoint(Orbit::Q777, 0, allow_inversions, &space).unwrap();
++            assert_eq!(low.pitches()[0], 0);
++            assert_eq!(low.to_pc_chord().unwrap(), low_set);
++            assert_eq!(classify_orbit(&low_set), Some(Orbit::Q777));
++
++            assert!(resolve_endpoint(Orbit::Q777, 127, allow_inversions, &space).is_err());
++        }
+     }
+ 
+     #[test]
+@@ -505,5 +523,24 @@
+         for (voicing, expected_set) in voicings.iter().zip(path) {
+             assert_eq!(voicing.to_pc_chord().unwrap(), expected_set);
+         }
+-    }
+-}
++
++        let fixed_path = [
++            PcChord::new([0, 2, 7, 9]).unwrap(),
++            PcChord::new([0, 2, 6, 9]).unwrap(),
++            PcChord::new([0, 2, 6, 8]).unwrap(),
++        ];
++        let fixed_start = VoicedChord::new([0, 7, 14, 21]).unwrap();
++        let fixed_end = VoicedChord::new([0, 6, 14, 20]).unwrap();
++        let (fixed_voicings, total_movement) =
++            render_geodesic(&fixed_path, &fixed_start, &fixed_end, false).unwrap();
++        assert_eq!(fixed_voicings.len(), 3);
++        assert_eq!(
++            fixed_voicings
++                .iter()
++                .map(VoicedChord::pitches)
++                .collect::<Vec<_>>(),
++            vec![[0, 7, 14, 21], [0, 6, 14, 21], [0, 6, 14, 20]]
++        );
++        assert_eq!(total_movement, 2);
++    }
++}
+--- C1/crates/mt/examples/orbit_progression.rs
++++ C2/crates/mt/examples/orbit_progression.rs
+@@ -426,6 +426,12 @@
+             [60, 67, 74, 81]
+         );
+         assert_eq!(
++            place_first_chord(Orbit::Q777, 48, &space)
++                .unwrap()
++                .pitches(),
++            [48, 55, 62, 69]
++        );
++        assert_eq!(
+             place_first_chord(Orbit::Q777, 0, &space).unwrap().pitches(),
+             [0, 7, 14, 21]
+         );
+@@ -436,11 +442,14 @@
+     fn scientific_octave_contract_dynamic_search_includes_lowest_octave() {
+         let space = BaseSpace::new();
+         let previous = VoicedChord::new([0, 7, 14, 21]).unwrap();
+-        assert_eq!(
+-            pick_next_chord(&previous, Orbit::Q777, &space)
+-                .unwrap()
+-                .pitches(),
+-            [0, 7, 14, 21]
+-        );
+-    }
+-}
++        let selected = pick_next_chord(&previous, Orbit::Q777, &space).unwrap();
++        assert_eq!(selected.pitches(), [0, 7, 14, 21]);
++        assert_eq!(min_voiced_chord_l1(&previous, &selected), 0);
++
++        let high_previous = VoicedChord::new([106, 113, 120, 127]).unwrap();
++        assert_eq!(high_previous.to_pc_chord().unwrap().pcs(), [0, 5, 7, 10]);
++        let high_selected = pick_next_chord(&high_previous, Orbit::Q777, &space).unwrap();
++        assert_eq!(high_selected.pitches(), [106, 113, 120, 127]);
++        assert_eq!(min_voiced_chord_l1(&high_previous, &high_selected), 0);
++    }
++}
+--- C1/crates/mt/examples/oth_ridge_verify.rs
++++ C2/crates/mt/examples/oth_ridge_verify.rs
+@@ -593,6 +593,7 @@
+     fn scientific_octave_contract_manual_voicing_bounds_and_seed() {
+         let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+         assert_eq!(pc_to_voicing(&cgda, 3).unwrap().pitches(), [48, 55, 62, 69]);
++        assert_eq!(pc_to_voicing(&cgda, 4).unwrap().pitches(), [60, 67, 74, 81]);
+         assert_eq!(pc_to_voicing(&cgda, -1).unwrap().pitches(), [0, 7, 14, 21]);
+         assert!(pc_to_voicing(&cgda, i8::MIN).is_none());
+         assert!(pc_to_voicing(&cgda, i8::MAX).is_none());
