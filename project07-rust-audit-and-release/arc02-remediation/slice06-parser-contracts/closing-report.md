@@ -126,12 +126,14 @@ The three routed Collaboration Framework posture guides were actually read in fu
 | S08 | Current doer close corrected; remains open | Source-cited readback, complete current queries, dated routed-guide chronology, known gaps, all-row walk, artifacts and three-part bubble-up are recorded in this correction and execution log. It is not independent verification. |
 | S09 | Not performed by CC | Root pins C2, then CDC independently verifies the candidate, writes the retrospective, and updates Arc02. |
 
+Root clerical placement correction, 2026-12-09: the unchanged returned Handback paragraph below is placed before the current three-part bubble-up so that the latter is the final closing section, per PM04/C1 review. The original returned order is preserved at planning06ae70c. This changes no doer statement, Source, proof, criterion, prompt or refinement count.
+
+### Handback
+
+All CC-launched native and consumer processes exited; no process remains under CC's ownership of SOURCE or SOURCE/target. Source and target are explicitly returned to Root for candidate pinning and CDC transfer. Root retains Git/index/remotes. CC performed no Git command, staging, commit, remote action, or independent acceptance.
+
 ### Current three-part bubble-up
 
 1. **Bounded06 result and integration state:** the two assigned documentation corrections and current author-side proof are complete. C1 source behavior and its eleven-gate/coverage result remain conditionally retained at their original identity; this return adds fresh C2 lint/docs and an all14-fence consumer. Candidate remains an uncommitted working tree at accepted05 HEAD. Root owns pinning, then CDC owns review and acceptance.
 2. **Unforeseen scope, dependencies, or sequence:** no parser, API, executable, test, fence, feature, dependency, lock, algorithm, OTH, or release-scope change was made in this refinement. Count distinctions and first-load limitations are recorded without forcing receipts. Planned stable15/A14 remains a separate later capability, not part of Slice06.
 3. **Specified versus delivered and remaining owners:** the two issued prose replacements, current lint/docs, README consumer, complete current lexical query, bounded hash/fence comparison, and honest close are delivered. All nine ledger statuses remain `open`; CDC's independent S01–S09 verdict/retrospective and dated Arc02 update remain outstanding. No release, publication, integration, commit, or higher-level acceptance is claimed.
-
-### Handback
-
-All CC-launched native and consumer processes exited; no process remains under CC's ownership of SOURCE or SOURCE/target. Source and target are explicitly returned to Root for candidate pinning and CDC transfer. Root retains Git/index/remotes. CC performed no Git command, staging, commit, remote action, or independent acceptance.
