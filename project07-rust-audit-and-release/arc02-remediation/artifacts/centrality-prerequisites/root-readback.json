@@ -1,0 +1,23 @@
+{
+  "reviewer": "root",
+  "date": "2026-12-08",
+  "scope": "Provisional RUST-004 design and mathematical prerequisite reproduction; no product/source acceptance",
+  "read": [
+    "Complete 95-line centrality-design.md",
+    "Complete derive_expectations.py and query.json",
+    "Complete immutable c5 quintal/centrality.rs, quartal/centrality.rs and base_space.rs"
+  ],
+  "query_reproduction": "Executed recorded immutable Git command; all 109 result lines exactly match callers.log byte-for-byte",
+  "math_reproduction": "Copied inspected pure-Python derivation into temporary directory, executed there, compared expected.json byte-for-byte with retained record",
+  "expected_json_sha256": "d504d7ad485941d0f18f34e472343926d1e458b5371378fe6890858cf3eb566c",
+  "vertices": 228,
+  "edges": 600,
+  "diameter": 8,
+  "maximum_shortest_path_count": 1136,
+  "unordered_endpoint_denominator": 25651,
+  "ordered_accumulation_denominator": 51302,
+  "sum_normalized": "94686/25651",
+  "maximum_normalized_float": 0.045638334234672145,
+  "fixture_note": "Exact rational components reach 298 bits. Future product regression can use the independently derived normalized_float field under the stated tolerance; do not assume rational integers fit u64 or add an unnecessary bigint/runtime dependency. Existing serde_json::Value dev support avoids enabling optional library serde merely to read a float fixture.",
+  "verdict": "Exact denominator correction, preservation/tie policies and independent oracles are coherent preparation. Detailed assignment still requires accepted-predecessor revalidation. No Rust candidate execution or implementation acceptance claimed."
+}
