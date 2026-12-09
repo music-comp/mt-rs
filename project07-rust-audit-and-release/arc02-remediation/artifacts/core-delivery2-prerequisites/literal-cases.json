@@ -1,0 +1,472 @@
+{
+  "author": "CDC / OpenAI GPT 6.1 Sol High",
+  "date": "2026-12-09",
+  "source_pin": "89a727e7455292b350a92fdb9b397129194b61ee",
+  "status": "Provisional future delivery 06 contract expectations, not Rust output or API acceptance; actual accepted 05 revalidation required",
+  "method": "Tokens/values specified from approved core-design section7 and actual immutable regex alternative policies; UTF-8 byte offsets independently derived with Python encoding and exact original-input byte slices. This is not a Rust regex/parser implementation or execution.",
+  "match_cases": [
+    {
+      "api": "Pitch::from_regex",
+      "input": "C♯minor",
+      "expected_value": "C sharp",
+      "match_text": "C♯",
+      "original_argument_utf8_byte_range": [
+        0,
+        4
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Pitch::from_regex",
+      "input": "CSminor",
+      "expected_value": "C sharp",
+      "match_text": "CS",
+      "original_argument_utf8_byte_range": [
+        0,
+        2
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Pitch::from_regex",
+      "input": "C𝄪minor",
+      "expected_value": "C double sharp",
+      "match_text": "C𝄪",
+      "original_argument_utf8_byte_range": [
+        0,
+        5
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Pitch::from_regex",
+      "input": "C♭major",
+      "expected_value": "C flat",
+      "match_text": "C♭",
+      "original_argument_utf8_byte_range": [
+        0,
+        4
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Pitch::from_regex",
+      "input": "C#minor",
+      "expected_value": "C sharp",
+      "match_text": "C#",
+      "original_argument_utf8_byte_range": [
+        0,
+        2
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Pitch::from_regex",
+      "input": "Csus2",
+      "expected_value": "C sharp",
+      "match_text": "Cs",
+      "original_argument_utf8_byte_range": [
+        0,
+        2
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Quality::from_regex",
+      "input": " minor tail",
+      "expected_value": "Minor",
+      "match_text": "min",
+      "original_argument_utf8_byte_range": [
+        3,
+        6
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Quality::from_regex",
+      "input": "  MAJOR tail ",
+      "expected_value": "Major",
+      "match_text": "MAJ",
+      "original_argument_utf8_byte_range": [
+        4,
+        7
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Quality::from_regex",
+      "input": " M \tseventh  ",
+      "expected_value": "Major",
+      "match_text": "M \t",
+      "original_argument_utf8_byte_range": [
+        3,
+        6
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Quality::from_regex",
+      "input": "  m \tseventh ",
+      "expected_value": "Minor",
+      "match_text": "m \t",
+      "original_argument_utf8_byte_range": [
+        4,
+        7
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Quality::from_regex",
+      "input": " M \t ",
+      "expected_value": "Major",
+      "match_text": "M",
+      "original_argument_utf8_byte_range": [
+        3,
+        4
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Quality::from_regex",
+      "input": " sus2 \tseventh ",
+      "expected_value": "Suspended2",
+      "match_text": "sus2 \t",
+      "original_argument_utf8_byte_range": [
+        3,
+        9
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Quality::from_regex",
+      "input": " sus2 \t ",
+      "expected_value": "Suspended2",
+      "match_text": "sus2",
+      "original_argument_utf8_byte_range": [
+        3,
+        7
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Mode::from_regex",
+      "input": "  IONIAN  ",
+      "expected_value": "Ionian",
+      "match_text": "IONIAN",
+      "original_argument_utf8_byte_range": [
+        4,
+        10
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Mode::from_regex",
+      "input": " minor tail",
+      "expected_value": "Aeolian",
+      "match_text": "min",
+      "original_argument_utf8_byte_range": [
+        3,
+        6
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Mode::from_regex",
+      "input": " dorian tail",
+      "expected_value": "Dorian",
+      "match_text": "dorian",
+      "original_argument_utf8_byte_range": [
+        3,
+        9
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Mode::from_regex",
+      "input": "junk blues",
+      "expected_value": "Blues",
+      "match_text": "blues",
+      "original_argument_utf8_byte_range": [
+        5,
+        10
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Mode::from_regex",
+      "input": " junk blues harmonic minor ",
+      "expected_value": "HarmonicMinor",
+      "match_text": "harmonic minor",
+      "original_argument_utf8_byte_range": [
+        14,
+        28
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Number::from_regex",
+      "input": "major seventh",
+      "expected_value": "MajorSeventh",
+      "match_text": "major seventh",
+      "original_argument_utf8_byte_range": [
+        0,
+        13
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Number::from_regex",
+      "input": "x MAJORSEVENTH tail",
+      "expected_value": "MajorSeventh",
+      "match_text": "MAJORSEVENTH",
+      "original_argument_utf8_byte_range": [
+        2,
+        14
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Number::from_regex",
+      "input": "ninth seventh",
+      "expected_value": "Seventh",
+      "match_text": "seventh",
+      "original_argument_utf8_byte_range": [
+        6,
+        13
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Number::from_regex",
+      "input": "ninth triad",
+      "expected_value": "Triad",
+      "match_text": "triad",
+      "original_argument_utf8_byte_range": [
+        6,
+        11
+      ],
+      "byte_slice_decodes_to_token": true
+    },
+    {
+      "api": "Number::from_regex",
+      "input": "triad major seventh",
+      "expected_value": "Triad",
+      "match_text": "triad",
+      "original_argument_utf8_byte_range": [
+        0,
+        5
+      ],
+      "byte_slice_decodes_to_token": true
+    }
+  ],
+  "negative_and_fallback_cases": [
+    {
+      "api": "Pitch::try_parse",
+      "input": "C#minor",
+      "expected": "None"
+    },
+    {
+      "api": "Pitch::try_parse",
+      "input": "C#b",
+      "expected": "None"
+    },
+    {
+      "api": "Pitch::from_regex",
+      "input": "C#b",
+      "expected": "InvalidPitch; maximal mixed prefix, no shorter retry"
+    },
+    {
+      "api": "Pitch::from_regex",
+      "input": "C♯b",
+      "expected": "InvalidPitch; maximal mixed prefix, no shorter retry"
+    },
+    {
+      "api": "Pitch::from_regex",
+      "input": " C#",
+      "expected": "InvalidPitch; raw prefix helper remains anchored without leading trim"
+    },
+    {
+      "api": "Quality::from_regex",
+      "input": "junk minor",
+      "expected": "Major with None Match; anchored fallback preserved"
+    },
+    {
+      "api": "Mode::from_regex",
+      "input": "junk dorian",
+      "expected": "ModeFromRegex; anchored Dorian preserved"
+    },
+    {
+      "api": "Number::from_regex",
+      "input": "7",
+      "expected": "InvalidRegex; no numeric vocabulary added"
+    }
+  ],
+  "composed_chord_cases": [
+    {
+      "input": "C minor major seventh",
+      "quality": "Minor",
+      "number": "MajorSeventh",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": " C♯ minor major seventh ",
+      "quality": "Minor",
+      "number": "MajorSeventh",
+      "root_accidental": 1,
+      "inversion": 0
+    },
+    {
+      "input": "CSminor",
+      "quality": "Minor",
+      "number": "Triad",
+      "root_accidental": 1,
+      "inversion": 0
+    },
+    {
+      "input": "C Major Seventh",
+      "quality": "Major",
+      "number": "Seventh",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": "C sus2",
+      "quality": "Suspended2",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": "Csus2",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 1,
+      "inversion": 0
+    },
+    {
+      "input": "C nonsense ninth",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": "C major nonsense ninth",
+      "quality": "Major",
+      "number": "Ninth",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": "C/G trailing",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 2
+    },
+    {
+      "input": "C/Fb",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": "C/7",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 1
+    },
+    {
+      "input": "C/255",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": "C/256",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": "C/",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 0
+    },
+    {
+      "input": "C//G",
+      "quality": "Major",
+      "number": "Triad",
+      "root_accidental": 0,
+      "inversion": 0
+    }
+  ],
+  "composed_scale_cases": [
+    {
+      "input": " C♯ dorian ",
+      "expected": "C sharp; Diatonic/Dorian; requested direction preserved"
+    },
+    {
+      "input": "CS minor",
+      "expected": "C sharp; Diatonic/Aeolian"
+    },
+    {
+      "input": "C nonsense blues",
+      "expected": "C; Blues/Blues, unanchored search preserved"
+    },
+    {
+      "input": "C nonsense dorian",
+      "expected": "ModeFromRegex, anchored alternative preserved"
+    }
+  ],
+  "numeric_guard_preservation": {
+    "guard_owner": "Accepted 05 required; do not duplicate numeric repair in 06",
+    "exact_128_flats": "Whole Pitch token valid; prefix followed by tail consumes all128 flats; a following sharp still makes the entire maximal captured prefix invalid",
+    "129_flats_or128_sharps": "InvalidPitch/None per existing accepted05 finite guard; no prefix retry",
+    "MIDI": "C♯4=61, B#3=60, B#4=72, Cb4=59; C10 typed range132; signed textual i16 boundary policy unchanged. These are planned preservation tests, not fresh executions."
+  },
+  "composed_error_preservation": [
+    {
+      "api": "Chord::from_regex",
+      "input": "",
+      "expected_error_after_accepted05": "InvalidRegex"
+    },
+    {
+      "api": "Chord::from_regex",
+      "input": "Q minor",
+      "expected_error_after_accepted05": "InvalidRegex"
+    },
+    {
+      "api": "Chord::from_regex",
+      "input": "C#b minor",
+      "expected_error_after_accepted05": "InvalidRegex"
+    },
+    {
+      "api": "Scale::from_regex",
+      "input": "",
+      "expected_error_after_accepted05": "InvalidRegex"
+    },
+    {
+      "api": "Scale::from_regex",
+      "input": " Q♯ major ",
+      "expected_error_after_accepted05": "InvalidRegex"
+    },
+    {
+      "api": "Scale::from_regex",
+      "input": "C#b minor",
+      "expected_error_after_accepted05": "InvalidRegex"
+    },
+    {
+      "api": "Scale::from_regex",
+      "input": "C invalid mode",
+      "expected_error_after_accepted05": "ModeFromRegex"
+    }
+  ]
+}
