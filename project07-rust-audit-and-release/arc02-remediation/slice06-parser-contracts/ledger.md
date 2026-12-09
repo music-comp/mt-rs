@@ -1,4 +1,4 @@
-# Delivery 06 parser contract ledger 
+# Delivery 06 parser contract ledger
 
 This initial ledger defines acceptance once Root issues the complete open set; it is not an acceptance verdict. Accepted predecessor is1923fcf84f366769d9a6cc04210a3a811499d09f; Root must publish/issue this open set and transfer source/target before CC starts. The first five columns become immutable when issued; amend openly through the authorized workflow if a criterion is wrong. CC records proposed dispositions and attested evidence; only the assigned independent reviewer accepts the rows.
 
