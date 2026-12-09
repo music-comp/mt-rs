@@ -433,5 +433,130 @@
       "crates/mt/src/interval/mod.rs::Interval::second_note_down_from",
       "crates/mt/src/chord/mod.rs::Chord::spelled_targets"
     ]
+  },
+  "harmony_and_analysis_teaching_limits": {
+    "utc": "2026-12-09T18:31:08.627955+00:00",
+    "state": "Provisional read-only preparation on frozen unaccepted final05 tree293e820c; no native execution or final14 documentation acceptance. Revalidate final accepted APIs before manual delivery.",
+    "sources": [
+      {
+        "path": "crates/mt/src/harmony/common_tones.rs",
+        "sha256": "3ad2cbb3a45799b6ec64eb3a9e715bea33d5b169ac91094714ffecdfb086cf96"
+      },
+      {
+        "path": "crates/mt/src/harmony/diatonic.rs",
+        "sha256": "c2c77becc1027842d549ef03d7154929e7a84426e1d3d2a6cf647a10b71f32b5"
+      },
+      {
+        "path": "crates/mt/src/harmony/compatibility.rs",
+        "sha256": "82b9ea5254775fd513843748a8bb3189a9eab6de7b920b0c68610ba8940d57d0"
+      },
+      {
+        "path": "crates/mt/src/harmony/pivot.rs",
+        "sha256": "3f82b26d0a8fbe99275f6cc1530d51a6fa1f976f4deeb089f0603f2c1bc1f24c"
+      },
+      {
+        "path": "crates/mt/src/analysis/roman.rs",
+        "sha256": "f4a5cec1abf47b27fcd52675c10c31e5fc5781a6d9eb373575ac818efe8f8711"
+      },
+      {
+        "path": "crates/mt/src/analysis/secondary.rs",
+        "sha256": "6be7f4db126a01633941e27f9edf9f339bad3f193b03f5c255123e67395b872c"
+      },
+      {
+        "path": "crates/mt/src/neo_riemannian/mod.rs",
+        "sha256": "b3865c539bf52ccb36e28151a2abbdbe3b5868c4ad236c826efc23832654e535"
+      },
+      {
+        "path": "crates/mt/src/scale/mod.rs",
+        "sha256": "9df364cff7f4ab8410e226bc67170ca838de9181761f5b14fccce685d68e3e9e"
+      },
+      {
+        "path": "crates/mt/src/scale/mode.rs",
+        "sha256": "8190b868826d5ecf6b03886163de72203fa97aad07e6e3a01e55d54fd485aa02"
+      },
+      {
+        "path": "crates/mt/src/scale/scale_type.rs",
+        "sha256": "74e473d156f4b2d262348acc89b285367a4c2cd97e319960bd6e02ccf500a94c"
+      }
+    ],
+    "actual_read_extent": "Full common_tones/diatonic/compatibility/pivot/roman/secondary/NR/mode/scale_type loaded; Scale1–380 includes entire identify implementation, parser/constructor/getters, not entire private tail. Full existing common_tones and roman tests loaded, remaining family tests only searched for exact anchors.",
+    "facts": [
+      "common_tones compares membership by PC but returns exact Pitch values from first argument in original order, retaining repeated occurrences. It does not construct a deduplicated sorted set; inferred [Cb,B] against [B] retains both spellings. Existing tests prove spelling/order/empty behavior; duplicate example still needs actual compiled manual consumer.",
+      "diatonic_triads/sevenths support only seven diatonic modes, return empty for harmonic/melodic minor and other named non-diatonic modes even where they have seven tones. The contextual restriction is Mode::is_diatonic, not cardinality alone.",
+      "roman_numeral finds a chord root degree by PC, then labels supplied quality/number. A Some result does not certify that all chord tones belong to the key. C minor under C Ionian statically labels i despite Eb; this example is not freshly run.",
+      "secondary_dominant is a Major-or-Dominant-quality root-relation recognizer over diatonic target degrees, excludes target I and does not inspect a following resolution/context. Do not teach it as a complete functional/historical analysis engine.",
+      "NR transform accepts only Major/Minor Triad, builds canonical PC spelling at default written register/root position. transform_chain starts with original clone; an empty operation list returns it unchanged without validating triad eligibility. Do not promise whole-object involution or validation on empty chain.",
+      "Scale::identify loops12 roots and14 Mode values with ScaleType::from_mode; its search has no Octatonic Mode even though Scale::new supports Octatonic with None. Empty input returns empty. Returned tonics use canonical Pitch::from_u8 spelling; results are pitch-class containment ordered by scale size, not a complete chord-scale harmonic suitability judgment."
+    ],
+    "proof_pending": "Final14 compiled examples and independent fresh-context tasks; current static source inspection is not runtime acceptance or a new audit finding."
+  },
+  "distance_and_cycle_teaching_routes": {
+    "utc": "2026-12-09T18:31:43.768678+00:00",
+    "state": "Read-only provisional final05 static inspection, no native or final07/14 acceptance.",
+    "sources": [
+      {
+        "path": "crates/mt/src/quintal/fiber.rs",
+        "sha256": "ba5bcbd84109eef6ca8307a0f2ca9bbac055ce990f0beff36b9beae53916e6b5"
+      },
+      {
+        "path": "crates/mt/src/voice_leading/min_l1.rs",
+        "sha256": "ebfed553a342d133a6aefdccef8bfa1a7b07049d31653e1d12edf367ad6f6497"
+      }
+    ],
+    "actual_read_extent": "Complete current fiber.rs and min_l1.rs loaded through EOF (bounded1–240 and full cat respectively). Existing07 readiness supplies proposed correction and independent oracles; not yet implemented.",
+    "facts": [
+      "Teach graph BFS edge count separately from MIDI L1 movement and generic spelled-Note assignment. Equal sounding values do not imply equal spelling, root spelling or register policy.",
+      "quintal::l1_distance pairs ascending stored arrays positionally. min_voiced_chord_l1 tries all24 permutations but both arrays are sorted real numbers, so uncrossing proves the same numerical minimum; current min_l1 prose suggesting positional is numerically nonoptimal for unrelated valid arrays is already explicitly owned by07 comment/test-name correction. Do not repeat that prose in manual or alter protected bounded24-permutation implementation during07.",
+      "For CGDA U0[48,55,62,69], U1[50,57,67,72], U2[55,60,69,74], U3[57,62,72,79], the fixed array inversion_cycle includes U0 throughU3. Its three forward successive L1 movements are12; U3 back to original U0 is36. A genuine next t1 gives U4=U0+12 with forward movement12, not original MIDI tuple. Projection closes afterfour; physical finite MIDI operation need not.",
+      "ChordScale steps[2,5,2,3] sum12 around sorted PCset[0,2,7,9], used pervoice to find next PC. They are neither quintal stack steps[7,7,7] nor physical voice gaps of every transformed tuple. Successor acts on allfour voices then sorts; do not teach moving only the bass/top byoneoctave."
+    ],
+    "proof_pending": "Use accepted07 APIs and actual final compiled comparison/cycle examples in14, not fresh runtime claims from this static read."
+  },
+  "pitch_symbol_teaching_limit": {
+    "state": "Static read of complete pitch_symbol.rs91lines and KeySignature183–374 methods; key spelling table1–179 not reloaded in this follow-up. Revalidate final14.",
+    "source_sha256": "6c73f5e2fe42de1233d2790638fd2fc378031f0bf9fc95a1c0ef182870872984",
+    "meaning": "PitchSymbol is a finite21-variant convenience vocabulary (naturals and selected single accidentals), despite its broad current type comment. Pitch supports any i8 accidental; use Pitch::new or validated whole-token parsing for spellings outside enum. PitchSymbol Display uses Unicode accidentals, while Pitch/Note Display use ASCII #/b and Note omits octave. Never infer serialized sound/spelling/octave solely from display text."
+  },
+  "future_self_manual_routing": {
+    "utc": "2026-12-09T18:33:25.508065+00:00",
+    "authority": "Operator explicitly requested docs by assistant for future-self to USE, LEARN, TEACH and MAINTAIN the entire repository, with docs/skills/library/SKILL.md + guides/ inspired by ai-engineering/knowledge Rust. This restates authorized14/P09 scope, not an issued packet or implementation.",
+    "entrypoint": "Keep essential domain distinctions and task-to-guide routes in a compact SKILL.md. Topic guides carry worked examples, actual source/test anchors, error domains, limits and maintenance implications. Load relevant guides progressively; no mandatory whole-manual reading for every task. No global skill installation, generated UI assets or generic Rust defaults.",
+    "capability_routes": {
+      "USE": "Choose actual crate/feature/API by input/output domain; compile complete feature-correct examples, handle real Result types, preserve spellings/order/register as requested. Show library and actualCLI/example routes.",
+      "LEARN": "Progress from spelling/PC/signed sound through interval/chord/scale, set-class forms, orderedOTH stacks and finite physical fibers/graph/modes, then contextual harmony and constrained algorithms. Explain choices and connections with checked examples rather than mirror function lists.",
+      "TEACH": "Carry one CGDA example across set/stack/voice/register/cyclicgap/normalprime/mode/graph views, plus Cb4/B3 and B#4/C5, to expose exactly what each representation forgets. Distinguish actual12-tone conventions and heuristic/subset interfaces from universal music-theory claims.",
+      "MAINTAIN": "Map all14 modules to implementation and meaningful tests, trace representation/error/serde/caller consequences, use actual native/feature/MSRV/package workflows, preserve orphan planning history and release-line conventions, verify actualREADME/skill examples after API changes. Describe publishing sequence without granting unrelated future external permission."
+    },
+    "provisional_guide_topics": [
+      "Getting started: repo/crate/import/bin names, features, prerequisites, complete first-use examples",
+      "Representations and domains: symbolic spelling, orderedPCviews, unorderedsets, physicalvoices/MIDI and conversion loss",
+      "Core APIs and recognition grammar: Note/Interval/Chord/Scale, caches/setters, errors, composition, parser limitations",
+      "Harmony and analysis: diatonic collections, common tones, compatibility/pivots, Roman/secondary heuristics and NR",
+      "OTH sets and named stacks: quintal/quartal construction, shared type compatibility, selection/duality and rendering",
+      "OTH physical fibers and geometry: finite operations, projections, graph metrics/geodesics/centrality and exact check scopes",
+      "OTH modes and functional views: sorted versus traversal orders, rotations/counts/parents/orbit vocabulary and provisional categories",
+      "Set-class analysis: normal versus prime versus IV, Forte subset and packing convention",
+      "Voice assignment and melody harmonization: objective/ties/widths, finite candidates/topK/validation and DP limits",
+      "Figured bass and counterpoint: exact spelling/context/error contracts and documented rule subset",
+      "CLI and executable/MIDI examples: actual args/output/errors, feature paths, IO/register/BPM/SMF boundaries",
+      "Maintaining and releasing: source/test map, appropriate guides/gates, docs, branches/planning, package/registry/tag/GHrelease composition"
+    ],
+    "module_coverage": [
+      "analysis",
+      "chord",
+      "counterpoint",
+      "figured_bass",
+      "harmonize",
+      "harmony",
+      "interval",
+      "neo_riemannian",
+      "note",
+      "quartal",
+      "quintal",
+      "scale",
+      "set_class",
+      "voice_leading"
+    ],
+    "finalization": "Topics are a provisional coverage route, not a required number of files. Resolve partition against accepted13/14 APIs/workflows, inspect actualsource and compile/run complete examples; metadata/link checks alone do not prove correctness. Fresh independent forward tasks get skill and minimal rawrepo only, no expected answer/chat/planning key."
   }
 }
