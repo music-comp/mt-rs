@@ -1,0 +1,225 @@
+[
+  {
+    "name": "workspace",
+    "argv": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--all-features",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:36:31.349566+00:00",
+    "elapsed_seconds": 15.012,
+    "exit": 0,
+    "log": "workspace.log"
+  },
+  {
+    "name": "default",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:36:46.361853+00:00",
+    "elapsed_seconds": 13.373,
+    "exit": 0,
+    "log": "default.log"
+  },
+  {
+    "name": "midi",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "midi",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:36:59.735478+00:00",
+    "elapsed_seconds": 13.197,
+    "exit": 0,
+    "log": "midi.log"
+  },
+  {
+    "name": "serde",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "serde",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:37:12.932309+00:00",
+    "elapsed_seconds": 13.131,
+    "exit": 0,
+    "log": "serde.log"
+  },
+  {
+    "name": "all-features",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:37:26.063607+00:00",
+    "elapsed_seconds": 13.083,
+    "exit": 0,
+    "log": "all-features.log"
+  },
+  {
+    "name": "lint",
+    "argv": [
+      "make",
+      "lint"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:37:39.146664+00:00",
+    "elapsed_seconds": 3.6,
+    "exit": 0,
+    "log": "lint.log"
+  },
+  {
+    "name": "docs",
+    "argv": [
+      "make",
+      "docs"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:37:42.746924+00:00",
+    "elapsed_seconds": 0.782,
+    "exit": 0,
+    "log": "docs.log"
+  },
+  {
+    "name": "coverage",
+    "argv": [
+      "cargo",
+      "llvm-cov",
+      "--workspace",
+      "--all-features",
+      "--locked",
+      "--summary-only",
+      "--fail-under-lines",
+      "90"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:37:43.528995+00:00",
+    "elapsed_seconds": 325.0,
+    "exit": 0,
+    "log": "coverage.log"
+  },
+  {
+    "name": "centrality-debug",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "centrality",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:43:08.529330+00:00",
+    "elapsed_seconds": 0.458,
+    "exit": 0,
+    "log": "centrality-debug.log"
+  },
+  {
+    "name": "centrality-release",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--all-features",
+      "--locked",
+      "--release",
+      "centrality",
+      "--",
+      "--nocapture"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:43:08.987214+00:00",
+    "elapsed_seconds": 4.657,
+    "exit": 0,
+    "log": "centrality-release.log"
+  },
+  {
+    "name": "farthest",
+    "argv": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "farthest",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:43:13.644330+00:00",
+    "elapsed_seconds": 1.558,
+    "exit": 0,
+    "log": "farthest.log"
+  },
+  {
+    "name": "ridge",
+    "argv": [
+      "cargo",
+      "run",
+      "--release",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "oth_ridge_verify",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/tmp/mt-rs-cdc-review-target",
+    "offline": true,
+    "started_utc": "2026-12-09T07:43:15.202928+00:00",
+    "elapsed_seconds": 2.665,
+    "exit": 0,
+    "log": "ridge.log"
+  }
+]

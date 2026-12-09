@@ -1,0 +1,23 @@
+# CDC retrospective — failed centrality candidate 1
+
+2026-12-09, CDC `/root/cdc`, OpenAI GPT 6.1 Sol High. This is a failure-learning record at the first independent gate, not slice/source acceptance. Candidate tree 44ae41a3, original CC `/root/cc` OpenAI GPT 6 Luna High; exact source/assignment, all nine dispositions and evidence are in [cdc-verification.md](cdc-verification.md). Review cutoff includes complete source/test/return inspection, ten fresh native gates, all five actual OTH README consumers and both real examples; source/lock stayed unchanged.
+
+## Outcome and observations
+
+The intended one-divisor repair works mathematically. Every one of 228 values, the global unordered identity, six saddles, fourteen ranks and protected graph behavior reproduce. The independently derived portable fixture, tight literal values and separate pair-distance identity distinguish the repair from an internally consistent doubled result. The conditional historical geometry record retains its actual source/method instead of becoming a fictitious new all-pairs run.
+
+The before-edit intake failed. Several required design/parent/manifest/process passages were recovered only at close; the complete chronology cannot be manufactured later. The receiving context eventually disclosed this and proposed deferred rather than falsely done, which made the failure actionable. The original prompt already required bounded complete loading/truncation recovery and an actual readback; the failure is not an ambiguity about whether summaries count as reading. The current intake’s owner/range/version claims also need precise reconciliation. Reading counts and a receipt cannot prove understanding.
+
+Executable README proof caught no numerical failure, but source review found that its B explanation omitted fractional shortest-path weighting and its explicitly required halving migration note was absent. This illustrates the limit of compiling/running comments: it verifies the actual statements, not the truth of surrounding prose. The public rustdoc’s correct definition was a useful positive control.
+
+Raw coverage passed, yet the doer summary swapped regions/functions/lines. Independent header/TOTAL inspection gives 95.50% lines, not 95.93%. Source eccentricity versus graph diameter and stale remaining-slice numbering likewise need semantic readback, not a successful command or a plausible aggregate. The current close also put freeze facts after the required final bubble-up.
+
+## Interpretation and concrete follow-through
+
+No numerical/algorithm defect was found. That does not justify changing the original S01 evidence/timing requirement or accepting the incomplete public/closing duties. There is insufficient evidence to assign intent, a general model capability limit or the cause of each prose omission. The observed mechanism is narrower: truncated required input was initially treated as sufficient, and later successful execution did not reconcile all original obligations or numeric/report meanings.
+
+Root proposes a fresh CC context at the same Operator-selected model and genuine clean-baseline recovery within corrective iteration 01. Hold write ownership through complete read-only intake/source reassessment and check the actual scoped readback before the existing transfer. Preserve C1’s source/records/failed review; do not replay a patch or relabel later reading as on time. The new implementation should genuinely establish pre-fix failures and rerun all original fresh gates. This addresses chronology through a new compliant attempt, not an exception to the criterion. No framework policy change, new human gate or refinement-counter reset is inferred.
+
+Watch the next actual gate for complete before-edit loading, truthful current coverage/identity labels, precise public mathematical prose and an accurate final three-part scope diff. A successful new attempt would support the local recovery; it would not isolate whether context replacement, checkpointing or other preparation caused the result. No comparative trial or measured efficiency claim is proposed. For future core preparation, preserve substantive source/guideline coverage while explicitly budgeting bounded reads and implementation/fix-loop headroom; this observation does not authorize skimming or weaker criteria.
+
+The prior review pattern of testing complete actual README fences was retained and worked as executable proof; source review remains independently necessary for meaning. All existing rows and original assignments remain discoverable. A03 and higher project/release acceptance remain open, and the unissued 05 draft is held pending a genuinely accepted predecessor.

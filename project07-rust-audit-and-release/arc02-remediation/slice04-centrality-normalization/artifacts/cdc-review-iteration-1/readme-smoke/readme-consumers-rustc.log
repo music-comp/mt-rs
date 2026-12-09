@@ -1,0 +1,118 @@
+{
+  "source": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "readme_sha256": "03e298a2fde2d695cf93519065cac7e615404b31da718f4ae9c73afeeb6f0c8b",
+  "library_rlib": "/private/tmp/mt-rs-cdc-review-target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib",
+  "library_features": [
+    "default",
+    "midi",
+    "serde"
+  ],
+  "consumers": [
+    {
+      "name": "fence01",
+      "source_lines": [
+        234,
+        295
+      ],
+      "sha256": "7f6fee6216a5080b8d6f1cbf564422370da4c09b79aa73e6f1f6b99cd4a14a86"
+    },
+    {
+      "name": "fence02",
+      "source_lines": [
+        301,
+        330
+      ],
+      "sha256": "fa2b216d53595937348f142a0b94a6992e93d3b4c7af29c9b5d61c6b0fab6e3b"
+    },
+    {
+      "name": "fence03",
+      "source_lines": [
+        336,
+        357
+      ],
+      "sha256": "ae2102920c7e6445a8418d701245fafe37ada06a5af0e7f64b1a9594f6859656"
+    },
+    {
+      "name": "fence04",
+      "source_lines": [
+        367,
+        407
+      ],
+      "sha256": "476eba67776e17b8313a8f7d0d049ded3164289ebb56254b1e4c5a4baa58d425"
+    },
+    {
+      "name": "fence05",
+      "source_lines": [
+        417,
+        429
+      ],
+      "sha256": "07f5a4edaa109b42c1545b2d9608696f864821d9e77138916cb6d551b7ac2b4b"
+    }
+  ]
+}
+
+COMPILE: rustc --edition=2021 --crate-name fence01 /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/src/fence01.rs --extern music_comp_mt=/private/tmp/mt-rs-cdc-review-target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib -L dependency=/private/tmp/mt-rs-cdc-review-target/debug/deps -o /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence01
+COMPILE EXIT: 0
+warning: unused imports: `count_geodesics`, `enumerate_all`, `l1_distance`, and `t1`
+ --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/src/fence01.rs:4:5
+  |
+4 |     enumerate_all, classify_orbit, distance, diameter, center,
+  |     ^^^^^^^^^^^^^
+5 |     betweenness_centrality, saddle_chords, count_geodesics, geodesic_distribution,
+  |                                            ^^^^^^^^^^^^^^^
+6 |     render_chord_dashed, render_pcset_dashed,
+7 |     chord_scale, inversion_cycle, l1_distance, t1,
+  |                                   ^^^^^^^^^^^  ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
+RUN: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence01
+RUN EXIT: 0
+
+COMPILE: rustc --edition=2021 --crate-name fence02 /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/src/fence02.rs --extern music_comp_mt=/private/tmp/mt-rs-cdc-review-target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib -L dependency=/private/tmp/mt-rs-cdc-review-target/debug/deps -o /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence02
+COMPILE EXIT: 0
+warning: unused imports: `PcChord`, `from_stacked_fourths`, `quartal_inversion_cycle`, and `quintal_to_quartal_structure`
+ --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/src/fence02.rs:4:25
+  |
+4 |     pure_quartal_stack, from_stacked_fourths,
+  |                         ^^^^^^^^^^^^^^^^^^^^
+5 |     quartal_inversion_cycle, quartal_l1_distances,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+6 |     quintal_to_quartal_structure, pc_chord_quartal_intervals,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |     BaseSpace, PcChord,
+  |                ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `self`
+ --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/src/fence02.rs:9:30
+  |
+9 | use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+  |                              ^^^^
+
+warning: 2 warnings emitted
+
+RUN: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence02
+RUN EXIT: 0
+
+COMPILE: rustc --edition=2021 --crate-name fence03 /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/src/fence03.rs --extern music_comp_mt=/private/tmp/mt-rs-cdc-review-target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib -L dependency=/private/tmp/mt-rs-cdc-review-target/debug/deps -o /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence03
+COMPILE EXIT: 0
+RUN: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence03
+RUN EXIT: 0
+
+COMPILE: rustc --edition=2021 --crate-name fence04 /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/src/fence04.rs --extern music_comp_mt=/private/tmp/mt-rs-cdc-review-target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib -L dependency=/private/tmp/mt-rs-cdc-review-target/debug/deps -o /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence04
+COMPILE EXIT: 0
+RUN: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence04
+RUN EXIT: 0
+
+COMPILE: rustc --edition=2021 --crate-name fence05 /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/src/fence05.rs --extern music_comp_mt=/private/tmp/mt-rs-cdc-review-target/debug/deps/libmusic_comp_mt-84333ffb002c40eb.rlib -L dependency=/private/tmp/mt-rs-cdc-review-target/debug/deps -o /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence05
+COMPILE EXIT: 0
+RUN: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/cdc-review-iteration-1/readme-smoke/bin/fence05
+RUN EXIT: 0
+Best progression: 10 semitones total movement
+  [45, 50, 56, 60]
+  [45, 50, 58, 64]
+  [45, 50, 59, 67]
