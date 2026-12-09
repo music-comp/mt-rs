@@ -1,0 +1,50 @@
+crates/mt-cli/src/cli.rs:69:    Scale {
+crates/mt-cli/src/cli.rs:82:    Chord {
+crates/mt-cli/src/cli.rs:178:        Commands::Scale {
+crates/mt-cli/src/cli.rs:183:        Commands::Chord { action, args } => run_chord(action, args),
+crates/mt/src/chord/mod.rs:18:pub struct Chord {
+crates/mt/src/chord/mod.rs:33:impl Chord {
+crates/mt/src/chord/mod.rs:43:        Chord {
+crates/mt/src/chord/mod.rs:149:                chord.inversion = inversion as u8;
+crates/mt/src/chord/mod.rs:265:impl Notes for Chord {
+crates/mt/src/chord/mod.rs:315:            notes.iter_mut().for_each(|note| note.octave -= diff);
+crates/mt/src/chord/mod.rs:321:                notes[i].octave = notes[i - 1].octave + 1;
+crates/mt/src/chord/mod.rs:323:                notes[i].octave = notes[i - 1].octave;
+crates/mt/src/chord/mod.rs:330:impl Default for Chord {
+crates/mt/src/chord/mod.rs:334:        Chord {
+crates/mt/src/interval/mod.rs:96:pub struct Interval {
+crates/mt/src/interval/mod.rs:107:impl Interval {
+crates/mt/src/interval/mod.rs:110:        Interval {
+crates/mt/src/interval/mod.rs:224:        Ok(Interval {
+crates/mt/src/interval/mod.rs:238:    pub fn simple(&self) -> Interval {
+crates/mt/src/interval/mod.rs:314:        Ok(Interval {
+crates/mt/src/interval/mod.rs:395:impl Default for Interval {
+crates/mt/src/interval/mod.rs:397:        Interval {
+crates/mt/src/interval/mod.rs:406:impl Display for Interval {
+crates/mt/src/interval/mod.rs:409:            Interval {
+crates/mt/src/interval/mod.rs:415:            Interval {
+crates/mt/src/interval/mod.rs:421:            Interval {
+crates/mt/src/interval/mod.rs:427:            Interval {
+crates/mt/src/scale/mod.rs:27:pub struct Scale {
+crates/mt/src/scale/mod.rs:42:impl Scale {
+crates/mt/src/scale/mod.rs:89:        Ok(Scale {
+crates/mt/src/scale/mod.rs:161:impl Notes for Scale {
+crates/mt/src/scale/mod.rs:200:impl Default for Scale {
+crates/mt/src/set_class/mod.rs:8:pub struct PitchClassSet {
+crates/mt/src/set_class/mod.rs:12:impl PitchClassSet {
+crates/mt/src/set_class/mod.rs:15:        PitchClassSet {
+crates/mt/src/set_class/mod.rs:34:        PitchClassSet {
+crates/mt/src/set_class/mod.rs:41:        PitchClassSet {
+crates/mt/tests/chord/test_enharmonics.rs:11:        "Chord {} should have {} notes, got {}",
+crates/mt/tests/chord/test_identify.rs:28:            && c.inversion == 1));
+crates/mt/tests/chord/test_identify.rs:66:            && c.inversion == 2));
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:20:        assert!(q5_is.is_some(), "Chord {:?} has no quintal IS", chord);
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:21:        assert!(q4_is.is_some(), "Chord {:?} has no quartal IS", chord);
+crates/mt/tests/quartal/test_types.rs:104:            "Chord {:?} has no selected quartal stack",
+crates/mt/tests/quartal/test_types.rs:109:            "Chord {:?} selected quartal modular steps not in [4,6]",
+crates/mt/tests/quintal/test_base_space.rs:31:            assert!(c.is_legal(), "Chord {:?} is not legal", c);
+crates/mt/tests/quintal/test_distance.rs:261:                "Chord {:?} has eccentricity {} < center eccentricity {}",
+crates/mt/tests/quintal/test_distance.rs:280:                    "Chord {:?} has min eccentricity but is not in center",
+crates/mt/tests/scale/test_exotic_scales.rs:11:        "Scale {:?} should have {} notes, got {}",
+crates/mt/tests/scale/test_exotic_scales.rs:50:                "Scale {:?} should have 8 notes",
+crates/mt/tests/scale/test_exotic_scales.rs:78:                "Scale {:?} should use each letter name exactly once in its 7 unique pitches",

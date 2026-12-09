@@ -1,0 +1,143 @@
+README.md:36:assert_eq!(chord.format_notes(), "Notes:\n  1: C\n  2: E\n  3: G\n");
+README.md:40:let notes = gm.notes();  // G, Bb, D — not G, A#, D
+README.md:157:| `midi` | Enables `Note::midi_pitch()` for MIDI pitch number conversion |
+crates/mt-cli/src/cli.rs:215:        Ok(scale) => Ok(scale.format_notes()),
+crates/mt-cli/src/cli.rs:237:        Ok(chord) => Ok(chord.format_notes()),
+crates/mt/examples/geodesic.rs:392:    let start_pitch = parse_midi_pitch(start_pitch_str)
+crates/mt/examples/geodesic.rs:394:    let end_pitch = parse_midi_pitch(end_pitch_str)
+crates/mt/examples/orbit_progression.rs:353:    let root_midi = parse_midi_pitch(root_pitch_str)
+crates/mt/src/chord/mod.rs:145:                    root_chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/src/chord/mod.rs:246:                .notes()
+crates/mt/src/chord/mod.rs:266:    fn notes(&self) -> Vec<Note> {
+crates/mt/src/chord/mod.rs:271:        let mut notes = Interval::to_notes(root_note, self.intervals.clone());
+crates/mt/src/counterpoint/mod.rs:23:fn absolute_pitch(note: &Note) -> i16 {
+crates/mt/src/counterpoint/mod.rs:28:    let diff = (absolute_pitch(b) - absolute_pitch(a)).unsigned_abs() as u8;
+crates/mt/src/counterpoint/mod.rs:63:    let cp_above = absolute_pitch(&counterpoint[0]) >= absolute_pitch(&cantus_firmus[0]);
+crates/mt/src/counterpoint/mod.rs:78:        let cp_pitch = absolute_pitch(&counterpoint[i]);
+crates/mt/src/counterpoint/mod.rs:79:        let cf_pitch = absolute_pitch(&cantus_firmus[i]);
+crates/mt/src/figured_bass/mod.rs:101:        scale.notes().iter().map(|n| n.pitch.as_u8()).collect()
+crates/mt/src/harmony/compatibility.rs:8:    let chord_pitches: Vec<Pitch> = chord.notes().iter().map(|n| n.pitch).collect();
+crates/mt/src/harmony/diatonic.rs:44:    let scale_notes = scale.notes();
+crates/mt/src/harmony/pivot.rs:31:        let pcs_a: HashSet<u8> = dc_a.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/src/harmony/pivot.rs:34:            let pcs_b: HashSet<u8> = dc_b.chord.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/src/interval/mod.rs:334:    pub fn second_note_from(self, first_note: Note) -> Note {
+crates/mt/src/interval/mod.rs:346:    pub fn second_note_down_from(self, first_note: Note) -> Note {
+crates/mt/src/interval/mod.rs:359:    pub fn to_notes(root: Note, intervals: impl IntoIterator<Item = Interval>) -> Vec<Note> {
+crates/mt/src/interval/mod.rs:365:            let interval_second_note = interval.second_note_from(interval_first_note);
+crates/mt/src/interval/mod.rs:373:    pub fn to_notes_reverse(
+crates/mt/src/interval/mod.rs:387:            let interval_second_note = interval.second_note_down_from(interval_first_note);
+crates/mt/src/lib.rs:29://! let scale_notes = scale.notes();
+crates/mt/src/lib.rs:34://! let chord_notes = chord.notes();
+crates/mt/src/note/mod.rs:37:    pub fn midi_pitch(&self) -> u8 {
+crates/mt/src/note/mod.rs:65:/// assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+crates/mt/src/note/mod.rs:66:/// assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+crates/mt/src/note/mod.rs:67:/// assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+crates/mt/src/note/mod.rs:68:/// assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+crates/mt/src/note/mod.rs:70:pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
+crates/mt/src/note/mod.rs:106:    fn notes(&self) -> Vec<Note>;
+crates/mt/src/note/mod.rs:117:    fn format_notes(&self) -> String {
+crates/mt/src/note/mod.rs:118:        let notes = self.notes();
+crates/mt/src/note/mod.rs:127:    fn print_notes(&self) {
+crates/mt/src/note/mod.rs:128:        print!("{}", self.format_notes());
+crates/mt/src/note/mod.rs:140:        assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+crates/mt/src/note/mod.rs:141:        assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+crates/mt/src/note/mod.rs:142:        assert_eq!(parse_midi_pitch("C0").unwrap(), 12);
+crates/mt/src/note/mod.rs:143:        assert_eq!(parse_midi_pitch("C-1").unwrap(), 0);
+crates/mt/src/note/mod.rs:144:        assert_eq!(parse_midi_pitch("C9").unwrap(), 120);
+crates/mt/src/note/mod.rs:145:        assert_eq!(parse_midi_pitch("G9").unwrap(), 127);
+crates/mt/src/note/mod.rs:150:        assert_eq!(parse_midi_pitch("C#3").unwrap(), 49);
+crates/mt/src/note/mod.rs:151:        assert_eq!(parse_midi_pitch("F#4").unwrap(), 66);
+crates/mt/src/note/mod.rs:152:        assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+crates/mt/src/note/mod.rs:157:        assert_eq!(parse_midi_pitch("Db3").unwrap(), 49);
+crates/mt/src/note/mod.rs:158:        assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+crates/mt/src/note/mod.rs:163:        assert_eq!(parse_midi_pitch("B\u{266d}3").unwrap(), 58);
+crates/mt/src/note/mod.rs:164:        assert_eq!(parse_midi_pitch("D\u{266d}3").unwrap(), 49);
+crates/mt/src/note/mod.rs:169:        assert_eq!(parse_midi_pitch("C\u{266f}4").unwrap(), 61);
+crates/mt/src/note/mod.rs:174:        assert!(parse_midi_pitch("C10").is_err());
+crates/mt/src/note/mod.rs:175:        assert!(parse_midi_pitch("G#9").is_err());
+crates/mt/src/note/mod.rs:180:        assert!(parse_midi_pitch("").is_err());
+crates/mt/src/note/mod.rs:181:        assert!(parse_midi_pitch("X3").is_err());
+crates/mt/src/note/mod.rs:182:        assert!(parse_midi_pitch("C").is_err());
+crates/mt/src/note/mod.rs:183:        assert!(parse_midi_pitch("3C").is_err());
+crates/mt/src/note/mod.rs:190:        assert_eq!(note.midi_pitch(), 60);
+crates/mt/src/note/mod.rs:197:        assert_eq!(note.midi_pitch(), 69);
+crates/mt/src/note/mod.rs:203:        assert_eq!(Note::new(Pitch::from(C), 0).midi_pitch(), 12);
+crates/mt/src/note/mod.rs:204:        assert_eq!(Note::new(Pitch::from(C), 1).midi_pitch(), 24);
+crates/mt/src/note/mod.rs:205:        assert_eq!(Note::new(Pitch::from(C), 2).midi_pitch(), 36);
+crates/mt/src/note/mod.rs:206:        assert_eq!(Note::new(Pitch::from(C), 3).midi_pitch(), 48);
+crates/mt/src/note/mod.rs:207:        assert_eq!(Note::new(Pitch::from(C), 5).midi_pitch(), 72);
+crates/mt/src/note/mod.rs:213:        assert_eq!(Note::new(Pitch::from(Cs), 4).midi_pitch(), 61);
+crates/mt/src/note/mod.rs:214:        assert_eq!(Note::new(Pitch::from(Db), 4).midi_pitch(), 61);
+crates/mt/src/note/mod.rs:215:        assert_eq!(Note::new(Pitch::from(Fs), 4).midi_pitch(), 66);
+crates/mt/src/note/mod.rs:223:        assert!(note.midi_pitch() <= 127);
+crates/mt/src/scale/mod.rs:136:                        scale.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/src/scale/mod.rs:150:    pub fn absolute_intervals(&self) -> Vec<Interval> {
+crates/mt/src/scale/mod.rs:162:    fn notes(&self) -> Vec<Note> {
+crates/mt/src/scale/mod.rs:185:            Ascending => Interval::to_notes(root_note, intervals_clone),
+crates/mt/src/scale/mod.rs:186:            Descending => Interval::to_notes_reverse(root_note, intervals_clone),
+crates/mt/src/voice_leading/mod.rs:27:fn absolute_pitch(note: &Note) -> i16 {
+crates/mt/src/voice_leading/mod.rs:63:        let dist = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
+crates/mt/src/voice_leading/mod.rs:92:                let d = absolute_pitch(&to[j]) - absolute_pitch(&from[i]);
+crates/mt/tests/chord/test_chord.rs:40:                        .notes(),
+crates/mt/tests/chord/test_chord.rs:64:            .notes();
+crates/mt/tests/chord/test_chord.rs:80:        assert_notes(&[F, A, C], chord.notes());
+crates/mt/tests/chord/test_chord.rs:92:        assert_notes(&[C, F, A], chord.notes());
+crates/mt/tests/chord/test_chord.rs:93:        assert_notes(&[C, F, A], chord_num.notes());
+crates/mt/tests/chord/test_chord.rs:174:        let notes = c_major.notes();
+crates/mt/tests/chord/test_chord.rs:186:        let notes = major_triad.notes();
+crates/mt/tests/chord/test_chord.rs:194:        let notes = minor_triad.notes();
+crates/mt/tests/chord/test_chord.rs:202:        let notes = dom7.notes();
+crates/mt/tests/chord/test_enharmonics.rs:7:    let notes = chord.notes();
+crates/mt/tests/chord/test_enharmonics.rs:168:        let first_inv_notes = first_inv.notes();
+crates/mt/tests/chord/test_enharmonics.rs:175:        let second_inv_notes = second_inv.notes();
+crates/mt/tests/chord/test_enharmonics.rs:190:        let fs_notes = fs_major.notes();
+crates/mt/tests/chord/test_enharmonics.rs:191:        let gb_notes = gb_major.notes();
+crates/mt/tests/coverage.rs:507:    let notes = scale.notes();
+crates/mt/tests/coverage.rs:519:    let notes = chord.notes();
+crates/mt/tests/coverage.rs:547:    let formatted = chord.format_notes();
+crates/mt/tests/coverage.rs:557:    let formatted = scale.format_notes();
+crates/mt/tests/coverage.rs:570:    chord.print_notes();
+crates/mt/tests/coverage.rs:661:// Chord::notes() — cover letter-based spelling edge cases
+crates/mt/tests/coverage.rs:672:    let notes = chord.notes();
+crates/mt/tests/coverage.rs:683:    let notes = chord.notes();
+crates/mt/tests/coverage.rs:694:    let notes = chord.notes();
+crates/mt/tests/interval/test_interval.rs:21:            let next_note = major_second.second_note_from(notes[i].clone());
+crates/mt/tests/interval/test_interval.rs:39:            let next_note = major_second.second_note_down_from(notes[i].clone());
+crates/mt/tests/interval/test_interval.rs:53:            let next_note = octave_interval.second_note_from(note.clone());
+crates/mt/tests/interval/test_interval.rs:66:        let result = major_third.second_note_down_from(e4);
+crates/mt/tests/interval/test_interval.rs:76:        let result = p5.second_note_down_from(g4);
+crates/mt/tests/interval/test_interval.rs:171:        let notes = Interval::to_notes(root.clone(), intervals);
+crates/mt/tests/interval/test_interval.rs:201:        let notes = Interval::to_notes_reverse(root.clone(), intervals);
+crates/mt/tests/note/test_notes_trait.rs:14:        let notes = c_major.notes();
+crates/mt/tests/note/test_notes_trait.rs:26:        let notes = c_major_scale.notes();
+crates/mt/tests/note/test_notes_trait.rs:43:        let notes = g_major_scale.notes();
+crates/mt/tests/note/test_notes_trait.rs:59:        let notes = f_major_scale.notes();
+crates/mt/tests/note/test_notes_trait.rs:75:        let notes = d_minor.notes();
+crates/mt/tests/note/test_notes_trait.rs:84:        let notes = fs_major.notes();
+crates/mt/tests/note/test_notes_trait.rs:96:        let notes = c_major.notes();
+crates/mt/tests/note/test_notes_trait.rs:114:        let notes = c_maj7.notes();
+crates/mt/tests/note/test_notes_trait.rs:127:        let notes = b_dim.notes();
+crates/mt/tests/note/test_notes_trait.rs:139:        let notes = c_chromatic.notes();
+crates/mt/tests/note/test_notes_trait.rs:141:        // Chromatic scale has 13 notes (12 semitones + octave)
+crates/mt/tests/note/test_pitch.rs:207:        let high_e = major_third.second_note_from(very_high.clone());
+crates/mt/tests/scale/test_additional_scales.rs:6:    let notes = scale.notes();
+crates/mt/tests/scale/test_additional_scales.rs:145:        // F Chromatic should also have 13 notes (including octave)
+crates/mt/tests/scale/test_additional_scales.rs:154:        let notes = scale.notes();
+crates/mt/tests/scale/test_additional_scales.rs:188:        // Whole tone scales should have exactly 7 notes (including octave)
+crates/mt/tests/scale/test_additional_scales.rs:197:        let notes = scale.notes();
+crates/mt/tests/scale/test_additional_scales.rs:267:        let notes = scale.notes();
+crates/mt/tests/scale/test_additional_scales.rs:287:        let notes = scale.notes();
+crates/mt/tests/scale/test_exotic_scales.rs:7:    let notes = scale.notes();
+crates/mt/tests/scale/test_exotic_scales.rs:46:            let notes = scale.notes();
+crates/mt/tests/scale/test_exotic_scales.rs:68:            let notes = scale.notes();
+crates/mt/tests/scale/test_scale.rs:42:            assert_notes(pitches, scale_ascending.notes());
+crates/mt/tests/scale/test_scale.rs:51:                assert_notes(&pitches_descending, scale_descending.notes());
+crates/mt/tests/scale/test_scale.rs:71:        assert_notes(&[C, Bb, Ab, G, F, Eb, D, C], mel_minor_desc.notes());
+crates/mt/tests/scale/test_scale.rs:85:        for (i, note) in scale.notes().iter().enumerate() {
+crates/mt/tests/scale/test_scale.rs:100:        let intervals = scale.absolute_intervals();
+crates/mt/tests/scale/test_scale.rs:292:            let notes1: Vec<u8> = scale1.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/tests/scale/test_scale.rs:293:            let notes2: Vec<u8> = scale2.notes().iter().map(|n| n.pitch.as_u8()).collect();
+crates/mt/tests/scale/test_scale.rs:302:                scale1.absolute_intervals(),
+crates/mt/tests/scale/test_scale.rs:303:                scale2.absolute_intervals(),
+crates/mt/tests/scale/test_scale.rs:345:        let notes = c_major_desc.notes();
+crates/mt/tests/scale/test_scale.rs:370:        let notes = dorian.notes();

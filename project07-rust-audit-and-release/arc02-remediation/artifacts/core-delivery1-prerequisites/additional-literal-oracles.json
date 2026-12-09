@@ -1,0 +1,534 @@
+{
+  "author": "CDC / OpenAI GPT 6.1 Sol High",
+  "date": "2026-12-09",
+  "source_pin": "89a727e7455292b350a92fdb9b397129194b61ee",
+  "scope": "Independent integer expectations for the reviewed proposed core delivery 1 contracts; not product Rust execution or API acceptance",
+  "method": "Literal natural-letter offsets and signed arithmetic; selected canonical sharp spelling only for physical Interval output. Chord examples use the retained explicit G-major-ninth recipe and root-approved bass-written-octave anchoring; no production import/output.",
+  "symbolic_sound_bounds": [
+    -116,
+    3210
+  ],
+  "max_pair_difference": 3326,
+  "textual_signed_i16_extremes": {
+    "C32767": 393216,
+    "C-32768": -393204
+  },
+  "compatibility_matrix": {
+    "scale_types": 9,
+    "mode_options_including_none": 15,
+    "directions": 2,
+    "requests": 270,
+    "accepted": 46,
+    "rejected": 224
+  },
+  "physical_interval_cases": [
+    {
+      "input": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 0
+      },
+      "signed_delta": -1,
+      "target_absolute": 11,
+      "chosen_canonical_pitch": {
+        "letter": "B",
+        "accidental": 0
+      },
+      "derived_written_octave": -1,
+      "expected": "UnrepresentableNote"
+    },
+    {
+      "input": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 0
+      },
+      "signed_delta": -12,
+      "target_absolute": 0,
+      "chosen_canonical_pitch": {
+        "letter": "C",
+        "accidental": 0
+      },
+      "derived_written_octave": -1,
+      "expected": "UnrepresentableNote"
+    },
+    {
+      "input": {
+        "letter": "B",
+        "accidental": 0,
+        "octave": 255
+      },
+      "signed_delta": 1,
+      "target_absolute": 3084,
+      "chosen_canonical_pitch": {
+        "letter": "C",
+        "accidental": 0
+      },
+      "derived_written_octave": 256,
+      "expected": "UnrepresentableNote"
+    },
+    {
+      "input": {
+        "letter": "C",
+        "accidental": -1,
+        "octave": 0
+      },
+      "signed_delta": 1,
+      "target_absolute": 12,
+      "chosen_canonical_pitch": {
+        "letter": "C",
+        "accidental": 0
+      },
+      "derived_written_octave": 0,
+      "expected": "Ok"
+    },
+    {
+      "input": {
+        "letter": "C",
+        "accidental": -1,
+        "octave": 4
+      },
+      "signed_delta": 1,
+      "target_absolute": 60,
+      "chosen_canonical_pitch": {
+        "letter": "C",
+        "accidental": 0
+      },
+      "derived_written_octave": 4,
+      "expected": "Ok"
+    },
+    {
+      "input": {
+        "letter": "B",
+        "accidental": 1,
+        "octave": 4
+      },
+      "signed_delta": -1,
+      "target_absolute": 71,
+      "chosen_canonical_pitch": {
+        "letter": "B",
+        "accidental": 0
+      },
+      "derived_written_octave": 4,
+      "expected": "Ok"
+    },
+    {
+      "input": {
+        "letter": "B",
+        "accidental": 1,
+        "octave": 3
+      },
+      "signed_delta": -1,
+      "target_absolute": 59,
+      "chosen_canonical_pitch": {
+        "letter": "B",
+        "accidental": 0
+      },
+      "derived_written_octave": 3,
+      "expected": "Ok"
+    },
+    {
+      "input": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 100
+      },
+      "signed_delta": -255,
+      "target_absolute": 957,
+      "chosen_canonical_pitch": {
+        "letter": "A",
+        "accidental": 0
+      },
+      "derived_written_octave": 78,
+      "expected": "Ok"
+    }
+  ],
+  "G_major_ninth_inversions": [
+    {
+      "inversion": 0,
+      "notes": [
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 4,
+          "absolute": 67
+        },
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 4,
+          "absolute": 71
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 74
+        },
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 5,
+          "absolute": 78
+        },
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 81
+        }
+      ]
+    },
+    {
+      "inversion": 1,
+      "notes": [
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 4,
+          "absolute": 71
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 74
+        },
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 5,
+          "absolute": 78
+        },
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 81
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 6,
+          "absolute": 91
+        }
+      ]
+    },
+    {
+      "inversion": 2,
+      "notes": [
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 4,
+          "absolute": 62
+        },
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 4,
+          "absolute": 66
+        },
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 4,
+          "absolute": 69
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 79
+        },
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 83
+        }
+      ]
+    },
+    {
+      "inversion": 3,
+      "notes": [
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 4,
+          "absolute": 66
+        },
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 4,
+          "absolute": 69
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 79
+        },
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 83
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 6,
+          "absolute": 86
+        }
+      ]
+    },
+    {
+      "inversion": 4,
+      "notes": [
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 4,
+          "absolute": 69
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 79
+        },
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 5,
+          "absolute": 83
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 6,
+          "absolute": 86
+        },
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 6,
+          "absolute": 90
+        }
+      ]
+    }
+  ],
+  "preserved_root_position_controls": "Use the existing original core-coordinate-prerequisites/literal-cases.json, not a duplicated historical snapshot.",
+  "private_spelling_solver_followup": {
+    "authority": "Root-approved internal i64 subtraction/divisibility/octave solve, retaining i32 helper input/error payload; preparation only",
+    "method": "Independent Python integers using literal natural-letter offsets and exact quotient; not product Rust execution",
+    "cases": [
+      {
+        "pitch": {
+          "letter": "C",
+          "accidental": -5
+        },
+        "target_i32": 2147483647,
+        "mathematical_subtraction": 2147483652,
+        "subtraction_outside_i32": true,
+        "divisible_by_12": true,
+        "written_octave_if_divisible": 178956970,
+        "expected": "UnrepresentableNote preserving original pitch and target payload"
+      },
+      {
+        "pitch": {
+          "letter": "C",
+          "accidental": 4
+        },
+        "target_i32": -2147483648,
+        "mathematical_subtraction": -2147483652,
+        "subtraction_outside_i32": true,
+        "divisible_by_12": true,
+        "written_octave_if_divisible": -178956972,
+        "expected": "UnrepresentableNote preserving original pitch and target payload"
+      },
+      {
+        "pitch": {
+          "letter": "C",
+          "accidental": -128
+        },
+        "target_i32": -116,
+        "mathematical_subtraction": 12,
+        "subtraction_outside_i32": false,
+        "divisible_by_12": true,
+        "written_octave_if_divisible": 0,
+        "expected": "Ok Note with exact chosen spelling and octave"
+      },
+      {
+        "pitch": {
+          "letter": "B",
+          "accidental": 127
+        },
+        "target_i32": 3210,
+        "mathematical_subtraction": 3072,
+        "subtraction_outside_i32": false,
+        "divisible_by_12": true,
+        "written_octave_if_divisible": 255,
+        "expected": "Ok Note with exact chosen spelling and octave"
+      },
+      {
+        "pitch": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "target_i32": 0,
+        "mathematical_subtraction": 0,
+        "subtraction_outside_i32": false,
+        "divisible_by_12": true,
+        "written_octave_if_divisible": -1,
+        "expected": "UnrepresentableNote preserving original pitch and target payload"
+      },
+      {
+        "pitch": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "target_i32": 12,
+        "mathematical_subtraction": 12,
+        "subtraction_outside_i32": false,
+        "divisible_by_12": true,
+        "written_octave_if_divisible": 0,
+        "expected": "Ok Note with exact chosen spelling and octave"
+      },
+      {
+        "pitch": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "target_i32": 3072,
+        "mathematical_subtraction": 3072,
+        "subtraction_outside_i32": false,
+        "divisible_by_12": true,
+        "written_octave_if_divisible": 255,
+        "expected": "Ok Note with exact chosen spelling and octave"
+      },
+      {
+        "pitch": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "target_i32": 3073,
+        "mathematical_subtraction": 3073,
+        "subtraction_outside_i32": false,
+        "divisible_by_12": false,
+        "written_octave_if_divisible": null,
+        "expected": "UnrepresentableNote preserving original pitch and target payload"
+      }
+    ]
+  },
+  "later_07_sorted_metric_followup": {
+    "scope": "Future delivery 07 docs/test truthfulness only; not delivery 05 source allowance or a new severity finding",
+    "proof": "For a<=b and c<=d, |a-c|+|b-d| <= |a-d|+|b-c|; repeated uncrossing makes ordered matching optimal. Every safe VoicedChord stores strictly ascending MIDI pitches.",
+    "method": "Literal integer positional sums checked against independent Python enumeration of exactly 24 assignments for these three bounded fixtures; no product Rust/runtime/benchmark claim",
+    "cases": [
+      {
+        "ascending_source_midi": [
+          0,
+          11,
+          70,
+          127
+        ],
+        "ascending_target_midi": [
+          5,
+          64,
+          65,
+          126
+        ],
+        "literal_positional_sum": 64,
+        "independent_all_24_assignment_minimum": 64
+      },
+      {
+        "ascending_source_midi": [
+          0,
+          1,
+          126,
+          127
+        ],
+        "ascending_target_midi": [
+          2,
+          3,
+          124,
+          125
+        ],
+        "literal_positional_sum": 8,
+        "independent_all_24_assignment_minimum": 8
+      },
+      {
+        "ascending_source_midi": [
+          48,
+          55,
+          62,
+          69
+        ],
+        "ascending_target_midi": [
+          50,
+          57,
+          64,
+          69
+        ],
+        "literal_positional_sum": 6,
+        "independent_all_24_assignment_minimum": 6
+      }
+    ],
+    "retention": "Keep existing bounded24-assignment production body; correct contradictory min_l1 rustdoc/test name and literal agreement controls. Existing test MIDI-to-Note helper must use scientific octave where representable, with explicit helper fixture bounds."
+  },
+  "physical_consumer_coordinate_controls": {
+    "method": "Independent literal signed sound and modular arithmetic, not product execution",
+    "voice_movement_zero_pairs": [
+      {
+        "from": "Cb4",
+        "to": "B3",
+        "sound": 59
+      },
+      {
+        "from": "B#3",
+        "to": "C4",
+        "sound": 60
+      },
+      {
+        "from": "B#4",
+        "to": "C5",
+        "sound": 72
+      }
+    ],
+    "counterpoint_crossing": {
+      "cantus_written": [
+        "Cb4",
+        "C4"
+      ],
+      "counterpoint_written": [
+        "B3",
+        "G4"
+      ],
+      "cantus_sound": [
+        59,
+        60
+      ],
+      "counterpoint_sound": [
+        59,
+        67
+      ],
+      "expected": "No voice_crossing flag; other rule/cadence validity deliberately unclaimed and owned by later counterpoint repair"
+    },
+    "wide_interval_class": {
+      "written": [
+        "C0",
+        "C22"
+      ],
+      "signed_sounds": [
+        12,
+        276
+      ],
+      "absolute_difference": 264,
+      "expected_mod12_class": 0,
+      "scope": "Unit-test existing private class computation after wide reduction; not a claim of acceptable first-species spacing/endpoints"
+    }
+  }
+}
