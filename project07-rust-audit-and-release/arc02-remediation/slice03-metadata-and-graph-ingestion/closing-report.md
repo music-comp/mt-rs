@@ -1,4 +1,4 @@
-> Current return: the complete refinement1/candidate2 close appears in the current section below. The preceding candidate1 close is preserved historical attestation; candidate1 was not accepted. Root consolidated the current CC-attested record on 2026-12-09; CDC independently verifies that editorial consolidation. Source integration remains pending.
+> Current return: the complete refinement1/candidate2 close appears in the current section below. The preceding candidate1 close is preserved historical attestation; candidate1 was not accepted. Root consolidated the current CC-attested record on 2026-12-09; CDC independently verifies that editorial consolidation. Exact reviewed source is now integrated/pushed as `89a727e7455292b350a92fdb9b397129194b61ee`; the root readback below is distinct from the preserved proposed-close chronology.
 
 # Slice03 closing report — CC candidate, proposed for independent review
 
@@ -92,6 +92,8 @@ No source file, prompt, oracle or protected worktree outside this exact assignme
 **Freeze/return:** CC has stopped all source mutation and `.7/target` build/test activity at the candidate identity recorded in `artifacts/candidate-identity.json`. Exclusive ownership is returned to root for pinning and then CDC review.
 
 ## Current return — refinement1 / candidate2
+
+Root integration/readback,2026-12-09: exact independently accepted164-input tree `1a2bc4ecf169205be78de739f3fd3c109a592fcd0dff069da810fd730ab819cb` is committed/pushed as `89a727e7455292b350a92fdb9b397129194b61ee` on release/0.7.x. Clean source, all164 byte hashes and lock `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd` match accepted candidate2; actual GitHub ref readback equals that commit. `artifacts/root-source-integration.json` records transport/CI scope. This accepts no additional finding, package, CI, project, release or Operator criterion.
 
 Root-attributed editorial consolidation,2026-12-09: the full CC-attested current section is promoted below from the original submission preserved byte-for-byte at `artifacts/iteration01/closing-report-addendum.md` and planning `b5153044f2a00e0b61927ad8a96d4359e23db89c`. That artifact is historical submitted evidence, not a second current closing report. Root corrects the submission's mistaken phrase “accepted candidate-1 implementation”: candidate1 passed the named runtime checks but failed the independent nine-row acceptance gate. Root also clarifies that executable tokens, rather than compiled binary bytes or all production source bytes, are unchanged. The historical addendum is excluded from the supporting-artifact inventory of the current first-class close. Headings are nested here and the preserved freeze declaration precedes the three-part bubble-up. No source, test result, criterion, original artifact or independent verdict was changed; CDC reviews these root-authored clerical edits separately before acceptance.
 
