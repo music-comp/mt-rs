@@ -1,0 +1,67 @@
+{
+  "author": "Root coordinator; preparatory diagnosis/design evidence only",
+  "observed_utc": "2026-12-09T07:53:58.284775+00:00",
+  "source_pin": "89a727e7455292b350a92fdb9b397129194b61ee",
+  "scope": "Exact preserved source modules under set_class/, unchanged; no source checkout or shared target mutation. Both native compiler profiles yield byte-identical4096 rows. Independent Python uses explicit proposed packing semantics, not production results as expected.",
+  "actual_compiler_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: aarch64-apple-darwin\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "commands": [
+    "rustc --edition=2021 all-sets.rs -o /tmp/mt-rs-normal-order-design/portable-all-sets-debug",
+    "rustc --edition=2021 -O all-sets.rs -o /tmp/mt-rs-normal-order-design/portable-all-sets-release",
+    "/tmp/mt-rs-normal-order-design/portable-all-sets-debug",
+    "/tmp/mt-rs-normal-order-design/portable-all-sets-release",
+    "python3 derive_expectations.py"
+  ],
+  "limits": "Proposed mathematical policy and baseline module output only; not current0.7source repair, optional-feature gate, complete class-table verification or future08acceptance.",
+  "files": [
+    {
+      "path": "all-sets.rs",
+      "sha256": "619c10ba40c832f39006d1e7551237a61c9bbe020f2232aea7f911beeb308707",
+      "bytes": 301
+    },
+    {
+      "path": "derive_expectations.py",
+      "sha256": "e1c3ae1a715b94bee6c784c54f982b1876264c0ff7f2ea80ec979b3268ebda10",
+      "bytes": 3769
+    },
+    {
+      "path": "all-sets-debug-compile.log",
+      "sha256": "5513115dc9f0bfe0a189d0b00d172fa6976fc3df5413d99e3801842b84802447",
+      "bytes": 641
+    },
+    {
+      "path": "all-sets-release-compile.log",
+      "sha256": "5513115dc9f0bfe0a189d0b00d172fa6976fc3df5413d99e3801842b84802447",
+      "bytes": 641
+    },
+    {
+      "path": "all-sets-debug.log",
+      "sha256": "69f12fe72e2be199103500338648559b808cf1cfea1417f5e91b1545543e4dbe",
+      "bytes": 283260
+    },
+    {
+      "path": "all-sets-release.log",
+      "sha256": "69f12fe72e2be199103500338648559b808cf1cfea1417f5e91b1545543e4dbe",
+      "bytes": 283260
+    },
+    {
+      "path": "actual-4096.log",
+      "sha256": "69f12fe72e2be199103500338648559b808cf1cfea1417f5e91b1545543e4dbe",
+      "bytes": 283260
+    },
+    {
+      "path": "proposed-4096-oracle.json",
+      "sha256": "e299d9ee2725337bcc557ebed19c9745a7e2d9109a5608f99186c71df3eac26b",
+      "bytes": 376425
+    },
+    {
+      "path": "proposed-summary.json",
+      "sha256": "79f209a88510fb02ebb8bded1d23b6f6eba0aec33a98f5e180aae089a1b7131f",
+      "bytes": 2444
+    },
+    {
+      "path": "all-sets-derivation.log",
+      "sha256": "79f209a88510fb02ebb8bded1d23b6f6eba0aec33a98f5e180aae089a1b7131f",
+      "bytes": 2444
+    }
+  ]
+}

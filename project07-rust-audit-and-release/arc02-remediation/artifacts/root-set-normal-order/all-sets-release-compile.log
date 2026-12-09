@@ -1,0 +1,19 @@
+warning: methods `len`, `is_empty`, and `contains` are never used
+  --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-set-normal-order/set_class/mod.rs:20:12
+   |
+12 | impl PitchClassSet {
+   | ------------------ methods in this implementation
+...
+20 |     pub fn len(&self) -> usize {
+   |            ^^^
+...
+24 |     pub fn is_empty(&self) -> bool {
+   |            ^^^^^^^^
+...
+28 |     pub fn contains(&self, pc: u8) -> bool {
+   |            ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+
