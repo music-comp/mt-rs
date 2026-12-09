@@ -21,7 +21,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 03 | A11 | Dependent metadata and canonical graph ingestion — accepted source 89a727e |
 | 04 | A03 | Normalized undirected centrality — independently accepted/integrated source 2e8cf1f |
 | 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and caller plumbing — independently accepted/integrated/pushed source1923fcf |
-| 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence with preserved recognition contracts |
+| 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence with preserved recognition contracts — canonical open set prepared from accepted1923fcf |
 | 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation, including callers/finite boundaries/docs and release migration — execute after06before07 |
 | 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy |
 | 08 | A13 | Canonical set normal-order packing with preserved T/I/prime/Forte and OTH/export behavior |
@@ -136,3 +136,5 @@ A04 remains open until parser06 and assignment07 compose with this capability. N
 - 2026-12-09 v1.12 — Slice05 independently accepted/integrated/pushed1923fcf, with all9 rows/retrospective and complete source/evidence readback. Current05 table updated (was prepared/not issued); remainingA04 and later owners open. New Operator OTH scientific-octave amendment is separately required, with concrete design/placement reconciliation next.
 
 - 2026-12-09 v1.13 — Operator octave amendment supersedes numeric-block compatibility preservation. Added A14/stableSlice15 after06before07; retained existing07–14 IDs and all16 finding owners. Concrete CDC signed-octave/caller design is pending Root review before that packet; current source1923fcf still uses legacy OTH constructor semantics and cannot satisfy this new release gate. Final README/manual/release notes must teach the corrected convention.
+
+- 2026-12-09 v1.14 — Root adopted full CDC oth-scientific-octave-design.md: signedi8 scientific root factories/typed firsterrors, caller formulas, preservedrawMIDI/selectedstack and proportionateinput-equivalence proof; stable15 remains unissued until accepted06. Canonical parser06open set now prepared/reviewed from accepted1923fcf, nine criteria/14path allowance/allnative and actualREADME proof. The earlier provisional extraintakeSTOP is superseded for06 by coherent fullpreflight under explicitRoottransfer; missingcontract/capacity/drift stillstops affectedaction, independent acceptance unchanged.
