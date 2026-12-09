@@ -1,75 +1,22 @@
 extern crate music_comp_mt as theory;
 
 use theory::quartal::{
-    base_space, orbit_self_duality, quartal_reading, quintal_reading, reverse_interval_structure,
-    t_quartal_reversal_equivalence, to_quartal, verify_all_orbits_self_dual,
-    QuartalIntervalStructure,
+    base_space, orbit_self_duality, reverse_interval_structure, t_quartal_reversal_equivalence,
+    verify_all_orbits_self_dual, QuartalVoicedChord,
 };
 use theory::quintal::{IntervalStructure, Orbit, VoicedChord};
 
-// Q555 (= quintal Q777) Summit, voiced quintally as Eb-Bb-F-C — the
-// legal-quintal stacking of pcs {0,3,5,10}. Palindromic IS.
-// See plan §2 D-T0-003 for why "constructed via pure_quartal_stack" reads
-// as "PcChord wrapped via to_quartal of its legal quintal voicing."
-fn q555_summit_qvc() -> theory::quartal::QuartalVoicedChord {
-    let vc = VoicedChord::new([51, 58, 65, 72]).unwrap(); // Eb3-Bb3-F4-C5
-    to_quartal(&vc)
-}
-
-// Q646 (= quintal Q686) Saddle, voiced quintally as C-F#-D-G# — the
-// legal-quintal stacking of pcs {0,2,6,8}. Palindromic IS.
-fn q646_saddle_qvc() -> theory::quartal::QuartalVoicedChord {
-    let vc = VoicedChord::new([48, 54, 62, 68]).unwrap(); // C3-F#3-D4-G#4
-    to_quartal(&vc)
-}
-
-// Q554 (= quintal Q877), voiced quintally as C-G#-D#-A# — the
-// legal-quintal stacking of pcs {0,3,8,10}. Bottom-up IS (8,7,7) — ASYMMETRIC.
-// This fixture is the asymmetric-chord case that catches reversal bugs in
-// quartal_reading; see plan v2 revision history.
-fn q554_asymmetric_qvc() -> theory::quartal::QuartalVoicedChord {
-    let vc = VoicedChord::new([60, 68, 75, 82]).unwrap(); // C4-G#4-D#5-A#5
-    to_quartal(&vc)
+#[test]
+fn quartal_wrapper_preserves_physical_gaps() {
+    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+    let quartal = QuartalVoicedChord::from_voiced(chord);
+    assert_eq!(quartal.adjacent_intervals_upward(), [7, 7, 7]);
 }
 
 #[test]
-fn test_quartal_reading_q555_summit() {
-    let chord = q555_summit_qvc();
-    assert_eq!(quartal_reading(&chord), QuartalIntervalStructure(5, 5, 5));
-}
-
-#[test]
-fn test_quintal_reading_q555_summit() {
-    let chord = q555_summit_qvc();
-    assert_eq!(quintal_reading(&chord), IntervalStructure(7, 7, 7));
-}
-
-#[test]
-fn test_quartal_reading_q646_saddle() {
-    let chord = q646_saddle_qvc();
-    assert_eq!(quartal_reading(&chord), QuartalIntervalStructure(6, 4, 6));
-}
-
-#[test]
-fn test_quintal_reading_q646_saddle() {
-    let chord = q646_saddle_qvc();
-    assert_eq!(quintal_reading(&chord), IntervalStructure(6, 8, 6));
-}
-
-#[test]
-fn test_quartal_reading_q554_asymmetric() {
-    // Asymmetric chord: bottom-up IS (8,7,7) → quartal IS (5,5,4).
-    // If quartal_reading is implemented by composing quintal::quartal_reading
-    // (top-down) with quintal_to_quartal_structure (which expects bottom-up),
-    // the result will be (4,5,5) instead of (5,5,4) — this test catches that.
-    let chord = q554_asymmetric_qvc();
-    assert_eq!(quartal_reading(&chord), QuartalIntervalStructure(5, 5, 4));
-}
-
-#[test]
-fn test_quintal_reading_q554_asymmetric() {
-    let chord = q554_asymmetric_qvc();
-    assert_eq!(quintal_reading(&chord), IntervalStructure(8, 7, 7));
+fn quartal_wrapper_accepts_fiber_inversion_gaps_outside_stack_domain() {
+    let chord = QuartalVoicedChord::new([48, 54, 61, 69]).unwrap();
+    assert_eq!(chord.adjacent_intervals_upward(), [6, 7, 8]);
 }
 
 #[test]
@@ -82,7 +29,7 @@ fn test_t_quartal_reversal_equivalence_holds() {
         [48, 56, 63, 70], // Q877
     ];
     for pitches in &test_pitches {
-        let qvc = to_quartal(&VoicedChord::new(*pitches).unwrap());
+        let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new(*pitches).unwrap());
         assert!(
             t_quartal_reversal_equivalence(&qvc),
             "t_quartal reversal failed for {:?}",

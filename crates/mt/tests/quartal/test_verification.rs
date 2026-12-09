@@ -1,8 +1,8 @@
+use theory::quartal::QuartalVoicedChord;
 extern crate music_comp_mt as theory;
 
 use theory::quartal::{
-    base_space, quartal_l1_distances, to_quartal, verify_quartal_fiber_classes,
-    verify_quartal_universal_l1_law,
+    base_space, quartal_l1_distances, verify_quartal_fiber_classes, verify_quartal_universal_l1_law,
 };
 use theory::quintal::{self, FiberClass, Orbit, VoicedChord};
 
@@ -42,14 +42,14 @@ fn test_quartal_fiber_classes_count() {
 #[test]
 fn test_quartal_l1_pattern_summit() {
     // Q555 Summit voiced quintally as Eb-Bb-F-C ([51,58,65,72]).
-    let qvc = to_quartal(&VoicedChord::new([51, 58, 65, 72]).unwrap());
+    let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new([51, 58, 65, 72]).unwrap());
     assert_eq!(quartal_l1_distances(&qvc), [12, 12, 12, 36]);
 }
 
 #[test]
 fn test_quartal_l1_pattern_saddle() {
     // Q686 saddle voiced quintally as C-F#-D-G# ([48,54,62,68]).
-    let qvc = to_quartal(&VoicedChord::new([48, 54, 62, 68]).unwrap());
+    let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new([48, 54, 62, 68]).unwrap());
     assert_eq!(quartal_l1_distances(&qvc), [12, 12, 12, 36]);
 }
 

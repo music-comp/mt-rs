@@ -1,7 +1,8 @@
+use theory::quartal::QuartalVoicedChord;
 extern crate music_comp_mt as theory;
 
 use theory::quartal::{
-    quartal_inversion_cycle, quartal_l1_distances, t_quartal, t_quartal_reverse, to_quartal,
+    quartal_inversion_cycle, quartal_l1_distances, t_quartal, t_quartal_reverse,
     QuartalIntervalStructure, QuartalOrbit,
 };
 use theory::quintal::{self, inversion_cycle, BaseSpace, Orbit, VoicedChord};
@@ -11,7 +12,7 @@ use theory::quintal::{self, inversion_cycle, BaseSpace, Orbit, VoicedChord};
 #[test]
 fn test_t_quartal_is_t_minus1() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
     let result = t_quartal(&qvc);
     let expected = quintal::t_minus1(&vc);
     assert_eq!(result.0, expected);
@@ -20,7 +21,7 @@ fn test_t_quartal_is_t_minus1() {
 #[test]
 fn test_t_quartal_reverse_is_t1() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
     let result = t_quartal_reverse(&qvc);
     let expected = quintal::t1(&vc);
     assert_eq!(result.0, expected);
@@ -29,7 +30,7 @@ fn test_t_quartal_reverse_is_t1() {
 #[test]
 fn test_t_quartal_round_trip() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
     let forward = t_quartal(&qvc);
     let back = t_quartal_reverse(&forward);
     assert_eq!(back.0.to_pc_chord().unwrap(), qvc.0.to_pc_chord().unwrap());
@@ -38,7 +39,7 @@ fn test_t_quartal_round_trip() {
 #[test]
 fn test_t_quartal_fourth_is_t_minus12() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
     let q1 = t_quartal(&qvc);
     let q2 = t_quartal(&q1);
     let q3 = t_quartal(&q2);
@@ -54,7 +55,7 @@ fn test_t_quartal_fourth_is_t_minus12() {
 #[test]
 fn test_quartal_cycle_reverses_quintal() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
 
     let q_cycle = quartal_inversion_cycle(&qvc);
     let q5_cycle = inversion_cycle(&vc);
@@ -81,7 +82,7 @@ fn test_quartal_cycle_reverses_quintal() {
 #[test]
 fn test_quartal_cycle_same_set_as_quintal() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
 
     let q_pcs: std::collections::BTreeSet<_> = quartal_inversion_cycle(&qvc)
         .iter()
@@ -100,7 +101,7 @@ fn test_quartal_cycle_same_set_as_quintal() {
 #[test]
 fn test_quartal_l1_pattern() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
     assert_eq!(quartal_l1_distances(&qvc), [12, 12, 12, 36]);
 }
 
@@ -122,7 +123,7 @@ fn test_quartal_l1_all_228() {
                 if let Ok(vc) = VoicedChord::new(pitches) {
                     if let Ok(pc) = vc.to_pc_chord() {
                         if pc == chord {
-                            let qvc = to_quartal(&vc);
+                            let qvc = QuartalVoicedChord::from_voiced(vc);
                             let dists = quartal_l1_distances(&qvc);
                             assert_eq!(
                                 dists,

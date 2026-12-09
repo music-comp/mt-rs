@@ -9,7 +9,6 @@
 
 use std::collections::BTreeMap;
 
-use super::conversion::to_quartal;
 use super::types::QuartalVoicedChord;
 use super::voicing::{quartal_inversion_cycle, quartal_l1_distances};
 use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord, VoicedChord};
@@ -108,7 +107,7 @@ fn pc_chord_to_quartal_voiced(chord: &PcChord) -> Option<QuartalVoicedChord> {
         if let Ok(vc) = VoicedChord::new(pitches) {
             if let Ok(pc) = vc.to_pc_chord() {
                 if pc == *chord {
-                    return Some(to_quartal(&vc));
+                    return Some(QuartalVoicedChord::from_voiced(vc));
                 }
             }
         }

@@ -3,7 +3,7 @@
 //! These functions let you think in quartal terms (root + fourths upward)
 //! rather than converting from quintal voicings after the fact.
 
-use crate::quintal::{BaseSpace, PcChord};
+use crate::quintal::{BaseSpace, PcChord, PcStack, StackKind};
 
 use super::conversion::pc_chord_quartal_intervals;
 use super::error::QuartalError;
@@ -19,7 +19,7 @@ use super::types::{QuartalIntervalStructure, QuartalVoicedChord};
 /// ```
 /// use music_comp_mt::quartal::from_stacked_fourths;
 ///
-/// // A-D-G-C = {9,2,7,0} = sorted [0,2,7,9]
+/// // Ordered PCs [9,2,7,0] project to sorted set [0,2,7,9]
 /// let chord = from_stacked_fourths(9, &[5, 5, 5]).unwrap();
 /// assert_eq!(chord.pcs, [0, 2, 7, 9]);
 /// ```
@@ -38,38 +38,28 @@ pub fn from_stacked_fourths(root_pc: u8, intervals: &[u8]) -> Result<PcChord, Qu
     if intervals.len() != 3 {
         return Err(QuartalError::WrongIntervalCount(intervals.len()));
     }
-    for &iv in intervals {
-        if !(4..=6).contains(&iv) {
-            return Err(QuartalError::IllegalInterval(iv));
-        }
-    }
-
-    let cumulative_1 = u16::from(root_pc) + u16::from(intervals[0]);
-    let cumulative_2 = cumulative_1 + u16::from(intervals[1]);
-    let cumulative_3 = cumulative_2 + u16::from(intervals[2]);
-
-    let pcs = [
+    let stack = PcStack::from_intervals(
+        StackKind::Quartal,
         root_pc,
-        (cumulative_1 % 12) as u8,
-        (cumulative_2 % 12) as u8,
-        (cumulative_3 % 12) as u8,
-    ];
-
-    PcChord::new(pcs).map_err(QuartalError::from)
+        [intervals[0], intervals[1], intervals[2]],
+    )?;
+    Ok(stack.to_pc_chord())
 }
 
 /// Build a [`QuartalVoicedChord`] by stacking fourths upward from a root
 /// MIDI pitch.
 ///
 /// Each interval must be in {4, 5, 6} (diminished, perfect, or augmented
-/// fourth). Exactly 3 intervals are required.
+/// fourth). Exactly 3 intervals are required. The resulting pitches store
+/// absolute MIDI values; their physical upward gaps equal the supplied
+/// intervals.
 ///
 /// # Examples
 ///
 /// ```
 /// use music_comp_mt::quartal::from_stacked_fourths_voiced;
 ///
-/// // A3-D4-G4-C5 = [57, 62, 67, 72]
+/// // MIDI pitches [57, 62, 67, 72]
 /// let chord = from_stacked_fourths_voiced(57, &[5, 5, 5]).unwrap();
 /// assert_eq!(chord.pitches(), [57, 62, 67, 72]);
 /// ```
@@ -85,11 +75,11 @@ pub fn from_stacked_fourths_voiced(
     if intervals.len() != 3 {
         return Err(QuartalError::WrongIntervalCount(intervals.len()));
     }
-    for &iv in intervals {
-        if !(4..=6).contains(&iv) {
-            return Err(QuartalError::IllegalInterval(iv));
-        }
-    }
+    PcStack::from_intervals(
+        StackKind::Quartal,
+        root_pitch % 12,
+        [intervals[0], intervals[1], intervals[2]],
+    )?;
 
     let pitches = [
         root_pitch,
@@ -110,7 +100,7 @@ pub fn from_stacked_fourths_voiced(
 /// ```
 /// use music_comp_mt::quartal::pure_quartal_stack;
 ///
-/// // C-F-Bb-Eb = {0,5,10,3} = sorted [0,3,5,10]
+/// // Ordered PCs [0,5,10,3] project to sorted set [0,3,5,10]
 /// let chord = pure_quartal_stack(0);
 /// assert_eq!(chord.pcs, [0, 3, 5, 10]);
 /// ```
@@ -124,11 +114,13 @@ pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
         .expect("pure_quartal_stack requires root_pc in 0..=11")
 }
 
-/// Build the canonical quartal-root [`QuartalVoicedChord`] for a [`PcChord`].
+/// Build the quartal-root [`QuartalVoicedChord`] derived from a [`PcChord`]'s
+/// selected quintal stack.
 ///
-/// The quartal root is derived from the quintal stacking: the quartal bottom
-/// PC is the quintal top PC, and the intervals are the reverse-complement
-/// of the quintal intervals: `(12 - i3, 12 - i2, 12 - i1)`.
+/// The returned physical MIDI voices ascend from the selected quintal stack's
+/// final PC in the reversed, complementary modular steps. `base_octave` is a
+/// MIDI block index multiplied by 12, not a scientific note-octave label
+/// (where C4 is MIDI 60).
 ///
 /// # Errors
 ///
@@ -148,14 +140,12 @@ pub fn quartal_root(
     pc_chord: &PcChord,
     base_octave: u8,
 ) -> Result<QuartalVoicedChord, QuartalError> {
-    let (ordered, is) = pc_chord
-        .legal_quintal_stacking()
+    let stack = pc_chord
+        .quartal_stack_from_quintal()
         .ok_or(QuartalError::NoLegalStacking)?;
 
-    let quartal_bottom_pc = ordered[3];
-    let qi1 = (12 - is.2) % 12;
-    let qi2 = (12 - is.1) % 12;
-    let qi3 = (12 - is.0) % 12;
+    let quartal_bottom_pc = stack.pitch_classes_in_stack_order()[0];
+    let [qi1, qi2, qi3] = stack.intervals_upward_mod12();
 
     let root_midi = 12u16 * base_octave as u16 + quartal_bottom_pc as u16;
     from_stacked_fourths_voiced(root_midi as u8, &[qi1, qi2, qi3])

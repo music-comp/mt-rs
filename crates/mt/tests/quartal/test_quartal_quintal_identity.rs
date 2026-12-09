@@ -1,11 +1,11 @@
+use theory::quartal::QuartalVoicedChord;
 extern crate music_comp_mt as theory;
 
 use theory::quartal::{
-    self, pc_chord_quartal_intervals, pure_quartal_stack, quartal_inversion_cycle, to_quartal,
-    QuartalOrbit,
+    self, pc_chord_quartal_intervals, pure_quartal_stack, quartal_inversion_cycle, QuartalOrbit,
 };
 use theory::quintal::{
-    self, classify_orbit, enumerate_all, inversion_cycle, saddle_chords, BaseSpace, Orbit,
+    self, classify_orbit, enumerate_all, inversion_cycle, saddle_chords, BaseSpace, Orbit, PcChord,
     VoicedChord,
 };
 
@@ -41,8 +41,45 @@ fn test_all_orbits_same_chords() {
     }
 }
 
-/// For a sample of chords: quartal and quintal cycles visit the same 4
-/// voiced chords (as pitch-class sets).
+/// For a safe-register seed, reverse-cycle tuples differ by a uniform octave:
+/// D[0] = U[0] and D[k] = U[4-k] - 12 voicewise for k=1..3.
+#[test]
+fn test_fiber_cycles_match_under_uniform_octave_shift() {
+    let vc = VoicedChord::new([57, 62, 67, 72]).unwrap();
+    let qvc = QuartalVoicedChord::from_voiced(vc);
+    let up = inversion_cycle(&vc).map(|chord| chord.pitches());
+    let down = quartal_inversion_cycle(&qvc).map(|chord| chord.pitches());
+    assert_eq!(down[0], up[0]);
+    for k in 1..4 {
+        assert_eq!(down[k], up[4 - k].map(|pitch| pitch - 12));
+    }
+    assert_eq!(quartal::t_quartal(&qvc).pitches(), [55, 60, 62, 69]);
+}
+
+/// The selected quintal-rooted and derived quartal-rooted cycles are disjoint
+/// finite representatives, without claiming that they enumerate every
+/// possible voicing of the pitch-class set.
+#[test]
+fn selected_root_cycles_are_distinct_finite_representatives() {
+    let set = PcChord::new([0, 2, 7, 9]).unwrap();
+    let q5_root = quintal::quintal_root(&set, 4).unwrap();
+    let q4_root = quartal::quartal_root(&set, 4).unwrap();
+    let q5: std::collections::BTreeSet<_> = inversion_cycle(&q5_root)
+        .map(|chord| chord.pitches())
+        .into_iter()
+        .collect();
+    let q4: std::collections::BTreeSet<_> = quartal_inversion_cycle(&q4_root)
+        .map(|chord| chord.pitches())
+        .into_iter()
+        .collect();
+    assert_eq!(q5.len(), 4);
+    assert_eq!(q4.len(), 4);
+    assert!(q5.is_disjoint(&q4));
+}
+
+/// For sample seeds, quartal and quintal cycles have the same four
+/// pitch-class-set projections, in reverse order. Finite MIDI tuples are
+/// related by uniform octave shifts, not tuple equality.
 #[test]
 fn test_fibers_same_chords() {
     let test_chords: [[u8; 4]; 3] = [
@@ -52,7 +89,7 @@ fn test_fibers_same_chords() {
     ];
     for pitches in &test_chords {
         let vc = VoicedChord::new(*pitches).unwrap();
-        let qvc = to_quartal(&vc);
+        let qvc = QuartalVoicedChord::from_voiced(vc);
 
         let q5_pcs: std::collections::BTreeSet<_> = inversion_cycle(&vc)
             .iter()

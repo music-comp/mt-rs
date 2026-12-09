@@ -1,17 +1,19 @@
-//! Quartal traversal operations — inversion cycle and L1 distances.
+//! Quartal-direction operations on the shared cyclic chord-scale fiber.
 //!
-//! In the quartal perspective, the "forward" inversion step is `t_minus1`
-//! from the quintal world (dropping the top note by an octave), and the
-//! "reverse" step is `t1`. Starting from the *same* VoicedChord, the
-//! quartal inversion cycle traverses the same four voiced chords as the
-//! quintal cycle but in the opposite direction (because t_quartal is
-//! the inverse of t1).
+//! Each step applies the predecessor/successor scale step to every stored
+//! voice through the quintal [`crate::quintal::t_minus1`] or
+//! [`crate::quintal::t1`] operation. It is not a single top- or bottom-note
+//! octave move. For a safe-register seed `r`, let
+//! `U=[r,t1(r),t1²(r),t1³(r)]` and
+//! `D=[r,t_minus1(r),t_minus1²(r),t_minus1³(r)]`. The arrays are related by
+//! pitch-class projection: `D[0]=U[0]`, and for `k=1..3`, each voice in
+//! `D[k]` equals the corresponding voice in `U[4-k]` minus 12. This is a
+//! uniform-octave equivalence, not equality of finite MIDI tuples.
 //!
-//! Note: the quintal-rooted and quartal-rooted cycles of a given PcChord
-//! are *disjoint* — they share no voiced chords. Together they account
-//! for all 8 distinct voicings of that PcChord modulo octave. See
-//! [`crate::quartal::quartal_root`] for constructing the quartal-rooted
-//! cycle.
+//! The selected quintal-rooted and derived quartal-rooted cycles for a chord
+//! are disjoint sets of finite voiced chords. Those eight selected
+//! representatives do not enumerate every possible voicing of the pitch-class
+//! set.
 
 use crate::quintal;
 
@@ -19,16 +21,16 @@ use super::types::QuartalVoicedChord;
 
 /// One step in the quartal direction (= `t_minus1` in quintal terms).
 ///
-/// This drops the highest pitch by an octave, producing the next quartal
-/// inversion of the chord.
+/// Each stored voice moves down by its predecessor step in the shared cyclic
+/// chord scale; the operation does not move only the highest note.
 pub fn t_quartal(chord: &QuartalVoicedChord) -> QuartalVoicedChord {
     QuartalVoicedChord(quintal::t_minus1(&chord.0))
 }
 
 /// One step in the reverse-quartal direction (= `t1` in quintal terms).
 ///
-/// This raises the lowest pitch by an octave, producing the previous
-/// quartal inversion.
+/// Each stored voice moves up by its successor step in the shared cyclic
+/// chord scale; the operation does not move only the lowest note.
 pub fn t_quartal_reverse(chord: &QuartalVoicedChord) -> QuartalVoicedChord {
     QuartalVoicedChord(quintal::t1(&chord.0))
 }
@@ -37,12 +39,13 @@ pub fn t_quartal_reverse(chord: &QuartalVoicedChord) -> QuartalVoicedChord {
 ///
 /// Returns `[chord, t_q(chord), t_q^2(chord), t_q^3(chord)]`.
 ///
-/// When starting from the same VoicedChord, the quartal cycle visits the
-/// same 4 chords as the quintal cycle but in reverse order. However, when
-/// comparing the quintal-rooted cycle and the quartal-rooted cycle of the
-/// same PcChord (via [`quintal_root`](crate::quintal::quintal_root) vs
-/// [`quartal_root`](crate::quartal::quartal_root)), the two cycles are
-/// disjoint — 8 distinct voicings total.
+/// From the same seed, the cycle has the same pitch-class projections as the
+/// quintal cycle in reverse order; finite MIDI tuples differ by uniform octave
+/// shifts. The selected quintal-rooted and derived quartal-rooted cycles (from
+/// [`quintal_root`](crate::quintal::quintal_root) and
+/// [`quartal_root`](crate::quartal::quartal_root)) are disjoint, but these
+/// eight representatives do not enumerate every possible voicing of the
+/// set.
 pub fn quartal_inversion_cycle(chord: &QuartalVoicedChord) -> [QuartalVoicedChord; 4] {
     let inv0 = *chord;
     let inv1 = t_quartal(&inv0);

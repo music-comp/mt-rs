@@ -1,12 +1,12 @@
-use crate::quintal::{IntervalStructure, VoicedChord};
+use crate::quintal::VoicedChord;
 
 use super::error::QuartalError;
-use super::interval::quintal_to_quartal_structure;
 
-/// A quartal interval structure consisting of three intervals measured
-/// top-to-bottom through a four-note chord. Each component should be
-/// in the set {4, 5, 6} for a legal quartal structure (the inversional
-/// complements of the quintal {6, 7, 8}).
+/// Three positive upward modular pitch-class steps for a quartal stack.
+///
+/// A legal quartal [`crate::quintal::PcStack`] has each component in `{4, 5,
+/// 6}`, the complements of quintal `{6, 7, 8}` steps. This tuple is not a
+/// claim about descending physical MIDI gaps in a voiced chord.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct QuartalIntervalStructure(pub u8, pub u8, pub u8);
@@ -30,9 +30,10 @@ impl QuartalIntervalStructure {
 
 /// A quartal perspective on a four-note voiced chord.
 ///
-/// This is a newtype wrapper around [`VoicedChord`] that provides
-/// quartal-native methods (reading intervals top-to-bottom as fourths)
-/// while delegating storage and pitch validation to the inner type.
+/// This is a newtype wrapper around [`VoicedChord`] that marks a quartal
+/// direction through the shared inversion fiber. It preserves the same
+/// ascending MIDI pitches; it does not promise fourth-sized physical gaps or
+/// impose root-stack legality on a fiber inversion.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct QuartalVoicedChord(pub VoicedChord);
@@ -46,25 +47,32 @@ impl QuartalVoicedChord {
         Ok(QuartalVoicedChord(vc))
     }
 
+    /// Wrap an existing physical voicing as a quartal-direction fiber value.
+    ///
+    /// This moves no pitches and does not assert that the voicing's gaps form
+    /// a root-position stack of fourths.
+    #[must_use]
+    pub fn from_voiced(chord: VoicedChord) -> Self {
+        Self(chord)
+    }
+
+    /// Extract the underlying generic physical voicing.
+    #[must_use]
+    pub fn into_voiced(self) -> VoicedChord {
+        self.0
+    }
+
     /// Returns the four MIDI pitches in ascending order.
     pub fn pitches(&self) -> [u8; 4] {
         self.0.pitches
     }
 
-    /// Returns the quartal interval structure: the intervals read
-    /// top-to-bottom, complemented to fourths.
+    /// Return physical upward gaps in the underlying ascending MIDI voices.
     ///
-    /// This applies both reversal (bottom-to-top becomes top-to-bottom)
-    /// and complementation (fifths become fourths), giving the true
-    /// quartal reading of the chord.
-    pub fn quartal_interval_structure(&self) -> QuartalIntervalStructure {
-        quintal_to_quartal_structure(&self.0.interval_structure())
-    }
-
-    /// Returns the quintal interval structure of the inner chord
-    /// (bottom-to-top fifths reading).
-    pub fn quintal_interval_structure(&self) -> IntervalStructure {
-        self.0.interval_structure()
+    /// These gaps can fall outside `{4, 5, 6}` for nonroot fiber inversions.
+    #[must_use]
+    pub fn adjacent_intervals_upward(&self) -> [u8; 3] {
+        self.0.adjacent_intervals_upward()
     }
 
     /// Convert to a pitch-class chord by reducing each pitch mod 12.

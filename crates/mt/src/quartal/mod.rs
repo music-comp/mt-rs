@@ -1,9 +1,10 @@
-//! Quartal chord types — a dual perspective on the quintal fiber bundle.
+//! Quartal stack selection and fiber direction for the shared 228-set space.
 //!
-//! The quartal module provides quartal-native vocabulary for the same
-//! 228-chord base space. Quartal reads intervals top-to-bottom as fourths;
-//! quintal reads bottom-to-top as fifths. Both perspectives describe the
-//! same mathematical structure.
+//! A quartal `PcStack` stores positive upward modular steps in `{4,5,6}`.
+//! `QuartalVoicedChord` marks a fiber direction while preserving ascending
+//! physical MIDI voices; it does not imply fourth-sized gaps at every
+//! inversion. Independent quartal set selection and dualizing a selected
+//! quintal stack are separate policies.
 
 mod centrality;
 mod constructors;
@@ -19,18 +20,19 @@ mod types;
 mod verification;
 mod voicing;
 
+pub use crate::quintal::{PcStack, StackError, StackKind};
 pub use centrality::{quartal_orbits_by_betweenness, quartal_saddle_chords};
 pub use constructors::{
     from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, quartal_neighbors,
     quartal_root,
 };
-pub use conversion::{pc_chord_quartal_intervals, to_quartal, to_quintal};
+pub use conversion::pc_chord_quartal_intervals;
 pub use display::{
     pc_to_note_name, render_pcset_dashed, render_quartal_chord_dashed, render_quartal_is,
 };
 pub use duality::{
-    orbit_self_duality, quartal_reading, quintal_reading, reverse_interval_structure,
-    t_quartal_reversal_equivalence, verify_all_orbits_self_dual,
+    orbit_self_duality, reverse_interval_structure, t_quartal_reversal_equivalence,
+    verify_all_orbits_self_dual,
 };
 pub use error::QuartalError;
 pub use functional::{quartal_orbits_in, quartal_pathway_stops, FunctionalRegion, Pathway};
@@ -46,10 +48,9 @@ pub use voicing::{quartal_inversion_cycle, quartal_l1_distances, t_quartal, t_qu
 
 /// Create a new [`BaseSpace`] — the shared 228-chord base space.
 ///
-/// This is the same base space used by the quintal perspective. The 228
-/// PcChords and their adjacency structure are perspective-independent;
-/// only the voicing interpretation (quintal = fifths bottom-up, quartal =
-/// fourths bottom-up) differs.
+/// This is the same base space used by the quintal perspective. Its 228
+/// `PcChord` sets and adjacency structure are perspective-independent; the
+/// available quintal and quartal stack orders are separate named views.
 pub fn base_space() -> BaseSpace {
     BaseSpace::new()
 }

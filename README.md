@@ -135,16 +135,16 @@ $ ./bin/mt chord list
 | `quintal` | Complete fiber bundle framework for quintal harmony (fifths perspective) |
 | `quartal` | Dual quartal perspective on the same 228-chord space (fourths perspective) |
 
-The `quintal` and `quartal` modules implement the voice-leading geometry from *"Quintal Harmony as a Fiber Bundle"*. Both describe the same mathematical structure from dual perspectives — quintal reads intervals bottom-to-top as fifths, quartal reads top-to-bottom as fourths:
+The `quintal` and `quartal` modules implement the voice-leading geometry from *"Quintal Harmony as a Fiber Bundle"*. Both use the same pitch-class-set base space. Quintal and quartal stacks are ordered traversals with positive upward modular steps; the quartal dual reverses the selected traversal and complements its steps. `VoicedChord` and `QuartalVoicedChord` instead expose physical gaps between ascending MIDI voices:
 
-- **228-chord base space B** — all four-note pitch-class sets with intervals in {d5, P5, A5} (quintal) / {d4, P4, A4} (quartal), with full adjacency graph (600 edges, degree distribution {4:90, 5:48, 6:60, 8:30})
+- **228-chord base space B** — all four-note pitch-class sets admitting an ordered stack with upward modular steps in {d5, P5, A5} (quintal) / {d4, P4, A4} (quartal), with full adjacency graph (600 edges, degree distribution {4:90, 5:48, 6:60, 8:30})
 - **14 T/I orbits** — classification under the 24-element T/I group, with dual labeling (quintal Q777 = quartal Q555, etc.) and structural analogies to major/minor/augmented/diminished
 - **Metric space** — BFS shortest-path distance (diameter 8), eccentricity (range 7-8), 54-chord center, geodesic enumeration (up to 298 shortest paths), passing chords, single-source geodesic-distribution profiles (`geodesic_distribution`, `distances_and_geodesic_counts`)
 - **Betweenness centrality** — Brandes' algorithm identifies 6 saddle chords as the most structurally important
 - **Tymoczko inversion operators** — chord-scale construction, t1/t-1 interscalar transposition, inversion cycles in both quintal and quartal traversal directions
 - **Universal L1 Law** — consecutive inversions always cost [12, 12, 12, 36] semitones, verified across all 228 chords in both directions
 - **Fiber classification** — 11 Class A orbits (1 inversion in [6,8]) and 3 Class B orbits (2 inversions in [6,8])
-- **Quartal/quintal duality** — proven as orientation reversal on the Z4 fiber; all 14 orbits are self-dual; exhaustive computational verification that both perspectives produce identical results
+- **Quartal/quintal duality** — stack dual reverses an ordered pitch-class traversal and complements each upward modular step; same-kind interval reversal leaves all 14 T/I orbits self-dual; fiber-cycle comparisons use pitch-class projections, not finite MIDI-tuple equality
 - **Quartal-native API** — interval complement bijection (P5 <-> P4), quartal chord constructors (`from_stacked_fourths`, `pure_quartal_stack`), quartal orbit labels, shared base space re-exports
 - **Chord rendering** — paired helpers for the two natural string forms of a `PcChord`: `render_chord_dashed` returns root chord form ordered by the chord's `[6, 8]` stack walk (`"C–G–D–A"` for C-G-D-A), `render_pcset_dashed` returns ascending-pc form (`"C–D–G–A"` for the same chord) — pick the one that matches the identity you want
 - **OTH mode analysis** — Open Tone Harmony (quartal/quintal music system) step sequences, cyclic rotations (52 distinct modes across 14 orbits), step-vocabulary clusters (4 provisional categories), parent-scale identification (pentatonic, diatonic, whole-tone, octatonic, etc.), and fiber-mode connection verification
@@ -292,7 +292,7 @@ assert!(verify_all_orbits_self_dual(&space));
 ```rust
 use music_comp_mt::quartal::{
     QuartalVoicedChord, QuartalOrbit, QuartalIntervalStructure,
-    pure_quartal_stack, from_stacked_fourths, to_quartal,
+    pure_quartal_stack, from_stacked_fourths,
     quartal_inversion_cycle, quartal_l1_distances,
     quintal_to_quartal_structure, pc_chord_quartal_intervals,
     BaseSpace, PcChord,
@@ -303,24 +303,53 @@ use music_comp_mt::quintal::{self, Orbit, VoicedChord};
 let space = BaseSpace::new();  // re-exported from quintal
 assert_eq!(space.len(), 228);
 
-// Build chords by stacking fourths: A-D-G-C
+// Build a stack with ordered PCs [9,2,7,0] (sorted set [0,2,7,9])
 let quartal_a = pure_quartal_stack(9);  // {0, 2, 7, 9}
-// Same chord as quintal C-G-D-A — just different reading!
+// Same pitch-class set as quintal C-G-D-A, with a different root/order.
 assert_eq!(quartal_a.pcs, [0, 2, 7, 9]);
 
-// Quartal interval structure: (5,5,5) = three perfect fourths
+// Upward modular steps of the selected quintal-stack dual: (5,5,5)
 let qis = pc_chord_quartal_intervals(&quartal_a).unwrap();
 assert_eq!(qis, QuartalIntervalStructure(5, 5, 5));
 
 // Quartal orbits biject with quintal orbits
 assert_eq!(QuartalOrbit::Q555.to_quintal(), Orbit::Q777);  // major analogue
 
-// Quartal inversion cycle traverses the fiber in reverse
+// Quartal cycle has the reverse pitch-class projections
 let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
-let qvc = to_quartal(&root);
+let qvc = QuartalVoicedChord::from_voiced(root);
 let q_dists = quartal_l1_distances(&qvc);
 assert_eq!(q_dists, [12, 12, 12, 36]);  // Universal L1 Law, both directions
 ```
+
+Pitch-class sets, ordered stacks, and voiced MIDI chords have separate APIs. `PcChord::pcs()` is always sorted set data. Stack order is represented explicitly by `PcStack`; physical MIDI direction stays on `VoicedChord` and `QuartalVoicedChord`.
+
+```rust
+use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};
+use music_comp_mt::quartal::QuartalVoicedChord;
+
+let set = PcChord::new([0, 2, 7, 9]).unwrap();
+let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9]).unwrap();
+assert_eq!(set.pcs(), [0, 2, 7, 9]);
+assert_eq!(stack.pitch_classes_in_stack_order(), [0, 7, 2, 9]);
+assert_eq!(stack.to_pc_chord(), set);
+assert_eq!(set.quartal_stack_from_quintal().unwrap(), stack.dual());
+// An MCP `chord_notes` field that means stack order uses the ordered stack,
+// not `set.pcs()` (which remains ascending set data).
+let chord_notes: Vec<_> = stack
+    .pitch_classes_in_stack_order()
+    .into_iter()
+    .map(music_comp_mt::quintal::pc_to_note_name)
+    .collect();
+assert_eq!(chord_notes, ["C", "G", "D", "A"]);
+
+let voiced = VoicedChord::new([48, 55, 62, 69]).unwrap();
+assert_eq!(voiced.adjacent_intervals_upward(), [7, 7, 7]);
+let quartal_direction = QuartalVoicedChord::from_voiced(voiced);
+assert_eq!(quartal_direction.adjacent_intervals_upward(), [7, 7, 7]);
+```
+
+Migration: replace removed `quintal_reading` / `quartal_reading` calls with the named `PcChord` stack selector, `PcStack::dual`, or physical MIDI gap accessors according to the meaning required. Replace free `to_quartal` with `QuartalVoicedChord::from_voiced`; extract the physical value with `into_voiced`. The unrelated `QuartalOrbit::to_quintal` mapping remains available.
 
 ### Open Tone Harmony Mode Analysis
 

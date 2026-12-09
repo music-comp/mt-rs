@@ -1,36 +1,12 @@
+use super::stack::{select_stack, PcStack, StackKind};
 use super::QuintalError;
 
-/// All 24 permutations of indices [0, 1, 2, 3].
-const PERMUTATIONS_4: [[usize; 4]; 24] = [
-    [0, 1, 2, 3],
-    [0, 1, 3, 2],
-    [0, 2, 1, 3],
-    [0, 2, 3, 1],
-    [0, 3, 1, 2],
-    [0, 3, 2, 1],
-    [1, 0, 2, 3],
-    [1, 0, 3, 2],
-    [1, 2, 0, 3],
-    [1, 2, 3, 0],
-    [1, 3, 0, 2],
-    [1, 3, 2, 0],
-    [2, 0, 1, 3],
-    [2, 0, 3, 1],
-    [2, 1, 0, 3],
-    [2, 1, 3, 0],
-    [2, 3, 0, 1],
-    [2, 3, 1, 0],
-    [3, 0, 1, 2],
-    [3, 0, 2, 1],
-    [3, 1, 0, 2],
-    [3, 1, 2, 0],
-    [3, 2, 0, 1],
-    [3, 2, 1, 0],
-];
-
-/// An interval structure consisting of three intervals that partition
-/// the octave within a quintal chord voicing. Each component should
-/// be in the set {6, 7, 8} for a legal quintal structure.
+/// Three interval magnitudes whose meaning depends on the owning API.
+///
+/// For a [`PcChord`], `interval_structure` reports upward modular steps from
+/// its selected quintal [`super::stack::PcStack`], each in `{6, 7, 8}`. These
+/// raw steps need not partition one octave. For a [`VoicedChord`], the same
+/// tuple stores physical upward MIDI gaps and need not be a legal root stack.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct IntervalStructure(pub u8, pub u8, pub u8);
@@ -93,22 +69,45 @@ impl PcChord {
         Self::new(arr)
     }
 
-    /// Search all 24 permutations of the four pitch classes for one whose
-    /// three forward intervals (mod 12) are each in {6, 7, 8}.
+    /// Return the interval structure of the canonical quintal stack, if any.
     ///
-    /// Returns `Some(IntervalStructure)` for the first valid permutation
-    /// found, or `None` if no valid quintal ordering exists.
+    /// This compatibility accessor describes upward modular pitch-class steps,
+    /// not physical MIDI gaps. The selected traversal is available from
+    /// [`Self::quintal_stack`].
     pub fn interval_structure(&self) -> Option<IntervalStructure> {
-        for perm in &PERMUTATIONS_4 {
-            let a = (self.pcs[perm[1]] as u16 + 12 - self.pcs[perm[0]] as u16) % 12;
-            let b = (self.pcs[perm[2]] as u16 + 12 - self.pcs[perm[1]] as u16) % 12;
-            let c = (self.pcs[perm[3]] as u16 + 12 - self.pcs[perm[2]] as u16) % 12;
-            let is = IntervalStructure(a as u8, b as u8, c as u8);
-            if is.is_legal() {
-                return Some(is);
-            }
-        }
-        None
+        self.quintal_stack().map(|stack| {
+            let [a, b, c] = stack.intervals_upward_mod12();
+            IntervalStructure(a, b, c)
+        })
+    }
+
+    /// Select the lexicographically smallest legal quintal traversal.
+    ///
+    /// `PcChord::pcs()` remains the sorted set. This method returns a separate
+    /// ordered object and returns `None` when the set has no legal quintal
+    /// stack.
+    #[must_use]
+    pub fn quintal_stack(&self) -> Option<PcStack> {
+        select_stack(self, StackKind::Quintal)
+    }
+
+    /// Select the lexicographically smallest legal quartal traversal.
+    ///
+    /// This is an independent quartal selection policy. It can choose a
+    /// different root and order from the dual of [`Self::quintal_stack`].
+    #[must_use]
+    pub fn quartal_stack(&self) -> Option<PcStack> {
+        select_stack(self, StackKind::Quartal)
+    }
+
+    /// Return the quartal dual of the selected quintal traversal.
+    ///
+    /// Unlike [`Self::quartal_stack`], this preserves the explicitly named
+    /// quintal selection and reverses that traversal. The two policies differ
+    /// for 13 of the 228 legal four-PC sets.
+    #[must_use]
+    pub fn quartal_stack_from_quintal(&self) -> Option<PcStack> {
+        self.quintal_stack().map(|stack| stack.dual())
     }
 
     /// Returns `true` if this pitch-class chord admits a legal quintal
@@ -120,22 +119,12 @@ impl PcChord {
     /// Returns the first legal quintal stacking: the ordered pitch classes
     /// and their interval structure. Returns `None` if no legal stacking exists.
     pub(crate) fn legal_quintal_stacking(&self) -> Option<([u8; 4], IntervalStructure)> {
-        for perm in &PERMUTATIONS_4 {
-            let ordered = [
-                self.pcs[perm[0]],
-                self.pcs[perm[1]],
-                self.pcs[perm[2]],
-                self.pcs[perm[3]],
-            ];
-            let a = (ordered[1] as u16 + 12 - ordered[0] as u16) % 12;
-            let b = (ordered[2] as u16 + 12 - ordered[1] as u16) % 12;
-            let c = (ordered[3] as u16 + 12 - ordered[2] as u16) % 12;
-            let is = IntervalStructure(a as u8, b as u8, c as u8);
-            if is.is_legal() {
-                return Some((ordered, is));
-            }
-        }
-        None
+        let stack = self.quintal_stack()?;
+        let [a, b, c] = stack.intervals_upward_mod12();
+        Some((
+            stack.pitch_classes_in_stack_order(),
+            IntervalStructure(a, b, c),
+        ))
     }
 
     /// Returns the four pitch classes as an array.
@@ -163,13 +152,53 @@ impl VoicedChord {
         Ok(VoicedChord { pitches })
     }
 
-    /// Returns the interval structure by direct subtraction of adjacent pitches.
+    /// Returns the physical upward gaps between adjacent stored MIDI pitches.
+    ///
+    /// This compatibility accessor is equivalent to
+    /// [`Self::adjacent_intervals_upward`]. These are absolute-pitch gaps, not
+    /// an ordered pitch-class stack's modular intervals.
     pub fn interval_structure(&self) -> IntervalStructure {
         IntervalStructure(
             self.pitches[1] - self.pitches[0],
             self.pitches[2] - self.pitches[1],
             self.pitches[3] - self.pitches[2],
         )
+    }
+
+    /// Return the four absolute MIDI pitches in ascending voice order.
+    #[must_use]
+    pub fn pitches(&self) -> [u8; 4] {
+        self.pitches
+    }
+
+    /// Return each voice reduced modulo twelve, preserving voice order.
+    #[must_use]
+    pub fn pitch_classes_in_voice_order(&self) -> [u8; 4] {
+        self.pitches.map(|pitch| pitch % 12)
+    }
+
+    /// Return the physical upward gaps between adjacent stored voices.
+    #[must_use]
+    pub fn adjacent_intervals_upward(&self) -> [u8; 3] {
+        self.interval_structure().intervals()
+    }
+
+    /// Return the same four MIDI pitches in descending traversal order.
+    #[must_use]
+    pub fn pitches_descending(&self) -> [u8; 4] {
+        let [a, b, c, d] = self.pitches;
+        [d, c, b, a]
+    }
+
+    /// Return signed physical gaps while traversing the stored voices downward.
+    #[must_use]
+    pub fn signed_intervals_descending(&self) -> [i16; 3] {
+        let pitches = self.pitches_descending();
+        [
+            i16::from(pitches[1]) - i16::from(pitches[0]),
+            i16::from(pitches[2]) - i16::from(pitches[1]),
+            i16::from(pitches[3]) - i16::from(pitches[2]),
+        ]
     }
 
     /// Convert to a `PcChord` by reducing each pitch mod 12.

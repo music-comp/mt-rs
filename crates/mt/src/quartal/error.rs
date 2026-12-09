@@ -1,7 +1,7 @@
 use std::error;
 use std::fmt;
 
-use crate::quintal::QuintalError;
+use crate::quintal::{QuintalError, StackError};
 
 /// An error arising from quartal chord construction or validation.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -55,6 +55,16 @@ impl From<QuintalError> for QuartalError {
             QuintalError::WrongCardinality(_) => QuartalError::WrongIntervalCount(0),
             QuintalError::NotAscending => QuartalError::NotAscending,
             QuintalError::NoLegalStacking => QuartalError::NoLegalStacking,
+        }
+    }
+}
+
+impl From<StackError> for QuartalError {
+    fn from(error: StackError) -> Self {
+        match error {
+            StackError::PitchClassOutOfRange(pc) => Self::PitchClassOutOfRange(pc),
+            StackError::DuplicatePitchClasses => Self::DuplicatePitchClasses,
+            StackError::IllegalStep { semitones, .. } => Self::IllegalInterval(semitones),
         }
     }
 }

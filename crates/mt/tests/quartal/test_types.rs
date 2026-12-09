@@ -2,8 +2,8 @@ extern crate music_comp_mt as theory;
 
 use theory::quartal::{
     pc_chord_quartal_intervals, quartal_to_quintal_interval, quartal_to_quintal_structure,
-    quintal_to_quartal_interval, quintal_to_quartal_structure, to_quartal, to_quintal,
-    QuartalError, QuartalIntervalStructure, QuartalVoicedChord,
+    quintal_to_quartal_interval, quintal_to_quartal_structure, QuartalError,
+    QuartalIntervalStructure, QuartalVoicedChord,
 };
 use theory::quintal::{enumerate_all, IntervalStructure, PcChord, VoicedChord};
 
@@ -99,10 +99,14 @@ fn test_all_228_quartal_legal() {
     let chords = enumerate_all();
     for chord in &chords {
         let qis = pc_chord_quartal_intervals(chord);
-        assert!(qis.is_some(), "Chord {:?} has no quartal reading", chord);
+        assert!(
+            qis.is_some(),
+            "Chord {:?} has no selected quartal stack",
+            chord
+        );
         assert!(
             qis.unwrap().is_legal(),
-            "Chord {:?} quartal reading not in [4,6]",
+            "Chord {:?} selected quartal modular steps not in [4,6]",
             chord
         );
     }
@@ -113,19 +117,16 @@ fn test_all_228_quartal_legal() {
 #[test]
 fn test_quartal_voiced_cgda_intervals() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
-    // C-G-D-A: quintal IS = (7,7,7), quartal IS = (5,5,5)
-    assert_eq!(
-        qvc.quartal_interval_structure(),
-        QuartalIntervalStructure(5, 5, 5)
-    );
+    let qvc = QuartalVoicedChord::from_voiced(vc);
+    // Wrapping preserves physical ascending MIDI gaps.
+    assert_eq!(qvc.adjacent_intervals_upward(), [7, 7, 7]);
 }
 
 #[test]
 fn test_to_quartal_round_trip() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
-    let back = to_quintal(&qvc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
+    let back = qvc.into_voiced();
     assert_eq!(back, vc);
 }
 
@@ -177,7 +178,7 @@ fn test_quartal_error_display_variants() {
 #[test]
 fn test_quartal_voiced_inner() {
     let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qvc = to_quartal(&vc);
+    let qvc = QuartalVoicedChord::from_voiced(vc);
     assert_eq!(qvc.inner(), &vc);
 }
 
@@ -189,8 +190,7 @@ fn test_quartal_voiced_to_pc_chord() {
 }
 
 #[test]
-fn test_quartal_voiced_quintal_interval_structure() {
+fn test_quartal_wrapper_preserves_physical_interval_tuple() {
     let qvc = QuartalVoicedChord::new([48, 55, 62, 69]).unwrap();
-    let qis = qvc.quintal_interval_structure();
-    assert_eq!(qis, IntervalStructure(7, 7, 7));
+    assert_eq!(qvc.inner().interval_structure(), IntervalStructure(7, 7, 7));
 }

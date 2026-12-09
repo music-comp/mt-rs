@@ -1,32 +1,34 @@
 extern crate music_comp_mt as theory;
 
 use theory::quintal::{
-    inversion_cycle, l1_distance, orbit_self_duality, quartal_reading, quintal_reading,
-    reverse_interval_structure, t1_reversal_equivalence, t_minus1, verify_all_orbits_self_dual,
-    BaseSpace, IntervalStructure, Orbit, VoicedChord,
+    inversion_cycle, l1_distance, orbit_self_duality, reverse_interval_structure,
+    t1_reversal_equivalence, t_minus1, verify_all_orbits_self_dual, BaseSpace, IntervalStructure,
+    Orbit, VoicedChord,
 };
 
-// --- readings ---
-
+// Physical ascending MIDI gaps are exposed without stack interpretation.
 #[test]
-fn test_quintal_reading_cgda() {
+fn physical_interval_direction_is_distinct_from_set_stack() {
     let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    assert_eq!(quintal_reading(&chord), IntervalStructure(7, 7, 7));
-}
-
-#[test]
-fn test_quartal_reading_cgda() {
-    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    // Palindromic: quartal = quintal for (7,7,7)
-    assert_eq!(quartal_reading(&chord), IntervalStructure(7, 7, 7));
-}
-
-#[test]
-fn test_quartal_is_reverse_of_quintal() {
-    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+    assert_eq!(chord.adjacent_intervals_upward(), [7, 7, 7]);
     assert_eq!(
-        quartal_reading(&chord),
-        reverse_interval_structure(&quintal_reading(&chord))
+        chord
+            .to_pc_chord()
+            .unwrap()
+            .quintal_stack()
+            .unwrap()
+            .intervals_upward_mod12(),
+        [7, 7, 7]
+    );
+    assert_eq!(
+        chord
+            .to_pc_chord()
+            .unwrap()
+            .quintal_stack()
+            .unwrap()
+            .dual()
+            .intervals_upward_mod12(),
+        [5, 5, 5]
     );
 }
 
@@ -139,13 +141,12 @@ fn test_l1_pattern_same_both_directions() {
 }
 
 #[test]
-fn test_quartal_quintal_same_pc_set() {
-    // Both readings of a chord produce the same pitch-class set
-    // (they're just different orderings of the same notes)
+fn test_physical_interval_compatibility_accessor_matches_upward_gaps() {
+    // The legacy interval_structure accessor and the explicit upward-gap API
+    // expose the same physical MIDI values on VoicedChord.
     let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
-    let q5 = quintal_reading(&chord);
-    let q4 = quartal_reading(&chord);
-    // Both are interval structures of the same chord, just read differently
-    // The sum of intervals should be the same (total span)
-    assert_eq!(q5.0 + q5.1 + q5.2, q4.0 + q4.1 + q4.2);
+    let q5 = chord.interval_structure();
+    let q4 = chord.adjacent_intervals_upward();
+    // Their sums equal the total physical span.
+    assert_eq!(q5.0 + q5.1 + q5.2, q4[0] + q4[1] + q4[2]);
 }

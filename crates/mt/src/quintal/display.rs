@@ -20,35 +20,6 @@
 
 use super::PcChord;
 
-/// All 24 permutations of `[0, 1, 2, 3]` — used to scan for a `[6, 8]`-legal
-/// walk through a chord's four pcs.
-const PERMS_4: [[usize; 4]; 24] = [
-    [0, 1, 2, 3],
-    [0, 1, 3, 2],
-    [0, 2, 1, 3],
-    [0, 2, 3, 1],
-    [0, 3, 1, 2],
-    [0, 3, 2, 1],
-    [1, 0, 2, 3],
-    [1, 0, 3, 2],
-    [1, 2, 0, 3],
-    [1, 2, 3, 0],
-    [1, 3, 0, 2],
-    [1, 3, 2, 0],
-    [2, 0, 1, 3],
-    [2, 0, 3, 1],
-    [2, 1, 0, 3],
-    [2, 1, 3, 0],
-    [2, 3, 0, 1],
-    [2, 3, 1, 0],
-    [3, 0, 1, 2],
-    [3, 0, 2, 1],
-    [3, 1, 0, 2],
-    [3, 1, 2, 0],
-    [3, 2, 0, 1],
-    [3, 2, 1, 0],
-];
-
 /// Map a pitch class to its sharps-only note name (`0 → "C"`, `1 → "C#"`,
 /// …, `11 → "B"`).
 ///
@@ -111,34 +82,16 @@ pub fn render_pcset_dashed(chord: &PcChord) -> String {
         .join("–")
 }
 
-/// Render the chord in **root chord form** — the four pcs ordered by the
-/// chord's canonical `[6, 8]` stack walk, dashed by en-dash.
+/// Render a chord in canonical quintal stack order. Chords without a legal
+/// quintal stack fall back to ascending pitch-class order.
 ///
-/// For pcs `[0, 2, 7, 9]` (Q777, four perfect fifths) this yields
-/// `"C–G–D–A"`, matching the §6 paper's stack convention. For pcs
-/// `[0, 2, 6, 8]` (Q686 — the Saddle) this yields `"C–F#–D–G#"`. For an
-/// inverted-recipe chord like pcs `[1, 4, 5, 11]` (Q867, one of the d=7
-/// max-σ chords from C-G-D-A) this yields `"E–B–F–C#"` — the renderer
-/// uses the chord's own `[6, 8]`-legal walk, not the orbit's canonical
-/// representative, so inversions are handled correctly.
+/// # Examples
 ///
-/// **Algorithm.** Scan all 24 permutations of the chord's four pcs and
-/// keep every walk whose three forward intervals all lie in `{6, 7, 8}`
-/// (the same legality predicate `BaseSpace` uses; equivalent to walking
-/// the chord's own `interval_structure()`). Multiple legal walks can
-/// coexist for the same chord — every chord with a non-trivial
-/// stabilizer (e.g. Q686, Q676) admits two; chords in the larger orbits
-/// admit one. Pick the walk with the **smallest starting pc** as a
-/// deterministic tiebreak; if the starting pc still ties, pick the walk
-/// with the lexicographically smallest `[p0, p1, p2, p3]` array.
-///
-/// **Fallback for non-`[6, 8]`-legal chords.** A `PcChord` may be
-/// constructed from any four distinct pcs in `0..=11` — including those
-/// with no `[6, 8]`-legal stacking (e.g., `PcChord::new([0, 1, 2, 3])`).
-/// For such chords this function falls back to ascending-pc rendering,
-/// equivalent to [`render_pcset_dashed`]. The function is therefore total
-/// over all `PcChord` values and never panics; pass only chords from
-/// [`BaseSpace`] if you need root-form output guaranteed.
+/// ```
+/// use music_comp_mt::quintal::{render_chord_dashed, PcChord};
+/// let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+/// assert_eq!(render_chord_dashed(&chord), "C–G–D–A");
+/// ```
 ///
 /// For the pitch-class-set identity (ascending dashed note names), use
 /// [`render_pcset_dashed`] instead.
@@ -158,29 +111,13 @@ pub fn render_pcset_dashed(chord: &PcChord) -> String {
 /// [`BaseSpace`]: super::BaseSpace
 #[must_use]
 pub fn render_chord_dashed(chord: &PcChord) -> String {
-    let pcs = chord.pcs;
-    let mut legal_walks: Vec<[u8; 4]> = PERMS_4
-        .iter()
-        .map(|perm| [pcs[perm[0]], pcs[perm[1]], pcs[perm[2]], pcs[perm[3]]])
-        .filter(|walk| {
-            let i1 = (walk[1] as i16 - walk[0] as i16).rem_euclid(12);
-            let i2 = (walk[2] as i16 - walk[1] as i16).rem_euclid(12);
-            let i3 = (walk[3] as i16 - walk[2] as i16).rem_euclid(12);
-            (6..=8).contains(&i1) && (6..=8).contains(&i2) && (6..=8).contains(&i3)
-        })
-        .collect();
-
-    // Fallback for non-[6,8]-legal chords (PcChord allows them; BaseSpace
-    // does not). Documented above.
-    if legal_walks.is_empty() {
+    let Some(stack) = chord.quintal_stack() else {
         return render_pcset_dashed(chord);
-    }
-
-    // Tiebreak: smallest starting pc, then lex-smallest full walk.
-    legal_walks.sort();
-    let walk = &legal_walks[0];
-    walk.iter()
-        .map(|&p| pc_to_note_name(p))
+    };
+    stack
+        .pitch_classes_in_stack_order()
+        .iter()
+        .map(|&pc| pc_to_note_name(pc))
         .collect::<Vec<_>>()
         .join("–")
 }

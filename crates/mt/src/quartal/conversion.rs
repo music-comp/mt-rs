@@ -1,22 +1,14 @@
-use crate::quintal::{PcChord, VoicedChord};
+use crate::quintal::PcChord;
 
-use super::interval::quintal_to_quartal_structure;
-use super::types::{QuartalIntervalStructure, QuartalVoicedChord};
+use super::types::QuartalIntervalStructure;
 
-/// Reinterpret a quintal [`VoicedChord`] as a quartal chord (thin wrapper).
-pub fn to_quartal(chord: &VoicedChord) -> QuartalVoicedChord {
-    QuartalVoicedChord(*chord)
-}
-
-/// Extract the quintal [`VoicedChord`] from a quartal wrapper.
-pub fn to_quintal(chord: &QuartalVoicedChord) -> VoicedChord {
-    chord.0
-}
-
-/// Read a [`PcChord`]'s intervals as quartal (top-to-bottom, complemented).
+/// Return the upward modular intervals of the dual of a chord's selected
+/// canonical quintal stack.
 ///
-/// Returns `None` if the chord has no legal quintal interval structure.
+/// This uses [`PcChord::quartal_stack_from_quintal`], preserving that named
+/// root/order policy. These are pitch-class stack steps, not physical MIDI
+/// gaps or a re-rooted, independently selected quartal traversal.
 pub fn pc_chord_quartal_intervals(chord: &PcChord) -> Option<QuartalIntervalStructure> {
-    let quintal_is = chord.interval_structure()?;
-    Some(quintal_to_quartal_structure(&quintal_is))
+    let [a, b, c] = chord.quartal_stack_from_quintal()?.intervals_upward_mod12();
+    Some(QuartalIntervalStructure(a, b, c))
 }

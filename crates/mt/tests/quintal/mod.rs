@@ -10,5 +10,6 @@ mod test_fiber_orbits;
 mod test_geodesics;
 mod test_modes;
 mod test_orbit;
+mod test_stack_contract;
 mod test_types;
 mod test_verification;

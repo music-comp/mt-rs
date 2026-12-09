@@ -13,6 +13,7 @@ mod geodesics;
 mod group;
 pub(crate) mod modes;
 mod orbit;
+pub mod stack;
 mod types;
 mod verification;
 
@@ -25,8 +26,8 @@ pub use constructors::quintal_root;
 pub use display::{pc_to_note_name, render_chord_dashed, render_pcset_dashed};
 pub use distance::{all_distances_from, center, diameter, distance, eccentricity};
 pub use duality::{
-    orbit_self_duality, quartal_reading, quintal_reading, reverse_interval_structure,
-    t1_reversal_equivalence, verify_all_orbits_self_dual,
+    orbit_self_duality, reverse_interval_structure, t1_reversal_equivalence,
+    verify_all_orbits_self_dual,
 };
 pub use error::QuintalError;
 pub use fiber::{chord_scale, inversion_cycle, l1_distance, project, t1, t_minus1, ChordScale};
@@ -44,6 +45,7 @@ pub use modes::{
     ParentScale, StepVocabularyCluster,
 };
 pub use orbit::{classify_all, classify_orbit, Orbit};
+pub use stack::{PcStack, StackError, StackKind};
 pub use types::{FiberClass, IntervalStructure, PcChord, VoicedChord};
 pub use verification::{
     fiber_class, inversion_l1_distances, inversions_in_base, verify_fiber_classes,
