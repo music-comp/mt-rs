@@ -1,0 +1,88 @@
+{
+  "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+  "binary_path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+  "binary_sha256": "f4d3751bbd5c314afcd8a8843777cada89e2925731f2e9a51739af2356441291",
+  "build_receipt": "final-gates/consumer-cli-build-debug.receipt.json",
+  "cases": [
+    {
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+        "scale",
+        "C",
+        "Ionian"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "diagnostic": null,
+      "exit_code": 0,
+      "finished_utc": "2026-12-09T17:59:02.948763+00:00",
+      "flat_count": 0,
+      "name": "cli-scale-normal",
+      "started_utc": "2026-12-09T17:59:02.740479+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 63,
+      "stdout_sha256": "5761f664f516a644f808477ef83c575398a6fe3c111f9ad11567e5da252ed094"
+    },
+    {
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+        "chord",
+        "C",
+        "Major"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "diagnostic": null,
+      "exit_code": 0,
+      "finished_utc": "2026-12-09T17:59:08.577792+00:00",
+      "flat_count": 0,
+      "name": "cli-chord-normal",
+      "started_utc": "2026-12-09T17:59:08.567664+00:00",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 28,
+      "stdout_sha256": "826590bf6ce2570945b13b1c8edbc1ba560895ab26dbe7e5f0b8994ad47c864c"
+    },
+    {
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+        "scale",
+        "Cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Ionian"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "diagnostic": "error: pitch Gb cannot represent absolute semitone -66 in a written octave",
+      "exit_code": 1,
+      "finished_utc": "2026-12-09T17:59:15.134495+00:00",
+      "flat_count": 128,
+      "name": "cli-scale-128-flat",
+      "started_utc": "2026-12-09T17:59:15.123173+00:00",
+      "stderr_bytes": 75,
+      "stderr_sha256": "892b3616990ab916841c6ed72089a068a67dcbc600680a46ecd00490f46ce882",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+        "chord",
+        "Cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Major"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "diagnostic": "error: pitch G# cannot represent absolute semitone -64 in a written octave",
+      "exit_code": 1,
+      "finished_utc": "2026-12-09T17:59:20.356908+00:00",
+      "flat_count": 128,
+      "name": "cli-chord-128-flat",
+      "started_utc": "2026-12-09T17:59:20.346595+00:00",
+      "stderr_bytes": 75,
+      "stderr_sha256": "50b8068f90f5789f9481cf6d3a0e2ea693b0e5ce46179afa8ab6f7dfe923e813",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "observed_utc": "2026-12-09T18:01:42.840153+00:00",
+  "result": "normal Scale/Chord succeed with output; both symbolic roots are accepted then physical spelling errors exit1 with no stdout",
+  "root_input": "C followed by exactly128 lowercase flats",
+  "source": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x"
+}
