@@ -1,0 +1,752 @@
+{
+  "author": "CDC /root/cdc OpenAI GPT6.1 Sol High",
+  "source_pin": "89a727e7455292b350a92fdb9b397129194b61ee",
+  "method": "Pure Python natural-letter/signed-octave integer arithmetic; exhaustive endpoint permutations independently check rank-cost model. No Rust/current product execution, no timing benchmark, no new API acceptance.",
+  "exhaustive_small_cases": {
+    "alphabet": [
+      -116,
+      0,
+      60,
+      3210
+    ],
+    "all_ordered_vector_pairs_through_n3": true,
+    "deterministic32_cases_each_n4_n5_n6": true,
+    "cases_by_size": {
+      "0": 1,
+      "1": 16,
+      "2": 256,
+      "3": 4096,
+      "4": 32,
+      "5": 32,
+      "6": 32
+    },
+    "total_cases": 4465,
+    "total_permutations_evaluated": 52753,
+    "mismatches": 0
+  },
+  "literal_cases": [
+    {
+      "label": "Cb4-B3",
+      "source_notes": [
+        {
+          "letter": "C",
+          "accidental": -1,
+          "octave": 4
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 3
+        }
+      ],
+      "source_sounds": [
+        59
+      ],
+      "target_sounds": [
+        59
+      ],
+      "destination_indices": [
+        0
+      ],
+      "signed_movements": [
+        0
+      ],
+      "total_distance": 0
+    },
+    {
+      "label": "B#3-C4",
+      "source_notes": [
+        {
+          "letter": "B",
+          "accidental": 1,
+          "octave": 3
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "source_sounds": [
+        60
+      ],
+      "target_sounds": [
+        60
+      ],
+      "destination_indices": [
+        0
+      ],
+      "signed_movements": [
+        0
+      ],
+      "total_distance": 0
+    },
+    {
+      "label": "B#4-C5",
+      "source_notes": [
+        {
+          "letter": "B",
+          "accidental": 1,
+          "octave": 4
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 5
+        }
+      ],
+      "source_sounds": [
+        72
+      ],
+      "target_sounds": [
+        72
+      ],
+      "destination_indices": [
+        0
+      ],
+      "signed_movements": [
+        0
+      ],
+      "total_distance": 0
+    },
+    {
+      "label": "Cb4-B4 same-PC different-octave",
+      "source_notes": [
+        {
+          "letter": "C",
+          "accidental": -1,
+          "octave": 4
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "source_sounds": [
+        59
+      ],
+      "target_sounds": [
+        71
+      ],
+      "destination_indices": [
+        0
+      ],
+      "signed_movements": [
+        12
+      ],
+      "total_distance": 12
+    },
+    {
+      "label": "B#4-C4 same-PC different-octave",
+      "source_notes": [
+        {
+          "letter": "B",
+          "accidental": 1,
+          "octave": 4
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "source_sounds": [
+        72
+      ],
+      "target_sounds": [
+        60
+      ],
+      "destination_indices": [
+        0
+      ],
+      "signed_movements": [
+        -12
+      ],
+      "total_distance": 12
+    },
+    {
+      "label": "symbolic_min_to_max",
+      "source_notes": [
+        {
+          "letter": "C",
+          "accidental": -128,
+          "octave": 0
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "B",
+          "accidental": 127,
+          "octave": 255
+        }
+      ],
+      "source_sounds": [
+        -116
+      ],
+      "target_sounds": [
+        3210
+      ],
+      "destination_indices": [
+        0
+      ],
+      "signed_movements": [
+        3326
+      ],
+      "total_distance": 3326
+    },
+    {
+      "label": "symbolic_max_to_min",
+      "source_notes": [
+        {
+          "letter": "B",
+          "accidental": 127,
+          "octave": 255
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "C",
+          "accidental": -128,
+          "octave": 0
+        }
+      ],
+      "source_sounds": [
+        3210
+      ],
+      "target_sounds": [
+        -116
+      ],
+      "destination_indices": [
+        0
+      ],
+      "signed_movements": [
+        -3326
+      ],
+      "total_distance": 3326
+    },
+    {
+      "label": "all-valid-MIDI four octave shifts total432",
+      "source_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 0
+        },
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 0
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 0
+        },
+        {
+          "letter": "D",
+          "accidental": 1,
+          "octave": 0
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 9
+        },
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 9
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 9
+        },
+        {
+          "letter": "D",
+          "accidental": 1,
+          "octave": 9
+        }
+      ],
+      "source_sounds": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "target_sounds": [
+        120,
+        121,
+        122,
+        123
+      ],
+      "destination_indices": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "signed_movements": [
+        108,
+        108,
+        108,
+        108
+      ],
+      "total_distance": 432
+    },
+    {
+      "label": "C0-C11 wide signed movement132",
+      "source_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 0
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 11
+        }
+      ],
+      "source_sounds": [
+        12
+      ],
+      "target_sounds": [
+        144
+      ],
+      "destination_indices": [
+        0
+      ],
+      "signed_movements": [
+        132
+      ],
+      "total_distance": 132
+    },
+    {
+      "label": "rank-stable nonunique optimum",
+      "source_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 4
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "D",
+          "accidental": 1,
+          "octave": 4
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "source_sounds": [
+        60,
+        61
+      ],
+      "target_sounds": [
+        63,
+        62
+      ],
+      "destination_indices": [
+        1,
+        0
+      ],
+      "signed_movements": [
+        2,
+        2
+      ],
+      "total_distance": 4
+    },
+    {
+      "label": "equal-sound distinct spelling original-index ties",
+      "source_notes": [
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 4
+        },
+        {
+          "letter": "D",
+          "accidental": -1,
+          "octave": 4
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "D",
+          "accidental": -1,
+          "octave": 4
+        },
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 4
+        }
+      ],
+      "source_sounds": [
+        61,
+        61
+      ],
+      "target_sounds": [
+        61,
+        61
+      ],
+      "destination_indices": [
+        0,
+        1
+      ],
+      "signed_movements": [
+        0,
+        0
+      ],
+      "total_distance": 0
+    },
+    {
+      "label": "unsorted original-source output",
+      "source_notes": [
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "source_sounds": [
+        64,
+        60
+      ],
+      "target_sounds": [
+        60,
+        64
+      ],
+      "destination_indices": [
+        1,
+        0
+      ],
+      "signed_movements": [
+        0,
+        0
+      ],
+      "total_distance": 0
+    },
+    {
+      "label": "both empty",
+      "source_notes": [],
+      "target_notes": [],
+      "source_sounds": [],
+      "target_sounds": [],
+      "destination_indices": [],
+      "signed_movements": [],
+      "total_distance": 0
+    },
+    {
+      "label": "twelve unsorted voices exact144",
+      "source_notes": [
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "A",
+          "accidental": 1,
+          "octave": 4
+        },
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 4
+        },
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "G",
+          "accidental": 1,
+          "octave": 4
+        },
+        {
+          "letter": "D",
+          "accidental": 1,
+          "octave": 4
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 4
+        },
+        {
+          "letter": "F",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "target_notes": [
+        {
+          "letter": "F",
+          "accidental": 0,
+          "octave": 5
+        },
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 5
+        },
+        {
+          "letter": "G",
+          "accidental": 1,
+          "octave": 5
+        },
+        {
+          "letter": "D",
+          "accidental": 0,
+          "octave": 5
+        },
+        {
+          "letter": "A",
+          "accidental": 1,
+          "octave": 5
+        },
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 5
+        },
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 5
+        },
+        {
+          "letter": "C",
+          "accidental": 1,
+          "octave": 5
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 5
+        },
+        {
+          "letter": "D",
+          "accidental": 1,
+          "octave": 5
+        },
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 5
+        },
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 5
+        }
+      ],
+      "source_sounds": [
+        71,
+        60,
+        70,
+        61,
+        69,
+        62,
+        68,
+        63,
+        67,
+        64,
+        66,
+        65
+      ],
+      "target_sounds": [
+        77,
+        72,
+        80,
+        74,
+        82,
+        76,
+        83,
+        73,
+        79,
+        75,
+        81,
+        78
+      ],
+      "destination_indices": [
+        6,
+        1,
+        4,
+        7,
+        10,
+        3,
+        2,
+        9,
+        8,
+        5,
+        11,
+        0
+      ],
+      "signed_movements": [
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12,
+        12
+      ],
+      "total_distance": 144
+    }
+  ],
+  "retained_sorted_four_voice_controls": [
+    {
+      "source_midi": [
+        0,
+        11,
+        70,
+        127
+      ],
+      "target_midi": [
+        5,
+        64,
+        65,
+        126
+      ],
+      "positional": 64,
+      "all24_minimum": 64
+    },
+    {
+      "source_midi": [
+        0,
+        1,
+        126,
+        127
+      ],
+      "target_midi": [
+        2,
+        3,
+        124,
+        125
+      ],
+      "positional": 8,
+      "all24_minimum": 8
+    },
+    {
+      "source_midi": [
+        48,
+        55,
+        62,
+        69
+      ],
+      "target_midi": [
+        50,
+        57,
+        64,
+        69
+      ],
+      "positional": 6,
+      "all24_minimum": 6
+    }
+  ],
+  "length_errors": [
+    {
+      "source_length": 0,
+      "target_length": 1,
+      "error": "LengthMismatch { from: 0, to: 1 }"
+    },
+    {
+      "source_length": 1,
+      "target_length": 0,
+      "error": "LengthMismatch { from: 1, to: 0 }"
+    },
+    {
+      "source_length": 2,
+      "target_length": 1,
+      "error": "LengthMismatch { from: 2, to: 1 }"
+    }
+  ],
+  "checked_total_private_controls": [
+    {
+      "total": 18446744073709551614,
+      "distance": 1,
+      "result": 18446744073709551615
+    },
+    {
+      "total": 18446744073709551615,
+      "distance": 0,
+      "result": 18446744073709551615
+    },
+    {
+      "total": 18446744073709551615,
+      "distance": 1,
+      "error": "DistanceOverflow"
+    }
+  ],
+  "limits": "Brute-force costs checked only n<=6. Twelve-voice literal expected by signed-coordinate/rank proof, not factorial enumeration or runtime speed measurement. Future tests must independently check actual Rust helper/callers on accepted predecessors."
+}
