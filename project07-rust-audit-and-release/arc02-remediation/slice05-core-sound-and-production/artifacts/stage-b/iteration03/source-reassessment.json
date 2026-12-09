@@ -1,0 +1,1771 @@
+{
+  "as_of": "2026-12-09 correction03 phase0",
+  "root_pin": "artifacts/stage-a/iteration02/root-pin/root-candidate-iteration-1.json",
+  "root_tree_sha256": "6f226ab8dc3c137f00066b0e901e4f0a40b755b6355002363e8bdaab029a13a5",
+  "root_patch_sha256": "061898041aa64244ab1f693a79b64767f1f09d529cd0357e09ecd1a7423a88b0",
+  "pin_inputs": 165,
+  "actual_inputs": 165,
+  "actual_tuple_population_sha256": "037ff3cf52c7e5fe816eafbf3c55711a94a563b9030ebd555fe4f8c5dca1d486",
+  "tuple_differences": [],
+  "head": "2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4",
+  "branch": "release/0.7.x",
+  "lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "expected_lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "staged_diff_empty": true,
+  "changed_paths": [
+    "crates/mt-cli/src/cli.rs",
+    "crates/mt/src/analysis/roman.rs",
+    "crates/mt/src/analysis/secondary.rs",
+    "crates/mt/src/chord/errors.rs",
+    "crates/mt/src/chord/mod.rs",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/harmony/compatibility.rs",
+    "crates/mt/src/harmony/diatonic.rs",
+    "crates/mt/src/harmony/pivot.rs",
+    "crates/mt/src/interval/mod.rs",
+    "crates/mt/src/neo_riemannian/mod.rs",
+    "crates/mt/src/note/errors.rs",
+    "crates/mt/src/note/mod.rs",
+    "crates/mt/src/note/pitch.rs",
+    "crates/mt/src/scale/errors.rs",
+    "crates/mt/src/scale/mod.rs",
+    "crates/mt/src/set_class/mod.rs",
+    "crates/mt/src/voice_leading/mod.rs"
+  ],
+  "old832_tuple_differences": null,
+  "current_owner_extents": {
+    "crates/mt/src/note/mod.rs": {
+      "path": "crates/mt/src/note/mod.rs",
+      "bytes": 18085,
+      "sha256": "8894766e5b895813ac8e4529f895a49d09d95436bf7e571f25c63cfd231d8653"
+    },
+    "crates/mt/src/note/errors.rs": {
+      "path": "crates/mt/src/note/errors.rs",
+      "bytes": 1404,
+      "sha256": "3b22225cbbd34ebb595d088b13cfdaf5fc288b8421595734bccca15ade802cf0"
+    },
+    "crates/mt/src/note/pitch.rs": {
+      "path": "crates/mt/src/note/pitch.rs",
+      "bytes": 11308,
+      "sha256": "ba0f7b28bcfe76c669bd4a2dd4253ea389e1da9a1fd0b149b65136d78603c877"
+    },
+    "crates/mt/src/chord/mod.rs": {
+      "path": "crates/mt/src/chord/mod.rs",
+      "bytes": 19977,
+      "sha256": "a08ed5b6efb00647f52d43adc4e8c56273f4b9d9b33a03b0966afd68fa586fe3"
+    },
+    "crates/mt/src/chord/errors.rs": {
+      "path": "crates/mt/src/chord/errors.rs",
+      "bytes": 1420,
+      "sha256": "62517f38e479f6206289a78aeabc20057698a1ae78cf62deb482c487d920e9ca"
+    },
+    "crates/mt/tests/chord/test_chord.rs": {
+      "path": "crates/mt/tests/chord/test_chord.rs",
+      "bytes": 8294,
+      "sha256": "94b543a400900eae0c8cb33a8840270bf289705016d477e9d557acfb320986c4"
+    },
+    "README.md": {
+      "path": "README.md",
+      "bytes": 23241,
+      "sha256": "5b0afd9c51da99a7bc7ae27ed27b45f2fc128b6eb51202d72f7787d5f118365c"
+    },
+    "CLAUDE.md": {
+      "path": "CLAUDE.md",
+      "bytes": 4841,
+      "sha256": "823463f421095c7b1604c51819df43430d3f18da6a632d4ead761ecdcc553718"
+    },
+    "Makefile": {
+      "path": "Makefile",
+      "bytes": 18298,
+      "sha256": "8c84458ab64eff6cca2b214c8a20f90356b75f7da1245fe7ab86483580270b27"
+    },
+    "crates/mt/src/interval/mod.rs": {
+      "path": "crates/mt/src/interval/mod.rs",
+      "bytes": 16069,
+      "lines": 522,
+      "sha256": "cf7216f43d6c2078a1263a932576239d7243914059539ce2a0af25e58f521e54"
+    },
+    "crates/mt/src/scale/mod.rs": {
+      "path": "crates/mt/src/scale/mod.rs",
+      "bytes": 19741,
+      "lines": 564,
+      "sha256": "02f0b035f4060639e0c31fa3fbc57a84a65fa378af2343ac81f9a7a19ba772eb"
+    },
+    "crates/mt/src/scale/errors.rs": {
+      "path": "crates/mt/src/scale/errors.rs",
+      "bytes": 1897,
+      "lines": 66,
+      "sha256": "a327af4929f59f824c025c0754305b367553af925fd2fda2beb80731f6c004f0"
+    },
+    "crates/mt/src/set_class/mod.rs": {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "bytes": 5614,
+      "lines": 178,
+      "sha256": "b0fb70f313821b0bfba9436766976167bfea075034cde4efb6546c1337f110f6"
+    },
+    "crates/mt/src/harmony/compatibility.rs": {
+      "path": "crates/mt/src/harmony/compatibility.rs",
+      "bytes": 456,
+      "lines": 14,
+      "sha256": "82b9ea5254775fd513843748a8bb3189a9eab6de7b920b0c68610ba8940d57d0"
+    },
+    "crates/mt/src/harmony/diatonic.rs": {
+      "path": "crates/mt/src/harmony/diatonic.rs",
+      "bytes": 3877,
+      "lines": 110,
+      "sha256": "c2c77becc1027842d549ef03d7154929e7a84426e1d3d2a6cf647a10b71f32b5"
+    },
+    "crates/mt/src/harmony/pivot.rs": {
+      "path": "crates/mt/src/harmony/pivot.rs",
+      "bytes": 1757,
+      "lines": 60,
+      "sha256": "3f82b26d0a8fbe99275f6cc1530d51a6fa1f976f4deeb089f0603f2c1bc1f24c"
+    },
+    "crates/mt/src/figured_bass/mod.rs": {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "bytes": 3874,
+      "lines": 117,
+      "sha256": "6ea23fa85d6b50c3bb154dfce628e62dee30a92baf6075ce8a34aa717b9ff48d"
+    },
+    "crates/mt/src/counterpoint/mod.rs": {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "bytes": 5452,
+      "lines": 167,
+      "sha256": "f165e7e0b1e0e0e64ca7a8bbf10ee13cf79d2bdceba17182ee0f543eafd383aa"
+    },
+    "crates/mt/src/voice_leading/mod.rs": {
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "bytes": 2978,
+      "lines": 107,
+      "sha256": "2d8c61d41ae01522a027e7c437314c0d7d51f473a0caf14b16bcfe395139d5bc"
+    },
+    "crates/mt/src/analysis/roman.rs": {
+      "path": "crates/mt/src/analysis/roman.rs",
+      "bytes": 2279,
+      "lines": 64,
+      "sha256": "f4a5cec1abf47b27fcd52675c10c31e5fc5781a6d9eb373575ac818efe8f8711"
+    },
+    "crates/mt/src/analysis/secondary.rs": {
+      "path": "crates/mt/src/analysis/secondary.rs",
+      "bytes": 2185,
+      "lines": 67,
+      "sha256": "6be7f4db126a01633941e27f9edf9f339bad3f193b03f5c255123e67395b872c"
+    },
+    "crates/mt/src/neo_riemannian/mod.rs": {
+      "path": "crates/mt/src/neo_riemannian/mod.rs",
+      "bytes": 2837,
+      "lines": 78,
+      "sha256": "b3865c539bf52ccb36e28151a2abbdbe3b5868c4ad236c826efc23832654e535"
+    },
+    "crates/mt/src/lib.rs": {
+      "path": "crates/mt/src/lib.rs",
+      "bytes": 1529,
+      "lines": 50,
+      "sha256": "4606d7a875c60469ca17cbb1305da58dbe92e405e7af9bc18b255dc9d040d837"
+    },
+    "crates/mt-cli/src/cli.rs": {
+      "path": "crates/mt-cli/src/cli.rs",
+      "bytes": 39562,
+      "lines": 1163,
+      "sha256": "11366f772cc4c60d20275170c56693e90b8e510068dc4f6dd55d7fe2669bd376"
+    }
+  },
+  "actual_source_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 2576,
+      "sha256": "f893ddeef2390a184ac6a0e635cb31220c32b4a4db4667414d76e3a0ad276b93"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 441,
+      "sha256": "a8e22c81121fb733b3b52f94360ed9e169e859b27ebfd8997af4a096052bbe65"
+    },
+    {
+      "path": "CLAUDE.md",
+      "bytes": 4841,
+      "sha256": "823463f421095c7b1604c51819df43430d3f18da6a632d4ead761ecdcc553718"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 68,
+      "sha256": "f80e950fe3b73a22c68cee2c6f82a96e923355dd28fe83b5b1e83f07ea2d4239"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 1073,
+      "sha256": "62950e6c8791ed4716cadb5e36330ce3d2d98314b27e198dbcea684fc153fef6"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 18298,
+      "sha256": "8c84458ab64eff6cca2b214c8a20f90356b75f7da1245fe7ab86483580270b27"
+    },
+    {
+      "path": "README.md",
+      "bytes": 23241,
+      "sha256": "5b0afd9c51da99a7bc7ae27ed27b45f2fc128b6eb51202d72f7787d5f118365c"
+    },
+    {
+      "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+      "bytes": 12335,
+      "sha256": "7d29d1df56db04d9ec6a46e5fc67b9b622cc4a8b3bfa9f287e7f969ab3c422c3"
+    },
+    {
+      "path": "crates/mt-cli/Cargo.toml",
+      "bytes": 628,
+      "sha256": "d20ae0afdaabe9e38e2f81b60b5d9a6e5726ef400f7c43d48ab219f842b1199a"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "bytes": 39562,
+      "sha256": "11366f772cc4c60d20275170c56693e90b8e510068dc4f6dd55d7fe2669bd376"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "bytes": 267,
+      "sha256": "885a86105a0f969187928c78c5c2bfc2191d871215583cc2cbe147ab5b751418"
+    },
+    {
+      "path": "crates/mt-cli/tests/cli_tests.rs",
+      "bytes": 1593,
+      "sha256": "770fa9ffffae162941ae71c4a986dad3d4e6dfc57b520758f492989ccfbf18fb"
+    },
+    {
+      "path": "crates/mt/Cargo.toml",
+      "bytes": 745,
+      "sha256": "9be3b2c636d677cbc3dfcb18b5d47a8209e0124fddd8de01e45c8f736116022e"
+    },
+    {
+      "path": "crates/mt/examples/data/orbit_progressions/cadence.txt",
+      "bytes": 56,
+      "sha256": "9dbc5a1034f0ad03fa4d10dc33ab1a369aeb7d71a085d25b0f2b69b02cf7e2f9"
+    },
+    {
+      "path": "crates/mt/examples/data/orbit_progressions/d5_tour_closed.txt",
+      "bytes": 134,
+      "sha256": "6bf7198556badbd0115f0a0425f7376ba862ff8d3710bf48ce16123d83212cd3"
+    },
+    {
+      "path": "crates/mt/examples/data/orbit_progressions/d5_tour_descending.txt",
+      "bytes": 172,
+      "sha256": "0d9d93d0f5f3d80d49f64c7ccbbdc9ac0ace60de7ade5a46c2af284fc61310af"
+    },
+    {
+      "path": "crates/mt/examples/data/orbit_progressions/departure.txt",
+      "bytes": 179,
+      "sha256": "d9344acd1910f118f831e207b1336a8045ee8b9e7823c5a88ea1dcb4f13301ff"
+    },
+    {
+      "path": "crates/mt/examples/data/orbit_progressions/saddle_pivot.txt",
+      "bytes": 122,
+      "sha256": "84d619580913bbd87d9169a63f107f705befe8e3fc3bbf11c5c68ea064b2a758"
+    },
+    {
+      "path": "crates/mt/examples/distance_matrix.rs",
+      "bytes": 2647,
+      "sha256": "ccea7051d0992b2f166f4874a246cb9dd2d4c5dd8f62e7aec58034b9d9a5b997"
+    },
+    {
+      "path": "crates/mt/examples/farthest.rs",
+      "bytes": 1538,
+      "sha256": "0a8521dce536eaf8fed5ac30dc9ab9424b37d6c537b702813c6fad1a7c4eb62d"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "bytes": 16114,
+      "sha256": "d16170c2341d6430c582db58d18b4636143a82a74171bf94be0c3d1ac7fe6bc7"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "bytes": 14027,
+      "sha256": "4528a7377acbda5118dbfa9cf765e6a30f268b6774bb62590037d6e6b33661b6"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "bytes": 13763,
+      "sha256": "2bf2a137bd6484e42f18dee91e974bff197c39b8189bff0b8069aefcdaec1098"
+    },
+    {
+      "path": "crates/mt/examples/oth_ridge_verify.rs",
+      "bytes": 23093,
+      "sha256": "655e310edd10b30c09840dbe441009c9f666fd30ba46e3c0a117126101216e18"
+    },
+    {
+      "path": "crates/mt/src/analysis/mod.rs",
+      "bytes": 133,
+      "sha256": "2df44022f282fa7a090350ac72a9b6126d3ca4590876e4bbd75455576c042d2f"
+    },
+    {
+      "path": "crates/mt/src/analysis/roman.rs",
+      "bytes": 2279,
+      "sha256": "f4a5cec1abf47b27fcd52675c10c31e5fc5781a6d9eb373575ac818efe8f8711"
+    },
+    {
+      "path": "crates/mt/src/analysis/secondary.rs",
+      "bytes": 2185,
+      "sha256": "6be7f4db126a01633941e27f9edf9f339bad3f193b03f5c255123e67395b872c"
+    },
+    {
+      "path": "crates/mt/src/chord/errors.rs",
+      "bytes": 1420,
+      "sha256": "62517f38e479f6206289a78aeabc20057698a1ae78cf62deb482c487d920e9ca"
+    },
+    {
+      "path": "crates/mt/src/chord/mod.rs",
+      "bytes": 19977,
+      "sha256": "a08ed5b6efb00647f52d43adc4e8c56273f4b9d9b33a03b0966afd68fa586fe3"
+    },
+    {
+      "path": "crates/mt/src/chord/number.rs",
+      "bytes": 1294,
+      "sha256": "06a76430dd413677394cfa633a65489960a77196f0d05008cbe9131fbf94877b"
+    },
+    {
+      "path": "crates/mt/src/chord/quality.rs",
+      "bytes": 1756,
+      "sha256": "ee29ba0d3ce32de522970da4aae5724362a98e191619832c73f2bd8d9c3ac904"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "bytes": 5452,
+      "sha256": "f165e7e0b1e0e0e64ca7a8bbf10ee13cf79d2bdceba17182ee0f543eafd383aa"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "bytes": 3874,
+      "sha256": "6ea23fa85d6b50c3bb154dfce628e62dee30a92baf6075ce8a34aa717b9ff48d"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "bytes": 8657,
+      "sha256": "7db895cf8b12a1e37aa2b5c7731349517a6ef76ab198997d22102a85d1ba7841"
+    },
+    {
+      "path": "crates/mt/src/harmonize/canonicalize.rs",
+      "bytes": 4058,
+      "sha256": "ca5f0b5fdfca5509996640aac9ee8d848fdc85c56a10c34c0071b3db8954ea24"
+    },
+    {
+      "path": "crates/mt/src/harmonize/functional.rs",
+      "bytes": 10870,
+      "sha256": "74b1ef303ea9572b406c0c792818dc98029fbcdc0bad04622a1cce06e0566cdb"
+    },
+    {
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "bytes": 13018,
+      "sha256": "11864fa590f726cffd2452d09ca7f0aa9a347309d71676b138aaae8d3728ac93"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "bytes": 5930,
+      "sha256": "8150814cfa1135e395f4768af60c4c16349bf3036dfa45e7a0c4de14f28fcb67"
+    },
+    {
+      "path": "crates/mt/src/harmony/common_tones.rs",
+      "bytes": 449,
+      "sha256": "3ad2cbb3a45799b6ec64eb3a9e715bea33d5b169ac91094714ffecdfb086cf96"
+    },
+    {
+      "path": "crates/mt/src/harmony/compatibility.rs",
+      "bytes": 456,
+      "sha256": "82b9ea5254775fd513843748a8bb3189a9eab6de7b920b0c68610ba8940d57d0"
+    },
+    {
+      "path": "crates/mt/src/harmony/diatonic.rs",
+      "bytes": 3877,
+      "sha256": "c2c77becc1027842d549ef03d7154929e7a84426e1d3d2a6cf647a10b71f32b5"
+    },
+    {
+      "path": "crates/mt/src/harmony/mod.rs",
+      "bytes": 255,
+      "sha256": "2ba41b515cb4241022f38fe580e60b4f8c76780d18f28083d4be9ff5dc81fc8c"
+    },
+    {
+      "path": "crates/mt/src/harmony/pivot.rs",
+      "bytes": 1757,
+      "sha256": "3f82b26d0a8fbe99275f6cc1530d51a6fa1f976f4deeb089f0603f2c1bc1f24c"
+    },
+    {
+      "path": "crates/mt/src/interval/errors.rs",
+      "bytes": 350,
+      "sha256": "563de3eba434cb02346fa009e6db439009a93a799f62e5041af30bf6f26be73d"
+    },
+    {
+      "path": "crates/mt/src/interval/mod.rs",
+      "bytes": 16069,
+      "sha256": "cf7216f43d6c2078a1263a932576239d7243914059539ce2a0af25e58f521e54"
+    },
+    {
+      "path": "crates/mt/src/lib.rs",
+      "bytes": 1529,
+      "sha256": "4606d7a875c60469ca17cbb1305da58dbe92e405e7af9bc18b255dc9d040d837"
+    },
+    {
+      "path": "crates/mt/src/neo_riemannian/mod.rs",
+      "bytes": 2837,
+      "sha256": "b3865c539bf52ccb36e28151a2abbdbe3b5868c4ad236c826efc23832654e535"
+    },
+    {
+      "path": "crates/mt/src/note/errors.rs",
+      "bytes": 1404,
+      "sha256": "3b22225cbbd34ebb595d088b13cfdaf5fc288b8421595734bccca15ade802cf0"
+    },
+    {
+      "path": "crates/mt/src/note/key_signature.rs",
+      "bytes": 11825,
+      "sha256": "09b5605574a4ba7e11f9c32d77250a760daaea560142b221f80831ba32723250"
+    },
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "bytes": 18085,
+      "sha256": "8894766e5b895813ac8e4529f895a49d09d95436bf7e571f25c63cfd231d8653"
+    },
+    {
+      "path": "crates/mt/src/note/pitch.rs",
+      "bytes": 11308,
+      "sha256": "ba0f7b28bcfe76c669bd4a2dd4253ea389e1da9a1fd0b149b65136d78603c877"
+    },
+    {
+      "path": "crates/mt/src/note/pitch_symbol.rs",
+      "bytes": 2410,
+      "sha256": "6c73f5e2fe42de1233d2790638fd2fc378031f0bf9fc95a1c0ef182870872984"
+    },
+    {
+      "path": "crates/mt/src/quartal/centrality.rs",
+      "bytes": 4412,
+      "sha256": "6ee360c8df4b25451256dffe924f98b37f42e03591679fdabf2823f70fd05a8e"
+    },
+    {
+      "path": "crates/mt/src/quartal/constructors.rs",
+      "bytes": 7677,
+      "sha256": "71bf65c3cd3511cc195662ecbd5cbee36407ae72458268816163d989d5648414"
+    },
+    {
+      "path": "crates/mt/src/quartal/conversion.rs",
+      "bytes": 619,
+      "sha256": "dd773daa90883364607a4bfabe63f9ff0b0ac293eae57bb303e539ff5539a79d"
+    },
+    {
+      "path": "crates/mt/src/quartal/display.rs",
+      "bytes": 2373,
+      "sha256": "9d7928ce16ff1ec199473dbbf21d771cfd635e7df3fe93cc2ef84e3bd6f7be30"
+    },
+    {
+      "path": "crates/mt/src/quartal/duality.rs",
+      "bytes": 1891,
+      "sha256": "7c90a5a0aea06a343be9d07101b3d605bf821731cafcb1385d423150ee3da4ff"
+    },
+    {
+      "path": "crates/mt/src/quartal/error.rs",
+      "bytes": 3474,
+      "sha256": "7730940cd60a586bc4734efe1264e78b4544c30a35dff1feaffe97f119986d69"
+    },
+    {
+      "path": "crates/mt/src/quartal/functional.rs",
+      "bytes": 4551,
+      "sha256": "97f2d722787592ebbadb710d218447178ad17df56c961d4c9ad5449a2bb3102d"
+    },
+    {
+      "path": "crates/mt/src/quartal/interval.rs",
+      "bytes": 1797,
+      "sha256": "ce9915c30fb85f6b633c29bc263b46551bfc968856a3342bdf6b9502d84f6d53"
+    },
+    {
+      "path": "crates/mt/src/quartal/mod.rs",
+      "bytes": 2699,
+      "sha256": "89d8a64c4a468387085a6e2ae49552ea64e1268d07a041a6ad6a659188ba496d"
+    },
+    {
+      "path": "crates/mt/src/quartal/modes.rs",
+      "bytes": 925,
+      "sha256": "0082e109fb5fc6a69982b55ffa9787f7a1076589f8918f829f47f13f4524c294"
+    },
+    {
+      "path": "crates/mt/src/quartal/orbit.rs",
+      "bytes": 7060,
+      "sha256": "e143a59205dd32ba946ac07c32a34b7f57f0b34b2b171ba06131e639618f5574"
+    },
+    {
+      "path": "crates/mt/src/quartal/types.rs",
+      "bytes": 3705,
+      "sha256": "af75f5cb6771b6ec2901a359ac6e6e586a3ac2d7a17ef74b4ccf6fb177a6be8d"
+    },
+    {
+      "path": "crates/mt/src/quartal/verification.rs",
+      "bytes": 5269,
+      "sha256": "0ca2f64e13c20e03d207a4e519299ed5904eca6d89b9a3674c6980189bfabec8"
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "bytes": 5484,
+      "sha256": "ac53623dbbe1552b60a7c0763fe437a0f5fb947b6e0ff8f212c2e7e9dd2bea90"
+    },
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "bytes": 6360,
+      "sha256": "dfa6bb695b9b877ad55b13e04d6a0eabd142ee13aa01dc9e8a8d646c59954b6d"
+    },
+    {
+      "path": "crates/mt/src/quintal/centrality.rs",
+      "bytes": 4977,
+      "sha256": "5507f7e4fda4bd4e9124cd0858c03c6ad1670feaf9af4868ac67e321122e7b5d"
+    },
+    {
+      "path": "crates/mt/src/quintal/constructors.rs",
+      "bytes": 1770,
+      "sha256": "7588e24101e232324e2f4050d51fa2a8e2a918c1f38f0e992a3a6000ea3b1907"
+    },
+    {
+      "path": "crates/mt/src/quintal/display.rs",
+      "bytes": 4017,
+      "sha256": "cbf13a391d62ba44f759facbd231243084fc7705ba398e2aa59fd7e3cc398d54"
+    },
+    {
+      "path": "crates/mt/src/quintal/distance.rs",
+      "bytes": 3968,
+      "sha256": "1398c27120ef3606d1f1c62a2bbbafdf6a65a9ab802d02a4f87b7d518bb1b064"
+    },
+    {
+      "path": "crates/mt/src/quintal/duality.rs",
+      "bytes": 4484,
+      "sha256": "c750f3adae941503d0bd4282544bb212930b6a0a896cae0341287698a237e851"
+    },
+    {
+      "path": "crates/mt/src/quintal/error.rs",
+      "bytes": 1783,
+      "sha256": "c088be3d34ec5b386f2beb63d58cc9bfa4bf98c6313614ee6785dfdd0a842913"
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "bytes": 7709,
+      "sha256": "ba5bcbd84109eef6ca8307a0f2ca9bbac055ce990f0beff36b9beae53916e6b5"
+    },
+    {
+      "path": "crates/mt/src/quintal/functional.rs",
+      "bytes": 5560,
+      "sha256": "ae1e4ae0b511af3f14eba297446a1ad0f0b545578d4e4da97db880a367c828d3"
+    },
+    {
+      "path": "crates/mt/src/quintal/geodesics.rs",
+      "bytes": 16341,
+      "sha256": "8433ae13d48f6ea512a5c5ba61cc1f18083c3420e8a3bb889ca73806e68359dd"
+    },
+    {
+      "path": "crates/mt/src/quintal/group.rs",
+      "bytes": 2086,
+      "sha256": "c0169421a6d1b15029aac53df9f2454bb02d1d9ccb84ef07b79b27e1d8e0b9d1"
+    },
+    {
+      "path": "crates/mt/src/quintal/mod.rs",
+      "bytes": 1966,
+      "sha256": "0d5ab326bf310a8118e168db8d1f163d07c1e6132046bc51a6acfea64744b2d2"
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "bytes": 39284,
+      "sha256": "10578f6d0d476ff4839e2de7ccef84df4e595a824b1a63efbb5af81374f34cf2"
+    },
+    {
+      "path": "crates/mt/src/quintal/orbit.rs",
+      "bytes": 8666,
+      "sha256": "794959d034b9b9de984a1aba3d14c175bb8704c2a7488c6bc74324cdc1fcb864"
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "bytes": 8953,
+      "sha256": "e3c6a6a3887c383a371287089ab505f3b0501af20ec7b3b051a90d3da4d6ab8a"
+    },
+    {
+      "path": "crates/mt/src/quintal/types.rs",
+      "bytes": 10717,
+      "sha256": "d26a5603d399b5510b89db23c5a3e7c686d840d4a95508292d007c4d22e06b5e"
+    },
+    {
+      "path": "crates/mt/src/quintal/verification.rs",
+      "bytes": 7518,
+      "sha256": "8f5faa591a1e77169f94ab54ddfee6d77876ec1e0172d2a1c8a6516233f95c4a"
+    },
+    {
+      "path": "crates/mt/src/scale/errors.rs",
+      "bytes": 1897,
+      "sha256": "a327af4929f59f824c025c0754305b367553af925fd2fda2beb80731f6c004f0"
+    },
+    {
+      "path": "crates/mt/src/scale/mod.rs",
+      "bytes": 19741,
+      "sha256": "02f0b035f4060639e0c31fa3fbc57a84a65fa378af2343ac81f9a7a19ba772eb"
+    },
+    {
+      "path": "crates/mt/src/scale/mode.rs",
+      "bytes": 2943,
+      "sha256": "8190b868826d5ecf6b03886163de72203fa97aad07e6e3a01e55d54fd485aa02"
+    },
+    {
+      "path": "crates/mt/src/scale/scale_type.rs",
+      "bytes": 1097,
+      "sha256": "74e473d156f4b2d262348acc89b285367a4c2cd97e319960bd6e02ccf500a94c"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "bytes": 1633,
+      "sha256": "f9a938483cdb435e74d5c67d67c5eef47f63d6258fafb993bfb6728070453114"
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "bytes": 5614,
+      "sha256": "b0fb70f313821b0bfba9436766976167bfea075034cde4efb6546c1337f110f6"
+    },
+    {
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "bytes": 1551,
+      "sha256": "ebfed553a342d133a6aefdccef8bfa1a7b07049d31653e1d12edf367ad6f6497"
+    },
+    {
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "bytes": 2978,
+      "sha256": "2d8c61d41ae01522a027e7c437314c0d7d51f473a0caf14b16bcfe395139d5bc"
+    },
+    {
+      "path": "crates/mt/tests/analysis/mod.rs",
+      "bytes": 36,
+      "sha256": "24aaa9b51513edb48c62907821974071c902a66eb48473556b5b38071d97c7ca"
+    },
+    {
+      "path": "crates/mt/tests/analysis/test_roman.rs",
+      "bytes": 3023,
+      "sha256": "28ab116db69ddbcfa6e078fd3eb205e137de217024ebf4256716ef82c8beadb5"
+    },
+    {
+      "path": "crates/mt/tests/analysis/test_secondary.rs",
+      "bytes": 2511,
+      "sha256": "6682f12864f8e8c526b85ea5b797180945603b005f5e6a9de983f8928bc6329c"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_chord.rs",
+      "bytes": 8294,
+      "sha256": "94b543a400900eae0c8cb33a8840270bf289705016d477e9d557acfb320986c4"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_enharmonics.rs",
+      "bytes": 9732,
+      "sha256": "723f5e5da961c153c122a421a4f05f79480810c534c2dd2f660ed07e09ddd83a"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_identify.rs",
+      "bytes": 2852,
+      "sha256": "abda555853c0a6af623610b48046bfa6088267241ad703092a05f874e11cd052"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_number.rs",
+      "bytes": 498,
+      "sha256": "f7fa6d2b491aed7638bb2b4ca3264d065c762c077b25c147f739282c78ae195f"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_quality.rs",
+      "bytes": 498,
+      "sha256": "f7fa6d2b491aed7638bb2b4ca3264d065c762c077b25c147f739282c78ae195f"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_regex.rs",
+      "bytes": 7382,
+      "sha256": "6de30c38baf1102717f3ea27035809f15c8529cfdcd51c1a0c6062dd362d468e"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/mod.rs",
+      "bytes": 23,
+      "sha256": "d99a7ff7538e0b095db21425b02f5903ddb991d98a688adc0a09ced2f0f44e07"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "bytes": 4045,
+      "sha256": "fc3cfe00ee7bf432717d1fc995efdcf5a0d543e41bc6de600b57b90542f67402"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "bytes": 24784,
+      "sha256": "1c77f8d58d5b2d078b0e445100ad8c47b1ee62bfc4177c06cc112411c771de9c"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/mod.rs",
+      "bytes": 23,
+      "sha256": "10db85c0d58ee282f5156948a6a038471bf608d6ad6ba6e99ead963c82125849"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "bytes": 4370,
+      "sha256": "260e12a9871418748fe0795754dddddd4f8fc414375f5b53eeb5f0c76bdd962d"
+    },
+    {
+      "path": "crates/mt/tests/harmonize/mod.rs",
+      "bytes": 20,
+      "sha256": "1d462016a71a87ec8b0532b859972328020f1a89822c3a8f5a4af5a2eb94f031"
+    },
+    {
+      "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+      "bytes": 6902,
+      "sha256": "561d5667764d28bef6090b7c8fc73c41d7560c433edd3a393796ddf0226852f4"
+    },
+    {
+      "path": "crates/mt/tests/harmony/mod.rs",
+      "bytes": 82,
+      "sha256": "33aff25ca5ea93248e56368936d3a60d8d41ac4b88316408288ad1ad3b588541"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_common_tones.rs",
+      "bytes": 2172,
+      "sha256": "ff8d7b5b4f11f653e5b6a796d099217d62404ef95c6673d7d0ee808a6519fc74"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_compatibility.rs",
+      "bytes": 1182,
+      "sha256": "1c3db9cdba07b93765c787d3c9afdc425316d6025910b9638d631aa5204b8992"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_diatonic.rs",
+      "bytes": 3703,
+      "sha256": "837932497c3cf4a2dc43eb66469a755b6d14d6c83cd0f83288c7df6ea38699d4"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_pivot.rs",
+      "bytes": 1486,
+      "sha256": "4e27b77b34bda67322378be88d0c3697afbc82752de804ee90d8e76012812482"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_between.rs",
+      "bytes": 5006,
+      "sha256": "3c8462e2e2cea304c773d4e0e6d5e1ed521b13ebfd93bf33b334a24e583bccdb"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_compound.rs",
+      "bytes": 2998,
+      "sha256": "aaa598b1133d9d3f57b3d152618ec8caea6b347f4ce99c7d2df7e64b1e8fd81a"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_interval.rs",
+      "bytes": 11568,
+      "sha256": "0db15921bbaba127738d6b8c754362ddbd12a70bb0c5c7662d78092bfe4ca4cf"
+    },
+    {
+      "path": "crates/mt/tests/neo_riemannian/mod.rs",
+      "bytes": 13,
+      "sha256": "623ead3626b8d547186c7be72faf3afe289e2873389b5bc62b7f3efba18d72eb"
+    },
+    {
+      "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "bytes": 3986,
+      "sha256": "e416c1321de751a9d998a1cdbd2870983c8f05a747bc7f521ba19ca4cc2270ec"
+    },
+    {
+      "path": "crates/mt/tests/note/test_enharmonic.rs",
+      "bytes": 2871,
+      "sha256": "acb7cc363420a879e23978ed118060b2e47e8ed671765dd8597d0bb242cb108c"
+    },
+    {
+      "path": "crates/mt/tests/note/test_key_signature.rs",
+      "bytes": 20996,
+      "sha256": "8257f62c3b922017475eddccd7970225c8b6116d4f7f7d0181acf42e7e357cfc"
+    },
+    {
+      "path": "crates/mt/tests/note/test_note.rs",
+      "bytes": 2748,
+      "sha256": "9e9e5951caa1baf08b012816729a87178c71622dddf8943383b6d94b39a95c72"
+    },
+    {
+      "path": "crates/mt/tests/note/test_notes_trait.rs",
+      "bytes": 5826,
+      "sha256": "a1c5f08b43a5138b13e1a8f9cfc598e1528ee2d90671a0a289cc1109bc34ead3"
+    },
+    {
+      "path": "crates/mt/tests/note/test_pitch.rs",
+      "bytes": 8199,
+      "sha256": "d2c808d6e1324eb67dfeb37d310e33452b27194f1f4e8b7fe4fd3454fc2269ef"
+    },
+    {
+      "path": "crates/mt/tests/note/test_pitch_symbol.rs",
+      "bytes": 4379,
+      "sha256": "330afd18e88126ad5986421227ecdb369c2a26d113c75a9fe6564aa1c9cb5585"
+    },
+    {
+      "path": "crates/mt/tests/quartal/mod.rs",
+      "bytes": 237,
+      "sha256": "7707174b69e47179e4459d83b014f6d7946b9b0c48543d48d96a482e3829edd5"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_centrality.rs",
+      "bytes": 4357,
+      "sha256": "ec8b080b9c7cb049b6357eebce4ea30682c05373cd971b7a165e8451ad225c23"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_constructors.rs",
+      "bytes": 3016,
+      "sha256": "82b63d55e914c3bee6877cbb97f6f36a6f0ebcacdc8e7e82711ec43696cd60e8"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_display.rs",
+      "bytes": 4479,
+      "sha256": "35ac31f6b7e2f9ca4fbf99993a66febfeeec8b302c025a3de8eebaa5d3a7baa3"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_duality.rs",
+      "bytes": 1906,
+      "sha256": "8addb3ec20cafba4c1677ac7cfc46ee2e3d886e2b98fb5d8f4ecbf87c62130cb"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_functional.rs",
+      "bytes": 7338,
+      "sha256": "9e0c57d0582559dffe3230158a34326e3aeaf2922f3daa61d713ae7165a747b8"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_modes.rs",
+      "bytes": 1257,
+      "sha256": "f3a8454eeae3cd68c1b4cd23e77b3c19e7233dceddd776ed5759e71c2e78eaf6"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "bytes": 5788,
+      "sha256": "8922c8827b6c80fad65ff40270af8862d36398f80c137a81ef3405299491b232"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+      "bytes": 2934,
+      "sha256": "0939e0db6d2e17b8aae1ccdf359eff33c7d378ca759e61615b2c3cc3747bf831"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_types.rs",
+      "bytes": 5164,
+      "sha256": "e0ec4c8ec9fdad1730f4415ec3c929865938f3bff98b3572d68bad894eea10ec"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_verification.rs",
+      "bytes": 2694,
+      "sha256": "676922e47ed51bb2718fdc0fa39db5f8cad004dccb060df8282b1f8e726230be"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_voicing.rs",
+      "bytes": 6782,
+      "sha256": "8965a0fff9f807b6e78241e856359af78f4bf38dc39f534620030a35675e57dc"
+    },
+    {
+      "path": "crates/mt/tests/quintal/centrality_expected.json",
+      "bytes": 15178,
+      "sha256": "d8e57174272719a0a87c1641c2b251ba7a4a05dcb37a4e3aa02bf36e019a9b7c"
+    },
+    {
+      "path": "crates/mt/tests/quintal/mod.rs",
+      "bytes": 301,
+      "sha256": "ce934875274969e0df19b0760256a64cb3b625d9111ec5482f4a6f3349088bfa"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_base_space.rs",
+      "bytes": 14928,
+      "sha256": "aca22aebc0627fa954866ab419fc9a181df58ac73046902e052c2a9cc920f826"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_centrality.rs",
+      "bytes": 9632,
+      "sha256": "d34e7de7bb58de7cd8ab19ca3f265ec82776553424600a6bec43f1f080783815"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_constructors.rs",
+      "bytes": 1730,
+      "sha256": "9fd41fb3dc47ce6067fff217a58db78ac161819ebaf0a53f77d17755c9950a7b"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_display.rs",
+      "bytes": 6157,
+      "sha256": "8b12a65ec0b7390e0f8c45ed08c9bad5fd4f30095cba9e0470094b616f0cb6f9"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance.rs",
+      "bytes": 9023,
+      "sha256": "7fe80a0b8e23bcb12722b7228dcbbfad3e2ca040ee4b850a0b87f4271886076a"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "bytes": 12137,
+      "sha256": "c51adb4a57e38182ac3bc3e61af2d474f24281162a6dae952820b42d05503390"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_duality.rs",
+      "bytes": 6461,
+      "sha256": "8e3557f13425296794cbf4188eba1c98ce183423e019384908e04c39dcf06c46"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber.rs",
+      "bytes": 6748,
+      "sha256": "97077bd24551d4a323bced6b73862b4e80add87036013a144245dc6cd1591025"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "bytes": 7250,
+      "sha256": "e9d2a67694c4d3cc738e4b6f451eb0254f53061f5104d19f17adb5d079844bad"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_geodesics.rs",
+      "bytes": 12853,
+      "sha256": "98649ffb2393d50cf5615b4656c19d101516a4a1192ef4260d37042be9135639"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_modes.rs",
+      "bytes": 39209,
+      "sha256": "f8005624e7a4e2116f7588945d1554eadcf6587c86f43ba61edf8a578adcf8a2"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_orbit.rs",
+      "bytes": 9296,
+      "sha256": "53c30f61a9a8d7740cea1a64506849355c2ed725736cf555328717ab51e36318"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+      "bytes": 16113,
+      "sha256": "fb506469133ea56fb579da07cc6b5a69ccbade3f8a1de1f94282f63d8689615f"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_types.rs",
+      "bytes": 6925,
+      "sha256": "c23f2be210e11070cb67251989e5e09ec46a39587ddad7478b11d897e845f7b3"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_verification.rs",
+      "bytes": 3188,
+      "sha256": "1d86c8e3b6672fab5217d69b2dce9e2dcd2e1afa9cdbbb04ed30448f08a665bb"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_additional_scales.rs",
+      "bytes": 9350,
+      "sha256": "e56dfd8e7c00edf4269d97f2cc249f639f8512de5bf07d1b4261e2c3a1854935"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+      "bytes": 3820,
+      "sha256": "4149a610b260df3b1c6bdd13b3678d34dd96a18ad11009ce3e4cb603035deb89"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_identify.rs",
+      "bytes": 2845,
+      "sha256": "f18eb94aa89451db887057a51daa73fd3574008c65ceedc6cc40b83d3f732219"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_regex.rs",
+      "bytes": 2486,
+      "sha256": "ef3392c2483b86b1b462025a868d759e54ccf63df2650ff4489e6f09ba5f23e3"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_scale.rs",
+      "bytes": 11689,
+      "sha256": "9996a1c72aa00c866ed8fc8e4340a72b59366678fbe46660f1ceabeb18269f81"
+    },
+    {
+      "path": "crates/mt/tests/set_class/mod.rs",
+      "bytes": 20,
+      "sha256": "555cadbaf44902cb73b1966951c8ffdc8a01fd2772e5a8badc3ed3145fe77fc5"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "bytes": 4863,
+      "sha256": "b96ea94df904669d984ff60bcedc95f30867a1fa853995c1b74c0bc0ec514285"
+    },
+    {
+      "path": "crates/mt/tests/tests.rs",
+      "bytes": 696,
+      "sha256": "d6859a8a5a1ec44b2c2862406d5932998ad4d735641101c66b5ba75471dc4a5a"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/mod.rs",
+      "bytes": 41,
+      "sha256": "9440d25e3149baf21d07e30d3e2d97e01676374de55a79e16ba6ecb349c0bad4"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "bytes": 3068,
+      "sha256": "6f5d0ad305ef1500055573505ba67ce2c235dd4e0635f57e72917ee5971de456"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "bytes": 3307,
+      "sha256": "b68a59dbfe531d80a050a42898cfe5da28d0cc852317ac6bd566d7082f087dc4"
+    },
+    {
+      "path": "odm.toml",
+      "bytes": 312,
+      "sha256": "6de876c6e6134c8e29625a877c2bf247acb946c89b9addca42f7d86370268e84"
+    },
+    {
+      "path": "rust-toolchain.toml",
+      "bytes": 88,
+      "sha256": "eebc2915d8e33304fa5af082b11f093f710871b20e6c092252c0d9965617728c"
+    }
+  ],
+  "old832_pin": {
+    "tree_sha256": "832b4169bee64f62e33097bf31ffc87b24723630ea52fe656df8b2785a8244f9",
+    "changed_from_current6f22": [
+      "crates/mt/src/note/mod.rs"
+    ]
+  },
+  "rust_guidance": {
+    "selected_authority": "installed /Users/oubiwann/Library/Application Support/ChatGPT-Profiles/personal/codex-home/skills/rust-guidelines",
+    "current_alias_is_symlink": true,
+    "alias_text": "/Users/oubiwann/lab/billosys/ai-engineering/knowledge/rust",
+    "resolved_alias_target": "/Users/oubiwann/lab/billosys/ai-engineering/knowledge/rust",
+    "alias_entrypoint": {
+      "path": "/Users/oubiwann/lab/billosys/ai-engineering/knowledge/rust/SKILL.md",
+      "bytes": 35925,
+      "lines": 611,
+      "sha256": "f9ecfd28093fd1dde87528b0b5e5f58011ec95c5d5395046c026ec3c7590924a"
+    },
+    "installed_entrypoint": {
+      "path": "/Users/oubiwann/Library/Application Support/ChatGPT-Profiles/personal/codex-home/skills/rust-guidelines/SKILL.md",
+      "bytes": 36127,
+      "lines": 611,
+      "sha256": "41aff6f5bc33e219045383316e7b375750d536da44124090c2422ae284da1fdb"
+    },
+    "prior_full_guide_tree_receipt": "artifacts/stage-b/rust-guidance-alias-check.json",
+    "prior_comparison": "Both labels are 2.0.0; common 36 guide files hash-identical; alias-only .DS_Store; different entrypoint hashes do not establish relative age."
+  },
+  "query_population_count": 148,
+  "query_population_files": [
+    {
+      "path": "README.md",
+      "bytes": 23241,
+      "sha256": "5b0afd9c51da99a7bc7ae27ed27b45f2fc128b6eb51202d72f7787d5f118365c"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "bytes": 39562,
+      "sha256": "11366f772cc4c60d20275170c56693e90b8e510068dc4f6dd55d7fe2669bd376"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "bytes": 267,
+      "sha256": "885a86105a0f969187928c78c5c2bfc2191d871215583cc2cbe147ab5b751418"
+    },
+    {
+      "path": "crates/mt-cli/tests/cli_tests.rs",
+      "bytes": 1593,
+      "sha256": "770fa9ffffae162941ae71c4a986dad3d4e6dfc57b520758f492989ccfbf18fb"
+    },
+    {
+      "path": "crates/mt/examples/distance_matrix.rs",
+      "bytes": 2647,
+      "sha256": "ccea7051d0992b2f166f4874a246cb9dd2d4c5dd8f62e7aec58034b9d9a5b997"
+    },
+    {
+      "path": "crates/mt/examples/farthest.rs",
+      "bytes": 1538,
+      "sha256": "0a8521dce536eaf8fed5ac30dc9ab9424b37d6c537b702813c6fad1a7c4eb62d"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "bytes": 16114,
+      "sha256": "d16170c2341d6430c582db58d18b4636143a82a74171bf94be0c3d1ac7fe6bc7"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "bytes": 14027,
+      "sha256": "4528a7377acbda5118dbfa9cf765e6a30f268b6774bb62590037d6e6b33661b6"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "bytes": 13763,
+      "sha256": "2bf2a137bd6484e42f18dee91e974bff197c39b8189bff0b8069aefcdaec1098"
+    },
+    {
+      "path": "crates/mt/examples/oth_ridge_verify.rs",
+      "bytes": 23093,
+      "sha256": "655e310edd10b30c09840dbe441009c9f666fd30ba46e3c0a117126101216e18"
+    },
+    {
+      "path": "crates/mt/src/analysis/mod.rs",
+      "bytes": 133,
+      "sha256": "2df44022f282fa7a090350ac72a9b6126d3ca4590876e4bbd75455576c042d2f"
+    },
+    {
+      "path": "crates/mt/src/analysis/roman.rs",
+      "bytes": 2279,
+      "sha256": "f4a5cec1abf47b27fcd52675c10c31e5fc5781a6d9eb373575ac818efe8f8711"
+    },
+    {
+      "path": "crates/mt/src/analysis/secondary.rs",
+      "bytes": 2185,
+      "sha256": "6be7f4db126a01633941e27f9edf9f339bad3f193b03f5c255123e67395b872c"
+    },
+    {
+      "path": "crates/mt/src/chord/errors.rs",
+      "bytes": 1420,
+      "sha256": "62517f38e479f6206289a78aeabc20057698a1ae78cf62deb482c487d920e9ca"
+    },
+    {
+      "path": "crates/mt/src/chord/mod.rs",
+      "bytes": 19977,
+      "sha256": "a08ed5b6efb00647f52d43adc4e8c56273f4b9d9b33a03b0966afd68fa586fe3"
+    },
+    {
+      "path": "crates/mt/src/chord/number.rs",
+      "bytes": 1294,
+      "sha256": "06a76430dd413677394cfa633a65489960a77196f0d05008cbe9131fbf94877b"
+    },
+    {
+      "path": "crates/mt/src/chord/quality.rs",
+      "bytes": 1756,
+      "sha256": "ee29ba0d3ce32de522970da4aae5724362a98e191619832c73f2bd8d9c3ac904"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "bytes": 5452,
+      "sha256": "f165e7e0b1e0e0e64ca7a8bbf10ee13cf79d2bdceba17182ee0f543eafd383aa"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "bytes": 3874,
+      "sha256": "6ea23fa85d6b50c3bb154dfce628e62dee30a92baf6075ce8a34aa717b9ff48d"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "bytes": 8657,
+      "sha256": "7db895cf8b12a1e37aa2b5c7731349517a6ef76ab198997d22102a85d1ba7841"
+    },
+    {
+      "path": "crates/mt/src/harmonize/canonicalize.rs",
+      "bytes": 4058,
+      "sha256": "ca5f0b5fdfca5509996640aac9ee8d848fdc85c56a10c34c0071b3db8954ea24"
+    },
+    {
+      "path": "crates/mt/src/harmonize/functional.rs",
+      "bytes": 10870,
+      "sha256": "74b1ef303ea9572b406c0c792818dc98029fbcdc0bad04622a1cce06e0566cdb"
+    },
+    {
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "bytes": 13018,
+      "sha256": "11864fa590f726cffd2452d09ca7f0aa9a347309d71676b138aaae8d3728ac93"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "bytes": 5930,
+      "sha256": "8150814cfa1135e395f4768af60c4c16349bf3036dfa45e7a0c4de14f28fcb67"
+    },
+    {
+      "path": "crates/mt/src/harmony/common_tones.rs",
+      "bytes": 449,
+      "sha256": "3ad2cbb3a45799b6ec64eb3a9e715bea33d5b169ac91094714ffecdfb086cf96"
+    },
+    {
+      "path": "crates/mt/src/harmony/compatibility.rs",
+      "bytes": 456,
+      "sha256": "82b9ea5254775fd513843748a8bb3189a9eab6de7b920b0c68610ba8940d57d0"
+    },
+    {
+      "path": "crates/mt/src/harmony/diatonic.rs",
+      "bytes": 3877,
+      "sha256": "c2c77becc1027842d549ef03d7154929e7a84426e1d3d2a6cf647a10b71f32b5"
+    },
+    {
+      "path": "crates/mt/src/harmony/mod.rs",
+      "bytes": 255,
+      "sha256": "2ba41b515cb4241022f38fe580e60b4f8c76780d18f28083d4be9ff5dc81fc8c"
+    },
+    {
+      "path": "crates/mt/src/harmony/pivot.rs",
+      "bytes": 1757,
+      "sha256": "3f82b26d0a8fbe99275f6cc1530d51a6fa1f976f4deeb089f0603f2c1bc1f24c"
+    },
+    {
+      "path": "crates/mt/src/interval/errors.rs",
+      "bytes": 350,
+      "sha256": "563de3eba434cb02346fa009e6db439009a93a799f62e5041af30bf6f26be73d"
+    },
+    {
+      "path": "crates/mt/src/interval/mod.rs",
+      "bytes": 16069,
+      "sha256": "cf7216f43d6c2078a1263a932576239d7243914059539ce2a0af25e58f521e54"
+    },
+    {
+      "path": "crates/mt/src/lib.rs",
+      "bytes": 1529,
+      "sha256": "4606d7a875c60469ca17cbb1305da58dbe92e405e7af9bc18b255dc9d040d837"
+    },
+    {
+      "path": "crates/mt/src/neo_riemannian/mod.rs",
+      "bytes": 2837,
+      "sha256": "b3865c539bf52ccb36e28151a2abbdbe3b5868c4ad236c826efc23832654e535"
+    },
+    {
+      "path": "crates/mt/src/note/errors.rs",
+      "bytes": 1404,
+      "sha256": "3b22225cbbd34ebb595d088b13cfdaf5fc288b8421595734bccca15ade802cf0"
+    },
+    {
+      "path": "crates/mt/src/note/key_signature.rs",
+      "bytes": 11825,
+      "sha256": "09b5605574a4ba7e11f9c32d77250a760daaea560142b221f80831ba32723250"
+    },
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "bytes": 18085,
+      "sha256": "8894766e5b895813ac8e4529f895a49d09d95436bf7e571f25c63cfd231d8653"
+    },
+    {
+      "path": "crates/mt/src/note/pitch.rs",
+      "bytes": 11308,
+      "sha256": "ba0f7b28bcfe76c669bd4a2dd4253ea389e1da9a1fd0b149b65136d78603c877"
+    },
+    {
+      "path": "crates/mt/src/note/pitch_symbol.rs",
+      "bytes": 2410,
+      "sha256": "6c73f5e2fe42de1233d2790638fd2fc378031f0bf9fc95a1c0ef182870872984"
+    },
+    {
+      "path": "crates/mt/src/quartal/centrality.rs",
+      "bytes": 4412,
+      "sha256": "6ee360c8df4b25451256dffe924f98b37f42e03591679fdabf2823f70fd05a8e"
+    },
+    {
+      "path": "crates/mt/src/quartal/constructors.rs",
+      "bytes": 7677,
+      "sha256": "71bf65c3cd3511cc195662ecbd5cbee36407ae72458268816163d989d5648414"
+    },
+    {
+      "path": "crates/mt/src/quartal/conversion.rs",
+      "bytes": 619,
+      "sha256": "dd773daa90883364607a4bfabe63f9ff0b0ac293eae57bb303e539ff5539a79d"
+    },
+    {
+      "path": "crates/mt/src/quartal/display.rs",
+      "bytes": 2373,
+      "sha256": "9d7928ce16ff1ec199473dbbf21d771cfd635e7df3fe93cc2ef84e3bd6f7be30"
+    },
+    {
+      "path": "crates/mt/src/quartal/duality.rs",
+      "bytes": 1891,
+      "sha256": "7c90a5a0aea06a343be9d07101b3d605bf821731cafcb1385d423150ee3da4ff"
+    },
+    {
+      "path": "crates/mt/src/quartal/error.rs",
+      "bytes": 3474,
+      "sha256": "7730940cd60a586bc4734efe1264e78b4544c30a35dff1feaffe97f119986d69"
+    },
+    {
+      "path": "crates/mt/src/quartal/functional.rs",
+      "bytes": 4551,
+      "sha256": "97f2d722787592ebbadb710d218447178ad17df56c961d4c9ad5449a2bb3102d"
+    },
+    {
+      "path": "crates/mt/src/quartal/interval.rs",
+      "bytes": 1797,
+      "sha256": "ce9915c30fb85f6b633c29bc263b46551bfc968856a3342bdf6b9502d84f6d53"
+    },
+    {
+      "path": "crates/mt/src/quartal/mod.rs",
+      "bytes": 2699,
+      "sha256": "89d8a64c4a468387085a6e2ae49552ea64e1268d07a041a6ad6a659188ba496d"
+    },
+    {
+      "path": "crates/mt/src/quartal/modes.rs",
+      "bytes": 925,
+      "sha256": "0082e109fb5fc6a69982b55ffa9787f7a1076589f8918f829f47f13f4524c294"
+    },
+    {
+      "path": "crates/mt/src/quartal/orbit.rs",
+      "bytes": 7060,
+      "sha256": "e143a59205dd32ba946ac07c32a34b7f57f0b34b2b171ba06131e639618f5574"
+    },
+    {
+      "path": "crates/mt/src/quartal/types.rs",
+      "bytes": 3705,
+      "sha256": "af75f5cb6771b6ec2901a359ac6e6e586a3ac2d7a17ef74b4ccf6fb177a6be8d"
+    },
+    {
+      "path": "crates/mt/src/quartal/verification.rs",
+      "bytes": 5269,
+      "sha256": "0ca2f64e13c20e03d207a4e519299ed5904eca6d89b9a3674c6980189bfabec8"
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "bytes": 5484,
+      "sha256": "ac53623dbbe1552b60a7c0763fe437a0f5fb947b6e0ff8f212c2e7e9dd2bea90"
+    },
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "bytes": 6360,
+      "sha256": "dfa6bb695b9b877ad55b13e04d6a0eabd142ee13aa01dc9e8a8d646c59954b6d"
+    },
+    {
+      "path": "crates/mt/src/quintal/centrality.rs",
+      "bytes": 4977,
+      "sha256": "5507f7e4fda4bd4e9124cd0858c03c6ad1670feaf9af4868ac67e321122e7b5d"
+    },
+    {
+      "path": "crates/mt/src/quintal/constructors.rs",
+      "bytes": 1770,
+      "sha256": "7588e24101e232324e2f4050d51fa2a8e2a918c1f38f0e992a3a6000ea3b1907"
+    },
+    {
+      "path": "crates/mt/src/quintal/display.rs",
+      "bytes": 4017,
+      "sha256": "cbf13a391d62ba44f759facbd231243084fc7705ba398e2aa59fd7e3cc398d54"
+    },
+    {
+      "path": "crates/mt/src/quintal/distance.rs",
+      "bytes": 3968,
+      "sha256": "1398c27120ef3606d1f1c62a2bbbafdf6a65a9ab802d02a4f87b7d518bb1b064"
+    },
+    {
+      "path": "crates/mt/src/quintal/duality.rs",
+      "bytes": 4484,
+      "sha256": "c750f3adae941503d0bd4282544bb212930b6a0a896cae0341287698a237e851"
+    },
+    {
+      "path": "crates/mt/src/quintal/error.rs",
+      "bytes": 1783,
+      "sha256": "c088be3d34ec5b386f2beb63d58cc9bfa4bf98c6313614ee6785dfdd0a842913"
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "bytes": 7709,
+      "sha256": "ba5bcbd84109eef6ca8307a0f2ca9bbac055ce990f0beff36b9beae53916e6b5"
+    },
+    {
+      "path": "crates/mt/src/quintal/functional.rs",
+      "bytes": 5560,
+      "sha256": "ae1e4ae0b511af3f14eba297446a1ad0f0b545578d4e4da97db880a367c828d3"
+    },
+    {
+      "path": "crates/mt/src/quintal/geodesics.rs",
+      "bytes": 16341,
+      "sha256": "8433ae13d48f6ea512a5c5ba61cc1f18083c3420e8a3bb889ca73806e68359dd"
+    },
+    {
+      "path": "crates/mt/src/quintal/group.rs",
+      "bytes": 2086,
+      "sha256": "c0169421a6d1b15029aac53df9f2454bb02d1d9ccb84ef07b79b27e1d8e0b9d1"
+    },
+    {
+      "path": "crates/mt/src/quintal/mod.rs",
+      "bytes": 1966,
+      "sha256": "0d5ab326bf310a8118e168db8d1f163d07c1e6132046bc51a6acfea64744b2d2"
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "bytes": 39284,
+      "sha256": "10578f6d0d476ff4839e2de7ccef84df4e595a824b1a63efbb5af81374f34cf2"
+    },
+    {
+      "path": "crates/mt/src/quintal/orbit.rs",
+      "bytes": 8666,
+      "sha256": "794959d034b9b9de984a1aba3d14c175bb8704c2a7488c6bc74324cdc1fcb864"
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "bytes": 8953,
+      "sha256": "e3c6a6a3887c383a371287089ab505f3b0501af20ec7b3b051a90d3da4d6ab8a"
+    },
+    {
+      "path": "crates/mt/src/quintal/types.rs",
+      "bytes": 10717,
+      "sha256": "d26a5603d399b5510b89db23c5a3e7c686d840d4a95508292d007c4d22e06b5e"
+    },
+    {
+      "path": "crates/mt/src/quintal/verification.rs",
+      "bytes": 7518,
+      "sha256": "8f5faa591a1e77169f94ab54ddfee6d77876ec1e0172d2a1c8a6516233f95c4a"
+    },
+    {
+      "path": "crates/mt/src/scale/errors.rs",
+      "bytes": 1897,
+      "sha256": "a327af4929f59f824c025c0754305b367553af925fd2fda2beb80731f6c004f0"
+    },
+    {
+      "path": "crates/mt/src/scale/mod.rs",
+      "bytes": 19741,
+      "sha256": "02f0b035f4060639e0c31fa3fbc57a84a65fa378af2343ac81f9a7a19ba772eb"
+    },
+    {
+      "path": "crates/mt/src/scale/mode.rs",
+      "bytes": 2943,
+      "sha256": "8190b868826d5ecf6b03886163de72203fa97aad07e6e3a01e55d54fd485aa02"
+    },
+    {
+      "path": "crates/mt/src/scale/scale_type.rs",
+      "bytes": 1097,
+      "sha256": "74e473d156f4b2d262348acc89b285367a4c2cd97e319960bd6e02ccf500a94c"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "bytes": 1633,
+      "sha256": "f9a938483cdb435e74d5c67d67c5eef47f63d6258fafb993bfb6728070453114"
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "bytes": 5614,
+      "sha256": "b0fb70f313821b0bfba9436766976167bfea075034cde4efb6546c1337f110f6"
+    },
+    {
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "bytes": 1551,
+      "sha256": "ebfed553a342d133a6aefdccef8bfa1a7b07049d31653e1d12edf367ad6f6497"
+    },
+    {
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "bytes": 2978,
+      "sha256": "2d8c61d41ae01522a027e7c437314c0d7d51f473a0caf14b16bcfe395139d5bc"
+    },
+    {
+      "path": "crates/mt/tests/analysis/mod.rs",
+      "bytes": 36,
+      "sha256": "24aaa9b51513edb48c62907821974071c902a66eb48473556b5b38071d97c7ca"
+    },
+    {
+      "path": "crates/mt/tests/analysis/test_roman.rs",
+      "bytes": 3023,
+      "sha256": "28ab116db69ddbcfa6e078fd3eb205e137de217024ebf4256716ef82c8beadb5"
+    },
+    {
+      "path": "crates/mt/tests/analysis/test_secondary.rs",
+      "bytes": 2511,
+      "sha256": "6682f12864f8e8c526b85ea5b797180945603b005f5e6a9de983f8928bc6329c"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_chord.rs",
+      "bytes": 8294,
+      "sha256": "94b543a400900eae0c8cb33a8840270bf289705016d477e9d557acfb320986c4"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_enharmonics.rs",
+      "bytes": 9732,
+      "sha256": "723f5e5da961c153c122a421a4f05f79480810c534c2dd2f660ed07e09ddd83a"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_identify.rs",
+      "bytes": 2852,
+      "sha256": "abda555853c0a6af623610b48046bfa6088267241ad703092a05f874e11cd052"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_number.rs",
+      "bytes": 498,
+      "sha256": "f7fa6d2b491aed7638bb2b4ca3264d065c762c077b25c147f739282c78ae195f"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_quality.rs",
+      "bytes": 498,
+      "sha256": "f7fa6d2b491aed7638bb2b4ca3264d065c762c077b25c147f739282c78ae195f"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_regex.rs",
+      "bytes": 7382,
+      "sha256": "6de30c38baf1102717f3ea27035809f15c8529cfdcd51c1a0c6062dd362d468e"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/mod.rs",
+      "bytes": 23,
+      "sha256": "d99a7ff7538e0b095db21425b02f5903ddb991d98a688adc0a09ced2f0f44e07"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "bytes": 4045,
+      "sha256": "fc3cfe00ee7bf432717d1fc995efdcf5a0d543e41bc6de600b57b90542f67402"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "bytes": 24784,
+      "sha256": "1c77f8d58d5b2d078b0e445100ad8c47b1ee62bfc4177c06cc112411c771de9c"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/mod.rs",
+      "bytes": 23,
+      "sha256": "10db85c0d58ee282f5156948a6a038471bf608d6ad6ba6e99ead963c82125849"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "bytes": 4370,
+      "sha256": "260e12a9871418748fe0795754dddddd4f8fc414375f5b53eeb5f0c76bdd962d"
+    },
+    {
+      "path": "crates/mt/tests/harmonize/mod.rs",
+      "bytes": 20,
+      "sha256": "1d462016a71a87ec8b0532b859972328020f1a89822c3a8f5a4af5a2eb94f031"
+    },
+    {
+      "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+      "bytes": 6902,
+      "sha256": "561d5667764d28bef6090b7c8fc73c41d7560c433edd3a393796ddf0226852f4"
+    },
+    {
+      "path": "crates/mt/tests/harmony/mod.rs",
+      "bytes": 82,
+      "sha256": "33aff25ca5ea93248e56368936d3a60d8d41ac4b88316408288ad1ad3b588541"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_common_tones.rs",
+      "bytes": 2172,
+      "sha256": "ff8d7b5b4f11f653e5b6a796d099217d62404ef95c6673d7d0ee808a6519fc74"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_compatibility.rs",
+      "bytes": 1182,
+      "sha256": "1c3db9cdba07b93765c787d3c9afdc425316d6025910b9638d631aa5204b8992"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_diatonic.rs",
+      "bytes": 3703,
+      "sha256": "837932497c3cf4a2dc43eb66469a755b6d14d6c83cd0f83288c7df6ea38699d4"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_pivot.rs",
+      "bytes": 1486,
+      "sha256": "4e27b77b34bda67322378be88d0c3697afbc82752de804ee90d8e76012812482"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_between.rs",
+      "bytes": 5006,
+      "sha256": "3c8462e2e2cea304c773d4e0e6d5e1ed521b13ebfd93bf33b334a24e583bccdb"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_compound.rs",
+      "bytes": 2998,
+      "sha256": "aaa598b1133d9d3f57b3d152618ec8caea6b347f4ce99c7d2df7e64b1e8fd81a"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_interval.rs",
+      "bytes": 11568,
+      "sha256": "0db15921bbaba127738d6b8c754362ddbd12a70bb0c5c7662d78092bfe4ca4cf"
+    },
+    {
+      "path": "crates/mt/tests/neo_riemannian/mod.rs",
+      "bytes": 13,
+      "sha256": "623ead3626b8d547186c7be72faf3afe289e2873389b5bc62b7f3efba18d72eb"
+    },
+    {
+      "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "bytes": 3986,
+      "sha256": "e416c1321de751a9d998a1cdbd2870983c8f05a747bc7f521ba19ca4cc2270ec"
+    },
+    {
+      "path": "crates/mt/tests/note/test_enharmonic.rs",
+      "bytes": 2871,
+      "sha256": "acb7cc363420a879e23978ed118060b2e47e8ed671765dd8597d0bb242cb108c"
+    },
+    {
+      "path": "crates/mt/tests/note/test_key_signature.rs",
+      "bytes": 20996,
+      "sha256": "8257f62c3b922017475eddccd7970225c8b6116d4f7f7d0181acf42e7e357cfc"
+    },
+    {
+      "path": "crates/mt/tests/note/test_note.rs",
+      "bytes": 2748,
+      "sha256": "9e9e5951caa1baf08b012816729a87178c71622dddf8943383b6d94b39a95c72"
+    },
+    {
+      "path": "crates/mt/tests/note/test_notes_trait.rs",
+      "bytes": 5826,
+      "sha256": "a1c5f08b43a5138b13e1a8f9cfc598e1528ee2d90671a0a289cc1109bc34ead3"
+    },
+    {
+      "path": "crates/mt/tests/note/test_pitch.rs",
+      "bytes": 8199,
+      "sha256": "d2c808d6e1324eb67dfeb37d310e33452b27194f1f4e8b7fe4fd3454fc2269ef"
+    },
+    {
+      "path": "crates/mt/tests/note/test_pitch_symbol.rs",
+      "bytes": 4379,
+      "sha256": "330afd18e88126ad5986421227ecdb369c2a26d113c75a9fe6564aa1c9cb5585"
+    },
+    {
+      "path": "crates/mt/tests/quartal/mod.rs",
+      "bytes": 237,
+      "sha256": "7707174b69e47179e4459d83b014f6d7946b9b0c48543d48d96a482e3829edd5"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_centrality.rs",
+      "bytes": 4357,
+      "sha256": "ec8b080b9c7cb049b6357eebce4ea30682c05373cd971b7a165e8451ad225c23"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_constructors.rs",
+      "bytes": 3016,
+      "sha256": "82b63d55e914c3bee6877cbb97f6f36a6f0ebcacdc8e7e82711ec43696cd60e8"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_display.rs",
+      "bytes": 4479,
+      "sha256": "35ac31f6b7e2f9ca4fbf99993a66febfeeec8b302c025a3de8eebaa5d3a7baa3"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_duality.rs",
+      "bytes": 1906,
+      "sha256": "8addb3ec20cafba4c1677ac7cfc46ee2e3d886e2b98fb5d8f4ecbf87c62130cb"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_functional.rs",
+      "bytes": 7338,
+      "sha256": "9e0c57d0582559dffe3230158a34326e3aeaf2922f3daa61d713ae7165a747b8"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_modes.rs",
+      "bytes": 1257,
+      "sha256": "f3a8454eeae3cd68c1b4cd23e77b3c19e7233dceddd776ed5759e71c2e78eaf6"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "bytes": 5788,
+      "sha256": "8922c8827b6c80fad65ff40270af8862d36398f80c137a81ef3405299491b232"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+      "bytes": 2934,
+      "sha256": "0939e0db6d2e17b8aae1ccdf359eff33c7d378ca759e61615b2c3cc3747bf831"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_types.rs",
+      "bytes": 5164,
+      "sha256": "e0ec4c8ec9fdad1730f4415ec3c929865938f3bff98b3572d68bad894eea10ec"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_verification.rs",
+      "bytes": 2694,
+      "sha256": "676922e47ed51bb2718fdc0fa39db5f8cad004dccb060df8282b1f8e726230be"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_voicing.rs",
+      "bytes": 6782,
+      "sha256": "8965a0fff9f807b6e78241e856359af78f4bf38dc39f534620030a35675e57dc"
+    },
+    {
+      "path": "crates/mt/tests/quintal/mod.rs",
+      "bytes": 301,
+      "sha256": "ce934875274969e0df19b0760256a64cb3b625d9111ec5482f4a6f3349088bfa"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_base_space.rs",
+      "bytes": 14928,
+      "sha256": "aca22aebc0627fa954866ab419fc9a181df58ac73046902e052c2a9cc920f826"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_centrality.rs",
+      "bytes": 9632,
+      "sha256": "d34e7de7bb58de7cd8ab19ca3f265ec82776553424600a6bec43f1f080783815"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_constructors.rs",
+      "bytes": 1730,
+      "sha256": "9fd41fb3dc47ce6067fff217a58db78ac161819ebaf0a53f77d17755c9950a7b"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_display.rs",
+      "bytes": 6157,
+      "sha256": "8b12a65ec0b7390e0f8c45ed08c9bad5fd4f30095cba9e0470094b616f0cb6f9"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance.rs",
+      "bytes": 9023,
+      "sha256": "7fe80a0b8e23bcb12722b7228dcbbfad3e2ca040ee4b850a0b87f4271886076a"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "bytes": 12137,
+      "sha256": "c51adb4a57e38182ac3bc3e61af2d474f24281162a6dae952820b42d05503390"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_duality.rs",
+      "bytes": 6461,
+      "sha256": "8e3557f13425296794cbf4188eba1c98ce183423e019384908e04c39dcf06c46"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber.rs",
+      "bytes": 6748,
+      "sha256": "97077bd24551d4a323bced6b73862b4e80add87036013a144245dc6cd1591025"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "bytes": 7250,
+      "sha256": "e9d2a67694c4d3cc738e4b6f451eb0254f53061f5104d19f17adb5d079844bad"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_geodesics.rs",
+      "bytes": 12853,
+      "sha256": "98649ffb2393d50cf5615b4656c19d101516a4a1192ef4260d37042be9135639"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_modes.rs",
+      "bytes": 39209,
+      "sha256": "f8005624e7a4e2116f7588945d1554eadcf6587c86f43ba61edf8a578adcf8a2"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_orbit.rs",
+      "bytes": 9296,
+      "sha256": "53c30f61a9a8d7740cea1a64506849355c2ed725736cf555328717ab51e36318"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+      "bytes": 16113,
+      "sha256": "fb506469133ea56fb579da07cc6b5a69ccbade3f8a1de1f94282f63d8689615f"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_types.rs",
+      "bytes": 6925,
+      "sha256": "c23f2be210e11070cb67251989e5e09ec46a39587ddad7478b11d897e845f7b3"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_verification.rs",
+      "bytes": 3188,
+      "sha256": "1d86c8e3b6672fab5217d69b2dce9e2dcd2e1afa9cdbbb04ed30448f08a665bb"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_additional_scales.rs",
+      "bytes": 9350,
+      "sha256": "e56dfd8e7c00edf4269d97f2cc249f639f8512de5bf07d1b4261e2c3a1854935"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+      "bytes": 3820,
+      "sha256": "4149a610b260df3b1c6bdd13b3678d34dd96a18ad11009ce3e4cb603035deb89"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_identify.rs",
+      "bytes": 2845,
+      "sha256": "f18eb94aa89451db887057a51daa73fd3574008c65ceedc6cc40b83d3f732219"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_regex.rs",
+      "bytes": 2486,
+      "sha256": "ef3392c2483b86b1b462025a868d759e54ccf63df2650ff4489e6f09ba5f23e3"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_scale.rs",
+      "bytes": 11689,
+      "sha256": "9996a1c72aa00c866ed8fc8e4340a72b59366678fbe46660f1ceabeb18269f81"
+    },
+    {
+      "path": "crates/mt/tests/set_class/mod.rs",
+      "bytes": 20,
+      "sha256": "555cadbaf44902cb73b1966951c8ffdc8a01fd2772e5a8badc3ed3145fe77fc5"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "bytes": 4863,
+      "sha256": "b96ea94df904669d984ff60bcedc95f30867a1fa853995c1b74c0bc0ec514285"
+    },
+    {
+      "path": "crates/mt/tests/tests.rs",
+      "bytes": 696,
+      "sha256": "d6859a8a5a1ec44b2c2862406d5932998ad4d735641101c66b5ba75471dc4a5a"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/mod.rs",
+      "bytes": 41,
+      "sha256": "9440d25e3149baf21d07e30d3e2d97e01676374de55a79e16ba6ecb349c0bad4"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "bytes": 3068,
+      "sha256": "6f5d0ad305ef1500055573505ba67ce2c235dd4e0635f57e72917ee5971de456"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "bytes": 3307,
+      "sha256": "b68a59dbfe531d80a050a42898cfe5da28d0cc852317ac6bd566d7082f087dc4"
+    }
+  ],
+  "query_population_sha256": "2fa9b63a7bd7d950dbae211a96cb5ca23258517f924314941aec124bb8d6aac5"
+}
