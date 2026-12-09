@@ -1,0 +1,27 @@
+date=2026-12-09
+cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x
+source_manifest=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice15-scientific-oth-octaves/artifacts/root-candidate/root-candidate-iteration-1.json
+selected_input_paths=150
+flags=--no-ignore --hidden --line-number --with-filename --no-heading --color never
+
+query=1
+pattern=\b(?:quintal_root|quartal_root|base_octave|melody_octave)\b|pub(?:\([^)]*\))?\s+fn\s+\w+[^\n]*(?:octave|oct)
+argv=rg [flags above] -e <pattern> -- <all 150 manifest paths>
+exit=0
+matching_lines=105
+matching_paths=23
+cmp_exit_against_C1_raw_order=1
+stdout_artifact=iteration01-query-1.stdout
+stderr_bytes=0
+
+query=2
+pattern=(?:12\s*\*\s*\(?[^\n;]{0,80}octave|octave[^\n;]{0,80}(?:\*\s*12|/\s*12)|12(?:i16|i32)?\s*\*\s*i(?:16|32)::from\(base_octave)
+argv=rg [flags above] -e <pattern> -- <all 150 manifest paths>
+exit=0
+matching_lines=17
+matching_paths=10
+cmp_exit_against_C1_raw_order=1
+stdout_artifact=iteration01-query-2.stdout
+stderr_bytes=0
+
+Ordering correction: `cmp_exit` values1 above mean the raw file order differs from C1, not that any hit differs. Sorting the complete raw result files by their full path:line:text rows made both comparisons identical to C1. C1's full rows were already inspected/classified in its independent report; this replay introduced no added, removed or changed matching line, only a different traversal/output order. Both current raw outputs are retained separately.

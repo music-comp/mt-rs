@@ -1,0 +1,105 @@
+CLAUDE.md:65:`quintal_root` and `quartal_root` take signed scientific octave labels for the
+crates/mt/src/chord/mod.rs:58:    pub fn set_octave(&mut self, octave: u8) {
+README.md:140:The OTH root factories `quintal_root` and `quartal_root` take signed scientific
+README.md:150:use music_comp_mt::quartal::{from_stacked_fourths_voiced, quartal_root};
+README.md:151:use music_comp_mt::quintal::{quintal_root, PcChord};
+README.md:154:assert_eq!(quintal_root(&cgda, 4).unwrap().pitches(), [60, 67, 74, 81]);
+README.md:155:assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);
+README.md:156:assert_eq!(quintal_root(&cgda, -1).unwrap().pitches(), [0, 7, 14, 21]);
+README.md:160:assert_eq!(quartal_root(&c_f_bb_eb, 4).unwrap().pitches(), [60, 65, 70, 75]);
+crates/mt/src/quartal/constructors.rs:140:/// final PC in the reversed, complementary modular steps. `base_octave` is a
+crates/mt/src/quartal/constructors.rs:141:/// signed scientific octave: the bottom voice is `12 * (base_octave + 1)` plus
+crates/mt/src/quartal/constructors.rs:155:/// use music_comp_mt::quartal::{quartal_root, PcChord};
+crates/mt/src/quartal/constructors.rs:158:/// let voiced = quartal_root(&chord, 4).unwrap();
+crates/mt/src/quartal/constructors.rs:160:/// assert_eq!(quartal_root(&chord, -1).unwrap().pitches(), [9, 14, 19, 24]);
+crates/mt/src/quartal/constructors.rs:162:pub fn quartal_root(
+crates/mt/src/quartal/constructors.rs:164:    base_octave: i8,
+crates/mt/src/quartal/constructors.rs:173:    let root_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(quartal_bottom_pc);
+crates/mt/examples/oth_ridge_verify.rs:42:fn pc_to_voicing(chord: &PcChord, base_octave: i8) -> Option<VoicedChord> {
+crates/mt/examples/oth_ridge_verify.rs:45:        let base = 12 * (i16::from(base_octave) + 1) + i16::from(start_pc);
+crates/mt/examples/orbit_progression.rs:24:    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, t1, BaseSpace, Orbit, PcChord,
+crates/mt/examples/orbit_progression.rs:82:    // (i.e., quintal_root(pc, octave).pitches[0] % 12 == root_pc)
+crates/mt/examples/orbit_progression.rs:85:        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+crates/mt/examples/orbit_progression.rs:95:        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+crates/mt/examples/orbit_progression.rs:131:        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+crates/mt/examples/orbit_progression.rs:168:        for base_octave in low_octave..=high_octave {
+crates/mt/examples/orbit_progression.rs:169:            let reference = match quintal_root(pc_chord, 3) {
+crates/mt/examples/orbit_progression.rs:173:            let target_bottom = 12 * (base_octave + 1) + i16::from(reference.pitches()[0] % 12);
+crates/mt/examples/geodesic.rs:26:    classify_orbit, distance, geodesics, inversion_cycle, pc_to_note_name, quintal_root, BaseSpace,
+crates/mt/examples/geodesic.rs:78:            let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+crates/mt/examples/geodesic.rs:120:            let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+crates/mt/examples/geodesic.rs:140:                let root = quintal_root(pc, 3).ok()?;
+crates/mt/examples/geodesic.rs:180:        for base_octave in low_octave..=high_octave {
+crates/mt/examples/geodesic.rs:181:            let root = match quintal_root(pc_chord, 3) {
+crates/mt/examples/geodesic.rs:195:            let shift = 12i16 * (base_octave - 3);
+crates/mt/examples/harmonize_melody.rs:22:use music_comp_mt::quartal::{quartal_inversion_cycle, quartal_root};
+crates/mt/examples/harmonize_melody.rs:25:    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, VoicedChord,
+crates/mt/examples/harmonize_melody.rs:44:    let q_root = quintal_root(&pc_chord, 3).expect("legal chord");
+crates/mt/examples/harmonize_melody.rs:55:    let qv_root = quartal_root(&pc_chord, 3).expect("legal chord");
+crates/mt/src/quartal/voicing.rs:83:/// [`quintal_root`](crate::quintal::quintal_root) and
+crates/mt/src/quartal/voicing.rs:84:/// [`quartal_root`](crate::quartal::quartal_root)) are disjoint, but these
+crates/mt/src/harmonize/functional.rs:165:        // Need chords from each orbit. Use quintal_root at scientific octave 3.
+crates/mt/src/harmonize/functional.rs:166:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:172:                    let vc = quintal_root(pc, 3).unwrap();
+crates/mt/src/harmonize/functional.rs:190:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:196:                    return quintal_root(pc, 3).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:213:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:219:                degree_6_chords.push(quintal_root(pc, 3).unwrap().pitches());
+crates/mt/src/harmonize/functional.rs:232:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:238:                    return quintal_root(pc, 3).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:255:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:261:                    return quintal_root(pc, 3).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:284:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:290:                    return quintal_root(pc, 3).unwrap().pitches();
+crates/mt/tests/quintal/test_constructors.rs:3:use theory::quintal::{quintal_root, BaseSpace, PcChord};
+crates/mt/tests/quintal/test_constructors.rs:8:    let voiced = quintal_root(&chord, 3).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:15:    assert_eq!(quintal_root(&chord, 4).unwrap().pitches(), [60, 67, 74, 81]);
+crates/mt/tests/quintal/test_constructors.rs:16:    assert_eq!(quintal_root(&chord, -1).unwrap().pitches(), [0, 7, 14, 21]);
+crates/mt/tests/quintal/test_constructors.rs:23:        let voiced = quintal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:37:    let v3 = quintal_root(&chord, 2).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:38:    let v5 = quintal_root(&chord, 4).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:48:        let voiced = quintal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:63:    let voiced = quintal_root(&chord, 2).unwrap();
+crates/mt/src/harmonize/canonicalize.rs:18:                    let midi = 12i16 * (options.melody_octave as i16 + 1)
+crates/mt/src/note/mod.rs:30:    pub fn new(pitch: Pitch, octave: u8) -> Self {
+crates/mt/src/quintal/mod.rs:25:pub use constructors::quintal_root;
+crates/mt/src/harmonize/candidates.rs:1:use crate::quartal::{quartal_inversion_cycle, quartal_root};
+crates/mt/src/harmonize/candidates.rs:2:use crate::quintal::{inversion_cycle, quintal_root, BaseSpace, VoicedChord};
+crates/mt/src/harmonize/candidates.rs:37:            let q_root = quintal_root(pc_chord, BASE_OCTAVE).map_err(|_| {
+crates/mt/src/harmonize/candidates.rs:57:            let qv_root = quartal_root(pc_chord, BASE_OCTAVE).map_err(|_| {
+crates/mt/src/harmonize/mod.rs:51://!    [`HarmonizeOptions::melody_octave`] for pitch-class input).
+crates/mt/src/harmonize/mod.rs:72://! - [`crate::quintal::quintal_root`] / [`crate::quartal::quartal_root`] —
+crates/mt/src/harmonize/mod.rs:88:/// [`HarmonizeOptions::melody_octave`]. Use [`MelodyInput::Pitches`] when
+crates/mt/src/harmonize/mod.rs:97:    /// [`HarmonizeOptions::melody_octave`].
+crates/mt/src/harmonize/mod.rs:145:    pub melody_octave: i8,
+crates/mt/src/harmonize/mod.rs:157:            melody_octave: 5,
+crates/mt/src/quintal/constructors.rs:9:/// `12 * (base_octave + 1) + bottom_pc`, where `bottom_pc` is the first pitch
+crates/mt/src/quintal/constructors.rs:25:/// use music_comp_mt::quintal::{quintal_root, PcChord};
+crates/mt/src/quintal/constructors.rs:28:/// let voiced = quintal_root(&chord, 4).unwrap();
+crates/mt/src/quintal/constructors.rs:30:/// assert_eq!(quintal_root(&chord, -1).unwrap().pitches(), [0, 7, 14, 21]);
+crates/mt/src/quintal/constructors.rs:32:pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, QuintalError> {
+crates/mt/src/quintal/constructors.rs:37:    let bottom_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(ordered[0]);
+crates/mt/tests/quintal/test_stack_contract.rs:2:    from_stacked_fourths, from_stacked_fourths_voiced, quartal_root, t_quartal, QuartalError,
+crates/mt/tests/quintal/test_stack_contract.rs:6:    enumerate_all, inversion_cycle, quintal_root, t1, t_minus1, BaseSpace, PcChord, PcStack,
+crates/mt/tests/quintal/test_stack_contract.rs:63:    match theory::quintal::quintal_root(chord, octave) {
+crates/mt/tests/quintal/test_stack_contract.rs:79:    match quartal_root(chord, octave) {
+crates/mt/tests/quintal/test_stack_contract.rs:134:            theory::quintal::quintal_root(&illegal, octave),
+crates/mt/tests/quintal/test_stack_contract.rs:138:            quartal_root(&illegal, octave),
+crates/mt/tests/quintal/test_stack_contract.rs:467:        quintal_root(&chord, 21),
+crates/mt/src/quartal/mod.rs:27:    quartal_root,
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:70:    let q5_root = quintal::quintal_root(&set, 3).unwrap();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:71:    let q4_root = quartal::quartal_root(&set, 3).unwrap();
+crates/mt/src/scale/mod.rs:67:    pub fn set_octave(&mut self, octave: u8) {
+crates/mt/tests/quartal/test_root_constructors.rs:3:use theory::quartal::{quartal_root, BaseSpace, PcChord, QuartalIntervalStructure};
+crates/mt/tests/quartal/test_root_constructors.rs:8:    let voiced = quartal_root(&chord, 3).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:15:    assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);
+crates/mt/tests/quartal/test_root_constructors.rs:16:    assert_eq!(quartal_root(&cgda, -1).unwrap().pitches(), [9, 14, 19, 24]);
+crates/mt/tests/quartal/test_root_constructors.rs:20:        quartal_root(&c_fifthless, 4).unwrap().pitches(),
+crates/mt/tests/quartal/test_root_constructors.rs:24:        quartal_root(&c_fifthless, -1).unwrap().pitches(),
+crates/mt/tests/quartal/test_root_constructors.rs:33:        let voiced = quartal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:54:        let voiced = quartal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:78:        let voiced = quartal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:92:    let v3 = quartal_root(&chord, 2).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:93:    let v5 = quartal_root(&chord, 4).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:102:    let voiced = quartal_root(&chord, 2).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:172:    assert_eq!(opts.melody_octave, 5);

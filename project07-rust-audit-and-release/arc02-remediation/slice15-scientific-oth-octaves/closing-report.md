@@ -78,3 +78,79 @@ No new arc slice, dependency, or re-sequencing is required by this implementatio
 ### 3. Silent-drop diff: specified versus delivered
 
 Specified: the exact16 existing Source paths, both public factories, coherent seeds/callers/manual arithmetic, immediate README/CLAUDE teaching, current README fences, independent oracle/domain coverage, required native gates, artifact placement, nine-row doer report and final bubble-up. Delivered:15 of those paths changed; `crates/mt/tests/quartal/test_constructors.rs` was correctly left unchanged after inspection. The other15 changed only as scoped; no changed manifest path is outside allowance, no accepted parser06 owner is changed, and the ignored lock hash is identical. All150-input post-edit queries and their full selected results are retained. The external consumer and all listed native gates have results; failed attempts and the ridge hypothesis failure remain disclosed. CC has not silently dropped the assigned source or evidence scope. Independent review/retrospective, Root candidate pin/integration and Operator acceptance remain outstanding gates rather than claims of completion.
+
+## Iteration01 — original helper-proof correction (2026-12-09)
+
+Assignment: first formal refinement, `cc-prompt-iteration01.md`, SHA-256 `129abf445af5565b8d61c4908b3d91fbe1729548d728381cf4e922f346610abd`, published planning revision `3d5b7e33fd38b5084e4d80544ee50b90831783c9`. This is not a new capability or a claim that the C1 reviewer found a runtime defect. C1's verdict remains preserved as changes requested at its exact source tree/date; the repair completes missing original R1/S04 assertions and corrects R2/S08's completeness account.
+
+### Corrective test delta and exact case map
+
+Only the terminal `#[cfg(test)]` modules in these three files changed; their pre-test production prefixes still have their exact C1 hashes, and the other162 C1 manifest inputs are unchanged.
+
+| C1/R1 recipe case | Current assertion and evidence |
+| --- | --- |
+| Orbit `place_first_chord`: C3/48 | Added Q777 target48 exact physical tuple `[48,55,62,69]`; retained C4 `[60,67,74,81]`, C−1 `[0,7,14,21]`, and target127 error. |
+| Orbit `pick_next_chord`: low identity/cost | Retained previous/result `[0,7,14,21]`; now stores result and asserts exact tuple equality plus `min_voiced_chord_l1==0`. |
+| Orbit `pick_next_chord`: high identity/cost | Added previous `[106,113,120,127]`, explicitly verifies sorted PC projection `[0,5,7,10]`, then asserts exact unchanged physical tuple and min-L1 zero. This is a distinct Q777 chord, not CGDA. |
+| Geodesic `resolve_endpoint`: C4 under both inversion flags | For each flag, asserts requested bottom60, returned projection equals returned `PcChord`, and that set classifies as Q777. The false branch retains exact `[60,67,74,81]`; the true branch is not forced to use the false branch's selected inversion/tuple. |
+| Geodesic endpoint low/high under both flags | For both flags, target0 asserts bottom0/coherent projection/Q777 classification; target127 asserts `Err`. Original false-flag C3 exact tuple and low witness remain. |
+| Geodesic renderer: independent fixed path | Retains the prior production-generated path/set assertions and adds literal sets `[0,2,7,9]→[0,2,6,9]→[0,2,6,8]`, literal endpoints `[0,7,14,21]` and `[0,6,14,20]`, false flag, all three exact rendered tuples `[[0,7,14,21],[0,6,14,21],[0,6,14,20]]`, length3 and total movement2. |
+| Ridge `pc_to_voicing`: scientific4 | Retains scientific3, −1, i8 extremes; adds C4 `[60,67,74,81]`. |
+
+Exact physical assertions matter: PC-set equality alone cannot catch a wrong register/voice tuple; movement2 checks the expected full rendered route rather than only its set sequence. For `allow_inversions=true`, the helper's legitimate first-matching inversion can differ from the false branch, so the retained requirement is requested bottom60 and coherent projection/orbit, not a copied false-branch tuple. The original low geodesic process already rendered the exact three tuples/cost2 at C1; this test closes the retained-regression gap without alleging an executable defect. The earlier failed expected-display assertion was about formatting: enum `Orbit::Q777` displays as `Q(7,7,7) [major]`. Existing corrected full display is unchanged; no classifier/label policy changed.
+
+### Final source identity and fresh results
+
+Root retains Git and has not yet pinned this refinement. The exact base is C1 tree `b7d1f4006856fe982e03be089376d466e07c9e03b990a6372a9179061887390f` / patch `c1ec65f6d80617444103f1cfa4325fafd378d87b30fe6c20958ba0609c6b1766` over accepted06 `cf6d5dd554926b692d4f4f22f234d4321f616f54`. Root's C1 165-input manifest comparison found exactly these three Source files changed in this refinement; the status is an uncommitted working-tree candidate.
+
+| Final SHA-256 | Source path |
+| --- | --- |
+| `64e8c5e92e8b1932f2234b0e482c15aea5c186c14e7709e3cc2da6a933537218` | `crates/mt/examples/orbit_progression.rs` |
+| `a85754950c1dc1e63ceba0e4aeed3af3e2787d90826844a90f8b151bef0de7ed` | `crates/mt/examples/geodesic.rs` |
+| `def452d7fff782bfa591d93aa76cf785804d64d17dca5337a0ebfeaee2f93b85` | `crates/mt/examples/oth_ridge_verify.rs` |
+
+All165 C1 manifest inputs remain present. Exactly the three authorized example files differ; all three production prefixes match their pre-edit hashes recorded in `artifacts/execution.log`, while the other162 paths are byte-identical to C1. README's complete hash remains `4f8ec23c8b700c10bb28b022b0108d769ea5bb3b224a40b6999a8e97c70b78c5`, so all15 README fences are unchanged. Cargo.lock remains `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`. No dependency/feature/manifest/CI/environment config or production source changed.
+
+The final corrected bytes passed all six required commands, serialized from the transferred Source cwd, each exit0: orbit_progression debug2/2 and release2/2; geodesic debug2/2 and release2/2; oth_ridge_verify debug1/1 and release1/1. The exact commands, names, both-run chronology, and counts are in `artifacts/iteration01-selectors-lint.log`. The first `make lint` run exited2 on one rustfmt line-wrap difference inside the new geodesic test binding; after wrapping only that test line, `make lint` exited0 with format check, default Clippy and all-features Clippy passing. All six selectors were rerun after this final formatting correction at Root's request and passed.
+
+Both required full-source queries were replayed after the final correction with `--no-ignore --hidden` against all150 Rust/Markdown manifest paths from the explicit Source cwd. Query1 exited0 at105 lines/23 paths; query2 exited0 at17 lines/10 paths, both stderr empty. The complete final raw outputs are in `artifacts/iteration01-final-query-1.stdout` and `iteration01-final-query-2.stdout`; metadata/commands/counts are in `iteration01-final-query-rerun.log`. Raw output order differs from C1, but sorting complete `path:line:text` records yields exact equality for both queries to C1's already inspected/classified rows. No query hit was added, removed or changed.
+
+### Retained versus fresh evidence
+
+The independent C1 record reproduced its18 prescribed native commands,15 full README fences, two actual privacy errors, seven example processes, and the83-byte CLI-produced SMF parsed by midly with NoteOn/NoteOff `[60,67,74,81]`, all at C1 tree `b7d1f400` and the original C1 execution dates. Under Root's adopted WV05 correction-review decision, those outcomes remain retained facts at that old revision/date only; they are not fresh Iteration01 runs. Their source/method/results are accessible in the unchanged `cdc-verification.md` and `artifacts/cdc-review-iteration-1/`. Only the six affected example selectors and `make lint` were fresh requirements for this test-only delta. The prior95.84%/6294-line coverage number is explicitly a retained C1 result, never a new Iteration01 coverage run. No README consumer, full workspace/feature matrix, process, SMF or coverage rerun was assigned or performed.
+
+### Iteration01 row walk
+
+All9 original criteria remain `open` pending independent review; this table accounts for each once. These are CC doer dispositions only.
+
+| ID | Current CC disposition | Evidence and remaining condition |
+| --- | --- | --- |
+| S01 | Proposed complete; retained C1 | C1 independently reproduced public signed factory/error contracts at its pinned tree/date. No C2 production change. CDC must re-review the exact returned candidate. |
+| S02 | Proposed complete; retained C1 | C1 independently reproduced 5,016 domain and all-i8/error/raw controls at its pinned tree/date. No C2 oracle change. |
+| S03 | Proposed complete; retained C1 | C1 independently reviewed raw MIDI, seed equivalence and unaffected policies. C2 only adds tests. |
+| S04 | Proposed complete by CC; fresh helper proof added | Every omitted recipe6 assertion is now literal in the original three modules; all six corrected-byte example selectors pass. The old runtime/process evidence remains C1-date evidence. CDC must inspect/reproduce. |
+| S05 | Proposed complete; retained C1 | README, CLAUDE and all15 fences are byte-identical to C1; no documentation changes. |
+| S06 | Proposed complete by CC with explicit retention | Fresh corrected-byte selectors and `make lint` passed; C1's other gates, including coverage, remain at C1 identity/date only. CDC decides applicability. |
+| S07 | Proposed complete; Root pin pending | Three allowed files only; exact prefixes,162 unaffected inputs, README/lock and final queries checked. Root must pin; CDC independently checks exact candidate. |
+| S08 | Proposed complete by CC | C1 omission and initial overstatement remain visible; this appendix maps case→assertion/result and updates the silent-drop/account. CDC must review the appended close. |
+| S09 | Open / assigned CDC | C1's failed gate and retrospective are preserved. New exact candidate still needs independent verification and any dated retrospective/arc disposition CDC assigns. |
+
+### Artifact inventory and ownership handback
+
+New Iteration01 supporting artifacts live in this slice's `artifacts/`: `iteration01-selectors-lint.log` (including first formatting failure, correction, pass and final selector rerun); `iteration01-query-rerun.log` and its two raw stdout/stderr files; `iteration01-final-query-rerun.log` and its two raw stdout/stderr files. The original C1 outputs, failure history, specimen and consumer artifacts remain untouched. No Source artifact, product file, test module, dependency, README consumer or temporary fixture outside the three authorized modules was created. The log records that parent planning `AGENTS.md` was found/read after test edits when Root supplied its path; its actual timing is disclosed.
+
+CC has stopped Source/native operations and returns the exact three-file C2 working-tree candidate above to Root for a new pin and independent CDC transfer. Root retains all Git/index/ref/remotes/integration. The ledger remains open; no acceptance/publication/Operator completion is claimed. The earlier failed C1 verdict, all C1 evidence, prior count correction, Source inspection disclosures and this iteration's lint failure remain preserved.
+
+## Iteration01 bubble-up to the arc
+
+### 1. Assigned capability and check
+
+The refinement completes the original Slice15 helper-regression proof, not a new production behavior change. The three authorized test modules now assert the missing orbit C3 literal, low/high exact identities and zero cost, geodesic both-flag C4/low/high endpoint behavior, fixed three-node physical path and total movement, and ridge C4 voicing. Six final corrected-byte example selectors and final `make lint` passed. Root still must pin/integrate; CDC/Operator acceptance remains open.
+
+### 2. What the refinement revealed
+
+The implementation and public/runtime behavior were sound; the omission was specifically that the original green selectors did not contain all recipe6 retained helper assertions. Exact physical tuples and movement costs are needed where set-only evidence can pass despite a register/voice mismatch. The parent planning AGENTS adds no plan change, and the repair changes no arc capability/sequence. No new slice, dependency, or musical policy is indicated.
+
+### 3. Silent-drop diff: specified versus delivered
+
+Specified by iteration01: additions only inside the three existing terminal test modules; complete original literals; preservation of every old assertion; six affected profile gates plus lint; final current query replay; truthful9-row/account correction. Delivered: exactly those three test modules changed; all production prefixes and the other162 inputs are unchanged; all prior assertions remain; every mapped literal now has an exact assertion; all six final selectors and lint passed; both queries yield unchanged complete rows. C1's18 native gates/15 README fences/7 processes/SMF and coverage remain explicitly retained at C1 date, not relabeled fresh. The first lint format failure and correction, the earlier C1 failed verdict/retro and every prior inspection/log-placement/count correction remain visible. Independent C2 review and Root's new candidate pin/integration are the remaining owners; no R1/R2 omission is silently carried forward as accepted.

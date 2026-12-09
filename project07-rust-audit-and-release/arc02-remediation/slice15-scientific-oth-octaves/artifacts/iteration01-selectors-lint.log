@@ -1,0 +1,180 @@
+
+$ cargo test -p music-comp-mt --locked --example orbit_progression scientific_octave_contract
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.53s
+     Running unittests examples/orbit_progression.rs (target/debug/examples/orbit_progression-e977d861a053325b)
+
+running 2 tests
+test tests::scientific_octave_contract_dynamic_search_includes_lowest_octave ... ok
+test tests::scientific_octave_contract_places_c4_and_c_minus_one_and_rejects_g9 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --release --example orbit_progression scientific_octave_contract
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `release` profile [optimized] target(s) in 0.33s
+     Running unittests examples/orbit_progression.rs (target/release/examples/orbit_progression-6cb8815d117e1968)
+
+running 2 tests
+test tests::scientific_octave_contract_dynamic_search_includes_lowest_octave ... ok
+test tests::scientific_octave_contract_places_c4_and_c_minus_one_and_rejects_g9 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --example geodesic scientific_octave_contract
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.33s
+     Running unittests examples/geodesic.rs (target/debug/examples/geodesic-b3cf7ad353d8c03f)
+
+running 2 tests
+test tests::scientific_octave_contract_render_search_preserves_each_path_set ... ok
+test tests::scientific_octave_contract_endpoint_uses_absolute_c3_and_lowest_c ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --release --example geodesic scientific_octave_contract
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `release` profile [optimized] target(s) in 0.29s
+     Running unittests examples/geodesic.rs (target/release/examples/geodesic-8e1901e272cf3547)
+
+running 2 tests
+test tests::scientific_octave_contract_render_search_preserves_each_path_set ... ok
+test tests::scientific_octave_contract_endpoint_uses_absolute_c3_and_lowest_c ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --example oth_ridge_verify scientific_octave_contract
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running unittests examples/oth_ridge_verify.rs (target/debug/examples/oth_ridge_verify-4ed8d36d0dfdee6d)
+
+running 1 test
+test tests::scientific_octave_contract_manual_voicing_bounds_and_seed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --release --example oth_ridge_verify scientific_octave_contract
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `release` profile [optimized] target(s) in 0.18s
+     Running unittests examples/oth_ridge_verify.rs (target/release/examples/oth_ridge_verify-27ddfa1688aa21e4)
+
+running 1 test
+test tests::scientific_octave_contract_manual_voicing_bounds_and_seed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit_code=0
+
+$ make lint
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/examples/geodesic.rs:502:
+                 assert_eq!(c4.pitches(), [60, 67, 74, 81]);
+             }
+ 
+-            let (low_set, low) = resolve_endpoint(Orbit::Q777, 0, allow_inversions, &space).unwrap();
++            let (low_set, low) =
++                resolve_endpoint(Orbit::Q777, 0, allow_inversions, &space).unwrap();
+             assert_eq!(low.pitches()[0], 0);
+             assert_eq!(low.to_pc_chord().unwrap(), low_set);
+             assert_eq!(classify_orbit(&low_set), Some(Orbit::Q777));
+make: *** [lint] Error 1
+exit_code=2
+
+$ make lint (after correcting the reported test-module line wrap)
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+[1;32m✓ Format check passed[0m
+[1;36m• Running clippy (default features)...[0m
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.10s
+[1;32m✓ Clippy (default) passed[0m
+[1;36m• Running clippy (all features)...[0m
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.40s
+[1;32m✓ Clippy (all features) passed[0m
+exit_code=0
+
+# Final corrected Source bytes rerun requested by Root
+
+$ cargo test -p music-comp-mt --locked --example orbit_progression scientific_octave_contract
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.05s
+     Running unittests examples/orbit_progression.rs (target/debug/examples/orbit_progression-e977d861a053325b)
+
+running 2 tests
+test tests::scientific_octave_contract_dynamic_search_includes_lowest_octave ... ok
+test tests::scientific_octave_contract_places_c4_and_c_minus_one_and_rejects_g9 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --release --example orbit_progression scientific_octave_contract
+    Finished `release` profile [optimized] target(s) in 0.02s
+     Running unittests examples/orbit_progression.rs (target/release/examples/orbit_progression-6cb8815d117e1968)
+
+running 2 tests
+test tests::scientific_octave_contract_dynamic_search_includes_lowest_octave ... ok
+test tests::scientific_octave_contract_places_c4_and_c_minus_one_and_rejects_g9 ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --example geodesic scientific_octave_contract
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.30s
+     Running unittests examples/geodesic.rs (target/debug/examples/geodesic-b3cf7ad353d8c03f)
+
+running 2 tests
+test tests::scientific_octave_contract_render_search_preserves_each_path_set ... ok
+test tests::scientific_octave_contract_endpoint_uses_absolute_c3_and_lowest_c ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --release --example geodesic scientific_octave_contract
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `release` profile [optimized] target(s) in 0.29s
+     Running unittests examples/geodesic.rs (target/release/examples/geodesic-8e1901e272cf3547)
+
+running 2 tests
+test tests::scientific_octave_contract_render_search_preserves_each_path_set ... ok
+test tests::scientific_octave_contract_endpoint_uses_absolute_c3_and_lowest_c ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --example oth_ridge_verify scientific_octave_contract
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.01s
+     Running unittests examples/oth_ridge_verify.rs (target/debug/examples/oth_ridge_verify-4ed8d36d0dfdee6d)
+
+running 1 test
+test tests::scientific_octave_contract_manual_voicing_bounds_and_seed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit_code=0
+
+$ cargo test -p music-comp-mt --locked --release --example oth_ridge_verify scientific_octave_contract
+    Finished `release` profile [optimized] target(s) in 0.01s
+     Running unittests examples/oth_ridge_verify.rs (target/release/examples/oth_ridge_verify-27ddfa1688aa21e4)
+
+running 1 test
+test tests::scientific_octave_contract_manual_voicing_bounds_and_seed ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+exit_code=0
