@@ -98,3 +98,7 @@ CC-created or updated files under this slice:
 ## Ownership handback
 
 Every source and native process has exited. No commit, staging, remote, publication or independent acceptance action was performed by CC. The exact 14-path source diff and its exclusive target are now handed back to Root for candidate pinning and transfer to the assigned independent reviewer.
+
+## Intake chronology correction
+
+A Root-requested addendum to `artifacts/execution.log` corrects the pre-edit Quality baseline description and records actual required reading extents, chronology, and known gaps. In particular, the source originally used `string.trim()`; `trim_end()` was the intended Slice06 implementation. Three required bounded consumer-test bodies and two conditional PM closing guides were not loaded in the recorded pre-edit/close sequence; this is explicitly not backdated or treated as CDC evidence. All source/runtime outcomes above remain doer-attested pending independent review.
