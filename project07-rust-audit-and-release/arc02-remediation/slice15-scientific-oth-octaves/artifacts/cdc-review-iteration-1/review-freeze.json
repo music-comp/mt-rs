@@ -1,0 +1,580 @@
+{
+  "utc": "2026-12-09T22:10:44.290918+00:00",
+  "verdict": "C1 changes requested, original S04/R1 and S08/R2; no executable defect found. All nine remain open.",
+  "source_tree": "b7d1f4006856fe982e03be089376d466e07c9e03b990a6372a9179061887390f",
+  "source_final_record": "artifacts/cdc-review-iteration-1/source-final.json",
+  "own_native_processes_stopped": true,
+  "all_writes_frozen_after_this_inventory": true,
+  "ownership_returned": "Read-only Source and exclusive /tmp/mt-rs-cdc-review-target returned to Root; Root already owns Source mutation/Git/index/remotes. No future correction issued.",
+  "records": [
+    {
+      "path": "cdc-verification.md",
+      "bytes": 14496,
+      "sha256": "5a61f5aae7b61dd122008370a094bfe0ea677bf8cc4ddfa573a8dd9e74fa3e75"
+    },
+    {
+      "path": "cdc-retrospective.md",
+      "bytes": 3947,
+      "sha256": "b2a2e2007ba947a1b28080cdc4d5e1d7c5bc25f8798b075eefbeca85db951d20"
+    },
+    {
+      "path": "ledger.md",
+      "bytes": 6920,
+      "sha256": "5ef7c0e73194ab59be790d24f5a5fd4446d0e51fc26aa480a147c8c3c5b60911"
+    },
+    {
+      "path": "slice-plan.md",
+      "bytes": 15281,
+      "sha256": "2a11d3b998ecfe07f7c55112ea4c50e27f53629f16f26b88c76d8025ddeededf"
+    }
+  ],
+  "evidence_entry_count": 109,
+  "evidence": [
+    {
+      "path": "artifacts/cdc-review-iteration-1/consumer-inputs/privacy1.rs",
+      "bytes": 213,
+      "sha256": "770738fee69c837a548e8482997ba5dbae7f1a08d10ad40d42a14800c142a63c"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/consumer-inputs/privacy2.rs",
+      "bytes": 312,
+      "sha256": "a9cf6ec43abaeaeaf6edd00a0d40c4c9e99a1ca15d228dbb6bd04447a80f8e33"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/criteria-check.json",
+      "bytes": 197,
+      "sha256": "a4d3fda1d9f31ae1cb590de7aaea626c1582980872bb9fdaf8a139b71bc9d260"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-01.json",
+      "bytes": 611,
+      "sha256": "feb4a02711b035fb1900c3bbd96b7d1cc7e3017b7e71fa0e2ae7ad91a3c94a23"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-01.stderr",
+      "bytes": 821,
+      "sha256": "af0dd89751499f11ed9c612bc873cd2bf4278454a2f81f7feb97308c8052a50d"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-01.stdout",
+      "bytes": 73602,
+      "sha256": "9ab4afc2de1899f846510dde19608daedc094fb62e9ac71522b3cd871d69be4e"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-02.json",
+      "bytes": 630,
+      "sha256": "6b6a5b6da14bf90b42644e68f3acccc0f17fea018359bc89f03dd48770ca9845"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-02.stderr",
+      "bytes": 507,
+      "sha256": "e4e60961a627e88f32f8647a389502718c36b375704e12441ece67ec188d82b8"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-02.stdout",
+      "bytes": 68747,
+      "sha256": "a1e610ff6e63f58400d310fb6ad0d3b19673b826e753149e9a221788f2d5eb4f"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-03.json",
+      "bytes": 660,
+      "sha256": "78fc8dae546fac05a652a6ad7e8bd9d7ce78fedd5c95200332096bdac6ce7c0d"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-03.stderr",
+      "bytes": 507,
+      "sha256": "a0bc680e0c5f8a33c70320e6e931dcfbf044a006658e685cd355955e976bb8e1"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-03.stdout",
+      "bytes": 69078,
+      "sha256": "de6637fd0fa30ab0564de0969e33c9f640229fac420308ad95a91626b4ca77a4"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-04.json",
+      "bytes": 661,
+      "sha256": "a1e59995153edd1dd06c0459b00df4401884a98c3259e1d7143705679337afee"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-04.stderr",
+      "bytes": 507,
+      "sha256": "e22672936d9a93c8336bc2367b0561dc4d472d233d36acebf7192bce12548b85"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-04.stdout",
+      "bytes": 70295,
+      "sha256": "8f62f83460f5a5d5515eed80d00bc36234a01f927120d6aa9821cfdb9779de96"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-05.json",
+      "bytes": 623,
+      "sha256": "6e874774c534f2d9aaf05b3323aabd48ba96eda044ade1c4c305c5cc8c5eeaeb"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-05.stderr",
+      "bytes": 507,
+      "sha256": "c823138126edcda5d1347286062161c1359a30a5167238eeab25aa1575f16f49"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-05.stdout",
+      "bytes": 70626,
+      "sha256": "190dd61fb99566a09053c315d8b43ffefe8857ac42d0ce160b0c1582b591fbbe"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-06.json",
+      "bytes": 684,
+      "sha256": "1141a1e8fdd6749f11f68fa2409361ce5a14ab1079053cb631cba50e9d7d7943"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-06.stderr",
+      "bytes": 166,
+      "sha256": "3f50d888137b862ee7dc17f98fe7cb5edd26a0a2f6ed3736520d51ec8026acb2"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-06.stdout",
+      "bytes": 639,
+      "sha256": "5504eac9e57f9adbc5061a1a431edd139c7bcbc11d03072223da502907fc0cfb"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-07.json",
+      "bytes": 700,
+      "sha256": "ab2c8e7c7a3f510226182a3ce49d85d65776b230c5696311b4c053ec8b3691a9"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-07.stderr",
+      "bytes": 265,
+      "sha256": "4f0a1b88637e4dd7773fffaa994b57ee86be09a529b3d96b15f651710cf31345"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-07.stdout",
+      "bytes": 639,
+      "sha256": "ccc76e59454e2666979162096c16748dde8017f965aee0c7eab15086bf446f4b"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-08.json",
+      "bytes": 552,
+      "sha256": "e506ae3a576c25c312f69b7f8c0acc6857962f6af97933163f509cf302772e0b"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-08.stderr",
+      "bytes": 592,
+      "sha256": "aca052d1b4dd14ba4e67afdb88e1396ff69fd6888770d3650986338e07421b2d"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-08.stdout",
+      "bytes": 297,
+      "sha256": "7cf71b3912bbf418c1ae7a554193d0135b46605cf58347dd08caca40ba77b420"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-09.json",
+      "bytes": 553,
+      "sha256": "b280ef6a5ae3181501a89e80084fb42c6d3b4cd3f9cad594416f45c5f88fb00a"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-09.stderr",
+      "bytes": 492,
+      "sha256": "3bdeb68e7839271652c0b717d00d02eedddd1c4c14dd90765b6448f61c9e6b78"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-09.stdout",
+      "bytes": 163,
+      "sha256": "36a0280c2457261f9dd0e6cddeca89a5fca2ee703af2a8b8f201af41774529e1"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-10.json",
+      "bytes": 673,
+      "sha256": "5c04c13267b82c50d61eb3317e265dc544dd1e1f49b80f1b2bdb58d474b35bdc"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-10.stderr",
+      "bytes": 70728,
+      "sha256": "ccb37b64a3454b55778d9720d965df361c130f3d5156f155f86caabba98a4638"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-10.stdout",
+      "bytes": 13317,
+      "sha256": "59c14bfcc0d0286ece0b36f9131bb76acddcb046c63034c37c34ae9596e04df8"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-11.json",
+      "bytes": 677,
+      "sha256": "0b4c50c5eb936acf7535a6355d3702e7edeb0d2f915cfa8c5cdeeaeda7e35bb3"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-11.stderr",
+      "bytes": 315,
+      "sha256": "3988aa831ffa87c1730ab05b1ee8460262a06f042c6709f085a8870415e9b122"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-11.stdout",
+      "bytes": 284,
+      "sha256": "5b55d45a6fb62b2e30adfdc2fb250a4b8c300c97ba55bdae2588b2beaef250f1"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-12.json",
+      "bytes": 694,
+      "sha256": "e2d1c0d3d3869834596517a5f388097599c6e5eefb0d3d04e7d4cf28914e4c6c"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-12.stderr",
+      "bytes": 306,
+      "sha256": "6bd9ecc57948922b39ca66ececb7c90a967691bdb841a2eb2f13abbc9fa8b3c3"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-12.stdout",
+      "bytes": 284,
+      "sha256": "9d340e458b2baa4986db1896e9f41539c59e5217f3e7a3200090b51d97d686db"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-13.json",
+      "bytes": 667,
+      "sha256": "5d03d5b458191cb253015d3f5d0bb9023941a9b5176f6522b71cab993257276e"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-13.stderr",
+      "bytes": 297,
+      "sha256": "51cbdc20e8975f78df1f5e7494fdb2c901e610c73d12e78c81927aab05cb3206"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-13.stdout",
+      "bytes": 282,
+      "sha256": "29281acbba9e58d19e9a435c0496152cd5ed631b53baaedff3af8a56764389d6"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-14.json",
+      "bytes": 686,
+      "sha256": "03adb57fe17f706a92a0a2189624701e41ccbd72cc7879ff05ec9d1c3e855461"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-14.stderr",
+      "bytes": 288,
+      "sha256": "66590a2b9e574d85b0380c66a091b3c39d6894a6db59a7106dedc3b3fbd833e3"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-14.stdout",
+      "bytes": 282,
+      "sha256": "2793a36568b0d088e489bba22ab29541f499e3da3ac54e7e140f41b868faa2a2"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-15.json",
+      "bytes": 677,
+      "sha256": "45f2b4ab84b6c01a8b2f7b8ce61558dbcef0410e5df83759d6b2d31b32bb28bd"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-15.stderr",
+      "bytes": 313,
+      "sha256": "b53567585b1320080e82ada2dd4ac4db0586a9da35848f50341a20f98fdebc7e"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-15.stdout",
+      "bytes": 195,
+      "sha256": "2b2cf33afccdfc10ff363f58a04aeacca9ca122fbaccbe367791a6f1faa2d475"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-16.json",
+      "bytes": 694,
+      "sha256": "2563397347302c37082f2539451424a6a48db1a35c7d51745a684543c16667a5"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-16.stderr",
+      "bytes": 304,
+      "sha256": "928057a261f7c8de4ea79818b64fe1be19246c437dfa91da316f861d93b4965c"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-16.stdout",
+      "bytes": 195,
+      "sha256": "2b2cf33afccdfc10ff363f58a04aeacca9ca122fbaccbe367791a6f1faa2d475"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-17.json",
+      "bytes": 676,
+      "sha256": "c05dafebaec13aac085c93d9506fd13023890d702704fda0fe74ffee6bd0c43d"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-17.stderr",
+      "bytes": 313,
+      "sha256": "dbf8e017a468a486749f53ecb2f82068db18e31fec7eb0f4fc322cd2f5cfcc8d"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-17.stdout",
+      "bytes": 189,
+      "sha256": "9043b88a32ffb9c3f2c13be6aeb72caf52b0fec5c316a0cfe8f83d0f79ab63a0"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-18.json",
+      "bytes": 694,
+      "sha256": "877d38ab6a6356173a50bf01847c8a92ffb28f191f5a56aa7a90e91df7686835"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-18.stderr",
+      "bytes": 304,
+      "sha256": "3941b5a4cd98cc902919b997567d429ba0905a37b8ac1578e98c93294aaa8e6c"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-18.stdout",
+      "bytes": 189,
+      "sha256": "9043b88a32ffb9c3f2c13be6aeb72caf52b0fec5c316a0cfe8f83d0f79ab63a0"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/gate-populations.json",
+      "bytes": 16894,
+      "sha256": "3d43c68c63aefca2c9aa90c8c0e96677b6f743b24e2161af677ad0807c7cd0b5"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/geo-c3.json",
+      "bytes": 744,
+      "sha256": "590e6d6473f4e631c3145e97cf9836fd7a38d3a795168b1f8642d3bfa21c3bf8"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/geo-c3.stderr",
+      "bytes": 316,
+      "sha256": "17834698daf753dfc6bd3b3fbbd3e91aa3bda5c8bc9493c71f0aa1ea685decd0"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/geo-c3.stdout",
+      "bytes": 425,
+      "sha256": "7e7bb96923ee87bf6b523203222ba74c05804d94edb3e74358e68d10a9ad0de6"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/geo-low.json",
+      "bytes": 749,
+      "sha256": "be099b3d80a286a136eb33b533b0263ad18a9ebdb40bea8f9f8eaaf46145718d"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/geo-low.stderr",
+      "bytes": 210,
+      "sha256": "90369dcfc7e4155ec1c27a2ff2317ed2e00df30d8bfdd342ed2c58af13180114"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/geo-low.stdout",
+      "bytes": 435,
+      "sha256": "155e982e596451278aadff20ffec91a8fd9d5ead73c0a095abfe30a8eb836aab"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/harmonize.json",
+      "bytes": 627,
+      "sha256": "ed596648e6295b77d6bb12c5037ba61962efd5720121522436ae2458aeb50445"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/harmonize.stderr",
+      "bytes": 256,
+      "sha256": "3162534e32606094414968392999e4edbbbcbaafd8123885d672df0308ca09e0"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/harmonize.stdout",
+      "bytes": 6423,
+      "sha256": "1ce840f69e1966d8e8d4b987e4cd542fc91e435b307e650ee4a83dd4902f619e"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/native-results.json",
+      "bytes": 12601,
+      "sha256": "c163f672b5c9b569edbb44c2fbd9485f46ca793c1ef11d7a48220d159823575b"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/native_review.py",
+      "bytes": 3290,
+      "sha256": "68f56543a1450c97606dbb71d69f548d2002b4926b98ef4a523da11abcd517a9"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-c4.json",
+      "bytes": 1099,
+      "sha256": "b9742ec27aa984dcfd3e57698fbd22eb8d01013e7a114d05fea6d9396df43983"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-c4.stderr",
+      "bytes": 679,
+      "sha256": "010d1aee86f694082b28930483b542f8dd0abfb39718a79a51235400cb069b9e"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-c4.stdout",
+      "bytes": 308,
+      "sha256": "43c4ce9ad919def8000392740a3d9be7b2a3baaa79fc043303f8b7f6213e9f19"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-high.json",
+      "bytes": 1105,
+      "sha256": "964fadf2c95661ccbe12e542a6982b4edf91abfc5064dcab13b3747273d979b2"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-high.stderr",
+      "bytes": 678,
+      "sha256": "d3b6e1985a89ddb3c6cd86858c66091932a2c11f2aeb9b0c637f04615432dc0f"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-high.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-low.json",
+      "bytes": 886,
+      "sha256": "bd0fec5e9bc6b16aebea5ef0e3cba68bea1aad4f9af90be078983871fa4289e9"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-low.stderr",
+      "bytes": 369,
+      "sha256": "7d418e7af997247a452be444f859fc6d358f843869eb43fa6a44e287fe500202"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/orbit-low.stdout",
+      "bytes": 166,
+      "sha256": "4eb80ac88762ec882d81cf5e55f5a216391c3f08ebb551174874b5165c296e55"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/privacy-1.json",
+      "bytes": 664,
+      "sha256": "ab53189b594f87f71a3a858400038d9f3d31755b9d6468da45ffb1b0546a379a"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/privacy-1.stderr",
+      "bytes": 653,
+      "sha256": "b2259a1b4fcc8590a9ca9bb1d5e7305d0e7e58d03374852a917aea351efde756"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/privacy-1.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/privacy-2.json",
+      "bytes": 664,
+      "sha256": "3de91f1a5929a8355ae81bed53426587efecad0cbccd6eb1878180a347bd676d"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/privacy-2.stderr",
+      "bytes": 806,
+      "sha256": "eab9fbf9ddf39c6e1955d59cd00646db0728e16d770e7663af75f2afff9104fe"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/privacy-2.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/public-claims.json",
+      "bytes": 362,
+      "sha256": "d228effe39fc3c9f4cb028469227c48fdaf70bd4ac4846eb68aa22b064df745e"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/public-environment.json",
+      "bytes": 6291,
+      "sha256": "7be7cc4adb323bc5590ebfed3b4d9fe0f3fe1bce6ea17b19bbf7174773a63074"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/public-results.json",
+      "bytes": 9177,
+      "sha256": "ea77c6b61a0fe6beed580d3d65a627ecf284887f7d1bf25fce86a8f537fcf3ad"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/public_review.py",
+      "bytes": 4799,
+      "sha256": "bf9ebd05245cd7169081679eafae2983139e6802ad7b8f4aa76a13b590f65940"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/queries.json",
+      "bytes": 42124,
+      "sha256": "fbb4797743ac2a3d770dc1ddb11262c1933f1933901fdaf8089f06d13746d842"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/query-1.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/query-1.stdout",
+      "bytes": 11103,
+      "sha256": "f3eb2407a8cfdd08d13b757b3a9d20c2b36ea452990c796d5ed54c32929e2786"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/query-2.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/query-2.stdout",
+      "bytes": 1782,
+      "sha256": "764d5058176f8a84469f1f3376ad727d1638db9a9e12ba8ae1ae8e417277801a"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/readme.json",
+      "bytes": 636,
+      "sha256": "cda4f9b36b16c0d2e47d3b0eaee65b46500e24ed3d8b61402037379dcbe9e39b"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/readme.stderr",
+      "bytes": 316,
+      "sha256": "524ddf87e97826bdfa6c6678e76b91d56df6b738d1c7396bafd9365d98e104c0"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/readme.stdout",
+      "bytes": 684,
+      "sha256": "4e1520d4b2058b6c41204119efbde81918e357bff283f20bd5c99646ca3e98c7"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/ridge.json",
+      "bytes": 632,
+      "sha256": "632bfef11d134b36aba1fd318848ecfa5d588f7d2fcfd883e108be3cff334e50"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/ridge.stderr",
+      "bytes": 248,
+      "sha256": "bb0764e9d07a2a36c92246967c166ffddb96ee9704aac280f5e60bb288807de6"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/ridge.stdout",
+      "bytes": 7589,
+      "sha256": "77eb2e219b4f276b0c082bb213e6fe1de51fe74b10690c63f83f5b365bbe3ca8"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/smf.json",
+      "bytes": 813,
+      "sha256": "fc316bbab2d50cf700c644c326378af06225e00df1738bb5066022b1406ea6e6"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/smf.stderr",
+      "bytes": 424,
+      "sha256": "3ea25539baac5074c41a1876827c121abee9ed59b4ab1c4453f0419292444a9a"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/smf.stdout",
+      "bytes": 278,
+      "sha256": "5308087b009f0a7b9c510f52e38b5e1e4daee459ded2f332f0f484c7dda24d6c"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/source-after-native.json",
+      "bytes": 334,
+      "sha256": "bc02653cb53a804eb5ec93e5e2d8f006fe1bf14aab64168f3fd1e06fc3155aa3"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/source-assessment.json",
+      "bytes": 1483,
+      "sha256": "bcc41aab761a15dd4b06f936d9fec5c90c03a42b8e9f78ba627a4acc85267492"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/source-before.json",
+      "bytes": 334,
+      "sha256": "2187f81b4f253e5830c22699003e8177c19a5d407d0de4e5720a6387bf894ed1"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/source-final.json",
+      "bytes": 736,
+      "sha256": "919addf1a76717229529801e4395d3caecac260ba2e0c6e3f17e70873e71779a"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/specimens/c4.mid",
+      "bytes": 83,
+      "sha256": "b0df03090025353c1b377e253329ed9075825f98b024e00a190ade2972838d89"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/specimens/one-q777.txt",
+      "bytes": 5,
+      "sha256": "169a702764a3d8ef6a5d50e7a9cfc17cd04567c773f1fe6bc9fc2505d59a00af"
+    },
+    {
+      "path": "artifacts/cdc-review-iteration-1/specimens/two-q777.txt",
+      "bytes": 10,
+      "sha256": "1379947ed369288fa2686e59f63d308013589d51a0088e61041d09c14138dd11"
+    }
+  ],
+  "inventory_exclusion": "This self-referential freeze file; no other current CDC evidence excluded."
+}

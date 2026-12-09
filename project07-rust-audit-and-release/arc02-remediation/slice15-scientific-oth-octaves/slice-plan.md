@@ -1,6 +1,6 @@
 # Stable Slice 15 — scientific OTH octaves
 
-Status: initial CC candidate1 returned and Root-pinned at165-input treeb7d1f400 for independent review. Exactly15 of16 allowed paths changed; all9 original rows remain open, no formal refinement issued. Native/consumer outcomes are doer-attested; actual initial recipe6 proof completeness and all source/gate/closing claims require the complete independent verdict.
+Status: candidate1 independently reviewed with changes requested. All18 native commands and current README/process/SMF proof reproduced at treeb7d1f400; original recipe6 helper regression assertions/S08 complete-delivery account remain incomplete. All9 rows remain open; zero formal refinements issued. See cdc-verification.md and cdc-retrospective.md. Root receives read-only Source/review-target handback after the frozen packet; no source integration or acceptance.
 
 ## Outcome and current authority
 
@@ -59,3 +59,6 @@ Whole mandatory/routed budget is explicitly carried with no capacity guarantee; 
 
 
 2026-12-09 v1.1 — Actual initial15 issue/transfer was published planning168cc6f, promptSHA61d067980877330794248fb48f81b7f52ac1a15401ab860b9947abebdc160ffc to selected /root/cc15. CC returned stopped Source/native; Root reconstructed165-input treeb7d1f4006856fe982e03be089376d466e07c9e03b990a6372a9179061887390f / patchc1ec65f6d80617444103f1cfa4325fafd378d87b30fe6c20958ba0609c6b1766 overcf6d5dd, unchanged lock/empty index. Complete15-path diff/current close/log read, original9 first-five/all-open verified; exact11focus-versus15README arithmetic correction and all failures preserved. Root verified11 specimen/process hashes and archived actual SMF consumer manifest/lock without cache. artifacts/root-review-transfer.md identifies original recipe6 literal-helper proof gaps for independent assessment, not newscope/fix. Publish this return before explicit selected /root/cdc read-onlySource/exclusive reviewtarget transfer; Root retains all Git/index/remotes. Zero formal refinements, no source acceptance/commit; next07 and all higher/Operator gates remain open.
+
+
+2026-12-09 v1.2 — CDC completed the independent C1 nine-row failed gate at exact treeb7d1f400/patchc1ec65f6 and unchanged bd95283 lock. Native18 commands pass (982 workspace;914/920/930/936 isolated;11 focused per profile;95.84% lines), current15 README fences, actual privacy E0616,7 processes and83-byte MIDI60/67/74/81 reproduced. R1 retains the original exact helper test obligations; R2 reconciles the close. No executable defect identified. Retrospective and conditional future retention recommendation are preserved; no numbered correction drafted/issued, no original prompt/first-five/parent mutation. All own native processes stopped; Root owns Source/Git/integration, and receives the isolated review target on handback. A14/07 and higher gates remain pending.

@@ -1,0 +1,17 @@
+README.md:141:octaves for the selected bottom pitch class: MIDI is `12 * (octave + 1) + pc`.
+crates/mt/src/quartal/constructors.rs:141:/// signed scientific octave: the bottom voice is `12 * (base_octave + 1)` plus
+crates/mt/examples/harmonize_melody.rs:30:    let octave = (midi / 12) as i8 - 1;
+crates/mt/examples/orbit_progression.rs:31:    let octave = (midi / 12) as i8 - 1;
+crates/mt/examples/orbit_progression.rs:162:    let low_octave = (i16::from(prev.pitches()[0]) / 12 - 2).max(-1);
+crates/mt/examples/orbit_progression.rs:163:    let high_octave = i16::from(prev.pitches()[3]) / 12;
+crates/mt/examples/orbit_progression.rs:173:            let target_bottom = 12 * (base_octave + 1) + i16::from(reference.pitches()[0] % 12);
+crates/mt/examples/geodesic.rs:33:    let octave = (midi / 12) as i8 - 1;
+crates/mt/examples/geodesic.rs:175:        let low_octave = (i16::from(prev.pitches()[0]) / 12 - 2).max(-1);
+crates/mt/examples/geodesic.rs:176:        let high_octave = i16::from(prev.pitches()[3]) / 12;
+crates/mt/examples/oth_ridge_verify.rs:45:        let base = 12 * (i16::from(base_octave) + 1) + i16::from(start_pc);
+crates/mt/examples/oth_ridge_verify.rs:523:                            let base = 12 * (i16::from(octave) + 1) + i16::from(start_pc);
+crates/mt/src/note/mod.rs:38:        (12 * (i32::from(self.octave) + 1)
+crates/mt/src/note/mod.rs:115:        (i32::from(octave) + 1) * 12 + natural_semitone(pitch.letter) + i32::from(pitch.accidental);
+crates/mt/tests/quintal/test_stack_contract.rs:43:    pitches[0] = 12 * (i32::from(octave) + 1) + i32::from(walk[0]);
+crates/mt/tests/voice_leading/test_min_l1.rs:9:    let octave = midi / 12;
+crates/mt/src/quintal/constructors.rs:9:/// `12 * (base_octave + 1) + bottom_pc`, where `bottom_pc` is the first pitch

@@ -1,0 +1,1074 @@
+[
+  {
+    "argv": [
+      "rg",
+      "--no-ignore",
+      "--hidden",
+      "--line-number",
+      "-e",
+      "\\b(?:quintal_root|quartal_root|base_octave|melody_octave)\\b|pub(?:\\([^)]*\\))?\\s+fn\\s+\\w+[^\\n]*(?:octave|oct)",
+      "--",
+      "CLAUDE.md",
+      "README.md",
+      "assets/ai/CLAUDE-CODE-COVERAGE.md",
+      "crates/mt-cli/src/cli.rs",
+      "crates/mt-cli/src/main.rs",
+      "crates/mt-cli/tests/cli_tests.rs",
+      "crates/mt/examples/distance_matrix.rs",
+      "crates/mt/examples/farthest.rs",
+      "crates/mt/examples/geodesic.rs",
+      "crates/mt/examples/harmonize_melody.rs",
+      "crates/mt/examples/orbit_progression.rs",
+      "crates/mt/examples/oth_ridge_verify.rs",
+      "crates/mt/src/analysis/mod.rs",
+      "crates/mt/src/analysis/roman.rs",
+      "crates/mt/src/analysis/secondary.rs",
+      "crates/mt/src/chord/errors.rs",
+      "crates/mt/src/chord/mod.rs",
+      "crates/mt/src/chord/number.rs",
+      "crates/mt/src/chord/quality.rs",
+      "crates/mt/src/counterpoint/mod.rs",
+      "crates/mt/src/figured_bass/mod.rs",
+      "crates/mt/src/harmonize/candidates.rs",
+      "crates/mt/src/harmonize/canonicalize.rs",
+      "crates/mt/src/harmonize/functional.rs",
+      "crates/mt/src/harmonize/mod.rs",
+      "crates/mt/src/harmonize/viterbi.rs",
+      "crates/mt/src/harmony/common_tones.rs",
+      "crates/mt/src/harmony/compatibility.rs",
+      "crates/mt/src/harmony/diatonic.rs",
+      "crates/mt/src/harmony/mod.rs",
+      "crates/mt/src/harmony/pivot.rs",
+      "crates/mt/src/interval/errors.rs",
+      "crates/mt/src/interval/mod.rs",
+      "crates/mt/src/lib.rs",
+      "crates/mt/src/neo_riemannian/mod.rs",
+      "crates/mt/src/note/errors.rs",
+      "crates/mt/src/note/key_signature.rs",
+      "crates/mt/src/note/mod.rs",
+      "crates/mt/src/note/pitch.rs",
+      "crates/mt/src/note/pitch_symbol.rs",
+      "crates/mt/src/quartal/centrality.rs",
+      "crates/mt/src/quartal/constructors.rs",
+      "crates/mt/src/quartal/conversion.rs",
+      "crates/mt/src/quartal/display.rs",
+      "crates/mt/src/quartal/duality.rs",
+      "crates/mt/src/quartal/error.rs",
+      "crates/mt/src/quartal/functional.rs",
+      "crates/mt/src/quartal/interval.rs",
+      "crates/mt/src/quartal/mod.rs",
+      "crates/mt/src/quartal/modes.rs",
+      "crates/mt/src/quartal/orbit.rs",
+      "crates/mt/src/quartal/types.rs",
+      "crates/mt/src/quartal/verification.rs",
+      "crates/mt/src/quartal/voicing.rs",
+      "crates/mt/src/quintal/base_space.rs",
+      "crates/mt/src/quintal/centrality.rs",
+      "crates/mt/src/quintal/constructors.rs",
+      "crates/mt/src/quintal/display.rs",
+      "crates/mt/src/quintal/distance.rs",
+      "crates/mt/src/quintal/duality.rs",
+      "crates/mt/src/quintal/error.rs",
+      "crates/mt/src/quintal/fiber.rs",
+      "crates/mt/src/quintal/functional.rs",
+      "crates/mt/src/quintal/geodesics.rs",
+      "crates/mt/src/quintal/group.rs",
+      "crates/mt/src/quintal/mod.rs",
+      "crates/mt/src/quintal/modes.rs",
+      "crates/mt/src/quintal/orbit.rs",
+      "crates/mt/src/quintal/stack.rs",
+      "crates/mt/src/quintal/types.rs",
+      "crates/mt/src/quintal/verification.rs",
+      "crates/mt/src/scale/errors.rs",
+      "crates/mt/src/scale/mod.rs",
+      "crates/mt/src/scale/mode.rs",
+      "crates/mt/src/scale/scale_type.rs",
+      "crates/mt/src/set_class/forte.rs",
+      "crates/mt/src/set_class/mod.rs",
+      "crates/mt/src/voice_leading/min_l1.rs",
+      "crates/mt/src/voice_leading/mod.rs",
+      "crates/mt/tests/analysis/mod.rs",
+      "crates/mt/tests/analysis/test_roman.rs",
+      "crates/mt/tests/analysis/test_secondary.rs",
+      "crates/mt/tests/chord/test_chord.rs",
+      "crates/mt/tests/chord/test_enharmonics.rs",
+      "crates/mt/tests/chord/test_identify.rs",
+      "crates/mt/tests/chord/test_number.rs",
+      "crates/mt/tests/chord/test_quality.rs",
+      "crates/mt/tests/chord/test_regex.rs",
+      "crates/mt/tests/counterpoint/mod.rs",
+      "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "crates/mt/tests/coverage.rs",
+      "crates/mt/tests/figured_bass/mod.rs",
+      "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "crates/mt/tests/harmonize/mod.rs",
+      "crates/mt/tests/harmonize/test_harmonize.rs",
+      "crates/mt/tests/harmony/mod.rs",
+      "crates/mt/tests/harmony/test_common_tones.rs",
+      "crates/mt/tests/harmony/test_compatibility.rs",
+      "crates/mt/tests/harmony/test_diatonic.rs",
+      "crates/mt/tests/harmony/test_pivot.rs",
+      "crates/mt/tests/interval/test_between.rs",
+      "crates/mt/tests/interval/test_compound.rs",
+      "crates/mt/tests/interval/test_interval.rs",
+      "crates/mt/tests/neo_riemannian/mod.rs",
+      "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "crates/mt/tests/note/test_enharmonic.rs",
+      "crates/mt/tests/note/test_key_signature.rs",
+      "crates/mt/tests/note/test_note.rs",
+      "crates/mt/tests/note/test_notes_trait.rs",
+      "crates/mt/tests/note/test_pitch.rs",
+      "crates/mt/tests/note/test_pitch_symbol.rs",
+      "crates/mt/tests/quartal/mod.rs",
+      "crates/mt/tests/quartal/test_centrality.rs",
+      "crates/mt/tests/quartal/test_constructors.rs",
+      "crates/mt/tests/quartal/test_display.rs",
+      "crates/mt/tests/quartal/test_duality.rs",
+      "crates/mt/tests/quartal/test_functional.rs",
+      "crates/mt/tests/quartal/test_modes.rs",
+      "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "crates/mt/tests/quartal/test_root_constructors.rs",
+      "crates/mt/tests/quartal/test_types.rs",
+      "crates/mt/tests/quartal/test_verification.rs",
+      "crates/mt/tests/quartal/test_voicing.rs",
+      "crates/mt/tests/quintal/mod.rs",
+      "crates/mt/tests/quintal/test_base_space.rs",
+      "crates/mt/tests/quintal/test_centrality.rs",
+      "crates/mt/tests/quintal/test_constructors.rs",
+      "crates/mt/tests/quintal/test_display.rs",
+      "crates/mt/tests/quintal/test_distance.rs",
+      "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "crates/mt/tests/quintal/test_duality.rs",
+      "crates/mt/tests/quintal/test_fiber.rs",
+      "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "crates/mt/tests/quintal/test_geodesics.rs",
+      "crates/mt/tests/quintal/test_modes.rs",
+      "crates/mt/tests/quintal/test_orbit.rs",
+      "crates/mt/tests/quintal/test_stack_contract.rs",
+      "crates/mt/tests/quintal/test_types.rs",
+      "crates/mt/tests/quintal/test_verification.rs",
+      "crates/mt/tests/scale/test_additional_scales.rs",
+      "crates/mt/tests/scale/test_exotic_scales.rs",
+      "crates/mt/tests/scale/test_identify.rs",
+      "crates/mt/tests/scale/test_regex.rs",
+      "crates/mt/tests/scale/test_scale.rs",
+      "crates/mt/tests/set_class/mod.rs",
+      "crates/mt/tests/set_class/test_set_class.rs",
+      "crates/mt/tests/tests.rs",
+      "crates/mt/tests/voice_leading/mod.rs",
+      "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "crates/mt/tests/voice_leading/test_voice_leading.rs"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "utc": "2026-12-09T21:58:33.395432+00:00",
+    "exit": 0,
+    "population": 150,
+    "rows": 105,
+    "paths": 23,
+    "occurrences": 110,
+    "matching_lines": [
+      {
+        "path": "README.md",
+        "line": 140,
+        "text": "The OTH root factories `quintal_root` and `quartal_root` take signed scientific",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "README.md",
+        "line": 150,
+        "text": "use music_comp_mt::quartal::{from_stacked_fourths_voiced, quartal_root};",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "README.md",
+        "line": 151,
+        "text": "use music_comp_mt::quintal::{quintal_root, PcChord};",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "README.md",
+        "line": 154,
+        "text": "assert_eq!(quintal_root(&cgda, 4).unwrap().pitches(), [60, 67, 74, 81]);",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "README.md",
+        "line": 155,
+        "text": "assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "README.md",
+        "line": 156,
+        "text": "assert_eq!(quintal_root(&cgda, -1).unwrap().pitches(), [0, 7, 14, 21]);",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "README.md",
+        "line": 160,
+        "text": "assert_eq!(quartal_root(&c_f_bb_eb, 4).unwrap().pitches(), [60, 65, 70, 75]);",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "CLAUDE.md",
+        "line": 65,
+        "text": "`quintal_root` and `quartal_root` take signed scientific octave labels for the",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "crates/mt/examples/oth_ridge_verify.rs",
+        "line": 42,
+        "text": "fn pc_to_voicing(chord: &PcChord, base_octave: i8) -> Option<VoicedChord> {",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/oth_ridge_verify.rs",
+        "line": 45,
+        "text": "        let base = 12 * (i16::from(base_octave) + 1) + i16::from(start_pc);",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 26,
+        "text": "    classify_orbit, distance, geodesics, inversion_cycle, pc_to_note_name, quintal_root, BaseSpace,",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 78,
+        "text": "            let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 120,
+        "text": "            let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 140,
+        "text": "                let root = quintal_root(pc, 3).ok()?;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 180,
+        "text": "        for base_octave in low_octave..=high_octave {",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 181,
+        "text": "            let root = match quintal_root(pc_chord, 3) {",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 195,
+        "text": "            let shift = 12i16 * (base_octave - 3);",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/src/chord/mod.rs",
+        "line": 58,
+        "text": "    pub fn set_octave(&mut self, octave: u8) {",
+        "classification": "protected-core"
+      },
+      {
+        "path": "crates/mt/examples/harmonize_melody.rs",
+        "line": 22,
+        "text": "use music_comp_mt::quartal::{quartal_inversion_cycle, quartal_root};",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/harmonize_melody.rs",
+        "line": 25,
+        "text": "    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, VoicedChord,",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/harmonize_melody.rs",
+        "line": 44,
+        "text": "    let q_root = quintal_root(&pc_chord, 3).expect(\"legal chord\");",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/harmonize_melody.rs",
+        "line": 55,
+        "text": "    let qv_root = quartal_root(&pc_chord, 3).expect(\"legal chord\");",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 24,
+        "text": "    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, t1, BaseSpace, Orbit, PcChord,",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 82,
+        "text": "    // (i.e., quintal_root(pc, octave).pitches[0] % 12 == root_pc)",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 85,
+        "text": "        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 95,
+        "text": "        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 131,
+        "text": "        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 168,
+        "text": "        for base_octave in low_octave..=high_octave {",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 169,
+        "text": "            let reference = match quintal_root(pc_chord, 3) {",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 173,
+        "text": "            let target_bottom = 12 * (base_octave + 1) + i16::from(reference.pitches()[0] % 12);",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/src/harmonize/candidates.rs",
+        "line": 1,
+        "text": "use crate::quartal::{quartal_inversion_cycle, quartal_root};",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/candidates.rs",
+        "line": 2,
+        "text": "use crate::quintal::{inversion_cycle, quintal_root, BaseSpace, VoicedChord};",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/candidates.rs",
+        "line": 37,
+        "text": "            let q_root = quintal_root(pc_chord, BASE_OCTAVE).map_err(|_| {",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/candidates.rs",
+        "line": 57,
+        "text": "            let qv_root = quartal_root(pc_chord, BASE_OCTAVE).map_err(|_| {",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/mod.rs",
+        "line": 51,
+        "text": "//!    [`HarmonizeOptions::melody_octave`] for pitch-class input).",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/mod.rs",
+        "line": 72,
+        "text": "//! - [`crate::quintal::quintal_root`] / [`crate::quartal::quartal_root`] \u2014",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/mod.rs",
+        "line": 88,
+        "text": "/// [`HarmonizeOptions::melody_octave`]. Use [`MelodyInput::Pitches`] when",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/mod.rs",
+        "line": 97,
+        "text": "    /// [`HarmonizeOptions::melody_octave`].",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/mod.rs",
+        "line": 145,
+        "text": "    pub melody_octave: i8,",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/mod.rs",
+        "line": 157,
+        "text": "            melody_octave: 5,",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 165,
+        "text": "        // Need chords from each orbit. Use quintal_root at scientific octave 3.",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 166,
+        "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 172,
+        "text": "                    let vc = quintal_root(pc, 3).unwrap();",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 190,
+        "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 196,
+        "text": "                    return quintal_root(pc, 3).unwrap().pitches();",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 213,
+        "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 219,
+        "text": "                degree_6_chords.push(quintal_root(pc, 3).unwrap().pitches());",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 232,
+        "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 238,
+        "text": "                    return quintal_root(pc, 3).unwrap().pitches();",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 255,
+        "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 261,
+        "text": "                    return quintal_root(pc, 3).unwrap().pitches();",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 284,
+        "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/harmonize/functional.rs",
+        "line": 290,
+        "text": "                    return quintal_root(pc, 3).unwrap().pitches();",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/quartal/mod.rs",
+        "line": 27,
+        "text": "    quartal_root,",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "crates/mt/src/harmonize/canonicalize.rs",
+        "line": 18,
+        "text": "                    let midi = 12i16 * (options.melody_octave as i16 + 1)",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 140,
+        "text": "/// final PC in the reversed, complementary modular steps. `base_octave` is a",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 141,
+        "text": "/// signed scientific octave: the bottom voice is `12 * (base_octave + 1)` plus",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 155,
+        "text": "/// use music_comp_mt::quartal::{quartal_root, PcChord};",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 158,
+        "text": "/// let voiced = quartal_root(&chord, 4).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 160,
+        "text": "/// assert_eq!(quartal_root(&chord, -1).unwrap().pitches(), [9, 14, 19, 24]);",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 162,
+        "text": "pub fn quartal_root(",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 164,
+        "text": "    base_octave: i8,",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 173,
+        "text": "    let root_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(quartal_bottom_pc);",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/scale/mod.rs",
+        "line": 67,
+        "text": "    pub fn set_octave(&mut self, octave: u8) {",
+        "classification": "protected-core"
+      },
+      {
+        "path": "crates/mt/src/note/mod.rs",
+        "line": 30,
+        "text": "    pub fn new(pitch: Pitch, octave: u8) -> Self {",
+        "classification": "protected-core"
+      },
+      {
+        "path": "crates/mt/src/quartal/voicing.rs",
+        "line": 83,
+        "text": "/// [`quintal_root`](crate::quintal::quintal_root) and",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "crates/mt/src/quartal/voicing.rs",
+        "line": 84,
+        "text": "/// [`quartal_root`](crate::quartal::quartal_root)) are disjoint, but these",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "crates/mt/src/quintal/mod.rs",
+        "line": 25,
+        "text": "pub use constructors::quintal_root;",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "crates/mt/src/quintal/constructors.rs",
+        "line": 9,
+        "text": "/// `12 * (base_octave + 1) + bottom_pc`, where `bottom_pc` is the first pitch",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quintal/constructors.rs",
+        "line": 25,
+        "text": "/// use music_comp_mt::quintal::{quintal_root, PcChord};",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quintal/constructors.rs",
+        "line": 28,
+        "text": "/// let voiced = quintal_root(&chord, 4).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quintal/constructors.rs",
+        "line": 30,
+        "text": "/// assert_eq!(quintal_root(&chord, -1).unwrap().pitches(), [0, 7, 14, 21]);",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quintal/constructors.rs",
+        "line": 32,
+        "text": "pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, QuintalError> {",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/src/quintal/constructors.rs",
+        "line": 37,
+        "text": "    let bottom_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(ordered[0]);",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 3,
+        "text": "use theory::quartal::{quartal_root, BaseSpace, PcChord, QuartalIntervalStructure};",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 8,
+        "text": "    let voiced = quartal_root(&chord, 3).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 15,
+        "text": "    assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 16,
+        "text": "    assert_eq!(quartal_root(&cgda, -1).unwrap().pitches(), [9, 14, 19, 24]);",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 20,
+        "text": "        quartal_root(&c_fifthless, 4).unwrap().pitches(),",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 24,
+        "text": "        quartal_root(&c_fifthless, -1).unwrap().pitches(),",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 33,
+        "text": "        let voiced = quartal_root(pc_chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 54,
+        "text": "        let voiced = quartal_root(pc_chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 78,
+        "text": "        let voiced = quartal_root(pc_chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 92,
+        "text": "    let v3 = quartal_root(&chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 93,
+        "text": "    let v5 = quartal_root(&chord, 4).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+        "line": 102,
+        "text": "    let voiced = quartal_root(&chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+        "line": 70,
+        "text": "    let q5_root = quintal::quintal_root(&set, 3).unwrap();",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+        "line": 71,
+        "text": "    let q4_root = quartal::quartal_root(&set, 3).unwrap();",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 3,
+        "text": "use theory::quintal::{quintal_root, BaseSpace, PcChord};",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 8,
+        "text": "    let voiced = quintal_root(&chord, 3).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 15,
+        "text": "    assert_eq!(quintal_root(&chord, 4).unwrap().pitches(), [60, 67, 74, 81]);",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 16,
+        "text": "    assert_eq!(quintal_root(&chord, -1).unwrap().pitches(), [0, 7, 14, 21]);",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 23,
+        "text": "        let voiced = quintal_root(pc_chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 37,
+        "text": "    let v3 = quintal_root(&chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 38,
+        "text": "    let v5 = quintal_root(&chord, 4).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 48,
+        "text": "        let voiced = quintal_root(pc_chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_constructors.rs",
+        "line": 63,
+        "text": "    let voiced = quintal_root(&chord, 2).unwrap();",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+        "line": 172,
+        "text": "    assert_eq!(opts.melody_octave, 5);",
+        "classification": "seed/melody-domain"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+        "line": 2,
+        "text": "    from_stacked_fourths, from_stacked_fourths_voiced, quartal_root, t_quartal, QuartalError,",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+        "line": 6,
+        "text": "    enumerate_all, inversion_cycle, quintal_root, t1, t_minus1, BaseSpace, PcChord, PcStack,",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+        "line": 63,
+        "text": "    match theory::quintal::quintal_root(chord, octave) {",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+        "line": 79,
+        "text": "    match quartal_root(chord, octave) {",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+        "line": 134,
+        "text": "            theory::quintal::quintal_root(&illegal, octave),",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+        "line": 138,
+        "text": "            quartal_root(&illegal, octave),",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+        "line": 467,
+        "text": "        quintal_root(&chord, 21),",
+        "classification": "boundary/regression-test"
+      }
+    ]
+  },
+  {
+    "argv": [
+      "rg",
+      "--no-ignore",
+      "--hidden",
+      "--line-number",
+      "-e",
+      "(?:12\\s*\\*\\s*\\(?[^\\n;]{0,80}octave|octave[^\\n;]{0,80}(?:\\*\\s*12|/\\s*12)|12(?:i16|i32)?\\s*\\*\\s*i(?:16|32)::from\\(base_octave)",
+      "--",
+      "CLAUDE.md",
+      "README.md",
+      "assets/ai/CLAUDE-CODE-COVERAGE.md",
+      "crates/mt-cli/src/cli.rs",
+      "crates/mt-cli/src/main.rs",
+      "crates/mt-cli/tests/cli_tests.rs",
+      "crates/mt/examples/distance_matrix.rs",
+      "crates/mt/examples/farthest.rs",
+      "crates/mt/examples/geodesic.rs",
+      "crates/mt/examples/harmonize_melody.rs",
+      "crates/mt/examples/orbit_progression.rs",
+      "crates/mt/examples/oth_ridge_verify.rs",
+      "crates/mt/src/analysis/mod.rs",
+      "crates/mt/src/analysis/roman.rs",
+      "crates/mt/src/analysis/secondary.rs",
+      "crates/mt/src/chord/errors.rs",
+      "crates/mt/src/chord/mod.rs",
+      "crates/mt/src/chord/number.rs",
+      "crates/mt/src/chord/quality.rs",
+      "crates/mt/src/counterpoint/mod.rs",
+      "crates/mt/src/figured_bass/mod.rs",
+      "crates/mt/src/harmonize/candidates.rs",
+      "crates/mt/src/harmonize/canonicalize.rs",
+      "crates/mt/src/harmonize/functional.rs",
+      "crates/mt/src/harmonize/mod.rs",
+      "crates/mt/src/harmonize/viterbi.rs",
+      "crates/mt/src/harmony/common_tones.rs",
+      "crates/mt/src/harmony/compatibility.rs",
+      "crates/mt/src/harmony/diatonic.rs",
+      "crates/mt/src/harmony/mod.rs",
+      "crates/mt/src/harmony/pivot.rs",
+      "crates/mt/src/interval/errors.rs",
+      "crates/mt/src/interval/mod.rs",
+      "crates/mt/src/lib.rs",
+      "crates/mt/src/neo_riemannian/mod.rs",
+      "crates/mt/src/note/errors.rs",
+      "crates/mt/src/note/key_signature.rs",
+      "crates/mt/src/note/mod.rs",
+      "crates/mt/src/note/pitch.rs",
+      "crates/mt/src/note/pitch_symbol.rs",
+      "crates/mt/src/quartal/centrality.rs",
+      "crates/mt/src/quartal/constructors.rs",
+      "crates/mt/src/quartal/conversion.rs",
+      "crates/mt/src/quartal/display.rs",
+      "crates/mt/src/quartal/duality.rs",
+      "crates/mt/src/quartal/error.rs",
+      "crates/mt/src/quartal/functional.rs",
+      "crates/mt/src/quartal/interval.rs",
+      "crates/mt/src/quartal/mod.rs",
+      "crates/mt/src/quartal/modes.rs",
+      "crates/mt/src/quartal/orbit.rs",
+      "crates/mt/src/quartal/types.rs",
+      "crates/mt/src/quartal/verification.rs",
+      "crates/mt/src/quartal/voicing.rs",
+      "crates/mt/src/quintal/base_space.rs",
+      "crates/mt/src/quintal/centrality.rs",
+      "crates/mt/src/quintal/constructors.rs",
+      "crates/mt/src/quintal/display.rs",
+      "crates/mt/src/quintal/distance.rs",
+      "crates/mt/src/quintal/duality.rs",
+      "crates/mt/src/quintal/error.rs",
+      "crates/mt/src/quintal/fiber.rs",
+      "crates/mt/src/quintal/functional.rs",
+      "crates/mt/src/quintal/geodesics.rs",
+      "crates/mt/src/quintal/group.rs",
+      "crates/mt/src/quintal/mod.rs",
+      "crates/mt/src/quintal/modes.rs",
+      "crates/mt/src/quintal/orbit.rs",
+      "crates/mt/src/quintal/stack.rs",
+      "crates/mt/src/quintal/types.rs",
+      "crates/mt/src/quintal/verification.rs",
+      "crates/mt/src/scale/errors.rs",
+      "crates/mt/src/scale/mod.rs",
+      "crates/mt/src/scale/mode.rs",
+      "crates/mt/src/scale/scale_type.rs",
+      "crates/mt/src/set_class/forte.rs",
+      "crates/mt/src/set_class/mod.rs",
+      "crates/mt/src/voice_leading/min_l1.rs",
+      "crates/mt/src/voice_leading/mod.rs",
+      "crates/mt/tests/analysis/mod.rs",
+      "crates/mt/tests/analysis/test_roman.rs",
+      "crates/mt/tests/analysis/test_secondary.rs",
+      "crates/mt/tests/chord/test_chord.rs",
+      "crates/mt/tests/chord/test_enharmonics.rs",
+      "crates/mt/tests/chord/test_identify.rs",
+      "crates/mt/tests/chord/test_number.rs",
+      "crates/mt/tests/chord/test_quality.rs",
+      "crates/mt/tests/chord/test_regex.rs",
+      "crates/mt/tests/counterpoint/mod.rs",
+      "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "crates/mt/tests/coverage.rs",
+      "crates/mt/tests/figured_bass/mod.rs",
+      "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "crates/mt/tests/harmonize/mod.rs",
+      "crates/mt/tests/harmonize/test_harmonize.rs",
+      "crates/mt/tests/harmony/mod.rs",
+      "crates/mt/tests/harmony/test_common_tones.rs",
+      "crates/mt/tests/harmony/test_compatibility.rs",
+      "crates/mt/tests/harmony/test_diatonic.rs",
+      "crates/mt/tests/harmony/test_pivot.rs",
+      "crates/mt/tests/interval/test_between.rs",
+      "crates/mt/tests/interval/test_compound.rs",
+      "crates/mt/tests/interval/test_interval.rs",
+      "crates/mt/tests/neo_riemannian/mod.rs",
+      "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "crates/mt/tests/note/test_enharmonic.rs",
+      "crates/mt/tests/note/test_key_signature.rs",
+      "crates/mt/tests/note/test_note.rs",
+      "crates/mt/tests/note/test_notes_trait.rs",
+      "crates/mt/tests/note/test_pitch.rs",
+      "crates/mt/tests/note/test_pitch_symbol.rs",
+      "crates/mt/tests/quartal/mod.rs",
+      "crates/mt/tests/quartal/test_centrality.rs",
+      "crates/mt/tests/quartal/test_constructors.rs",
+      "crates/mt/tests/quartal/test_display.rs",
+      "crates/mt/tests/quartal/test_duality.rs",
+      "crates/mt/tests/quartal/test_functional.rs",
+      "crates/mt/tests/quartal/test_modes.rs",
+      "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "crates/mt/tests/quartal/test_root_constructors.rs",
+      "crates/mt/tests/quartal/test_types.rs",
+      "crates/mt/tests/quartal/test_verification.rs",
+      "crates/mt/tests/quartal/test_voicing.rs",
+      "crates/mt/tests/quintal/mod.rs",
+      "crates/mt/tests/quintal/test_base_space.rs",
+      "crates/mt/tests/quintal/test_centrality.rs",
+      "crates/mt/tests/quintal/test_constructors.rs",
+      "crates/mt/tests/quintal/test_display.rs",
+      "crates/mt/tests/quintal/test_distance.rs",
+      "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "crates/mt/tests/quintal/test_duality.rs",
+      "crates/mt/tests/quintal/test_fiber.rs",
+      "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "crates/mt/tests/quintal/test_geodesics.rs",
+      "crates/mt/tests/quintal/test_modes.rs",
+      "crates/mt/tests/quintal/test_orbit.rs",
+      "crates/mt/tests/quintal/test_stack_contract.rs",
+      "crates/mt/tests/quintal/test_types.rs",
+      "crates/mt/tests/quintal/test_verification.rs",
+      "crates/mt/tests/scale/test_additional_scales.rs",
+      "crates/mt/tests/scale/test_exotic_scales.rs",
+      "crates/mt/tests/scale/test_identify.rs",
+      "crates/mt/tests/scale/test_regex.rs",
+      "crates/mt/tests/scale/test_scale.rs",
+      "crates/mt/tests/set_class/mod.rs",
+      "crates/mt/tests/set_class/test_set_class.rs",
+      "crates/mt/tests/tests.rs",
+      "crates/mt/tests/voice_leading/mod.rs",
+      "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "crates/mt/tests/voice_leading/test_voice_leading.rs"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "utc": "2026-12-09T21:58:33.413233+00:00",
+    "exit": 0,
+    "population": 150,
+    "rows": 17,
+    "paths": 10,
+    "occurrences": 17,
+    "matching_lines": [
+      {
+        "path": "README.md",
+        "line": 141,
+        "text": "octaves for the selected bottom pitch class: MIDI is `12 * (octave + 1) + pc`.",
+        "classification": "immediate-docs"
+      },
+      {
+        "path": "crates/mt/src/quartal/constructors.rs",
+        "line": 141,
+        "text": "/// signed scientific octave: the bottom voice is `12 * (base_octave + 1)` plus",
+        "classification": "factory/error-contract"
+      },
+      {
+        "path": "crates/mt/examples/harmonize_melody.rs",
+        "line": 30,
+        "text": "    let octave = (midi / 12) as i8 - 1;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 31,
+        "text": "    let octave = (midi / 12) as i8 - 1;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 162,
+        "text": "    let low_octave = (i16::from(prev.pitches()[0]) / 12 - 2).max(-1);",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 163,
+        "text": "    let high_octave = i16::from(prev.pitches()[3]) / 12;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/orbit_progression.rs",
+        "line": 173,
+        "text": "            let target_bottom = 12 * (base_octave + 1) + i16::from(reference.pitches()[0] % 12);",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 33,
+        "text": "    let octave = (midi / 12) as i8 - 1;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 175,
+        "text": "        let low_octave = (i16::from(prev.pitches()[0]) / 12 - 2).max(-1);",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/geodesic.rs",
+        "line": 176,
+        "text": "        let high_octave = i16::from(prev.pitches()[3]) / 12;",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/oth_ridge_verify.rs",
+        "line": 45,
+        "text": "        let base = 12 * (i16::from(base_octave) + 1) + i16::from(start_pc);",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/examples/oth_ridge_verify.rs",
+        "line": 523,
+        "text": "                            let base = 12 * (i16::from(octave) + 1) + i16::from(start_pc);",
+        "classification": "example-coordinate"
+      },
+      {
+        "path": "crates/mt/src/note/mod.rs",
+        "line": 38,
+        "text": "        (12 * (i32::from(self.octave) + 1)",
+        "classification": "protected-core"
+      },
+      {
+        "path": "crates/mt/src/note/mod.rs",
+        "line": 115,
+        "text": "        (i32::from(octave) + 1) * 12 + natural_semitone(pitch.letter) + i32::from(pitch.accidental);",
+        "classification": "protected-core"
+      },
+      {
+        "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+        "line": 43,
+        "text": "    pitches[0] = 12 * (i32::from(octave) + 1) + i32::from(walk[0]);",
+        "classification": "boundary/regression-test"
+      },
+      {
+        "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+        "line": 9,
+        "text": "    let octave = midi / 12;",
+        "classification": "protected-core"
+      },
+      {
+        "path": "crates/mt/src/quintal/constructors.rs",
+        "line": 9,
+        "text": "/// `12 * (base_octave + 1) + bottom_pc`, where `bottom_pc` is the first pitch",
+        "classification": "factory/error-contract"
+      }
+    ]
+  }
+]

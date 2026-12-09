@@ -1,0 +1,72 @@
+# Slice15 independent verification — candidate1
+
+**Verdict: changes requested; Slice15/A14 remains open.** No executable defect was found in this bounded scientific-octave implementation. All 18 prescribed native commands and the complete README/process/SMF proof independently pass. The original recipe6 helper regression proof is incomplete, and S08's complete-delivery/silent-drop claim does not disclose that omission. This is an existing S04/S08 obligation, not a seventeenth finding, new API choice or expanded example audit. Zero formal Slice15 refinements have been issued at this review.
+
+Reviewer: `/root/cdc`, selected OpenAI GPT6.1 Sol High, independent of `/root/cc15` OpenAI GPT6 Luna High. Review date 2026-12-09. Initial prompt issued at planning168cc6f, SHA `61d067980877330794248fb48f81b7f52ac1a15401ab860b9947abebdc160ffc`; returned evidence/pin published4aabe2dd6065cb0ea8d6f2e0e138ba746e152c9b. Root transferred frozen read-only Source and exclusive `/tmp/mt-rs-cdc-review-target`; no Source, lock, formatter, index/ref/remote or other target mutation by CDC. Root/CC performed no concurrent native work.
+
+Exact candidate: HEAD `cf6d5dd554926b692d4f4f22f234d4321f616f54`, release/0.7.x plus 15 changed paths in the 16-path allowance; 165-input tree `b7d1f4006856fe982e03be089376d466e07c9e03b990a6372a9179061887390f`, overlay `c1ec65f6d80617444103f1cfa4325fafd378d87b30fe6c20958ba0609c6b1766`, ignored Cargo.lock SHA `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`, empty index. All 165 keyed hashes/byte lengths match Root before and after native work; final handback check is preserved in the review home. This is an uncommitted candidate, not a release or new accepted source commit.
+
+## Review scope and semantic conclusions
+
+Read the actual complete initial prompt, plan, nine-row ledger, approved scientific design, Root transfer, current CC close and complete 84-line execution log; inspected the full 15-path diff, complete changed factories/errors/independent domain tests and affected example helpers/call routes/export, immediate docs and necessary surrounding physical/stack/fiber/candidate contracts. Retained previously inspected unchanged core/parser/graph/selection bodies only after current byte/diff applicability checks; no new whole-codebase audit or unrelated ridge-theory certification. Actual truncated combined output was recovered in bounded reads. Current code-review method, validation and independent-verification guidance were reloaded; applicable CF/Rust/base/topic and closing/retrospective guidance from the preceding actual reviews and preparation remains attributed to those loads, not newly inferred from a summary or CC receipts.
+
+Both factories widen `i8` before +1 and compute scientific `12*(o+1)+selected_pc`. Existing selection precedes range validation, quintal uses the same selected walk and quartal its derived reverse/complement, not the independently canonical quartal selector. The safe i16 domain and exact first-invalid typed errors are sound; no narrowing/modulo/clamp changes physical sound. Attached errors/docs, scientific4/−1 examples, distinct C-root quartal set and raw57 semantics agree with source. Core Note's unsigned written octave remains separate.
+
+`source-assessment.json` independently restores only the allowed signature/formula/seed differences and compares protected executable source; all other 150 inputs are byte-identical to accepted06. Functional production, harmonize defaults/canonicalization and candidate control flow/error/order remain protected. Pure Python independently enumerated all 228 legal sets and both seed directions, plus all 8,256 ascending MIDI endpoint pairs: old block4 equals new scientific3, and old block b maps to o=b−1 with identical candidate bottoms/shift ranges. This is source/integer input-equivalence evidence, not a fresh runtime 128×3 harmony policy campaign. That campaign remains delivery09.
+
+The new integration oracle independently enumerates permutations, uses i32 expected physical arithmetic and tests 5,016 meaningful-domain factory outcomes; the CGDA sweep checks both factories over every i8 value and exact first-invalid error, including illegal-set precedence. Raw-MIDI0..127/57/120/250 controls remain; old traversal/voicing arrays are retained by argument migration. The existing 495-set/13-policy and physical-vs-modular/serde assertions were not weakened. All 150 current Rust/Markdown inputs were queried explicitly with both exact patterns; all 105 lines/23 paths and 17 lines/10 paths were inspected/classified. Core/07-owned hits are protected, not scope expansion. `queries.json` contains full argv/output/populations; `criteria-check.json` confirms all nine original first-five columns exactly match the issue.
+
+## Independently executed evidence
+
+Raw separate stdout/stderr, actual expanded argv/cwd/absolute target, start/end UTC, real exits and hashes are under `artifacts/cdc-review-iteration-1/`. Native execution ran 21:56:44–22:04:01 UTC; public invocation times are in their individual receipts. `native-results.json`, `gate-populations.json`, `public-results.json` and the actual raw streams govern; CC totals were not used as execution proof.
+
+| Fresh check | Actual result |
+| --- | --- |
+| gate01 workspace all-features/locked | Exit0; 89 library +86 coverage +715 integration +35 CLI +11 CLI integration +46 docs =982; zero failed/ignored |
+| gate02 no-default library TEST | Exit0; 81/86/701/46 =914 |
+| gate03 MIDI-only library TEST | Exit0; 86/86/702/46 =920 |
+| gate04 serde-only library TEST | Exit0; 84/86/714/46 =930 |
+| gate05 all-features library TEST | Exit0; 89/86/715/46 =936 |
+| gate06/07 library scientific selector, debug/release | Each exit0, 5 passed/710 filtered; nonzero independent domain/raw/literal proof |
+| gate08 make lint | Exit0; formatting check, default and all-feature all-target Clippy |
+| gate09 make docs | Exit0; workspace/all-features/no-deps with warnings denied |
+| gate10 direct llvm-cov native90% gate | Exit0; lines6294/262 missed/95.84%; regions9877/365/96.30%; functions695/24/96.55%; no exclusions/ignore/threshold change |
+| gate11–18 four example selectors, each debug/release | Orbit2, geodesic2, melody1, ridge1 per profile; with library5 this is11, not15 |
+| Entire current README external consumer | Exit0, 15 doctests =13 runnable +2 compile_fail; full copied README hash matches Source, all14 predecessor fences retained unchanged plus the new scientific fence |
+| Actual privacy controls from the two complete fences | Both cargo checks exit101 with actual E0616 (`Chord.root`, `Scale.intervals`); no unrelated-error substitute |
+| Seven actual example processes | Six exit0; prescribed orbit G9 exits1 with the existing application String/unplayable diagnostic for127 and no requested MIDI file |
+| Actual emitted C4 SMF, external midly0.5.3 consumer | Exit0; 83 bytes, SHA b0df03090025353c1b377e253329ed9075825f98b024e00a190ade2972838d89; NoteOn and NoteOff both[60,67,74,81] |
+
+The real orbit outputs are C4–G4–D5–A5 and repeated C-1–G-1–D0–A0 with zero movement. Both geodesic processes print distance2 and exact requested endpoints; the low process also prints the prescribed intermediate `[0,6,14,21]`, giving all three requested low tuples and movement2. This independently confirms that current runtime result, even though its retained helper test only asserts PCS. Harmonize main succeeds; release ridge exits0 with the known falsified uniqueness hypothesis still printed `[FAIL]` (our raw stdout line99). No claim that every exploratory assertion passed. ASCII minus in note labels and actual Orbit Display `Q(7,7,7) [major]` are preserved.
+
+Reviewer observation correction: the initial metadata-only README regex selected13 `rust` blocks but omitted bare `compile_fail` tags. Before any public invocation it was corrected to include both tags; `public-environment.json` preserves the first observation and correction. Actual external doc execution covered all15, and each negative fence separately produced E0616. No Source or expected outcome was changed to fix that enumerator.
+
+## Blocking original proof/closure gap and smallest correction
+
+**R1 — S04/recipe6 retained helper assertions are incomplete.** At orbit_progression.rs419–444, no explicit target48 result or high previous `[106,113,120,127]` projection `[0,5,7,10]` plus identity/cost0 is asserted; the low identity test asserts only the tuple, not its zero movement. At geodesic.rs486–509 the endpoint test covers48/0 with inversions=false, without the prescribed C4/both-flag/G9 helper controls. Its renderer test asks production for a path and asserts only set membership, discarding total movement, rather than retaining the specified fixed three-node exact-tuple/total2 regression. At oth_ridge_verify.rs593–599, scientific3/−1/extremes are covered but scientific4 is not. The complete current selectors were executed successfully; their source simply lacks those requested observations. These are regression-proof omissions, not evidence any current implementation returns a wrong value.
+
+Minimum repair is confined to the existing cfg(test) modules in those three example files: retain all old assertions; add orbit48, explicit high projection/unchanged tuple and true min-L1 zero for low/high; exact geodesic C4 requested bottom60 under both flags (preserve each branch's legitimate selected voicing; do not force the false-flag entire tuple onto the true branch), low0 and high127 failure controls as originally specified; fixed path `[0,2,7,9]→[0,2,6,9]→[0,2,6,8]`, start `[0,7,14,21]`, end `[0,6,14,20]`, inversions=false, all three exact tuples and total2; ridge4→`[60,67,74,81]`. The fresh low public process already demonstrates that exact rendered result, so the correction preserves a discriminating regression rather than alleging a new numeric fault. No production/API/doc/algorithm/fixture/dependency change is needed or authorized by this review. A surprising mismatch must be reported, not solved by weakening the literals.
+
+**R2 — S08 complete-delivery account must reconcile R1.** Current closing S04/proposed-done and final “has not silently dropped ... evidence scope” overstate completeness; an11-case green count does not establish every case in recipe6. Preserve this original return and review. Append the actual corrective reading/self-review, case-to-assertion map, new results/populations and truthful current nine-row/final three-part bubble-up, without inventing pre-edit reading history or changing the original first-five fields. Existing disclosed doer display/lint/workspace/README/log-placement/wrong-cwd/status failures remain preserved. Its broad reading receipt and detailed source-cited contract are attestation; no additional concrete missing mandatory load was established in this review, and no arbitrary recall or model-capacity gate is imposed.
+
+## Nine-row gate and future evidence applicability
+
+| ID | Independent C1 disposition |
+| --- | --- |
+| S01 | Signed scientific APIs, chosen bottom/duality and exact typed errors independently supported; no source defect found. Remains open with the failed slice. |
+| S02 | Complete 5,016-domain/256-i8/raw proof source-reviewed and reproduced in both profiles; remains open pending complete slice gate. |
+| S03 | Raw/PC/stack/fiber/seed/default policies supported by exact guards, independent arithmetic and current native controls;09/07 protected. |
+| S04 | **Not complete: R1.** Runtime/process/SMF proofs pass; prescribed retained helper regression literals remain missing. |
+| S05 | Current factory/docs/README/CLAUDE scientific teaching is correct; all15 whole fences and actual privacy errors reproduced. Release-note/manual duties remain later owners. |
+| S06 | All18 required current native executions independently pass, exact populations/coverage above; this does not close S04. |
+| S07 | All165 current inputs/lock/index/HEAD and15-path scope verified; original nine first-five fields and prompt unchanged. |
+| S08 | **Not complete: R2.** Current close/history/artifact placement reviewed; complete-delivery claim needs the actual missing assertions/evidence disposition. |
+| S09 | This independent failed gate and mandatory retrospective are complete; acceptance/accepted dated arc bubble-up and A14 closure are pending. No higher acceptance. |
+
+Prospective correction recommendation under WV05: if the actual delta is only additions/refinements in those three existing cfg(test) modules and current records, prove every production/doc/other test byte/lock/public input unchanged against this C1. Then retain the independently reproduced C1 factory/domain/feature/workspace/docs/coverage/README/main-process/SMF facts at this original identity/date with explicit dependencies, rather than label the old95.84% as new. Freshly run all three changed example selectors in debug/release and native make lint (all-target new-test compilation), inspect all new literal assertions and refreshed whole-source/query/closing evidence. No production drift, new finding or binding fresh gate may be silently waived: Root must settle the exact correction assignment/retention before issue, and any affected or uncertain input needs fresh proof. This is a prospective recommendation, not a granted source allowance or automatic acceptance of a future candidate.
+
+## Three-part review bubble-up
+
+1. Bounded result: the scientific factory/caller implementation and current public/native evidence are independently supported, but the complete capability is **not accepted** because original retained helper proof and its close account are incomplete. Root retains exact Source and integration; no accepted A14 bubble-up is asserted.
+2. What review revealed: one narrow test/record correction is sufficient on present evidence; no new arc, musical policy, API or seventeenth finding is needed. Keep all C1 doer/reviewer failures and successes. Proposed retention avoids re-executing unaffected long coverage merely to add cfg(test) assertions, conditional on Root's proper issued correction.
+3. Silent-drop and remaining owners: all9 criteria accounted once and unchanged. A14 remains open;07 waits its accepted source. A04 assignment,09 harmony,12 example/SMF policy,13 packages/gates,14 comprehensive manual, release-note/README/publication and final Operator gates remain open. Existing accepted05/06 and historical block semantics are not rewritten.
