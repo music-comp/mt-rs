@@ -1,0 +1,47 @@
+{
+  "observed_utc": "2026-12-09T16:43:15.119909+00:00",
+  "source": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "makefile": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Makefile",
+  "lines": 445,
+  "bytes": 18298,
+  "sha256": "8c84458ab64eff6cca2b214c8a20f90356b75f7da1245fe7ab86483580270b27",
+  "read_before_new_native_command": true,
+  "ranges": [
+    {
+      "start_line": 1,
+      "end_line": 60,
+      "text": "# Makefile for Music Theory in Rust\n\n# ANSI color codes\nBLUE := \\033[1;34m\nGREEN := \\033[1;32m\nYELLOW := \\033[1;33m\nRED := \\033[1;31m\nCYAN := \\033[1;36m\nRESET := \\033[0m\n\n# Variables\nPROJECT_NAME := \"Music Theory in Rust\"\nCODE_NAME := \"mt-rs\"\nBIN_DIR := ./bin\nMODE := debug\nTARGET := ./target/$(MODE)\nGIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo \"unknown\")\nGIT_BRANCH := $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null || echo \"unknown\")\nBUILD_TIME := $(shell date -u '+%Y-%m-%dT%H:%M:%SZ')\nRUST_VERSION := $(shell rustc --version 2>/dev/null || echo \"unknown\")\n\n# List of binaries to build and install\nBINARIES := mt\n\n# Git remotes to push to\nGIT_REMOTES := macpro github codeberg\nREMOTE_macpro := ssh://macpro.local:23231/music-comp/$(CODE_NAME).git\nREMOTE_github := git@github.com:music-comp/$(CODE_NAME).git\nREMOTE_codeberg := ssh://git@codeberg.org/music-comp/$(CODE_NAME).git\n\n\n# Default target\n.DEFAULT_GOAL := help\n\n# Help target\n.PHONY: help\nhelp:\n\t@echo \"\"\n\t@echo \"$(CYAN)\u2554\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2557$(RESET)\"\n\t@echo \"$(CYAN)\u2551$(RESET) $(BLUE)$(PROJECT_NAME) Build System$(RESET)                        $(CYAN)\u2551$(RESET)\"\n\t@echo \"$(CYAN)\u255a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u255d$(RESET)\"\n\t@echo \"\"\n\t@echo \"$(GREEN)Building:$(RESET)\"\n\t@echo \"  $(YELLOW)make build$(RESET)            - Build all binaries ($(BINARIES))\"\n\t@echo \"  $(YELLOW)make build-release$(RESET)    - Build optimized release binaries\"\n\t@echo \"  $(YELLOW)make build MODE=release$(RESET) - Build with custom mode\"\n\t@echo \"\"\n\t@echo \"$(GREEN)Testing & Quality:$(RESET)\"\n\t@echo \"  $(YELLOW)make test$(RESET)             - Run all tests\"\n\t@echo \"  $(YELLOW)make lint$(RESET)             - Run fmt + clippy (default + all features)\"\n\t@echo \"  $(YELLOW)make format$(RESET)           - Format all code with rustfmt\"\n\t@echo \"  $(YELLOW)make coverage$(RESET)         - Generate test coverage report\"\n\t@echo \"  $(YELLOW)make coverage-html$(RESET)    - Generate HTML coverage report\"\n\t@echo \"  $(YELLOW)make coverage-check$(RESET)   - Verify coverage meets 90% threshold\"\n\t@echo \"  $(YELLOW)make docs$(RESET)             - Build rustdoc (warnings as errors)\"\n\t@echo \"  $(YELLOW)make check$(RESET)            - Build + lint + test\"\n\t@echo \"  $(YELLOW)make check-all$(RESET)        - Build + lint + coverage + docs\"\n\t@echo \"\"\n\t@echo \"$(GREEN)Dependencies:$(RESET)\"\n\t@echo \"  $(YELLOW)make check-deps$(RESET)       - Check for outdated dependencies\"\n"
+    },
+    {
+      "start_line": 196,
+      "end_line": 202,
+      "text": "test:\n\t@echo \"$(BLUE)Running tests...$(RESET)\"\n\t@echo \"$(CYAN)\u2022 Running all workspace tests...$(RESET)\"\n\t@cargo test --all-features --workspace\n\t@echo \"$(GREEN)\u2713 All tests passed$(RESET)\"\n\n.PHONY: lint\n"
+    },
+    {
+      "start_line": 203,
+      "end_line": 215,
+      "text": "lint:\n\t@echo \"$(BLUE)Running linter checks...$(RESET)\"\n\t@echo \"$(CYAN)\u2022 Checking code formatting...$(RESET)\"\n\t@cargo fmt --all -- --check\n\t@echo \"$(GREEN)\u2713 Format check passed$(RESET)\"\n\t@echo \"$(CYAN)\u2022 Running clippy (default features)...$(RESET)\"\n\t@cargo clippy --workspace --all-targets -- -D warnings\n\t@echo \"$(GREEN)\u2713 Clippy (default) passed$(RESET)\"\n\t@echo \"$(CYAN)\u2022 Running clippy (all features)...$(RESET)\"\n\t@cargo clippy --workspace --all-targets --all-features -- -D warnings\n\t@echo \"$(GREEN)\u2713 Clippy (all features) passed$(RESET)\"\n\n.PHONY: format\n"
+    },
+    {
+      "start_line": 239,
+      "end_line": 251,
+      "text": "coverage-check:\n\t@echo \"$(BLUE)Checking coverage threshold (90%)...$(RESET)\"\n\t@COVERAGE=$$(cargo llvm-cov --workspace --all-features --summary-only 2>&1 | grep 'TOTAL' | awk '{print $$4}' | tr -d '%'); \\\n\techo \"$(CYAN)\u2022 Coverage: $${COVERAGE}%$(RESET)\"; \\\n\tif [ $$(echo \"$${COVERAGE} < 90\" | bc -l) -eq 1 ]; then \\\n\t\techo \"$(RED)\u2717 Coverage $${COVERAGE}% is below 90% threshold$(RESET)\"; \\\n\t\texit 1; \\\n\telse \\\n\t\techo \"$(GREEN)\u2713 Coverage $${COVERAGE}% meets threshold$(RESET)\"; \\\n\tfi\n\n# Common checks\n.PHONY: common-checks\n"
+    },
+    {
+      "start_line": 303,
+      "end_line": 303,
+      "text": "docs: DOCS_PATH = target/doc/music_comp_mt\n"
+    },
+    {
+      "start_line": 304,
+      "end_line": 313,
+      "text": "docs:\n\t@RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --all-features\n\t@echo\n\t@echo \"Docs are available here:\"\n\t@echo \" * $(DOCS_PATH)\"\n\t@echo \" * file://$(shell pwd)/$(DOCS_PATH)/index.html\"\n\t@echo\n\n# Utility targets\n.PHONY: tracked-files\n"
+    }
+  ],
+  "scope_summary": {
+    "lint": "cargo fmt --all -- --check; cargo clippy --workspace --all-targets -- -D warnings; cargo clippy --workspace --all-targets --all-features -- -D warnings",
+    "docs": "RUSTDOCFLAGS=-D warnings cargo doc --workspace --no-deps --all-features",
+    "coverage_check_make_target": "cargo llvm-cov --workspace --all-features --summary-only piped through grep/awk/tr/bc; the final assigned coverage gate is the direct cargo llvm-cov ... --fail-under-lines 90 command",
+    "target": "Only CARGO_TARGET_DIR=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target"
+  }
+}

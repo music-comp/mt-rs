@@ -1,0 +1,93 @@
+{
+  "source": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "binary_path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+  "binary_sha256": "7a782e76b2e440c3066c136992cde340d25076b361d006b7ea2232b55fccceed",
+  "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+  "root_input": "C followed by exactly128 lowercase flats",
+  "cases": [
+    {
+      "name": "scale_normal",
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+        "scale",
+        "C",
+        "Ionian"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "started_utc": "2026-12-09T16:59:01.066659+00:00",
+      "ended_utc": "2026-12-09T16:59:01.272684+00:00",
+      "exit_code": 0,
+      "stdout_bytes": 63,
+      "stderr_bytes": 0,
+      "stdout_sha256": "5761f664f516a644f808477ef83c575398a6fe3c111f9ad11567e5da252ed094",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "binary_path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "binary_sha256": "7a782e76b2e440c3066c136992cde340d25076b361d006b7ea2232b55fccceed",
+      "flat_count": 0
+    },
+    {
+      "name": "chord_normal",
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+        "chord",
+        "C",
+        "Major"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "started_utc": "2026-12-09T16:59:01.278097+00:00",
+      "ended_utc": "2026-12-09T16:59:01.288510+00:00",
+      "exit_code": 0,
+      "stdout_bytes": 28,
+      "stderr_bytes": 0,
+      "stdout_sha256": "826590bf6ce2570945b13b1c8edbc1ba560895ab26dbe7e5f0b8994ad47c864c",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "binary_path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "binary_sha256": "7a782e76b2e440c3066c136992cde340d25076b361d006b7ea2232b55fccceed",
+      "flat_count": 0
+    },
+    {
+      "name": "scale_128_flat_production_error",
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+        "scale",
+        "Cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Ionian"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "started_utc": "2026-12-09T16:59:01.294411+00:00",
+      "ended_utc": "2026-12-09T16:59:01.305143+00:00",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 75,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "892b3616990ab916841c6ed72089a068a67dcbc600680a46ecd00490f46ce882",
+      "binary_path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "binary_sha256": "7a782e76b2e440c3066c136992cde340d25076b361d006b7ea2232b55fccceed",
+      "flat_count": 128
+    },
+    {
+      "name": "chord_128_flat_production_error",
+      "argv": [
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+        "chord",
+        "Cbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "Major"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "started_utc": "2026-12-09T16:59:01.310583+00:00",
+      "ended_utc": "2026-12-09T16:59:01.319851+00:00",
+      "exit_code": 1,
+      "stdout_bytes": 0,
+      "stderr_bytes": 75,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "50b8068f90f5789f9481cf6d3a0e2ea693b0e5ce46179afa8ab6f7dfe923e813",
+      "binary_path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/mt",
+      "binary_sha256": "7a782e76b2e440c3066c136992cde340d25076b361d006b7ea2232b55fccceed",
+      "flat_count": 128
+    }
+  ]
+}

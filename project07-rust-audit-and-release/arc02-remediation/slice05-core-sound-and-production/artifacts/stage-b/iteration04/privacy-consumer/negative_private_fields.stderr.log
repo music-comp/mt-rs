@@ -1,0 +1,31 @@
+    Checking mt-rs-privacy-consumer v0.1.0 (/private/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-privacy-consumer-reozlalf)
+error[E0616]: field `root` of struct `Chord` is private
+ --> src/main.rs:6:23
+  |
+6 |     let _root = chord.root;
+  |                       ^^^^ private field
+  |
+help: a method `root` also exists, call it with parentheses
+  |
+6 |     let _root = chord.root();
+  |                           ++
+
+error[E0616]: field `intervals` of struct `Scale` is private
+ --> src/main.rs:8:11
+  |
+8 |     scale.intervals[0] = scale.intervals[1];
+  |           ^^^^^^^^^ private field
+
+error[E0616]: field `intervals` of struct `Scale` is private
+ --> src/main.rs:8:32
+  |
+8 |     scale.intervals[0] = scale.intervals[1];
+  |                                ^^^^^^^^^ private field
+  |
+help: a method `intervals` also exists, call it with parentheses
+  |
+8 |     scale.intervals[0] = scale.intervals()[1];
+  |                                         ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `mt-rs-privacy-consumer` (bin "mt-rs-privacy-consumer") due to 3 previous errors

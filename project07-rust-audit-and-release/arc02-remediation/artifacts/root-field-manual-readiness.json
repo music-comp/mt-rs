@@ -401,5 +401,37 @@
     "meaning": "Interval::between takes two Pitch references, not Notes: ascending letter distance modulo7 and semitone distance modulo12. It has no register; do not use it as an absolute Note distance. Physical interval generation operates on the raw semitone_count, with zero preserving exact Note; raw metadata is not a dependent validation certificate. Chord::intervals() exposes the canonical root-position adjacent-step recipe for its kind; inversion changes ordered PC/physical production, not that recipe. Actual inversion physical gaps therefore need not equal this getter. Teach Note signed sound, root-kind recipe, ordered PC traversal and physical gaps as separate views.",
     "worked_symbolic_example": "C-major triad canonical recipe[4,3]; inversion1 orderedPC[4,7,0] and bass-written-octave4 notes E4/G4/C5 have sounds64/67/72 and physical gaps3/5. This is independently derived from literal natural offsets/12-octave arithmetic, not a new Rust execution or claim all wider intervals are class quantities.",
     "read_extent": "Actual complete between() body259-326 and its method docs248-262 read; actual full Chord production/getter bodies were read in current core assessment. Formula/source distinctions are the teaching contract; existing parser/assignment/rule owners unchanged."
+  },
+  "core_chord_factory_and_recognizer_limits": {
+    "utc": "2026-12-09T16:41:54.779049+00:00",
+    "state": "Provisional source-grounded teaching preparation; actual Chord body read at unaccepted05 pin7ae5, kind/recognizer bodies protected and unchanged by04. Revalidate final14 accepted source and compile actual specimens. No new finding, API or theory-policy change.",
+    "sources": [
+      "crates/mt/src/chord/mod.rs::Chord::chord_intervals",
+      "crates/mt/src/chord/mod.rs::Chord::from_interval",
+      "crates/mt/src/chord/mod.rs::Chord::from_string",
+      "crates/mt/src/chord/mod.rs::Chord::identify"
+    ],
+    "facts": [
+      "The preserved factory table intentionally falls back to the base Suspended2/Suspended4 triad for number combinations not handled by the explicit suspended Seventh arms. Stored number and realized tone count therefore are not interchangeable facts. Do not teach every accepted constructor combination as a fully realized extension. Initial05 contract explicitly preserves this compatibility behavior.",
+      "Pattern recognition is table-backed and is not promised to invert every factory kind. For example the factory Augmented/Ninth recipe is [4,4,2,4], while this literal pattern is absent from from_interval and falls through to UnknownIntervalPattern. This is a static inspected-source observation, not a new runtime result or an assertion that all recognizers reject every enharmonic interpretation.",
+      "The manual should distinguish constructing a supplied kind, recognizing an ordered adjacent interval pattern, parsing an ordered note list, and trying candidate roots from supplied pitch classes. None of those operations alone certifies complete naming coverage or uniqueness."
+    ],
+    "proof_pending": "Use final-source typed examples and actual documented-table/source anchors during14; preserve approved compatibility constraints and report supported recognition limits instead of inventing completeness."
+  },
+  "chosen_spelling_representability_teaching": {
+    "utc": "2026-12-09T16:55:39.262178+00:00",
+    "state": "Provisional initial05 contract/independent literal expectations and actual helper-source reading; revalidate accepted14 source and execute complete examples. No new runtime result or source change.",
+    "meaning": "A sound coordinate fitting MIDI or some raw Note does not guarantee the generator can construct its selected spelling with unsigned written octave. Physical generation preserves its chosen spelling and returns a typed error rather than respelling or clamping. This is distinct from register-free Pitch arithmetic and from parsing a signed textual MIDI octave.",
+    "contrasting_cases": [
+      "Core C0 down one semitone chooses B at sound11, requiring written octave -1; the selected-spelling generator therefore returns UnrepresentableNote for B/11. Raw Cb0 is a different spelling and valid at sound11; it is not silently substituted.",
+      "Ab-minor inversion1 with requested bass written octave0 intentionally chooses Cb0/Eb0/Ab0 at sounds11/15/20. These valid final spellings must not fail through an unnecessary intermediate B-1.",
+      "Textual C-1 maps to MIDI0; raw Note octave is u8 and cannot directly store that written octave. A raw C with accidental -12 at octave0 also has sound0, without making the written spellings structurally equal."
+    ],
+    "sources": [
+      "Initial05 settled recipe and literal tests",
+      "crates/mt/src/note/mod.rs::note_from_spelling_and_absolute",
+      "crates/mt/src/interval/mod.rs::Interval::second_note_down_from",
+      "crates/mt/src/chord/mod.rs::Chord::spelled_targets"
+    ]
   }
 }

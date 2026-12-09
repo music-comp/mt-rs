@@ -1,0 +1,81 @@
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/counterpoint/mod.rs:39:
+     matches!(ic, 0 | 5 | 7)
+ }
+ 
+-
+ /// Check two voices against first-species (note-against-note) counterpoint rules.
+ ///
+ /// Rules checked:
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/set_class/mod.rs:136:
+     }
+ }
+ 
+-
+ fn zero_based(nf: &[u8]) -> Vec<u8> {
+     if nf.is_empty() {
+         return vec![];
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/scale/test_scale.rs:482:
+             matches!(
+                 (scale_type, mode),
+                 (ScaleType::Diatonic, None)
+-                | (
+-                    ScaleType::Diatonic,
+-                    Some(
+-                        Mode::Ionian
+-                        | Mode::Dorian
+-                        | Mode::Phrygian
+-                        | Mode::Lydian
+-                        | Mode::Mixolydian
+-                        | Mode::Aeolian
+-                        | Mode::Locrian,
+-                    ),
+-                )
+-                | (ScaleType::HarmonicMinor, None | Some(Mode::HarmonicMinor))
+-                | (ScaleType::MelodicMinor, None | Some(Mode::MelodicMinor))
+-                | (ScaleType::PentatonicMajor, None | Some(Mode::PentatonicMajor))
+-                | (ScaleType::PentatonicMinor, None | Some(Mode::PentatonicMinor))
+-                | (ScaleType::Blues, None | Some(Mode::Blues))
+-                | (ScaleType::Chromatic, None | Some(Mode::Chromatic))
+-                | (ScaleType::WholeTone, None | Some(Mode::WholeTone))
+-                | (ScaleType::Octatonic, None)
++                    | (
++                        ScaleType::Diatonic,
++                        Some(
++                            Mode::Ionian
++                                | Mode::Dorian
++                                | Mode::Phrygian
++                                | Mode::Lydian
++                                | Mode::Mixolydian
++                                | Mode::Aeolian
++                                | Mode::Locrian,
++                        ),
++                    )
++                    | (ScaleType::HarmonicMinor, None | Some(Mode::HarmonicMinor))
++                    | (ScaleType::MelodicMinor, None | Some(Mode::MelodicMinor))
++                    | (
++                        ScaleType::PentatonicMajor,
++                        None | Some(Mode::PentatonicMajor)
++                    )
++                    | (
++                        ScaleType::PentatonicMinor,
++                        None | Some(Mode::PentatonicMinor)
++                    )
++                    | (ScaleType::Blues, None | Some(Mode::Blues))
++                    | (ScaleType::Chromatic, None | Some(Mode::Chromatic))
++                    | (ScaleType::WholeTone, None | Some(Mode::WholeTone))
++                    | (ScaleType::Octatonic, None)
+             )
+         };
+ 
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/voice_leading/test_voice_leading.rs:34:
+             assert_eq!(from.absolute_semitones(), expected_sound);
+             assert_eq!(to.absolute_semitones(), expected_sound);
+ 
+-            let result = voice_leading::minimal_movement(std::slice::from_ref(&from), std::slice::from_ref(&to));
++            let result = voice_leading::minimal_movement(
++                std::slice::from_ref(&from),
++                std::slice::from_ref(&to),
++            );
+             assert_eq!(result.total_distance, 0);
+             assert_eq!(result.movements.len(), 1);
+             assert_eq!(result.movements[0].semitones, 0);

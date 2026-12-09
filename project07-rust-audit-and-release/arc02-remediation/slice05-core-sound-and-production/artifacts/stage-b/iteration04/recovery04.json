@@ -1,0 +1,55 @@
+{
+  "observed_utc_date": "2026-12-09",
+  "record": "artifacts/stage-b/iteration04/recovery04.md",
+  "assignment": "same CC-B; immutable iteration04 plus initial/03 B completion scope",
+  "reloaded": {
+    "initial_prompt_sha256": "2142900bbed813b8df7207e44e104e1cd343d8b2171c2bb205d8e293d86a4b4c",
+    "iteration03_prompt_sha256": "f5d5265b4a143041317b42a082ecfde6d6fb276965d1cf1ace9cb1968df98f7d",
+    "iteration04_prompt_sha256": "fee4deceeffd60db1c855742740a42a85ba5354fe31b5889366a419c5b562b12",
+    "current_plan_bytes": 24667,
+    "ledger_bytes": 4182,
+    "ledger_rows": 9,
+    "first_five_fields_changed": false
+  },
+  "current_source_identity": {
+    "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "head": "2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4",
+    "branch": "release/0.7.x",
+    "input_count": 165,
+    "tuple_population_sha256": "f3e0368da74814f383f59f4bced51f16ee91f65a7ed01fb4f0eaf612fa459170",
+    "lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+    "changed_since_iteration04_transfer": [
+      "crates/mt/src/counterpoint/mod.rs",
+      "crates/mt/src/set_class/mod.rs",
+      "crates/mt/tests/scale/test_scale.rs",
+      "crates/mt/tests/voice_leading/test_voice_leading.rs"
+    ],
+    "cumulative_delta_from_original_A": 26,
+    "unexpected_paths": [],
+    "source_acceptance": "unaccepted; CDC review pending"
+  },
+  "evidence": {
+    "final_gate_count": 10,
+    "all_final_gates_exit_zero": true,
+    "line_coverage": {
+      "covered": 6022,
+      "missed": 267,
+      "total": 6289,
+      "percent": 95.75
+    },
+    "readme_doctests": 13,
+    "readme_runnable_fences": 11,
+    "readme_compile_fail_fences": 2,
+    "public_consumer_and_raw_attempt_receipts": "artifacts/stage-b/iteration04/completion-check.json and sibling evidence homes"
+  },
+  "open_s07_documentation_gaps": [
+    "Notes::notes lacks its implementation-defined generation # Errors contract (EH-14/DC-05)",
+    "Scale::new lacks # Errors for IncompatibleMode and the symbolic-construction versus physical-note-production distinction (EH-14/DC-05)"
+  ],
+  "canonical_closing_report_written": false,
+  "all_nine_ledger_rows_remain_open": true,
+  "native_or_source_action_after_return": false,
+  "source_and_target_owner": "Root",
+  "next_action": "Root prepares separately scoped canonical iteration05; no iteration04 source/native continuation",
+  "independent_cdc_review_and_retrospective": "pending"
+}
