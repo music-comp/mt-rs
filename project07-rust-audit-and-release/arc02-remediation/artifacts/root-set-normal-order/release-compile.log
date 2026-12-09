@@ -1,0 +1,22 @@
+warning: methods `len`, `is_empty`, `contains`, and `interval_vector` are never used
+  --> /var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-normal-order-lwuzww5x/set_class/mod.rs:20:12
+   |
+12 | impl PitchClassSet {
+   | ------------------ methods in this implementation
+...
+20 |     pub fn len(&self) -> usize {
+   |            ^^^
+...
+24 |     pub fn is_empty(&self) -> bool {
+   |            ^^^^^^^^
+...
+28 |     pub fn contains(&self, pc: u8) -> bool {
+   |            ^^^^^^^^
+...
+94 |     pub fn interval_vector(&self) -> [u8; 6] {
+   |            ^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: 1 warning emitted
+

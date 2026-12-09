@@ -1,0 +1,116 @@
+{
+  "author": "Root coordinator; not independent CDC acceptance",
+  "captured_utc": "2026-12-09T07:13:22.443795+00:00",
+  "source_pin": "89a727e7455292b350a92fdb9b397129194b61ee",
+  "rustc_version": "rustc 1.95.0 (59807616e 2026-04-14)\nbinary: rustc\ncommit-hash: 59807616e1fa2540724bfbac14d7976d7e4a3860\ncommit-date: 2026-04-14\nhost: aarch64-apple-darwin\nrelease: 1.95.0\nLLVM version: 22.1.2\n",
+  "commands": [
+    "rustc --edition=2021 main.rs -o debug",
+    "rustc --edition=2021 -O main.rs -o release",
+    "rustc --edition=2021 main-four.rs -o debug-four",
+    "rustc --edition=2021 -O main-four.rs -o release-four",
+    "./debug",
+    "./release",
+    "./debug-four",
+    "./release-four"
+  ],
+  "actual_command_paths": "The captured files were run with absolute temp paths, same basenames/flags; identity.json records original copy location scope. Source/build worktrees and their targets were not touched.",
+  "primary_source": {
+    "title": "Normal Order \u2014 Open Music Theory",
+    "url": "https://openmusictheory.github.io/normalOrder.html",
+    "retrieved_date": "2026-12-09",
+    "locator": "line17 in browser projection; final paragraph",
+    "paraphrase": "For equal largest-gap rotations, compare the interval from the first pitch class to the penultimate. Prefer the smaller such span."
+  },
+  "root_inference": {
+    "input": [
+      1,
+      4,
+      8,
+      9
+    ],
+    "observed_normal": [
+      1,
+      4,
+      8,
+      9
+    ],
+    "alternative": [
+      8,
+      9,
+      1,
+      4
+    ],
+    "observed_outer_span": 8,
+    "alternative_outer_span": 8,
+    "observed_penultimate_span": 7,
+    "alternative_penultimate_span": 5,
+    "status": "Specific conflict with primary conventional tie rule; independent CDC assessment/disposition pending. No broad prime/Forte failure is claimed: this input prime/Forte outputs are correct."
+  },
+  "limitations": [
+    "This is exact-module diagnostic behavior in default cfg, not a full workspace or optional-feature gate.",
+    "No repair authorized by this evidence alone; current04 remains unchanged; preserve original14/current15 diagnosis records if a dated supplemental finding is accepted.",
+    "The five-note observation has deeper tie-convention nuance; four-note case is the unambiguous witness."
+  ],
+  "artifacts": [
+    {
+      "path": "identity.json",
+      "sha256": "0551bcc5f842a3f512d4128c4678e7cbc80d40e73839a13398601cd5abd0100c",
+      "bytes": 1083
+    },
+    {
+      "path": "four-note-observation.json",
+      "sha256": "55eb96a3f0dd2066504687e6f41cae0a60d7c42b3d7754aef84c7195ad3b6d08",
+      "bytes": 1024
+    },
+    {
+      "path": "main.rs",
+      "sha256": "c32e1b1281fe2c94e4b1ce0dd91ebae1b222b027ca1991b43a1d5d00dbcd299d",
+      "bytes": 281
+    },
+    {
+      "path": "main-four.rs",
+      "sha256": "849e689a04a7710d9a303c182cef83e2154816867dc60046ab98e26a8b685ce6",
+      "bytes": 299
+    },
+    {
+      "path": "debug-compile.log",
+      "sha256": "004138741e6a92418bdfecf0a0f5ff7b29348c2dc1e6d21c50e3f1622d5e81bd",
+      "bytes": 685
+    },
+    {
+      "path": "release-compile.log",
+      "sha256": "004138741e6a92418bdfecf0a0f5ff7b29348c2dc1e6d21c50e3f1622d5e81bd",
+      "bytes": 685
+    },
+    {
+      "path": "debug.log",
+      "sha256": "23d4dbe43a1f5792db0b87fa93893969674d5b7ec48b24b2977404f56c535055",
+      "bytes": 233
+    },
+    {
+      "path": "release.log",
+      "sha256": "23d4dbe43a1f5792db0b87fa93893969674d5b7ec48b24b2977404f56c535055",
+      "bytes": 233
+    },
+    {
+      "path": "debug-four.log",
+      "sha256": "0098bca7db44df01dee89aae35d1f4a11e94e2461969a5a013fa5d96c0261bcf",
+      "bytes": 310
+    },
+    {
+      "path": "release-four.log",
+      "sha256": "0098bca7db44df01dee89aae35d1f4a11e94e2461969a5a013fa5d96c0261bcf",
+      "bytes": 310
+    },
+    {
+      "path": "set_class/mod.rs",
+      "sha256": "38d6e647597f36d17e868db23f8e086f2006ffc45688d281b3b50c522e3fc15e",
+      "bytes": 3578
+    },
+    {
+      "path": "set_class/forte.rs",
+      "sha256": "f9a938483cdb435e74d5c67d67c5eef47f63d6258fafb993bfb6728070453114",
+      "bytes": 1633
+    }
+  ]
+}

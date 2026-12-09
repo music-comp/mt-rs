@@ -1,0 +1,22 @@
+{
+  "source": "89a727e7455292b350a92fdb9b397129194b61ee",
+  "module_sha256": {
+    "mod.rs": "38d6e647597f36d17e868db23f8e086f2006ffc45688d281b3b50c522e3fc15e",
+    "forte.rs": "f9a938483cdb435e74d5c67d67c5eef47f63d6258fafb993bfb6728070453114"
+  },
+  "scope": "Exact two immutable production modules, unchanged; a temporary diagnostic main, no workspace source/target mutation.",
+  "runs": [
+    {
+      "profile": "debug",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "input=[0, 2, 5, 7, 9] normal=[0, 2, 5, 7, 9] prime=[0, 2, 4, 7, 9] forte=None\ninput=[0, 2, 4, 7, 9] normal=[0, 2, 4, 7, 9] prime=[0, 2, 4, 7, 9] forte=None\ninput=[0, 2, 3, 6] normal=[0, 2, 3, 6] prime=[0, 2, 3, 6] forte=Some(\"4-12\")\n"
+    },
+    {
+      "profile": "release",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "input=[0, 2, 5, 7, 9] normal=[0, 2, 5, 7, 9] prime=[0, 2, 4, 7, 9] forte=None\ninput=[0, 2, 4, 7, 9] normal=[0, 2, 4, 7, 9] prime=[0, 2, 4, 7, 9] forte=None\ninput=[0, 2, 3, 6] normal=[0, 2, 3, 6] prime=[0, 2, 3, 6] forte=Some(\"4-12\")\n"
+    }
+  ]
+}

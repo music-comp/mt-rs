@@ -1,0 +1,17 @@
+{
+  "basis": "Equal outer span8; candidates [1,4,8,9] and [8,9,1,4] have first-to-penultimate unwrapped spans7 and5; latter preferred by OMT primary tie rule.",
+  "runs": [
+    {
+      "profile": "debug",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "input=[0, 2, 5, 7, 9] normal=[0, 2, 5, 7, 9] prime=[0, 2, 4, 7, 9] forte=None\ninput=[0, 2, 4, 7, 9] normal=[0, 2, 4, 7, 9] prime=[0, 2, 4, 7, 9] forte=None\ninput=[0, 2, 3, 6] normal=[0, 2, 3, 6] prime=[0, 2, 3, 6] forte=Some(\"4-12\")\ninput=[1, 4, 8, 9] normal=[1, 4, 8, 9] prime=[0, 1, 5, 8] forte=Some(\"4-20\")\n"
+    },
+    {
+      "profile": "release",
+      "compile_exit": 0,
+      "run_exit": 0,
+      "stdout": "input=[0, 2, 5, 7, 9] normal=[0, 2, 5, 7, 9] prime=[0, 2, 4, 7, 9] forte=None\ninput=[0, 2, 4, 7, 9] normal=[0, 2, 4, 7, 9] prime=[0, 2, 4, 7, 9] forte=None\ninput=[0, 2, 3, 6] normal=[0, 2, 3, 6] prime=[0, 2, 3, 6] forte=Some(\"4-12\")\ninput=[1, 4, 8, 9] normal=[1, 4, 8, 9] prime=[0, 1, 5, 8] forte=Some(\"4-20\")\n"
+    }
+  ]
+}
