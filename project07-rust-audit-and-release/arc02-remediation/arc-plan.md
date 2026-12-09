@@ -1,14 +1,40 @@
 # Finding-derived Rust remediation
 
-Status: active. Diagnosis composition gate accepted at ceb9a76. A01 stack contract is committed/pushed as c5b8af857c3bfff3639cb44eff716b249dd5ce48. A02 checked storage/finite operations and caller Result migration is independently accepted and committed/pushed as 87f3d086df0ca023aa904a87db2cde8c0ff364da. A11 metadata/graph ingestion is independently accepted at candidate 2 after one refinement, exact tree 1a2bc4ec…; root integration is pending. All nine original slice criteria, current queries and fresh/explicitly retained proof reconcile. Full finding dispositions/001/003/P08 composition and later increments remain open. Scope is the authorized whole-codebase remediation/release0.7.0; no Lykn/external MCP implementation.
+Status: active. Diagnosis composition gate accepted at ceb9a76. A01/A02/A11 are independently accepted and integrated on release/0.7.x; latest source is clean/pushed 89a727e7455292b350a92fdb9b397129194b61ee, exact accepted 164-input tree 1a2bc4ec… and lock bd95283 unchanged. Slice04 centrality is being prepared from that actual predecessor, not issued. A03–A10 and the new A12 field-manual delivery remain open. Full finding/001/003/P08 and project/release composition are not accepted. Scope includes the explicitly added repository field manual and README-before-release duty; no Lykn/external MCP implementation.
 
-Consume the single Arc01 findings report/index/synthesis. Nine usable increments preserve all findings:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). Detail future slices from accepted predecessor source; this is not nine pre-issued assignments. Cross-cutting IDs cannot disappear between increments.
+Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
 CDC OpenAI GPT6.1 Sol High owns concrete design and independent review. CC OpenAI GPT6 Luna High implements the current assignment, tests/self-reviews and proposes closure. Root owns source worktree/target/index/commits and authorized external actions. Initial source release/0.7.x30e9aaf14a8663bb00b085672ca579e27daad944; later slices pin accepted predecessors. Root explicitly transfers .7target ownership from CDC to CC before builds. No concurrent source mutations/Cargo use of shared target; no CDC/CC commits or pushes.
 
 Each slice retains required reading/intake/readback, meaningful regressions, native gates, self-review, independent cdc-verification, ledger row walk, closing retrospective and bubble-up. Five actual refinement iterations remain the cap. No extra human permission/budget gate is created; final Operator project acceptance remains distinct. Diagnosis acceptance does not accept repairs.
 
 First design resolves the Operator's explicit lowest-level OTH semantics. Deliberate0.7 API corrections get caller migration guidance. Archived originals/references remain unchanged. Correct graph topology/distances/counts/rankings and useful normal examples must survive. Broad rewrites/style churn/external work are excluded.
+
+## Current delivery sequence — 2026-12-09
+
+This body supersedes all earlier single-core slice numbering, including the original cluster map above and historical sizing records below. The nine finding-derived clusters and all 15 findings remain; the approved operations/metadata and three-delivery core splits plus the Operator-added field manual yield these planned deliveries. Only the next slice has an implementation-ready open set; later numbering is planning order, not issued assignments or created directories.
+
+| Slice order | Criterion | Usable capability / current state |
+| --- | --- | --- |
+| 01 | A01 | Set/stack/physical representation — accepted source c5b8af |
+| 02 | A02 | Checked storage, finite operations and Result callers — accepted source 87f3d086 |
+| 03 | A11 | Dependent metadata and canonical graph ingestion — accepted source 89a727e |
+| 04 | A03 | Normalized undirected centrality — preparing from 89a727e |
+| 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and actual caller plumbing |
+| 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence with preserved recognition contracts |
+| 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy |
+| 08 | A05 | Coherent finite harmonization/candidate/result repair |
+| 09 | A06 | Exact numeric figured-bass realization |
+| 10 | A07 | Correct documented counterpoint subset |
+| 11 | A08 | CLI and runnable/MIDI examples |
+| 12 | A09 | Package, native gates, MSRV/dependencies/CI and legacy odm configuration retirement |
+| 13 | A12 | Comprehensive task-routed library field manual, discoverable from README/CLAUDE |
+
+Package/gate repair precedes the field manual so maintenance/release guidance describes actual accepted workflows. This is our sequencing decision within the new authorized docs scope, not numbering prescribed by the Operator. The earlier proposal placing skill before package was never issued. A04 retains its existing combined criterion; no finding is dropped and no future API is pre-approved by this table.
+
+The skill lives at docs/skills/library/SKILL.md with focused guides/, covering USE/LEARN/TEACH/MAINTAIN from actual accepted APIs and workflows. No global installation or unrelated agent configuration is implied. P09/A12 require source-linked comprehensive coverage, creator/frontmatter/link/example validation and meaningful independent fresh-context tasks with no answer key or privileged old conversation. README and repository CLAUDE provide discovery. A packaged README must point to verified published source documentation, not a missing package-relative docs/skills directory. Detailed guide partition and exact examples wait for accepted package/API results; do not copy generic Rust edition/runtime/error defaults.
+
+The README-before-release reminder is binding throughout. Slice04 updates only immediate normalization prose/example; later repairs and final documentation composition must finish migration/version/feature/workflow accuracy and execute every complete actual Rust README fence. Arc03 regenerates/verifies clean final-commit crate archives after the skill/README changes, including VCS identity and actual documentation links. Earlier package archive bytes are not reused as final-release identity evidence.
 
 ## Version history
 
@@ -17,7 +43,7 @@ First design resolves the Operator's explicit lowest-level OTH semantics. Delibe
 
 ## Approved sizing refinement for increment02
 
-Root approved splitting roadmap increment02 into two usable deliveries, without adding scope: slice02 checked OTH storage/operations and caller Result migration; slice03 dependent metadata/graph serde. Remaining planned slices shift to04centrality,05core,06harmonization,07figured-bass,08counterpoint,09CLI/examples,10package/gates. The nine finding-derived roadmap increments remain the same; increment02 has two independently accepted slices. Existing ledger A03–A10 IDs remain stable, with A11 added for metadata rather than renumbering prior criteria. Full002/003 disposition must account for both deliveries and the already-assigned core/Harmonization003 boundaries.
+Historical operations/metadata split record (its later single-core slice numbering is superseded by the current delivery table): Root approved splitting roadmap increment02 into two usable deliveries, without adding scope: slice02 checked OTH storage/operations and caller Result migration; slice03 dependent metadata/graph serde. Remaining planned slices shift to 04centrality,05 core,06 harmonization,07 figured-bass,08 counterpoint,09 CLI/examples,10 package/gates. The nine finding-derived roadmap increments remain the same; increment02 has two independently accepted slices. Existing ledger A03–A10 IDs remain stable, with A11 added for metadata rather than renumbering prior criteria. Full002/003 disposition must account for both deliveries and the already-assigned core/Harmonization003 boundaries.
 
 The source-grounded proposed contract is checked-oth-design.md. It uses immutable12dc43f baseline reconnaissance while CC owns source/target for01. All signatures/callers that may change in01 must be revalidated against its independently accepted commit before the next prompt is issued. No source edits or concurrent CCdispatch are authorized by this sizing record.
 
@@ -83,3 +109,5 @@ Fresh independent workspace 929 tests, four isolated TEST states/46 doctests, li
 No unanticipated source dependency, scope change or structural arc amendment is needed. Existing operations/metadata split and approved three-delivery core sizing remain. A01/A02/A11 are done; A03–A10 and full finding/project/release composition remain open. Core/harmonization RUST-003, centrality RUST-004, theory RUST-005–010/015, CLI/examples RUST-011/012, package/gates RUST-013/014 and Operator acceptance retain their existing owners. The next source-dependent packet must revalidate root's actual integrated metadata commit before issue.
 
 - 2026-12-09 v1.8 — Bounded A11 capability independently accepted with complete nine-row gate/retrospective/bubble-up; exact integration pending root. Current status/evidence updated without changing criterion wording, roadmap scope or higher-scale acceptance.
+
+- 2026-12-09 v1.9 — Revalidated integrated/pushed metadata source 89a727e for04; current sequence explicitly reflects the already approved three A04 deliveries. Operator-added comprehensive field manual is new A12/P09 after package repair, before publication; README/all-fences duty reaffirmed. No existing criterion text/finding count changes; final Arc03 regenerates archives after final docs. Only04 opens now.
