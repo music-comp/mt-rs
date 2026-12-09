@@ -1,0 +1,47 @@
+{
+  "reviewer": "root",
+  "observed_utc": "2026-12-09T04:50:36.803490+00:00",
+  "source_commit": "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+  "complete_query_replay": {
+    "hits": 32,
+    "paths": 7,
+    "sha256": "f76a3dc139d15bafe8a540b482adae84a8b0bca06d2e05be084623e3c10017ff",
+    "byte_exact": true
+  },
+  "complete_proposal_and_all18_fixture_records_read": true,
+  "independent_integer_reconstruction": {
+    "all_positive_cases_match_exact_letter_accidental_octave_and_sound": [
+      "triad",
+      "triad6",
+      "triad64",
+      "seventh",
+      "seventh65",
+      "seventh43",
+      "seventh42",
+      "seventh2",
+      "compound10",
+      "chromatic_bass",
+      "raised_third",
+      "symbolic_non_midi",
+      "compound255",
+      "order_reversal",
+      "upper_equal_sounds",
+      "relative_raise_in_D",
+      "flat_boundary",
+      "sharp_boundary"
+    ],
+    "method": "Source-verified nine modal prefix patterns; independent whole-list expansion, letter-key map, full staff register and signed sound arithmetic. No Rust/source implementation calls or acceptance.",
+    "key_default_accidental_bounds_over_supported_modes_all_letters_and_extreme_tonics": [
+      -129,
+      128
+    ],
+    "full_relative_delta_bounds": [
+      -257,
+      255
+    ],
+    "i16_error_payload_safe": true,
+    "B255_plus_255_written_octave": 292
+  },
+  "review_decision": "Provisional direction approved for later planning: typed complete-input/error precedence; nine seven-letter modes; relative deltas; exact common shorthand and explicit custom lists; preserved letter/register, strict individually above bass, numeric figure order distinct from physical voice order; passive request/report serde; actual old6/4 coverage expectation corrected in future source. No source/API/CC assignment acceptance.",
+  "predecessor_requirement": "Actual core Notes/Scale/pattern/helper interfaces and all callers must be revalidated before issue. Earlier core compile plumbing must explicitly preserve/account for RUST-009 ownership instead of silently selecting its final failure policy."
+}

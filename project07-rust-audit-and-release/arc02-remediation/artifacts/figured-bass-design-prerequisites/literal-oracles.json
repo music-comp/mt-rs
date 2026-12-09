@@ -1,0 +1,717 @@
+{
+  "provenance": {
+    "author": "CDC OpenAI GPT 6.1 Sol High",
+    "date": "2026-12-08",
+    "source_pin": "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+    "method": "Manually specified literal note outputs from the proposed figure/letter/key contract; independent integer natural-letter+signed-accidental/scientific-octave arithmetic computes sounds. No production realize, Scale, Notes, Rust or serde execution; expected future public-test oracles, not candidate acceptance.",
+    "representation": "Semantic literal fixtures, not the library serde wire shape. A note record flattens letter/accidental/octave for arithmetic; key_tonic contains only Pitch letter/accidental."
+  },
+  "positive_literals": [
+    {
+      "label": "triad",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [],
+      "expected_upper": [
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 3
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 3
+        }
+      ],
+      "bass_sound": 48,
+      "upper_sounds": [
+        52,
+        55
+      ]
+    },
+    {
+      "label": "triad6",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "E",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 6,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 3
+        },
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 52,
+      "upper_sounds": [
+        55,
+        60
+      ]
+    },
+    {
+      "label": "triad64",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "G",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 6,
+          "accidental": 0
+        },
+        {
+          "interval": 4,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 55,
+      "upper_sounds": [
+        60,
+        64
+      ]
+    },
+    {
+      "label": "seventh",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 7,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 3
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 3
+        },
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 3
+        }
+      ],
+      "bass_sound": 48,
+      "upper_sounds": [
+        52,
+        55,
+        59
+      ]
+    },
+    {
+      "label": "seventh65",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "E",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 6,
+          "accidental": 0
+        },
+        {
+          "interval": 5,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 3
+        },
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 3
+        },
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 52,
+      "upper_sounds": [
+        55,
+        59,
+        60
+      ]
+    },
+    {
+      "label": "seventh43",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "G",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 4,
+          "accidental": 0
+        },
+        {
+          "interval": 3,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 3
+        },
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 55,
+      "upper_sounds": [
+        59,
+        60,
+        64
+      ]
+    },
+    {
+      "label": "seventh42",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "B",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 4,
+          "accidental": 0
+        },
+        {
+          "interval": 2,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 59,
+      "upper_sounds": [
+        60,
+        64,
+        67
+      ]
+    },
+    {
+      "label": "seventh2",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "B",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 2,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 4
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 59,
+      "upper_sounds": [
+        60,
+        64,
+        67
+      ]
+    },
+    {
+      "label": "compound10",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "G",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 10,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "B",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 55,
+      "upper_sounds": [
+        71
+      ]
+    },
+    {
+      "label": "chromatic_bass",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "F",
+        "accidental": 1,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 3,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 3
+        },
+        {
+          "letter": "C",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 54,
+      "upper_sounds": [
+        57,
+        60
+      ]
+    },
+    {
+      "label": "raised_third",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 3
+      },
+      "figures": [
+        {
+          "interval": 3,
+          "accidental": 1
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "E",
+          "accidental": 1,
+          "octave": 3
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 3
+        }
+      ],
+      "bass_sound": 48,
+      "upper_sounds": [
+        53,
+        55
+      ]
+    },
+    {
+      "label": "symbolic_non_midi",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 10
+      },
+      "figures": [],
+      "expected_upper": [
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 10
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 10
+        }
+      ],
+      "bass_sound": 132,
+      "upper_sounds": [
+        136,
+        139
+      ]
+    },
+    {
+      "label": "compound255",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 0
+      },
+      "figures": [
+        {
+          "interval": 255,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 36
+        }
+      ],
+      "bass_sound": 12,
+      "upper_sounds": [
+        448
+      ]
+    },
+    {
+      "label": "order_reversal",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 4
+      },
+      "figures": [
+        {
+          "interval": 3,
+          "accidental": 12
+        },
+        {
+          "interval": 5,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "E",
+          "accidental": 12,
+          "octave": 4
+        },
+        {
+          "letter": "G",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 60,
+      "upper_sounds": [
+        76,
+        67
+      ]
+    },
+    {
+      "label": "upper_equal_sounds",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "C",
+        "accidental": 0,
+        "octave": 4
+      },
+      "figures": [
+        {
+          "interval": 3,
+          "accidental": 12
+        },
+        {
+          "interval": 10,
+          "accidental": 0
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "E",
+          "accidental": 12,
+          "octave": 4
+        },
+        {
+          "letter": "E",
+          "accidental": 0,
+          "octave": 5
+        }
+      ],
+      "bass_sound": 60,
+      "upper_sounds": [
+        76,
+        76
+      ]
+    },
+    {
+      "label": "relative_raise_in_D",
+      "key": {
+        "tonic": {
+          "letter": "D",
+          "accidental": 0
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "D",
+        "accidental": 0,
+        "octave": 4
+      },
+      "figures": [
+        {
+          "interval": 3,
+          "accidental": 1
+        }
+      ],
+      "expected_upper": [
+        {
+          "letter": "F",
+          "accidental": 2,
+          "octave": 4
+        },
+        {
+          "letter": "A",
+          "accidental": 0,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 62,
+      "upper_sounds": [
+        67,
+        69
+      ]
+    },
+    {
+      "label": "flat_boundary",
+      "key": {
+        "tonic": {
+          "letter": "G",
+          "accidental": -1
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "C",
+        "accidental": -1,
+        "octave": 4
+      },
+      "figures": [],
+      "expected_upper": [
+        {
+          "letter": "E",
+          "accidental": -1,
+          "octave": 4
+        },
+        {
+          "letter": "G",
+          "accidental": -1,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 59,
+      "upper_sounds": [
+        63,
+        66
+      ]
+    },
+    {
+      "label": "sharp_boundary",
+      "key": {
+        "tonic": {
+          "letter": "C",
+          "accidental": 1
+        },
+        "mode": "Ionian"
+      },
+      "bass": {
+        "letter": "B",
+        "accidental": 1,
+        "octave": 3
+      },
+      "figures": [],
+      "expected_upper": [
+        {
+          "letter": "D",
+          "accidental": 1,
+          "octave": 4
+        },
+        {
+          "letter": "F",
+          "accidental": 1,
+          "octave": 4
+        }
+      ],
+      "bass_sound": 60,
+      "upper_sounds": [
+        63,
+        66
+      ]
+    }
+  ]
+}

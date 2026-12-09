@@ -1,0 +1,72 @@
+{
+  "source_commit": "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+  "author": "CDC OpenAI GPT 6.1 Sol High",
+  "date": "2026-12-08",
+  "command": [
+    "git",
+    "grep",
+    "-n",
+    "-E",
+    "figured_bass|Realization|Figure[[:space:]]*[{]|realize[(]",
+    "87f3d086df0ca023aa904a87db2cde8c0ff364da",
+    "--"
+  ],
+  "exit": 0,
+  "hits": 32,
+  "paths": [
+    "README.md",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/tests/coverage.rs",
+    "crates/mt/tests/figured_bass/mod.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "crates/mt/tests/tests.rs"
+  ],
+  "projection": "Every tracked path at immutable87f, no exclusions; complete lexical results inspected, not a compiler call graph.",
+  "full_reads": [
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "lines": 117,
+      "sha256": "4b10fcf7e4301433ab3b59fe62f7b7d47f39f9857a4be1268abd7fa89dd89e78"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "lines": 130,
+      "sha256": "260e12a9871418748fe0795754dddddd4f8fc414375f5b53eeb5f0c76bdd962d"
+    },
+    {
+      "path": "crates/mt/src/scale/mod.rs",
+      "lines": 214,
+      "sha256": "032f60103d91f324d6c429e1fe409f845ad99788f22d5c0348bd33f7ee5490b6"
+    },
+    {
+      "path": "crates/mt/src/scale/mode.rs",
+      "lines": 99,
+      "sha256": "8190b868826d5ecf6b03886163de72203fa97aad07e6e3a01e55d54fd485aa02"
+    },
+    {
+      "path": "crates/mt/src/scale/scale_type.rs",
+      "lines": 36,
+      "sha256": "74e473d156f4b2d262348acc89b285367a4c2cd97e319960bd6e02ccf500a94c"
+    }
+  ],
+  "section_reads": [
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "lines": "690\u2013745",
+      "meaning": "Complete figured-bass64/flat-accidental tests, including the false implied-third expectation"
+    },
+    {
+      "path": "crates/mt/src/note/key_signature.rs",
+      "lines": "1\u2013374 (requested through410; actual module length374)",
+      "meaning": "Current spelling table and complete key-resolution/preferred-spelling production bodies"
+    },
+    {
+      "path": "core-design.md",
+      "state": "Existing provisional planning design",
+      "meaning": "Shared sound/symbolic Note, checked production/spelling and Scale intervals/ordered PC helper contracts; no API acceptance"
+    }
+  ],
+  "existing_runtime_evidence": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc01-diagnosis/slice01-oth-representation/artifacts/root-independent-review/{theory_oracles.rs,theory-oracles.log}; root-owned historical baseline observations, no new execution",
+  "execution_limits": "No live .7 reads/builds, source mutation, Rust runtime execution, new slice/prompt, or current metadata record changes."
+}

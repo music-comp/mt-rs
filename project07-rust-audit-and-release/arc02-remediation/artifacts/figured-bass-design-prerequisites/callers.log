@@ -1,0 +1,32 @@
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:129:| `figured_bass` | Realize figured bass symbols into chord voicings |
+87f3d086df0ca023aa904a87db2cde8c0ff364da:README.md:489:      neo_riemannian/, set_class/, counterpoint/, figured_bass/
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/figured_bass/mod.rs:7:pub struct Figure {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/figured_bass/mod.rs:17:pub struct Realization {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/figured_bass/mod.rs:26:pub fn realize(
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/figured_bass/mod.rs:31:) -> Vec<Realization> {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/figured_bass/mod.rs:61:        results.push(Realization {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/src/lib.rs:40:pub mod figured_bass;
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:703:fn test_figured_bass_64() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:704:    use theory::figured_bass::{realize, Figure};
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:708:        Figure {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:712:        Figure {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:717:    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:724:fn test_figured_bass_flat_accidental() {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:725:    use theory::figured_bass::{realize, Figure};
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:727:    let figures = vec![vec![Figure {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/coverage.rs:731:    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/mod.rs:1:mod test_figured_bass;
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:2:use theory::figured_bass::{realize, Figure};
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:7:mod figured_bass_tests {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:19:        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:36:        let figures = vec![vec![Figure {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:40:        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:55:        let figures = vec![vec![Figure {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:59:        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:74:        let figures = vec![vec![Figure {
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:78:        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:92:        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:98:        let result = realize(&[], &[], Pitch::from(C), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:107:        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/figured_bass/test_figured_bass.rs:121:        let result = realize(&bass, &figures, Pitch::from(F), Mode::Ionian);
+87f3d086df0ca023aa904a87db2cde8c0ff364da:crates/mt/tests/tests.rs:2:mod figured_bass;
