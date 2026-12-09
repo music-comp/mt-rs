@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Diagnosis composition gate accepted at ceb9a76. A01/A02/A11 are independently accepted and integrated on release/0.7.x; latest source is clean/pushed 89a727e7455292b350a92fdb9b397129194b61ee, exact accepted 164-input tree 1a2bc4ec… and lock bd95283 unchanged. Slice 04 centrality was issued at planning 9720117e; CC exclusively owns its source/target until frozen return. A03–A10, A12 field-manual and A13 set-theory deliveries remain open. Full finding/001/003/P08 and project/release composition are not accepted. Scope includes the explicitly added repository field manual and README-before-release duty; no Lykn/external MCP implementation.
+Status: active. A01/A02/A11/A03 are independently accepted and integrated; latest clean/pushed source is 2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4, exact accepted 165-input tree fae436e6 and unchanged audit-time lock bd95283. Slice 04 C3 closes only bounded normalized centrality after two preserved failed gates/refinements. Root owns source and all build directories. Slice05 coordinated core production is being prepared for review, not issued. A04–A10/A12/A13, full finding/P03/P08/P09, arc/release/project composition and Operator acceptance remain open.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -19,8 +19,8 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 01 | A01 | Set/stack/physical representation — accepted source c5b8af |
 | 02 | A02 | Checked storage, finite operations and Result callers — accepted source 87f3d086 |
 | 03 | A11 | Dependent metadata and canonical graph ingestion — accepted source 89a727e |
-| 04 | A03 | Normalized undirected centrality — issued at planning 9720117e from accepted 89a727e |
-| 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and actual caller plumbing |
+| 04 | A03 | Normalized undirected centrality — independently accepted/integrated source 2e8cf1f |
+| 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and actual caller plumbing — prepared from accepted 2e8cf1f; not issued |
 | 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence with preserved recognition contracts |
 | 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy |
 | 08 | A13 | Canonical set normal-order packing with preserved T/I/prime/Forte and OTH/export behavior |
@@ -114,3 +114,11 @@ No unanticipated source dependency, scope change or structural arc amendment is 
 - 2026-12-09 v1.9 — Revalidated integrated/pushed metadata source 89a727e for04; current sequence explicitly reflects the already approved three A04 deliveries. Operator-added comprehensive field manual is new A12/P09 after package repair, before publication; README/all-fences duty reaffirmed. No existing criterion text/finding count changes; final Arc03 regenerates archives after final docs. Only04 opens now.
 
 - 2026-12-09 v1.10 — Root approved dated Medium RUST-016 and new A13 canonical set-theory ownership after the three core deliveries, before harmonization. Current delivery table supersedes prior future numbering; package 13 precedes field manual 14 for the existing workflow-accuracy reason. Current 16-finding composition explicitly includes A13 without rewriting the original A10 criterion columns. Root's exact-module evidence and CDC primary-rule/source assessment are diagnosis, not source acceptance. The seven-path issued Slice 04 scope remains unchanged; no future assignment is issued.
+
+## Fourth usable increment bubble-up — 2026-12-09
+
+Slice04 independently closes S01–S09 at exact C3/fae436e6; gate/retrospective published1223dbf and source integrated/pushed as `2e8cf1fac2c23f1ba7885dcd72727aa0a93a2df4`. Root integration/cache artifact published2855edf records all165 Git blobs matching, unchanged lock, clean checkout and exact GitHub ref. CDC authoring readback independently compares every current accepted Git blob. Root relocated only its attributed generated SOURCE/.7 cache outside source; no product or ignore change. The fresh 935-workspace/95.50%-line proof and actual five OTH fences/farthest/ridge remain source-scoped in that leaf; one falsified ridge research hypothesis stays explicit. This is not current GitHub CI, package/publication or whole-project acceptance.
+
+A03 is done. The two failed attempts and required fresh-context/semantic-checkpoint recovery are preserved; no new finding, acceptance waiver or scope/sequence change results. Full final README, core005–007/core003/015, set016, harmony008, figured-bass009, counterpoint010, CLI/examples011/012, package013/014 and field-manual duties remain with deliveries05–14. Core remains the already approved three deliveries, one combined A04. Next05 requires current-source revalidation and a reviewed fresh-context phase0 packet; preparation does not transfer ownership.
+
+- 2026-12-09 v1.11 — Bounded A03 accepted/integrated at2e8cf1f; current source/ownership/delivery table reconciled. Prepared05 retains three-delivery A04 sizing and all sixteen findings/fourteen deliveries. Existing criterion wording/history unchanged; every remaining arc/release/project gate stays open.

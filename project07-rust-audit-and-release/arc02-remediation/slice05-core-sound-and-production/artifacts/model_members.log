@@ -1,0 +1,674 @@
+README.md:35:let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+README.md:39:let gm = Chord::new(Pitch::from(G), Quality::Minor, Number::Triad);
+README.md:43:let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
+README.md:47:let interval = Interval::between(
+README.md:54:let scales = Scale::identify(&[
+README.md:180:let g7 = Chord::new(Pitch::from(G), Quality::Dominant, Number::Seventh);
+README.md:185:let d_major = Chord::new(Pitch::from(D), Quality::Major, Number::Triad);
+README.md:204:let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+README.md:221:let major_triad = PitchClassSet::new(&[0, 4, 7]);
+README.md:408:    s.scale_type() == music_comp_mt::scale::ScaleType::PentatonicMajor && s.root() == 0
+crates/mt-cli/src/cli.rs:214:    match Scale::from_regex_in_direction(&scale_args, direction) {
+crates/mt-cli/src/cli.rs:236:    match Chord::from_regex(&chord_args) {
+crates/mt-cli/src/cli.rs:444:                ps.scale_type(),
+crates/mt-cli/src/cli.rs:445:                pc_to_note_name(ps.root()),
+crates/mt-cli/src/cli.rs:462:                ps.scale_type(),
+crates/mt-cli/src/cli.rs:463:                pc_to_note_name(ps.root()),
+crates/mt-cli/src/cli.rs:575:                    scale_type: format!("{}", ps.scale_type()),
+crates/mt-cli/src/cli.rs:576:                    root: ps.root(),
+crates/mt/examples/orbit_progression.rs:373:            for _ in 0..inversion {
+crates/mt/src/analysis/roman.rs:31:        .find(|dc| dc.root.as_u8() == chord.root.as_u8())?;
+crates/mt/src/analysis/roman.rs:36:    let base = match chord.quality {
+crates/mt/src/analysis/roman.rs:42:    let suffix = match (&chord.quality, &chord.number) {
+crates/mt/src/analysis/roman.rs:61:        quality: chord.quality,
+crates/mt/src/analysis/roman.rs:62:        number: chord.number,
+crates/mt/src/analysis/secondary.rs:31:    if !matches!(chord.quality, Quality::Major | Quality::Dominant) {
+crates/mt/src/analysis/secondary.rs:36:    let chord_root_pc = chord.root.as_u8();
+crates/mt/src/analysis/secondary.rs:39:        let target_pc = dc.root.as_u8();
+crates/mt/src/analysis/secondary.rs:43:            let seventh_suffix = match chord.number {
+crates/mt/src/analysis/secondary.rs:49:            let target_label = match dc.quality {
+crates/mt/src/chord/mod.rs:71:        Chord::from_interval(notes[0], &intervals)
+crates/mt/src/chord/mod.rs:143:                let root_chord = Self::new(root, chord.quality, chord.number);
+crates/mt/src/chord/mod.rs:149:                chord.inversion = inversion as u8;
+crates/mt/src/chord/mod.rs:162:            (Major, Triad) | (Dominant, Triad) => Interval::from_semitones(&[4, 3]),
+crates/mt/src/chord/mod.rs:163:            (Minor, Triad) => Interval::from_semitones(&[3, 4]),
+crates/mt/src/chord/mod.rs:164:            (Suspended2, Triad) => Interval::from_semitones(&[2, 5]),
+crates/mt/src/chord/mod.rs:165:            (Suspended4, Triad) => Interval::from_semitones(&[5, 2]),
+crates/mt/src/chord/mod.rs:166:            (Augmented, Triad) => Interval::from_semitones(&[4, 4]),
+crates/mt/src/chord/mod.rs:167:            (Diminished, Triad) | (HalfDiminished, Triad) => Interval::from_semitones(&[3, 3]),
+crates/mt/src/chord/mod.rs:169:            (Major, Seventh) | (Major, MajorSeventh) => Interval::from_semitones(&[4, 3, 4]),
+crates/mt/src/chord/mod.rs:170:            (Minor, Seventh) => Interval::from_semitones(&[3, 4, 3]),
+crates/mt/src/chord/mod.rs:171:            (Augmented, Seventh) => Interval::from_semitones(&[4, 4, 2]),
+crates/mt/src/chord/mod.rs:172:            (Augmented, MajorSeventh) => Interval::from_semitones(&[4, 4, 3]),
+crates/mt/src/chord/mod.rs:173:            (Diminished, Seventh) => Interval::from_semitones(&[3, 3, 3]),
+crates/mt/src/chord/mod.rs:174:            (HalfDiminished, Seventh) => Interval::from_semitones(&[3, 3, 4]),
+crates/mt/src/chord/mod.rs:175:            (Minor, MajorSeventh) => Interval::from_semitones(&[3, 4, 4]),
+crates/mt/src/chord/mod.rs:176:            (Dominant, Seventh) => Interval::from_semitones(&[4, 3, 3]),
+crates/mt/src/chord/mod.rs:178:            (Dominant, MajorSeventh) => Interval::from_semitones(&[4, 3, 4]),
+crates/mt/src/chord/mod.rs:180:                Interval::from_semitones(&[3, 3, 5])
+crates/mt/src/chord/mod.rs:183:            (Dominant, Ninth) => Interval::from_semitones(&[4, 3, 3, 4]),
+crates/mt/src/chord/mod.rs:184:            (Major, Ninth) => Interval::from_semitones(&[4, 3, 4, 3]),
+crates/mt/src/chord/mod.rs:185:            (Minor, Ninth) => Interval::from_semitones(&[3, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:186:            (Augmented, Ninth) => Interval::from_semitones(&[4, 4, 2, 4]),
+crates/mt/src/chord/mod.rs:187:            (Diminished, Ninth) => Interval::from_semitones(&[3, 3, 3, 5]),
+crates/mt/src/chord/mod.rs:188:            (HalfDiminished, Ninth) => Interval::from_semitones(&[3, 3, 4, 4]),
+crates/mt/src/chord/mod.rs:190:            (Dominant, Eleventh) => Interval::from_semitones(&[4, 3, 3, 4, 3]),
+crates/mt/src/chord/mod.rs:191:            (Major, Eleventh) => Interval::from_semitones(&[4, 3, 4, 3, 3]),
+crates/mt/src/chord/mod.rs:192:            (Minor, Eleventh) => Interval::from_semitones(&[3, 4, 3, 4, 3]),
+crates/mt/src/chord/mod.rs:193:            (Augmented, Eleventh) => Interval::from_semitones(&[4, 4, 2, 4, 3]),
+crates/mt/src/chord/mod.rs:194:            (Diminished, Eleventh) => Interval::from_semitones(&[3, 3, 3, 5, 3]),
+crates/mt/src/chord/mod.rs:195:            (HalfDiminished, Eleventh) => Interval::from_semitones(&[3, 3, 4, 4, 3]),
+crates/mt/src/chord/mod.rs:197:            (Dominant, Thirteenth) => Interval::from_semitones(&[4, 3, 3, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:198:            (Major, Thirteenth) => Interval::from_semitones(&[4, 3, 4, 3, 3, 4]),
+crates/mt/src/chord/mod.rs:199:            (Minor, Thirteenth) => Interval::from_semitones(&[3, 4, 3, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:200:            (Augmented, Thirteenth) => Interval::from_semitones(&[4, 4, 2, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:201:            (Diminished, Thirteenth) => Interval::from_semitones(&[3, 3, 3, 5, 3, 4]),
+crates/mt/src/chord/mod.rs:202:            (HalfDiminished, Thirteenth) => Interval::from_semitones(&[3, 3, 4, 4, 3, 4]),
+crates/mt/src/chord/mod.rs:204:            (Suspended2, Seventh) => Interval::from_semitones(&[2, 5, 3]),
+crates/mt/src/chord/mod.rs:205:            (Suspended4, Seventh) => Interval::from_semitones(&[5, 2, 3]),
+crates/mt/src/chord/mod.rs:207:            (Suspended2, _) => Interval::from_semitones(&[2, 5]),
+crates/mt/src/chord/mod.rs:208:            (Suspended4, _) => Interval::from_semitones(&[5, 2]),
+crates/mt/src/chord/mod.rs:242:            Chord::with_inversion(pitch, quality, number, inversion_num_option.unwrap_or(0));
+crates/mt/src/chord/mod.rs:252:                return Ok(Chord::with_inversion(
+crates/mt/src/chord/mod.rs:268:            pitch: self.root,
+crates/mt/src/chord/mod.rs:271:        let mut notes = Interval::to_notes(root_note, self.intervals.clone());
+crates/mt/src/chord/mod.rs:282:        let letter_offsets: &[u8] = match self.quality {
+crates/mt/src/chord/mod.rs:291:            let target_letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);
+crates/mt/src/chord/mod.rs:310:        notes.rotate_left(self.inversion as usize);
+crates/mt/src/figured_bass/mod.rs:100:    if let Ok(scale) = Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending) {
+crates/mt/src/harmony/compatibility.rs:9:    Scale::identify(&chord_pitches)
+crates/mt/src/harmony/diatonic.rs:39:    let scale = match Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending) {
+crates/mt/src/harmony/diatonic.rs:76:        let chord = Chord::new(root, quality, number);
+crates/mt/src/interval/mod.rs:206:                number = match simple.number {
+crates/mt/src/interval/mod.rs:217:                quality = simple.quality;
+crates/mt/src/interval/mod.rs:234:        self.semitone_count > 12
+crates/mt/src/interval/mod.rs:239:        if self.semitone_count <= 12 {
+crates/mt/src/interval/mod.rs:242:            Interval::from_semitone(self.semitone_count - 12).unwrap_or(*self)
+crates/mt/src/interval/mod.rs:325:        if self.semitone_count == 12 {
+crates/mt/src/interval/mod.rs:328:            let adjusted = (12 + (12i16 - self.semitone_count as i16)) % 12;
+crates/mt/src/interval/mod.rs:337:        let excess_octave = (first_note.pitch.as_u8() + self.semitone_count) / 12;
+crates/mt/src/interval/mod.rs:349:        let raw_diff = first_note.pitch.as_u8() as i16 - self.semitone_count as i16;
+crates/mt/src/interval/mod.rs:433:            _ => write!(f, "{}{}", self.quality, self.number),
+crates/mt/src/lib.rs:21://! let scale = Scale::new(
+crates/mt/src/lib.rs:32://! let chord = Chord::new(Pitch::from(C), ChordQuality::Major, ChordNumber::Triad);
+crates/mt/src/neo_riemannian/mod.rs:32:    if chord.number != Number::Triad || !matches!(chord.quality, Quality::Major | Quality::Minor) {
+crates/mt/src/neo_riemannian/mod.rs:38:    let root_pc = chord.root.as_u8();
+crates/mt/src/neo_riemannian/mod.rs:39:    let (new_root_pc, new_quality) = match (chord.quality, op) {
+crates/mt/src/neo_riemannian/mod.rs:57:    Ok(Chord::new(
+crates/mt/src/note/key_signature.rs:217:        let prefer_sharps = self.tonic.accidental > 0
+crates/mt/src/note/key_signature.rs:218:            || (self.tonic.accidental >= 0
+crates/mt/src/note/key_signature.rs:220:                    self.tonic.letter,
+crates/mt/src/note/key_signature.rs:255:        match self.mode {
+crates/mt/src/note/key_signature.rs:259:                let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;
+crates/mt/src/note/key_signature.rs:263:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 2) % 12;
+crates/mt/src/note/key_signature.rs:267:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 4) % 12;
+crates/mt/src/note/key_signature.rs:271:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 5) % 12;
+crates/mt/src/note/key_signature.rs:275:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 7) % 12;
+crates/mt/src/note/key_signature.rs:279:                let relative_major_semitones = (self.tonic.as_u8() + 12 - 11) % 12;
+crates/mt/src/note/key_signature.rs:284:                let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;
+crates/mt/src/note/key_signature.rs:289:                (self.tonic.letter, self.tonic.accidental)
+crates/mt/src/note/pitch.rs:87:        Pitch::from_u8((self.as_u8() + interval.semitone_count) % 12)
+crates/mt/src/note/pitch.rs:93:        Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count) % 12)
+crates/mt/src/note/pitch.rs:207:        let new_pitch = current_pitch + interval.semitone_count;
+crates/mt/src/note/pitch.rs:215:        let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;
+crates/mt/src/note/pitch.rs:228:        let new_pitch = current_pitch + interval.semitone_count;
+crates/mt/src/note/pitch.rs:240:        let new_pitch = (12 + (current_pitch as i16 - interval.semitone_count as i16)) % 12;
+crates/mt/src/quintal/modes.rs:226:    let intervals = is.intervals();
+crates/mt/src/quintal/modes.rs:428:        self.scale_type
+crates/mt/src/quintal/modes.rs:436:        self.root
+crates/mt/src/quintal/modes.rs:476:            scale_type: self.scale_type,
+crates/mt/src/quintal/modes.rs:477:            root: self.root,
+crates/mt/src/quintal/modes.rs:505:        let canonical = Self::new(wire.scale_type, wire.root, wire.pcs.clone())
+crates/mt/src/quintal/modes.rs:544:        let pcs_set = PitchClassSet::new(&pcs);
+crates/mt/src/quintal/modes.rs:606:            if !identities.insert((parent.scale_type, parent.root, parent.pcs.clone())) {
+crates/mt/src/quintal/modes.rs:615:                .then_with(|| a.scale_type().cmp(&b.scale_type()))
+crates/mt/src/quintal/modes.rs:616:                .then_with(|| a.root().cmp(&b.root()))
+crates/mt/src/quintal/modes.rs:854:            .then_with(|| a.scale_type().cmp(&b.scale_type()))
+crates/mt/src/quintal/modes.rs:855:            .then_with(|| a.root().cmp(&b.root()))
+crates/mt/src/quintal/modes.rs:985:        assert_eq!(ps.scale_type(), ScaleType::PentatonicMajor);
+crates/mt/src/quintal/modes.rs:986:        assert_eq!(ps.root(), 0);
+crates/mt/src/quintal/modes.rs:1078:            .find(|s| s.scale_type() == ScaleType::PentatonicMajor && s.root() == 0);
+crates/mt/src/quintal/types.rs:234:        self.interval_structure().intervals()
+crates/mt/src/scale/mod.rs:52:            ScaleType::Diatonic => Interval::from_semitones(&[2, 2, 1, 2, 2, 2, 1]),
+crates/mt/src/scale/mod.rs:53:            ScaleType::HarmonicMinor => Interval::from_semitones(&[2, 1, 2, 2, 1, 3, 1]),
+crates/mt/src/scale/mod.rs:56:                Interval::from_semitones(&[2, 1, 2, 2, 1, 2, 2])
+crates/mt/src/scale/mod.rs:58:            ScaleType::MelodicMinor => Interval::from_semitones(&[2, 1, 2, 2, 2, 2, 1]),
+crates/mt/src/scale/mod.rs:59:            ScaleType::PentatonicMajor => Interval::from_semitones(&[2, 2, 3, 2, 3]),
+crates/mt/src/scale/mod.rs:60:            ScaleType::PentatonicMinor => Interval::from_semitones(&[3, 2, 2, 3, 2]),
+crates/mt/src/scale/mod.rs:61:            ScaleType::Blues => Interval::from_semitones(&[3, 2, 1, 1, 3, 2]),
+crates/mt/src/scale/mod.rs:62:            ScaleType::Chromatic => Interval::from_semitones(&[1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]),
+crates/mt/src/scale/mod.rs:63:            ScaleType::WholeTone => Interval::from_semitones(&[2, 2, 2, 2, 2, 2]),
+crates/mt/src/scale/mod.rs:64:            ScaleType::Octatonic => Interval::from_semitones(&[1, 2, 1, 2, 1, 2, 1, 2]),
+crates/mt/src/scale/mod.rs:106:        let scale = Scale::new(scale_type, tonic, octave, Some(mode), direction)?;
+crates/mt/src/scale/mod.rs:133:                    Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending)
+crates/mt/src/scale/mod.rs:153:        for interval in &self.intervals {
+crates/mt/src/scale/mod.rs:154:            qualities.push(Interval::from_semitone(sum).unwrap());
+crates/mt/src/scale/mod.rs:155:            sum += interval.semitone_count;
+crates/mt/src/scale/mod.rs:168:            pitch: self.tonic,
+crates/mt/src/scale/mod.rs:171:        let intervals_clone = self.intervals.clone();
+crates/mt/src/scale/mod.rs:175:        let effective_mode = self.mode.or(match self.scale_type {
+crates/mt/src/scale/mod.rs:182:        let key_signature = KeySignature::new_with_mode(self.tonic, effective_mode);
+crates/mt/src/scale/mod.rs:184:        let mut notes = match &self.direction {
+crates/mt/src/scale/mod.rs:185:            Ascending => Interval::to_notes(root_note, intervals_clone),
+crates/mt/src/scale/mod.rs:186:            Descending => Interval::to_notes_reverse(root_note, intervals_clone),
+crates/mt/src/scale/mod.rs:202:        Scale::new(
+crates/mt/tests/analysis/test_roman.rs:14:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/analysis/test_roman.rs:23:        let chord = Chord::new(Pitch::from(G), Quality::Major, Number::Triad);
+crates/mt/tests/analysis/test_roman.rs:32:        let chord = Chord::new(Pitch::from(A), Quality::Minor, Number::Triad);
+crates/mt/tests/analysis/test_roman.rs:41:        let chord = Chord::new(Pitch::from(B), Quality::Diminished, Number::Triad);
+crates/mt/tests/analysis/test_roman.rs:50:        let chord = Chord::new(Pitch::from(G), Quality::Dominant, Number::Seventh);
+crates/mt/tests/analysis/test_roman.rs:58:        let chord = Chord::new(Pitch::from(B), Quality::HalfDiminished, Number::Seventh);
+crates/mt/tests/analysis/test_roman.rs:66:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::MajorSeventh);
+crates/mt/tests/analysis/test_roman.rs:74:        let chord = Chord::new(Pitch::new(NoteLetter::F, 1), Quality::Major, Number::Triad);
+crates/mt/tests/analysis/test_roman.rs:83:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/analysis/test_secondary.rs:13:        let chord = Chord::new(Pitch::from(D), Quality::Major, Number::Triad);
+crates/mt/tests/analysis/test_secondary.rs:22:        let chord = Chord::new(Pitch::from(E), Quality::Major, Number::Triad);
+crates/mt/tests/analysis/test_secondary.rs:31:        let chord = Chord::new(Pitch::from(D), Quality::Dominant, Number::Seventh);
+crates/mt/tests/analysis/test_secondary.rs:39:        let chord = Chord::new(Pitch::from(A), Quality::Major, Number::Triad);
+crates/mt/tests/analysis/test_secondary.rs:49:        let chord = Chord::new(Pitch::from(G), Quality::Major, Number::Triad);
+crates/mt/tests/analysis/test_secondary.rs:56:        let chord = Chord::new(Pitch::from(D), Quality::Minor, Number::Triad);
+crates/mt/tests/analysis/test_secondary.rs:63:        let chord = Chord::new(Pitch::from(B), Quality::Major, Number::Triad);
+crates/mt/tests/chord/test_chord.rs:39:                    Chord::with_inversion(Pitch::from(chord.0), chord.1, chord.2, inversion as u8)
+crates/mt/tests/chord/test_chord.rs:58:            let notes = Chord::with_inversion(
+crates/mt/tests/chord/test_chord.rs:77:        let chord = Chord::from_regex("F major");
+crates/mt/tests/chord/test_chord.rs:81:        assert_eq!(chord.inversion, 0);
+crates/mt/tests/chord/test_chord.rs:86:        let chord = Chord::from_regex("F/C");
+crates/mt/tests/chord/test_chord.rs:87:        let chord_num = Chord::from_regex("F/2");
+crates/mt/tests/chord/test_chord.rs:94:        assert_eq!(chord.inversion, 2);
+crates/mt/tests/chord/test_chord.rs:95:        assert_eq!(chord_num.inversion, 2);
+crates/mt/tests/chord/test_chord.rs:119:            let chord = Chord::from_string(chord_pair.1).unwrap();
+crates/mt/tests/chord/test_chord.rs:120:            let (root, quality, number) = (chord.root, chord.quality, chord.number);
+crates/mt/tests/chord/test_chord.rs:132:                Chord::from_regex(invalid_chord).is_err(),
+crates/mt/tests/chord/test_chord.rs:152:            let result = Chord::from_interval(root, &pattern);
+crates/mt/tests/chord/test_chord.rs:163:        let default_chord = Chord::default();
+crates/mt/tests/chord/test_chord.rs:166:        assert_eq!(default_chord.root, Pitch::new(NoteLetter::C, 0));
+crates/mt/tests/chord/test_chord.rs:168:        assert_eq!(default_chord.quality, Quality::Major);
+crates/mt/tests/chord/test_chord.rs:169:        assert_eq!(default_chord.number, Number::Triad);
+crates/mt/tests/chord/test_chord.rs:170:        assert_eq!(default_chord.inversion, 0);
+crates/mt/tests/chord/test_chord.rs:173:        let c_major = Chord::new(Pitch::new(NoteLetter::C, 0), Quality::Major, Number::Triad);
+crates/mt/tests/chord/test_chord.rs:185:        let major_triad = Chord::from_interval(root, &[4, 3]).unwrap();
+crates/mt/tests/chord/test_chord.rs:193:        let minor_triad = Chord::from_interval(root, &[3, 4]).unwrap();
+crates/mt/tests/chord/test_chord.rs:201:        let dom7 = Chord::from_interval(root, &[4, 3, 3]).unwrap();
+crates/mt/tests/chord/test_chord.rs:210:        let major_triad_intervals = Chord::chord_intervals(Quality::Major, Number::Triad);
+crates/mt/tests/chord/test_chord.rs:212:        assert_eq!(major_triad_intervals[0].semitone_count, 4);
+crates/mt/tests/chord/test_chord.rs:213:        assert_eq!(major_triad_intervals[1].semitone_count, 3);
+crates/mt/tests/chord/test_chord.rs:215:        let minor_seventh_intervals = Chord::chord_intervals(Quality::Minor, Number::Seventh);
+crates/mt/tests/chord/test_chord.rs:217:        assert_eq!(minor_seventh_intervals[0].semitone_count, 3);
+crates/mt/tests/chord/test_chord.rs:218:        assert_eq!(minor_seventh_intervals[1].semitone_count, 4);
+crates/mt/tests/chord/test_chord.rs:219:        assert_eq!(minor_seventh_intervals[2].semitone_count, 3);
+crates/mt/tests/chord/test_chord.rs:221:        let dim_triad_intervals = Chord::chord_intervals(Quality::Diminished, Number::Triad);
+crates/mt/tests/chord/test_chord.rs:223:        assert_eq!(dim_triad_intervals[0].semitone_count, 3);
+crates/mt/tests/chord/test_chord.rs:224:        assert_eq!(dim_triad_intervals[1].semitone_count, 3);
+crates/mt/tests/chord/test_enharmonics.rs:47:            let chord = Chord::new(root, Major, Triad);
+crates/mt/tests/chord/test_enharmonics.rs:66:            let chord = Chord::new(root, Major, Triad);
+crates/mt/tests/chord/test_enharmonics.rs:105:            let chord = Chord::new(root, Minor, Triad);
+crates/mt/tests/chord/test_enharmonics.rs:127:            let chord_maj7 = Chord::new(root, Major, MajorSeventh);
+crates/mt/tests/chord/test_enharmonics.rs:130:                let chord_dom7 = Chord::new(root, Dominant, Seventh);
+crates/mt/tests/chord/test_enharmonics.rs:152:            let chord = Chord::new(root, quality, Triad);
+crates/mt/tests/chord/test_enharmonics.rs:163:        let root_pos = Chord::with_inversion(root, Major, Triad, 0);
+crates/mt/tests/chord/test_enharmonics.rs:167:        let first_inv = Chord::with_inversion(root, Major, Triad, 1);
+crates/mt/tests/chord/test_enharmonics.rs:174:        let second_inv = Chord::with_inversion(root, Major, Triad, 2);
+crates/mt/tests/chord/test_enharmonics.rs:187:        let fs_major = Chord::new(Pitch::new(NoteLetter::F, 1), Major, Triad);
+crates/mt/tests/chord/test_enharmonics.rs:188:        let gb_major = Chord::new(Pitch::new(NoteLetter::G, -1), Major, Triad);
+crates/mt/tests/chord/test_enharmonics.rs:236:            let chord = Chord::new(root, quality, number);
+crates/mt/tests/chord/test_identify.rs:12:        let matches = Chord::identify(&notes);
+crates/mt/tests/chord/test_identify.rs:15:        assert_eq!(first.root.letter, NoteLetter::C);
+crates/mt/tests/chord/test_identify.rs:16:        assert_eq!(first.quality, Quality::Major);
+crates/mt/tests/chord/test_identify.rs:17:        assert_eq!(first.number, Number::Triad);
+crates/mt/tests/chord/test_identify.rs:18:        assert_eq!(first.inversion, 0);
+crates/mt/tests/chord/test_identify.rs:25:        let matches = Chord::identify(&notes);
+crates/mt/tests/chord/test_identify.rs:26:        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::C
+crates/mt/tests/chord/test_identify.rs:27:            && c.quality == Quality::Major
+crates/mt/tests/chord/test_identify.rs:28:            && c.inversion == 1));
+crates/mt/tests/chord/test_identify.rs:35:        let matches = Chord::identify(&notes);
+crates/mt/tests/chord/test_identify.rs:38:            .any(|c| c.root.letter == NoteLetter::C && c.quality == Quality::Major));
+crates/mt/tests/chord/test_identify.rs:44:        let matches = Chord::identify(&notes);
+crates/mt/tests/chord/test_identify.rs:47:            .any(|c| c.root.letter == NoteLetter::A && c.quality == Quality::Minor));
+crates/mt/tests/chord/test_identify.rs:53:        let matches = Chord::identify(&notes);
+crates/mt/tests/chord/test_identify.rs:54:        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::G
+crates/mt/tests/chord/test_identify.rs:55:            && c.quality == Quality::Dominant
+crates/mt/tests/chord/test_identify.rs:56:            && c.number == Number::Seventh));
+crates/mt/tests/chord/test_identify.rs:63:        let matches = Chord::identify(&notes);
+crates/mt/tests/chord/test_identify.rs:64:        assert!(matches.iter().any(|c| c.root.letter == NoteLetter::C
+crates/mt/tests/chord/test_identify.rs:65:            && c.quality == Quality::Major
+crates/mt/tests/chord/test_identify.rs:66:            && c.inversion == 2));
+crates/mt/tests/chord/test_identify.rs:71:        let matches = Chord::identify(&[]);
+crates/mt/tests/chord/test_identify.rs:78:        let matches = Chord::identify(&notes);
+crates/mt/tests/chord/test_regex.rs:7:        let chord = Chord::from_regex(string).unwrap();
+crates/mt/tests/chord/test_regex.rs:8:        assert_eq!(chord.quality, quality);
+crates/mt/tests/chord/test_regex.rs:9:        assert_eq!(chord.root, pitch);
+crates/mt/tests/chord/test_regex.rs:10:        assert_eq!(chord.number, number);
+crates/mt/tests/coverage.rs:17:    let err = Interval::from_semitone(99).unwrap_err();
+crates/mt/tests/coverage.rs:24:    let err = Interval::from_semitone(99).unwrap_err();
+crates/mt/tests/coverage.rs:38:    let err = Chord::from_regex("!!!").unwrap_err();
+crates/mt/tests/coverage.rs:45:    let err = Chord::from_string("X Y Z").unwrap_err();
+crates/mt/tests/coverage.rs:53:    let err = Chord::from_interval(root, &[1, 2]).unwrap_err();
+crates/mt/tests/coverage.rs:134:    let tritone = Interval::from_semitone(6).unwrap();
+crates/mt/tests/coverage.rs:140:    let unison = Interval::from_semitone(0).unwrap();
+crates/mt/tests/coverage.rs:146:    let octave = Interval::from_semitone(12).unwrap();
+crates/mt/tests/coverage.rs:152:    let m3 = Interval::from_semitone(4).unwrap();
+crates/mt/tests/coverage.rs:158:    let m7 = Interval::from_semitone(10).unwrap();
+crates/mt/tests/coverage.rs:164:    let p5 = Interval::from_semitone(7).unwrap();
+crates/mt/tests/coverage.rs:170:    let m9 = Interval::from_semitone(14).unwrap();
+crates/mt/tests/coverage.rs:292:    let chord = Chord::from_regex("C/E").unwrap();
+crates/mt/tests/coverage.rs:293:    assert_eq!(chord.inversion, 1);
+crates/mt/tests/coverage.rs:298:    let chord = Chord::from_regex("C/2").unwrap();
+crates/mt/tests/coverage.rs:299:    assert_eq!(chord.inversion, 2);
+crates/mt/tests/coverage.rs:304:    let chord = Chord::from_regex("C dominant seventh").unwrap();
+crates/mt/tests/coverage.rs:305:    assert_eq!(chord.quality, ChordQuality::Dominant);
+crates/mt/tests/coverage.rs:306:    assert_eq!(chord.number, ChordNumber::Seventh);
+crates/mt/tests/coverage.rs:311:    let chord = Chord::from_regex("B diminished").unwrap();
+crates/mt/tests/coverage.rs:312:    assert_eq!(chord.quality, ChordQuality::Diminished);
+crates/mt/tests/coverage.rs:318:    let result = Chord::from_string("C G");
+crates/mt/tests/coverage.rs:324:    let chord = Chord::from_string("C E G").unwrap();
+crates/mt/tests/coverage.rs:325:    assert_eq!(chord.root.letter, NoteLetter::C);
+crates/mt/tests/coverage.rs:326:    assert_eq!(chord.quality, ChordQuality::Major);
+crates/mt/tests/coverage.rs:331:    assert!(Chord::from_string("C").is_err());
+crates/mt/tests/coverage.rs:354:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:368:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:380:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:392:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:404:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:416:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:428:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:446:    assert_eq!(chords[0].quality, ChordQuality::Major);
+crates/mt/tests/coverage.rs:447:    assert_eq!(chords[1].quality, ChordQuality::Minor);
+crates/mt/tests/coverage.rs:456:    let scale = Scale::from_regex("C harmonic minor").unwrap();
+crates/mt/tests/coverage.rs:457:    assert_eq!(scale.scale_type, ScaleType::HarmonicMinor);
+crates/mt/tests/coverage.rs:462:    let scale = Scale::from_regex("C melodic minor").unwrap();
+crates/mt/tests/coverage.rs:463:    assert_eq!(scale.scale_type, ScaleType::MelodicMinor);
+crates/mt/tests/coverage.rs:467:// Interval::between edge cases
+crates/mt/tests/coverage.rs:474:    let interval = Interval::between(&c, &gs).unwrap();
+crates/mt/tests/coverage.rs:475:    assert_eq!(interval.quality, IntervalQuality::Augmented);
+crates/mt/tests/coverage.rs:476:    assert_eq!(interval.number, IntervalNumber::Fifth);
+crates/mt/tests/coverage.rs:484:    let interval = Interval::between(&cs, &eb).unwrap();
+crates/mt/tests/coverage.rs:485:    assert_eq!(interval.quality, IntervalQuality::Diminished);
+crates/mt/tests/coverage.rs:486:    assert_eq!(interval.number, IntervalNumber::Third);
+crates/mt/tests/coverage.rs:495:    let octave = Interval::from_semitone(12).unwrap();
+crates/mt/tests/coverage.rs:497:    assert_eq!(inverted.semitone_count, 12);
+crates/mt/tests/coverage.rs:506:    let scale = Scale::default();
+crates/mt/tests/coverage.rs:518:    let chord = Chord::default();
+crates/mt/tests/coverage.rs:530:    let interval = Interval::default();
+crates/mt/tests/coverage.rs:531:    assert_eq!(interval.semitone_count, 0);
+crates/mt/tests/coverage.rs:532:    assert_eq!(interval.quality, IntervalQuality::Perfect);
+crates/mt/tests/coverage.rs:533:    assert_eq!(interval.number, IntervalNumber::Unison);
+crates/mt/tests/coverage.rs:542:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:556:    let scale = Scale::default();
+crates/mt/tests/coverage.rs:565:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:610:        let interval = Interval::from_semitone(i).unwrap();
+crates/mt/tests/coverage.rs:611:        assert_eq!(interval.semitone_count, i);
+crates/mt/tests/coverage.rs:618:        let interval = Interval::from_semitone(i).unwrap();
+crates/mt/tests/coverage.rs:619:        assert_eq!(interval.semitone_count, i);
+crates/mt/tests/coverage.rs:627:        let interval = Interval::from_semitone(i).unwrap();
+crates/mt/tests/coverage.rs:630:            assert_eq!(inverted.semitone_count, 12);
+crates/mt/tests/coverage.rs:632:            assert_eq!(inverted.semitone_count, 12 - i);
+crates/mt/tests/coverage.rs:636:    let unison = Interval::from_semitone(0).unwrap();
+crates/mt/tests/coverage.rs:638:    assert_eq!(inverted.semitone_count, 0);
+crates/mt/tests/coverage.rs:644:    let a4 = Interval::new(6, IntervalQuality::Augmented, IntervalNumber::Fourth, None);
+crates/mt/tests/coverage.rs:661:// Chord::notes() — cover letter-based spelling edge cases
+crates/mt/tests/coverage.rs:667:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:678:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:689:    let chord = Chord::new(
+crates/mt/tests/coverage.rs:784:    let interval = Interval::from_semitone(4).unwrap();
+crates/mt/tests/coverage.rs:793:    let interval = Interval::from_semitone(4).unwrap();
+crates/mt/tests/harmony/test_compatibility.rs:13:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/harmony/test_compatibility.rs:25:        let chord = Chord::new(Pitch::from(D), Quality::Minor, Number::Seventh);
+crates/mt/tests/harmony/test_compatibility.rs:34:        let chord = Chord::new(Pitch::from(G), Quality::Major, Number::Triad);
+crates/mt/tests/harmony/test_diatonic.rs:19:        assert_eq!(chords[0].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:20:        assert_eq!(chords[0].root.letter, NoteLetter::C);
+crates/mt/tests/harmony/test_diatonic.rs:23:        assert_eq!(chords[1].quality, Quality::Minor);
+crates/mt/tests/harmony/test_diatonic.rs:24:        assert_eq!(chords[1].root.letter, NoteLetter::D);
+crates/mt/tests/harmony/test_diatonic.rs:27:        assert_eq!(chords[2].quality, Quality::Minor);
+crates/mt/tests/harmony/test_diatonic.rs:30:        assert_eq!(chords[3].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:33:        assert_eq!(chords[4].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:36:        assert_eq!(chords[5].quality, Quality::Minor);
+crates/mt/tests/harmony/test_diatonic.rs:39:        assert_eq!(chords[6].quality, Quality::Diminished);
+crates/mt/tests/harmony/test_diatonic.rs:48:        assert_eq!(chords[0].root.letter, NoteLetter::G);
+crates/mt/tests/harmony/test_diatonic.rs:49:        assert_eq!(chords[0].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:51:        assert_eq!(chords[4].root.letter, NoteLetter::D);
+crates/mt/tests/harmony/test_diatonic.rs:52:        assert_eq!(chords[4].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:62:        assert_eq!(chords[0].quality, Quality::Minor);
+crates/mt/tests/harmony/test_diatonic.rs:64:        assert_eq!(chords[1].quality, Quality::Diminished);
+crates/mt/tests/harmony/test_diatonic.rs:66:        assert_eq!(chords[2].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:67:        assert_eq!(chords[2].root.letter, NoteLetter::C);
+crates/mt/tests/harmony/test_diatonic.rs:69:        assert_eq!(chords[3].quality, Quality::Minor);
+crates/mt/tests/harmony/test_diatonic.rs:71:        assert_eq!(chords[4].quality, Quality::Minor);
+crates/mt/tests/harmony/test_diatonic.rs:73:        assert_eq!(chords[5].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:75:        assert_eq!(chords[6].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:85:        assert_eq!(chords[0].quality, Quality::Major);
+crates/mt/tests/harmony/test_diatonic.rs:86:        assert_eq!(chords[0].number, Number::MajorSeventh);
+crates/mt/tests/harmony/test_diatonic.rs:88:        assert_eq!(chords[1].quality, Quality::Minor);
+crates/mt/tests/harmony/test_diatonic.rs:89:        assert_eq!(chords[1].number, Number::Seventh);
+crates/mt/tests/harmony/test_diatonic.rs:91:        assert_eq!(chords[4].quality, Quality::Dominant);
+crates/mt/tests/harmony/test_diatonic.rs:92:        assert_eq!(chords[4].number, Number::Seventh);
+crates/mt/tests/harmony/test_diatonic.rs:94:        assert_eq!(chords[6].quality, Quality::HalfDiminished);
+crates/mt/tests/harmony/test_diatonic.rs:95:        assert_eq!(chords[6].number, Number::Seventh);
+crates/mt/tests/interval/test_between.rs:12:        let interval = Interval::between(&c, &c).unwrap();
+crates/mt/tests/interval/test_between.rs:13:        assert_eq!(interval.quality, Quality::Perfect);
+crates/mt/tests/interval/test_between.rs:14:        assert_eq!(interval.number, Number::Unison);
+crates/mt/tests/interval/test_between.rs:15:        assert_eq!(interval.semitone_count, 0);
+crates/mt/tests/interval/test_between.rs:22:        let interval = Interval::between(&c, &e).unwrap();
+crates/mt/tests/interval/test_between.rs:23:        assert_eq!(interval.quality, Quality::Major);
+crates/mt/tests/interval/test_between.rs:24:        assert_eq!(interval.number, Number::Third);
+crates/mt/tests/interval/test_between.rs:25:        assert_eq!(interval.semitone_count, 4);
+crates/mt/tests/interval/test_between.rs:32:        let interval = Interval::between(&c, &eb).unwrap();
+crates/mt/tests/interval/test_between.rs:33:        assert_eq!(interval.quality, Quality::Minor);
+crates/mt/tests/interval/test_between.rs:34:        assert_eq!(interval.number, Number::Third);
+crates/mt/tests/interval/test_between.rs:35:        assert_eq!(interval.semitone_count, 3);
+crates/mt/tests/interval/test_between.rs:43:        let interval = Interval::between(&f, &b).unwrap();
+crates/mt/tests/interval/test_between.rs:44:        assert_eq!(interval.quality, Quality::Augmented);
+crates/mt/tests/interval/test_between.rs:45:        assert_eq!(interval.number, Number::Fourth);
+crates/mt/tests/interval/test_between.rs:46:        assert_eq!(interval.semitone_count, 6);
+crates/mt/tests/interval/test_between.rs:54:        let interval = Interval::between(&f, &cb).unwrap();
+crates/mt/tests/interval/test_between.rs:55:        assert_eq!(interval.quality, Quality::Diminished);
+crates/mt/tests/interval/test_between.rs:56:        assert_eq!(interval.number, Number::Fifth);
+crates/mt/tests/interval/test_between.rs:57:        assert_eq!(interval.semitone_count, 6);
+crates/mt/tests/interval/test_between.rs:64:        let interval = Interval::between(&c, &g).unwrap();
+crates/mt/tests/interval/test_between.rs:65:        assert_eq!(interval.quality, Quality::Perfect);
+crates/mt/tests/interval/test_between.rs:66:        assert_eq!(interval.number, Number::Fifth);
+crates/mt/tests/interval/test_between.rs:67:        assert_eq!(interval.semitone_count, 7);
+crates/mt/tests/interval/test_between.rs:74:        let interval = Interval::between(&e, &f).unwrap();
+crates/mt/tests/interval/test_between.rs:75:        assert_eq!(interval.quality, Quality::Minor);
+crates/mt/tests/interval/test_between.rs:76:        assert_eq!(interval.number, Number::Second);
+crates/mt/tests/interval/test_between.rs:77:        assert_eq!(interval.semitone_count, 1);
+crates/mt/tests/interval/test_between.rs:84:        let interval = Interval::between(&c, &d).unwrap();
+crates/mt/tests/interval/test_between.rs:85:        assert_eq!(interval.quality, Quality::Major);
+crates/mt/tests/interval/test_between.rs:86:        assert_eq!(interval.number, Number::Second);
+crates/mt/tests/interval/test_between.rs:87:        assert_eq!(interval.semitone_count, 2);
+crates/mt/tests/interval/test_between.rs:95:        let interval = Interval::between(&fs, &bb).unwrap();
+crates/mt/tests/interval/test_between.rs:96:        assert_eq!(interval.number, Number::Fourth);
+crates/mt/tests/interval/test_between.rs:97:        assert_eq!(interval.semitone_count, 4);
+crates/mt/tests/interval/test_between.rs:98:        assert_eq!(interval.quality, Quality::Diminished);
+crates/mt/tests/interval/test_between.rs:106:        let interval = Interval::between(&c, &cs).unwrap();
+crates/mt/tests/interval/test_between.rs:107:        assert_eq!(interval.quality, Quality::Augmented);
+crates/mt/tests/interval/test_between.rs:108:        assert_eq!(interval.number, Number::Unison);
+crates/mt/tests/interval/test_between.rs:109:        assert_eq!(interval.semitone_count, 1);
+crates/mt/tests/interval/test_between.rs:116:        let interval = Interval::between(&c, &b).unwrap();
+crates/mt/tests/interval/test_between.rs:117:        assert_eq!(interval.quality, Quality::Major);
+crates/mt/tests/interval/test_between.rs:118:        assert_eq!(interval.number, Number::Seventh);
+crates/mt/tests/interval/test_between.rs:119:        assert_eq!(interval.semitone_count, 11);
+crates/mt/tests/interval/test_between.rs:126:        let interval = Interval::between(&c, &bb).unwrap();
+crates/mt/tests/interval/test_between.rs:127:        assert_eq!(interval.quality, Quality::Minor);
+crates/mt/tests/interval/test_between.rs:128:        assert_eq!(interval.number, Number::Seventh);
+crates/mt/tests/interval/test_between.rs:129:        assert_eq!(interval.semitone_count, 10);
+crates/mt/tests/interval/test_between.rs:136:        let interval = Interval::between(&c, &c).unwrap();
+crates/mt/tests/interval/test_between.rs:137:        assert_eq!(interval.number, Number::Unison);
+crates/mt/tests/interval/test_compound.rs:10:        let interval = Interval::from_semitone(13).unwrap();
+crates/mt/tests/interval/test_compound.rs:11:        assert_eq!(interval.quality, Quality::Minor);
+crates/mt/tests/interval/test_compound.rs:12:        assert_eq!(interval.number, Number::Ninth);
+crates/mt/tests/interval/test_compound.rs:13:        assert_eq!(interval.semitone_count, 13);
+crates/mt/tests/interval/test_compound.rs:18:        let interval = Interval::from_semitone(14).unwrap();
+crates/mt/tests/interval/test_compound.rs:19:        assert_eq!(interval.quality, Quality::Major);
+crates/mt/tests/interval/test_compound.rs:20:        assert_eq!(interval.number, Number::Ninth);
+crates/mt/tests/interval/test_compound.rs:25:        let interval = Interval::from_semitone(15).unwrap();
+crates/mt/tests/interval/test_compound.rs:26:        assert_eq!(interval.quality, Quality::Minor);
+crates/mt/tests/interval/test_compound.rs:27:        assert_eq!(interval.number, Number::Tenth);
+crates/mt/tests/interval/test_compound.rs:32:        let interval = Interval::from_semitone(17).unwrap();
+crates/mt/tests/interval/test_compound.rs:33:        assert_eq!(interval.quality, Quality::Perfect);
+crates/mt/tests/interval/test_compound.rs:34:        assert_eq!(interval.number, Number::Eleventh);
+crates/mt/tests/interval/test_compound.rs:40:        let interval = Interval::from_semitone(18).unwrap();
+crates/mt/tests/interval/test_compound.rs:41:        assert_eq!(interval.quality, Quality::Diminished);
+crates/mt/tests/interval/test_compound.rs:42:        assert_eq!(interval.number, Number::Twelfth);
+crates/mt/tests/interval/test_compound.rs:47:        let interval = Interval::from_semitone(19).unwrap();
+crates/mt/tests/interval/test_compound.rs:48:        assert_eq!(interval.quality, Quality::Perfect);
+crates/mt/tests/interval/test_compound.rs:49:        assert_eq!(interval.number, Number::Twelfth);
+crates/mt/tests/interval/test_compound.rs:54:        let interval = Interval::from_semitone(21).unwrap();
+crates/mt/tests/interval/test_compound.rs:55:        assert_eq!(interval.quality, Quality::Major);
+crates/mt/tests/interval/test_compound.rs:56:        assert_eq!(interval.number, Number::Thirteenth);
+crates/mt/tests/interval/test_compound.rs:61:        let interval = Interval::from_semitone(24).unwrap();
+crates/mt/tests/interval/test_compound.rs:62:        assert_eq!(interval.quality, Quality::Perfect);
+crates/mt/tests/interval/test_compound.rs:63:        assert_eq!(interval.number, Number::Fifteenth);
+crates/mt/tests/interval/test_compound.rs:68:        let simple = Interval::from_semitone(7).unwrap();
+crates/mt/tests/interval/test_compound.rs:70:        let compound = Interval::from_semitone(14).unwrap();
+crates/mt/tests/interval/test_compound.rs:72:        let octave = Interval::from_semitone(12).unwrap();
+crates/mt/tests/interval/test_compound.rs:78:        let compound = Interval::from_semitone(14).unwrap(); // Major 9th
+crates/mt/tests/interval/test_compound.rs:80:        assert_eq!(simple.quality, Quality::Major);
+crates/mt/tests/interval/test_compound.rs:81:        assert_eq!(simple.number, Number::Second);
+crates/mt/tests/interval/test_compound.rs:82:        assert_eq!(simple.semitone_count, 2);
+crates/mt/tests/interval/test_compound.rs:87:        let interval = Interval::from_semitone(7).unwrap(); // P5
+crates/mt/tests/interval/test_compound.rs:94:        assert!(Interval::from_semitone(25).is_err());
+crates/mt/tests/interval/test_interval.rs:19:        let major_second = Interval::from_semitone(2).unwrap();
+crates/mt/tests/interval/test_interval.rs:37:        let major_second = Interval::from_semitone(2).unwrap();
+crates/mt/tests/interval/test_interval.rs:47:        let octave_interval = Interval::from_semitone(12).unwrap();
+crates/mt/tests/interval/test_interval.rs:61:        let major_third = Interval::from_semitone(4).unwrap();
+crates/mt/tests/interval/test_interval.rs:71:        let p5 = Interval::from_semitone(7).unwrap();
+crates/mt/tests/interval/test_interval.rs:83:        let unison = Interval::from_semitone(0).unwrap();
+crates/mt/tests/interval/test_interval.rs:86:        assert_eq!(inverted.unwrap().semitone_count, unison.semitone_count);
+crates/mt/tests/interval/test_interval.rs:94:            let interval = Interval::from_semitone(list[i]).unwrap();
+crates/mt/tests/interval/test_interval.rs:97:            assert_eq!(inverted.unwrap().semitone_count, list[list.len() - i - 1]);
+crates/mt/tests/interval/test_interval.rs:104:            (Interval::from_semitone(0).unwrap(), "1"),
+crates/mt/tests/interval/test_interval.rs:105:            (Interval::from_semitone(1).unwrap(), "m2"),
+crates/mt/tests/interval/test_interval.rs:106:            (Interval::from_semitone(2).unwrap(), "M2"),
+crates/mt/tests/interval/test_interval.rs:107:            (Interval::from_semitone(3).unwrap(), "m3"),
+crates/mt/tests/interval/test_interval.rs:108:            (Interval::from_semitone(4).unwrap(), "M3"),
+crates/mt/tests/interval/test_interval.rs:109:            (Interval::from_semitone(5).unwrap(), "P4"),
+crates/mt/tests/interval/test_interval.rs:110:            (Interval::from_semitone(6).unwrap(), "T"),
+crates/mt/tests/interval/test_interval.rs:111:            (Interval::from_semitone(7).unwrap(), "P5"),
+crates/mt/tests/interval/test_interval.rs:112:            (Interval::from_semitone(8).unwrap(), "m6"),
+crates/mt/tests/interval/test_interval.rs:113:            (Interval::from_semitone(9).unwrap(), "M6"),
+crates/mt/tests/interval/test_interval.rs:114:            (Interval::from_semitone(10).unwrap(), "m7"),
+crates/mt/tests/interval/test_interval.rs:115:            (Interval::from_semitone(11).unwrap(), "M7"),
+crates/mt/tests/interval/test_interval.rs:116:            (Interval::from_semitone(12).unwrap(), "1"),
+crates/mt/tests/interval/test_interval.rs:127:        assert!(Interval::from_semitone(13).is_ok());
+crates/mt/tests/interval/test_interval.rs:128:        assert!(Interval::from_semitone(24).is_ok());
+crates/mt/tests/interval/test_interval.rs:129:        assert!(Interval::from_semitone(25).is_err());
+crates/mt/tests/interval/test_interval.rs:130:        assert!(Interval::from_semitone(100).is_err());
+crates/mt/tests/interval/test_interval.rs:131:        assert!(Interval::from_semitone(255).is_err());
+crates/mt/tests/interval/test_interval.rs:138:        let result = Interval::from_semitones(&semitones);
+crates/mt/tests/interval/test_interval.rs:143:            assert_eq!(intervals[i].semitone_count, semitone);
+crates/mt/tests/interval/test_interval.rs:148:        assert!(Interval::from_semitones(&empty).is_err());
+crates/mt/tests/interval/test_interval.rs:152:        assert!(Interval::from_semitones(&invalid_semitones).is_err());
+crates/mt/tests/interval/test_interval.rs:156:        assert!(Interval::from_semitones(&compound_semitones).is_ok());
+crates/mt/tests/interval/test_interval.rs:167:        let major_third = Interval::from_semitone(4).unwrap();
+crates/mt/tests/interval/test_interval.rs:168:        let minor_third = Interval::from_semitone(3).unwrap();
+crates/mt/tests/interval/test_interval.rs:171:        let notes = Interval::to_notes(root.clone(), intervals);
+crates/mt/tests/interval/test_interval.rs:197:        let perfect_fifth = Interval::from_semitone(7).unwrap();
+crates/mt/tests/interval/test_interval.rs:198:        let perfect_fourth = Interval::from_semitone(5).unwrap();
+crates/mt/tests/interval/test_interval.rs:201:        let notes = Interval::to_notes_reverse(root.clone(), intervals);
+crates/mt/tests/interval/test_interval.rs:222:        let unison = Interval::from_semitone(0).unwrap();
+crates/mt/tests/interval/test_interval.rs:223:        assert_eq!(unison.quality, Quality::Perfect);
+crates/mt/tests/interval/test_interval.rs:224:        assert_eq!(unison.number, Number::Unison);
+crates/mt/tests/interval/test_interval.rs:226:        let perfect_fourth = Interval::from_semitone(5).unwrap();
+crates/mt/tests/interval/test_interval.rs:227:        assert_eq!(perfect_fourth.quality, Quality::Perfect);
+crates/mt/tests/interval/test_interval.rs:228:        assert_eq!(perfect_fourth.number, Number::Fourth);
+crates/mt/tests/interval/test_interval.rs:230:        let perfect_fifth = Interval::from_semitone(7).unwrap();
+crates/mt/tests/interval/test_interval.rs:231:        assert_eq!(perfect_fifth.quality, Quality::Perfect);
+crates/mt/tests/interval/test_interval.rs:232:        assert_eq!(perfect_fifth.number, Number::Fifth);
+crates/mt/tests/interval/test_interval.rs:234:        let octave = Interval::from_semitone(12).unwrap();
+crates/mt/tests/interval/test_interval.rs:235:        assert_eq!(octave.quality, Quality::Perfect);
+crates/mt/tests/interval/test_interval.rs:236:        assert_eq!(octave.number, Number::Octave);
+crates/mt/tests/interval/test_interval.rs:239:        let major_second = Interval::from_semitone(2).unwrap();
+crates/mt/tests/interval/test_interval.rs:240:        assert_eq!(major_second.quality, Quality::Major);
+crates/mt/tests/interval/test_interval.rs:241:        assert_eq!(major_second.number, Number::Second);
+crates/mt/tests/interval/test_interval.rs:243:        let major_third = Interval::from_semitone(4).unwrap();
+crates/mt/tests/interval/test_interval.rs:244:        assert_eq!(major_third.quality, Quality::Major);
+crates/mt/tests/interval/test_interval.rs:245:        assert_eq!(major_third.number, Number::Third);
+crates/mt/tests/interval/test_interval.rs:248:        let minor_second = Interval::from_semitone(1).unwrap();
+crates/mt/tests/interval/test_interval.rs:249:        assert_eq!(minor_second.quality, Quality::Minor);
+crates/mt/tests/interval/test_interval.rs:250:        assert_eq!(minor_second.number, Number::Second);
+crates/mt/tests/interval/test_interval.rs:252:        let minor_third = Interval::from_semitone(3).unwrap();
+crates/mt/tests/interval/test_interval.rs:253:        assert_eq!(minor_third.quality, Quality::Minor);
+crates/mt/tests/interval/test_interval.rs:254:        assert_eq!(minor_third.number, Number::Third);
+crates/mt/tests/interval/test_interval.rs:257:        let tritone = Interval::from_semitone(6).unwrap();
+crates/mt/tests/interval/test_interval.rs:258:        assert_eq!(tritone.quality, Quality::Diminished);
+crates/mt/tests/interval/test_interval.rs:259:        assert_eq!(tritone.number, Number::Fifth);
+crates/mt/tests/interval/test_interval.rs:267:        let minor_second = Interval::from_semitone(1).unwrap();
+crates/mt/tests/interval/test_interval.rs:268:        assert_eq!(minor_second.step, Some(Step::Half));
+crates/mt/tests/interval/test_interval.rs:270:        let major_second = Interval::from_semitone(2).unwrap();
+crates/mt/tests/interval/test_interval.rs:271:        assert_eq!(major_second.step, Some(Step::Whole));
+crates/mt/tests/interval/test_interval.rs:273:        let tritone = Interval::from_semitone(6).unwrap();
+crates/mt/tests/interval/test_interval.rs:274:        assert_eq!(tritone.step, Some(Step::Tritone));
+crates/mt/tests/interval/test_interval.rs:277:        let major_third = Interval::from_semitone(4).unwrap();
+crates/mt/tests/interval/test_interval.rs:278:        assert_eq!(major_third.step, None);
+crates/mt/tests/interval/test_interval.rs:280:        let perfect_fifth = Interval::from_semitone(7).unwrap();
+crates/mt/tests/interval/test_interval.rs:281:        assert_eq!(perfect_fifth.step, None);
+crates/mt/tests/interval/test_interval.rs:288:        let result = Interval::from_semitones(empty);
+crates/mt/tests/neo_riemannian/test_nr.rs:12:        let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:14:        assert_eq!(result.quality, Quality::Minor);
+crates/mt/tests/neo_riemannian/test_nr.rs:15:        assert_eq!(result.root.as_u8(), 0);
+crates/mt/tests/neo_riemannian/test_nr.rs:20:        let c_minor = Chord::new(Pitch::from(C), Quality::Minor, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:22:        assert_eq!(result.quality, Quality::Major);
+crates/mt/tests/neo_riemannian/test_nr.rs:23:        assert_eq!(result.root.as_u8(), 0);
+crates/mt/tests/neo_riemannian/test_nr.rs:28:        let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:30:        assert_eq!(result.quality, Quality::Minor);
+crates/mt/tests/neo_riemannian/test_nr.rs:31:        assert_eq!(result.root.as_u8(), 9); // A
+crates/mt/tests/neo_riemannian/test_nr.rs:36:        let a_minor = Chord::new(Pitch::from(A), Quality::Minor, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:38:        assert_eq!(result.quality, Quality::Major);
+crates/mt/tests/neo_riemannian/test_nr.rs:39:        assert_eq!(result.root.as_u8(), 0); // C
+crates/mt/tests/neo_riemannian/test_nr.rs:44:        let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:46:        assert_eq!(result.quality, Quality::Minor);
+crates/mt/tests/neo_riemannian/test_nr.rs:47:        assert_eq!(result.root.as_u8(), 4); // E
+crates/mt/tests/neo_riemannian/test_nr.rs:52:        let e_minor = Chord::new(Pitch::from(E), Quality::Minor, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:54:        assert_eq!(result.quality, Quality::Major);
+crates/mt/tests/neo_riemannian/test_nr.rs:55:        assert_eq!(result.root.as_u8(), 0); // C
+crates/mt/tests/neo_riemannian/test_nr.rs:60:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:63:        assert_eq!(result.root.as_u8(), chord.root.as_u8());
+crates/mt/tests/neo_riemannian/test_nr.rs:64:        assert_eq!(result.quality, chord.quality);
+crates/mt/tests/neo_riemannian/test_nr.rs:69:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:72:        assert_eq!(result.root.as_u8(), chord.root.as_u8());
+crates/mt/tests/neo_riemannian/test_nr.rs:73:        assert_eq!(result.quality, chord.quality);
+crates/mt/tests/neo_riemannian/test_nr.rs:78:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:81:        assert_eq!(result.root.as_u8(), chord.root.as_u8());
+crates/mt/tests/neo_riemannian/test_nr.rs:82:        assert_eq!(result.quality, chord.quality);
+crates/mt/tests/neo_riemannian/test_nr.rs:87:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+crates/mt/tests/neo_riemannian/test_nr.rs:91:        assert_eq!(chain[0].root.as_u8(), 0); // C major
+crates/mt/tests/neo_riemannian/test_nr.rs:92:        assert_eq!(chain[1].quality, Quality::Minor); // C minor (after P)
+crates/mt/tests/neo_riemannian/test_nr.rs:97:        let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Seventh);
+crates/mt/tests/neo_riemannian/test_nr.rs:103:        let chord = Chord::new(Pitch::from(C), Quality::Diminished, Number::Triad);
+crates/mt/tests/note/test_enharmonic.rs:56:        let interval = Interval::from_semitone(4).unwrap();
+crates/mt/tests/note/test_enharmonic.rs:64:        let interval = Interval::from_semitone(7).unwrap();
+crates/mt/tests/note/test_enharmonic.rs:72:        let interval = Interval::from_semitone(1).unwrap(); // minor second
+crates/mt/tests/note/test_enharmonic.rs:80:        let interval = Interval::from_semitone(1).unwrap(); // minor second
+crates/mt/tests/note/test_enharmonic.rs:88:        let interval = Interval::from_semitone(6).unwrap();
+crates/mt/tests/note/test_notes_trait.rs:13:        let c_major = Chord::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:25:        let c_major_scale = Scale::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:42:        let g_major_scale = Scale::from_regex("G major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:58:        let f_major_scale = Scale::from_regex("F major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:74:        let d_minor = Chord::from_regex("D minor").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:83:        let fs_major = Chord::from_regex("F# major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:95:        let c_major = Scale::from_regex("C major").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:113:        let c_maj7 = Chord::from_regex("C major seventh").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:126:        let b_dim = Chord::from_regex("B diminished").unwrap();
+crates/mt/tests/note/test_notes_trait.rs:138:        let c_chromatic = Scale::from_regex("C chromatic").unwrap();
+crates/mt/tests/note/test_pitch.rs:206:        let major_third = Interval::from_semitone(4).unwrap();
+crates/mt/tests/note/test_pitch.rs:233:        let chord = theory::chord::Chord::new(
+crates/mt/tests/note/test_pitch.rs:240:        assert_eq!(chord.root, deserialized.root);
+crates/mt/tests/note/test_pitch.rs:241:        assert_eq!(chord.quality, deserialized.quality);
+crates/mt/tests/quartal/test_types.rs:92:    assert_eq!(qis.intervals(), [4, 5, 6]);
+crates/mt/tests/quintal/test_modes.rs:341:        .find(|s| s.scale_type() == ScaleType::PentatonicMajor && s.root() == 0);
+crates/mt/tests/quintal/test_modes.rs:354:        .find(|s| s.scale_type() == ScaleType::WholeTone);
+crates/mt/tests/quintal/test_modes.rs:383:        let intervals = orbit.representative().intervals();
+crates/mt/tests/quintal/test_modes.rs:465:    assert_eq!(chromatic.root(), 7);
+crates/mt/tests/quintal/test_modes.rs:471:                .root(),
+crates/mt/tests/quintal/test_modes.rs:563:        .filter(|p| p.scale_type() == ScaleType::Octatonic && p.root() == 1)
+crates/mt/tests/quintal/test_modes.rs:697:            assert_eq!(parent.scale_type(), scale_type(kind));
+crates/mt/tests/quintal/test_modes.rs:698:            assert_eq!(parent.root(), *root);
+crates/mt/tests/quintal/test_modes.rs:871:    assert_eq!(restored.parent_scales()[0].root(), 0);
+crates/mt/tests/quintal/test_modes.rs:889:        restored.parent_scales()[0].scale_type(),
+crates/mt/tests/quintal/test_modes.rs:893:        restored.parent_scales()[1].scale_type(),
+crates/mt/tests/quintal/test_orbit.rs:252:        let [a, b, c] = is.intervals();
+crates/mt/tests/quintal/test_stack_contract.rs:340:            quartal.intervals(),
+crates/mt/tests/quintal/test_types.rs:120:        assert_eq!(is.intervals(), [6, 7, 8]);
+crates/mt/tests/scale/test_additional_scales.rs:27:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:38:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:49:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:63:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:74:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:85:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:99:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:110:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:121:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:135:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:146:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:167:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:178:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:189:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:208:        let scale = Scale::from_regex("C pentatonic major").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:209:        assert_eq!(scale.scale_type, ScaleType::PentatonicMajor);
+crates/mt/tests/scale/test_additional_scales.rs:210:        assert_eq!(scale.mode, Some(Mode::PentatonicMajor));
+crates/mt/tests/scale/test_additional_scales.rs:214:        let scale = Scale::from_regex("A pentatonic minor").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:215:        assert_eq!(scale.scale_type, ScaleType::PentatonicMinor);
+crates/mt/tests/scale/test_additional_scales.rs:216:        assert_eq!(scale.mode, Some(Mode::PentatonicMinor));
+crates/mt/tests/scale/test_additional_scales.rs:220:        let scale = Scale::from_regex("E blues").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:221:        assert_eq!(scale.scale_type, ScaleType::Blues);
+crates/mt/tests/scale/test_additional_scales.rs:222:        assert_eq!(scale.mode, Some(Mode::Blues));
+crates/mt/tests/scale/test_additional_scales.rs:226:        let scale = Scale::from_regex("F chromatic").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:227:        assert_eq!(scale.scale_type, ScaleType::Chromatic);
+crates/mt/tests/scale/test_additional_scales.rs:228:        assert_eq!(scale.mode, Some(Mode::Chromatic));
+crates/mt/tests/scale/test_additional_scales.rs:231:        let scale = Scale::from_regex("G whole tone").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:232:        assert_eq!(scale.scale_type, ScaleType::WholeTone);
+crates/mt/tests/scale/test_additional_scales.rs:233:        assert_eq!(scale.mode, Some(Mode::WholeTone));
+crates/mt/tests/scale/test_additional_scales.rs:239:        let scale1 = Scale::from_regex("C pent maj").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:240:        let scale2 = Scale::from_regex("C pentatonic major").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:241:        assert_eq!(scale1.scale_type, scale2.scale_type);
+crates/mt/tests/scale/test_additional_scales.rs:242:        assert_eq!(scale1.mode, scale2.mode);
+crates/mt/tests/scale/test_additional_scales.rs:244:        let scale1 = Scale::from_regex("A pent min").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:245:        let scale2 = Scale::from_regex("A pentatonic minor").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:246:        assert_eq!(scale1.scale_type, scale2.scale_type);
+crates/mt/tests/scale/test_additional_scales.rs:247:        assert_eq!(scale1.mode, scale2.mode);
+crates/mt/tests/scale/test_additional_scales.rs:249:        let scale1 = Scale::from_regex("D wholetone").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:250:        let scale2 = Scale::from_regex("D whole tone").unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:251:        assert_eq!(scale1.scale_type, scale2.scale_type);
+crates/mt/tests/scale/test_additional_scales.rs:252:        assert_eq!(scale1.mode, scale2.mode);
+crates/mt/tests/scale/test_additional_scales.rs:258:        let scale = Scale::new(
+crates/mt/tests/scale/test_additional_scales.rs:278:        let scale = Scale::new(
+crates/mt/tests/scale/test_exotic_scales.rs:45:                Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();
+crates/mt/tests/scale/test_exotic_scales.rs:67:                Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();
+crates/mt/tests/scale/test_exotic_scales.rs:110:                Scale::new(ScaleType::Diatonic, tonic, 4, mode, Direction::Ascending).unwrap();
+crates/mt/tests/scale/test_identify.rs:16:        let matches = Scale::identify(&notes);
+crates/mt/tests/scale/test_identify.rs:28:        let matches = Scale::identify(&notes);
+crates/mt/tests/scale/test_identify.rs:42:        let matches = Scale::identify(&notes);
+crates/mt/tests/scale/test_identify.rs:55:        let matches = Scale::identify(&notes);
+crates/mt/tests/scale/test_identify.rs:63:        let matches = Scale::identify(&[]);
+crates/mt/tests/scale/test_identify.rs:71:        let matches = Scale::identify(&notes);
+crates/mt/tests/scale/test_regex.rs:83:            let scale = Scale::from_regex(string).unwrap();
+crates/mt/tests/scale/test_regex.rs:84:            assert_eq!(scale.mode.unwrap(), mode);
+crates/mt/tests/scale/test_regex.rs:85:            assert_eq!(scale.tonic, pitch);
+crates/mt/tests/scale/test_regex.rs:86:            assert_eq!(scale.scale_type, scale_type);
+crates/mt/tests/scale/test_scale.rs:41:                Scale::new(*scale_type, Pitch::from(C), 4, *mode, Direction::Ascending).unwrap();
+crates/mt/tests/scale/test_scale.rs:47:                    Scale::new(*scale_type, Pitch::from(C), 4, *mode, Direction::Descending)
+crates/mt/tests/scale/test_scale.rs:54:            if scale_ascending.scale_type == Diatonic {
+crates/mt/tests/scale/test_scale.rs:55:                if let Some(mode) = scale_ascending.mode {
+crates/mt/tests/scale/test_scale.rs:62:        let mel_minor_desc = Scale::new(
+crates/mt/tests/scale/test_scale.rs:76:        let scale = Scale::new(
+crates/mt/tests/scale/test_scale.rs:92:        let scale = Scale::new(
+crates/mt/tests/scale/test_scale.rs:104:                Interval::from_semitone(0).unwrap(),
+crates/mt/tests/scale/test_scale.rs:105:                Interval::from_semitone(2).unwrap(),
+crates/mt/tests/scale/test_scale.rs:106:                Interval::from_semitone(4).unwrap(),
+crates/mt/tests/scale/test_scale.rs:107:                Interval::from_semitone(5).unwrap(),
+crates/mt/tests/scale/test_scale.rs:108:                Interval::from_semitone(7).unwrap(),
+crates/mt/tests/scale/test_scale.rs:109:                Interval::from_semitone(9).unwrap(),
+crates/mt/tests/scale/test_scale.rs:110:                Interval::from_semitone(11).unwrap(),
+crates/mt/tests/scale/test_scale.rs:273:            let scale1 = Scale::new(
+crates/mt/tests/scale/test_scale.rs:282:            let scale2 = Scale::new(
+crates/mt/tests/scale/test_scale.rs:324:                Scale::from_regex(invalid_scale).is_err(),
+crates/mt/tests/scale/test_scale.rs:333:        let default_scale = Scale::default();
+crates/mt/tests/scale/test_scale.rs:334:        assert_eq!(default_scale.tonic, Pitch::new(NoteLetter::C, 0));
+crates/mt/tests/scale/test_scale.rs:336:        assert_eq!(default_scale.scale_type, ScaleType::Diatonic);
+crates/mt/tests/scale/test_scale.rs:337:        assert_eq!(default_scale.mode, Some(Mode::Ionian));
+crates/mt/tests/scale/test_scale.rs:338:        assert_eq!(default_scale.direction, Direction::Ascending);
+crates/mt/tests/scale/test_scale.rs:344:            Scale::from_regex_in_direction("C major", Direction::Descending).unwrap();
+crates/mt/tests/scale/test_scale.rs:361:        let dorian = Scale::new(
+crates/mt/tests/set_class/test_set_class.rs:10:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:19:        let pcs = PitchClassSet::new(&[13, 16, 19]);
+crates/mt/tests/set_class/test_set_class.rs:28:        let pcs = PitchClassSet::new(&[0, 0, 4, 7, 7]);
+crates/mt/tests/set_class/test_set_class.rs:34:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:43:        let pcs = PitchClassSet::new(&[10, 11]);
+crates/mt/tests/set_class/test_set_class.rs:52:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:61:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:67:        let pcs = PitchClassSet::new(&[7, 0, 4]);
+crates/mt/tests/set_class/test_set_class.rs:73:        let pcs = PitchClassSet::new(&[11, 0, 1]);
+crates/mt/tests/set_class/test_set_class.rs:80:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:86:        let pcs = PitchClassSet::new(&[0, 3, 7]);
+crates/mt/tests/set_class/test_set_class.rs:93:        let c = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:94:        let d = PitchClassSet::new(&[2, 6, 9]);
+crates/mt/tests/set_class/test_set_class.rs:103:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:111:        let pcs = PitchClassSet::new(&[0, 1, 2]);
+crates/mt/tests/set_class/test_set_class.rs:118:        let pcs = PitchClassSet::new(&[0, 6]);
+crates/mt/tests/set_class/test_set_class.rs:124:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:130:        let pcs = PitchClassSet::new(&[0, 3, 6]);
+crates/mt/tests/set_class/test_set_class.rs:136:        let pcs = PitchClassSet::new(&[0, 4, 8]);
+crates/mt/tests/set_class/test_set_class.rs:142:        let pcs = PitchClassSet::new(&[0, 1, 2]);
+crates/mt/tests/set_class/test_set_class.rs:149:        let pcs = PitchClassSet::new(&[0, 3, 6, 9]);
+crates/mt/tests/set_class/test_set_class.rs:156:        let pcs = PitchClassSet::new(&[2, 6, 9]);
+crates/mt/tests/set_class/test_set_class.rs:162:        let pcs = PitchClassSet::new(&[]);
