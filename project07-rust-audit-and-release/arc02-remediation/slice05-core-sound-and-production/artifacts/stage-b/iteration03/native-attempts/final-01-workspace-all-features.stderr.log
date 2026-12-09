@@ -1,0 +1,37 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+error[E0599]: no method named `quality` found for struct `DiatonicChord` in the current scope
+   --> crates/mt/tests/coverage.rs:446:26
+    |
+446 |     assert_eq!(chords[0].quality(), ChordQuality::Major);
+    |                          ^^^^^^^ field, not a method
+    |
+help: remove the arguments
+    |
+446 -     assert_eq!(chords[0].quality(), ChordQuality::Major);
+446 +     assert_eq!(chords[0].quality, ChordQuality::Major);
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+446 |     assert_eq!(chords[0].chord.quality(), ChordQuality::Major);
+    |                          ++++++
+
+error[E0599]: no method named `quality` found for struct `DiatonicChord` in the current scope
+   --> crates/mt/tests/coverage.rs:447:26
+    |
+447 |     assert_eq!(chords[1].quality(), ChordQuality::Minor);
+    |                          ^^^^^^^ field, not a method
+    |
+help: remove the arguments
+    |
+447 -     assert_eq!(chords[1].quality(), ChordQuality::Minor);
+447 +     assert_eq!(chords[1].quality, ChordQuality::Minor);
+    |
+help: one of the expressions' fields has a method of the same name
+    |
+447 |     assert_eq!(chords[1].chord.quality(), ChordQuality::Minor);
+    |                          ++++++
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `music-comp-mt` (test "coverage") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
