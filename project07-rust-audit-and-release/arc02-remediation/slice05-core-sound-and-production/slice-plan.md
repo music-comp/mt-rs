@@ -1,6 +1,6 @@
 # Signed sound and checked core note production
 
-Status: cc-prompt-iteration01.md issued at planning7d4c527a1a0da56167fc8146d50738efed12ce0d to existing CC-A /root/cc05_production, configured OpenAI gpt-6-luna/high. Only focused read-only correction intake is active; Root retains product source and every build directory. Frozen unaccepted19-path overlay on HEAD2e8cf1f/tree832b4169/lockbd95283 unchanged. Original missed Make-before-command duty and unsaved raw-history limits remain explicit; no source reimplementation or original-chronology waiver. A later separate Root build-only transfer is required for the three new logged A validators. All9 rows remain open; B held; this current issue administration supersedes dated prepared-only state below.
+Status: correction01 issued7d4c527; same CC-A completed67-line fb57e447 focused read-only intake and CDC/Root checked3e40ec42 checkpoint. Root authorizes only the absolute SOURCE/target build directory for the three fresh logged A validators, effective on a separate explicit follow-up after this snapshot. Every product source byte remains Root-owned/read-only at unaccepted19-path tree832b4169 on HEAD2e8cf1f/lockbd95283. Original missed Make duty/raw-history limits remain; all9 rows/B/final acceptance stay open. This factual current transfer administration supersedes dated preparation/phase0-only states below.
 
 ## Usable outcome and protected boundary
 
