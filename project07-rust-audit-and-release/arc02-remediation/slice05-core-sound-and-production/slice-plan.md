@@ -1,6 +1,6 @@
 # Signed sound and checked core note production
 
-Status: current assignment cc-prompt-iteration04.md, issued from immutable planning2c67403c591d086d1e7bae6915477d681147dd1c (fee4dece), same B /root/cc05_completion, OpenAI gpt-6-luna/high. Read-only phase0 intake/STOP only after publication; Root retains all source/build/Git ownership. Unaccepted source7ae5/patchfe600f75,165/40/HEAD2e8/lockbd unchanged. Four actual refinements of5 used; all9/source/higher acceptance open.
+Status: current immutable04 (2c67403c/fee4dece), same B/Luna High. Root reviewed full80-line intake and CDC cf88310c plus actual unchanged165-input7ae5 source. Scoped Source/absolute target transfer approved only on separate explicit follow-up after publication. Actual04 full Make reload remains pending before first native. All original B duties, ten fresh final gates/consumers and all9/source/higher acceptance remain; fourth refinement of5.
 
 ## Usable outcome and protected boundary
 
@@ -83,3 +83,5 @@ Measured phase0 refresh is approximately250KB including current/initial/03 promp
 2026-12-09 v1.13 — Root reviewed the complete frozen57-line/15193-byte04 prompt (fee4dece), new readiness/history and exact four-owner source/diagnostics, independently verified both837/1403-byte module block hashes, every165 input/unchanged lock/index and original9 first-five/prompt preservation. Root agrees with the source-grounded four-file remedy and complete original B duties; authoring/iteration/CG-L/CG-F/evidence guidance was loaded. Root all-target/all-feature diagnostic is a separately observed101 on unchanged7ae5 and substitutes for no final doer gate. Draft approved for read-only phase0 issue after publication; source/build permission and final acceptance remain withheld.
 
 2026-12-09 v1.14 — Root issues immutable04 from2c67403c591d086d1e7bae6915477d681147dd1c (promptfee4deceeffd60db1c855742740a42a85ba5354fe31b5889366a419c5b562b12) to the same selected B for actual read-only current-source intake/STOP only after publication. Fourth actual refinement of five; all source/targets/index/Git remain Root. No source/native transfer, criterion change or acceptance.
+
+2026-12-09 v1.15 — Root read complete80-line B04 intake/preserved67 prefix and full CDC cf88310c checkpoint, independently checked165 tuples/actual source/initial protection. Appendix correctly names guarded harmony/diatonic empty fallback versus typed NR propagation; no source repair implied. Fresh actual Make scopes remain explicitly pending before new native. Root approves exact original/03/04 B scope and exclusive absolute Source/target transfer effective only after published decision and separate follow-up. Fourth refinement of5; no source or row acceptance.
