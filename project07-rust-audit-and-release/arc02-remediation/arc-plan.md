@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Six bounded remediation capabilities are independently accepted; parser06 C2/4922d4d5 is accepted but awaits Root source integration. Latest integrated/pushed source remains1923fcf from05. A04 remains open for07/composition; stable15/A14 is next after accepted06 Git revalidation. Earlier source/status summaries below are historical; the current table/latest bubble-up govern.
+Status: active. Six bounded remediation capabilities are independently accepted and integrated/pushed; latest source is cf6d5dd554926b692d4f4f22f234d4321f616f54 from parser06. All165 committed blobs match its accepted4922d4d5 candidate, clean source/lock and GitHub readback verified. A04 remains open for07/composition; stable15/A14 scientific octaves is next. Earlier source/status summaries below are historical; the current table/latest bubble-up govern.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -21,8 +21,8 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 03 | A11 | Dependent metadata and canonical graph ingestion — accepted source 89a727e |
 | 04 | A03 | Normalized undirected centrality — independently accepted/integrated source 2e8cf1f |
 | 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and caller plumbing — independently accepted/integrated/pushed source1923fcf |
-| 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence and explicit fallback teaching — independently accepted C2/4922d4d5; Root integration pending |
-| 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation, including callers/finite boundaries/docs and release migration — execute after06before07 |
+| 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence and explicit fallback teaching — independently accepted C2/4922d4d5; integrated/pushed sourcecf6d5dd |
+| 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation, including callers/finite boundaries/docs and release migration — initial slice15-scientific-oth-octaves open set prepared from acceptedcf6d5dd, issue/transfer on Root dispatch |
 | 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy |
 | 08 | A13 | Canonical set normal-order packing with preserved T/I/prime/Forte and OTH/export behavior |
 | 09 | A05 | Coherent finite harmonization/candidate/result repair |
@@ -147,3 +147,9 @@ A04 remains open until parser06 and assignment07 compose with this capability. N
 3. **Scope and remaining owners:** all nine rows/initial14 paths plus exact two-prose correction accounted. A04 stays open for assignment07/composition. Adopted scientific-octave A14/stable15 follows Root's accepted06 integration/revalidation before07; old OTH constructor behavior is not release-ready. All16 findings/15 capabilities and remaining theory/CLI/package/manual/release/Operator gates remain owned and open.
 
 - 2026-12-09 v1.15 — Slice06 independently accepted C2/4922d4d5 with all nine original rows, preserved failed history and retrospective. Current06 table/status and A04 evidence updated; Root source integration still pending. No structural change, criterion rewrite or higher acceptance.
+
+
+- 2026-12-09 v1.16 — Root integrated/pushed accepted parser06 as cf6d5dd554926b692d4f4f22f234d4321f616f54 after complete acceptance/retro review and exact165 Git-blob readback. Clean source/ignoredlockbd95283 and GitHub ls-remote verified; slice06 artifacts/root-source-integration.json. Six capabilities integrated; A04 stays open for07/composition, separate scientific-octave15/A14 next. No other finding/release/higher gate closes.
+
+
+- 2026-12-09 v1.17 — Root opened the complete initial stable15-scientific-oth-octaves set after accepted06 Git/remote revalidation at cf6d5dd, preserving all9 A14 slice criteria and16-path guard. Root current150-input octave replay/99 full lines and14 unchanged code-owner checks resolve actual predecessor applicability; three CF posture guides now explicit, current sizing/headroom and all native/consumer/SMF proof retained. Fresh selected CC /root/cc15 (OpenAI gpt-6-luna/high), independent /root/cdc (OpenAI gpt-6.1-sol/high); publication/separate explicit Source-target dispatch govern execution. No15 source implementation or acceptance yet.
