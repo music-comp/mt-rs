@@ -1,0 +1,89 @@
+
+### make lint
+cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x
+CARGO_TARGET_DIR=/private/tmp/mt-rs-cc12-target
+exit=2
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+[1;32m✓ Format check passed[0m
+[1;36m• Running clippy (default features)...[0m
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+    Checking strum v0.28.0
+    Checking itoa v1.0.19
+    Checking either v1.19.0
+    Checking utf8parse v0.2.2
+    Checking anstyle-query v1.1.6
+    Checking anstyle v1.0.15
+    Checking colorchoice v1.0.6
+    Checking is_terminal_polyfill v1.70.2
+    Checking clap_lex v1.1.2
+    Checking strsim v0.11.1
+    Checking serde_core v1.0.229
+    Checking crossbeam-utils v0.8.23
+    Checking zmij v1.0.23
+    Checking thiserror v2.0.21
+    Checking anstyle-parse v1.0.1
+    Checking anstream v1.0.1
+    Checking aho-corasick v1.1.5
+    Checking crossbeam-epoch v0.9.21
+    Checking clap_builder v4.6.10
+    Checking crossbeam-deque v0.8.8
+    Checking rayon-core v1.13.0
+    Checking rayon v1.12.0
+    Checking regex-automata v0.4.19
+    Checking clap v4.6.10
+    Checking serde v1.0.229
+    Checking serde_json v1.0.154
+    Checking midly v0.5.3
+    Checking regex v1.13.2
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+error: useless use of `format!`
+   --> crates/mt/examples/harmonize_melody.rs:415:20
+    |
+415 | ... = format!("Melody: C4\u{2013}D4\u{2013}E4\u{2013}D4\u{2013}G4\u{2013}A4\u{2013}C5 (MIDI 60, 62, 64, 62, 67, 69, 72)\n\n");
+    |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ help: consider using `.to_string()`: `"Melody: C4\u{2013}D4\u{2013}E4\u{2013}D4\u{2013}G4\u{2013}A4\u{2013}C5 (MIDI 60, 62, 64, 62, 67, 69, 72)\n\n".to_string()`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#useless_format
+    = note: `-D clippy::useless-format` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::useless_format)]`
+
+error: could not compile `music-comp-mt` (example "harmonize_melody") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+make: *** [lint] Error 101
+
+
+### make lint repaired rerun
+cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x
+CARGO_TARGET_DIR=/private/tmp/mt-rs-cc12-target
+exit=0
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+[1;32m✓ Format check passed[0m
+[1;36m• Running clippy (default features)...[0m
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+[1;32m✓ Clippy (default) passed[0m
+[1;36m• Running clippy (all features)...[0m
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.83s
+[1;32m✓ Clippy (all features) passed[0m
+
+
+### make docs pre-final
+cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x
+CARGO_TARGET_DIR=/private/tmp/mt-rs-cc12-target
+exit=0
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+ Documenting music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+ Documenting music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.19s
+   Generated /private/tmp/mt-rs-cc12-target/doc/music_comp_mt/index.html and 1 other file
+
+Docs are available here:
+ * target/doc/music_comp_mt
+ * file:///Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/doc/music_comp_mt/index.html
+
+

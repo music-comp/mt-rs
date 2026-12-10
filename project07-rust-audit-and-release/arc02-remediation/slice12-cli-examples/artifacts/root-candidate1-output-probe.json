@@ -1,0 +1,119 @@
+{
+  "actor": "Root",
+  "utc": "2026-12-10T13:24:31.824321+00:00",
+  "platform": "macOS-15.6.1-arm64-arm-64bit-Mach-O",
+  "source_tree": "822b9c62a4f1f20a5c06d7d642756c691a7490ed133c03e698bf64ce24e9068c",
+  "authority": "CC12 explicitly stopped/returned Source/native/target; Root runs actual stopped built binaries only, no Source or target mutation",
+  "results": [
+    {
+      "profile": "debug",
+      "argv": [
+        "/private/tmp/mt-rs-cc12-target/debug/mt",
+        "--help"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "binary_sha256": "b070b09dc5181793a7df1cc9d6dd2be104116548315a04efbf25d7e663d5e878",
+      "exit": 0,
+      "stderr": "",
+      "stdout_fault": "Real inherited stdout fd opened O_RDONLY on /dev/null; writes fail EBADF",
+      "expected": "help/version/application stdout non-BrokenPipe failure =>1; structural Clap error remains2"
+    },
+    {
+      "profile": "debug",
+      "argv": [
+        "/private/tmp/mt-rs-cc12-target/debug/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "binary_sha256": "b070b09dc5181793a7df1cc9d6dd2be104116548315a04efbf25d7e663d5e878",
+      "exit": 0,
+      "stderr": "",
+      "stdout_fault": "Real inherited stdout fd opened O_RDONLY on /dev/null; writes fail EBADF",
+      "expected": "help/version/application stdout non-BrokenPipe failure =>1; structural Clap error remains2"
+    },
+    {
+      "profile": "debug",
+      "argv": [
+        "/private/tmp/mt-rs-cc12-target/debug/mt",
+        "oth",
+        "modes",
+        "--opening",
+        "1"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "binary_sha256": "b070b09dc5181793a7df1cc9d6dd2be104116548315a04efbf25d7e663d5e878",
+      "exit": 0,
+      "stderr": "",
+      "stdout_fault": "Real inherited stdout fd opened O_RDONLY on /dev/null; writes fail EBADF",
+      "expected": "help/version/application stdout non-BrokenPipe failure =>1; structural Clap error remains2"
+    },
+    {
+      "profile": "debug",
+      "argv": [
+        "/private/tmp/mt-rs-cc12-target/debug/mt",
+        "--no-such-flag"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "binary_sha256": "b070b09dc5181793a7df1cc9d6dd2be104116548315a04efbf25d7e663d5e878",
+      "exit": 2,
+      "stderr": "error: unexpected argument '--no-such-flag' found\n\nUsage: mt <COMMAND>\n\nFor more information, try '--help'.\n",
+      "stdout_fault": "Real inherited stdout fd opened O_RDONLY on /dev/null; writes fail EBADF",
+      "expected": "help/version/application stdout non-BrokenPipe failure =>1; structural Clap error remains2"
+    },
+    {
+      "profile": "release",
+      "argv": [
+        "/private/tmp/mt-rs-cc12-target/release/mt",
+        "--help"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa",
+      "exit": 0,
+      "stderr": "",
+      "stdout_fault": "Real inherited stdout fd opened O_RDONLY on /dev/null; writes fail EBADF",
+      "expected": "help/version/application stdout non-BrokenPipe failure =>1; structural Clap error remains2"
+    },
+    {
+      "profile": "release",
+      "argv": [
+        "/private/tmp/mt-rs-cc12-target/release/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa",
+      "exit": 0,
+      "stderr": "",
+      "stdout_fault": "Real inherited stdout fd opened O_RDONLY on /dev/null; writes fail EBADF",
+      "expected": "help/version/application stdout non-BrokenPipe failure =>1; structural Clap error remains2"
+    },
+    {
+      "profile": "release",
+      "argv": [
+        "/private/tmp/mt-rs-cc12-target/release/mt",
+        "oth",
+        "modes",
+        "--opening",
+        "1"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa",
+      "exit": 0,
+      "stderr": "",
+      "stdout_fault": "Real inherited stdout fd opened O_RDONLY on /dev/null; writes fail EBADF",
+      "expected": "help/version/application stdout non-BrokenPipe failure =>1; structural Clap error remains2"
+    },
+    {
+      "profile": "release",
+      "argv": [
+        "/private/tmp/mt-rs-cc12-target/release/mt",
+        "--no-such-flag"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa",
+      "exit": 2,
+      "stderr": "error: unexpected argument '--no-such-flag' found\n\nUsage: mt <COMMAND>\n\nFor more information, try '--help'.\n",
+      "stdout_fault": "Real inherited stdout fd opened O_RDONLY on /dev/null; writes fail EBADF",
+      "expected": "help/version/application stdout non-BrokenPipe failure =>1; structural Clap error remains2"
+    }
+  ]
+}
