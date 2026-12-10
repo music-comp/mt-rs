@@ -1,0 +1,15 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+warning: unused import: `VoiceMovement`
+ --> crates/mt/tests/voice_leading/test_voice_leading.rs:4:68
+  |
+4 | use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError, VoiceMovement};
+  |                                                                    ^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `music-comp-mt` (test "tests") generated 1 warning (run `cargo fix --test "tests" -p music-comp-mt` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.44s
+     Running unittests src/lib.rs (/tmp/mt-rs-cdc-review-target/debug/deps/music_comp_mt-4150e6003aff71fa)
+     Running tests/coverage.rs (/tmp/mt-rs-cdc-review-target/debug/deps/coverage-1b4c22022897ac3d)
+     Running tests/tests.rs (/tmp/mt-rs-cdc-review-target/debug/deps/tests-c24b153562f768a6)
+   Doc-tests music_comp_mt

@@ -1,0 +1,20 @@
+    Checking mt-rs-slice07-readme-final-consumer v0.1.0 (/tmp/mt-rs-cdc07-readme-k5a39qih)
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/bin/privacy2.rs:12:7
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |       ^^^^^^^^^ private field
+
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/bin/privacy2.rs:12:28
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |                            ^^^^^^^^^ private field
+   |
+help: a method `intervals` also exists, call it with parentheses
+   |
+12 | scale.intervals[0] = scale.intervals()[1];
+   |                                     ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `mt-rs-slice07-readme-final-consumer` (bin "privacy2") due to 2 previous errors
