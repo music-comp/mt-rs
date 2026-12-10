@@ -1,0 +1,20 @@
+    Checking cdc10-c2-default v0.0.0 (/private/tmp/mt-rs-cdc10-c2-default-4jakydzn)
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> examples/privacy-scale.rs:12:7
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |       ^^^^^^^^^ private field
+
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> examples/privacy-scale.rs:12:28
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |                            ^^^^^^^^^ private field
+   |
+help: a method `intervals` also exists, call it with parentheses
+   |
+12 | scale.intervals[0] = scale.intervals()[1];
+   |                                     ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `cdc10-c2-default` (example "privacy-scale") due to 2 previous errors

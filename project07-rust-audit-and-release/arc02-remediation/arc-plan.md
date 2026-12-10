@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Ten capabilities independently accepted and integrated/pushed through Source99414b62886a6a4f0dcb4482c72cf6cd4ac967b2; Slice10 refinement01 returned C2 for its full independent accepting gate on that exact accepted source. Original07/A04 and08/A13 remain accepted. Later10–14/A10/full-finding/Arc03/release/Operator gates stay open; historical issue/failure states preserved.
+Status: active. Eleven capabilities independently accepted; ten are integrated/pushed through Source99414b62886a6a4f0dcb4482c72cf6cd4ac967b2. Slice10/A06 C2 d004275c is independently accepted with all9 rows/mandatory retrospective; Root integration/readback remains pending. Original07/A04 and08/A13 remain accepted. Later11–14/A10/full-finding/Arc03/release/Operator gates stay open; historical issue/failure states preserved.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -26,7 +26,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 07 | A04, delivery3 | Exact generic assignment plus original07 import follow-through independently accepted at1fb3b87e after02/03; all9 rows done, fresh isolated compiler/five-run public core composition; integrated/pushed exact one-file correction sourcee0d5076, bounded A04 accepted |
 | 08 | A13 | Canonical set normal-order packing — independently accepted166-input266647d6 after refinement01, all9 rows done; integrated/pushed source38f2d98; other repairs/composition remain open |
 | 09 | A05 | Finite harmonization/private result/checked colex repair — independently accepted C2/1f0a0f6d after refinement01; all9 original rows, full current independent native/public/README/SMF proof; exact Source99414b6 integrated/pushed |
-| 10 | A06 | Exact numeric figured-bass realization — refinement01 returned stopped C2 d004275c on accepted Source99414b6; full independent accepting gate pending |
+| 10 | A06 | Exact numeric figured-bass realization — C2 d004275c independently accepted, all9 rows/fresh11 native/both17-body README/retrospective complete; Root integration pending |
 | 11 | A07 | Correct documented counterpoint subset |
 | 12 | A08 | CLI and runnable/MIDI examples |
 | 13 | A09 | Package, native gates, MSRV/dependencies/CI and legacy odm configuration retirement |
@@ -283,3 +283,14 @@ Root selects a fresh /root/cc11 context with the Operator-approved OpenAI gpt-6-
 - 2026-12-10 UTC v1.43 — independent10 C1 changes-required gate completed/stopped on unchangedf0f7faf1; Source/target returned to Root. Full four-path review and fresh focused2+2+20 in both profiles confirm R1 phase contract/R2 precise error docs/R3 original proof gaps; nine broad gates/17README unrun independently due blockers, never waived. Root checked all12review inventory tuples,90/91 frozen inputs and all32firstfive, source/lock/index and restoredMAINlock exact. First preserved numbered CC refinement01 is now issued with two-path C1 delta/164 protected inputs, minimal concrete literals, fresh full11/README/finalquery and unchanged original9criteria/fivecap. Current parent A06/later11–14/A10/Arc03/release/Operator remain open; no Source10 acceptance or integration.
 
 - 2026-12-10 UTC v1.44 — Slice10 refinement01 returned stopped C2d004275c/patch4e9b6122 on99414b6, unchangedbd95283 lock, two permitted C1 changes/164 protected. Root reconstructed166, verified45 evidence tuples/original9firstfive/current70row150input classifications/consumer bytes and doer native stream counts. Doer all11 gates/both17README consumers pass; LINES6440/6675=96.48%. Attested native results await full independent SolHigh acceptance; no source integration or A06 closure. Current dedicated review assignment/freeze preserves failed C1/incident/missing-log limits; custody transfers separately. Later11–14/A10/Arc03/publication/Operator remain open. No scope or architectural change.
+
+
+## Slice10/A06 independent bubble-up —2026-12-10 UTC
+
+Completed: exact numeric figured-bass realization is independently accepted at C2d004275c with all original nine rows, mandatory retrospective, fresh native/public/feature/profile proof and unchanged Source guard. Evidence: slice10-exact-figured-bass/cdc-verification.md and cdc-retrospective.md; final artifacts/cdc-review-iteration-2/review-inventory.json.
+
+Problems/resolution: C1 validation-phase/error-coordinate/docs/public-proof omissions are repaired by the two permitted C2 changes. All164 other inputs remain exact. C1 failed gate, missing historical output and attributed MAIN lock incident remain preserved, with no invented replay. One formal refinement used.
+
+Remaining: Root integration/readback must precede dependent11 issue. Later11–14, A10/full disposition and composition, full003/higher-scale proof, Arc03/both packages/current CI/publication and explicit Operator acceptance remain open. Eleven capabilities accepted does not mean the arc/project is accepted; all16 findings/15 capability owners remain traced.
+
+- 2026-12-10 UTC v1.45 — distinct CDC accepted Slice10/A06 C2d004275c under unchanged9 criteria after all11 fresh native commands and both17-body README consumers; actual LINE6440/6675=96.48%, exact final150-input70-row query and mandatory retrospective/dated parents. Current table/status/A06 last3 reconciled; failed C1/history and existing first-five fields preserved. Eleven capabilities independently accepted, ten integrated through99414b6; Root10 integration and later11–14/A10/higher release/Operator gates remain pending.

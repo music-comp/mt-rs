@@ -1,0 +1,259 @@
+{
+  "source_tree": "d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd",
+  "consumers": [
+    {
+      "flavor": "default",
+      "actual_root": "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn",
+      "archive": "consumer-default",
+      "README_sha256": "8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f",
+      "feature_policy": "actual crate defaults (empty)",
+      "inputs": [
+        {
+          "path": "Cargo.lock",
+          "bytes": 3766,
+          "sha256": "e3a295e2e92fe209b5dc7c2a767d847ad15b6d3ec1e4d58ad4f89a11e69105d2"
+        },
+        {
+          "path": "Cargo.toml",
+          "bytes": 201,
+          "sha256": "49f432f30ce02d4b6f4e63e387a4367bedd8cb2096551a3c060fcd117b024293"
+        },
+        {
+          "path": "examples/privacy-chord.rs",
+          "bytes": 213,
+          "sha256": "770738fee69c837a548e8482997ba5dbae7f1a08d10ad40d42a14800c142a63c"
+        },
+        {
+          "path": "examples/privacy-scale.rs",
+          "bytes": 312,
+          "sha256": "a9cf6ec43abaeaeaf6edd00a0d40c4c9e99a1ca15d228dbb6bd04447a80f8e33"
+        },
+        {
+          "path": "src/README.md",
+          "bytes": 36672,
+          "sha256": "8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f"
+        },
+        {
+          "path": "src/lib.rs",
+          "bytes": 132,
+          "sha256": "6be7e1cb99ccb9f0f21d85bfae1f85ebe608e906ec01ea28ba74c2d2634825ec"
+        }
+      ]
+    },
+    {
+      "flavor": "combined",
+      "actual_root": "/private/tmp/mt-rs-cdc10-c2-combined-x0rxbhx2",
+      "archive": "consumer-combined",
+      "README_sha256": "8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f",
+      "feature_policy": "explicit midi+serde, no defaults",
+      "inputs": [
+        {
+          "path": "Cargo.lock",
+          "bytes": 4509,
+          "sha256": "68f7d9ccf78b285db67e4fea18b5dbfb81fd4265c156f93cb9d05c2c63689d1d"
+        },
+        {
+          "path": "Cargo.toml",
+          "bytes": 258,
+          "sha256": "2b53e5c3b38dfa80614f2a4d1527bb5655b7c664292f7749e6375bb0f2fc5f69"
+        },
+        {
+          "path": "src/README.md",
+          "bytes": 36672,
+          "sha256": "8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f"
+        },
+        {
+          "path": "src/lib.rs",
+          "bytes": 132,
+          "sha256": "6be7e1cb99ccb9f0f21d85bfae1f85ebe608e906ec01ea28ba74c2d2634825ec"
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "label": "consumer-default-lock",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn",
+      "start_utc": "2026-12-10T08:55:53.603651+00:00",
+      "end_utc": "2026-12-10T08:55:53.643209+00:00",
+      "elapsed_seconds": 0.03950904496014118,
+      "exit": 0,
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc10-target",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "stdout": {
+        "path": "consumer-default-lock.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "consumer-default-lock.stderr",
+        "sha256": "4db3452458e7648e94cbac3051b29ed4e8acafb84584d0b27babe4ec6a9ad3ac",
+        "bytes": 55
+      }
+    },
+    {
+      "label": "consumer-default-readme",
+      "argv": [
+        "cargo",
+        "test",
+        "--doc",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn",
+      "start_utc": "2026-12-10T08:55:53.643591+00:00",
+      "end_utc": "2026-12-10T08:55:56.647874+00:00",
+      "elapsed_seconds": 3.0042883772403,
+      "exit": 0,
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc10-target",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "stdout": {
+        "path": "consumer-default-readme.stdout",
+        "sha256": "ac0fdbeb4c0aa142da727362d7d02041f2aa27d7cdf254a0cb9ead4c4dbe4e87",
+        "bytes": 756
+      },
+      "stderr": {
+        "path": "consumer-default-readme.stderr",
+        "sha256": "c892500f417c5a3aad03542db016e69f8d4d41bc1d598877abf816ec40beab8d",
+        "bytes": 295
+      }
+    },
+    {
+      "label": "privacy-chord",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn/Cargo.toml",
+        "--example",
+        "privacy-chord"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn",
+      "start_utc": "2026-12-10T08:55:56.648743+00:00",
+      "end_utc": "2026-12-10T08:55:57.142656+00:00",
+      "elapsed_seconds": 0.4939356651157141,
+      "exit": 101,
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc10-target",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "stdout": {
+        "path": "privacy-chord.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "privacy-chord.stderr",
+        "sha256": "49c61071a6e1580184a8546d39d200e7d58703d4ba0de9db818f04026385daa8",
+        "bytes": 678
+      }
+    },
+    {
+      "label": "privacy-scale",
+      "argv": [
+        "cargo",
+        "check",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn/Cargo.toml",
+        "--example",
+        "privacy-scale"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc10-c2-default-4jakydzn",
+      "start_utc": "2026-12-10T08:55:57.143252+00:00",
+      "end_utc": "2026-12-10T08:55:57.201454+00:00",
+      "elapsed_seconds": 0.058221835643053055,
+      "exit": 101,
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc10-target",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "stdout": {
+        "path": "privacy-scale.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "privacy-scale.stderr",
+        "sha256": "6ca973c94c652ee34ee915295addd0daee9e3469d7958749c42d1e09e2d51458",
+        "bytes": 806
+      }
+    },
+    {
+      "label": "consumer-combined-lock",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc10-c2-combined-x0rxbhx2/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc10-c2-combined-x0rxbhx2",
+      "start_utc": "2026-12-10T08:55:57.204869+00:00",
+      "end_utc": "2026-12-10T08:55:57.244229+00:00",
+      "elapsed_seconds": 0.03936758451163769,
+      "exit": 0,
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc10-target",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "stdout": {
+        "path": "consumer-combined-lock.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "consumer-combined-lock.stderr",
+        "sha256": "1928b9c34cdd1e7ed9944dc21c7d4b4e1a5d44c505cbab1ff3c39a1782607d6f",
+        "bytes": 55
+      }
+    },
+    {
+      "label": "consumer-combined-readme",
+      "argv": [
+        "cargo",
+        "test",
+        "--doc",
+        "--locked",
+        "--offline",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc10-c2-combined-x0rxbhx2/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc10-c2-combined-x0rxbhx2",
+      "start_utc": "2026-12-10T08:55:57.244624+00:00",
+      "end_utc": "2026-12-10T08:56:00.869412+00:00",
+      "elapsed_seconds": 3.6248093750327826,
+      "exit": 0,
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc10-target",
+        "CARGO_NET_OFFLINE": "true"
+      },
+      "stdout": {
+        "path": "consumer-combined-readme.stdout",
+        "sha256": "d278e049f5afa314fc726ca21c260207a0899822911485b5a2e2e9e7709af810",
+        "bytes": 756
+      },
+      "stderr": {
+        "path": "consumer-combined-readme.stderr",
+        "sha256": "8e30cd049195552bf5b3e09c0996fc6b2a5176e1110bd90be0d6a920169d3d91",
+        "bytes": 298
+      }
+    }
+  ]
+}

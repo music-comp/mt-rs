@@ -73,3 +73,66 @@ All nine original first-five cells are retained verbatim. No implicit deferral/n
 The decisive distinction is that a phase-order contract cannot be proved by final error/output tests alone: existing public results are green while expansion starts too early. Literal review before broad execution avoided unnecessary coverage work. Current corrected B255 arithmetic and full exact Note assertions worked well. The doer cwd incident and my porcelain parser error both show why each boundary needs its own actual path/representation guard; neither implies a new runtime theory defect or an inferred unread chapter. Preserve the missing-log limit and fix future execution discipline rather than recreate history. These failed-review observations remain here; the mandatory successful-close retrospective will assess the eventual complete history.
 
 Current evidence inventory/Source-after freeze will bind this record, ledger and own review artifacts. No Source edit/formatter/Git mutation/integration/remote/publication occurred. All own native processes completed; custody returns explicitly to Root with the stopped frozen handback, not by this prospective paragraph alone.
+
+
+## C2 independent accepting gate — 2026-12-10 UTC
+
+**Verdict: accepted for bounded Slice10/A06 implementation.** This appends to the complete failed C1 record above; it does not backdate that attempt. Reviewer: `/root/cdc`, selected OpenAI gpt-6.1-sol/high, distinct from CC10 and Root. Initial contract and nine first-five fields remain unchanged. Refinement01 (prompt SHA256 `4cccc4d1627b7e9d51c41c3c8da2b881c40ad05281a832e7cabed07b2f5aa5ff`, issued at planning `e238aadffeb4e3555cb5783f68006e0663e3c824`) used one of five refinements. Current full review transfer/freeze is planning `a2feb61`.
+
+Exact C2: baseline `99414b62886a6a4f0dcb4482c72cf6cd4ac967b2`, 166-input tree `d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd`, patch `4e9b6122531128516619009730508d9f73a1232cab83ea6c812cac2cbcfd5772`, lock `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`. Index remains empty. Only the allowed figured owner/integration differ from C1; the other 164 inputs, including README/coverage, are exact. Four paths differ from accepted09. Source edits and Git mutations were not performed by this reviewer; Root integration is pending.
+
+### Source, original defects and evidence strength
+
+The complete C1 four-path candidate, complete current two-file delta and affected owning bodies were reviewed; full current README was recovered through line796. Source, input, stream and scope checks are in [review-checks.json](artifacts/cdc-review-iteration-2/review-checks.json). The 158 frozen inputs were exact before authorized closing-record evolution; all 45 doer stopped-inventory tuples were checked. Reliable own prior topical guidance loads were retained. Consequential unavailable foundational material was actually recovered before final judgment, including complete CF/Rust entrypoints, anti-pattern/core chapters, three posture guides and PM README; clipped spans were reread. This is no retroactive claim about CC's original reading or a whole-repository semantic re-audit.
+
+R1 is repaired: `realize` lines154–178 validates every borrowed list before key defaults and the resolution loop at182. Each list retains raw-range-before-duplicate order; list order remains bass-index order. No expansion, sorting or physical-note work occurs in that validation loop. New mixed-list tests distinguish global preflight from early physical work and preserve both inputs. R2 is repaired: attached public docs distinguish zero-based original request positions from resolved numeric intervals, including implied tones; the example precedes Errors, and range messages identify representability failures. No error variant, payload, source behavior or new global key restriction is introduced.
+
+R3 is repaired with literal public observations: both altered G3 orders yield Cb4/E#4 and sounds59/65; all five unsupported modes reject valid nonempty requests; later raw0 uses bass1/figure2; later duplicate uses bass1/figure1 and wins over earlier physical failure, with unchanged inputs; Figure's exact ordinary JSON roundtrip is now explicit. The existing 18 complete literal records, all shorthand permutations, nine-mode63-note controls, custom/compound/strict-above/reversal/tie/extreme/final-only tests, exact seven error variants, actual failing boxed `?`/downcast and passive Realization wire/editability tests remain. Old meaningful assertions and all protected core/OTH/CLI/parser/harmonization/dependency bodies are preserved.
+
+### Fresh native and public proof
+
+All commands below ran on these exact C2 bytes, serially in Source with absolute target `/private/tmp/mt-rs-cdc10-target`; offline was invocation-local. Actual argv, UTC intervals, cwd, target, tools, raw stdout/stderr, real exits and hashes are preserved in [native-results.json](artifacts/cdc-review-iteration-2/native-results.json), [native-tools.json](artifacts/cdc-review-iteration-2/native-tools.json) and [result-summary.json](artifacts/cdc-review-iteration-2/result-summary.json). No C1 runtime/coverage/README result substitutes for this gate. Every test family below has zero failures and zero ignored.
+
+| Fresh command family | Actual result |
+| --- | --- |
+| Workspace all-features locked TEST | exit0; 101 library +86 coverage +748 integration +35 CLI unit +11 CLI integration +52 doctests =1033 |
+| Isolated library no-default locked TEST | exit0; 93+86+730+52 =961 |
+| Isolated library MIDI-only locked TEST | exit0; 98+86+731+52 =967 |
+| Isolated library serde-only locked TEST | exit0; 96+86+747+52 =981 |
+| Isolated library both-features locked TEST | exit0; 101+86+748+52 =987 |
+| All-feature focused figured_bass debug | exit0; 2 private helpers +2 coverage +20 public cases |
+| All-feature focused figured_bass release | exit0; 2 private helpers +2 coverage +20 public cases |
+| Optimized CLI integration | exit0; 11 cases |
+| `make lint` | exit0, real format/Clippy checks |
+| `make docs` | exit0, warning-denying documentation build |
+| Direct workspace all-feature llvm-cov `--fail-under-lines 90` | exit0; actual LINE floor passes |
+
+Coverage header/TOTAL gives **LINES6675−235=6440 covered, 96.4794007491% →96.48%**; REGIONS10482−380=10102,96.37%; FUNCTIONS721−25=696,96.53%. Calculated percentages agree with printed rounding. BRANCH0/0 is unmeasured, not 100%. Coverage finished naturally at08:53:36.917123UTC. Doctests have separate actual52-case execution; coverage's test population is not silently called the workspace doctest total.
+
+Both fresh external standalone consumers used their own `[workspace]`, actual cwd, absolute manifest, own offline-generated lock and the actual Source dependency. Complete current README SHA256 `8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f` is36672bytes/796lines. **All17 full Rust-class bodies passed under actual defaults and under MIDI+serde**, each15 runnable+2 compile_fail. The original16 raw fences remain exact plus the new useful6/4 example. Positive getters execute; separate exact privacy examples reject Chord.root and Scale.intervals with **E0616**, rather than an incidental compile failure. [consumer-results.json](artifacts/cdc-review-iteration-2/consumer-results.json) and archived complete package inputs/raw streams preserve all six commands, including two expected101 exits. No consumer Cargo command ran in MAIN and no MAIN lock was written by this reviewer.
+
+The final query explicitly uses all150 Rust/Markdown inputs from the166 pin: **70 full rows/7 paths**. Real rg, separate Python reconstruction and current doer rows agree exactly, without missing/extra/duplicate rows or read errors. All70 rows and all150 hit/no-hit classifications were read/accounted in [source-query.json](artifacts/cdc-review-iteration-2/source-query.json). This is lexical caller evidence, not a compiler call graph. All ten actual caller migrations and their Result handling remain accounted.
+
+### Complete nine-row walk and silent-drop check
+
+| Original row | Independent current disposition |
+| --- | --- |
+| S01 | done — direct complete-input phase inspection and both-profile exact precedence/index/unchanged-input controls |
+| S02 | done — complete-list shorthand/permutation/custom/compound literals, explicit deltas and numeric order |
+| S03 | done — nine actual Scale-derived letter defaults, all63 notes and five unsupported-mode controls, no physical Scale fallback |
+| S04 | done — all18 full fixtures, chosen spelling/written octave, strict-above bass, equal/reversed upper sound ordering and exact bass preservation |
+| S05 | done — i32 final arithmetic, exact accidental-before-octave-before-sound payload/order, first numeric/position and canceled/unused default controls |
+| S06 | done — exact seven non-exhaustive scalar errors, Display/sourceNone/Send+Sync/real `?` and downcast, passive Figure/Realization wire and all caller preservation |
+| S07 | done — attached truthful coordinates/#Errors/DC04 example order and both external17-body README configurations, intended privacy failures |
+| S08 | done — four-path scope, current full queries/classifications, complete fresh11 native commands and actual nonzero focused populations with direct90 LINE proof |
+| S09 | done — distinct current independent gate, mandatory [retrospective](cdc-retrospective.md), exact original first-five guards, dated parent reconciliation and final inventory/handback |
+
+No original row, literal domain, error precedence, passive-wire obligation, feature/profile state, README directive or preservation duty is dropped. Final source/freeze/criteria checks and the frozen evidence inventory are in this review home's `source-after.json` and `review-inventory.json`. Remaining limitations are historical: C1's overwritten initial default-consumer failure output is unavailable and is not recreated; wrong-cwd MAIN lock commands and Root's restoration remain attributed; the reviewer's original C1 porcelain-parser correction remains disclosed. Current C2 fresh streams prove current success, not unknown historical attempts. Root's source/readback checks and doer runs remain separately attributed.
+
+### Three-part bubble-up to Arc02
+
+**Completed:** bounded Slice10/A06/RUST-009 exact numeric realization is independently accepted at d004275c with all nine rows, fresh native/public proof and mandatory retrospective. C1 remains changes-required at its original identity; one formal refinement produced this C2 acceptance. Eleven capabilities are now independently accepted; ten are integrated through99414b6 and this accepted overlay awaits Root integration.
+
+**Problems and resolution:** the original validation phase, coordinate/docs and prescribed-regression omissions are repaired and independently exercised. Green counts alone did not establish the original contract. Missing historical raw output and the MAIN incident are preserved as limits, not repaired by fictional replay. Current all166 product/lock guards and all original ledger first-five fields remain exact.
+
+**Remaining:** Root must integrate/read back this accepted overlay before dependent11 promotion. Counterpoint11, CLI/examples12, package13, full field-manual14, A10/fresh complete finding composition, full003/higher-scale review, Arc03/both package releases/current CI and explicit Operator acceptance stay open. All16 findings/15 capabilities remain owned; this child gate grants no publication or whole-project acceptance.

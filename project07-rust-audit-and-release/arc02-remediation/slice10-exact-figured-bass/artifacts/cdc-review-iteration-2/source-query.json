@@ -1,0 +1,1507 @@
+{
+  "source_tree": "d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd",
+  "argv": [
+    "rg",
+    "--no-heading",
+    "--line-number",
+    "--color=never",
+    "--hidden",
+    "--no-ignore",
+    "--regexp",
+    "figured_bass|Realization|Figure[[:space:]]*[{]|realize[(]",
+    "--",
+    "CLAUDE.md",
+    "README.md",
+    "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "crates/mt-cli/src/cli.rs",
+    "crates/mt-cli/src/main.rs",
+    "crates/mt-cli/tests/cli_tests.rs",
+    "crates/mt/examples/distance_matrix.rs",
+    "crates/mt/examples/farthest.rs",
+    "crates/mt/examples/geodesic.rs",
+    "crates/mt/examples/harmonize_melody.rs",
+    "crates/mt/examples/orbit_progression.rs",
+    "crates/mt/examples/oth_ridge_verify.rs",
+    "crates/mt/src/analysis/mod.rs",
+    "crates/mt/src/analysis/roman.rs",
+    "crates/mt/src/analysis/secondary.rs",
+    "crates/mt/src/chord/errors.rs",
+    "crates/mt/src/chord/mod.rs",
+    "crates/mt/src/chord/number.rs",
+    "crates/mt/src/chord/quality.rs",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/harmonize/candidates.rs",
+    "crates/mt/src/harmonize/canonicalize.rs",
+    "crates/mt/src/harmonize/functional.rs",
+    "crates/mt/src/harmonize/mod.rs",
+    "crates/mt/src/harmonize/viterbi.rs",
+    "crates/mt/src/harmony/common_tones.rs",
+    "crates/mt/src/harmony/compatibility.rs",
+    "crates/mt/src/harmony/diatonic.rs",
+    "crates/mt/src/harmony/mod.rs",
+    "crates/mt/src/harmony/pivot.rs",
+    "crates/mt/src/interval/errors.rs",
+    "crates/mt/src/interval/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/src/neo_riemannian/mod.rs",
+    "crates/mt/src/note/errors.rs",
+    "crates/mt/src/note/key_signature.rs",
+    "crates/mt/src/note/mod.rs",
+    "crates/mt/src/note/pitch.rs",
+    "crates/mt/src/note/pitch_symbol.rs",
+    "crates/mt/src/quartal/centrality.rs",
+    "crates/mt/src/quartal/constructors.rs",
+    "crates/mt/src/quartal/conversion.rs",
+    "crates/mt/src/quartal/display.rs",
+    "crates/mt/src/quartal/duality.rs",
+    "crates/mt/src/quartal/error.rs",
+    "crates/mt/src/quartal/functional.rs",
+    "crates/mt/src/quartal/interval.rs",
+    "crates/mt/src/quartal/mod.rs",
+    "crates/mt/src/quartal/modes.rs",
+    "crates/mt/src/quartal/orbit.rs",
+    "crates/mt/src/quartal/types.rs",
+    "crates/mt/src/quartal/verification.rs",
+    "crates/mt/src/quartal/voicing.rs",
+    "crates/mt/src/quintal/base_space.rs",
+    "crates/mt/src/quintal/centrality.rs",
+    "crates/mt/src/quintal/constructors.rs",
+    "crates/mt/src/quintal/display.rs",
+    "crates/mt/src/quintal/distance.rs",
+    "crates/mt/src/quintal/duality.rs",
+    "crates/mt/src/quintal/error.rs",
+    "crates/mt/src/quintal/fiber.rs",
+    "crates/mt/src/quintal/functional.rs",
+    "crates/mt/src/quintal/geodesics.rs",
+    "crates/mt/src/quintal/group.rs",
+    "crates/mt/src/quintal/mod.rs",
+    "crates/mt/src/quintal/modes.rs",
+    "crates/mt/src/quintal/orbit.rs",
+    "crates/mt/src/quintal/stack.rs",
+    "crates/mt/src/quintal/types.rs",
+    "crates/mt/src/quintal/verification.rs",
+    "crates/mt/src/scale/errors.rs",
+    "crates/mt/src/scale/mod.rs",
+    "crates/mt/src/scale/mode.rs",
+    "crates/mt/src/scale/scale_type.rs",
+    "crates/mt/src/set_class/forte.rs",
+    "crates/mt/src/set_class/mod.rs",
+    "crates/mt/src/voice_leading/min_l1.rs",
+    "crates/mt/src/voice_leading/mod.rs",
+    "crates/mt/tests/analysis/mod.rs",
+    "crates/mt/tests/analysis/test_roman.rs",
+    "crates/mt/tests/analysis/test_secondary.rs",
+    "crates/mt/tests/chord/test_chord.rs",
+    "crates/mt/tests/chord/test_enharmonics.rs",
+    "crates/mt/tests/chord/test_identify.rs",
+    "crates/mt/tests/chord/test_number.rs",
+    "crates/mt/tests/chord/test_quality.rs",
+    "crates/mt/tests/chord/test_regex.rs",
+    "crates/mt/tests/counterpoint/mod.rs",
+    "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "crates/mt/tests/coverage.rs",
+    "crates/mt/tests/figured_bass/mod.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "crates/mt/tests/harmonize/mod.rs",
+    "crates/mt/tests/harmonize/test_harmonize.rs",
+    "crates/mt/tests/harmony/mod.rs",
+    "crates/mt/tests/harmony/test_common_tones.rs",
+    "crates/mt/tests/harmony/test_compatibility.rs",
+    "crates/mt/tests/harmony/test_diatonic.rs",
+    "crates/mt/tests/harmony/test_pivot.rs",
+    "crates/mt/tests/interval/test_between.rs",
+    "crates/mt/tests/interval/test_compound.rs",
+    "crates/mt/tests/interval/test_interval.rs",
+    "crates/mt/tests/neo_riemannian/mod.rs",
+    "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "crates/mt/tests/note/test_enharmonic.rs",
+    "crates/mt/tests/note/test_key_signature.rs",
+    "crates/mt/tests/note/test_note.rs",
+    "crates/mt/tests/note/test_notes_trait.rs",
+    "crates/mt/tests/note/test_pitch.rs",
+    "crates/mt/tests/note/test_pitch_symbol.rs",
+    "crates/mt/tests/quartal/mod.rs",
+    "crates/mt/tests/quartal/test_centrality.rs",
+    "crates/mt/tests/quartal/test_constructors.rs",
+    "crates/mt/tests/quartal/test_display.rs",
+    "crates/mt/tests/quartal/test_duality.rs",
+    "crates/mt/tests/quartal/test_functional.rs",
+    "crates/mt/tests/quartal/test_modes.rs",
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "crates/mt/tests/quartal/test_root_constructors.rs",
+    "crates/mt/tests/quartal/test_types.rs",
+    "crates/mt/tests/quartal/test_verification.rs",
+    "crates/mt/tests/quartal/test_voicing.rs",
+    "crates/mt/tests/quintal/mod.rs",
+    "crates/mt/tests/quintal/test_base_space.rs",
+    "crates/mt/tests/quintal/test_centrality.rs",
+    "crates/mt/tests/quintal/test_constructors.rs",
+    "crates/mt/tests/quintal/test_display.rs",
+    "crates/mt/tests/quintal/test_distance.rs",
+    "crates/mt/tests/quintal/test_distance_matrix.rs",
+    "crates/mt/tests/quintal/test_duality.rs",
+    "crates/mt/tests/quintal/test_fiber.rs",
+    "crates/mt/tests/quintal/test_fiber_orbits.rs",
+    "crates/mt/tests/quintal/test_geodesics.rs",
+    "crates/mt/tests/quintal/test_modes.rs",
+    "crates/mt/tests/quintal/test_orbit.rs",
+    "crates/mt/tests/quintal/test_stack_contract.rs",
+    "crates/mt/tests/quintal/test_types.rs",
+    "crates/mt/tests/quintal/test_verification.rs",
+    "crates/mt/tests/scale/test_additional_scales.rs",
+    "crates/mt/tests/scale/test_exotic_scales.rs",
+    "crates/mt/tests/scale/test_identify.rs",
+    "crates/mt/tests/scale/test_regex.rs",
+    "crates/mt/tests/scale/test_scale.rs",
+    "crates/mt/tests/set_class/mod.rs",
+    "crates/mt/tests/set_class/test_set_class.rs",
+    "crates/mt/tests/tests.rs",
+    "crates/mt/tests/voice_leading/mod.rs",
+    "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "crates/mt/tests/voice_leading/test_voice_leading.rs"
+  ],
+  "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "exit": 0,
+  "input_paths": [
+    "CLAUDE.md",
+    "README.md",
+    "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "crates/mt-cli/src/cli.rs",
+    "crates/mt-cli/src/main.rs",
+    "crates/mt-cli/tests/cli_tests.rs",
+    "crates/mt/examples/distance_matrix.rs",
+    "crates/mt/examples/farthest.rs",
+    "crates/mt/examples/geodesic.rs",
+    "crates/mt/examples/harmonize_melody.rs",
+    "crates/mt/examples/orbit_progression.rs",
+    "crates/mt/examples/oth_ridge_verify.rs",
+    "crates/mt/src/analysis/mod.rs",
+    "crates/mt/src/analysis/roman.rs",
+    "crates/mt/src/analysis/secondary.rs",
+    "crates/mt/src/chord/errors.rs",
+    "crates/mt/src/chord/mod.rs",
+    "crates/mt/src/chord/number.rs",
+    "crates/mt/src/chord/quality.rs",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/harmonize/candidates.rs",
+    "crates/mt/src/harmonize/canonicalize.rs",
+    "crates/mt/src/harmonize/functional.rs",
+    "crates/mt/src/harmonize/mod.rs",
+    "crates/mt/src/harmonize/viterbi.rs",
+    "crates/mt/src/harmony/common_tones.rs",
+    "crates/mt/src/harmony/compatibility.rs",
+    "crates/mt/src/harmony/diatonic.rs",
+    "crates/mt/src/harmony/mod.rs",
+    "crates/mt/src/harmony/pivot.rs",
+    "crates/mt/src/interval/errors.rs",
+    "crates/mt/src/interval/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/src/neo_riemannian/mod.rs",
+    "crates/mt/src/note/errors.rs",
+    "crates/mt/src/note/key_signature.rs",
+    "crates/mt/src/note/mod.rs",
+    "crates/mt/src/note/pitch.rs",
+    "crates/mt/src/note/pitch_symbol.rs",
+    "crates/mt/src/quartal/centrality.rs",
+    "crates/mt/src/quartal/constructors.rs",
+    "crates/mt/src/quartal/conversion.rs",
+    "crates/mt/src/quartal/display.rs",
+    "crates/mt/src/quartal/duality.rs",
+    "crates/mt/src/quartal/error.rs",
+    "crates/mt/src/quartal/functional.rs",
+    "crates/mt/src/quartal/interval.rs",
+    "crates/mt/src/quartal/mod.rs",
+    "crates/mt/src/quartal/modes.rs",
+    "crates/mt/src/quartal/orbit.rs",
+    "crates/mt/src/quartal/types.rs",
+    "crates/mt/src/quartal/verification.rs",
+    "crates/mt/src/quartal/voicing.rs",
+    "crates/mt/src/quintal/base_space.rs",
+    "crates/mt/src/quintal/centrality.rs",
+    "crates/mt/src/quintal/constructors.rs",
+    "crates/mt/src/quintal/display.rs",
+    "crates/mt/src/quintal/distance.rs",
+    "crates/mt/src/quintal/duality.rs",
+    "crates/mt/src/quintal/error.rs",
+    "crates/mt/src/quintal/fiber.rs",
+    "crates/mt/src/quintal/functional.rs",
+    "crates/mt/src/quintal/geodesics.rs",
+    "crates/mt/src/quintal/group.rs",
+    "crates/mt/src/quintal/mod.rs",
+    "crates/mt/src/quintal/modes.rs",
+    "crates/mt/src/quintal/orbit.rs",
+    "crates/mt/src/quintal/stack.rs",
+    "crates/mt/src/quintal/types.rs",
+    "crates/mt/src/quintal/verification.rs",
+    "crates/mt/src/scale/errors.rs",
+    "crates/mt/src/scale/mod.rs",
+    "crates/mt/src/scale/mode.rs",
+    "crates/mt/src/scale/scale_type.rs",
+    "crates/mt/src/set_class/forte.rs",
+    "crates/mt/src/set_class/mod.rs",
+    "crates/mt/src/voice_leading/min_l1.rs",
+    "crates/mt/src/voice_leading/mod.rs",
+    "crates/mt/tests/analysis/mod.rs",
+    "crates/mt/tests/analysis/test_roman.rs",
+    "crates/mt/tests/analysis/test_secondary.rs",
+    "crates/mt/tests/chord/test_chord.rs",
+    "crates/mt/tests/chord/test_enharmonics.rs",
+    "crates/mt/tests/chord/test_identify.rs",
+    "crates/mt/tests/chord/test_number.rs",
+    "crates/mt/tests/chord/test_quality.rs",
+    "crates/mt/tests/chord/test_regex.rs",
+    "crates/mt/tests/counterpoint/mod.rs",
+    "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "crates/mt/tests/coverage.rs",
+    "crates/mt/tests/figured_bass/mod.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "crates/mt/tests/harmonize/mod.rs",
+    "crates/mt/tests/harmonize/test_harmonize.rs",
+    "crates/mt/tests/harmony/mod.rs",
+    "crates/mt/tests/harmony/test_common_tones.rs",
+    "crates/mt/tests/harmony/test_compatibility.rs",
+    "crates/mt/tests/harmony/test_diatonic.rs",
+    "crates/mt/tests/harmony/test_pivot.rs",
+    "crates/mt/tests/interval/test_between.rs",
+    "crates/mt/tests/interval/test_compound.rs",
+    "crates/mt/tests/interval/test_interval.rs",
+    "crates/mt/tests/neo_riemannian/mod.rs",
+    "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "crates/mt/tests/note/test_enharmonic.rs",
+    "crates/mt/tests/note/test_key_signature.rs",
+    "crates/mt/tests/note/test_note.rs",
+    "crates/mt/tests/note/test_notes_trait.rs",
+    "crates/mt/tests/note/test_pitch.rs",
+    "crates/mt/tests/note/test_pitch_symbol.rs",
+    "crates/mt/tests/quartal/mod.rs",
+    "crates/mt/tests/quartal/test_centrality.rs",
+    "crates/mt/tests/quartal/test_constructors.rs",
+    "crates/mt/tests/quartal/test_display.rs",
+    "crates/mt/tests/quartal/test_duality.rs",
+    "crates/mt/tests/quartal/test_functional.rs",
+    "crates/mt/tests/quartal/test_modes.rs",
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "crates/mt/tests/quartal/test_root_constructors.rs",
+    "crates/mt/tests/quartal/test_types.rs",
+    "crates/mt/tests/quartal/test_verification.rs",
+    "crates/mt/tests/quartal/test_voicing.rs",
+    "crates/mt/tests/quintal/mod.rs",
+    "crates/mt/tests/quintal/test_base_space.rs",
+    "crates/mt/tests/quintal/test_centrality.rs",
+    "crates/mt/tests/quintal/test_constructors.rs",
+    "crates/mt/tests/quintal/test_display.rs",
+    "crates/mt/tests/quintal/test_distance.rs",
+    "crates/mt/tests/quintal/test_distance_matrix.rs",
+    "crates/mt/tests/quintal/test_duality.rs",
+    "crates/mt/tests/quintal/test_fiber.rs",
+    "crates/mt/tests/quintal/test_fiber_orbits.rs",
+    "crates/mt/tests/quintal/test_geodesics.rs",
+    "crates/mt/tests/quintal/test_modes.rs",
+    "crates/mt/tests/quintal/test_orbit.rs",
+    "crates/mt/tests/quintal/test_stack_contract.rs",
+    "crates/mt/tests/quintal/test_types.rs",
+    "crates/mt/tests/quintal/test_verification.rs",
+    "crates/mt/tests/scale/test_additional_scales.rs",
+    "crates/mt/tests/scale/test_exotic_scales.rs",
+    "crates/mt/tests/scale/test_identify.rs",
+    "crates/mt/tests/scale/test_regex.rs",
+    "crates/mt/tests/scale/test_scale.rs",
+    "crates/mt/tests/set_class/mod.rs",
+    "crates/mt/tests/set_class/test_set_class.rs",
+    "crates/mt/tests/tests.rs",
+    "crates/mt/tests/voice_leading/mod.rs",
+    "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "crates/mt/tests/voice_leading/test_voice_leading.rs"
+  ],
+  "matched_rows": 70,
+  "matched_paths": 7,
+  "partitions": {
+    "README.md": 7,
+    "crates/mt/src/figured_bass/mod.rs": 13,
+    "crates/mt/src/lib.rs": 1,
+    "crates/mt/tests/coverage.rs": 9,
+    "crates/mt/tests/figured_bass/mod.rs": 1,
+    "crates/mt/tests/figured_bass/test_figured_bass.rs": 38,
+    "crates/mt/tests/tests.rs": 1
+  },
+  "separate_Python_full_rows_equal": true,
+  "doer_full_rows_equal": true,
+  "no_missing_extra_duplicate_readerrors": true,
+  "row_classifications": [
+    {
+      "path": "README.md",
+      "line": 129,
+      "text": "| `figured_bass` | Realize figured bass symbols into chord voicings |",
+      "class": "README teaching/example"
+    },
+    {
+      "path": "README.md",
+      "line": 254,
+      "text": "`figured_bass::realize` now returns `Result<Vec<Realization>, FiguredBassError>`.",
+      "class": "README teaching/example"
+    },
+    {
+      "path": "README.md",
+      "line": 278,
+      "text": "use music_comp_mt::figured_bass::{realize, Figure};",
+      "class": "README teaching/example"
+    },
+    {
+      "path": "README.md",
+      "line": 285,
+      "text": "        Figure { interval: 6, accidental: 0 },",
+      "class": "README teaching/example"
+    },
+    {
+      "path": "README.md",
+      "line": 286,
+      "text": "        Figure { interval: 4, accidental: 0 },",
+      "class": "README teaching/example"
+    },
+    {
+      "path": "README.md",
+      "line": 288,
+      "text": "    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian)?;",
+      "class": "README teaching/example"
+    },
+    {
+      "path": "README.md",
+      "line": 777,
+      "text": "      neo_riemannian/, set_class/, counterpoint/, figured_bass/",
+      "class": "README teaching/example"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 12,
+      "text": "pub struct Figure {",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 27,
+      "text": "pub struct Realization {",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 103,
+      "text": "/// use music_comp_mt::figured_bass::{realize, Figure};",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 108,
+      "text": "/// let figures = vec![vec![Figure { interval: 6, accidental: 0 },",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 109,
+      "text": "///                       Figure { interval: 4, accidental: 0 }]];",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 110,
+      "text": "/// let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian)?;",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 133,
+      "text": "pub fn realize(",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 138,
+      "text": ") -> Result<Vec<Realization>, FiguredBassError> {",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 223,
+      "text": "        results.push(Realization {",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 331,
+      "text": "    fn figure(interval: u8, accidental: i8) -> Figure {",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 332,
+      "text": "        Figure {",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 339,
+      "text": "    fn figured_bass_contract_helper_complete_list_expansion() {",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "line": 362,
+      "text": "    fn figured_bass_contract_helper_nine_key_letter_maps() {",
+      "class": "Complete owner DTO/error/producer/docs/private proof"
+    },
+    {
+      "path": "crates/mt/src/lib.rs",
+      "line": 40,
+      "text": "pub mod figured_bass;",
+      "class": "Public module/test wiring"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 715,
+      "text": "fn test_figured_bass_64() {",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 716,
+      "text": "    use theory::figured_bass::{realize, Figure};",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 720,
+      "text": "        Figure {",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 724,
+      "text": "        Figure {",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 729,
+      "text": "    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian).unwrap();",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 742,
+      "text": "fn test_figured_bass_flat_accidental() {",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 743,
+      "text": "    use theory::figured_bass::{realize, Figure};",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 745,
+      "text": "    let figures = vec![vec![Figure {",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "line": 749,
+      "text": "    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian).unwrap();",
+      "class": "Two scoped coverage functions"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/mod.rs",
+      "line": 1,
+      "text": "mod test_figured_bass;",
+      "class": "Public module/test wiring"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 3,
+      "text": "use theory::figured_bass::{realize, Figure, FiguredBassError, Realization};",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 8,
+      "text": "mod figured_bass_tests {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 15,
+      "text": "    fn f(interval: u8, accidental: i8) -> Figure {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 16,
+      "text": "        Figure {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 37,
+      "text": "        let result = realize(&bass_notes, &figure_lists, key, mode).unwrap();",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 70,
+      "text": "    ) -> Result<Vec<Realization>, FiguredBassError> {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 71,
+      "text": "        realize(&[bass], &[figures], key, mode)",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 134,
+      "text": "        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian).unwrap();",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 155,
+      "text": "            assert!(realize(&[], &[], Pitch::from(C), mode).unwrap().is_empty());",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 198,
+      "text": "    fn figured_bass_contract_all_18_literal_records() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 389,
+      "text": "    fn figured_bass_contract_all_shorthands_and_permutations() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 501,
+      "text": "    fn figured_bass_contract_custom_and_compound_lists_stay_exact() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 582,
+      "text": "    fn figured_bass_contract_nine_modes_have_literal_seven_letter_prefixes() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 621,
+      "text": "    fn figured_bass_contract_relative_deltas_and_only_requested_defaults_are_checked() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 672,
+      "text": "    fn figured_bass_contract_length_mode_empty_and_wide_length_precedence() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 676,
+      "text": "            realize(&bass, &[], tonic, Mode::Blues),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 683,
+      "text": "            realize(&[], &[vec![f(0, 0)]], tonic, Mode::Ionian),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 692,
+      "text": "            realize(&many_bass, &fewer_figures, tonic, Mode::Ionian),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 707,
+      "text": "                realize(&[], &[], tonic, mode),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 721,
+      "text": "                realize(&[], &[], tonic, mode).unwrap(),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 722,
+      "text": "                Vec::<Realization>::new()",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 728,
+      "text": "    fn figured_bass_contract_all_lists_preflight_before_physical_work() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 747,
+      "text": "            realize(&basses, &lists, tonic, Mode::Ionian),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 756,
+      "text": "            realize(&basses, &lists, tonic, Mode::Ionian),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 768,
+      "text": "            realize(&invalid_basses, &invalid_lists, tonic, Mode::Ionian),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 779,
+      "text": "            realize(",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 799,
+      "text": "            realize(",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 816,
+      "text": "    fn figured_bass_contract_reports_first_resolved_physical_error() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 836,
+      "text": "            realize(&basses, &lists, key, Mode::Ionian),",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 847,
+      "text": "    fn figured_bass_contract_strict_sound_no_lift_and_equal_enharmonic_bass() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 897,
+      "text": "    fn figured_bass_contract_range_payloads_and_accidental_before_octave() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 979,
+      "text": "    fn figured_bass_contract_error_trait_display_and_boxed_conversion() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 1046,
+      "text": "        fn use_question_mark() -> Result<Vec<Realization>, Box<dyn std::error::Error + Send + Sync>>",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 1048,
+      "text": "            Ok(realize(",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 1056,
+      "text": "            realize(&[], &[], Pitch::from(C), Mode::Blues)?;",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 1077,
+      "text": "    fn figured_bass_contract_passive_dto_wire_and_semantic_boundary() {",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 1134,
+      "text": "        let mut report: Realization = serde_json::from_value(value.clone()).unwrap();",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "line": 1144,
+      "text": "        let decoded: Realization = serde_json::from_value(below_bass).unwrap();",
+      "class": "Complete public integration proof"
+    },
+    {
+      "path": "crates/mt/tests/tests.rs",
+      "line": 2,
+      "text": "mod figured_bass;",
+      "class": "Public module/test wiring"
+    }
+  ],
+  "path_classifications": [
+    {
+      "path": "CLAUDE.md",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "README.md",
+      "matching_rows": 7,
+      "class": "figured-bass lexical hit"
+    },
+    {
+      "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt-cli/tests/cli_tests.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/examples/distance_matrix.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/examples/farthest.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/examples/oth_ridge_verify.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/analysis/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/analysis/roman.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/analysis/secondary.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/chord/errors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/chord/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/chord/number.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/chord/quality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "matching_rows": 13,
+      "class": "figured-bass lexical hit"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmonize/canonicalize.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmonize/functional.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmony/common_tones.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmony/compatibility.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmony/diatonic.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmony/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/harmony/pivot.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/interval/errors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/interval/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/lib.rs",
+      "matching_rows": 1,
+      "class": "figured-bass lexical hit"
+    },
+    {
+      "path": "crates/mt/src/neo_riemannian/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/note/errors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/note/key_signature.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/note/pitch.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/note/pitch_symbol.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/centrality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/constructors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/conversion.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/display.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/duality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/error.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/functional.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/interval.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/modes.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/orbit.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/types.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/verification.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/centrality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/constructors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/display.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/distance.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/duality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/error.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/functional.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/geodesics.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/group.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/orbit.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/types.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/quintal/verification.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/scale/errors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/scale/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/scale/mode.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/scale/scale_type.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/analysis/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/analysis/test_roman.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/analysis/test_secondary.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_chord.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_enharmonics.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_identify.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_number.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_quality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_regex.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "matching_rows": 9,
+      "class": "figured-bass lexical hit"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/mod.rs",
+      "matching_rows": 1,
+      "class": "figured-bass lexical hit"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "matching_rows": 38,
+      "class": "figured-bass lexical hit"
+    },
+    {
+      "path": "crates/mt/tests/harmonize/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/harmony/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_common_tones.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_compatibility.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_diatonic.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_pivot.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_between.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_compound.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_interval.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/neo_riemannian/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/note/test_enharmonic.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/note/test_key_signature.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/note/test_note.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/note/test_notes_trait.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/note/test_pitch.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/note/test_pitch_symbol.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_centrality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_constructors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_display.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_duality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_functional.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_modes.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_types.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_verification.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_voicing.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_base_space.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_centrality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_constructors.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_display.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_duality.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_geodesics.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_modes.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_orbit.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_types.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_verification.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_additional_scales.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_identify.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_regex.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_scale.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/set_class/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/tests.rs",
+      "matching_rows": 1,
+      "class": "figured-bass lexical hit"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/mod.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "matching_rows": 0,
+      "class": "no match to required pattern"
+    }
+  ],
+  "limits": "Lexical projection with whole required caller bodies inspected; not compiler callgraph/full semantic read of150 bodies."
+}
