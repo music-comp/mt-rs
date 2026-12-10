@@ -403,3 +403,6 @@ Independent acceptance3cfd2663937aa1b7f0418f6b509d7f27084343d1 followed by exact
 
 
 - 2026-12-10 UTC v1.61 — RootinterimartifactMakeinspection returned missingoriginalcheck-depscompatiblepolicyforinitial13repair andexplicitlyadoptedtarget-ownedbin copylocation(defaulttarget/bin,document/preserveold./bin). Scope/criteria/nativefloor/0refinementsunchanged; no liveSource/nativeRootaccess oracceptance. FinalMake/fourcontrols/currentcoverage/full13review remainrequired.
+
+
+- 2026-12-10 UTC v1.62 — Actual13package/auditmetadataidentifiedyankedSerde229family; Rootverifiedcurrentnonyanked230/MSRV1.71 andauthorizedtargetedexistinglockscopeupdate/rerunaffectedoriginalgates. Existingoptionaloutdatedpolicyretainedwithtool-scopedtruthfulsuccesswording; finalMake/fourcontrolsrebound. All9/0refinements/11paths/90floor/currentCI/independentpackages/higherdutiesunchanged; noSourceRustcodeclaim.
