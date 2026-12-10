@@ -408,13 +408,34 @@ let path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperati
 
 ### Pitch-Class Set Theory
 
+`PitchClassSet` is unordered set data. Its normal order is a canonical cyclic
+ascending rotation: choose minimum outer span, then the lexicographically
+smallest complete sequence of ascending offsets from the first pitch class,
+then the smallest numeric starting pitch class only when those offset sequences
+are identical. The returned rotation contains the original pitch classes and
+may wrap from 11 to 0. It is not an input stack order, a MIDI voicing, or the
+zero-based prime form. Prime form separately chooses the smallest zero-based
+normal across transposition and inversion. This page documents one explicit
+tie policy; other sources and software can choose different deeper ties.
+The current Forte lookup covers trichords and tetrachords; other set sizes
+return `None`.
+
 ```rust
 use music_comp_mt::set_class::PitchClassSet;
 
 let major_triad = PitchClassSet::new(&[0, 4, 7]);
+assert_eq!(major_triad.normal_form(), vec![0, 4, 7]);
 assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);
 assert_eq!(major_triad.forte_number(), Some("3-11".to_string()));
 assert_eq!(major_triad.interval_vector(), [0, 0, 1, 1, 1, 0]);
+
+let wrapped = PitchClassSet::new(&[1, 4, 8, 9]);
+assert_eq!(wrapped.normal_form(), vec![8, 9, 1, 4]);
+assert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);
+assert_eq!(wrapped.forte_number(), Some("4-20".to_string()));
+
+let deeper_tie = PitchClassSet::new(&[0, 1, 5, 6, 8]);
+assert_eq!(deeper_tie.normal_form(), vec![5, 6, 8, 0, 1]);
 
 // Transpose and invert
 let transposed = major_triad.transpose(5);  // T_5

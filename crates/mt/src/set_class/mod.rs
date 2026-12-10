@@ -45,7 +45,15 @@ impl PitchClassSet {
         }
     }
 
-    /// Most compact ascending arrangement of the pitch classes.
+    /// Return the canonical normal order as actual pitch classes in cyclic ascending order.
+    ///
+    /// Among cyclic rotations, this minimizes the outer span, then the complete
+    /// ascending zero-based offsets lexicographically from left to right. If the
+    /// entire offset pattern ties, the rotation with the smallest starting pitch
+    /// class wins. The returned values are the original pitch classes, so the
+    /// sequence may wrap once from 11 to 0; it is not the zero-based prime form,
+    /// an input stack order, or a MIDI voicing. Empty sets return an empty vector,
+    /// and singleton sets return their sole pitch class.
     pub fn normal_form(&self) -> Vec<u8> {
         if self.pcs.is_empty() {
             return vec![];
@@ -54,13 +62,18 @@ impl PitchClassSet {
         let n = sorted.len();
 
         let mut best = sorted.clone();
-        let mut best_span = (sorted[n - 1] + 12 - sorted[0]) % 12;
+        let mut best_offsets = zero_based(&best);
+        let mut best_span = best_offsets[n - 1];
 
         for rotation in 1..n {
             let rotated: Vec<u8> = (0..n).map(|i| sorted[(rotation + i) % n]).collect();
-            let span = (rotated[n - 1] + 12 - rotated[0]) % 12;
-            if span < best_span || (span == best_span && rotated < best) {
+            let offsets = zero_based(&rotated);
+            let span = offsets[n - 1];
+            if (span, offsets.as_slice(), rotated[0])
+                < (best_span, best_offsets.as_slice(), best[0])
+            {
                 best = rotated;
+                best_offsets = offsets;
                 best_span = span;
             }
         }
