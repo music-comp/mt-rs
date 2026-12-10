@@ -25,3 +25,6 @@ Root prospective pre-issue S03 Verify update2026-12-10: real native failures rep
 
 
 Current initial issue binds cc-prompt.md and actual accepted12ecc80f0; historic “unissued/pending” appendix labels above describe preserved pre-issue authoring history, superseded by the active current packet. S06 sixClippy/localMSRVworkspace+fourisolatedTEST proof is explicit before freeze. Independent source-clean package review/localacceptance and actual current CI remain distinct original obligations in this same leaf; no partial fullclose, newstage/slice/approval/reset.
+
+
+Root refinement01 issue2026-12-10UTC: all ORIGINAL9firstfive stay exact. Currentassignment cc-prompt-iteration01.md (firstactualrefinement1of5), supportedstandardMacOSIntelmatrixliteralonly after TWOunacquiredhostedARMfailures on383. ExistingS01–S07localdoneat383 remains revision-scoped; changedS04/currentS07VCS/newheadCI need actual reconciliation and freshcleanarchiveproof beforefullclose. S08/S09/full13/A09OPEN; no newstage/waiver/budgetreset. Root/CDC/CCcustodyonlyexplicitpostpubtransfer.

@@ -1,0 +1,100 @@
+{
+  "observed_utc": "2026-12-10T19:21:40.589746+00:00",
+  "run_id": 48622331015,
+  "head_sha": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+  "attempt1_conclusion": "failure",
+  "cancelled_mac_job": {
+    "id": 149424398664,
+    "run_id": 48622331015,
+    "workflow_name": "CI",
+    "head_branch": "release/0.7.x",
+    "run_url": "https://api.github.com/repos/music-comp/mt-rs/actions/runs/48622331015",
+    "run_attempt": 1,
+    "node_id": "CR_kwDORsUTC88AAAAiymNhSA",
+    "head_sha": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+    "url": "https://api.github.com/repos/music-comp/mt-rs/actions/jobs/149424398664",
+    "html_url": "https://github.com/music-comp/mt-rs/actions/runs/48622331015/job/149424398664",
+    "status": "completed",
+    "conclusion": "cancelled",
+    "created_at": "2026-12-10T18:58:16Z",
+    "started_at": "2026-12-10T18:58:16Z",
+    "completed_at": "2026-12-10T19:13:17Z",
+    "name": "Stable tests (macos-latest)",
+    "steps": [],
+    "check_run_url": "https://api.github.com/repos/music-comp/mt-rs/check-runs/149424398664",
+    "labels": [
+      "macos-latest"
+    ],
+    "runner_id": 0,
+    "runner_name": "",
+    "runner_group_id": 0,
+    "runner_group_name": ""
+  },
+  "provider_annotations": [
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/music-comp/mt-rs/blob/383296ead8aba1260c23f68dc2bfe9bfc11681da/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "failure",
+      "title": "",
+      "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+      "raw_details": ""
+    },
+    {
+      "path": ".github",
+      "blob_href": "https://github.com/music-comp/mt-rs/blob/383296ead8aba1260c23f68dc2bfe9bfc11681da/.github",
+      "start_line": 1,
+      "start_column": null,
+      "end_line": 1,
+      "end_column": null,
+      "annotation_level": "notice",
+      "title": "",
+      "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+      "raw_details": ""
+    }
+  ],
+  "mac_log_availability": "Actual GET returned404; stderr/receipt preserved. No mac test commands/results exist in observed empty steps/runner0 failed allocation.",
+  "attribution": "Root alone performed one POST rerun of unacquired job149424398664. Reviewer onlyGET; no dispatch/cancel/rerun/source/native activity.",
+  "attempt2_mac_job_id": 149436592759,
+  "carried_forward_success_rows": [
+    {
+      "logical_job": "Check & Lint",
+      "original_execution_job_id": 149423684767,
+      "attempt2_provider_row_id": 149436593223,
+      "same_original_timestamps_and_runner": true,
+      "fresh_execution_claim": false
+    },
+    {
+      "logical_job": "Coverage",
+      "original_execution_job_id": 149424398620,
+      "attempt2_provider_row_id": 149436594707,
+      "same_original_timestamps_and_runner": true,
+      "fresh_execution_claim": false
+    },
+    {
+      "logical_job": "MSRV 1.91.0 tests (ubuntu-latest)",
+      "original_execution_job_id": 149424398762,
+      "attempt2_provider_row_id": 149436595944,
+      "same_original_timestamps_and_runner": true,
+      "fresh_execution_claim": false
+    },
+    {
+      "logical_job": "Stable tests (windows-latest)",
+      "original_execution_job_id": 149424398764,
+      "attempt2_provider_row_id": 149436687875,
+      "same_original_timestamps_and_runner": true,
+      "fresh_execution_claim": false
+    },
+    {
+      "logical_job": "Stable tests (ubuntu-latest)",
+      "original_execution_job_id": 149424398768,
+      "attempt2_provider_row_id": 149436704043,
+      "same_original_timestamps_and_runner": true,
+      "fresh_execution_claim": false
+    }
+  ],
+  "criterion_effect": "S08/S09/full13/A09 remain OPEN until actual mac fiveTESTs and current run success. No Source code fault inferred; no criterion waiver/refinement reset."
+}

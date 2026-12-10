@@ -1,0 +1,766 @@
+{
+  "observed_utc": "2026-12-10T19:21:40.642032+00:00",
+  "run_id": 48622331015,
+  "head_sha": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+  "url": "https://github.com/music-comp/mt-rs/actions/runs/48622331015",
+  "run_status": "queued",
+  "run_conclusion": null,
+  "run_attempt": 2,
+  "history_record_count": 12,
+  "complete": false,
+  "jobs": [
+    {
+      "id": 149436593223,
+      "actual_execution_job_id": 149423684767,
+      "carried_forward_original_execution": true,
+      "name": "Check & Lint",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/music-comp/mt-rs/actions/runs/48622331015/job/149436593223",
+      "raw_log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/ci/20261210T190407.174104Z-job-149423684767-logs/stdout.bin",
+      "raw_sha256": "e56d64f687eea9c8a759e089230d17818d6e64c33120d09d621c3dd702edf424",
+      "actual_checkout_sha": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+      "fmt_and_six_Clippy_actual_completions": 6,
+      "actual_make_docs": true,
+      "warning_policy": "Actual make lint/docs on checked-out383; exact immutable Make has -D warnings in all six Clippy recipes and RUSTDOCFLAGS=-D warnings for docs."
+    },
+    {
+      "id": 149436594707,
+      "actual_execution_job_id": 149424398620,
+      "carried_forward_original_execution": true,
+      "name": "Coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/music-comp/mt-rs/actions/runs/48622331015/job/149436594707",
+      "raw_log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/ci/20261210T190408.381660Z-job-149424398620-logs/stdout.bin",
+      "raw_sha256": "91ff48e137a00e23551f3d1ed31cca90b5423a0839af23ab5363679e2252301b",
+      "actual_checkout_sha": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+      "llvm_cov_version": "0.9.4",
+      "coverage": {
+        "regions": {
+          "total": 8920,
+          "missed": 348,
+          "covered": 8572,
+          "printed_percent": 96.1,
+          "calculated_percent": 96.09865470852019
+        },
+        "functions": {
+          "total": 778,
+          "missed": 25,
+          "covered": 753,
+          "printed_percent": 96.79,
+          "calculated_percent": 96.7866323907455
+        },
+        "lines": {
+          "total": 7064,
+          "missed": 252,
+          "covered": 6812,
+          "printed_percent": 96.43,
+          "calculated_percent": 96.4326160815402
+        }
+      },
+      "locked_LCOV_command_observed": true,
+      "actual_Codecov_step_conclusion": "skipped"
+    },
+    {
+      "id": 149436595944,
+      "actual_execution_job_id": 149424398762,
+      "carried_forward_original_execution": true,
+      "name": "MSRV 1.91.0 tests (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/music-comp/mt-rs/actions/runs/48622331015/job/149436595944",
+      "raw_log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/ci/20261210T190409.488916Z-job-149424398762-logs/stdout.bin",
+      "raw_sha256": "fcc772362922fd7ee0a29d1b71577e1251bea9601a6427e556182229d5a18c1d",
+      "actual_checkout_sha": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+      "toolchain": "1.91.0",
+      "commands": [
+        {
+          "argv_text": "cargo +1.91.0 test --workspace --all-features --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "106",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "752",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "46",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "14",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 1057
+        },
+        {
+          "argv_text": "cargo +1.91.0 test -p music-comp-mt --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "98",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "733",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 970
+        },
+        {
+          "argv_text": "cargo +1.91.0 test -p music-comp-mt --no-default-features --features midi --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "103",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "734",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 976
+        },
+        {
+          "argv_text": "cargo +1.91.0 test -p music-comp-mt --no-default-features --features serde --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "101",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "751",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 991
+        },
+        {
+          "argv_text": "cargo +1.91.0 test -p music-comp-mt --no-default-features --features midi,serde --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "106",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "752",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 997
+        }
+      ]
+    },
+    {
+      "id": 149436592759,
+      "name": "Stable tests (macos-latest)",
+      "status": "queued",
+      "pending": true
+    },
+    {
+      "id": 149436704043,
+      "actual_execution_job_id": 149424398768,
+      "carried_forward_original_execution": true,
+      "name": "Stable tests (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/music-comp/mt-rs/actions/runs/48622331015/job/149436704043",
+      "raw_log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/ci/20261210T190410.773994Z-job-149424398768-logs/stdout.bin",
+      "raw_sha256": "ffd613d894b1764f16c28af812c047cd14247016c64f9c7997fc55888c4fce83",
+      "actual_checkout_sha": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+      "toolchain": "1.100.1",
+      "commands": [
+        {
+          "argv_text": "cargo test --workspace --all-features --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "106",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "752",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "46",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "14",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 1057
+        },
+        {
+          "argv_text": "cargo test -p music-comp-mt --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "98",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "733",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 970
+        },
+        {
+          "argv_text": "cargo test -p music-comp-mt --no-default-features --features midi --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "103",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "734",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 976
+        },
+        {
+          "argv_text": "cargo test -p music-comp-mt --no-default-features --features serde --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "101",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "751",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 991
+        },
+        {
+          "argv_text": "cargo test -p music-comp-mt --no-default-features --features midi,serde --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "106",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "752",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 997
+        }
+      ]
+    },
+    {
+      "id": 149436687875,
+      "actual_execution_job_id": 149424398764,
+      "carried_forward_original_execution": true,
+      "name": "Stable tests (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/music-comp/mt-rs/actions/runs/48622331015/job/149436687875",
+      "raw_log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/ci/20261210T190607.071088Z-job-149424398764-logs/stdout.bin",
+      "raw_sha256": "87f82e77440cff3165946aa8333de26261bbd2f1e92a9467685b7bb2db639bde",
+      "actual_checkout_sha": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+      "toolchain": "1.100.1",
+      "commands": [
+        {
+          "argv_text": "cargo test --workspace --all-features --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "106",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "752",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "46",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "14",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 1057
+        },
+        {
+          "argv_text": "cargo test -p music-comp-mt --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "98",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "733",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 970
+        },
+        {
+          "argv_text": "cargo test -p music-comp-mt --no-default-features --features midi --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "103",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "734",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 976
+        },
+        {
+          "argv_text": "cargo test -p music-comp-mt --no-default-features --features serde --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "101",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "751",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 991
+        },
+        {
+          "argv_text": "cargo test -p music-comp-mt --no-default-features --features midi,serde --locked",
+          "RUSTFLAGS": "-D warnings",
+          "normal_doctests_observed": true,
+          "families": [
+            [
+              "ok",
+              "106",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "86",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "752",
+              "0",
+              "0",
+              "0",
+              "0"
+            ],
+            [
+              "ok",
+              "53",
+              "0",
+              "0",
+              "0",
+              "0"
+            ]
+          ],
+          "total_passed": 997
+        }
+      ]
+    }
+  ],
+  "scope": "Actual current CI only. No local Source/native/target access; local gate retained at383. No rerun/dispatch/cancel/publication."
+}
