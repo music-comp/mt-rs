@@ -1,0 +1,15 @@
+diff --git a/crates/mt/tests/voice_leading/test_voice_leading.rs b/crates/mt/tests/voice_leading/test_voice_leading.rs
+index b33cd24..5a12f0e 100644
+--- a/crates/mt/tests/voice_leading/test_voice_leading.rs
++++ b/crates/mt/tests/voice_leading/test_voice_leading.rs
+@@ -1,7 +1,9 @@
+ extern crate music_comp_mt as theory;
+ use std::error::Error;
+ use theory::note::{Note, NoteLetter, Pitch};
+-use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError, VoiceMovement};
++#[cfg(feature = "serde")]
++use theory::voice_leading::VoiceMovement;
++use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};
+ 
+ #[cfg(test)]
+ mod voice_leading_tests {
