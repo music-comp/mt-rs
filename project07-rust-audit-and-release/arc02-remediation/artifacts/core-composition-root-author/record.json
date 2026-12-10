@@ -1,0 +1,134 @@
+{
+  "role": "Root author QA only; no independent acceptance",
+  "source_tree_sha256": "266647d6682717b4680c7fbfefe5f786a58e5727999dd96cd86df019f293c007",
+  "output": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm",
+  "environment_overrides": {
+    "CARGO_TARGET_DIR": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/target",
+    "RUSTFLAGS": "-D warnings"
+  },
+  "commands": [
+    {
+      "name": "rustc-identity",
+      "argv": [
+        "rustc",
+        "-Vv"
+      ],
+      "cwd": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/consumer",
+      "started_utc": "2026-12-10T01:32:46.758049+00:00",
+      "exit": 0,
+      "stdout": "rustc-identity.stdout",
+      "stderr": "rustc-identity.stderr"
+    },
+    {
+      "name": "cargo-identity",
+      "argv": [
+        "cargo",
+        "-V"
+      ],
+      "cwd": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/consumer",
+      "started_utc": "2026-12-10T01:32:46.901678+00:00",
+      "exit": 0,
+      "stdout": "cargo-identity.stdout",
+      "stderr": "cargo-identity.stderr"
+    },
+    {
+      "name": "generate-own-lock",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "cwd": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/consumer",
+      "started_utc": "2026-12-10T01:32:46.919135+00:00",
+      "exit": 0,
+      "stdout": "generate-own-lock.stdout",
+      "stderr": "generate-own-lock.stderr"
+    },
+    {
+      "name": "default",
+      "argv": [
+        "cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-default-features"
+      ],
+      "cwd": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/consumer",
+      "started_utc": "2026-12-10T01:32:46.983390+00:00",
+      "exit": 0,
+      "stdout": "default.stdout",
+      "stderr": "default.stderr"
+    },
+    {
+      "name": "midi",
+      "argv": [
+        "cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "midi"
+      ],
+      "cwd": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/consumer",
+      "started_utc": "2026-12-10T01:32:50.747053+00:00",
+      "exit": 0,
+      "stdout": "midi.stdout",
+      "stderr": "midi.stderr"
+    },
+    {
+      "name": "serde",
+      "argv": [
+        "cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "serde"
+      ],
+      "cwd": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/consumer",
+      "started_utc": "2026-12-10T01:32:52.350935+00:00",
+      "exit": 0,
+      "stdout": "serde.stdout",
+      "stderr": "serde.stderr"
+    },
+    {
+      "name": "both",
+      "argv": [
+        "cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "midi,serde"
+      ],
+      "cwd": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/consumer",
+      "started_utc": "2026-12-10T01:32:56.072922+00:00",
+      "exit": 0,
+      "stdout": "both.stdout",
+      "stderr": "both.stderr"
+    },
+    {
+      "name": "both-release",
+      "argv": [
+        "cargo",
+        "run",
+        "--locked",
+        "--offline",
+        "--no-default-features",
+        "--features",
+        "midi,serde",
+        "--release"
+      ],
+      "cwd": "/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-core-root-author-p6_14gmm/consumer",
+      "started_utc": "2026-12-10T01:32:58.091400+00:00",
+      "exit": 0,
+      "stdout": "both-release.stdout",
+      "stderr": "both-release.stderr"
+    }
+  ],
+  "author_result": "passed all five runs; not independent acceptance",
+  "source_before_after": "all166 tuples, lock, HEAD and empty index unchanged"
+}
