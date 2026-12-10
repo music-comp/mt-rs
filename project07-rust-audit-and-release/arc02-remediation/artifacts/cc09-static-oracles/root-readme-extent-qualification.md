@@ -1,0 +1,7 @@
+# Root qualification of the static CC09 README receipt
+
+2026-12-10 UTC: actual immutable accepted07/4871c6b README is31597bytes/724lines/SHA256db145b8e99a2f0dfadd4bc490942dc1fad4b7c33af7d69176bc90c242589d753. The first CC09 preparation note claims full README loading through ranges1–240,241–480,481–656; those stated ranges do not cover657–724. Whether another actual earlier own read covered that tail has not been established. Preserve the two original notes as historical receipts; do not promote the stated ranges to a full724-line read.
+
+Root actually read648–724 from the immutable blob after checking complete bytes/hash/line count. The omitted receipt tail contains runnable-example shell commands, Building From Source, Project Structure and License/link definitions; it contains no further Rust-class fence. The16 complete Rust-class fences/ordered finite oracle preparations remain separately supported, but this qualification does not repair the contributor's first-load claim or establish current/future README applicability. Future09 actual-baseline promotion/intake must recover the full current required README and exact complete fence population and record its own true extents.
+
+A followup to the completed CC09 context for static receipt recovery was rejected by the active-agent limit; no dependent work started. Information was queued to that context. This is a static evidence-account qualification, not a product defect, formal09 issue/refinement, source/native operation or acceptance. All Source/native custody remains with independent CDC08.
