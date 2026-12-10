@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Eleven capabilities independently accepted and integrated/pushed through Source2debcad7c29e5db19b9aa35f7b7b8bb0c90446bb; Slice10/A06 exact C2d004275c integration/readback complete. Initial11 counterpoint open set is now issued on that exact accepted source; Source/native transfer follows separate publication. Later11–14/A10/full-finding/Arc03/release/Operator gates stay open; historical issue/failure states preserved.
+Status: active. Twelve capabilities independently accepted; eleven integrated/pushed through Source2debcad7c29e5db19b9aa35f7b7b8bb0c90446bb. Slice11/A07 C2f3126c00 is independently accepted with all9 original rows and mandatory retrospective, pending Root source integration/readback. Later12–14/A10/full-finding/Arc03/release/Operator gates stay open; historical issue/failure states preserved.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -27,7 +27,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 08 | A13 | Canonical set normal-order packing — independently accepted166-input266647d6 after refinement01, all9 rows done; integrated/pushed source38f2d98; other repairs/composition remain open |
 | 09 | A05 | Finite harmonization/private result/checked colex repair — independently accepted C2/1f0a0f6d after refinement01; all9 original rows, full current independent native/public/README/SMF proof; exact Source99414b6 integrated/pushed |
 | 10 | A06 | Exact numeric figured-bass realization — C2 d004275c independently accepted, all9 rows/fresh11 native/both17-body README/retrospective complete; exactSource2debcad integrated/pushed/readback |
-| 11 | A07 | Correct documented five-predicate counterpoint subset — initial three-path/nine-row open set issued on acceptedSource2debcad; implementation/review pending |
+| 11 | A07 | Correct documented five-predicate counterpoint subset — C2f3126c00 independently accepted, all9 rows/fresh11 native/52 reports/18-body README and retrospective complete; Root integration pending |
 | 12 | A08 | CLI and runnable/MIDI examples |
 | 13 | A09 | Package, native gates, MSRV/dependencies/CI and legacy odm configuration retirement |
 | 14 | A12 | Comprehensive task-routed library field manual, README/CLAUDE discovery and exact held source-doc corrections (including20 DC04 attached blocks/11comments-only paths; revalidate accepted13) |
@@ -324,3 +324,14 @@ CC11 stopped/returned C1cd11a2e24 onSource2de, with exactly3allowedchanges/163pr
 Independent SolHigh C1 gate cc48d19 records all9/A07open, with real public debug/release negative-signed octave omission reproduced and ordinaryoctave positives. ActualSource166/lock/protected/input/firstfive/artifact preservation verified; broad accepting gates/wholeREADME remainunrun independently. Root adopts R1–R4 and issues preserved cc-prompt-iteration01.md under original9criteria/fivecap, two C1-relative product paths/164protected. Current actual intake before changed work and one frozen fullgate sequence replace neither missing historicalreceipts nor initial failedrecords. No Source11acceptance/integration or new finding.
 
 - 2026-12-10 UTC v1.50 — actual initial11 changes-required reviewed/published, then first scoped CC correction issued with eight concrete original-policy controls, complete attached-contract/error/evidence preservation and full fresh accepting duties. All16finding/15capability owners and later12–14/A10/Arc03/release/Operator remainopen; Source custody transfers separately after publication.
+
+
+## Slice11/A07 independent bubble-up —2026-12-10 UTC
+
+Completed: the bounded five-predicate counterpoint capability is independently accepted at166-input C2f3126c00 after one formal refinement. All9 original rows, complete fresh native/public/literal/error/wire/default+combined README/privacy proof and mandatory retrospective are in slice11-counterpoint-predicates/cdc-verification.md and cdc-retrospective.md, with exact final artifacts/cdc-review-iteration-2/review-inventory.json.
+
+Problems/resolution: canonical negative-sound written-octave endpoints now reject independently, unused allowance removed, attached subset teaching corrected, current evidence made complete while unknown historical timing/wrapper bytes remain qualified. No new music/style rule, API family, dependency, structural sequence or criterion amendment is needed. Complete failed C1 history and all original first-five cells remain preserved.
+
+Remaining: Root integrates/readbacks accepted Source11 before dependent12 promotion; its current static preparation is not an issue or source result. Later12 CLI/examples,13 package/gates,14 comprehensive field manual/final README/DC04, A10/full16finding15capability composition/full003 and Arc03/both packages/MSRV/current CI/publication/Operator gates remain open. Twelve child capabilities accepted does not close the arc/project.
+
+- 2026-12-10 UTC v1.51 — Slice11/A07 C2f3126c00 independently accepted under all9 original criteria after fresh11 native commands, both18-body README configurations/intended privacy,52 complete public reports/11dyads and mandatory retrospective. LINE6708/6942=96.63%; all166/lock/current116-row query guarded. Current body/table/A07 and stale A04/A05/A06 last-three remaining-owner notes reconciled; C1 failed history/first-five unchanged. Twelve capabilities accepted, eleven integrated through2debcad; Root11 integration/later12–14/A10/higher release/Operator remain pending.

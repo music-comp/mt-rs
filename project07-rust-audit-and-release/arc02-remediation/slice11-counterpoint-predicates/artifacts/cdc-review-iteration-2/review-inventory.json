@@ -1,0 +1,418 @@
+{
+  "utc": "2026-12-10T12:07:27.341876+00:00",
+  "actor": "Independent CDC /root/cdc, selected OpenAI gpt-6.1-sol/high",
+  "verdict": "Bounded Slice11 C2 accepted;1formalrefinement/5",
+  "source_tree": "f3126c00ca9e8d7756f1e91357ca77e9ad8d0d12b919a80bc136fbf0a83271b2",
+  "path_base": "PROJECT",
+  "file_count": 81,
+  "total_bytes": 955528,
+  "files": [
+    {
+      "path": "arc02-remediation/arc-plan.md",
+      "bytes": 73025,
+      "sha256": "e453985a9ab6213eca44573e29726fc74d564dc28421b810bb1f30c2819513fd"
+    },
+    {
+      "path": "arc02-remediation/ledger.md",
+      "bytes": 8963,
+      "sha256": "0f8acfd2f01cc8561086b2bcf97d0b4bf415fc6c4bfb88fa261560619cb8d6ea"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/01-workspace.stderr",
+      "bytes": 1711,
+      "sha256": "48341f1f3efc676dcc92c475fa997bcbb15906a3ea11525d0ac9c98a3cc14219"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/01-workspace.stdout",
+      "bytes": 81460,
+      "sha256": "b9382904155be7f64287c5bccd203cc6358a3efe54fcbc0d0daf147971ec0d52"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/02-no-default.stderr",
+      "bytes": 582,
+      "sha256": "165788d5bf034fa9f10795efb4074dca673124abdcb8116b82cfec68da6965f3"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/02-no-default.stdout",
+      "bytes": 76002,
+      "sha256": "fc572872412dac1e3a787a61369b27f168b1fa1a17b50494cce0b38cde086da4"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/03-midi.stderr",
+      "bytes": 516,
+      "sha256": "c9a9271adcc2e1eff919eaea4fd418d78395dc56af98bc40d651ab725a3e93e2"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/03-midi.stdout",
+      "bytes": 76335,
+      "sha256": "ce244323e558b063b04754a6a9d8e143c13c34a6332214021727edeefccb4db7"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/04-serde.stderr",
+      "bytes": 579,
+      "sha256": "c585f18038eec142958195bfb9cddcf647b1d7d505c8c895cc1653ef8560fd1b"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/04-serde.stdout",
+      "bytes": 78153,
+      "sha256": "b119d17a5cad9e3232fd36030370b98ab7100f6df23671f1d17e8df1cef3ceb7"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/05-all-features.stderr",
+      "bytes": 516,
+      "sha256": "3e179f1173e8054574f95259c33aa021b68686134387682fd03cddae2f5fdc04"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/05-all-features.stdout",
+      "bytes": 78484,
+      "sha256": "1932ac462c9743c8e552f0dba530c1d796bdd8694096779fb47a705c6f8ec5f9"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/06-focused-debug.stderr",
+      "bytes": 381,
+      "sha256": "437107441669070a0ef2f137a56994a02a06aa1a5417042720d927cc3eb5c359"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/06-focused-debug.stdout",
+      "bytes": 2441,
+      "sha256": "1a22e58aa4a854e0cd93eb83098b3b62ed45f8eb0222e37d19ed70ab32d5d499"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/07-focused-release.stderr",
+      "bytes": 888,
+      "sha256": "c1873c4e3941541f2985aead6e243683e4899b6dc0fca671d9885f2452099d55"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/07-focused-release.stdout",
+      "bytes": 2441,
+      "sha256": "dca342a8279e15bfbf6091398d5b6f9b80170c54b52c6cf11c9e9d5b60e09f52"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/08-cli-release.stderr",
+      "bytes": 926,
+      "sha256": "d806d0a169ec6d5caee332655d6fe88df427038a0d92ec16fecb50d06fd0e30b"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/08-cli-release.stdout",
+      "bytes": 653,
+      "sha256": "7ba2c24942ab596e1f4b1cd32ed467c83903a1e172bc05e187d24860fb3c748e"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/09-lint.stderr",
+      "bytes": 1523,
+      "sha256": "b9c893ceea42bd412fe5ccf5a119033b9bb8cd745f211b77e409732c83e59aec"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/09-lint.stdout",
+      "bytes": 297,
+      "sha256": "7cf71b3912bbf418c1ae7a554193d0135b46605cf58347dd08caca40ba77b420"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/10-docs.stderr",
+      "bytes": 495,
+      "sha256": "4845039d6e9418f1de155c6c4be149e9cfaca4a14d7f24ba4c6c24cff7103483"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/10-docs.stdout",
+      "bytes": 163,
+      "sha256": "36a0280c2457261f9dd0e6cddeca89a5fca2ee703af2a8b8f201af41774529e1"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/11-coverage.stderr",
+      "bytes": 79374,
+      "sha256": "cd4c58fb880f9ad87f272a78afe68492a47fadb5b22824016dd3436166830626"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/11-coverage.stdout",
+      "bytes": 13317,
+      "sha256": "6f14a4180ef138027b8047191e3fa1817ba78c3bc98f9230e033220969abda4d"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/combined-lock.stderr",
+      "bytes": 55,
+      "sha256": "1928b9c34cdd1e7ed9944dc21c7d4b4e1a5d44c505cbab1ff3c39a1782607d6f"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/combined-lock.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/combined-readme.stderr",
+      "bytes": 878,
+      "sha256": "5bb04a24032e5500b93a1e92f539d855422bfe3bf3882425658cb438f83bdfcd"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/combined-readme.stdout",
+      "bytes": 792,
+      "sha256": "55d5f315cb628003d52eec5c7301dd7f5aa60b8f5376a68535c174fc237b6f1c"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/consumer-results.json",
+      "bytes": 19478,
+      "sha256": "41d0f1f99ab730e57f5d79d34ba6799db49d7c9184b44cfdfdbecd92d430515f"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/consumer-setup.json",
+      "bytes": 2207,
+      "sha256": "8981f142e44064f8e1bc144c5bc15cef619086ebd8994a08782acf3e47b94dd7"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/default-lock.stderr",
+      "bytes": 55,
+      "sha256": "4db3452458e7648e94cbac3051b29ed4e8acafb84584d0b27babe4ec6a9ad3ac"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/default-lock.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/default-readme.stderr",
+      "bytes": 779,
+      "sha256": "0a7aa2392a87583e8af96907cb243dd052683f3076aad241d9234b0b324f2372"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/default-readme.stdout",
+      "bytes": 792,
+      "sha256": "bf3fe754e140f1829fd15149fb758d30621daf02c6bcc40e90394744cd01a890"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/literal-source-checks.json",
+      "bytes": 1183,
+      "sha256": "eaf0cf374f14ef5533c9545f08d52f9d14af5d55fd5a80c6a875f664bdb1912b"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/native-results.json",
+      "bytes": 10762,
+      "sha256": "ccca317225c99c9c56330e3573eabccb73faa3de6db9c97fd584d16dc217a186"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/native-tools.json",
+      "bytes": 611,
+      "sha256": "b4cd79f644dde2f466a2e98679795f0736b805811becf38f582510a5cb16e3a1"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/old-witness-debug.stderr",
+      "bytes": 823,
+      "sha256": "265c293a07d89e82f790183433fbe77cddc443914e38c6c2fed19c2edbd98d90"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/old-witness-debug.stdout",
+      "bytes": 522,
+      "sha256": "9d21c0a9e26d6aef949cfb0bd42feb5881d5241250bfd1746a2c88b64fcb4fd0"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/old-witness-release.stderr",
+      "bytes": 815,
+      "sha256": "34ea8934a9712638f555b10490ceebeab427f4c7d69a59adb1ef0bbfc8520741"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/old-witness-release.stdout",
+      "bytes": 522,
+      "sha256": "9d21c0a9e26d6aef949cfb0bd42feb5881d5241250bfd1746a2c88b64fcb4fd0"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/privacy-chord.stderr",
+      "bytes": 889,
+      "sha256": "6f51f0b49d5888a95ae90c00c42879851c4edaacb5ba41632cb2f77a8000fbaf"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/privacy-chord.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/privacy-scale.stderr",
+      "bytes": 833,
+      "sha256": "76e02a913e7f91693ea566f1ac6be90cccb4326878a8d3f602d76aab13f18b6b"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/privacy-scale.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-cases.json",
+      "bytes": 14092,
+      "sha256": "f6940d9fd3ebf24d9b7035a991d54bd93682191123afd150f6d7c91df9bfecbf"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-consumer/Cargo.lock",
+      "bytes": 5178,
+      "sha256": "74009bc882a7a99af075fbff7bab86ef2da7227f74087eacb7c6d429657ad1cc"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-consumer/Cargo.toml",
+      "bytes": 366,
+      "sha256": "cd68f4723427a16a911a91ddb5be8c9fc099b87c72869ee261aef02a214a2c66"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-consumer/src/main.rs",
+      "bytes": 1464,
+      "sha256": "3544383545d7506b66846364a4a8a951ddf47c3384761d23b1f7b23abc5866ea"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-consumer/tests/cases.json",
+      "bytes": 35810,
+      "sha256": "3f89c452bb3ef05b8348bff142406987c27544f4451158cddd1b5bcb4663f09a"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-consumer/tests/contract.rs",
+      "bytes": 4460,
+      "sha256": "76babbd1aae6619ebf6171bf534f427fd80f62e3caab8f73b9ea3fc64757da30"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-getters.stderr",
+      "bytes": 173,
+      "sha256": "96ec47780bab882516d5b142b03382be774827aa31fe43e9faab15f40e2e5209"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-getters.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-lock.stderr",
+      "bytes": 55,
+      "sha256": "bb7bb55445230831aa2def29096b4e8659b133574ba0d1d149d92da19e8476c9"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-lock.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-tests-debug.stderr",
+      "bytes": 572,
+      "sha256": "568ba71c5e0d1e606fac6b91cd7a49f36b2ede42d6336746b6ccd40873a1701f"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-tests-debug.stdout",
+      "bytes": 1811,
+      "sha256": "dd0c670ddcb0c2b7e2ed14fd38e3727256bc3f838cf18e63db1e32c16589b62c"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-tests-release.stderr",
+      "bytes": 563,
+      "sha256": "5fb6184ddbed2176c04a8328fd7fd305b97131fe8751118c5ea9fc6b571f1266"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/public-tests-release.stdout",
+      "bytes": 1811,
+      "sha256": "dd0c670ddcb0c2b7e2ed14fd38e3727256bc3f838cf18e63db1e32c16589b62c"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/query.json",
+      "bytes": 62771,
+      "sha256": "2582f684ac8556223563d3da6c51657bbabf3fe854a70e4bf76365f6609ede26"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/query.stdout",
+      "bytes": 12386,
+      "sha256": "94209d28def4551b0ee1e149df0cf52de1900ebc423c07be035a9fd4b92a62a6"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-combined/Cargo.lock",
+      "bytes": 4519,
+      "sha256": "704bbe6dc97b55eaa24635924e5841628827e49680ae0eac2c7dfadc512d3a2f"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-combined/Cargo.toml",
+      "bytes": 268,
+      "sha256": "7000d2af84cc33df07978860fb919dd0e384d88e3e61c8c3e5d1695063168721"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-combined/src/README.md",
+      "bytes": 38289,
+      "sha256": "029c8fa557fe8a9fb896d697ad8f7781f460fe47b5feb982149bf0b5733dc4d9"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-combined/src/lib.rs",
+      "bytes": 36,
+      "sha256": "589985073ffaf4bd534c415c7bfa64965880e8b345332f0df2156dcfb3d8bcaf"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-default/Cargo.lock",
+      "bytes": 3776,
+      "sha256": "96bfc12fe89cd234f89ae43435bdd110e6489730df0e23e86cd6db56a1273ce7"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-default/Cargo.toml",
+      "bytes": 211,
+      "sha256": "1ca22c9cb4c9f0620e5611e37a84464cd643aeabfbca62fef5f9109d2dae7d2b"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-default/examples/privacy-chord.rs",
+      "bytes": 212,
+      "sha256": "942a202ba463704c4c803911bc2ecd63f19e211e26d1b3d90f66c8b17bd5f832"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-default/examples/privacy-scale.rs",
+      "bytes": 311,
+      "sha256": "848b9178d43ee0ef85e3ad94c7f7ba1008f9ad3ea417c4ccdc1a4ea197c71ddc"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-default/examples/public-getters.rs",
+      "bytes": 555,
+      "sha256": "9facbce4cdd1463e7fe522bf7f0af5a191164ec6fc0edc2b20f0506995829be7"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-default/src/README.md",
+      "bytes": 38289,
+      "sha256": "029c8fa557fe8a9fb896d697ad8f7781f460fe47b5feb982149bf0b5733dc4d9"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-consumer-default/src/lib.rs",
+      "bytes": 36,
+      "sha256": "589985073ffaf4bd534c415c7bfa64965880e8b345332f0df2156dcfb3d8bcaf"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/readme-fences.json",
+      "bytes": 19067,
+      "sha256": "9fb853b18e076f24a0f5fbeb5014a3d5b43b4e0e8ea96d0a4b04de5758bf1342"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/result-summary.json",
+      "bytes": 5309,
+      "sha256": "2374cb02203fdc13c96387c5eb7fa38dad9ab4d16082c0c507cddf8ea133f07d"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/source-after.json",
+      "bytes": 2069,
+      "sha256": "ec7f1e7059c459ce590f197dd9c533d3737e17659de4170b90da4988e8b62c51"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/artifacts/cdc-review-iteration-2/source-before.json",
+      "bytes": 1004,
+      "sha256": "bab824673629631eea8583c68764e88f498fe5f03f273bf0550e4037f4f4e318"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/cdc-retrospective.md",
+      "bytes": 3991,
+      "sha256": "373a15cff951f04bfc171a0898f8abc5ca67f50a2703ae5efb2f897af6c2bef7"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/cdc-verification.md",
+      "bytes": 30543,
+      "sha256": "eaa97010a4ed462958b310c10bc356b0181ac92b0791679ca5671477bfb9f7c2"
+    },
+    {
+      "path": "arc02-remediation/slice11-counterpoint-predicates/ledger.md",
+      "bytes": 9493,
+      "sha256": "c95f1a893a225dfe9c88c6691768ec35f090cbadd642dec2e97f41337bdec253"
+    },
+    {
+      "path": "ledger.md",
+      "bytes": 5183,
+      "sha256": "0d060075d4ba6d89bda69434c087a000ba894ef4a67c5ed712d94b59bf673730"
+    },
+    {
+      "path": "project-plan.md",
+      "bytes": 29634,
+      "sha256": "f7365f96324ec9b81b5c946f11bab4cb4d07dbc65e4196891f0bc1dc02d79df9"
+    }
+  ],
+  "self_exclusion": "This inventory excludes itself. Root assignment/input freeze remain separately pinned inputs, not CDC-authored outputs. Complete C1 failed prefix and all nonevolving frozen inputs preserved.",
+  "custody": "All work STOPPED after this final write; Source and /private/tmp/mt-rs-cdc11-target returned to Root. No Source/Git mutation/integration or later/higher acceptance."
+}

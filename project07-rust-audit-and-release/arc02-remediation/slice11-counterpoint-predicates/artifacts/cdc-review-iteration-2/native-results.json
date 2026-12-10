@@ -1,0 +1,360 @@
+{
+  "source_tree": "f3126c00ca9e8d7756f1e91357ca77e9ad8d0d12b919a80bc136fbf0a83271b2",
+  "results": [
+    {
+      "label": "01-workspace",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:37:55.125853+00:00",
+      "end_utc": "2026-12-10T11:38:12.631545+00:00",
+      "elapsed_seconds": 17.505443001165986,
+      "exit": 0,
+      "stdout": {
+        "path": "01-workspace.stdout",
+        "bytes": 81460,
+        "sha256": "b9382904155be7f64287c5bccd203cc6358a3efe54fcbc0d0daf147971ec0d52"
+      },
+      "stderr": {
+        "path": "01-workspace.stderr",
+        "bytes": 1711,
+        "sha256": "48341f1f3efc676dcc92c475fa997bcbb15906a3ea11525d0ac9c98a3cc14219"
+      }
+    },
+    {
+      "label": "02-no-default",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:38:12.632270+00:00",
+      "end_utc": "2026-12-10T11:38:25.995672+00:00",
+      "elapsed_seconds": 13.363387666642666,
+      "exit": 0,
+      "stdout": {
+        "path": "02-no-default.stdout",
+        "bytes": 76002,
+        "sha256": "fc572872412dac1e3a787a61369b27f168b1fa1a17b50494cce0b38cde086da4"
+      },
+      "stderr": {
+        "path": "02-no-default.stderr",
+        "bytes": 582,
+        "sha256": "165788d5bf034fa9f10795efb4074dca673124abdcb8116b82cfec68da6965f3"
+      }
+    },
+    {
+      "label": "03-midi",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:38:25.996127+00:00",
+      "end_utc": "2026-12-10T11:38:38.754489+00:00",
+      "elapsed_seconds": 12.758353957906365,
+      "exit": 0,
+      "stdout": {
+        "path": "03-midi.stdout",
+        "bytes": 76335,
+        "sha256": "ce244323e558b063b04754a6a9d8e143c13c34a6332214021727edeefccb4db7"
+      },
+      "stderr": {
+        "path": "03-midi.stderr",
+        "bytes": 516,
+        "sha256": "c9a9271adcc2e1eff919eaea4fd418d78395dc56af98bc40d651ab725a3e93e2"
+      }
+    },
+    {
+      "label": "04-serde",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "serde",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:38:38.755334+00:00",
+      "end_utc": "2026-12-10T11:38:54.101566+00:00",
+      "elapsed_seconds": 15.346216415986419,
+      "exit": 0,
+      "stdout": {
+        "path": "04-serde.stdout",
+        "bytes": 78153,
+        "sha256": "b119d17a5cad9e3232fd36030370b98ab7100f6df23671f1d17e8df1cef3ceb7"
+      },
+      "stderr": {
+        "path": "04-serde.stderr",
+        "bytes": 579,
+        "sha256": "c585f18038eec142958195bfb9cddcf647b1d7d505c8c895cc1653ef8560fd1b"
+      }
+    },
+    {
+      "label": "05-all-features",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:38:54.102247+00:00",
+      "end_utc": "2026-12-10T11:39:08.388434+00:00",
+      "elapsed_seconds": 14.286185124889016,
+      "exit": 0,
+      "stdout": {
+        "path": "05-all-features.stdout",
+        "bytes": 78484,
+        "sha256": "1932ac462c9743c8e552f0dba530c1d796bdd8694096779fb47a705c6f8ec5f9"
+      },
+      "stderr": {
+        "path": "05-all-features.stderr",
+        "bytes": 516,
+        "sha256": "3e179f1173e8054574f95259c33aa021b68686134387682fd03cddae2f5fdc04"
+      }
+    },
+    {
+      "label": "06-focused-debug",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--locked",
+        "counterpoint"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:39:08.389108+00:00",
+      "end_utc": "2026-12-10T11:39:08.443740+00:00",
+      "elapsed_seconds": 0.054652124643325806,
+      "exit": 0,
+      "stdout": {
+        "path": "06-focused-debug.stdout",
+        "bytes": 2441,
+        "sha256": "1a22e58aa4a854e0cd93eb83098b3b62ed45f8eb0222e37d19ed70ab32d5d499"
+      },
+      "stderr": {
+        "path": "06-focused-debug.stderr",
+        "bytes": 381,
+        "sha256": "437107441669070a0ef2f137a56994a02a06aa1a5417042720d927cc3eb5c359"
+      }
+    },
+    {
+      "label": "07-focused-release",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--locked",
+        "--release",
+        "counterpoint"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:39:08.444263+00:00",
+      "end_utc": "2026-12-10T11:39:16.522733+00:00",
+      "elapsed_seconds": 8.07847379334271,
+      "exit": 0,
+      "stdout": {
+        "path": "07-focused-release.stdout",
+        "bytes": 2441,
+        "sha256": "dca342a8279e15bfbf6091398d5b6f9b80170c54b52c6cf11c9e9d5b60e09f52"
+      },
+      "stderr": {
+        "path": "07-focused-release.stderr",
+        "bytes": 888,
+        "sha256": "c1873c4e3941541f2985aead6e243683e4899b6dc0fca671d9885f2452099d55"
+      }
+    },
+    {
+      "label": "08-cli-release",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--locked",
+        "--test",
+        "cli_tests",
+        "--release"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:39:16.523203+00:00",
+      "end_utc": "2026-12-10T11:39:21.880655+00:00",
+      "elapsed_seconds": 5.357464959844947,
+      "exit": 0,
+      "stdout": {
+        "path": "08-cli-release.stdout",
+        "bytes": 653,
+        "sha256": "7ba2c24942ab596e1f4b1cd32ed467c83903a1e172bc05e187d24860fb3c748e"
+      },
+      "stderr": {
+        "path": "08-cli-release.stderr",
+        "bytes": 926,
+        "sha256": "d806d0a169ec6d5caee332655d6fe88df427038a0d92ec16fecb50d06fd0e30b"
+      }
+    },
+    {
+      "label": "09-lint",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:39:21.881306+00:00",
+      "end_utc": "2026-12-10T11:39:29.635034+00:00",
+      "elapsed_seconds": 7.753734374418855,
+      "exit": 0,
+      "stdout": {
+        "path": "09-lint.stdout",
+        "bytes": 297,
+        "sha256": "7cf71b3912bbf418c1ae7a554193d0135b46605cf58347dd08caca40ba77b420"
+      },
+      "stderr": {
+        "path": "09-lint.stderr",
+        "bytes": 1523,
+        "sha256": "b9c893ceea42bd412fe5ccf5a119033b9bb8cd745f211b77e409732c83e59aec"
+      }
+    },
+    {
+      "label": "10-docs",
+      "argv": [
+        "make",
+        "docs"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:39:29.635508+00:00",
+      "end_utc": "2026-12-10T11:39:30.938947+00:00",
+      "elapsed_seconds": 1.3034612536430359,
+      "exit": 0,
+      "stdout": {
+        "path": "10-docs.stdout",
+        "bytes": 163,
+        "sha256": "36a0280c2457261f9dd0e6cddeca89a5fca2ee703af2a8b8f201af41774529e1"
+      },
+      "stderr": {
+        "path": "10-docs.stderr",
+        "bytes": 495,
+        "sha256": "4845039d6e9418f1de155c6c4be149e9cfaca4a14d7f24ba4c6c24cff7103483"
+      }
+    },
+    {
+      "label": "11-coverage",
+      "argv": [
+        "cargo",
+        "llvm-cov",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--summary-only",
+        "--fail-under-lines",
+        "90"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T11:39:30.939417+00:00",
+      "end_utc": "2026-12-10T11:45:11.995310+00:00",
+      "elapsed_seconds": 341.05917154066265,
+      "exit": 0,
+      "stdout": {
+        "path": "11-coverage.stdout",
+        "bytes": 13317,
+        "sha256": "6f14a4180ef138027b8047191e3fa1817ba78c3bc98f9230e033220969abda4d"
+      },
+      "stderr": {
+        "path": "11-coverage.stderr",
+        "bytes": 79374,
+        "sha256": "cd4c58fb880f9ad87f272a78afe68492a47fadb5b22824016dd3436166830626"
+      }
+    }
+  ],
+  "stop_on_failure": true
+}

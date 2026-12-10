@@ -1,0 +1,17 @@
+[package]
+name = "mt-rs-cdc11-public-proof"
+version = "0.0.0"
+edition = "2021"
+
+[workspace]
+
+[features]
+default = []
+midi = ["music-comp-mt/midi"]
+serde = ["music-comp-mt/serde"]
+
+[dependencies]
+music-comp-mt = { path = "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt", default-features = false }
+
+[dev-dependencies]
+serde_json = "=1.0.154"

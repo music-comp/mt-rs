@@ -1,0 +1,1781 @@
+{
+  "utc": "2026-12-10T11:43:28.780084+00:00",
+  "source_tree": "f3126c00ca9e8d7756f1e91357ca77e9ad8d0d12b919a80bc136fbf0a83271b2",
+  "argv": [
+    "rg",
+    "-n",
+    "--no-heading",
+    "--color",
+    "never",
+    "--hidden",
+    "--no-ignore",
+    "check_first_species|CounterpointResult|CounterpointError|Violation|counterpoint",
+    "--",
+    "CLAUDE.md",
+    "README.md",
+    "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "crates/mt-cli/src/cli.rs",
+    "crates/mt-cli/src/main.rs",
+    "crates/mt-cli/tests/cli_tests.rs",
+    "crates/mt/examples/distance_matrix.rs",
+    "crates/mt/examples/farthest.rs",
+    "crates/mt/examples/geodesic.rs",
+    "crates/mt/examples/harmonize_melody.rs",
+    "crates/mt/examples/orbit_progression.rs",
+    "crates/mt/examples/oth_ridge_verify.rs",
+    "crates/mt/src/analysis/mod.rs",
+    "crates/mt/src/analysis/roman.rs",
+    "crates/mt/src/analysis/secondary.rs",
+    "crates/mt/src/chord/errors.rs",
+    "crates/mt/src/chord/mod.rs",
+    "crates/mt/src/chord/number.rs",
+    "crates/mt/src/chord/quality.rs",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/harmonize/candidates.rs",
+    "crates/mt/src/harmonize/canonicalize.rs",
+    "crates/mt/src/harmonize/functional.rs",
+    "crates/mt/src/harmonize/mod.rs",
+    "crates/mt/src/harmonize/viterbi.rs",
+    "crates/mt/src/harmony/common_tones.rs",
+    "crates/mt/src/harmony/compatibility.rs",
+    "crates/mt/src/harmony/diatonic.rs",
+    "crates/mt/src/harmony/mod.rs",
+    "crates/mt/src/harmony/pivot.rs",
+    "crates/mt/src/interval/errors.rs",
+    "crates/mt/src/interval/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/src/neo_riemannian/mod.rs",
+    "crates/mt/src/note/errors.rs",
+    "crates/mt/src/note/key_signature.rs",
+    "crates/mt/src/note/mod.rs",
+    "crates/mt/src/note/pitch.rs",
+    "crates/mt/src/note/pitch_symbol.rs",
+    "crates/mt/src/quartal/centrality.rs",
+    "crates/mt/src/quartal/constructors.rs",
+    "crates/mt/src/quartal/conversion.rs",
+    "crates/mt/src/quartal/display.rs",
+    "crates/mt/src/quartal/duality.rs",
+    "crates/mt/src/quartal/error.rs",
+    "crates/mt/src/quartal/functional.rs",
+    "crates/mt/src/quartal/interval.rs",
+    "crates/mt/src/quartal/mod.rs",
+    "crates/mt/src/quartal/modes.rs",
+    "crates/mt/src/quartal/orbit.rs",
+    "crates/mt/src/quartal/types.rs",
+    "crates/mt/src/quartal/verification.rs",
+    "crates/mt/src/quartal/voicing.rs",
+    "crates/mt/src/quintal/base_space.rs",
+    "crates/mt/src/quintal/centrality.rs",
+    "crates/mt/src/quintal/constructors.rs",
+    "crates/mt/src/quintal/display.rs",
+    "crates/mt/src/quintal/distance.rs",
+    "crates/mt/src/quintal/duality.rs",
+    "crates/mt/src/quintal/error.rs",
+    "crates/mt/src/quintal/fiber.rs",
+    "crates/mt/src/quintal/functional.rs",
+    "crates/mt/src/quintal/geodesics.rs",
+    "crates/mt/src/quintal/group.rs",
+    "crates/mt/src/quintal/mod.rs",
+    "crates/mt/src/quintal/modes.rs",
+    "crates/mt/src/quintal/orbit.rs",
+    "crates/mt/src/quintal/stack.rs",
+    "crates/mt/src/quintal/types.rs",
+    "crates/mt/src/quintal/verification.rs",
+    "crates/mt/src/scale/errors.rs",
+    "crates/mt/src/scale/mod.rs",
+    "crates/mt/src/scale/mode.rs",
+    "crates/mt/src/scale/scale_type.rs",
+    "crates/mt/src/set_class/forte.rs",
+    "crates/mt/src/set_class/mod.rs",
+    "crates/mt/src/voice_leading/min_l1.rs",
+    "crates/mt/src/voice_leading/mod.rs",
+    "crates/mt/tests/analysis/mod.rs",
+    "crates/mt/tests/analysis/test_roman.rs",
+    "crates/mt/tests/analysis/test_secondary.rs",
+    "crates/mt/tests/chord/test_chord.rs",
+    "crates/mt/tests/chord/test_enharmonics.rs",
+    "crates/mt/tests/chord/test_identify.rs",
+    "crates/mt/tests/chord/test_number.rs",
+    "crates/mt/tests/chord/test_quality.rs",
+    "crates/mt/tests/chord/test_regex.rs",
+    "crates/mt/tests/counterpoint/mod.rs",
+    "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "crates/mt/tests/coverage.rs",
+    "crates/mt/tests/figured_bass/mod.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "crates/mt/tests/harmonize/mod.rs",
+    "crates/mt/tests/harmonize/test_harmonize.rs",
+    "crates/mt/tests/harmony/mod.rs",
+    "crates/mt/tests/harmony/test_common_tones.rs",
+    "crates/mt/tests/harmony/test_compatibility.rs",
+    "crates/mt/tests/harmony/test_diatonic.rs",
+    "crates/mt/tests/harmony/test_pivot.rs",
+    "crates/mt/tests/interval/test_between.rs",
+    "crates/mt/tests/interval/test_compound.rs",
+    "crates/mt/tests/interval/test_interval.rs",
+    "crates/mt/tests/neo_riemannian/mod.rs",
+    "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "crates/mt/tests/note/test_enharmonic.rs",
+    "crates/mt/tests/note/test_key_signature.rs",
+    "crates/mt/tests/note/test_note.rs",
+    "crates/mt/tests/note/test_notes_trait.rs",
+    "crates/mt/tests/note/test_pitch.rs",
+    "crates/mt/tests/note/test_pitch_symbol.rs",
+    "crates/mt/tests/quartal/mod.rs",
+    "crates/mt/tests/quartal/test_centrality.rs",
+    "crates/mt/tests/quartal/test_constructors.rs",
+    "crates/mt/tests/quartal/test_display.rs",
+    "crates/mt/tests/quartal/test_duality.rs",
+    "crates/mt/tests/quartal/test_functional.rs",
+    "crates/mt/tests/quartal/test_modes.rs",
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "crates/mt/tests/quartal/test_root_constructors.rs",
+    "crates/mt/tests/quartal/test_types.rs",
+    "crates/mt/tests/quartal/test_verification.rs",
+    "crates/mt/tests/quartal/test_voicing.rs",
+    "crates/mt/tests/quintal/mod.rs",
+    "crates/mt/tests/quintal/test_base_space.rs",
+    "crates/mt/tests/quintal/test_centrality.rs",
+    "crates/mt/tests/quintal/test_constructors.rs",
+    "crates/mt/tests/quintal/test_display.rs",
+    "crates/mt/tests/quintal/test_distance.rs",
+    "crates/mt/tests/quintal/test_distance_matrix.rs",
+    "crates/mt/tests/quintal/test_duality.rs",
+    "crates/mt/tests/quintal/test_fiber.rs",
+    "crates/mt/tests/quintal/test_fiber_orbits.rs",
+    "crates/mt/tests/quintal/test_geodesics.rs",
+    "crates/mt/tests/quintal/test_modes.rs",
+    "crates/mt/tests/quintal/test_orbit.rs",
+    "crates/mt/tests/quintal/test_stack_contract.rs",
+    "crates/mt/tests/quintal/test_types.rs",
+    "crates/mt/tests/quintal/test_verification.rs",
+    "crates/mt/tests/scale/test_additional_scales.rs",
+    "crates/mt/tests/scale/test_exotic_scales.rs",
+    "crates/mt/tests/scale/test_identify.rs",
+    "crates/mt/tests/scale/test_regex.rs",
+    "crates/mt/tests/scale/test_scale.rs",
+    "crates/mt/tests/set_class/mod.rs",
+    "crates/mt/tests/set_class/test_set_class.rs",
+    "crates/mt/tests/tests.rs",
+    "crates/mt/tests/voice_leading/mod.rs",
+    "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "crates/mt/tests/voice_leading/test_voice_leading.rs"
+  ],
+  "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "exit": 0,
+  "input_paths": [
+    "CLAUDE.md",
+    "README.md",
+    "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "crates/mt-cli/src/cli.rs",
+    "crates/mt-cli/src/main.rs",
+    "crates/mt-cli/tests/cli_tests.rs",
+    "crates/mt/examples/distance_matrix.rs",
+    "crates/mt/examples/farthest.rs",
+    "crates/mt/examples/geodesic.rs",
+    "crates/mt/examples/harmonize_melody.rs",
+    "crates/mt/examples/orbit_progression.rs",
+    "crates/mt/examples/oth_ridge_verify.rs",
+    "crates/mt/src/analysis/mod.rs",
+    "crates/mt/src/analysis/roman.rs",
+    "crates/mt/src/analysis/secondary.rs",
+    "crates/mt/src/chord/errors.rs",
+    "crates/mt/src/chord/mod.rs",
+    "crates/mt/src/chord/number.rs",
+    "crates/mt/src/chord/quality.rs",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/harmonize/candidates.rs",
+    "crates/mt/src/harmonize/canonicalize.rs",
+    "crates/mt/src/harmonize/functional.rs",
+    "crates/mt/src/harmonize/mod.rs",
+    "crates/mt/src/harmonize/viterbi.rs",
+    "crates/mt/src/harmony/common_tones.rs",
+    "crates/mt/src/harmony/compatibility.rs",
+    "crates/mt/src/harmony/diatonic.rs",
+    "crates/mt/src/harmony/mod.rs",
+    "crates/mt/src/harmony/pivot.rs",
+    "crates/mt/src/interval/errors.rs",
+    "crates/mt/src/interval/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/src/neo_riemannian/mod.rs",
+    "crates/mt/src/note/errors.rs",
+    "crates/mt/src/note/key_signature.rs",
+    "crates/mt/src/note/mod.rs",
+    "crates/mt/src/note/pitch.rs",
+    "crates/mt/src/note/pitch_symbol.rs",
+    "crates/mt/src/quartal/centrality.rs",
+    "crates/mt/src/quartal/constructors.rs",
+    "crates/mt/src/quartal/conversion.rs",
+    "crates/mt/src/quartal/display.rs",
+    "crates/mt/src/quartal/duality.rs",
+    "crates/mt/src/quartal/error.rs",
+    "crates/mt/src/quartal/functional.rs",
+    "crates/mt/src/quartal/interval.rs",
+    "crates/mt/src/quartal/mod.rs",
+    "crates/mt/src/quartal/modes.rs",
+    "crates/mt/src/quartal/orbit.rs",
+    "crates/mt/src/quartal/types.rs",
+    "crates/mt/src/quartal/verification.rs",
+    "crates/mt/src/quartal/voicing.rs",
+    "crates/mt/src/quintal/base_space.rs",
+    "crates/mt/src/quintal/centrality.rs",
+    "crates/mt/src/quintal/constructors.rs",
+    "crates/mt/src/quintal/display.rs",
+    "crates/mt/src/quintal/distance.rs",
+    "crates/mt/src/quintal/duality.rs",
+    "crates/mt/src/quintal/error.rs",
+    "crates/mt/src/quintal/fiber.rs",
+    "crates/mt/src/quintal/functional.rs",
+    "crates/mt/src/quintal/geodesics.rs",
+    "crates/mt/src/quintal/group.rs",
+    "crates/mt/src/quintal/mod.rs",
+    "crates/mt/src/quintal/modes.rs",
+    "crates/mt/src/quintal/orbit.rs",
+    "crates/mt/src/quintal/stack.rs",
+    "crates/mt/src/quintal/types.rs",
+    "crates/mt/src/quintal/verification.rs",
+    "crates/mt/src/scale/errors.rs",
+    "crates/mt/src/scale/mod.rs",
+    "crates/mt/src/scale/mode.rs",
+    "crates/mt/src/scale/scale_type.rs",
+    "crates/mt/src/set_class/forte.rs",
+    "crates/mt/src/set_class/mod.rs",
+    "crates/mt/src/voice_leading/min_l1.rs",
+    "crates/mt/src/voice_leading/mod.rs",
+    "crates/mt/tests/analysis/mod.rs",
+    "crates/mt/tests/analysis/test_roman.rs",
+    "crates/mt/tests/analysis/test_secondary.rs",
+    "crates/mt/tests/chord/test_chord.rs",
+    "crates/mt/tests/chord/test_enharmonics.rs",
+    "crates/mt/tests/chord/test_identify.rs",
+    "crates/mt/tests/chord/test_number.rs",
+    "crates/mt/tests/chord/test_quality.rs",
+    "crates/mt/tests/chord/test_regex.rs",
+    "crates/mt/tests/counterpoint/mod.rs",
+    "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "crates/mt/tests/coverage.rs",
+    "crates/mt/tests/figured_bass/mod.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "crates/mt/tests/harmonize/mod.rs",
+    "crates/mt/tests/harmonize/test_harmonize.rs",
+    "crates/mt/tests/harmony/mod.rs",
+    "crates/mt/tests/harmony/test_common_tones.rs",
+    "crates/mt/tests/harmony/test_compatibility.rs",
+    "crates/mt/tests/harmony/test_diatonic.rs",
+    "crates/mt/tests/harmony/test_pivot.rs",
+    "crates/mt/tests/interval/test_between.rs",
+    "crates/mt/tests/interval/test_compound.rs",
+    "crates/mt/tests/interval/test_interval.rs",
+    "crates/mt/tests/neo_riemannian/mod.rs",
+    "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "crates/mt/tests/note/test_enharmonic.rs",
+    "crates/mt/tests/note/test_key_signature.rs",
+    "crates/mt/tests/note/test_note.rs",
+    "crates/mt/tests/note/test_notes_trait.rs",
+    "crates/mt/tests/note/test_pitch.rs",
+    "crates/mt/tests/note/test_pitch_symbol.rs",
+    "crates/mt/tests/quartal/mod.rs",
+    "crates/mt/tests/quartal/test_centrality.rs",
+    "crates/mt/tests/quartal/test_constructors.rs",
+    "crates/mt/tests/quartal/test_display.rs",
+    "crates/mt/tests/quartal/test_duality.rs",
+    "crates/mt/tests/quartal/test_functional.rs",
+    "crates/mt/tests/quartal/test_modes.rs",
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "crates/mt/tests/quartal/test_root_constructors.rs",
+    "crates/mt/tests/quartal/test_types.rs",
+    "crates/mt/tests/quartal/test_verification.rs",
+    "crates/mt/tests/quartal/test_voicing.rs",
+    "crates/mt/tests/quintal/mod.rs",
+    "crates/mt/tests/quintal/test_base_space.rs",
+    "crates/mt/tests/quintal/test_centrality.rs",
+    "crates/mt/tests/quintal/test_constructors.rs",
+    "crates/mt/tests/quintal/test_display.rs",
+    "crates/mt/tests/quintal/test_distance.rs",
+    "crates/mt/tests/quintal/test_distance_matrix.rs",
+    "crates/mt/tests/quintal/test_duality.rs",
+    "crates/mt/tests/quintal/test_fiber.rs",
+    "crates/mt/tests/quintal/test_fiber_orbits.rs",
+    "crates/mt/tests/quintal/test_geodesics.rs",
+    "crates/mt/tests/quintal/test_modes.rs",
+    "crates/mt/tests/quintal/test_orbit.rs",
+    "crates/mt/tests/quintal/test_stack_contract.rs",
+    "crates/mt/tests/quintal/test_types.rs",
+    "crates/mt/tests/quintal/test_verification.rs",
+    "crates/mt/tests/scale/test_additional_scales.rs",
+    "crates/mt/tests/scale/test_exotic_scales.rs",
+    "crates/mt/tests/scale/test_identify.rs",
+    "crates/mt/tests/scale/test_regex.rs",
+    "crates/mt/tests/scale/test_scale.rs",
+    "crates/mt/tests/set_class/mod.rs",
+    "crates/mt/tests/set_class/test_set_class.rs",
+    "crates/mt/tests/tests.rs",
+    "crates/mt/tests/voice_leading/mod.rs",
+    "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "crates/mt/tests/voice_leading/test_voice_leading.rs"
+  ],
+  "rows": [
+    {
+      "path": "crates/mt/tests/counterpoint/mod.rs",
+      "line": 1,
+      "text": "mod test_counterpoint;",
+      "role": "protected public exposure/test wiring"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 3,
+      "text": "use theory::counterpoint::Violation;",
+      "role": "public fixture assertion helper"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 4,
+      "text": "use theory::counterpoint::{check_first_species, CounterpointError, CounterpointResult};",
+      "role": "public fixture assertion helper"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 8,
+      "text": "mod counterpoint_tests {",
+      "role": "public fixture assertion helper"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 62,
+      "text": "            check_first_species(&cf, &cp).unwrap_or_else(|error| panic!(\"{label}: {error}\"));",
+      "role": "public fixture assertion helper"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 78,
+      "text": "        assert_eq!(cp, before_cp, \"checker changed counterpoint in {label}\");",
+      "role": "public fixture assertion helper"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 82,
+      "text": "    fn test_valid_counterpoint() {",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 98,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 107,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 119,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 132,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 142,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 150,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 158,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 165,
+      "text": "        let counterpoint = [n(NoteLetter::B, 0, 3), n(NoteLetter::G, 0, 4)];",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 168,
+      "text": "        assert_eq!(counterpoint[0].absolute_semitones(), 59);",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 170,
+      "text": "        assert_eq!(counterpoint[1].absolute_semitones(), 67);",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 172,
+      "text": "        let result = check_first_species(&cantus_firmus, &counterpoint).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 178,
+      "text": "        let octave_boundary = check_first_species(",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 190,
+      "text": "        let higher_boundary = check_first_species(",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 202,
+      "text": "        let genuine_crossing = check_first_species(",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 215,
+      "text": "        let result = check_first_species(&[], &[]).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 224,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 234,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "preserved11 intents/acoustic boundary controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 239,
+      "text": "    fn counterpoint_contract_all_literal_reports() {",
+      "role": "52 literal complete-report matrix"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 440,
+      "text": "    fn counterpoint_contract_shape_errors_precede_prefix_analysis() {",
+      "role": "shape/unchanged input controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 446,
+      "text": "            let error = check_first_species(&cf, &cp).unwrap_err();",
+      "role": "shape/unchanged input controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 449,
+      "text": "                CounterpointError::LengthMismatch {",
+      "role": "shape/unchanged input controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 451,
+      "text": "                    counterpoint: cp_len",
+      "role": "shape/unchanged input controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 454,
+      "text": "            assert_eq!(error.to_string(), format!(\"counterpoint length mismatch: cantus firmus has {cf_len} notes, counterpoint has {cp_len} notes\"));",
+      "role": "shape/unchanged input controls"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 461,
+      "text": "    fn counterpoint_contract_error_propagates_through_boxed_question_mark() {",
+      "role": "actual boxed failure/wildcard downcast"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 465,
+      "text": "        ) -> Result<CounterpointResult, Box<dyn std::error::Error + Send + Sync>> {",
+      "role": "actual boxed failure/wildcard downcast"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 466,
+      "text": "            let report = check_first_species(cf, cp)?;",
+      "role": "actual boxed failure/wildcard downcast"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 476,
+      "text": "            .downcast_ref::<CounterpointError>()",
+      "role": "actual boxed failure/wildcard downcast"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 479,
+      "text": "            CounterpointError::LengthMismatch {",
+      "role": "actual boxed failure/wildcard downcast"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 481,
+      "text": "                counterpoint: 0,",
+      "role": "actual boxed failure/wildcard downcast"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 483,
+      "text": "            _ => panic!(\"unexpected future counterpoint error: {typed:?}\"),",
+      "role": "actual boxed failure/wildcard downcast"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 489,
+      "text": "    fn counterpoint_contract_serde_is_passive_and_keeps_exact_fields() {",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 490,
+      "text": "        let violation = Violation {",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 500,
+      "text": "        let report = CounterpointResult {",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 508,
+      "text": "        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({\"valid\": true, \"violations\": [{\"position\": 999, \"rule\": \"future-rule\", \"description\": \"external passive data\"}]})).unwrap();",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 512,
+      "text": "        let empty_invalid: CounterpointResult =",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 516,
+      "text": "            check_first_species(&parse_line(\"C4,D4,E4,D4,C4\"), &parse_line(\"C5,B4,C5,B4,C5\"))",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 519,
+      "text": "            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 524,
+      "text": "            check_first_species(&parse_line(\"C4\"), &parse_line(\"Db4\")).unwrap();",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "line": 527,
+      "text": "            serde_json::from_str::<CounterpointResult>(",
+      "role": "passive serde/roundtrip/editability"
+    },
+    {
+      "path": "README.md",
+      "line": 13,
+      "text": "This library covers music-theoretic fundamentals through graduate-level theory: notes, intervals, chords, scales, harmony analysis, voice leading, neo-Riemannian transformations, pitch-class set theory, counterpoint, figured bass, and a complete quintal/quartal voice-leading geometry based on the fiber bundle framework.",
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "README.md",
+      "line": 128,
+      "text": "| `counterpoint` | Five first-species predicates: vertical consonance, opening, closing, same-direction same-perfect-family motion (including octave displacement), and voice crossing |",
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "README.md",
+      "line": 132,
+      "text": "`Result<CounterpointResult, CounterpointError>`. Unequal lengths are the only",
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "README.md",
+      "line": 140,
+      "text": "a fifth only when the counterpoint sounds above the cantus firmus.",
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "README.md",
+      "line": 144,
+      "text": "    use music_comp_mt::counterpoint::check_first_species;",
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "README.md",
+      "line": 155,
+      "text": "    let counterpoint = [",
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "README.md",
+      "line": 162,
+      "text": "    let result = check_first_species(&cantus, &counterpoint)?;",
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "README.md",
+      "line": 815,
+      "text": "      neo_riemannian/, set_class/, counterpoint/, figured_bass/",
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "crates/mt/src/lib.rs",
+      "line": 39,
+      "text": "pub mod counterpoint;",
+      "role": "protected public exposure/test wiring"
+    },
+    {
+      "path": "crates/mt/tests/tests.rs",
+      "line": 1,
+      "text": "mod counterpoint;",
+      "role": "protected public exposure/test wiring"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 3,
+      "text": "/// A counterpoint rule violation.",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 5,
+      "text": "/// Values returned by [`check_first_species`] use zero-based positions in the",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 11,
+      "text": "pub struct Violation {",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 20,
+      "text": "/// Result of a counterpoint check.",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 26,
+      "text": "pub struct CounterpointResult {",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 28,
+      "text": "    pub violations: Vec<Violation>,",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 31,
+      "text": "/// The input shape prevents a first-species counterpoint check.",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 34,
+      "text": "pub enum CounterpointError {",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 35,
+      "text": "    /// The cantus firmus and counterpoint have different note counts.",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 36,
+      "text": "    #[error(\"counterpoint length mismatch: cantus firmus has {cantus_firmus} notes, counterpoint has {counterpoint} notes\")]",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 39,
+      "text": "        counterpoint: usize,",
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 81,
+      "text": "fn vertical_interval(cantus_firmus: &Note, counterpoint: &Note) -> VerticalInterval {",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 83,
+      "text": "    let cp_staff = staff_coordinate(counterpoint);",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 85,
+      "text": "    let cp_sound = sound(counterpoint);",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 105,
+      "text": "fn is_opening(cantus_firmus: &Note, counterpoint: &Note) -> bool {",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 106,
+      "text": "    let interval = vertical_interval(cantus_firmus, counterpoint);",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 109,
+      "text": "        (4, 7) => sound(counterpoint) > sound(cantus_firmus),",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 114,
+      "text": "fn is_closing(cantus_firmus: &Note, counterpoint: &Note) -> bool {",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 115,
+      "text": "    let interval = vertical_interval(cantus_firmus, counterpoint);",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 131,
+      "text": "    violations: &mut Vec<Violation>,",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 136,
+      "text": "    violations.push(Violation {",
+      "role": "quality/endpoint/private production helpers"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 146,
+      "text": "/// species-counterpoint style validator.",
+      "role": "complete attached bounded API documentation"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 155,
+      "text": "/// a perfect fifth only when the counterpoint sounds above the cantus firmus.",
+      "role": "complete attached bounded API documentation"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 175,
+      "text": "/// input. `CounterpointResult` is passive when externally constructed or",
+      "role": "complete attached bounded API documentation"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 186,
+      "text": "/// use music_comp_mt::counterpoint::check_first_species;",
+      "role": "complete attached bounded API documentation"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 198,
+      "text": "/// let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "complete attached bounded API documentation"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 205,
+      "text": "/// Returns [`CounterpointError::LengthMismatch`] exactly when the input",
+      "role": "complete attached bounded API documentation"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 208,
+      "text": "pub fn check_first_species(",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 210,
+      "text": "    counterpoint: &[Note],",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 211,
+      "text": ") -> Result<CounterpointResult, CounterpointError> {",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 212,
+      "text": "    if cantus_firmus.len() != counterpoint.len() {",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 213,
+      "text": "        return Err(CounterpointError::LengthMismatch {",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 215,
+      "text": "            counterpoint: counterpoint.len(),",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 221,
+      "text": "    for (position, (cf, cp)) in cantus_firmus.iter().zip(counterpoint).enumerate() {",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 250,
+      "text": "    if let (Some(cf), Some(cp)) = (cantus_firmus.first(), counterpoint.first()) {",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 260,
+      "text": "    if let (Some(cf), Some(cp)) = (cantus_firmus.last(), counterpoint.last()) {",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 278,
+      "text": "            sound(&counterpoint[position - 1]),",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 279,
+      "text": "            sound(&counterpoint[position]),",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 284,
+      "text": "        let previous = vertical_interval(&cantus_firmus[position - 1], &counterpoint[position - 1]);",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 285,
+      "text": "        let current = vertical_interval(&cantus_firmus[position], &counterpoint[position]);",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 301,
+      "text": "    Ok(CounterpointResult {",
+      "role": "actual borrowed checker orchestration and reports"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 317,
+      "text": "    fn counterpoint_contract_quality_uses_written_interval_and_signed_sound() {",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 410,
+      "text": "    fn counterpoint_contract_full_span_and_enharmonic_sound_are_safe() {",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 424,
+      "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 429,
+      "text": "    fn counterpoint_contract_endpoint_roles_and_singletons() {",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 464,
+      "text": "            check_first_species(std::slice::from_ref(&c4), &[n(NoteLetter::G, 0, 4)])",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 473,
+      "text": "            check_first_species(&[n(NoteLetter::C, 0, 5)], &[n(NoteLetter::F, 0, 4)])",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 484,
+      "text": "    fn counterpoint_contract_parallel_motion_uses_sound_direction_and_family() {",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 485,
+      "text": "        let fifths = check_first_species(",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 494,
+      "text": "        let octave_displacement = check_first_species(",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 503,
+      "text": "        let oblique = check_first_species(",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 515,
+      "text": "    fn counterpoint_contract_length_error_is_typed_and_descriptive() {",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 516,
+      "text": "        let error = check_first_species(&[n(NoteLetter::C, 0, 4)], &[]).unwrap_err();",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 519,
+      "text": "            CounterpointError::LengthMismatch {",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 521,
+      "text": "                counterpoint: 0",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 526,
+      "text": "            \"counterpoint length mismatch: cantus firmus has 1 notes, counterpoint has 0 notes\"",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 530,
+      "text": "        assert_send_sync_static::<CounterpointError>();",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 537,
+      "text": "    fn counterpoint_contract_report_order_and_empty_compatibility() {",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 538,
+      "text": "        let empty = check_first_species(&[], &[]).unwrap();",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "line": 540,
+      "text": "        let ordered = check_first_species(",
+      "role": "private signed-quality/core/endpoint/motion/error/order controls"
+    }
+  ],
+  "path_counts": {
+    "README.md": 8,
+    "crates/mt/src/counterpoint/mod.rs": 60,
+    "crates/mt/src/lib.rs": 1,
+    "crates/mt/tests/counterpoint/mod.rs": 1,
+    "crates/mt/tests/counterpoint/test_counterpoint.rs": 45,
+    "crates/mt/tests/tests.rs": 1
+  },
+  "all150_path_dispositions": [
+    {
+      "path": "CLAUDE.md",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "README.md",
+      "rows": 8,
+      "role": "README public module/subset/Result/positive teaching; C1-exact"
+    },
+    {
+      "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt-cli/tests/cli_tests.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/examples/distance_matrix.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/examples/farthest.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/examples/oth_ridge_verify.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/analysis/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/analysis/roman.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/analysis/secondary.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/chord/errors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/chord/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/chord/number.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/chord/quality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/counterpoint/mod.rs",
+      "rows": 60,
+      "role": "passive DTO/named shape error"
+    },
+    {
+      "path": "crates/mt/src/figured_bass/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmonize/canonicalize.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmonize/functional.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmony/common_tones.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmony/compatibility.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmony/diatonic.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmony/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/harmony/pivot.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/interval/errors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/interval/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/lib.rs",
+      "rows": 1,
+      "role": "protected public exposure/test wiring"
+    },
+    {
+      "path": "crates/mt/src/neo_riemannian/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/note/errors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/note/key_signature.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/note/pitch.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/note/pitch_symbol.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/centrality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/constructors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/conversion.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/display.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/duality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/error.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/functional.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/interval.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/modes.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/orbit.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/types.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/verification.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/centrality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/constructors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/display.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/distance.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/duality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/error.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/functional.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/geodesics.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/group.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/orbit.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/types.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/quintal/verification.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/scale/errors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/scale/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/scale/mode.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/scale/scale_type.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/analysis/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/analysis/test_roman.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/analysis/test_secondary.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_chord.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_enharmonics.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_identify.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_number.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_quality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/chord/test_regex.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/mod.rs",
+      "rows": 1,
+      "role": "protected public exposure/test wiring"
+    },
+    {
+      "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "rows": 45,
+      "role": "public fixture assertion helper"
+    },
+    {
+      "path": "crates/mt/tests/coverage.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/harmonize/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/harmony/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_common_tones.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_compatibility.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_diatonic.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/harmony/test_pivot.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_between.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_compound.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/interval/test_interval.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/neo_riemannian/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/note/test_enharmonic.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/note/test_key_signature.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/note/test_note.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/note/test_notes_trait.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/note/test_pitch.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/note/test_pitch_symbol.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_centrality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_constructors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_display.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_duality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_functional.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_modes.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_root_constructors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_types.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_verification.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quartal/test_voicing.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_base_space.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_centrality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_constructors.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_display.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_duality.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_geodesics.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_modes.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_orbit.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_types.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_verification.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_additional_scales.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_identify.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_regex.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/scale/test_scale.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/set_class/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/tests.rs",
+      "rows": 1,
+      "role": "protected public exposure/test wiring"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/mod.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    },
+    {
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "rows": 0,
+      "role": "no lexical match; no whole-body semantic claim"
+    }
+  ],
+  "separate_Python_complete_rows_equal": true,
+  "Root_complete_rows_equal": true,
+  "no_missing_extra_duplicate_read_errors": true,
+  "scope": "Complete lexical150-input query, not a compiler call graph. All matching owner/caller bodies reviewed via preserved C1 full reads and complete exact C2 delta."
+}

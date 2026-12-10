@@ -1,0 +1,262 @@
+{
+  "scope": "Fresh independent C2 runs, not doer attestation or retained C1 global success",
+  "native": [
+    {
+      "gate": "01-workspace",
+      "passed_families": [
+        106,
+        86,
+        752,
+        35,
+        11,
+        53
+      ],
+      "passed_total": 1043,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "02-no-default",
+      "passed_families": [
+        98,
+        86,
+        733,
+        53
+      ],
+      "passed_total": 970,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "03-midi",
+      "passed_families": [
+        103,
+        86,
+        734,
+        53
+      ],
+      "passed_total": 976,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "04-serde",
+      "passed_families": [
+        101,
+        86,
+        751,
+        53
+      ],
+      "passed_total": 991,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "05-all-features",
+      "passed_families": [
+        106,
+        86,
+        752,
+        53
+      ],
+      "passed_total": 997,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "06-focused-debug",
+      "passed_families": [
+        6,
+        0,
+        15
+      ],
+      "passed_total": 21,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "07-focused-release",
+      "passed_families": [
+        6,
+        0,
+        15
+      ],
+      "passed_total": 21,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "08-cli-release",
+      "passed_families": [
+        11
+      ],
+      "passed_total": 11,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "09-lint",
+      "passed_families": [],
+      "passed_total": 0,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "10-docs",
+      "passed_families": [],
+      "passed_total": 0,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    },
+    {
+      "gate": "11-coverage",
+      "passed_families": [
+        106,
+        86,
+        752,
+        35,
+        11
+      ],
+      "passed_total": 990,
+      "exit": 0,
+      "failures": 0,
+      "ignored": 0
+    }
+  ],
+  "coverage_header": "Filename                             Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover",
+  "coverage_TOTAL": "TOTAL                                  10861               377    96.53%         739                24    96.75%        6942               234    96.63%           0                 0         -",
+  "coverage": {
+    "REGIONS": {
+      "total": 10861,
+      "missed": 377,
+      "covered": 10484,
+      "printed_percent": 96.53,
+      "calculated_percent": 96.52886474541938
+    },
+    "FUNCTIONS": {
+      "total": 739,
+      "missed": 24,
+      "covered": 715,
+      "printed_percent": 96.75,
+      "calculated_percent": 96.75236806495263
+    },
+    "LINES": {
+      "total": 6942,
+      "missed": 234,
+      "covered": 6708,
+      "printed_percent": 96.63,
+      "calculated_percent": 96.62921348314607
+    }
+  },
+  "branches": "0/0 unmeasured, not100%",
+  "consumers": [
+    {
+      "command": "default-lock",
+      "exit": 0,
+      "harness": []
+    },
+    {
+      "command": "default-readme",
+      "exit": 0,
+      "harness": [
+        [
+          "ok",
+          "18",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "command": "privacy-chord",
+      "exit": 101,
+      "harness": [],
+      "intended_E0616": true
+    },
+    {
+      "command": "privacy-scale",
+      "exit": 101,
+      "harness": [],
+      "intended_E0616": true
+    },
+    {
+      "command": "public-getters",
+      "exit": 0,
+      "harness": []
+    },
+    {
+      "command": "combined-lock",
+      "exit": 0,
+      "harness": []
+    },
+    {
+      "command": "combined-readme",
+      "exit": 0,
+      "harness": [
+        [
+          "ok",
+          "18",
+          "0",
+          "0"
+        ]
+      ]
+    },
+    {
+      "command": "public-lock",
+      "exit": 0,
+      "harness": []
+    },
+    {
+      "command": "old-witness-debug",
+      "exit": 0,
+      "harness": [],
+      "corrected_original_bad_pairs_and_ordinary_controls": true
+    },
+    {
+      "command": "old-witness-release",
+      "exit": 0,
+      "harness": [],
+      "corrected_original_bad_pairs_and_ordinary_controls": true
+    },
+    {
+      "command": "public-tests-debug",
+      "exit": 0,
+      "harness": [
+        [
+          "ok",
+          "3",
+          "0",
+          "0"
+        ]
+      ],
+      "all52_public_cases": true,
+      "standard_error_shape_serde_tests": 3
+    },
+    {
+      "command": "public-tests-release",
+      "exit": 0,
+      "harness": [
+        [
+          "ok",
+          "3",
+          "0",
+          "0"
+        ]
+      ],
+      "all52_public_cases": true,
+      "standard_error_shape_serde_tests": 3
+    }
+  ],
+  "all_archived_consumer_input_tuples_exact": true,
+  "limitations": "No Source11 integration/publication or higher acceptance; old C1 failure remains immutable. Existing serde_json1.0.154 external dev proof is pre-package13 provenance, not a release dependency floor."
+}
