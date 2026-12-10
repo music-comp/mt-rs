@@ -1,0 +1,100 @@
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 183, "text": "    fn test_interval_structure_all_sevenths() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 184, "text": "        let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 185, "text": "        assert_eq!(vc.interval_structure(), IntervalStructure(7, 7, 7));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 189, "text": "    fn test_interval_structure_mixed() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 190, "text": "        let vc = VoicedChord::new([48, 54, 62, 68]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 191, "text": "        assert_eq!(vc.interval_structure(), IntervalStructure(6, 8, 6));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 196, "text": "        let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 203, "text": "        let vc = VoicedChord::new([50, 57, 64, 71]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_types.rs", "line": 211, "text": "        let vc = VoicedChord::new([48, 55, 60, 67]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 5, "text": "    verify_universal_l1_law, BaseSpace, FiberClass, Orbit, PcChord, VoicedChord,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 13, "text": "    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 20, "text": "    let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 28, "text": "    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 34, "text": "    let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 40, "text": "    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 58, "text": "    let chord = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 65, "text": "    let chord = PcChord::new([0, 2, 6, 8]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 72, "text": "    let chord = PcChord::new([0, 1, 6, 7]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quintal/test_verification.rs", "line": 79, "text": "    let chord = PcChord::new([0, 2, 6, 10]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/scale/test_additional_scales.rs", "line": 322, "text": "        assert_eq!(c_sharp_notes[6].absolute_semitones(), 72);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/scale/test_additional_scales.rs", "line": 345, "text": "        assert_eq!(g_flat_notes[3].absolute_semitones(), 71);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/scale/test_additional_scales.rs", "line": 349, "text": "                .map(|note| note.absolute_semitones())", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 89, "text": "    fn normal_order_contract_literal_compact() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 95, "text": "    fn normal_order_contract_literal_four_note() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 101, "text": "    fn normal_order_contract_literal_deep_tie() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 107, "text": "    fn normal_order_contract_edges() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 124, "text": "    fn normal_order_contract_all_4096() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 126, "text": "            serde_json::from_str(include_str!(\"normal_order_expected.json\")).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 137, "text": "        let mut prime_forms = BTreeSet::new();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 138, "text": "        let mut prime_forms_by_cardinality: [BTreeSet<Vec<u8>>; 13] =", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 202, "text": "            let actual_prime = set.prime_form();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 205, "text": "            prime_forms.insert(expected_prime.clone());", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 206, "text": "            prime_forms_by_cardinality[pcs.len()].insert(expected_prime);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 229, "text": "        assert_eq!(prime_forms.len(), 224);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 231, "text": "            prime_forms_by_cardinality.map(|forms| forms.len()),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 239, "text": "    fn normal_order_contract_forte_labels() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 287, "text": "            assert_eq!(set.prime_form(), prime, \"prime form for {prime:?}\");", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 297, "text": "    fn normal_order_contract_oth_forte() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 325, "text": "            assert_eq!(set.prime_form(), expected_prime, \"prime for {orbit:?}\");", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 335, "text": "    fn test_prime_form_major_triad() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 338, "text": "        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 342, "text": "    fn test_prime_form_minor_triad() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 344, "text": "        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 348, "text": "    fn test_prime_form_transposition_invariant() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 352, "text": "        assert_eq!(c.prime_form(), d.prime_form());", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/set_class/test_set_class.rs", "line": 422, "text": "        assert_eq!(pcs.prime_form(), Vec::<u8>::new());", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 4, "text": "use theory::quintal::{l1_distance, VoicedChord};", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 21, "text": "        assert_eq!(note.absolute_semitones(), i16::from(midi));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 23, "text": "        assert_eq!(note.midi_pitch(), Ok(midi));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 29, "text": "    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 35, "text": "    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 36, "text": "    let b = VoicedChord::new([50, 56, 63, 70]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 42, "text": "    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 43, "text": "    let b = VoicedChord::new([49, 56, 63, 70]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 57, "text": "        let a = VoicedChord::new(source).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 58, "text": "        let b = VoicedChord::new(target).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 66, "text": "    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 67, "text": "    let b = VoicedChord::new([50, 57, 64, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 90, "text": "        let a = VoicedChord::new(*a_p).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_min_l1.rs", "line": 91, "text": "        let b = VoicedChord::new(*b_p).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_voice_leading.rs", "line": 37, "text": "            assert_eq!(from.absolute_semitones(), expected_sound);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_voice_leading.rs", "line": 38, "text": "            assert_eq!(to.absolute_semitones(), expected_sound);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_voice_leading.rs", "line": 344, "text": "                    .map(Note::absolute_semitones)", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/voice_leading/test_voice_leading.rs", "line": 353, "text": "                    .map(Note::absolute_semitones)", "classification": "test_or_oracle_witness"}
+{"path": "docs/skills/library/SKILL.md", "line": 30, "text": "- `PcChord` is a sorted four-PC set. `PcStack` preserves an ordered, validated quintal or quartal walk. `VoicedChord` stores ascending finite MIDI voices. Names such as legacy `pure_quartal_stack` do not establish an ordered return type: inspect the actual type.", "classification": "manual_router_and_route"}
+{"path": "docs/skills/library/guides/01-orientation.md", "line": 27, "text": "use music_comp_mt::note::{parse_midi_pitch, Note, NoteLetter, Pitch};", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/01-orientation.md", "line": 33, "text": "    assert_eq!(written_c_flat.absolute_semitones(), 59);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/01-orientation.md", "line": 34, "text": "    assert_eq!(written_c_flat.absolute_semitones(), written_b.absolute_semitones());", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/01-orientation.md", "line": 35, "text": "    assert_eq!(parse_midi_pitch(\"C-1\")?, 0);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/01-orientation.md", "line": 36, "text": "    assert_eq!(parse_midi_pitch(\"C4\")?, 60);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/01-orientation.md", "line": 41, "text": "This runs with empty default features. It deliberately separates two decisions: the written notes are different, while their sound is equal. `parse_midi_pitch` is available without the `midi` feature; its result is already a checked finite number. A `Note` can represent sounds outside that range. Its written octave is unsigned, so a parsed `C-1` is a MIDI result rather than a promise that `Note::new` accepts a negative octave.", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/01-orientation.md", "line": 50, "text": "| `midi` | Checked `Note::midi_pitch` conversion | The core and text MIDI parser |", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 10, "text": "| `Note::absolute_semitones()` | Signed i16 sound | MIDI validity or spelling identity |", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 12, "text": "| `PcChord` | Exactly 4 distinct sorted PCs 0..11 | Original root, traversal, register, OTH legality |", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 13, "text": "| `PcStack` | Named legal ordered 4-PC traversal | Physical register |", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 14, "text": "| `VoicedChord` | Strictly ascending 4 MIDI voices | Distinct projected PCs or legal OTH stacking |", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 18, "text": "The default-feature program below demonstrates both preserved information and loss. `parse_midi_pitch` is available without enabling `midi`; it can read a signed textual octave that raw Note's u8 octave cannot store.", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 21, "text": "use music_comp_mt::note::{parse_midi_pitch, Note, NoteError, NoteLetter, Pitch};", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 31, "text": "    assert_eq!((cb4.absolute_semitones(), b3.absolute_semitones()), (59, 59));", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 32, "text": "    assert_eq!(b4.absolute_semitones() - cb4.absolute_semitones(), 12);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 33, "text": "    assert_eq!((bs4.absolute_semitones(), c5.absolute_semitones()), (72, 72));", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 35, "text": "    assert_eq!(parse_midi_pitch(\"C-1\")?, 0);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 36, "text": "    assert_eq!(parse_midi_pitch(\"B#3\")?, 60);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 37, "text": "    assert!(matches!(parse_midi_pitch(\"Cb-1\"),", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 38, "text": "        Err(NoteError::MidiPitchOutOfRange { absolute_semitones: -1 })));", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 39, "text": "    assert!(matches!(parse_midi_pitch(\"H4\"), Err(NoteError::InvalidPitch)));", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 51, "text": "    assert_eq!(c4.midi_pitch()?, 60);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 53, "text": "    assert_eq!(high.absolute_semitones(), 132);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 54, "text": "    assert!(matches!(high.midi_pitch(),", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/02-representations.md", "line": 55, "text": "        Err(NoteError::MidiPitchOutOfRange { absolute_semitones: 132 })));", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/03-core-and-parsing.md", "line": 25, "text": "    assert_eq!(notes.iter().map(|n| n.absolute_semitones()).collect::<Vec<_>>(), [64, 67, 72]);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/03-core-and-parsing.md", "line": 81, "text": "    assert_eq!(notes[6].absolute_semitones(), 72);", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/05-oth-sets-and-stacks.md", "line": 5, "text": "`PcChord` stores the sorted set and loses input root/order. `PcStack` validates and preserves a named traversal. `VoicedChord` stores ascending physical MIDI and can contain repeated PCs; its gaps need not be a legal root-stack recipe. All three can describe related music while promising different information.", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/05-oth-sets-and-stacks.md", "line": 8, "text": "use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/05-oth-sets-and-stacks.md", "line": 11, "text": "    let set = PcChord::new([9, 0, 7, 2])?;", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/05-oth-sets-and-stacks.md", "line": 12, "text": "    let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9])?;", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/05-oth-sets-and-stacks.md", "line": 22, "text": "    let physical = VoicedChord::new([48, 55, 62, 69])?;", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/05-oth-sets-and-stacks.md", "line": 27, "text": "    let altered = PcStack::from_intervals(StackKind::Quintal, 0, [6, 7, 8])?;", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/05-oth-sets-and-stacks.md", "line": 30, "text": "    let asymmetric = PcStack::from_intervals(StackKind::Quintal, 0, [7, 7, 8])?;", "classification": "manual_topic_guidance_or_teaching"}
+{"path": "docs/skills/library/guides/05-oth-sets-and-stacks.md", "line": 32, "text": "    let c_fourths = PcStack::from_intervals(StackKind::Quartal, 0, [5, 5, 5])?;", "classification": "manual_topic_guidance_or_teaching"}

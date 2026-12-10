@@ -1,0 +1,74 @@
+unordered set=[0, 2, 7, 9]; selected fifth=[0, 7, 2, 9]; steps=[7, 7, 7]
+fourth dual=[9, 2, 7, 0] steps=[5, 5, 5]
+C3 fifth realization=[48, 55, 62, 69]; A3 fourth realization=[57, 62, 67, 72]
+reverse physical=[69, 62, 55, 48] signed gaps=[-7, -7, -7]
+cyclic scale PCs=[0, 2, 7, 9] steps=[2, 5, 2, 3]
+successor 1: [50, 57, 67, 72]; per voice=[2, 2, 5, 3]; L1=12; graph distance from original=Some(0)
+successor 2: [55, 60, 69, 74]; per voice=[5, 3, 2, 2]; L1=12; graph distance from original=Some(0)
+successor 3: [57, 62, 72, 79]; per voice=[2, 2, 3, 5]; L1=12; graph distance from original=Some(0)
+successor 4: [60, 67, 74, 81]; per voice=[3, 5, 2, 2]; L1=12; graph distance from original=Some(0)
+four-step whole displacement=[12, 12, 12, 12]
+set class normal=[7, 9, 0, 2] prime=[0, 2, 5, 7] vector=[0, 2, 1, 0, 3, 0] Forte=Some("4-23")
+C-rooted fourth=[0, 5, 10, 3] set=[0, 3, 5, 10]
+altered fifth=[0, 6, 1, 9]; dual=[9, 1, 6, 0]; dual steps=[4, 5, 6]
+selection witness fifth=Some(PcStack { kind: Quintal, pitch_classes_in_stack_order: [0, 6, 1, 7] }); independent fourth=Some(PcStack { kind: Quartal, pitch_classes_in_stack_order: [1, 7, 0, 6] }); selected fifth dual=Some(PcStack { kind: Quartal, pitch_classes_in_stack_order: [7, 1, 6, 0] })
+graph neighbor [0, 2, 7, 8]: distance=Some(1)
+same set successor physical L1=12 assignment L1=12
+generic original-index assignment=VoiceLeading {
+    movements: [
+        VoiceMovement {
+            from: Note {
+                pitch: Pitch {
+                    letter: G,
+                    accidental: 0,
+                },
+                octave: 4,
+            },
+            to: Note {
+                pitch: Pitch {
+                    letter: A,
+                    accidental: 0,
+                },
+                octave: 4,
+            },
+            semitones: 2,
+        },
+        VoiceMovement {
+            from: Note {
+                pitch: Pitch {
+                    letter: C,
+                    accidental: 0,
+                },
+                octave: 4,
+            },
+            to: Note {
+                pitch: Pitch {
+                    letter: C,
+                    accidental: 0,
+                },
+                octave: 4,
+            },
+            semitones: 0,
+        },
+        VoiceMovement {
+            from: Note {
+                pitch: Pitch {
+                    letter: E,
+                    accidental: 0,
+                },
+                octave: 4,
+            },
+            to: Note {
+                pitch: Pitch {
+                    letter: F,
+                    accidental: 0,
+                },
+                octave: 4,
+            },
+            semitones: 1,
+        },
+    ],
+    total_distance: 3,
+}
+finite lower boundary=MidiPitchOutOfRange { voice: 0, pitch: -3 }
+bad raw stack step=IllegalStep { kind: Quintal, index: 0, semitones: 19 }

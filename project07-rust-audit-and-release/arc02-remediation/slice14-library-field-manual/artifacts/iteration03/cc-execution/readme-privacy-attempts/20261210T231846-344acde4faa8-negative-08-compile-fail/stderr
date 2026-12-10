@@ -1,0 +1,29 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+   Compiling thiserror v2.0.21
+   Compiling heck v0.5.0
+    Checking strum v0.28.0
+    Checking aho-corasick v1.1.5
+    Checking regex-automata v0.4.19
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+    Checking regex v1.13.2
+   Compiling strum_macros v0.28.0
+   Compiling thiserror-impl v2.0.21
+    Checking music-comp-mt v0.7.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking readme-privacy-08 v0.0.0 (/private/tmp/mt-rs-slice14-cc03-target/readme-privacy/negative-08)
+error: expected item, found keyword `let`
+ --> src/main.rs:4:1
+  |
+4 | let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+  | ^^^
+  | |
+  | `let` cannot be used for global variables
+  | help: consider using `static` or `const` instead of `let`
+  |
+  = note: for a full list of items that can appear in modules, see <https://doc.rust-lang.org/reference/items.html>
+
+error: could not compile `readme-privacy-08` (bin "readme-privacy-08") due to 1 previous error

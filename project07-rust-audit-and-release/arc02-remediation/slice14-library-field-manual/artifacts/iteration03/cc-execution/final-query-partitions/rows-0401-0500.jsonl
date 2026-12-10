@@ -1,0 +1,100 @@
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 112, "text": "/// Build a [`PcChord`] from three stacked perfect fourths (5, 5, 5).", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 120, "text": "/// use music_comp_mt::quartal::pure_quartal_stack;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 123, "text": "/// let chord = pure_quartal_stack(0);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 131, "text": "pub fn pure_quartal_stack(root_pc: u8) -> PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 133, "text": "        .expect(\"pure_quartal_stack requires root_pc in 0..=11\")", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 136, "text": "/// Build the quartal-root [`QuartalVoicedChord`] derived from a [`PcChord`]'s", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 148, "text": "/// use music_comp_mt::quartal::{quartal_root, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 150, "text": "/// let chord = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 151, "text": "/// let voiced = quartal_root(&chord, 4).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 153, "text": "/// assert_eq!(quartal_root(&chord, -1).unwrap().pitches(), [9, 14, 19, 24]);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 158, "text": "/// Returns [`QuartalError::NoLegalStacking`] if the PcChord has no legal", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 163, "text": "pub fn quartal_root(", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 164, "text": "    pc_chord: &PcChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 166, "text": ") -> Result<QuartalVoicedChord, QuartalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 168, "text": "        .quartal_stack_from_quintal()", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 186, "text": "    Ok(QuartalVoicedChord::from_voiced(", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 187, "text": "        crate::quintal::VoicedChord::from_signed(pitches)?,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 194, "text": "/// Each neighbor is returned as `(PcChord, Option<QuartalIntervalStructure>)`.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 203, "text": "/// use music_comp_mt::quartal::{pure_quartal_stack, quartal_neighbors, BaseSpace};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 206, "text": "/// let chord = pure_quartal_stack(0);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 211, "text": "    chord: &PcChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 213, "text": ") -> Vec<(PcChord, Option<QuartalIntervalStructure>)> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/conversion.rs", "line": 1, "text": "use crate::quintal::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/conversion.rs", "line": 8, "text": "/// This uses [`PcChord::quartal_stack_from_quintal`], preserving that named", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/conversion.rs", "line": 11, "text": "pub fn pc_chord_quartal_intervals(chord: &PcChord) -> Option<QuartalIntervalStructure> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/conversion.rs", "line": 12, "text": "    let [a, b, c] = chord.quartal_stack_from_quintal()?.intervals_upward_mod12();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/display.rs", "line": 5, "text": "//! a [`PcChord`]'s pcs by [4,5,6]-legal forward intervals; the quintal", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/display.rs", "line": 13, "text": "use crate::quintal::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/display.rs", "line": 34, "text": "pub fn render_quartal_chord_dashed(chord: &PcChord) -> String {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/display.rs", "line": 35, "text": "    let Some(stack) = chord.quartal_stack() else {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/duality.rs", "line": 8, "text": "use super::types::QuartalVoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/duality.rs", "line": 19, "text": "/// use music_comp_mt::quartal::{t_quartal_reversal_equivalence, QuartalVoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/duality.rs", "line": 21, "text": "/// let root = QuartalVoicedChord::new([48, 55, 62, 69])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/duality.rs", "line": 32, "text": "    chord: &QuartalVoicedChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/duality.rs", "line": 41, "text": "/// Re-exported from [`crate::quintal::reverse_interval_structure`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/duality.rs", "line": 42, "text": "pub use crate::quintal::reverse_interval_structure;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 3, "text": "//! A quartal `PcStack` stores positive upward modular steps in `{4,5,6}`.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 4, "text": "//! `QuartalVoicedChord` marks a fiber direction while preserving ascending", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 23, "text": "pub use crate::quintal::{PcStack, StackError, StackKind};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 26, "text": "    from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, quartal_neighbors,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 27, "text": "    quartal_root,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 34, "text": "    orbit_self_duality, reverse_interval_structure, t_quartal_reversal_equivalence,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 45, "text": "pub use types::{QuartalIntervalStructure, QuartalVoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 52, "text": "/// `PcChord` sets and adjacency structure are perspective-independent; the", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/mod.rs", "line": 66, "text": "pub use crate::quintal::{BaseSpace, FiberClass, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 1, "text": "use crate::quintal::VoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 7, "text": "/// A legal quartal [`crate::quintal::PcStack`] has each component in `{4, 5,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 33, "text": "/// This is a newtype wrapper around [`VoicedChord`] that marks a quartal", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 39, "text": "pub struct QuartalVoicedChord(VoicedChord);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 41, "text": "impl QuartalVoicedChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 54, "text": "        let vc = VoicedChord::new(pitches)?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 55, "text": "        Ok(QuartalVoicedChord(vc))", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 63, "text": "    pub fn from_voiced(chord: VoicedChord) -> Self {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 69, "text": "    pub fn into_voiced(self) -> VoicedChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 92, "text": "    pub fn to_pc_chord(&self) -> Result<crate::quintal::PcChord, QuartalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 96, "text": "    /// Returns a reference to the inner [`VoicedChord`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 97, "text": "    pub fn inner(&self) -> &VoicedChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 101, "text": "    /// Returns a reference to the inner [`VoicedChord`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/types.rs", "line": 102, "text": "    pub fn as_voiced(&self) -> &VoicedChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 12, "text": "use super::types::QuartalVoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 14, "text": "use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 18, "text": "/// For every legal [`QuartalVoicedChord`] derived from the 228 PcChords,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 24, "text": "/// Returns `Err` containing the list of [`PcChord`] violators if a checked", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 27, "text": "/// [`QuartalVoicedChord`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 31, "text": "pub fn verify_quartal_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 73, "text": "                        .filter(|qinv| qinv.as_voiced().interval_structure().is_legal())", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 89, "text": "/// Construct a [`QuartalVoicedChord`] from a [`PcChord`] in a default", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 99, "text": "fn pc_chord_to_quartal_voiced(chord: &PcChord) -> Option<QuartalVoicedChord> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 100, "text": "    let is = chord.interval_structure()?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 111, "text": "        if let Ok(vc) = VoicedChord::new(pitches) {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 114, "text": "                    return Some(QuartalVoicedChord::from_voiced(vc));", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/verification.rs", "line": 129, "text": "        let pc = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 20, "text": "use super::types::QuartalVoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 30, "text": "/// use music_comp_mt::quartal::{t_quartal, QuartalVoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 32, "text": "/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 43, "text": "pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 44, "text": "    Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 57, "text": "/// use music_comp_mt::quartal::{t_quartal_reverse, QuartalVoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 59, "text": "/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 71, "text": "    chord: &QuartalVoicedChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 72, "text": ") -> Result<QuartalVoicedChord, super::QuartalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 73, "text": "    Ok(QuartalVoicedChord::from_voiced(quintal::t1(", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 85, "text": "/// [`quintal_root`](crate::quintal::quintal_root) and", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 86, "text": "/// [`quartal_root`](crate::quartal::quartal_root)) are disjoint, but these", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 93, "text": "/// use music_comp_mt::quartal::{quartal_inversion_cycle, QuartalVoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 95, "text": "/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 107, "text": "    chord: &QuartalVoicedChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 108, "text": ") -> Result<[QuartalVoicedChord; 4], super::QuartalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 127, "text": "/// use music_comp_mt::quartal::{quartal_l1_distances, QuartalVoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 129, "text": "/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/voicing.rs", "line": 139, "text": "pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> Result<[u32; 4], super::QuartalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 5, "text": "use super::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 11, "text": "pub fn enumerate_all() -> Vec<PcChord> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 18, "text": "                    let chord = PcChord::new([a, b, c, d]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 29, "text": "/// Two `PcChord`s are adjacent if they share exactly 3 pitch classes", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 33, "text": "pub fn is_adjacent(a: &PcChord, b: &PcChord) -> bool {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 72, "text": "    chords: Vec<PcChord>,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 85, "text": "            chords: Vec<PcChord>,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 131, "text": "    pub fn chords(&self) -> &[PcChord] {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 139, "text": "    pub fn chord_index(&self, chord: &PcChord) -> Option<usize> {", "classification": "public_or_internal_implementation_owner"}

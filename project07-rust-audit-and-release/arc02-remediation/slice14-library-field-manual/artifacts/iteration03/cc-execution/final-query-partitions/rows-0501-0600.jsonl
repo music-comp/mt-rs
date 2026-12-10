@@ -1,0 +1,100 @@
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 145, "text": "    pub fn neighbors(&self, chord: &PcChord) -> Option<&[usize]> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/base_space.rs", "line": 164, "text": "    pub fn degree(&self, chord: &PcChord) -> Option<usize> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/centrality.rs", "line": 10, "text": "use super::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/centrality.rs", "line": 31, "text": "pub fn betweenness_centrality(space: &BaseSpace) -> HashMap<PcChord, f64> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/centrality.rs", "line": 102, "text": "pub fn saddle_chords(space: &BaseSpace) -> Vec<PcChord> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/centrality.rs", "line": 104, "text": "    let mut sorted: Vec<(PcChord, f64)> = bc.into_iter().collect();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/centrality.rs", "line": 115, "text": "pub fn crossroads_chords(space: &BaseSpace) -> Vec<PcChord> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 1, "text": "//! Constructors that build voiced chords from abstract PcChord + octave.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 4, "text": "use super::types::{PcChord, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 6, "text": "/// Build the canonical quintal-root [`VoicedChord`] for a [`PcChord`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 17, "text": "/// use music_comp_mt::quintal::{quintal_root, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 19, "text": "/// let chord = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 20, "text": "/// let voiced = quintal_root(&chord, 4).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 22, "text": "/// assert_eq!(quintal_root(&chord, -1).unwrap().pitches(), [0, 7, 14, 21]);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 27, "text": "/// Returns [`QuintalError::NoLegalStacking`] if the PcChord has no legal", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 33, "text": "pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 35, "text": "        .legal_quintal_stacking()", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/constructors.rs", "line": 45, "text": "    VoicedChord::from_signed(pitches)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 1, "text": "//! Rendering helpers for `PcChord` — note-name strings used by the CLI,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 17, "text": "//! Both renderers accept any `PcChord` whose four pcs admit a `[6, 8]`", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 21, "text": "use super::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 70, "text": "/// use music_comp_mt::quintal::{render_pcset_dashed, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 72, "text": "/// let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 76, "text": "pub fn render_pcset_dashed(chord: &PcChord) -> String {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 91, "text": "/// use music_comp_mt::quintal::{render_chord_dashed, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 92, "text": "/// let chord = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 102, "text": "/// use music_comp_mt::quintal::{render_chord_dashed, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 104, "text": "/// let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 107, "text": "/// let saddle = PcChord::new([0, 2, 6, 8]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 113, "text": "pub fn render_chord_dashed(chord: &PcChord) -> String {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/display.rs", "line": 114, "text": "    let Some(stack) = chord.quintal_stack() else {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/distance.rs", "line": 10, "text": "use super::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/distance.rs", "line": 46, "text": "/// use music_comp_mt::quintal::{distance, BaseSpace, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/distance.rs", "line": 49, "text": "/// let a = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/distance.rs", "line": 52, "text": "pub fn distance(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Option<u8> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/distance.rs", "line": 63, "text": "pub fn all_distances_from(space: &BaseSpace, a: &PcChord) -> HashMap<PcChord, u8> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/distance.rs", "line": 80, "text": "pub fn eccentricity(space: &BaseSpace, a: &PcChord) -> Option<u8> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/distance.rs", "line": 105, "text": "pub fn center(space: &BaseSpace) -> Vec<PcChord> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 3, "text": "//! [`crate::quintal::PcStack::dual`] reverses an ordered pitch-class traversal", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 5, "text": "//! [`reverse_interval_structure`] helper only reverses tuple order; it does", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 12, "text": "use super::types::{IntervalStructure, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 19, "text": "pub fn reverse_interval_structure(is: &IntervalStructure) -> IntervalStructure {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 32, "text": "/// use music_comp_mt::quintal::{t1_reversal_equivalence, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 34, "text": "/// let root = VoicedChord::new([48, 55, 62, 69])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 44, "text": "pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 53, "text": "fn physical_reversal_matches(up: &[VoicedChord; 4], down: &[VoicedChord; 4]) -> bool {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 75, "text": "    let reversed_is = reverse_interval_structure(&rep_is);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 84, "text": "        if let Some(is) = chord.interval_structure() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 109, "text": "    use crate::quintal::{inversion_cycle, t_minus1, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 113, "text": "        let root = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/duality.rs", "line": 119, "text": "        let wrong = VoicedChord::new([57, 62, 72, 79]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 9, "text": "use super::types::{PcChord, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 44, "text": "        let pcs = PcChord::new(pcs)?.pcs();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 99, "text": "/// use music_comp_mt::quintal::{chord_scale, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 101, "text": "/// let chord = VoicedChord::new([48, 55, 62, 69])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 111, "text": "pub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 115, "text": "fn step_for(chord: &VoicedChord, upward: bool) -> Result<[i16; 4], QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 154, "text": "/// use music_comp_mt::quintal::{t1, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 156, "text": "/// let root = VoicedChord::new([48, 55, 62, 69])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 167, "text": "pub fn t1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 168, "text": "    VoicedChord::from_signed(step_for(chord, true)?)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 176, "text": "/// use music_comp_mt::quintal::{t_minus1, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 178, "text": "/// let root = VoicedChord::new([48, 55, 62, 69])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 189, "text": "pub fn t_minus1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 190, "text": "    VoicedChord::from_signed(step_for(chord, false)?)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 201, "text": "/// use music_comp_mt::quintal::{inversion_cycle, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 203, "text": "/// let root = VoicedChord::new([48, 55, 62, 69])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 213, "text": "pub fn inversion_cycle(chord: &VoicedChord) -> Result<[VoicedChord; 4], QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 227, "text": "pub fn project(chord: &VoicedChord) -> Result<PcChord, QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/fiber.rs", "line": 232, "text": "pub fn l1_distance(a: &VoicedChord, b: &VoicedChord) -> u32 {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 13, "text": "use super::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 99, "text": "/// Each path is a sequence of `PcChord`s starting at `a` and ending at `b`.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 108, "text": "/// use music_comp_mt::quintal::{geodesics, BaseSpace, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 111, "text": "/// let a = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 115, "text": "pub fn geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<Vec<PcChord>> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 146, "text": "/// use music_comp_mt::quintal::{count_geodesics, BaseSpace, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 149, "text": "/// let a = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 152, "text": "pub fn count_geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> usize {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 182, "text": "/// use music_comp_mt::quintal::{passing_chords, distance, BaseSpace, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 185, "text": "/// let a = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 186, "text": "/// let b = PcChord::new([0, 2, 6, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 190, "text": "pub fn passing_chords(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<PcChord> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 240, "text": "    pub distances: HashMap<PcChord, u8>,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 244, "text": "    pub geodesic_counts: HashMap<PcChord, u64>,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 253, "text": "    pub chord: PcChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 281, "text": "    pub max_chords: Vec<(PcChord, Orbit)>,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 290, "text": "    pub source: PcChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 326, "text": "/// use music_comp_mt::quintal::{distances_and_geodesic_counts, BaseSpace, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 329, "text": "/// let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 338, "text": "    source: &PcChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 376, "text": "/// use music_comp_mt::quintal::{geodesic_distribution, BaseSpace, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 379, "text": "/// let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 385, "text": "pub fn geodesic_distribution(space: &BaseSpace, source: &PcChord) -> Option<GeodesicDistribution> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 392, "text": "    let mut by_distance: BTreeMap<u8, Vec<PcChord>> = BTreeMap::new();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/geodesics.rs", "line": 412, "text": "            let mut max_chords: Vec<(PcChord, Orbit)> = members", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/group.rs", "line": 7, "text": "use super::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/group.rs", "line": 13, "text": "pub fn transpose(chord: &PcChord, n: u8) -> PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/group.rs", "line": 20, "text": "    PcChord::new(pcs).expect(\"transposition preserves distinct pitch classes\")", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/group.rs", "line": 27, "text": "pub fn invert(chord: &PcChord) -> PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/group.rs", "line": 33, "text": "    PcChord::new(pcs).expect(\"inversion preserves distinct pitch classes\")", "classification": "public_or_internal_implementation_owner"}

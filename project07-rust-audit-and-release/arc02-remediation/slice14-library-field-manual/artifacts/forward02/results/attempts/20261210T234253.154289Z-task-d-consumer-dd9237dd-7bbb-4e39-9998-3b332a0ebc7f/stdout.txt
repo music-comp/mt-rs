@@ -1,0 +1,7 @@
+G minor=[("G", 4, 67, Ok(67)), ("Bb", 4, 70, Ok(70)), ("D", 5, 74, Ok(74))]
+Cb4 MIDI=59
+C10 MIDI error=MidiPitchOutOfRange { absolute_semitones: 132 }
+chord JSON={"intervals":[{"number":"Third","quality":"Minor","semitone_count":3,"step":null},{"number":"Third","quality":"Major","semitone_count":4,"step":null}],"inversion":0,"number":"Triad","octave":4,"quality":"Minor","root":{"accidental":0,"letter":"G"}}
+forged inversion error=chord inversion is outside its tone count
+stack JSON={"kind":"quintal","pitch_classes_in_stack_order":[0,7,2,9]}
+bad stack wire=unknown variant `Quintal`, expected `quintal` or `quartal` at line 1 column 17

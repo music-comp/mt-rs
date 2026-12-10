@@ -1,0 +1,26 @@
+   Compiling readme-block-14 v0.0.0 (/private/tmp/mt-rs-slice14-cc03-target/readme-programs/block-14)
+warning: unused imports: `count_geodesics`, `enumerate_all`, `l1_distance`, and `t1`
+ --> src/main.rs:4:5
+  |
+4 |     enumerate_all, classify_orbit, distance, diameter, center,
+  |     ^^^^^^^^^^^^^
+5 |     saddle_chords, count_geodesics, geodesic_distribution,
+  |                    ^^^^^^^^^^^^^^^
+6 |     render_chord_dashed, render_pcset_dashed,
+7 |     chord_scale, inversion_cycle, l1_distance, t1,
+  |                                   ^^^^^^^^^^^  ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+  --> src/main.rs:42:48
+   |
+11 | fn main() -> Result<(), Box<dyn Error>> {
+   | --------------------------------------- this function returns a `Result`
+...
+42 | let dist = geodesic_distribution(&space, &cgda)?;
+   |                                                ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), Box<dyn std::error::Error>>`
+
+For more information about this error, try `rustc --explain E0277`.
+warning: `readme-block-14` (bin "readme-block-14") generated 1 warning
+error: could not compile `readme-block-14` (bin "readme-block-14") due to 1 previous error; 1 warning emitted

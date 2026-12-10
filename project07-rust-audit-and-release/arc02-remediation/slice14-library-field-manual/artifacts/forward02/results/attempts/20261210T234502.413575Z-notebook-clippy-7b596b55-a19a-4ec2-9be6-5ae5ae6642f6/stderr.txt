@@ -1,0 +1,21 @@
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+    Checking strum v0.28.0
+    Checking thiserror v2.0.21
+    Checking aho-corasick v1.1.5
+    Checking regex-automata v0.4.19
+    Checking regex v1.13.2
+    Checking music-comp-mt v0.7.0 (/private/tmp/mt-rs-slice14-forward-02/repo/crates/mt)
+    Checking forward-lessons v0.0.0 (/private/tmp/mt-rs-slice14-forward-02/results/notebook)
+error: unnecessary use of `clone` to create a slice from a reference
+  --> src/bin/c.rs:64:40
+   |
+64 |         let r = realize(&[n(G, 0, 3)], &[figures.clone()], key, Mode::Ionian)?;
+   |                                        ^^^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&figures)`
+   |
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#cloned_ref_to_slice_refs
+   = note: `-D clippy::cloned-ref-to-slice-refs` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(clippy::cloned_ref_to_slice_refs)]`
+
+error: could not compile `forward-lessons` (bin "c") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

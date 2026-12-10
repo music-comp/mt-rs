@@ -1,0 +1,20 @@
+    Checking readme-privacy-09 v0.0.0 (/private/tmp/mt-rs-slice14-cc03-target/readme-privacy/negative-09)
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/main.rs:12:7
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |       ^^^^^^^^^ private field
+
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/main.rs:12:28
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |                            ^^^^^^^^^ private field
+   |
+help: a method `intervals` also exists, call it with parentheses
+   |
+12 | scale.intervals[0] = scale.intervals()[1];
+   |                                     ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `readme-privacy-09` (bin "readme-privacy-09") due to 2 previous errors

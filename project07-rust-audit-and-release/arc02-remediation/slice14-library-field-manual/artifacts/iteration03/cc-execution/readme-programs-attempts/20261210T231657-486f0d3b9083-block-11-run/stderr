@@ -1,0 +1,21 @@
+   Compiling readme-block-11 v0.0.0 (/private/tmp/mt-rs-slice14-cc03-target/readme-programs/block-11)
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+  --> src/main.rs:15:68
+   |
+ 8 | fn main() -> Result<(), Box<dyn Error>> {
+   | --------------------------------------- this function returns a `Result`
+...
+15 | let rn = analysis::roman_numeral(Pitch::from(C), Mode::Ionian, &g7)?;
+   |                                                                    ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), Box<dyn std::error::Error>>`
+
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+  --> src/main.rs:20:78
+   |
+ 8 | fn main() -> Result<(), Box<dyn Error>> {
+   | --------------------------------------- this function returns a `Result`
+...
+20 | let sd = analysis::secondary_dominant(Pitch::from(C), Mode::Ionian, &d_major)?;
+   |                                                                              ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), Box<dyn std::error::Error>>`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `readme-block-11` (bin "readme-block-11") due to 2 previous errors

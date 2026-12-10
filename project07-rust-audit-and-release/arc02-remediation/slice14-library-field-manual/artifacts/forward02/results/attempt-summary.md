@@ -1,0 +1,32 @@
+# Recorded native/decoder attempts
+
+| Attempt | Exit | Cwd |
+| --- | --- | --- |
+| 20261210T234149.338903Z-rustc-version-d1097d91-ec96-4711-b0e8-a84441827f52 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234149.754425Z-online-lock-1b01815a-b7e6-407d-9190-4b8a33a29537 | 101 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234158.493297Z-offline-lock-e0b321c5-570b-41fc-abb5-eaf174b9ed0f | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234158.865621Z-task-a-57158b0d-a2b0-44ba-b23e-3023d50fda16 | 101 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234234.636173Z-task-a-retry-e0a460b2-95ab-465b-8cc3-ab4c606eab41 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234235.265263Z-task-b-204a9e3c-ae31-464a-90af-b876f726b77c | 101 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234235.608378Z-task-c-ec9ad6c0-423f-49c8-bb8d-4071747c4916 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234252.503731Z-task-b-retry-d9a2e553-08c2-45ab-bca5-edbc64920b90 | 101 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234252.846167Z-d-offline-lock-af61e830-d0b6-49c1-8a5f-12fe74b509e2 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/provided-parent-workspace/scratch/feature-consumer` |
+| 20261210T234253.154289Z-task-d-consumer-dd9237dd-7bbb-4e39-9998-3b332a0ebc7f | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/provided-parent-workspace/scratch/feature-consumer` |
+| 20261210T234306.523776Z-task-b-retry2-b4a87a2d-41f3-4556-b7e6-53e1f41cf184 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234324.592453Z-d-consumer-semantic-wire-ddc320fe-644c-483b-8415-218d7a163e23 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/provided-parent-workspace/scratch/feature-consumer` |
+| 20261210T234325.252816Z-cli-scale-ab28fd7b-8574-4d55-8fce-b59c79f006a4 | 0 | `/private/tmp/mt-rs-slice14-forward-02/repo` |
+| 20261210T234340.878627Z-cli-error-614aa1ac-2fe9-46e4-bbce-0b42b4af493a | 1 | `/private/tmp/mt-rs-slice14-forward-02/repo` |
+| 20261210T234341.393937Z-cli-json-ffc5ba99-fff7-4ecb-afc6-b20221bd859e | 0 | `/private/tmp/mt-rs-slice14-forward-02/repo` |
+| 20261210T234341.904622Z-midi-export-490b82d4-8d40-448b-bfe5-73c6f1beb4d8 | 0 | `/private/tmp/mt-rs-slice14-forward-02/repo` |
+| 20261210T234420.436734Z-midi-decode-fc431fec-cdd1-4328-963f-ef0bca0b0595 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234420.722384Z-midi-finite-error-80ff5f2f-7978-443d-ba0c-b6c032c9c56b | 1 | `/private/tmp/mt-rs-slice14-forward-02/repo` |
+| 20261210T234446.350018Z-notebook-format-338b3b07-61f3-4d04-b2d1-8f977267980a | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234446.699092Z-d-format-9d927248-fa95-43ee-bf33-0499526c628d | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/provided-parent-workspace/scratch/feature-consumer` |
+| 20261210T234502.413575Z-notebook-clippy-7b596b55-a19a-4ec2-9be6-5ae5ae6642f6 | 101 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234503.571172Z-d-clippy-9fc7b47b-2bee-44a1-9d53-24dac8b97b96 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/provided-parent-workspace/scratch/feature-consumer` |
+| 20261210T234504.731881Z-task-a-final-b2496078-f800-44be-8cdd-bb8b78d5f19e | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234505.900708Z-cli-usage-error-8174957d-78fa-45f9-9223-39898932d338 | 2 | `/private/tmp/mt-rs-slice14-forward-02/repo` |
+| 20261210T234532.656637Z-notebook-clippy-retry-ad1d98e0-eb74-4b71-9391-b246b15cb3b4 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234533.072332Z-task-c-final-41a75e10-f65c-4421-b09d-797b3845c013 | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T234600.452059Z-inspect-results-e8caa5ed-c963-438d-b14d-3b34754aad5c | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |
+| 20261210T235056.274993Z-cargo-version-409285c4-0a74-4cb7-b1bb-5ac433c9a62e | 0 | `/private/tmp/mt-rs-slice14-forward-02/results/notebook` |

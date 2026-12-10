@@ -1,0 +1,12 @@
+   Compiling readme-block-16 v0.0.0 (/private/tmp/mt-rs-slice14-cc03-target/readme-programs/block-16)
+error[E0277]: the `?` operator can only be used on `Result`s, not `Option`s, in a function that returns `Result`
+  --> src/main.rs:11:44
+   |
+ 5 | fn main() -> Result<(), Box<dyn Error>> {
+   | --------------------------------------- this function returns a `Result`
+...
+11 | assert_eq!(set.quartal_stack_from_quintal()?, stack.dual());
+   |                                            ^ use `.ok_or(...)?` to provide an error compatible with `Result<(), Box<dyn std::error::Error>>`
+
+For more information about this error, try `rustc --explain E0277`.
+error: could not compile `readme-block-16` (bin "readme-block-16") due to 1 previous error

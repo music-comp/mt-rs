@@ -1,0 +1,32 @@
++ set -e
++ source_root=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x
++ consumer=/private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer
++ manifest=/private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer/Cargo.toml
++ target=/private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer/target
++ mkdir -p /private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer/src
++ cat
++ cat
++ cd /private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer
++ cargo +1.100.1 generate-lockfile --offline --manifest-path /private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer/Cargo.toml
+     Locking 16 packages to highest compatible versions
++ CARGO_TARGET_DIR=/private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer/target
++ cargo +1.100.1 run --offline --locked --manifest-path /private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer/Cargo.toml
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling memchr v2.8.3
+   Compiling thiserror v2.0.21
+   Compiling regex-syntax v0.8.12
+   Compiling heck v0.5.0
+   Compiling strum v0.28.0
+   Compiling aho-corasick v1.1.5
+   Compiling regex-automata v0.4.19
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling strum_macros v0.28.0
+   Compiling thiserror-impl v2.0.21
+   Compiling regex v1.13.2
+   Compiling music-comp-mt v0.7.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling mt-rs-maintenance-check v0.0.0 (/private/tmp/mt-rs-slice14-cc03-target/g12-parent-workspace/scratch/consumer)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.36s
+     Running `target/debug/mt-rs-maintenance-check`

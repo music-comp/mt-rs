@@ -1,0 +1,100 @@
+{"path": "crates/mt/src/quintal/group.rs", "line": 40, "text": "pub fn invert_transpose(chord: &PcChord, n: u8) -> PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/group.rs", "line": 50, "text": "pub fn orbit(chord: &PcChord) -> Vec<PcChord> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/mod.rs", "line": 25, "text": "pub use constructors::quintal_root;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/mod.rs", "line": 29, "text": "    orbit_self_duality, reverse_interval_structure, t1_reversal_equivalence,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/mod.rs", "line": 48, "text": "pub use stack::{PcStack, StackError, StackKind};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/mod.rs", "line": 49, "text": "pub use types::{FiberClass, IntervalStructure, PcChord, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 7, "text": "use super::{chord_scale, t1, Orbit, PcChord, QuintalError, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 223, "text": "/// Build the representative `PcChord` for an orbit by stacking its interval", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 225, "text": "fn representative_pc_chord(orbit: &Orbit) -> PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 232, "text": "    PcChord::new([p0, p1, p2, p3]).expect(\"orbit representative is always valid\")", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 235, "text": "/// Compute the chord-scale step sequence for any PcChord (4 PCs in ascending order).", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 236, "text": "pub fn pc_chord_step_sequence(chord: &PcChord) -> [u8; 4] {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 246, "text": "/// Compute the chord-scale step sequence for an orbit from its representative PcChord.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 247, "text": "/// Works entirely in pitch-class space — no VoicedChord needed.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 720, "text": "        let voiced = VoicedChord::new(pitches).expect(\"orbit representative should be valid\");", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 836, "text": "    let target = PcChord::new(*pcs)?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/modes.rs", "line": 1094, "text": "        let chord = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/orbit.rs", "line": 13, "text": "use super::{IntervalStructure, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/orbit.rs", "line": 151, "text": "/// Build the representative `PcChord` for an orbit by applying the interval", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/orbit.rs", "line": 153, "text": "fn orbit_representative(orb: Orbit) -> PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/orbit.rs", "line": 161, "text": "    PcChord::new(pcs).expect(\"orbit representative is a distinct in-range pitch-class set\")", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/orbit.rs", "line": 170, "text": "pub fn classify_orbit(chord: &PcChord) -> Option<Orbit> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/orbit.rs", "line": 185, "text": "pub fn classify_all(chords: &[PcChord]) -> BTreeMap<Orbit, Vec<PcChord>> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/orbit.rs", "line": 186, "text": "    let mut map: BTreeMap<Orbit, Vec<PcChord>> = BTreeMap::new();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 6, "text": "use super::types::PcChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 42, "text": "        /// The offending semitones: a computed upward modulo-12 step from `PcStack::new`,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 43, "text": "        /// or the supplied raw interval from `PcStack::from_intervals`.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 75, "text": "pub struct PcStack {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 80, "text": "impl PcStack {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 86, "text": "    /// use music_comp_mt::quintal::{PcStack, StackKind};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 88, "text": "    /// let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 197, "text": "    pub fn to_pc_chord(&self) -> PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 198, "text": "        PcChord::new(self.pitch_classes_in_stack_order)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 199, "text": "            .expect(\"a validated PcStack contains four distinct in-range PCs\")", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 216, "text": "impl<'de> serde::Deserialize<'de> for PcStack {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 234, "text": "pub(crate) fn select_stack(chord: &PcChord, kind: StackKind) -> Option<PcStack> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 243, "text": "        if let Ok(stack) = PcStack::new(kind, ordered) {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/stack.rs", "line": 250, "text": "// Lexicographic permutations of index tuples. Since PcChord::pcs is sorted,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 1, "text": "use super::stack::{select_stack, PcStack, StackKind};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 6, "text": "/// For a [`PcChord`], `interval_structure` reports upward modular steps from", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 7, "text": "/// its selected quintal [`super::stack::PcStack`], each in `{6, 7, 8}`. These", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 8, "text": "/// raw steps need not partition one octave. For a [`VoicedChord`], the same", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 35, "text": "pub struct PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 40, "text": "impl PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 41, "text": "    /// Create a new `PcChord` from four pitch classes.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 63, "text": "        Ok(PcChord { pcs })", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 66, "text": "    /// Create a `PcChord` from an unsorted slice of pitch classes.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 86, "text": "    /// [`Self::quintal_stack`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 87, "text": "    pub fn interval_structure(&self) -> Option<IntervalStructure> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 88, "text": "        self.quintal_stack().map(|stack| {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 96, "text": "    /// `PcChord::pcs()` remains the sorted set. This method returns a separate", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 100, "text": "    pub fn quintal_stack(&self) -> Option<PcStack> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 107, "text": "    /// different root and order from the dual of [`Self::quintal_stack`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 109, "text": "    pub fn quartal_stack(&self) -> Option<PcStack> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 115, "text": "    /// Unlike [`Self::quartal_stack`], this preserves the explicitly named", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 119, "text": "    pub fn quartal_stack_from_quintal(&self) -> Option<PcStack> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 120, "text": "        self.quintal_stack().map(|stack| stack.dual())", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 126, "text": "        self.interval_structure().is_some()", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 131, "text": "    pub(crate) fn legal_quintal_stacking(&self) -> Option<([u8; 4], IntervalStructure)> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 132, "text": "        let stack = self.quintal_stack()?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 148, "text": "/// The voices may share pitch classes; projection to [`PcChord`] or a", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 152, "text": "pub struct VoicedChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 158, "text": "impl<'de> serde::Deserialize<'de> for PcChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 166, "text": "        PcChord::new(wire.pcs).map_err(serde::de::Error::custom)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 170, "text": "impl VoicedChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 180, "text": "    /// Create a new `VoicedChord` from four MIDI pitches.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 203, "text": "        Ok(VoicedChord { pitches })", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 211, "text": "    pub fn interval_structure(&self) -> IntervalStructure {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 234, "text": "        self.interval_structure().intervals()", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 255, "text": "    /// Convert to a `PcChord` by reducing each pitch mod 12.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 264, "text": "    pub fn to_pc_chord(&self) -> Result<PcChord, QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 271, "text": "        PcChord::new(pcs)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 276, "text": "impl<'de> serde::Deserialize<'de> for VoicedChord {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/types.rs", "line": 284, "text": "        VoicedChord::new(wire.pitches).map_err(serde::de::Error::custom)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 17, "text": "use super::types::{FiberClass, PcChord, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 19, "text": "/// Construct a `VoicedChord` from a `PcChord` by finding a legal quintal", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 23, "text": "fn pc_chord_to_voiced(chord: &PcChord) -> Option<VoicedChord> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 24, "text": "    let is = chord.interval_structure()?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 36, "text": "        if let Ok(vc) = VoicedChord::new(pitches) {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 59, "text": "pub fn inversions_in_base(chord: &VoicedChord) -> Result<Vec<usize>, super::QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 64, "text": "        .filter(|(_, inv)| inv.interval_structure().is_legal())", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 89, "text": "///     inversion_cycle, inversion_l1_distances, t1, VoicedChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 93, "text": "///     let root = VoicedChord::new([48, 55, 62, 69])?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 130, "text": "pub fn inversion_l1_distances(chord: &VoicedChord) -> Result<[u32; 4], super::QuintalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 140, "text": "/// Classify a `PcChord`'s fiber as Class A (1 inversion with a legal", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 145, "text": "pub fn fiber_class(chord: &PcChord) -> Option<FiberClass> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 163, "text": "/// Returns the [`PcChord`] values whose canonical representative cannot be", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quintal/verification.rs", "line": 165, "text": "pub fn verify_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/scale/mod.rs", "line": 144, "text": "        let mut target = i32::from(Note::new(self.tonic, self.octave).absolute_semitones());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/set_class/forte.rs", "line": 2, "text": "pub fn lookup(prime_form: &[u8]) -> Option<String> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/set_class/forte.rs", "line": 3, "text": "    let card = prime_form.len();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/set_class/forte.rs", "line": 10, "text": "        if pf == prime_form {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/set_class/mod.rs", "line": 84, "text": "    pub fn prime_form(&self) -> Vec<u8> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/set_class/mod.rs", "line": 126, "text": "        let pf = self.prime_form();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/voice_leading/min_l1.rs", "line": 1, "text": "//! Optimal-assignment voice-leading distance for VoicedChords.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/voice_leading/min_l1.rs", "line": 3, "text": "use crate::quintal::VoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/voice_leading/min_l1.rs", "line": 42, "text": "/// (voice 0 to voice 0, etc.). For any two valid `VoicedChord` values, both", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/voice_leading/min_l1.rs", "line": 47, "text": "pub fn min_voiced_chord_l1(a: &VoicedChord, b: &VoicedChord) -> u32 {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/voice_leading/mod.rs", "line": 62, "text": "/// Notes are compared by their full signed [`Note::absolute_semitones`] sound", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/voice_leading/mod.rs", "line": 96, "text": "        .map(|(index, note)| (note.absolute_semitones(), index))", "classification": "public_or_internal_implementation_owner"}

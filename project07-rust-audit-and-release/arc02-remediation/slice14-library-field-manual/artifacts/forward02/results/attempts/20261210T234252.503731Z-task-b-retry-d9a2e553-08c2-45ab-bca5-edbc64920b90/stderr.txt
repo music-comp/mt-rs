@@ -1,0 +1,17 @@
+   Compiling forward-lessons v0.0.0 (/private/tmp/mt-rs-slice14-forward-02/results/notebook)
+error[E0603]: module `modes` is private
+  --> src/bin/b.rs:1:29
+   |
+ 1 | use music_comp_mt::quintal::modes::pc_chord_step_sequence;
+   |                             ^^^^^  ---------------------- function `pc_chord_step_sequence` is not publicly re-exported
+   |                             |
+   |                             private module
+   |
+note: the module `modes` is defined here
+  --> /private/tmp/mt-rs-slice14-forward-02/repo/crates/mt/src/quintal/mod.rs:14:1
+   |
+14 | pub(crate) mod modes;
+   | ^^^^^^^^^^^^^^^^^^^^
+
+For more information about this error, try `rustc --explain E0603`.
+error: could not compile `forward-lessons` (bin "b") due to 1 previous error

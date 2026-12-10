@@ -1,0 +1,100 @@
+{"path": "crates/mt/tests/quartal/test_centrality.rs", "line": 29, "text": "    // The PcChord set returned by quartal_saddle_chords (drop the IS) must", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_centrality.rs", "line": 30, "text": "    // equal the Vec<PcChord> returned by quintal::saddle_chords.", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_centrality.rs", "line": 38, "text": "    let quintal_pcs: BTreeSet<[u8; 4]> = quintal_saddle.iter().map(PcChord::pcs).collect();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 4, "text": "    from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, quartal_neighbors,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 9, "text": "fn test_pure_quartal_stack_c() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 11, "text": "    let chord = pure_quartal_stack(0);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 16, "text": "fn test_pure_quartal_stack_a() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 19, "text": "    let chord = pure_quartal_stack(9);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 77, "text": "        let chord = pure_quartal_stack(root);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 80, "text": "            \"pure_quartal_stack({}) = {:?} not in BaseSpace\",", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 90, "text": "    let chord = pure_quartal_stack(0);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_constructors.rs", "line": 98, "text": "    let chord = pure_quartal_stack(0);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_display.rs", "line": 7, "text": "use theory::quintal::{render_chord_dashed as quintal_render_chord_dashed, PcChord};", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_display.rs", "line": 15, "text": "    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_display.rs", "line": 24, "text": "    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_display.rs", "line": 39, "text": "    let saddle = PcChord::new([0, 2, 6, 8]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_display.rs", "line": 50, "text": "    let q554 = PcChord::new([0, 3, 8, 10]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_display.rs", "line": 58, "text": "    let bogus = PcChord::new([0, 1, 2, 3]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_display.rs", "line": 71, "text": "    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 4, "text": "    base_space, orbit_self_duality, reverse_interval_structure, t_quartal_reversal_equivalence,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 5, "text": "    verify_all_orbits_self_dual, QuartalVoicedChord,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 7, "text": "use theory::quintal::{IntervalStructure, Orbit, VoicedChord};", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 11, "text": "    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 12, "text": "    let quartal = QuartalVoicedChord::from_voiced(chord);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 18, "text": "    let chord = QuartalVoicedChord::new([48, 54, 61, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 32, "text": "        let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new(*pitches).unwrap());", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 56, "text": "fn test_reverse_interval_structure_re_export() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_duality.rs", "line": 58, "text": "    assert_eq!(reverse_interval_structure(&is), IntervalStructure(6, 7, 7));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 1, "text": "use theory::quartal::QuartalVoicedChord;", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 5, "text": "    self, pc_chord_quartal_intervals, pure_quartal_stack, quartal_inversion_cycle, QuartalOrbit,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 8, "text": "    self, classify_orbit, enumerate_all, inversion_cycle, saddle_chords, BaseSpace, Orbit, PcChord,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 9, "text": "    VoicedChord,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 18, "text": "        let q5_is = chord.interval_structure();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 48, "text": "    let vc = VoicedChord::new([57, 62, 67, 72]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 49, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 69, "text": "    let set = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 70, "text": "    let q5_root = quintal::quintal_root(&set, 3).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 71, "text": "    let q4_root = quartal::quartal_root(&set, 3).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 98, "text": "        let vc = VoicedChord::new(*pitches).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 99, "text": "        let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 146, "text": "/// Quartal root vs quintal root: `pure_quartal_stack(0)` has quartal root C,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 149, "text": "fn test_quartal_root_vs_quintal_root() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_quartal_quintal_identity.rs", "line": 150, "text": "    let quartal_c = pure_quartal_stack(0); // C-F-Bb-Eb = {0,3,5,10}", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 3, "text": "use theory::quartal::{quartal_root, BaseSpace, PcChord, QuartalIntervalStructure};", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 6, "text": "fn test_quartal_root_cgda() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 7, "text": "    let chord = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 8, "text": "    let voiced = quartal_root(&chord, 3).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 14, "text": "    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 15, "text": "    assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 16, "text": "    assert_eq!(quartal_root(&cgda, -1).unwrap().pitches(), [9, 14, 19, 24]);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 18, "text": "    let c_fifthless = PcChord::new([0, 3, 5, 10]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 20, "text": "        quartal_root(&c_fifthless, 4).unwrap().pitches(),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 24, "text": "        quartal_root(&c_fifthless, -1).unwrap().pitches(),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 30, "text": "fn test_quartal_root_raw_intervals_are_in_quartal_range_all_228() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 33, "text": "        let voiced = quartal_root(pc_chord, 2).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 40, "text": "            \"PcChord {:?}: raw quartal intervals ({},{},{}) not all in {{4,5,6}}\",", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 50, "text": "fn test_quartal_root_intervals_are_reverse_complement_of_quintal_all_228() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 53, "text": "        let quintal_is = pc_chord.interval_structure().unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 54, "text": "        let voiced = quartal_root(pc_chord, 2).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 68, "text": "            \"PcChord {:?}: quartal raw intervals mismatch\",", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 75, "text": "fn test_quartal_root_round_trip_pc_chord_all_228() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 78, "text": "        let voiced = quartal_root(pc_chord, 2).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 90, "text": "fn test_quartal_root_octave_shift() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 91, "text": "    let chord = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 92, "text": "    let v3 = quartal_root(&chord, 2).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 93, "text": "    let v5 = quartal_root(&chord, 4).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 100, "text": "fn test_quartal_root_different_chords() {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 101, "text": "    let chord = PcChord::new([0, 1, 6, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_root_constructors.rs", "line": 102, "text": "    let voiced = quartal_root(&chord, 2).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 6, "text": "    QuartalIntervalStructure, QuartalVoicedChord,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 8, "text": "use theory::quintal::{enumerate_all, IntervalStructure, PcChord, VoicedChord};", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 115, "text": "// --- QuartalVoicedChord ---", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 119, "text": "    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 120, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 127, "text": "    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 128, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 135, "text": "    let qvc = QuartalVoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 141, "text": "    let result = QuartalVoicedChord::new([55, 48, 62, 69]);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 147, "text": "    let pc = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 180, "text": "    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 181, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 187, "text": "    let qvc = QuartalVoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 194, "text": "    let qvc = QuartalVoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_types.rs", "line": 195, "text": "    assert_eq!(qvc.inner().interval_structure(), IntervalStructure(7, 7, 7));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_verification.rs", "line": 1, "text": "use theory::quartal::QuartalVoicedChord;", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_verification.rs", "line": 7, "text": "use theory::quintal::{self, FiberClass, Orbit, VoicedChord};", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_verification.rs", "line": 45, "text": "    let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new([51, 58, 65, 72]).unwrap());", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_verification.rs", "line": 52, "text": "    let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new([48, 54, 62, 68]).unwrap());", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 1, "text": "use theory::quartal::QuartalVoicedChord;", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 8, "text": "use theory::quintal::{self, inversion_cycle, BaseSpace, Orbit, VoicedChord};", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 14, "text": "    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 15, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 23, "text": "    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 24, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 32, "text": "    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 33, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 41, "text": "    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 42, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 57, "text": "    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_voicing.rs", "line": 58, "text": "    let qvc = QuartalVoicedChord::from_voiced(vc);", "classification": "test_or_oracle_witness"}

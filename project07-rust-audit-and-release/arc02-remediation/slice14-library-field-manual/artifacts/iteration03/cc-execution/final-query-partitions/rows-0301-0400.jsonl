@@ -1,0 +1,100 @@
+{"path": "crates/mt/src/note/errors.rs", "line": 11, "text": "    MidiPitchOutOfRange { absolute_semitones: i32 },", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/errors.rs", "line": 15, "text": "        absolute_semitones: i32,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/errors.rs", "line": 23, "text": "            Self::MidiPitchOutOfRange { absolute_semitones } => {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/errors.rs", "line": 27, "text": "                    absolute_semitones", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/errors.rs", "line": 32, "text": "                absolute_semitones,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/errors.rs", "line": 36, "text": "                pitch, absolute_semitones", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 37, "text": "    pub fn absolute_semitones(&self) -> i16 {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 52, "text": "    pub fn midi_pitch(&self) -> Result<u8, NoteError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 53, "text": "        let absolute_semitones = i32::from(self.absolute_semitones());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 54, "text": "        if (0..=127).contains(&absolute_semitones) {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 55, "text": "            Ok(absolute_semitones as u8)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 57, "text": "            Err(NoteError::MidiPitchOutOfRange { absolute_semitones })", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 76, "text": "/// use music_comp_mt::note::parse_midi_pitch;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 78, "text": "/// assert_eq!(parse_midi_pitch(\"C4\").unwrap(), 60);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 79, "text": "/// assert_eq!(parse_midi_pitch(\"A4\").unwrap(), 69);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 80, "text": "/// assert_eq!(parse_midi_pitch(\"F#3\").unwrap(), 54);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 81, "text": "/// assert_eq!(parse_midi_pitch(\"Bb3\").unwrap(), 58);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 89, "text": "pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 119, "text": "            absolute_semitones: midi,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 222, "text": "            absolute_semitones: target,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 229, "text": "            absolute_semitones: target,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 241, "text": "    fn test_parse_midi_pitch_basic() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 242, "text": "        assert_eq!(parse_midi_pitch(\"C4\").unwrap(), 60);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 243, "text": "        assert_eq!(parse_midi_pitch(\"A4\").unwrap(), 69);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 244, "text": "        assert_eq!(parse_midi_pitch(\"C0\").unwrap(), 12);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 245, "text": "        assert_eq!(parse_midi_pitch(\"C-1\").unwrap(), 0);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 246, "text": "        assert_eq!(parse_midi_pitch(\"C9\").unwrap(), 120);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 247, "text": "        assert_eq!(parse_midi_pitch(\"G9\").unwrap(), 127);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 251, "text": "    fn test_parse_midi_pitch_sharps() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 252, "text": "        assert_eq!(parse_midi_pitch(\"C#3\").unwrap(), 49);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 253, "text": "        assert_eq!(parse_midi_pitch(\"F#4\").unwrap(), 66);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 254, "text": "        assert_eq!(parse_midi_pitch(\"F#3\").unwrap(), 54);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 258, "text": "    fn test_parse_midi_pitch_flats_ascii() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 259, "text": "        assert_eq!(parse_midi_pitch(\"Db3\").unwrap(), 49);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 260, "text": "        assert_eq!(parse_midi_pitch(\"Bb3\").unwrap(), 58);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 264, "text": "    fn test_parse_midi_pitch_flats_unicode() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 265, "text": "        assert_eq!(parse_midi_pitch(\"B\\u{266d}3\").unwrap(), 58);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 266, "text": "        assert_eq!(parse_midi_pitch(\"D\\u{266d}3\").unwrap(), 49);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 270, "text": "    fn test_parse_midi_pitch_sharps_unicode() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 271, "text": "        assert_eq!(parse_midi_pitch(\"C\\u{266f}4\").unwrap(), 61);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 275, "text": "    fn test_parse_midi_pitch_out_of_range() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 276, "text": "        assert!(parse_midi_pitch(\"C10\").is_err());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 277, "text": "        assert!(parse_midi_pitch(\"G#9\").is_err());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 281, "text": "    fn test_parse_midi_pitch_malformed() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 282, "text": "        assert!(parse_midi_pitch(\"\").is_err());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 283, "text": "        assert!(parse_midi_pitch(\"X3\").is_err());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 284, "text": "        assert!(parse_midi_pitch(\"C\").is_err());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 285, "text": "        assert!(parse_midi_pitch(\"3C\").is_err());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 290, "text": "    fn midi_pitch_middle_c() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 292, "text": "        assert_eq!(note.midi_pitch().unwrap(), 60);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 297, "text": "    fn midi_pitch_a440() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 299, "text": "        assert_eq!(note.midi_pitch().unwrap(), 69);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 304, "text": "    fn midi_pitch_octaves() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 305, "text": "        assert_eq!(Note::new(Pitch::from(C), 0).midi_pitch().unwrap(), 12);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 306, "text": "        assert_eq!(Note::new(Pitch::from(C), 1).midi_pitch().unwrap(), 24);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 307, "text": "        assert_eq!(Note::new(Pitch::from(C), 2).midi_pitch().unwrap(), 36);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 308, "text": "        assert_eq!(Note::new(Pitch::from(C), 3).midi_pitch().unwrap(), 48);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 309, "text": "        assert_eq!(Note::new(Pitch::from(C), 5).midi_pitch().unwrap(), 72);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 314, "text": "    fn midi_pitch_accidentals() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 315, "text": "        assert_eq!(Note::new(Pitch::from(Cs), 4).midi_pitch().unwrap(), 61);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 316, "text": "        assert_eq!(Note::new(Pitch::from(Db), 4).midi_pitch().unwrap(), 61);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 317, "text": "        assert_eq!(Note::new(Pitch::from(Fs), 4).midi_pitch().unwrap(), 66);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 322, "text": "    fn midi_pitch_rejects_out_of_range() {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 325, "text": "            note.midi_pitch(),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 327, "text": "                absolute_semitones: 139", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 336, "text": "        assert_eq!(Note::new(low_pitch, 0).absolute_semitones(), -116);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 337, "text": "        assert_eq!(Note::new(high_pitch, u8::MAX).absolute_semitones(), 3210);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 350, "text": "                absolute_semitones: i32::MIN", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 357, "text": "                absolute_semitones: i32::MAX", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 365, "text": "                absolute_semitones: i32::MAX,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 373, "text": "                absolute_semitones: i32::MIN,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 391, "text": "                absolute_semitones: 0,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 398, "text": "                absolute_semitones: 3073,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 407, "text": "        assert_eq!(parse_midi_pitch(\"Cb4\"), Ok(59));", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 408, "text": "        assert_eq!(parse_midi_pitch(\"B#3\"), Ok(60));", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 409, "text": "        assert_eq!(parse_midi_pitch(\"B#4\"), Ok(72));", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 411, "text": "            parse_midi_pitch(\"C10\"),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 413, "text": "                absolute_semitones: 132", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 417, "text": "            parse_midi_pitch(\"Cb-1\"),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 419, "text": "                absolute_semitones: -1", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 423, "text": "            parse_midi_pitch(\"B#9\"),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 425, "text": "                absolute_semitones: 132", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 429, "text": "            parse_midi_pitch(\"C32767\"),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 431, "text": "                absolute_semitones: 393216", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 435, "text": "            parse_midi_pitch(\"C-32768\"),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 437, "text": "                absolute_semitones: -393204", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/note/mod.rs", "line": 440, "text": "        assert_eq!(parse_midi_pitch(\"C32768\"), Err(NoteError::InvalidPitch));", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/centrality.rs", "line": 13, "text": "use crate::quintal::{betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/centrality.rs", "line": 21, "text": "/// Identical PcChord set to [`crate::quintal::saddle_chords`] (the top six", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/centrality.rs", "line": 48, "text": "pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalIntervalStructure)> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/centrality.rs", "line": 69, "text": "/// 2. For each `PcChord` in the result, look up its quintal `Orbit` via", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 6, "text": "use crate::quintal::{BaseSpace, PcChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 10, "text": "use super::types::{QuartalIntervalStructure, QuartalVoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 12, "text": "/// Build a [`PcChord`] by stacking fourths upward from a root pitch class.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 34, "text": "pub fn from_stacked_fourths(root_pc: u8, intervals: &[u8]) -> Result<PcChord, QuartalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 57, "text": "    Ok(PcChord::new(sorted)?)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 60, "text": "/// Build a [`QuartalVoicedChord`] by stacking fourths upward from a root", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 87, "text": ") -> Result<QuartalVoicedChord, QuartalError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 108, "text": "    let voiced = crate::quintal::VoicedChord::from_signed(pitches)?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/quartal/constructors.rs", "line": 109, "text": "    Ok(QuartalVoicedChord::from_voiced(voiced))", "classification": "public_or_internal_implementation_owner"}

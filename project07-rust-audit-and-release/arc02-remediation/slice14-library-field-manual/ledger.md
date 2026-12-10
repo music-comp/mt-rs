@@ -1,3 +1,5 @@
+Current review: completed refinement03, NEWforward02 frozen; independent correctionreview2 issued, all9rowsOPEN pending actualverdict and laterpublicroute. Source/nativeRoot until explicit post-publication transfer; prior current/status paragraphs are history.
+
 Current assignment: cc-prompt-iteration03.md (third actual refinement of maximum5), 2026-12-10UTC. Review1 LOCAL changes required; R1–R4 repair stays within original S03/S04/S06 and31compositepaths. All9statusesremainopen; originalfirstfive preserved. Previous dated current/initial paragraphs below are historical.
 
 Current assignment: cc-prompt-iteration02.md (refinement02of5), 2026-12-10 UTC. Canonical author closing-report completion only; all source/native custody stays Root, original nine criteria/firstfive preserved. Earlier issue/status paragraphs below are history.

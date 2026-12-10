@@ -1,0 +1,466 @@
+--- accepted13/README.md
++++ candidate/README.md
+@@ -26,18 +26,27 @@
+ ```
+ 
+ ```rust
++use std::error::Error;
+ use music_comp_mt::note::{Notes, Pitch, PitchSymbol::*};
+-use music_comp_mt::chord::{Chord, Quality, Number};
+-use music_comp_mt::scale::{Scale, ScaleType, Mode, Direction};
++use music_comp_mt::chord::{Chord, Number, Quality};
++use music_comp_mt::note::NoteLetter;
++use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+ use music_comp_mt::interval::Interval;
+ 
++fn main() -> Result<(), Box<dyn Error>> {
+ // Notes and chords
+ let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+-assert_eq!(chord.format_notes().unwrap(), "Notes:\n  1: C\n  2: E\n  3: G\n");
+-
+-// Correct enharmonic spelling everywhere
++assert_eq!(chord.format_notes()?, "Notes:\n  1: C\n  2: E\n  3: G\n");
++
++// The supplied root spelling is retained.
+ let gm = Chord::new(Pitch::from(G), Quality::Minor, Number::Triad);
+-let notes = gm.notes().unwrap();  // G, Bb, D — not G, A#, D
++let notes = gm.notes()?;
++assert_eq!(notes.iter().map(|note| note.pitch.to_string()).collect::<Vec<_>>(), ["G", "Bb", "D"]);
++
++// Non-root spellings use the intended letter only through single accidentals.
++let d_sharp_major = Chord::new(Pitch::new(NoteLetter::D, 1), Quality::Major, Number::Triad);
++let d_sharp_notes = d_sharp_major.notes()?;
++assert_eq!(d_sharp_notes.iter().map(|note| note.pitch.to_string()).collect::<Vec<_>>(), ["D#", "G", "A#"]);
+ 
+ // Identify chords from notes
+ let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
+@@ -47,7 +56,7 @@
+ let interval = Interval::between(
+     &Pitch::from(F),
+     &Pitch::from(B),
+-).unwrap();
++)?;
+ // Augmented 4th (not diminished 5th — letters matter)
+ 
+ // Find scales containing a set of notes
+@@ -56,7 +65,11 @@
+     Pitch::from(Fs), Pitch::from(G), Pitch::from(A), Pitch::from(B),
+ ]);
+ // Matches: C Lydian, G Ionian, ...
+-```
++Ok(())
++}
++```
++
++Chord spelling is intentionally bounded. The supplied root spelling is kept; for generated non-root tones, the intended note letter is kept when it needs a natural, single sharp, or single flat. If it needs a wider accidental, the chord uses the canonical spelling for that pitch class. D-sharp major therefore sounds correctly as D-sharp/G/A-sharp, but G is not the theoretical F-double-sharp. Raw `Pitch` and `Note` values can still store wider accidentals.
+ 
+ ### As a CLI
+ 
+@@ -185,23 +198,27 @@
+ signed integer before subtracting if `b` is a variable).
+ 
+ ```rust
++use std::error::Error;
+ use music_comp_mt::quartal::{from_stacked_fourths_voiced, quartal_root};
+ use music_comp_mt::quintal::{quintal_root, PcChord};
+ 
+-let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+-assert_eq!(quintal_root(&cgda, 4).unwrap().pitches(), [60, 67, 74, 81]);
+-assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);
+-assert_eq!(quintal_root(&cgda, -1).unwrap().pitches(), [0, 7, 14, 21]);
++fn main() -> Result<(), Box<dyn Error>> {
++let cgda = PcChord::new([0, 2, 7, 9])?;
++assert_eq!(quintal_root(&cgda, 4)?.pitches(), [60, 67, 74, 81]);
++assert_eq!(quartal_root(&cgda, 4)?.pitches(), [69, 74, 79, 84]);
++assert_eq!(quintal_root(&cgda, -1)?.pitches(), [0, 7, 14, 21]);
+ 
+ // C–F–Bb–Eb is a different set with a C-rooted selected quartal stack.
+-let c_f_bb_eb = PcChord::new([0, 3, 5, 10]).unwrap();
+-assert_eq!(quartal_root(&c_f_bb_eb, 4).unwrap().pitches(), [60, 65, 70, 75]);
++let c_f_bb_eb = PcChord::new([0, 3, 5, 10])?;
++assert_eq!(quartal_root(&c_f_bb_eb, 4)?.pitches(), [60, 65, 70, 75]);
+ 
+ // This constructor's root is absolute MIDI and remains unchanged.
+ assert_eq!(
+-    from_stacked_fourths_voiced(57, &[5, 5, 5]).unwrap().pitches(),
++    from_stacked_fourths_voiced(57, &[5, 5, 5])?.pitches(),
+     [57, 62, 67, 72]
+ );
++Ok(())
++}
+ ```
+ 
+ - **228-chord base space B** — all four-note pitch-class sets admitting an ordered stack with upward modular steps in {d5, P5, A5} (quintal) / {d4, P4, A4} (quartal), with full adjacency graph (600 edges, degree distribution {4:90, 5:48, 6:60, 8:30})
+@@ -211,7 +228,7 @@
+ - **Tymoczko inversion operators** — chord-scale construction, t1/t-1 interscalar transposition, inversion cycles in both quintal and quartal traversal directions
+ - **Universal L1 Law** — consecutive inversions always cost [12, 12, 12, 36] semitones, verified across all 228 chords in both directions
+ - **Fiber classification** — 11 Class A orbits (1 inversion in [6,8]) and 3 Class B orbits (2 inversions in [6,8])
+-- **Quartal/quintal duality** — stack dual reverses an ordered pitch-class traversal and complements each upward modular step; same-kind interval reversal leaves all 14 T/I orbits self-dual; fiber-cycle comparisons use pitch-class projections, not finite MIDI-tuple equality
++- **Quartal/quintal duality** — stack dual reverses an ordered pitch-class traversal and complements each upward modular step. Raw same-kind interval-tuple reversal and its T/I-orbit property are separate operations. The physical opposite-direction checker compares finite tuples: `D[0] = U[0]`, then `D[k] = U[4-k] - 12` per voice for `k=1..3`; matching pitch classes alone is insufficient.
+ - **Quartal-native API** — interval complement bijection (P5 <-> P4), quartal chord constructors (`from_stacked_fourths`, `pure_quartal_stack`), quartal orbit labels, shared base space re-exports
+ - **Chord rendering** — paired helpers for the two natural string forms of a `PcChord`: `render_chord_dashed` returns root chord form ordered by the chord's `[6, 8]` stack walk (`"C–G–D–A"` for C-G-D-A), `render_pcset_dashed` returns ascending-pc form (`"C–D–G–A"` for the same chord) — pick the one that matches the identity you want
+ - **OTH mode analysis** — Open Tone Harmony (quartal/quintal music system) step sequences, cyclic rotations (52 distinct modes across 14 orbits), step-vocabulary clusters (4 provisional categories), parent-scale identification (pentatonic, diatonic, whole-tone, octatonic, etc.), and fiber-mode connection verification
+@@ -272,6 +289,7 @@
+ use music_comp_mt::note::{Pitch, PitchSymbol::*};
+ use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+ 
++fn main() -> Result<(), Box<dyn std::error::Error>> {
+ let chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+ assert_eq!(chord.root(), Pitch::from(C));
+ assert_eq!(chord.intervals().len(), 2);
+@@ -282,9 +300,11 @@
+     4,
+     Some(Mode::Ionian),
+     Direction::Ascending,
+-).unwrap();
++)?;
+ assert_eq!(scale.tonic(), Pitch::from(C));
+ assert_eq!(scale.intervals().len(), 7);
++Ok(())
++}
+ ```
+ 
+ ### Numeric figured-bass realization
+@@ -390,14 +410,17 @@
+ use music_comp_mt::note::{Pitch, PitchSymbol::*};
+ use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+ 
++fn main() -> Result<(), Box<dyn std::error::Error>> {
+ let mut scale = Scale::new(
+     ScaleType::Diatonic,
+     Pitch::from(C),
+     4,
+     Some(Mode::Ionian),
+     Direction::Ascending,
+-).unwrap();
++)?;
+ scale.intervals[0] = scale.intervals[1];
++Ok(())
++}
+ ```
+ 
+ ### Exact voice assignment
+@@ -444,24 +467,28 @@
+ ### Harmony Analysis
+ 
+ ```rust
++use std::error::Error;
++use music_comp_mt::analysis;
++use music_comp_mt::chord::{Chord, Number, Quality};
+ use music_comp_mt::harmony;
+-use music_comp_mt::analysis;
+ use music_comp_mt::note::{Pitch, PitchSymbol::*};
+-use music_comp_mt::chord::{Chord, Quality, Number};
+ use music_comp_mt::scale::Mode;
+ 
++fn main() -> Result<(), Box<dyn Error>> {
+ // Diatonic chords in C major
+ let chords = harmony::diatonic_triads(Pitch::from(C), Mode::Ionian);
+ // I=C maj, ii=D min, iii=E min, IV=F maj, V=G maj, vi=A min, vii°=B dim
+ 
+ // Roman numeral analysis
+ let g7 = Chord::new(Pitch::from(G), Quality::Dominant, Number::Seventh);
+-let rn = analysis::roman_numeral(Pitch::from(C), Mode::Ionian, &g7).unwrap();
++let rn = analysis::roman_numeral(Pitch::from(C), Mode::Ionian, &g7)
++    .ok_or("G7 should have a Roman-numeral label in C Ionian")?;
+ assert_eq!(rn.label, "V7");
+ 
+ // Secondary dominant detection
+ let d_major = Chord::new(Pitch::from(D), Quality::Major, Number::Triad);
+-let sd = analysis::secondary_dominant(Pitch::from(C), Mode::Ionian, &d_major).unwrap();
++let sd = analysis::secondary_dominant(Pitch::from(C), Mode::Ionian, &d_major)
++    .ok_or("D major should be recognized as V/V in C Ionian")?;
+ assert_eq!(sd.label, "V/V");
+ 
+ // Pivot chords between C major and G major
+@@ -470,25 +497,34 @@
+     Pitch::from(G), Mode::Ionian,
+ );
+ // G major is V in C, I in G; C major is I in C, IV in G; etc.
++Ok(())
++}
+ ```
+ 
+ ### Neo-Riemannian Transformations
+ 
+ ```rust
++use std::error::Error;
++use music_comp_mt::chord::{Chord, Number, Quality};
+ use music_comp_mt::neo_riemannian::{transform, transform_chain, NROperation};
+-use music_comp_mt::chord::{Chord, Quality, Number};
+ use music_comp_mt::note::{Pitch, PitchSymbol::*};
+ 
++fn main() -> Result<(), Box<dyn Error>> {
+ let c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);
+ 
+ // P (Parallel): C major → C minor
+-let c_minor = transform(&c_major, NROperation::P).unwrap();
++let c_minor = transform(&c_major, NROperation::P)?;
+ 
+ // R (Relative): C major → A minor
+-let a_minor = transform(&c_major, NROperation::R).unwrap();
++let a_minor = transform(&c_major, NROperation::R)?;
+ 
+ // Chain operations: C major → P → R → L
+-let path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperation::L]).unwrap();
++let path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperation::L])?;
++assert_eq!(c_minor.root(), Pitch::from(C));
++assert_eq!(a_minor.root(), Pitch::from(A));
++assert_eq!(path.len(), 4);
++Ok(())
++}
+ ```
+ 
+ ### Pitch-Class Set Theory
+@@ -538,15 +574,17 @@
+ Only the numeric normalization changes: the canonical graph, public API shape, ranking and tie policies are preserved.
+ 
+ ```rust
++use std::error::Error;
+ use music_comp_mt::quintal::{
+     BaseSpace, PcChord, VoicedChord, Orbit, betweenness_centrality,
+-    enumerate_all, classify_orbit, distance, diameter, center,
+-    saddle_chords, count_geodesics, geodesic_distribution,
++    classify_orbit, distance, diameter, center,
++    saddle_chords, geodesic_distribution,
+     render_chord_dashed, render_pcset_dashed,
+-    chord_scale, inversion_cycle, l1_distance, t1,
++    chord_scale, inversion_cycle,
+     verify_universal_l1_law, verify_all_orbits_self_dual,
+ };
+ 
++fn main() -> Result<(), Box<dyn Error>> {
+ // The 228-chord base space
+ let space = BaseSpace::new();
+ assert_eq!(space.len(), 228);
+@@ -554,11 +592,11 @@
+ assert_eq!(center(&space).len(), 54);
+ 
+ // Orbit classification
+-let cgda = PcChord::new([0, 2, 7, 9]).unwrap();  // C-G-D-A
++let cgda = PcChord::new([0, 2, 7, 9])?;  // C-G-D-A
+ assert_eq!(classify_orbit(&cgda), Some(Orbit::Q777));   // "major analogue"
+ 
+ // Geodesic distances
+-let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
++let saddle = PcChord::new([0, 2, 6, 8])?;
+ assert_eq!(distance(&space, &cgda, &saddle), Some(2));
+ 
+ // 6 saddle chords with highest betweenness centrality
+@@ -577,7 +615,8 @@
+ // Single-source geodesic-distribution profile (one BFS pass).
+ // `per_chord` excludes the source itself — one row per *other* chord.
+ // For the include-source view, use `distances_and_geodesic_counts`.
+-let dist = geodesic_distribution(&space, &cgda).unwrap();
++let dist = geodesic_distribution(&space, &cgda)
++    .ok_or("C-G-D-A should be a legal base-space chord")?;
+ assert_eq!(dist.reachable_chords, 227);                  // |B| − 1
+ assert_eq!(dist.eccentricity, 7);
+ assert_eq!(dist.per_chord.len(), 227);                   // source excluded
+@@ -589,32 +628,34 @@
+ assert_eq!(render_pcset_dashed(&cgda), "C–D–G–A");        // pcset (ascending) form
+ 
+ // Tymoczko inversion cycle: C3-G3-D4-A4
+-let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+-let cs = chord_scale(&root).unwrap();
++let root = VoicedChord::new([48, 55, 62, 69])?;
++let cs = chord_scale(&root)?;
+ assert_eq!(cs.steps(), [2, 5, 2, 3]);  // chord-scale step sizes
+ 
+-let cycle = inversion_cycle(&root).unwrap();
++let cycle = inversion_cycle(&root)?;
+ assert_eq!(cycle[1].pitches(), [50, 57, 67, 72]);  // 1st inversion
+ 
+ // Universal L1 Law: [12, 12, 12, 36] for every chord
+ assert!(verify_universal_l1_law(&space).is_ok());
+ 
+-// All 14 orbits are self-dual under quartal/quintal duality
++// Raw same-kind interval reversal stays within each of the 14 T/I orbits.
+ assert!(verify_all_orbits_self_dual(&space));
++Ok(())
++}
+ ```
+ 
+ ### Quartal Perspective (Dual View)
+ 
+ ```rust
++use std::error::Error;
+ use music_comp_mt::quartal::{
+     QuartalVoicedChord, QuartalOrbit, QuartalIntervalStructure,
+-    pure_quartal_stack, from_stacked_fourths,
+-    quartal_inversion_cycle, quartal_l1_distances,
+-    quintal_to_quartal_structure, pc_chord_quartal_intervals,
+-    BaseSpace, PcChord,
++    pure_quartal_stack, quartal_l1_distances, pc_chord_quartal_intervals,
++    BaseSpace,
+ };
+-use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+-
++use music_comp_mt::quintal::{Orbit, VoicedChord};
++
++fn main() -> Result<(), Box<dyn Error>> {
+ // Same 228 chords, dual vocabulary
+ let space = BaseSpace::new();  // re-exported from quintal
+ assert_eq!(space.len(), 228);
+@@ -625,31 +666,40 @@
+ assert_eq!(quartal_a.pcs(), [0, 2, 7, 9]);
+ 
+ // Upward modular steps of the selected quintal-stack dual: (5,5,5)
+-let qis = pc_chord_quartal_intervals(&quartal_a).unwrap();
++let qis = pc_chord_quartal_intervals(&quartal_a)
++    .ok_or("selected quartal stack should have a quartal interval structure")?;
+ assert_eq!(qis, QuartalIntervalStructure(5, 5, 5));
+ 
+ // Quartal orbits biject with quintal orbits
+ assert_eq!(QuartalOrbit::Q555.to_quintal(), Orbit::Q777);  // major analogue
+ 
+ // Quartal cycle has the reverse pitch-class projections
+-let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
++let root = VoicedChord::new([48, 55, 62, 69])?;
+ let qvc = QuartalVoicedChord::from_voiced(root);
+-let q_dists = quartal_l1_distances(&qvc).unwrap();
++let q_dists = quartal_l1_distances(&qvc)?;
+ assert_eq!(q_dists, [12, 12, 12, 36]);  // Universal L1 Law, both directions
++Ok(())
++}
+ ```
+ 
+ Pitch-class sets, ordered stacks, and voiced MIDI chords have separate APIs. `PcChord::pcs()` is always sorted set data. Stack order is represented explicitly by `PcStack`; physical MIDI direction stays on `VoicedChord` and `QuartalVoicedChord`.
+ 
+ ```rust
++use std::error::Error;
+ use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};
+ use music_comp_mt::quartal::QuartalVoicedChord;
+ 
+-let set = PcChord::new([0, 2, 7, 9]).unwrap();
+-let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9]).unwrap();
++fn main() -> Result<(), Box<dyn Error>> {
++let set = PcChord::new([0, 2, 7, 9])?;
++let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9])?;
+ assert_eq!(set.pcs(), [0, 2, 7, 9]);
+ assert_eq!(stack.pitch_classes_in_stack_order(), [0, 7, 2, 9]);
+ assert_eq!(stack.to_pc_chord(), set);
+-assert_eq!(set.quartal_stack_from_quintal().unwrap(), stack.dual());
++assert_eq!(
++    set.quartal_stack_from_quintal()
++        .ok_or("C-G-D-A has a selected quartal dual")?,
++    stack.dual()
++);
+ // An MCP `chord_notes` field that means stack order uses the ordered stack,
+ // not `set.pcs()` (which remains ascending set data).
+ let chord_notes: Vec<_> = stack
+@@ -659,10 +709,12 @@
+     .collect();
+ assert_eq!(chord_notes, ["C", "G", "D", "A"]);
+ 
+-let voiced = VoicedChord::new([48, 55, 62, 69]).unwrap();
++let voiced = VoicedChord::new([48, 55, 62, 69])?;
+ assert_eq!(voiced.adjacent_intervals_upward(), [7, 7, 7]);
+ let quartal_direction = QuartalVoicedChord::from_voiced(voiced);
+ assert_eq!(quartal_direction.adjacent_intervals_upward(), [7, 7, 7]);
++Ok(())
++}
+ ```
+ 
+ Migration: replace removed `quintal_reading` / `quartal_reading` calls with the named `PcChord` stack selector, `PcStack::dual`, or physical MIDI gap accessors according to the meaning required. Replace free `to_quartal` with `QuartalVoicedChord::from_voiced`; extract the physical value with `into_voiced`. The unrelated `QuartalOrbit::to_quintal` mapping remains available.
+@@ -707,7 +759,8 @@
+     s.scale_type() == music_comp_mt::scale::ScaleType::PentatonicMajor && s.root() == 0
+ });
+ assert!(pentatonic.is_some());
+-assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes
++let coverage = pentatonic.ok_or("C-G-D-A should be contained in C major pentatonic")?.coverage_ratio();
++assert_eq!(coverage, (4, 5));  // 4 of 5 notes
+ 
+ // Fiber-mode connection: mode rotation = projection of t₁ fiber action
+ verify_fiber_mode_connection()?;
+@@ -728,16 +781,20 @@
+ ```rust
+ use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
+ 
++fn main() -> Result<(), Box<dyn std::error::Error>> {
+ // Harmonize a C–E–G melody with default options (K=10, both dualities).
+ let results = harmonize_melody(
+     MelodyInput::PitchClasses(vec![0, 4, 7]),
+     HarmonizeOptions::default(),
+-).unwrap();
++)?;
+ 
+ // Results sorted by ascending total voice-leading cost.
+-println!("Best progression: {} semitones total movement", results[0].total_movement());
+-for chord in results[0].chords() {
++let best = results.first().ok_or("no progression returned for the C-E-G melody")?;
++println!("Best progression: {} semitones total movement", best.total_movement());
++for chord in best.chords() {
+     println!("  {:?}", chord.pitches());
++}
++Ok(())
+ }
+ ```
+ 
+--- accepted13/docs/skills/library/guides/03-core-and-parsing.md
++++ candidate/docs/skills/library/guides/03-core-and-parsing.md
+@@ -3,6 +3,8 @@
+ Construct a known kind with typed constructors. Use recognition when the program has notation or pitches whose interpretation is genuinely unknown. A recognizer's returned candidate is bounded by its table/grammar; it does not prove unique naming or reconstruct information absent from the input.
+ 
+ Chord and Scale keep dependent caches private. Read state through getters, and use setters which rebuild related state. Their `Notes` implementation produces `Result<Vec<Note>, Error>`; `format_notes` propagates generation failure, and `print_notes` separately exposes production or I/O error. Generation is symbolic and may exceed MIDI; a later MIDI conversion is a separate check.
++
++Chord spelling follows a bounded core policy: the supplied root spelling is retained. For each generated non-root tone, the intended note letter is retained when its needed accidental is natural, a single sharp, or a single flat; otherwise the pitch class uses its canonical spelling. D-sharp major therefore produces D-sharp/G/A-sharp rather than the theoretical F-double-sharp. The sound is preserved, but every theoretical letter spelling is not promised. Raw `Pitch` and `Note` still store wider accidentals.
+ 
+ ## Chord recipe, inversion and physical result
+ 
+--- accepted13/docs/skills/library/guides/12-maintenance-and-release.md
++++ candidate/docs/skills/library/guides/12-maintenance-and-release.md
+@@ -54,6 +54,53 @@
+ 
+ Public README examples are another consumer surface. Enumerate every complete current Rust-class fence, including directives and required features; compile and execute externally rather than assuming rustdoc tests cover README. Verify the manual's complete programs, feature needs, expected values and source links after API changes. A field manual can still have valid YAML while teaching the wrong operation, so also try real use/learn/teach/maintain tasks with only the skill and ordinary repository context.
+ 
++### Check an external consumer separately from the source workspace
++
++Source-native checks belong at the actual source checkout's workspace root and use its reviewed lock with `--locked`. For a path-dependency consumer, use a scratch package with its own lock and target. Set `source_root` to the absolute path of the actual source checkout being tested; do not infer it from the current planning, main, or tool directory. An explicit empty `[workspace]` makes the consumer its own workspace even when it is nested under another workspace. Run Cargo with the consumer as its actual current directory and pass its absolute manifest path as well: `CARGO_TARGET_DIR` selects build output, not the manifest or workspace.
++
++This small program checks the public note-producing API:
++
++```sh
++set -e
++source_root=/absolute/path/to/mt-rs-release-checkout
++consumer=/absolute/path/to/scratch-parent/scratch/consumer
++manifest="$consumer/Cargo.toml"
++target="$consumer/target"
++mkdir -p "$consumer/src"
++cat > "$manifest" <<EOF
++[package]
++name = "mt-rs-maintenance-check"
++version = "0.0.0"
++edition = "2021"
++publish = false
++
++[workspace]
++
++[dependencies]
++music-comp-mt = { path = "$source_root/crates/mt", default-features = false }
++EOF
++cat > "$consumer/src/main.rs" <<'EOF'
++use std::error::Error;
++use music_comp_mt::chord::{Chord, Number, Quality};
++use music_comp_mt::note::{Notes, Pitch, PitchSymbol::*};
++
++fn main() -> Result<(), Box<dyn Error>> {
++    let chord = Chord::new(Pitch::from(G), Quality::Minor, Number::Triad);
++    let notes = chord.notes()?;
++    assert_eq!(notes.iter().map(|note| note.pitch.to_string()).collect::<Vec<_>>(),
++        ["G", "Bb", "D"]);
++    Ok(())
++}
++EOF
++cd "$consumer"
++cargo +1.100.1 generate-lockfile --offline --manifest-path "$manifest"
++CARGO_TARGET_DIR="$target" cargo +1.100.1 run --offline --locked --manifest-path "$manifest"
++```
++
++Cargo writes the consumer's `Cargo.lock`; keep the source checkout's lock and the ancestor workspace's manifest/lock untouched. If a dependency is not cached, offline resolution stops; it neither promises the same graph as an online resolution nor authorizes an unreviewed source-lock change, tool install, or update.
++
++The library's optional `midi` and `serde` features are explicit consumer choices: add `features = ["midi"]` or `features = ["serde"]` on `music-comp-mt` when that API is needed. `--no-default-features` applies to the selected consumer package; it does not turn off a feature that the consumer explicitly enabled on a dependency. For serde JSON use, the consumer also declares its own `serde_json` dependency. Keep each check attempt separate. Before a diagnostic or retry, copy the exact manifest, consumer source and lock into a new attempt directory; write stdout and stderr to distinct files and record the command and exit status. When a failure is expected, capture it with an `if command; then status=0; else status=$?; fi` branch before writing the status file, so `set -e` cannot skip that record. Restore or correct the input only for a separate retry.
++
+ ## Debugging and extending a concept
+ 
+ If a conversion fails, first record the original spelling/order/register/request and exact typed error/source chain. Inspect the construction and the consumer separately. A finite-MIDI overflow should not be repaired by clamping, masking, silently changing an octave or selecting a different stack unless that API explicitly promises the policy. A mathematical graph error and a finite physical placement failure are different events.

@@ -1,0 +1,100 @@
+{"path": "crates/mt/examples/geodesic.rs", "line": 861, "text": "                .map(VoicedChord::pitches)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/geodesic.rs", "line": 890, "text": "        let chord = VoicedChord::new([105, 112, 119, 126]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 16, "text": "    classify_trajectory, harmonize_melody, match_functional_pathways, DualityScope, Harmonization,", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 19, "text": "use music_comp_mt::quartal::{quartal_inversion_cycle, quartal_root};", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 22, "text": "    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, VoicedChord,", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 117, "text": "fn orbit_and_inversion(chord: &VoicedChord) -> Result<(String, String), ExampleError> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 129, "text": "    let q_root = quintal_root(&pc_chord, 3)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 139, "text": "    let quartal_root = quartal_root(&pc_chord, 3)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 141, "text": "    let quartal_cycle = quartal_inversion_cycle(&quartal_root)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 159, "text": "fn chord_region(chord: &VoicedChord) -> Result<Option<FunctionalRegion>, ExampleError> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 172, "text": "fn print_harmonization(results: &[Harmonization], label: &str) -> Result<String, ExampleError> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 213, "text": "    results: &[Harmonization],", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 278, "text": "fn encode_midi(melody: &[u8], results: &[&Harmonization]) -> Result<Vec<u8>, ExampleError> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 459, "text": "        let mut all_results: Vec<&Harmonization> = Vec::new();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 520, "text": "        let quintal = VoicedChord::new([60, 67, 74, 81]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/harmonize_melody.rs", "line": 525, "text": "        let quartal = VoicedChord::new([69, 74, 79, 84]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 19, "text": "use music_comp_mt::note::{parse_midi_pitch, NoteError};", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 21, "text": "    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, t1, BaseSpace, Orbit, PcChord,", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 22, "text": "    QuintalError, VoicedChord,", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 72, "text": "                    root_pitch = Some(parse_midi_pitch(&value).map_err(|source: NoteError| {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 163, "text": "/// Returns the original checked `VoicedChord` construction error if an", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 166, "text": "fn translate_bottom(chord: &VoicedChord, target: u8) -> Result<Option<VoicedChord>, ExampleError> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 174, "text": "    VoicedChord::new(translated)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 221, "text": "fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 261, "text": ") -> Result<VoicedChord, ExampleError> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 266, "text": "        let root = quintal_root(pc_chord, 3)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 274, "text": "        let root = quintal_root(pc_chord, 3)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 289, "text": "    let mut has_pc: Vec<&PcChord> = orbit_chords", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 309, "text": "        let root = quintal_root(pc_chord, 3)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 347, "text": "    prev: &VoicedChord,", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 350, "text": ") -> Result<VoicedChord, ExampleError> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 354, "text": "    let mut best: Option<(u64, VoicedChord, [u8; 4])> = None;", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 357, "text": "        let reference = quintal_root(pc_chord, 3)", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 400, "text": "    chords: &[VoicedChord],", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 606, "text": "        let previous = VoicedChord::new([0, 7, 14, 21]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 613, "text": "        let high_previous = VoicedChord::new([106, 113, 120, 127]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 633, "text": "        let previous = VoicedChord::new([52, 60, 66, 73]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 635, "text": "        let lexically_earlier_tie = VoicedChord::new([52, 60, 67, 75]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 645, "text": "        let previous = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 802, "text": "        let root = quintal_root(&PcChord::new([0, 2, 7, 9]).unwrap(), 3).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 804, "text": "        let nonlegal = PcChord::new([0, 1, 2, 3]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 805, "text": "        let error = quintal_root(&nonlegal, 3).unwrap_err();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/orbit_progression.rs", "line": 824, "text": "            encode_midi(&[VoicedChord::new([105, 112, 119, 126]).unwrap()], 120, 4).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 20, "text": "    PcChord, VoicedChord,", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 49, "text": "fn pc_to_voicing(chord: &PcChord, base_octave: i8) -> Option<VoicedChord> {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 50, "text": "    let is = chord.interval_structure()?;", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 62, "text": "        if let Ok(vc) = VoicedChord::new(pitches.map(|pitch| pitch as u8)) {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 92, "text": "    let mut orbit_chords: BTreeMap<Orbit, Vec<PcChord>> = BTreeMap::new();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 196, "text": "    let bc: HashMap<PcChord, f64> = betweenness_centrality(&space);", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 243, "text": "            .filter(|v| v.interval_structure().is_legal())", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 395, "text": "    let ridge_set: BTreeSet<PcChord> = RIDGE_ORBITS", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 580, "text": "    let mut sample_witnesses: Vec<(PcChord, PcChord, [u8; 4], [u8; 4])> = Vec::new();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 610, "text": "                if let Some(is) = dst.interval_structure() {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 631, "text": "                            if let Ok(vc) = VoicedChord::new(pitches.map(|pitch| pitch as u8)) {", "classification": "example_implementation_witness"}
+{"path": "crates/mt/examples/oth_ridge_verify.rs", "line": 724, "text": "        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();", "classification": "example_implementation_witness"}
+{"path": "crates/mt/src/chord/mod.rs", "line": 116, "text": "        let root_sound = i32::from(Note::new(self.root, self.octave).absolute_semitones());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/chord/mod.rs", "line": 125, "text": "        let anchor = i32::from(Note::new(spelled[0].0, self.octave).absolute_semitones());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/chord/mod.rs", "line": 495, "text": "                .map(|note| note.absolute_semitones())", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/chord/mod.rs", "line": 518, "text": "                .map(|note| note.absolute_semitones())", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/counterpoint/mod.rs", "line": 62, "text": "    i32::from(note.absolute_semitones())", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/figured_bass/mod.rs", "line": 210, "text": "            let bass_semitones = bass.absolute_semitones();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/figured_bass/mod.rs", "line": 211, "text": "            let upper_semitones = upper.absolute_semitones();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/figured_bass/mod.rs", "line": 307, "text": "    let anchor_sound = i32::from(Note::new(key_tonic, 0).absolute_semitones());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/figured_bass/mod.rs", "line": 318, "text": "            anchor_sound + prefix - i32::from(natural_reference.absolute_semitones());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 1, "text": "use crate::quartal::{quartal_inversion_cycle, quartal_root};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 2, "text": "use crate::quintal::{inversion_cycle, quintal_root, BaseSpace, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 6, "text": "/// Enumerate all candidate VoicedChords for a given target top MIDI pitch.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 8, "text": "/// For each PcChord in the base space that contains `target_top_midi % 12`,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 19, "text": ") -> Result<Vec<VoicedChord>, HarmonizeError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 44, "text": "            let q_root = quintal_root(pc_chord, BASE_OCTAVE)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 59, "text": "            let qv_root = quartal_root(pc_chord, BASE_OCTAVE)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 79, "text": "/// Shift a VoicedChord vertically so `pitches[3] == target_midi`.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 84, "text": "    chord: &VoicedChord,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 87, "text": ") -> Result<Option<VoicedChord>, HarmonizeError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 111, "text": "    VoicedChord::from_signed(shifted)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 122, "text": "        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 134, "text": "        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 146, "text": "        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 159, "text": "        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 172, "text": "        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 181, "text": "        let c = VoicedChord::new([48, 55, 62, 68]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 193, "text": "        let c = VoicedChord::new([36, 43, 50, 57]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 208, "text": "        let chord = VoicedChord::new([48, 55, 62, 68]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/candidates.rs", "line": 221, "text": "        let chord = VoicedChord::new([46, 53, 60, 67]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 3, "text": "//! Given a validated [`Harmonization`] built by [`Harmonization::new`],", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 12, "text": "use super::Harmonization;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 41, "text": "pub fn match_functional_pathways(harmonization: &Harmonization) -> Vec<MatchedPathway> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 107, "text": "pub fn classify_trajectory(harmonization: &Harmonization) -> Trajectory {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 113, "text": "                \"invariant: checked Harmonization construction or wire deserialization guarantees PcChord projection\",", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 116, "text": "                \"invariant: checked Harmonization construction or wire deserialization guarantees OTH orbit classification\",", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 147, "text": "    use crate::quintal::VoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 149, "text": "    fn make_harmonization(pitches_list: &[[u8; 4]]) -> Harmonization {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 150, "text": "        Harmonization::new(", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 154, "text": "                    VoicedChord::new(*p).expect(\"test fixture pitches are ascending MIDI values\")", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 165, "text": "        // Need chords from each orbit. Use quintal_root at scientific octave 3.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 166, "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 172, "text": "                    let vc = quintal_root(pc, 3).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 190, "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 196, "text": "                    return quintal_root(pc, 3).unwrap().pitches();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 213, "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};", "classification": "public_or_internal_implementation_owner"}

@@ -1,0 +1,100 @@
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 219, "text": "                degree_6_chords.push(quintal_root(pc, 3).unwrap().pitches());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 232, "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 238, "text": "                    return quintal_root(pc, 3).unwrap().pitches();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 255, "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 261, "text": "                    return quintal_root(pc, 3).unwrap().pitches();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 284, "text": "        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/functional.rs", "line": 290, "text": "                    return quintal_root(pc, 3).unwrap().pitches();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 92, "text": "//! - [`crate::quintal::quintal_root`] / [`crate::quartal::quartal_root`] —", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 102, "text": "use crate::quintal::{QuintalError, VoicedChord};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 188, "text": "/// Each result contains one strictly ascending [`VoicedChord`] per position.", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 205, "text": "pub struct Harmonization {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 206, "text": "    chords: Vec<VoicedChord>,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 213, "text": "impl Harmonization {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 222, "text": "    /// Returns [`HarmonizationError::EmptyProgression`] for no chords,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 223, "text": "    /// [`HarmonizationError::Projection`] when a physical chord cannot be", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 225, "text": "    /// [`HarmonizationError::NotOthChord`] when a projected set is outside", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 226, "text": "    /// the canonical OTH family, or [`HarmonizationError::MovementOverflow`]", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 228, "text": "    pub fn new(chords: Vec<VoicedChord>) -> Result<Self, HarmonizationError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 230, "text": "            return Err(HarmonizationError::EmptyProgression);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 236, "text": "                .map_err(|source| HarmonizationError::Projection { position, source })?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 238, "text": "                return Err(HarmonizationError::NotOthChord { position });", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 258, "text": "    pub fn chords(&self) -> &[VoicedChord] {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 276, "text": "struct HarmonizationWire {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 277, "text": "    chords: Vec<VoicedChord>,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 283, "text": "impl<'de> serde::Deserialize<'de> for Harmonization {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 290, "text": "        let wire = <HarmonizationWire as serde::Deserialize>::deserialize(deserializer)?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 306, "text": "/// Errors returned when constructing or validating a [`Harmonization`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 310, "text": "pub enum HarmonizationError {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 344, "text": ") -> Result<u64, HarmonizationError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 347, "text": "        .ok_or(HarmonizationError::MovementOverflow { position })", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 404, "text": "    InvalidHarmonization {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 406, "text": "        source: HarmonizationError,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 418, "text": "/// Each returned [`Harmonization`] has, for every melody position,", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 419, "text": "/// a [`VoicedChord`] whose top voice", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 422, "text": "/// ascending [`Harmonization::total_movement`].", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 463, "text": "/// - [`HarmonizeError::InvalidHarmonization`] — checked result construction or", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 501, "text": "/// use music_comp_mt::harmonize::Harmonization;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 502, "text": "/// use music_comp_mt::quintal::VoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 503, "text": "/// let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 504, "text": "/// let _ = Harmonization {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 512, "text": "/// use music_comp_mt::harmonize::Harmonization;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 513, "text": "/// use music_comp_mt::quintal::VoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 514, "text": "/// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 519, "text": "/// use music_comp_mt::harmonize::Harmonization;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 520, "text": "/// use music_comp_mt::quintal::VoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 521, "text": "/// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 522, "text": "/// let replacement = VoicedChord::new([50, 57, 64, 71]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 540, "text": "///     HarmonizeError::InvalidHarmonization { .. } => {}", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 545, "text": "/// `HarmonizationError` is also non-exhaustive:", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 548, "text": "/// use music_comp_mt::harmonize::{Harmonization, HarmonizationError};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 549, "text": "/// let error = Harmonization::new(vec![]).unwrap_err();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 551, "text": "///     HarmonizationError::EmptyProgression => {}", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 552, "text": "///     HarmonizationError::Projection { .. } => {}", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 553, "text": "///     HarmonizationError::NotOthChord { .. } => {}", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 554, "text": "///     HarmonizationError::MovementOverflow { .. } => {}", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 560, "text": ") -> Result<Vec<Harmonization>, HarmonizeError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 569, "text": "    let mut layers: Vec<Vec<VoicedChord>> = Vec::with_capacity(targets.len());", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 587, "text": "    use crate::quintal::VoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 591, "text": "        let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 592, "text": "        let b = VoicedChord::new([50, 57, 64, 71]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 593, "text": "        let result = Harmonization::new(vec![a, b]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 598, "text": "        let broader_spacing = VoicedChord::new([48, 55, 74, 81]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 599, "text": "        let single = Harmonization::new(vec![broader_spacing]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 609, "text": "            Harmonization::new(vec![]),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 610, "text": "            Err(HarmonizationError::EmptyProgression)", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 612, "text": "        let duplicate_pc = VoicedChord::new([0, 12, 24, 36]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 614, "text": "            Harmonization::new(vec![duplicate_pc]),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 615, "text": "            Err(HarmonizationError::Projection {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 620, "text": "        let non_oth = VoicedChord::new([60, 61, 62, 63]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 622, "text": "            Harmonization::new(vec![non_oth]),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 623, "text": "            Err(HarmonizationError::NotOthChord { position: 0 })", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 625, "text": "        let valid = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 627, "text": "            Harmonization::new(vec![valid, duplicate_pc, non_oth]),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 628, "text": "            Err(HarmonizationError::Projection {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 634, "text": "            Harmonization::new(vec![valid, non_oth, duplicate_pc]),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 635, "text": "            Err(HarmonizationError::NotOthChord { position: 1 })", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/mod.rs", "line": 645, "text": "            Err(HarmonizationError::MovementOverflow { position: 2 })", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 1, "text": "use crate::quintal::VoicedChord;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 4, "text": "use super::{Harmonization, HarmonizeError};", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 14, "text": "    layers: &[Vec<VoicedChord>],", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 16, "text": ") -> Result<Vec<Harmonization>, HarmonizeError> {", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 91, "text": "                let chords: Vec<VoicedChord> = chord_indices", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 97, "text": "                let result = Harmonization::new(chords)?;", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 111, "text": "        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 123, "text": "        let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 124, "text": "        let b = VoicedChord::new([49, 56, 63, 70]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 125, "text": "        let c = VoicedChord::new([60, 67, 74, 81]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 151, "text": "        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 169, "text": "        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 176, "text": "        let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 177, "text": "        let b = VoicedChord::new([49, 56, 63, 70]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 178, "text": "        let c = VoicedChord::new([50, 57, 64, 71]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 195, "text": "        let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 196, "text": "        let b = VoicedChord::new([49, 56, 63, 70]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 197, "text": "        let c = VoicedChord::new([50, 57, 64, 71]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/harmonize/viterbi.rs", "line": 198, "text": "        let d = VoicedChord::new([51, 58, 65, 72]).unwrap();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/interval/mod.rs", "line": 353, "text": "        let target = i32::from(first_note.absolute_semitones()) + i32::from(self.semitone_count);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/interval/mod.rs", "line": 367, "text": "        let target = i32::from(first_note.absolute_semitones()) - i32::from(self.semitone_count);", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/interval/mod.rs", "line": 473, "text": "                .absolute_semitones(),", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/interval/mod.rs", "line": 481, "text": "                .absolute_semitones(),", "classification": "public_or_internal_implementation_owner"}

@@ -1,0 +1,100 @@
+{"path": "crates/mt/src/voice_leading/mod.rs", "line": 101, "text": "        .map(|(index, note)| (note.absolute_semitones(), index))", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/voice_leading/mod.rs", "line": 114, "text": "        let source_sound = from[source_index].absolute_semitones();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/src/voice_leading/mod.rs", "line": 115, "text": "        let target_sound = to[target_index].absolute_semitones();", "classification": "public_or_internal_implementation_owner"}
+{"path": "crates/mt/tests/chord/test_chord.rs", "line": 414, "text": "                .map(|note| note.absolute_semitones())", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/chord/test_chord.rs", "line": 423, "text": "        assert_eq!(c_sharp_notes[3].absolute_semitones(), 72);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/chord/test_chord.rs", "line": 465, "text": "                    .map(|note| note.absolute_semitones())", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/chord/test_chord.rs", "line": 489, "text": "                .map(|note| note.absolute_semitones())", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/chord/test_chord.rs", "line": 506, "text": "                    absolute_semitones: 3_087,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/chord/test_regex.rs", "line": 280, "text": "                .map(|note| note.absolute_semitones())", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/counterpoint/test_counterpoint.rs", "line": 167, "text": "        assert_eq!(cantus_firmus[0].absolute_semitones(), 59);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/counterpoint/test_counterpoint.rs", "line": 168, "text": "        assert_eq!(counterpoint[0].absolute_semitones(), 59);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/counterpoint/test_counterpoint.rs", "line": 169, "text": "        assert_eq!(cantus_firmus[1].absolute_semitones(), 60);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/counterpoint/test_counterpoint.rs", "line": 170, "text": "        assert_eq!(counterpoint[1].absolute_semitones(), 67);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/counterpoint/test_counterpoint.rs", "line": 183, "text": "        assert_eq!(n(NoteLetter::B, 1, 3).absolute_semitones(), 60);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/counterpoint/test_counterpoint.rs", "line": 184, "text": "        assert_eq!(n(NoteLetter::C, 0, 4).absolute_semitones(), 60);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/counterpoint/test_counterpoint.rs", "line": 195, "text": "        assert_eq!(n(NoteLetter::B, 1, 4).absolute_semitones(), 72);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/counterpoint/test_counterpoint.rs", "line": 196, "text": "        assert_eq!(n(NoteLetter::C, 0, 5).absolute_semitones(), 72);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/figured_bass/test_figured_bass.rs", "line": 23, "text": "        notes.iter().map(Note::absolute_semitones).collect()", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/figured_bass/test_figured_bass.rs", "line": 40, "text": "        assert_eq!(result[0].bass.absolute_semitones(), expected_bass_sound);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/figured_bass/test_figured_bass.rs", "line": 163, "text": "        let bass_sound = result[0].bass.absolute_semitones();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/figured_bass/test_figured_bass.rs", "line": 167, "text": "            .all(|voice| voice.absolute_semitones() > bass_sound));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/figured_bass/test_figured_bass.rs", "line": 1145, "text": "        assert!(decoded.upper_voices[0].absolute_semitones() < decoded.bass.absolute_semitones());", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 5, "text": "    harmonize_melody, DualityScope, Harmonization, HarmonizationError, HarmonizeError,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 8, "text": "use theory::quintal::VoicedChord;", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 389, "text": "    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 390, "text": "    let b = VoicedChord::new([50, 57, 64, 71]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 391, "text": "    let result = Harmonization::new(vec![a, b]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 395, "text": "    let broad_spacing = VoicedChord::new([48, 55, 74, 81]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 396, "text": "    let broad = Harmonization::new(vec![broad_spacing]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 401, "text": "        Harmonization::new(vec![]),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 402, "text": "        Err(HarmonizationError::EmptyProgression)", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 405, "text": "        Harmonization::new(vec![VoicedChord::new([0, 12, 24, 36]).unwrap()]),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 406, "text": "        Err(HarmonizationError::Projection {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 411, "text": "    let duplicate_pc = VoicedChord::new([0, 12, 24, 36]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 412, "text": "    let non_oth_chord = VoicedChord::new([60, 61, 62, 63]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 414, "text": "        Harmonization::new(vec![non_oth_chord]),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 415, "text": "        Err(HarmonizationError::NotOthChord { position: 0 })", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 417, "text": "    let valid = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 419, "text": "        Harmonization::new(vec![valid, duplicate_pc, non_oth_chord]),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 420, "text": "        Err(HarmonizationError::Projection {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 426, "text": "        Harmonization::new(vec![valid, non_oth_chord, duplicate_pc]),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 427, "text": "        Err(HarmonizationError::NotOthChord { position: 1 })", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 434, "text": "    let error = Harmonization::new(vec![VoicedChord::new([48, 60, 67, 74]).unwrap()]).unwrap_err();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 437, "text": "    let harmonize = HarmonizeError::from(HarmonizationError::EmptyProgression);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 438, "text": "    assert!(harmonize.source().unwrap().is::<HarmonizationError>());", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 445, "text": "    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 446, "text": "    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 447, "text": "    let b = VoicedChord::new([50, 57, 64, 71]).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 454, "text": "    let value: Harmonization = serde_json::from_str(valid).unwrap();", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 482, "text": "            serde_json::from_str::<Harmonization>(invalid).is_err(),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 628, "text": "    let projection = HarmonizeError::InvalidHarmonization {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 629, "text": "        source: HarmonizationError::Projection {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 642, "text": "        HarmonizeError::InvalidHarmonization {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 643, "text": "            source: HarmonizationError::Projection {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 651, "text": "        .downcast_ref::<HarmonizationError>()", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 655, "text": "        HarmonizationError::Projection {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 666, "text": "    round_trip!(HarmonizationError, HarmonizationError::EmptyProgression);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 668, "text": "        HarmonizationError,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 669, "text": "        HarmonizationError::Projection {", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 675, "text": "        HarmonizationError,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 676, "text": "        HarmonizationError::NotOthChord { position: 1 }", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 679, "text": "        HarmonizationError,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/harmonize/test_harmonize.rs", "line": 680, "text": "        HarmonizationError::MovementOverflow { position: 2 }", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 18, "text": "                absolute_semitones: 11,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 27, "text": "                absolute_semitones: 0,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 38, "text": "                absolute_semitones: 3084,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 48, "text": "        assert_eq!(cb0_up.absolute_semitones(), 12);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 57, "text": "        assert_eq!(cb4_up.absolute_semitones(), 60);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 65, "text": "        assert_eq!(b4.absolute_semitones(), 71);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 73, "text": "        assert_eq!(b3.absolute_semitones(), 59);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 79, "text": "        assert_eq!(a78.absolute_semitones(), 957);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 134, "text": "            absolute_semitones: 3084,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/interval/test_interval.rs", "line": 152, "text": "                absolute_semitones: 11,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 2, "text": "use theory::note::{parse_midi_pitch, Note, NoteError, NoteLetter, Pitch};", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 19, "text": "            assert_eq!(parse_midi_pitch(text), Ok(expected), \"{text}\");", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 22, "text": "        for (text, absolute_semitones) in [", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 30, "text": "                parse_midi_pitch(text),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 31, "text": "                Err(NoteError::MidiPitchOutOfRange { absolute_semitones }),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 38, "text": "                parse_midi_pitch(malformed),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 49, "text": "        assert_eq!(middle_c.midi_pitch(), Ok(60));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 51, "text": "        assert_eq!(c_flat_zero.absolute_semitones(), 11);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 52, "text": "        assert_eq!(c_flat_zero.midi_pitch(), Ok(11));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 54, "text": "        assert_eq!(midi_zero.absolute_semitones(), 0);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 55, "text": "        assert_eq!(midi_zero.midi_pitch(), Ok(0));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 57, "text": "        assert_eq!(midi_127.absolute_semitones(), 127);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 58, "text": "        assert_eq!(midi_127.midi_pitch(), Ok(127));", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 61, "text": "            below_range.midi_pitch(),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 63, "text": "                absolute_semitones: -116", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 68, "text": "            above_range.midi_pitch(),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_note.rs", "line": 70, "text": "                absolute_semitones: 132", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_notes_trait.rs", "line": 38, "text": "            absolute_semitones: 3_087,", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_pitch.rs", "line": 304, "text": "        assert_eq!(cb4.absolute_semitones(), 59);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_pitch.rs", "line": 305, "text": "        assert_eq!(b3.absolute_semitones(), 59);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_pitch.rs", "line": 306, "text": "        assert_eq!(b_sharp3.absolute_semitones(), 60);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_pitch.rs", "line": 307, "text": "        assert_eq!(c4.absolute_semitones(), 60);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_pitch.rs", "line": 308, "text": "        assert_eq!(b_sharp4.absolute_semitones(), 72);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_pitch.rs", "line": 309, "text": "        assert_eq!(c5.absolute_semitones(), 72);", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_pitch.rs", "line": 313, "text": "            i32::from(b4.absolute_semitones()) - i32::from(cb4.absolute_semitones()),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/note/test_pitch.rs", "line": 317, "text": "            i32::from(b_sharp4.absolute_semitones()) - i32::from(c4.absolute_semitones()),", "classification": "test_or_oracle_witness"}
+{"path": "crates/mt/tests/quartal/test_centrality.rs", "line": 9, "text": "use theory::quintal::{saddle_chords as quintal_saddle_chords, PcChord};", "classification": "test_or_oracle_witness"}

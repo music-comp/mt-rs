@@ -1,0 +1,9 @@
+[package]
+name = "mt-feature-consumer"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[workspace]
+[dependencies]
+music-comp-mt = { path = "/private/tmp/mt-rs-slice14-forward-02/repo/crates/mt", default-features = false, features = ["midi", "serde"] }
+serde_json = "1"

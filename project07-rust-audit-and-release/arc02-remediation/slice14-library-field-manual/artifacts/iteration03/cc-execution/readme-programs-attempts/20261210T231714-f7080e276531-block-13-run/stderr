@@ -1,0 +1,18 @@
+   Compiling readme-block-13 v0.0.0 (/private/tmp/mt-rs-slice14-cc03-target/readme-programs/block-13)
+warning: unused variable: `transposed`
+  --> src/main.rs:19:5
+   |
+19 | let transposed = major_triad.transpose(5);  // T_5
+   |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transposed`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `inverted`
+  --> src/main.rs:20:5
+   |
+20 | let inverted = major_triad.invert(0);       // I_0
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_inverted`
+
+warning: `readme-block-13` (bin "readme-block-13") generated 2 warnings (run `cargo fix --bin "readme-block-13" -p readme-block-13` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running `/private/tmp/mt-rs-slice14-cc03-target/readme-shared-build/debug/readme-block-13`
