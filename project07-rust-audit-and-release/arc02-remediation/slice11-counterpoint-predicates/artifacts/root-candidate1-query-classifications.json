@@ -1,0 +1,686 @@
+[
+  {
+    "path": "README.md",
+    "line": 13,
+    "text": "This library covers music-theoretic fundamentals through graduate-level theory: notes, intervals, chords, scales, harmony analysis, voice leading, neo-Riemannian transformations, pitch-class set theory, counterpoint, figured bass, and a complete quintal/quartal voice-leading geometry based on the fiber bundle framework.",
+    "classification": "README teaching/discovery"
+  },
+  {
+    "path": "README.md",
+    "line": 128,
+    "text": "| `counterpoint` | Five first-species predicates: vertical consonance, opening, closing, same-direction same-perfect-family motion (including octave displacement), and voice crossing |",
+    "classification": "README teaching/discovery"
+  },
+  {
+    "path": "README.md",
+    "line": 132,
+    "text": "`Result<CounterpointResult, CounterpointError>`. Unequal lengths are the only",
+    "classification": "README teaching/discovery"
+  },
+  {
+    "path": "README.md",
+    "line": 140,
+    "text": "a fifth only when the counterpoint sounds above the cantus firmus.",
+    "classification": "README teaching/discovery"
+  },
+  {
+    "path": "README.md",
+    "line": 144,
+    "text": "    use music_comp_mt::counterpoint::check_first_species;",
+    "classification": "README executable positive"
+  },
+  {
+    "path": "README.md",
+    "line": 155,
+    "text": "    let counterpoint = [",
+    "classification": "README executable positive"
+  },
+  {
+    "path": "README.md",
+    "line": 162,
+    "text": "    let result = check_first_species(&cantus, &counterpoint)?;",
+    "classification": "README executable positive"
+  },
+  {
+    "path": "README.md",
+    "line": 815,
+    "text": "      neo_riemannian/, set_class/, counterpoint/, figured_bass/",
+    "classification": "README teaching/discovery"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 3,
+    "text": "/// A counterpoint rule violation.",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 5,
+    "text": "/// Values returned by [`check_first_species`] use zero-based positions in the",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 11,
+    "text": "pub struct Violation {",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 20,
+    "text": "/// Result of a counterpoint check.",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 26,
+    "text": "pub struct CounterpointResult {",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 28,
+    "text": "    pub violations: Vec<Violation>,",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 31,
+    "text": "/// The input shape prevents a first-species counterpoint check.",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 34,
+    "text": "pub enum CounterpointError {",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 35,
+    "text": "    /// The cantus firmus and counterpoint have different note counts.",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 36,
+    "text": "    #[error(\"counterpoint length mismatch: cantus firmus has {cantus_firmus} notes, counterpoint has {counterpoint} notes\")]",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 39,
+    "text": "        counterpoint: usize,",
+    "classification": "owner passiveDTO/namederror"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 81,
+    "text": "fn vertical_interval(cantus_firmus: &Note, counterpoint: &Note) -> VerticalInterval {",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 83,
+    "text": "    let cp_staff = staff_coordinate(counterpoint);",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 85,
+    "text": "    let cp_sound = sound(counterpoint);",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 105,
+    "text": "fn is_opening(cantus_firmus: &Note, counterpoint: &Note) -> bool {",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 106,
+    "text": "    let interval = vertical_interval(cantus_firmus, counterpoint);",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 109,
+    "text": "        (4, 7) => sound(counterpoint) > sound(cantus_firmus),",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 114,
+    "text": "fn is_closing(cantus_firmus: &Note, counterpoint: &Note) -> bool {",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 115,
+    "text": "    let interval = vertical_interval(cantus_firmus, counterpoint);",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 131,
+    "text": "    violations: &mut Vec<Violation>,",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 136,
+    "text": "    violations.push(Violation {",
+    "classification": "owner private sound/quality/endpoint helper"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 145,
+    "text": "/// voice crossing. Violations are reported in that category order, except",
+    "classification": "owner attachedAPI/doctest"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 155,
+    "text": "/// use music_comp_mt::counterpoint::check_first_species;",
+    "classification": "owner attachedAPI/doctest"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 167,
+    "text": "/// let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "owner attachedAPI/doctest"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 174,
+    "text": "/// Returns [`CounterpointError::LengthMismatch`] exactly when the input",
+    "classification": "owner attachedAPI/doctest"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 177,
+    "text": "pub fn check_first_species(",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 179,
+    "text": "    counterpoint: &[Note],",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 180,
+    "text": ") -> Result<CounterpointResult, CounterpointError> {",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 181,
+    "text": "    if cantus_firmus.len() != counterpoint.len() {",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 182,
+    "text": "        return Err(CounterpointError::LengthMismatch {",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 184,
+    "text": "            counterpoint: counterpoint.len(),",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 190,
+    "text": "    for (position, (cf, cp)) in cantus_firmus.iter().zip(counterpoint).enumerate() {",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 219,
+    "text": "    if let (Some(cf), Some(cp)) = (cantus_firmus.first(), counterpoint.first()) {",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 229,
+    "text": "    if let (Some(cf), Some(cp)) = (cantus_firmus.last(), counterpoint.last()) {",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 247,
+    "text": "            sound(&counterpoint[position - 1]),",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 248,
+    "text": "            sound(&counterpoint[position]),",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 253,
+    "text": "        let previous = vertical_interval(&cantus_firmus[position - 1], &counterpoint[position - 1]);",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 254,
+    "text": "        let current = vertical_interval(&cantus_firmus[position], &counterpoint[position]);",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 270,
+    "text": "    Ok(CounterpointResult {",
+    "classification": "owner publicchecker"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 286,
+    "text": "    fn counterpoint_contract_quality_uses_written_interval_and_signed_sound() {",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 379,
+    "text": "    fn counterpoint_contract_full_span_and_enharmonic_sound_are_safe() {",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 393,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 398,
+    "text": "    fn counterpoint_contract_endpoint_roles_and_singletons() {",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 412,
+    "text": "            check_first_species(std::slice::from_ref(&c4), &[n(NoteLetter::G, 0, 4)])",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 421,
+    "text": "            check_first_species(&[n(NoteLetter::C, 0, 5)], &[n(NoteLetter::F, 0, 4)])",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 432,
+    "text": "    fn counterpoint_contract_parallel_motion_uses_sound_direction_and_family() {",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 433,
+    "text": "        let fifths = check_first_species(",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 442,
+    "text": "        let octave_displacement = check_first_species(",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 451,
+    "text": "        let oblique = check_first_species(",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 463,
+    "text": "    fn counterpoint_contract_length_error_is_typed_and_descriptive() {",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 464,
+    "text": "        let error = check_first_species(&[n(NoteLetter::C, 0, 4)], &[]).unwrap_err();",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 467,
+    "text": "            CounterpointError::LengthMismatch {",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 469,
+    "text": "                counterpoint: 0",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 474,
+    "text": "            \"counterpoint length mismatch: cantus firmus has 1 notes, counterpoint has 0 notes\"",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 478,
+    "text": "        assert_send_sync_static::<CounterpointError>();",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 485,
+    "text": "    fn counterpoint_contract_report_order_and_empty_compatibility() {",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 486,
+    "text": "        let empty = check_first_species(&[], &[]).unwrap();",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 488,
+    "text": "        let ordered = check_first_species(",
+    "classification": "owner private unit regression"
+  },
+  {
+    "path": "crates/mt/src/lib.rs",
+    "line": 39,
+    "text": "pub mod counterpoint;",
+    "classification": "protected public module/test wiring"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/mod.rs",
+    "line": 1,
+    "text": "mod test_counterpoint;",
+    "classification": "protected public module/test wiring"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 3,
+    "text": "use theory::counterpoint::Violation;",
+    "classification": "public test imports/wiring"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 4,
+    "text": "use theory::counterpoint::{check_first_species, CounterpointError, CounterpointResult};",
+    "classification": "public test imports/wiring"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 8,
+    "text": "mod counterpoint_tests {",
+    "classification": "public test imports/wiring"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 62,
+    "text": "            check_first_species(&cf, &cp).unwrap_or_else(|error| panic!(\"{label}: {error}\"));",
+    "classification": "public literal fixture helper"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 78,
+    "text": "        assert_eq!(cp, before_cp, \"checker changed counterpoint in {label}\");",
+    "classification": "public literal fixture helper"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 82,
+    "text": "    fn test_valid_counterpoint() {",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 98,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 107,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 119,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 132,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 142,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 150,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 158,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 165,
+    "text": "        let counterpoint = [n(NoteLetter::B, 0, 3), n(NoteLetter::G, 0, 4)];",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 168,
+    "text": "        assert_eq!(counterpoint[0].absolute_semitones(), 59);",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 170,
+    "text": "        assert_eq!(counterpoint[1].absolute_semitones(), 67);",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 172,
+    "text": "        let result = check_first_species(&cantus_firmus, &counterpoint).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 178,
+    "text": "        let octave_boundary = check_first_species(",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 190,
+    "text": "        let higher_boundary = check_first_species(",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 202,
+    "text": "        let genuine_crossing = check_first_species(",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 215,
+    "text": "        let result = check_first_species(&[], &[]).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 224,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 234,
+    "text": "        let result = check_first_species(&cf, &cp).unwrap();",
+    "classification": "preserved eleven intent tests/boundary controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 239,
+    "text": "    fn counterpoint_contract_all_literal_reports() {",
+    "classification": "44 literal full-report cases"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 397,
+    "text": "    fn counterpoint_contract_shape_errors_precede_prefix_analysis() {",
+    "classification": "typed shape tests"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 403,
+    "text": "            let error = check_first_species(&cf, &cp).unwrap_err();",
+    "classification": "typed shape tests"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 406,
+    "text": "                CounterpointError::LengthMismatch {",
+    "classification": "typed shape tests"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 408,
+    "text": "                    counterpoint: cp_len",
+    "classification": "typed shape tests"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 411,
+    "text": "            assert_eq!(error.to_string(), format!(\"counterpoint length mismatch: cantus firmus has {cf_len} notes, counterpoint has {cp_len} notes\"));",
+    "classification": "typed shape tests"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 418,
+    "text": "    fn counterpoint_contract_error_propagates_through_boxed_question_mark() {",
+    "classification": "boxed error composition"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 422,
+    "text": "        ) -> Result<CounterpointResult, Box<dyn std::error::Error + Send + Sync>> {",
+    "classification": "boxed error composition"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 423,
+    "text": "            let report = check_first_species(cf, cp)?;",
+    "classification": "boxed error composition"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 433,
+    "text": "            .downcast_ref::<CounterpointError>()",
+    "classification": "boxed error composition"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 436,
+    "text": "            CounterpointError::LengthMismatch {",
+    "classification": "boxed error composition"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 438,
+    "text": "                counterpoint: 0,",
+    "classification": "boxed error composition"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 440,
+    "text": "            _ => panic!(\"unexpected future counterpoint error: {typed:?}\"),",
+    "classification": "boxed error composition"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 446,
+    "text": "    fn counterpoint_contract_serde_is_passive_and_keeps_exact_fields() {",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 447,
+    "text": "        let violation = Violation {",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 457,
+    "text": "        let report = CounterpointResult {",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 465,
+    "text": "        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({\"valid\": true, \"violations\": [{\"position\": 999, \"rule\": \"future-rule\", \"description\": \"external passive data\"}]})).unwrap();",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 469,
+    "text": "        let empty_invalid: CounterpointResult =",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 473,
+    "text": "            check_first_species(&parse_line(\"C4,D4,E4,D4,C4\"), &parse_line(\"C5,B4,C5,B4,C5\"))",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 476,
+    "text": "            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 481,
+    "text": "            check_first_species(&parse_line(\"C4\"), &parse_line(\"Db4\")).unwrap();",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 484,
+    "text": "            serde_json::from_str::<CounterpointResult>(",
+    "classification": "passive serde/editability controls"
+  },
+  {
+    "path": "crates/mt/tests/tests.rs",
+    "line": 1,
+    "text": "mod counterpoint;",
+    "classification": "protected public module/test wiring"
+  }
+]

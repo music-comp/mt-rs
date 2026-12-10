@@ -1,0 +1,22 @@
+Final current lexical query and source-scope guard
+
+Workdir: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x
+Explicit input population: 150 tracked Rust/Markdown paths, complete accepted10 candidate2 projection; all exist in current Source.
+Query: `rg --hidden --no-ignore -n -e check_first_species|CounterpointResult|CounterpointError|Violation|counterpoint` with that explicit file list.
+Results: 114 unique full path/line/text tuples across 6 paths; no duplicates, missing inputs, or out-of-population matches.
+Path counts:
+- `README.md`: 8
+- `crates/mt/src/counterpoint/mod.rs`: 58
+- `crates/mt/src/lib.rs`: 1
+- `crates/mt/tests/counterpoint/mod.rs`: 1
+- `crates/mt/tests/counterpoint/test_counterpoint.rs`: 45
+- `crates/mt/tests/tests.rs`: 1
+
+Candidate2 baseline query: 50 tuples. Protected wiring tuple sets identical for `crates/mt/src/lib.rs`, `crates/mt/tests/counterpoint/mod.rs`, `crates/mt/tests/tests.rs`. No new production caller path; new CounterpointError matches remain in the allowed owner/integration files.
+
+Content compare: 166 tracked source inputs plus separately archived ignored Cargo.lock (167 archived files total). Three allowed paths differ:
+- `README.md` baseline `8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f` → current `029c8fa557fe8a9fb896d697ad8f7781f460fe47b5feb982149bf0b5733dc4d9`
+- `crates/mt/src/counterpoint/mod.rs` baseline `e6996bb00ac2f9b4eb6829e82f7c9522926db846893b4976a44fdf3d9d48d95c` → current `20f683060276cdaa7ad007d24b4ec5162bbdfea5786b13abde2b0e30aacd16ef`
+- `crates/mt/tests/counterpoint/test_counterpoint.rs` baseline `40cc7e6cdb6e0c6fd5a3c6e5c77f617d3ab0de90c04ac092f076b35083daf626` → current `51d497a23ed79e0602ddfabe3c257b6ab67c8538d718671aa8d9180cc1bef6ec`
+
+Protected content changes=0; missing=0; added files outside baseline excluding `.git`, generated `target`, and ignored Cargo.lock=0. Ignored Source lock SHA-256 `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`.

@@ -1,0 +1,55 @@
+Slice11 author execution and stopped handback
+Date: 2026-12-10 UTC
+Author: /root/cc11, OpenAI gpt-6-luna/high
+Formal issue: planning fa0578b, initial11 packet. This execution consumes no numbered refinements.
+
+## Baseline and custody
+
+Root issued this task against accepted/integrated Source10 HEAD `2debcad7c29e5db19b9aa35f7b7b8bb0c90446bb`, branch `release/0.7.x`, tracked-input tree `d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd`, and ignored Source Cargo.lock SHA-256 `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`. The file comparison population is 166 tracked inputs plus the separately archived ignored Cargo.lock (167 files in that archive). The ignored lock stayed byte-identical. No extra product input appeared in the candidate-tree comparison.
+
+Root transferred exclusive mutable Source/native custody to CC11 at `/private/tmp/mt-rs-cc11-target`. Root retained every Git/index/ref/commit/remote/integration action; CC11 ran no Git command and made no commit. Product edits were limited to the three authorized files:
+
+- `crates/mt/src/counterpoint/mod.rs` — SHA-256 `20f683060276cdaa7ad007d24b4ec5162bbdfea5786b13abde2b0e30aacd16ef`
+- `crates/mt/tests/counterpoint/test_counterpoint.rs` — SHA-256 `51d497a23ed79e0602ddfabe3c257b6ab67c8538d718671aa8d9180cc1bef6ec`
+- `README.md` — SHA-256 `029c8fa557fe8a9fb896d697ad8f7781f460fe47b5feb982149bf0b5733dc4d9`
+
+Observed file mtimes: owner 03:47:36 -0600, integration tests 04:03:57 -0600, README 03:36:39 -0600. The copy at `/tmp/mt-rs-cc11-final-review-snapshot` matches all three current hashes exactly. It is a read-only review input, not a second implementation or proof of source history. The exact ordering of the last test-file write relative to Root’s stop message is not established here; Root’s later read confirms the copied owner includes the same implementation and generated-with-violation serde test as current Source.
+
+## Implemented candidate and own checks
+
+The public checker now returns `Result<CounterpointResult, CounterpointError>` with one known non-exhaustive `LengthMismatch` variant, exact Display text, standard Error traits, and input-length validation before any prefix analysis. Equal empty slices remain a valid report. Musical findings stay in `Ok`; input slices are borrowed and unchanged.
+
+Private interval analysis widens `Note::absolute_semitones()` to i32, orders by full `(staff coordinate, sound)`, and classifies signed `(D,C)` against exact full written consonance conditions. The five rule families, independent predicates, report category order, zero-based positions, and passive serde DTOs are represented in the code and tests. Public method docs and the README teach the five-predicate boundary, Result behavior, symbolic/non-MIDI range, the bounded motion description, and a clean positive example.
+
+Static source/test inspection found 44 calls to the public literal report assertion helper and eleven `(D,C,family)` dyad rows, each tested in both input orders. All eleven original integration intent functions remain, including the exact original final-fifth Notes as a closing-only negative and a clean positive/swap. The C0/C22 private regression asserts staff span154 and sound span264. Sound boundary controls include Cb4/B3=59, B#3/C4=60 and B#4/C5=72. Serde controls include exact literal Violation/CounterpointResult values, passive inconsistent external records, editability, a generated clean report roundtrip, and a generated violating report roundtrip. The boxed failing `?` composition downcasts the actual error and matches the non-exhaustive public enum with a wildcard.
+
+Root’s static review of the exact current owner identified two unresolved defects. First, `is_opening` and `is_closing` accept canonical `(D,C)=(7,-12)`. For CF C4 and CP C5 spelled `Pitch(C,-24)`, the full relation is dissonant, not exact P8; the required report includes dissonance, opening and closing, but the current implementation suppresses both endpoint findings. Second, the owner contains a newly added `#[allow(dead_code)]` on `_letter_index_is_the_public_repr_contract`, contrary to the no-new-lint-allowance scope. These remain unfixed in the stopped candidate.
+
+## Native and README evidence
+
+All logs are retained in `artifacts/native/`; failed attempts have not been overwritten. The latest completed focused, workspace, four feature, CLI, lint and docs log group is `final4-*`. Those log mtimes precede the observed 04:03:57 integration-file mtime, so I do not claim them as a complete final-byte suite for current Source. They record:
+
+- Focused debug and release: 6 private unit tests and 15 public counterpoint integration tests each passed; the filtered coverage target had zero selected tests.
+- Workspace all-features: library unit/coverage/integration targets and 53 doctests passed; CLI workspace target passed.
+- Four isolated library TEST+doctest configurations: default, midi, serde, and all-features all passed.
+- CLI release suite: 11 passed.
+- `make lint` (format check, default Clippy, all-feature Clippy) and `make docs` passed.
+- External README consumer: 18/18 Rust-class fences passed (16 rust, 2 compile_fail), using its own `[workspace]`, actual path dependency, offline-generated lock and isolated target. README bytes remained unchanged after this consumer run; the later integration-file mtime does not alter the README or library API used by the examples.
+
+The direct `cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90` attempt completed with exit0 and printed Lines TOTAL 6,930, 237 missed, 96.58%; covered lines are 6,693 and `100*6693/6930 = 96.58008658%`, reconciling to the printed 96.58% within 0.0051 points. The command’s start/recompile relationship to the latest integration test-file write is not established, so it is preserved but not represented as final-byte coverage acceptance. An earlier coverage attempt has a retained partial raw log without a recorded exit; later complete attempts are separate files.
+
+Initial failed attempts and fixes remain separately recorded: focused debug first found the old positive fixture ended on a fifth; the test was migrated to the clean five-beat positive while retaining the old Notes as its exact closing-only negative. Initial workspace/four-feature runs found the first doctest example ended on a sixth; it was replaced by the clean five-beat line. Initial Clippy found a cloned-reference-to-slice warning; the test uses `slice::from_ref`. The first external README run found `?` outside a `Result`-returning `main`; the example now has an explicit `Result` main. Each original failure and its successful rerun has a distinct raw log.
+
+## Final query and scope guard
+
+The explicit query population is 150 tracked Rust/Markdown paths, derived from the accepted10 candidate2 tree and checked present in current Source. The final retained query contains 114 unique full path/line/text tuples across six paths: README8, owner58, public module wiring1, counterpoint test-module wiring1, integration test source45, and root integration-test wiring1. There are no duplicate tuples, missing inputs, out-of-population matches, or new production caller paths. Protected wiring tuple sets match the candidate2 baseline. The complete input list, raw query rows and independently parsed tuple/path analysis are in `artifacts/current-query/`.
+
+Byte comparison across the 166 tracked files and the separately archived ignored lock found exactly the three authorized product paths changed; protected changes=0, missing=0, extra files outside `.git`, generated `target` and the lock=0. The comparison record and exact hashes are in `artifacts/current-query/query-analysis.txt`. No protected Source file, dependency, feature, manifest, wiring, version, Makefile or lock change is claimed.
+
+## Nine-row author disposition and stop
+
+S01, S02, S04, S05 and S06 are author-proposed done, with the evidence and qualification in the ledger. S03 remains open for Root’s exact signed-octave endpoint finding. S07 remains open because of the unapproved dead-code allowance. S08 remains open because the full gate receipt postdates neither all current test-file bytes nor Root’s blocker review. S09 remains open for distinct CDC verification, mandatory retrospective, Root’s parent reconciliation and subsequent integration/release ownership. No row is independently accepted here.
+
+Necessary evidence inventory: `artifacts/native/` holds distinct native/consumer streams including failures; `artifacts/current-query/` holds the explicit query population/output/classification; `artifacts/readme-fences.md` inventories the final complete Rust-class README population; `artifacts/readme-consumer/` holds its exact generated input/manifest/own lock. Existing Root issue/pin artifacts and historical static-intake records remain preserved. No general registry or validation framework was added.
+
+No process remains running from CC11. I explicitly stop and return exclusive Source/native/target custody to Root now. The candidate remains uncommitted and is not independently accepted or integrated. Root has the exact matching three-file review snapshot and retains all Git and subsequent pin/integration work.

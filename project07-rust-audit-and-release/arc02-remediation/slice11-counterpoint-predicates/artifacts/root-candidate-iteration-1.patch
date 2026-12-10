@@ -1,0 +1,1171 @@
+diff --git a/README.md b/README.md
+index 986dd93..5b1112b 100644
+--- a/README.md
++++ b/README.md
+@@ -125,9 +125,47 @@ $ ./bin/mt chord list
+ |--------|-------------|
+ | `neo_riemannian` | P, R, L operations on triads with chaining |
+ | `set_class` | `PitchClassSet` with normal/prime form, T_n, I_n, interval vector, Forte numbers |
+-| `counterpoint` | First-species rule checking (parallel 5ths/8ves, consonance, voice crossing) |
++| `counterpoint` | Five first-species predicates: vertical consonance, opening, closing, same-direction same-perfect-family motion (including octave displacement), and voice crossing |
+ | `figured_bass` | Realize figured bass symbols into chord voicings |
+ 
++First-species checking borrows two equally sized note lines and returns a
++`Result<CounterpointResult, CounterpointError>`. Unequal lengths are the only
++input-shape error; equal empty lines produce an empty valid report. Musical
++rule violations are reported in `Ok` with `valid == false`. The report checks
++vertical consonance, role-aware opening and closing, parallel perfect-family
++motion, and fixed-side voice crossing. Its motion rule includes octave
++displacement and is not a complete style certification. Sound is taken from
++the written notes, so symbolic notes outside MIDI's 0–127 range remain
++checkable. A closing must be a unison or single octave; an opening may also be
++a fifth only when the counterpoint sounds above the cantus firmus.
++
++```rust
++fn main() -> Result<(), Box<dyn std::error::Error>> {
++    use music_comp_mt::counterpoint::check_first_species;
++    use music_comp_mt::note::{Note, NoteLetter, Pitch};
++
++    let note = |letter, octave| Note::new(Pitch::new(letter, 0), octave);
++    let cantus = [
++        note(NoteLetter::C, 4),
++        note(NoteLetter::D, 4),
++        note(NoteLetter::E, 4),
++        note(NoteLetter::D, 4),
++        note(NoteLetter::C, 4),
++    ];
++    let counterpoint = [
++        note(NoteLetter::C, 5),
++        note(NoteLetter::B, 4),
++        note(NoteLetter::C, 5),
++        note(NoteLetter::B, 4),
++        note(NoteLetter::C, 5),
++    ];
++    let result = check_first_species(&cantus, &counterpoint)?;
++    assert!(result.valid);
++    assert!(result.violations.is_empty());
++    Ok(())
++}
++```
++
+ ### Quintal/Quartal Voice-Leading Geometry
+ 
+ | Module | Description |
+diff --git a/crates/mt/src/counterpoint/mod.rs b/crates/mt/src/counterpoint/mod.rs
+index 85b32e2..ff4a625 100644
+--- a/crates/mt/src/counterpoint/mod.rs
++++ b/crates/mt/src/counterpoint/mod.rs
+@@ -1,6 +1,11 @@
+ use crate::note::Note;
+ 
+ /// A counterpoint rule violation.
++///
++/// Values returned by [`check_first_species`] use zero-based positions in the
++/// analyzed input and one of its documented rule identifiers. This public
++/// record is intentionally passive: callers may construct or deserialize
++/// other values without those guarantees.
+ #[derive(Debug, Clone, PartialEq)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+ pub struct Violation {
+@@ -13,6 +18,9 @@ pub struct Violation {
+ }
+ 
+ /// Result of a counterpoint check.
++///
++/// The checker returns `valid == violations.is_empty()`. This public record
++/// remains passive when constructed or deserialized by a caller.
+ #[derive(Debug, Clone, PartialEq)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+ pub struct CounterpointResult {
+@@ -20,123 +28,249 @@ pub struct CounterpointResult {
+     pub violations: Vec<Violation>,
+ }
+ 
+-fn absolute_pitch(note: &Note) -> i16 {
+-    note.absolute_semitones()
++/// The input shape prevents a first-species counterpoint check.
++#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
++#[non_exhaustive]
++pub enum CounterpointError {
++    /// The cantus firmus and counterpoint have different note counts.
++    #[error("counterpoint length mismatch: cantus firmus has {cantus_firmus} notes, counterpoint has {counterpoint} notes")]
++    LengthMismatch {
++        cantus_firmus: usize,
++        counterpoint: usize,
++    },
+ }
+ 
+-fn interval_class(a: &Note, b: &Note) -> u8 {
+-    ((i32::from(absolute_pitch(b)) - i32::from(absolute_pitch(a))).unsigned_abs() % 12) as u8
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum IntervalFamily {
++    UnisonOctave,
++    Third,
++    Fifth,
++    Sixth,
++    Dissonant,
+ }
+ 
+-/// Consonant intervals in first species: P1(0), m3(3), M3(4), P5(7), m6(8), M6(9).
+-/// P4(5) is consonant when the counterpoint is above.
+-fn is_consonant(ic: u8) -> bool {
+-    matches!(ic, 0 | 3 | 4 | 5 | 7 | 8 | 9)
++#[derive(Debug, Clone, Copy)]
++struct VerticalInterval {
++    family: IntervalFamily,
++    /// Canonical upper-written voice minus lower-written voice, in sound.
++    signed_sound: i32,
++    /// Canonical upper-written voice minus lower-written voice, in staff steps.
++    staff_steps: i32,
+ }
+ 
+-/// Perfect consonances: P1/P8(0), P5(7). P4(5) included for upper voices.
+-fn is_perfect_consonance(ic: u8) -> bool {
+-    matches!(ic, 0 | 5 | 7)
++fn sound(note: &Note) -> i32 {
++    i32::from(note.absolute_semitones())
+ }
+ 
+-/// Check two voices against first-species (note-against-note) counterpoint rules.
+-///
+-/// Rules checked:
+-/// 1. All vertical intervals must be consonant
+-/// 2. No parallel perfect consonances (parallel 5ths, octaves, unisons)
+-/// 3. First interval must be a perfect consonance
+-/// 4. Last interval must be a perfect consonance
+-/// 5. No voice crossing (counterpoint should stay above or below cantus firmus)
+-pub fn check_first_species(cantus_firmus: &[Note], counterpoint: &[Note]) -> CounterpointResult {
+-    let n = cantus_firmus.len().min(counterpoint.len());
+-    if n == 0 {
+-        return CounterpointResult {
+-            valid: true,
+-            violations: vec![],
+-        };
++fn staff_coordinate(note: &Note) -> i32 {
++    7 * i32::from(note.octave) + note.pitch.letter as i32
++}
++
++fn interval_family(staff_steps: i32, signed_sound: i32) -> IntervalFamily {
++    let q = staff_steps / 7;
++    let r = staff_steps % 7;
++    match r {
++        0 if signed_sound == 12 * q => IntervalFamily::UnisonOctave,
++        4 if signed_sound == 12 * q + 7 => IntervalFamily::Fifth,
++        2 if signed_sound == 12 * q + 3 || signed_sound == 12 * q + 4 => IntervalFamily::Third,
++        5 if signed_sound == 12 * q + 8 || signed_sound == 12 * q + 9 => IntervalFamily::Sixth,
++        _ => IntervalFamily::Dissonant,
+     }
++}
+ 
+-    let mut violations = Vec::new();
++fn vertical_interval(cantus_firmus: &Note, counterpoint: &Note) -> VerticalInterval {
++    let cf_staff = staff_coordinate(cantus_firmus);
++    let cp_staff = staff_coordinate(counterpoint);
++    let cf_sound = sound(cantus_firmus);
++    let cp_sound = sound(counterpoint);
++    let (lower_staff, upper_staff, lower_sound, upper_sound) =
++        if (cf_staff, cf_sound) <= (cp_staff, cp_sound) {
++            (cf_staff, cp_staff, cf_sound, cp_sound)
++        } else {
++            (cp_staff, cf_staff, cp_sound, cf_sound)
++        };
++    let staff_steps = upper_staff - lower_staff;
++    let signed_sound = upper_sound - lower_sound;
++    VerticalInterval {
++        family: interval_family(staff_steps, signed_sound),
++        signed_sound,
++        staff_steps,
++    }
++}
+ 
+-    // Determine if counterpoint starts above or below
+-    let cp_above = absolute_pitch(&counterpoint[0]) >= absolute_pitch(&cantus_firmus[0]);
++fn is_consonant(family: IntervalFamily) -> bool {
++    family != IntervalFamily::Dissonant
++}
+ 
+-    for i in 0..n {
+-        let ic = interval_class(&cantus_firmus[i], &counterpoint[i]);
++fn is_opening(cantus_firmus: &Note, counterpoint: &Note) -> bool {
++    let interval = vertical_interval(cantus_firmus, counterpoint);
++    match (interval.staff_steps, interval.signed_sound) {
++        (0, 0) | (7, 12) | (7, -12) => true,
++        (4, 7) => sound(counterpoint) > sound(cantus_firmus),
++        _ => false,
++    }
++}
+ 
+-        // Rule 1: consonance
+-        if !is_consonant(ic) {
+-            violations.push(Violation {
+-                position: i,
+-                rule: "dissonance".into(),
+-                description: format!("Dissonant interval (ic {}) at position {}", ic, i),
+-            });
+-        }
++fn is_closing(cantus_firmus: &Note, counterpoint: &Note) -> bool {
++    let interval = vertical_interval(cantus_firmus, counterpoint);
++    matches!(
++        (interval.staff_steps, interval.signed_sound),
++        (0, 0) | (7, 12) | (7, -12)
++    )
++}
+ 
+-        // Rule 5: voice crossing
+-        let cp_pitch = absolute_pitch(&counterpoint[i]);
+-        let cf_pitch = absolute_pitch(&cantus_firmus[i]);
+-        let crossed = (cp_above && cp_pitch < cf_pitch) || (!cp_above && cp_pitch > cf_pitch);
+-        if crossed {
+-            violations.push(Violation {
+-                position: i,
+-                rule: "voice_crossing".into(),
+-                description: format!("Voice crossing at position {}", i),
+-            });
+-        }
++fn direction(from: i32, to: i32) -> i8 {
++    match to.cmp(&from) {
++        std::cmp::Ordering::Less => -1,
++        std::cmp::Ordering::Equal => 0,
++        std::cmp::Ordering::Greater => 1,
+     }
++}
+ 
+-    // Rule 3: opening must be perfect consonance
+-    let first_ic = interval_class(&cantus_firmus[0], &counterpoint[0]);
+-    if !is_perfect_consonance(first_ic) {
+-        violations.push(Violation {
+-            position: 0,
+-            rule: "opening".into(),
+-            description: format!(
+-                "Opening interval (ic {}) must be a perfect consonance",
+-                first_ic
+-            ),
++fn push_violation(
++    violations: &mut Vec<Violation>,
++    position: usize,
++    rule: &str,
++    description: String,
++) {
++    violations.push(Violation {
++        position,
++        rule: rule.into(),
++        description,
++    });
++}
++
++/// Check two equally sized voices against five first-species predicates:
++/// vertical consonance, opening, closing, parallel perfect consonances, and
++/// voice crossing. Violations are reported in that category order, except
++/// that vertical and crossing findings are emitted beat by beat.
++///
++/// A musical violation is a successful result with `valid == false`. The only
++/// error is unequal input lengths; equal empty slices remain a valid empty
++/// report. Returned violation positions are zero-based indices in the input.
++///
++/// # Examples
++///
++/// ```
++/// use music_comp_mt::counterpoint::check_first_species;
++/// use music_comp_mt::note::{Note, NoteLetter, Pitch};
++///
++/// let note = |letter, octave| Note::new(Pitch::new(letter, 0), octave);
++/// let cf = [
++///     note(NoteLetter::C, 4), note(NoteLetter::D, 4), note(NoteLetter::E, 4),
++///     note(NoteLetter::D, 4), note(NoteLetter::C, 4),
++/// ];
++/// let cp = [
++///     note(NoteLetter::C, 5), note(NoteLetter::B, 4), note(NoteLetter::C, 5),
++///     note(NoteLetter::B, 4), note(NoteLetter::C, 5),
++/// ];
++/// let result = check_first_species(&cf, &cp).unwrap();
++/// assert!(result.valid);
++/// assert!(result.violations.is_empty());
++/// ```
++///
++/// # Errors
++///
++/// Returns [`CounterpointError::LengthMismatch`] exactly when the input
++/// slices have different lengths. Equal-length musical material always
++/// returns `Ok`, including passages with rule violations.
++pub fn check_first_species(
++    cantus_firmus: &[Note],
++    counterpoint: &[Note],
++) -> Result<CounterpointResult, CounterpointError> {
++    if cantus_firmus.len() != counterpoint.len() {
++        return Err(CounterpointError::LengthMismatch {
++            cantus_firmus: cantus_firmus.len(),
++            counterpoint: counterpoint.len(),
+         });
+     }
+ 
+-    // Rule 4: closing must be perfect consonance
+-    if n >= 2 {
+-        let last_ic = interval_class(&cantus_firmus[n - 1], &counterpoint[n - 1]);
+-        if !is_perfect_consonance(last_ic) {
+-            violations.push(Violation {
+-                position: n - 1,
+-                rule: "closing".into(),
+-                description: format!(
+-                    "Closing interval (ic {}) must be a perfect consonance",
+-                    last_ic
++    let mut violations = Vec::new();
++    let mut fixed_side = None;
++    for (position, (cf, cp)) in cantus_firmus.iter().zip(counterpoint).enumerate() {
++        let interval = vertical_interval(cf, cp);
++        if !is_consonant(interval.family) {
++            push_violation(
++                &mut violations,
++                position,
++                "dissonance",
++                format!(
++                    "Dissonant written interval at position {position} (staff steps {}, signed sound {:+})",
++                    interval.staff_steps, interval.signed_sound
+                 ),
+-            });
++            );
+         }
+-    }
+ 
+-    // Rule 2: no parallel perfect consonances
+-    for i in 1..n {
+-        let prev_ic = interval_class(&cantus_firmus[i - 1], &counterpoint[i - 1]);
+-        let curr_ic = interval_class(&cantus_firmus[i], &counterpoint[i]);
+-
+-        if is_perfect_consonance(prev_ic) && prev_ic == curr_ic {
+-            violations.push(Violation {
+-                position: i,
+-                rule: "parallel_perfect".into(),
+-                description: format!(
+-                    "Parallel perfect consonance (ic {}) at positions {}-{}",
+-                    curr_ic,
+-                    i - 1,
+-                    i
++        let side = direction(sound(cf), sound(cp));
++        if side != 0 {
++            match fixed_side {
++                None => fixed_side = Some(side),
++                Some(initial_side) if side != initial_side => push_violation(
++                    &mut violations,
++                    position,
++                    "voice_crossing",
++                    format!("Voice changed sides relative to its first strict sounding separation at position {position}"),
+                 ),
+-            });
++                Some(_) => {}
++            }
++        }
++    }
++
++    if let (Some(cf), Some(cp)) = (cantus_firmus.first(), counterpoint.first()) {
++        if !is_opening(cf, cp) {
++            push_violation(
++                &mut violations,
++                0,
++                "opening",
++                "Opening interval must be an allowed perfect consonance".into(),
++            );
++        }
++    }
++    if let (Some(cf), Some(cp)) = (cantus_firmus.last(), counterpoint.last()) {
++        let position = cantus_firmus.len() - 1;
++        if !is_closing(cf, cp) {
++            push_violation(
++                &mut violations,
++                position,
++                "closing",
++                "Closing interval must be a perfect unison or single octave".into(),
++            );
++        }
++    }
++
++    for position in 1..cantus_firmus.len() {
++        let cf_direction = direction(
++            sound(&cantus_firmus[position - 1]),
++            sound(&cantus_firmus[position]),
++        );
++        let cp_direction = direction(
++            sound(&counterpoint[position - 1]),
++            sound(&counterpoint[position]),
++        );
++        if cf_direction == 0 || cf_direction != cp_direction {
++            continue;
++        }
++        let previous = vertical_interval(&cantus_firmus[position - 1], &counterpoint[position - 1]);
++        let current = vertical_interval(&cantus_firmus[position], &counterpoint[position]);
++        if previous.family == current.family
++            && matches!(
++                previous.family,
++                IntervalFamily::UnisonOctave | IntervalFamily::Fifth
++            )
++        {
++            push_violation(
++                &mut violations,
++                position,
++                "parallel_perfect",
++                format!("Same-direction motion preserves the same perfect interval family at positions {}-{position}", position - 1),
++            );
+         }
+     }
+ 
+-    CounterpointResult {
++    Ok(CounterpointResult {
+         valid: violations.is_empty(),
+         violations,
+-    }
++    })
+ }
+ 
+ #[cfg(test)]
+@@ -144,24 +278,244 @@ mod tests {
+     use super::*;
+     use crate::note::{NoteLetter, Pitch};
+ 
++    fn n(letter: NoteLetter, accidental: i8, octave: u8) -> Note {
++        Note::new(Pitch::new(letter, accidental), octave)
++    }
++
+     #[test]
+-    fn core_sound_contract_wide_absolute_difference_is_reduced_before_narrowing() {
+-        let c0 = Note::new(Pitch::new(NoteLetter::C, 0), 0);
+-        let c22 = Note::new(Pitch::new(NoteLetter::C, 0), 22);
+-        assert_eq!(interval_class(&c0, &c22), 0);
+-
+-        let cf = [
+-            Note::new(Pitch::new(NoteLetter::C, -1), 4),
+-            Note::new(Pitch::new(NoteLetter::C, 0), 4),
+-        ];
+-        let cp = [
+-            Note::new(Pitch::new(NoteLetter::B, 0), 3),
+-            Note::new(Pitch::new(NoteLetter::G, 0), 4),
++    fn counterpoint_contract_quality_uses_written_interval_and_signed_sound() {
++        let cases = [
++            (
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::E, 0, 4),
++                2,
++                4,
++                IntervalFamily::Third,
++            ),
++            (
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::F, -1, 4),
++                3,
++                4,
++                IntervalFamily::Dissonant,
++            ),
++            (
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::F, 0, 4),
++                3,
++                5,
++                IntervalFamily::Dissonant,
++            ),
++            (
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::E, 0, 5),
++                9,
++                16,
++                IntervalFamily::Third,
++            ),
++            (
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::E, 12, 4),
++                2,
++                16,
++                IntervalFamily::Dissonant,
++            ),
++            (
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::E, -8, 4),
++                2,
++                -4,
++                IntervalFamily::Dissonant,
++            ),
++            (
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::G, 0, 5),
++                11,
++                19,
++                IntervalFamily::Fifth,
++            ),
++            (
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::C, 0, 6),
++                14,
++                24,
++                IntervalFamily::UnisonOctave,
++            ),
++            (
++                n(NoteLetter::C, 0, 0),
++                n(NoteLetter::E, 0, 255),
++                1787,
++                3064,
++                IntervalFamily::Third,
++            ),
++            (
++                n(NoteLetter::B, 1, 3),
++                n(NoteLetter::C, 0, 4),
++                1,
++                0,
++                IntervalFamily::Dissonant,
++            ),
++            (
++                n(NoteLetter::B, 0, 3),
++                n(NoteLetter::C, -1, 4),
++                1,
++                0,
++                IntervalFamily::Dissonant,
++            ),
+         ];
+-        let result = check_first_species(&cf, &cp);
+-        assert!(!result
++        for (left, right, expected_staff, expected_sound, expected_family) in cases {
++            for interval in [
++                vertical_interval(&left, &right),
++                vertical_interval(&right, &left),
++            ] {
++                assert_eq!(interval.staff_steps, expected_staff);
++                assert_eq!(interval.signed_sound, expected_sound);
++                assert_eq!(interval.family, expected_family);
++            }
++        }
++    }
++
++    #[test]
++    fn counterpoint_contract_full_span_and_enharmonic_sound_are_safe() {
++        let c0 = n(NoteLetter::C, 0, 0);
++        let c22 = n(NoteLetter::C, 0, 22);
++        let span = vertical_interval(&c0, &c22);
++        assert_eq!(span.staff_steps, 154);
++        assert_eq!(span.signed_sound, 264);
++        assert_eq!(span.family, IntervalFamily::UnisonOctave);
++        assert_eq!(sound(&c0), 12);
++        assert_eq!(sound(&c22), 276);
++        assert_eq!(sound(&n(NoteLetter::C, -1, 4)), 59);
++        assert_eq!(sound(&n(NoteLetter::B, 1, 3)), 60);
++        assert_eq!(sound(&n(NoteLetter::B, 1, 4)), 72);
++        let cf = [n(NoteLetter::C, -1, 4), n(NoteLetter::C, 0, 4)];
++        let cp = [n(NoteLetter::B, 0, 3), n(NoteLetter::G, 0, 4)];
++        let result = check_first_species(&cf, &cp).unwrap();
++        assert!(!result.violations.iter().any(|v| v.rule == "voice_crossing"));
++    }
++
++    #[test]
++    fn counterpoint_contract_endpoint_roles_and_singletons() {
++        let c4 = n(NoteLetter::C, 0, 4);
++        assert!(is_opening(&c4, &c4));
++        assert!(is_closing(&c4, &c4));
++        assert!(is_opening(&c4, &n(NoteLetter::C, 0, 5)));
++        assert!(is_opening(&n(NoteLetter::C, 0, 5), &c4));
++        assert!(is_opening(&c4, &n(NoteLetter::G, 0, 4)));
++        assert!(!is_opening(
++            &n(NoteLetter::C, 0, 5),
++            &n(NoteLetter::F, 0, 4)
++        ));
++        assert!(!is_closing(&c4, &n(NoteLetter::G, 0, 4)));
++        assert!(!is_closing(&c4, &n(NoteLetter::G, 0, 5)));
++        assert_eq!(
++            check_first_species(std::slice::from_ref(&c4), &[n(NoteLetter::G, 0, 4)])
++                .unwrap()
++                .violations
++                .iter()
++                .map(|v| v.rule.as_str())
++                .collect::<Vec<_>>(),
++            ["closing"]
++        );
++        assert_eq!(
++            check_first_species(&[n(NoteLetter::C, 0, 5)], &[n(NoteLetter::F, 0, 4)])
++                .unwrap()
++                .violations
++                .iter()
++                .map(|v| v.rule.as_str())
++                .collect::<Vec<_>>(),
++            ["opening", "closing"]
++        );
++    }
++
++    #[test]
++    fn counterpoint_contract_parallel_motion_uses_sound_direction_and_family() {
++        let fifths = check_first_species(
++            &[n(NoteLetter::C, 0, 4), n(NoteLetter::D, 0, 4)],
++            &[n(NoteLetter::G, 0, 4), n(NoteLetter::A, 0, 4)],
++        )
++        .unwrap();
++        assert!(fifths
++            .violations
++            .iter()
++            .any(|v| v.rule == "parallel_perfect"));
++        let octave_displacement = check_first_species(
++            &[n(NoteLetter::C, 0, 4), n(NoteLetter::D, 0, 4)],
++            &[n(NoteLetter::G, 0, 4), n(NoteLetter::A, 0, 5)],
++        )
++        .unwrap();
++        assert!(octave_displacement
++            .violations
++            .iter()
++            .any(|v| v.rule == "parallel_perfect"));
++        let oblique = check_first_species(
++            &[n(NoteLetter::C, 0, 4), n(NoteLetter::C, 0, 4)],
++            &[n(NoteLetter::G, 0, 4), n(NoteLetter::G, 0, 5)],
++        )
++        .unwrap();
++        assert!(!oblique
+             .violations
+             .iter()
+-            .any(|violation| violation.rule == "voice_crossing"));
++            .any(|v| v.rule == "parallel_perfect"));
++    }
++
++    #[test]
++    fn counterpoint_contract_length_error_is_typed_and_descriptive() {
++        let error = check_first_species(&[n(NoteLetter::C, 0, 4)], &[]).unwrap_err();
++        assert_eq!(
++            error,
++            CounterpointError::LengthMismatch {
++                cantus_firmus: 1,
++                counterpoint: 0
++            }
++        );
++        assert_eq!(
++            error.to_string(),
++            "counterpoint length mismatch: cantus firmus has 1 notes, counterpoint has 0 notes"
++        );
++        assert!(std::error::Error::source(&error).is_none());
++        fn assert_send_sync_static<T: Send + Sync + 'static>() {}
++        assert_send_sync_static::<CounterpointError>();
++        let clone = error.clone();
++        assert_eq!(error, clone);
++        assert!(format!("{error:?}").contains("LengthMismatch"));
++    }
++
++    #[test]
++    fn counterpoint_contract_report_order_and_empty_compatibility() {
++        let empty = check_first_species(&[], &[]).unwrap();
++        assert!(empty.valid && empty.violations.is_empty());
++        let ordered = check_first_species(
++            &[
++                n(NoteLetter::C, 0, 4),
++                n(NoteLetter::D, 0, 4),
++                n(NoteLetter::E, 0, 4),
++            ],
++            &[
++                n(NoteLetter::G, 0, 4),
++                n(NoteLetter::A, 0, 4),
++                n(NoteLetter::D, 0, 4),
++            ],
++        )
++        .unwrap();
++        assert_eq!(
++            ordered
++                .violations
++                .iter()
++                .map(|v| (v.position, v.rule.as_str()))
++                .collect::<Vec<_>>(),
++            [
++                (2, "dissonance"),
++                (2, "voice_crossing"),
++                (2, "closing"),
++                (1, "parallel_perfect")
++            ]
++        );
++        assert!(!ordered.valid);
++    }
++
++    #[allow(dead_code)]
++    fn _letter_index_is_the_public_repr_contract(letter: NoteLetter) -> i32 {
++        letter as i32
+     }
+ }
+diff --git a/crates/mt/tests/counterpoint/test_counterpoint.rs b/crates/mt/tests/counterpoint/test_counterpoint.rs
+index fad08ee..a07b8b4 100644
+--- a/crates/mt/tests/counterpoint/test_counterpoint.rs
++++ b/crates/mt/tests/counterpoint/test_counterpoint.rs
+@@ -1,5 +1,7 @@
+ extern crate music_comp_mt as theory;
+-use theory::counterpoint::check_first_species;
++#[cfg(feature = "serde")]
++use theory::counterpoint::Violation;
++use theory::counterpoint::{check_first_species, CounterpointError, CounterpointResult};
+ use theory::note::{Note, NoteLetter, Pitch};
+ 
+ #[cfg(test)]
+@@ -10,24 +12,90 @@ mod counterpoint_tests {
+         Note::new(Pitch::new(letter, acc), oct)
+     }
+ 
++    fn parse_note(token: &str) -> Note {
++        let (spelling, octave) = if let Some((spelling, octave)) = token.split_once('@') {
++            (spelling, octave.parse::<u8>().unwrap())
++        } else {
++            let split = token.find(|ch: char| ch.is_ascii_digit()).unwrap();
++            let (spelling, octave) = token.split_at(split);
++            (spelling, octave.parse::<u8>().unwrap())
++        };
++        let mut chars = spelling.chars();
++        let letter = match chars.next().unwrap() {
++            'C' => NoteLetter::C,
++            'D' => NoteLetter::D,
++            'E' => NoteLetter::E,
++            'F' => NoteLetter::F,
++            'G' => NoteLetter::G,
++            'A' => NoteLetter::A,
++            'B' => NoteLetter::B,
++            value => panic!("unexpected fixture note letter {value}"),
++        };
++        let accidental: i8 = chars.as_str().parse().unwrap_or_else(|_| {
++            chars
++                .as_str()
++                .chars()
++                .map(|ch| match ch {
++                    '#' => 1,
++                    'b' => -1,
++                    value => panic!("unexpected fixture accidental {value}"),
++                })
++                .sum()
++        });
++        Note::new(Pitch::new(letter, accidental), octave)
++    }
++
++    fn parse_line(line: &str) -> Vec<Note> {
++        if line.is_empty() {
++            Vec::new()
++        } else {
++            line.split(',').map(parse_note).collect()
++        }
++    }
++
++    fn assert_report_case(label: &str, cf_text: &str, cp_text: &str, expected: &[(usize, &str)]) {
++        let cf = parse_line(cf_text);
++        let cp = parse_line(cp_text);
++        let before_cf = cf.clone();
++        let before_cp = cp.clone();
++        let result =
++            check_first_species(&cf, &cp).unwrap_or_else(|error| panic!("{label}: {error}"));
++        let actual: Vec<_> = result
++            .violations
++            .iter()
++            .map(|v| (v.position, v.rule.as_str()))
++            .collect();
++        assert_eq!(actual, expected, "{label}");
++        assert_eq!(result.valid, expected.is_empty(), "{label}");
++        assert!(
++            result
++                .violations
++                .iter()
++                .all(|v| !v.description.trim().is_empty()),
++            "{label}"
++        );
++        assert_eq!(cf, before_cf, "checker changed cantus firmus in {label}");
++        assert_eq!(cp, before_cp, "checker changed counterpoint in {label}");
++    }
++
+     #[test]
+     fn test_valid_counterpoint() {
+-        // CF: C4 D4 E4 F4, CP: C5 B4 G4 C5
+-        // Intervals: P8, M6, m3, P5 — all consonant
+-        // No parallels, starts/ends on perfect consonance
++        // A clean five-beat line with a unison close and no parallels.
+         let cf = vec![
+             n(NoteLetter::C, 0, 4),
+             n(NoteLetter::D, 0, 4),
+             n(NoteLetter::E, 0, 4),
+-            n(NoteLetter::F, 0, 4),
++            n(NoteLetter::D, 0, 4),
++            n(NoteLetter::C, 0, 4),
+         ];
+         let cp = vec![
+             n(NoteLetter::C, 0, 5),
+             n(NoteLetter::B, 0, 4),
+-            n(NoteLetter::G, 0, 4),
++            n(NoteLetter::C, 0, 5),
++            n(NoteLetter::B, 0, 4),
+             n(NoteLetter::C, 0, 5),
+         ];
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(result.valid, "Expected valid, got: {:?}", result.violations);
+     }
+ 
+@@ -36,7 +104,7 @@ mod counterpoint_tests {
+         // C→D in bass, G→A in upper = parallel 5ths
+         let cf = vec![n(NoteLetter::C, 0, 4), n(NoteLetter::D, 0, 4)];
+         let cp = vec![n(NoteLetter::G, 0, 4), n(NoteLetter::A, 0, 4)];
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(!result.valid);
+         assert!(result
+             .violations
+@@ -48,7 +116,7 @@ mod counterpoint_tests {
+     fn test_parallel_octaves() {
+         let cf = vec![n(NoteLetter::C, 0, 4), n(NoteLetter::D, 0, 4)];
+         let cp = vec![n(NoteLetter::C, 0, 5), n(NoteLetter::D, 0, 5)];
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(!result.valid);
+         assert!(result
+             .violations
+@@ -61,7 +129,7 @@ mod counterpoint_tests {
+         // C and Db = minor 2nd
+         let cf = vec![n(NoteLetter::C, 0, 4)];
+         let cp = vec![n(NoteLetter::D, -1, 4)];
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(!result.valid);
+         assert!(result.violations.iter().any(|v| v.rule == "dissonance"));
+     }
+@@ -71,7 +139,7 @@ mod counterpoint_tests {
+         // Starting on 3rd (C-E)
+         let cf = vec![n(NoteLetter::C, 0, 4), n(NoteLetter::D, 0, 4)];
+         let cp = vec![n(NoteLetter::E, 0, 4), n(NoteLetter::D, 0, 5)];
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(result.violations.iter().any(|v| v.rule == "opening"));
+     }
+ 
+@@ -79,7 +147,7 @@ mod counterpoint_tests {
+     fn test_must_end_on_perfect_consonance() {
+         let cf = vec![n(NoteLetter::C, 0, 4), n(NoteLetter::D, 0, 4)];
+         let cp = vec![n(NoteLetter::C, 0, 5), n(NoteLetter::F, 0, 4)];
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(result.violations.iter().any(|v| v.rule == "closing"));
+     }
+ 
+@@ -87,7 +155,7 @@ mod counterpoint_tests {
+     fn test_voice_crossing() {
+         let cf = vec![n(NoteLetter::E, 0, 4), n(NoteLetter::E, 0, 4)];
+         let cp = vec![n(NoteLetter::G, 0, 4), n(NoteLetter::D, 0, 4)];
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(result.violations.iter().any(|v| v.rule == "voice_crossing"));
+     }
+ 
+@@ -101,16 +169,41 @@ mod counterpoint_tests {
+         assert_eq!(cantus_firmus[1].absolute_semitones(), 60);
+         assert_eq!(counterpoint[1].absolute_semitones(), 67);
+ 
+-        let result = check_first_species(&cantus_firmus, &counterpoint);
++        let result = check_first_species(&cantus_firmus, &counterpoint).unwrap();
+         assert!(!result
+             .violations
+             .iter()
+             .any(|violation| violation.rule == "voice_crossing"));
+ 
++        let octave_boundary = check_first_species(
++            &[n(NoteLetter::B, 1, 3), n(NoteLetter::C, 0, 4)],
++            &[n(NoteLetter::C, 0, 4), n(NoteLetter::D, 0, 5)],
++        )
++        .unwrap();
++        assert_eq!(n(NoteLetter::B, 1, 3).absolute_semitones(), 60);
++        assert_eq!(n(NoteLetter::C, 0, 4).absolute_semitones(), 60);
++        assert!(!octave_boundary
++            .violations
++            .iter()
++            .any(|violation| violation.rule == "voice_crossing"));
++
++        let higher_boundary = check_first_species(
++            &[n(NoteLetter::B, 1, 4), n(NoteLetter::C, 0, 5)],
++            &[n(NoteLetter::C, 0, 5), n(NoteLetter::D, 0, 6)],
++        )
++        .unwrap();
++        assert_eq!(n(NoteLetter::B, 1, 4).absolute_semitones(), 72);
++        assert_eq!(n(NoteLetter::C, 0, 5).absolute_semitones(), 72);
++        assert!(!higher_boundary
++            .violations
++            .iter()
++            .any(|violation| violation.rule == "voice_crossing"));
++
+         let genuine_crossing = check_first_species(
+             &[n(NoteLetter::E, 0, 4), n(NoteLetter::E, 0, 4)],
+             &[n(NoteLetter::G, 0, 4), n(NoteLetter::D, 0, 4)],
+-        );
++        )
++        .unwrap();
+         assert!(genuine_crossing
+             .violations
+             .iter()
+@@ -119,7 +212,7 @@ mod counterpoint_tests {
+ 
+     #[test]
+     fn test_empty_is_valid() {
+-        let result = check_first_species(&[], &[]);
++        let result = check_first_species(&[], &[]).unwrap();
+         assert!(result.valid);
+     }
+ 
+@@ -128,7 +221,7 @@ mod counterpoint_tests {
+         // C and F# = tritone (ic 6) = dissonant
+         let cf = vec![n(NoteLetter::C, 0, 4)];
+         let cp = vec![n(NoteLetter::F, 1, 4)];
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(!result.valid);
+         assert!(result.violations.iter().any(|v| v.rule == "dissonance"));
+     }
+@@ -138,7 +231,265 @@ mod counterpoint_tests {
+         // Dissonant AND wrong opening
+         let cf = vec![n(NoteLetter::C, 0, 4)];
+         let cp = vec![n(NoteLetter::D, -1, 4)]; // m2: dissonant + not perfect opening
+-        let result = check_first_species(&cf, &cp);
++        let result = check_first_species(&cf, &cp).unwrap();
+         assert!(result.violations.len() >= 2);
+     }
++
++    #[test]
++    fn counterpoint_contract_all_literal_reports() {
++        assert_report_case("clean", "C4,D4,E4,D4,C4", "C5,B4,C5,B4,C5", &[]);
++        assert_report_case("clean swap", "C5,B4,C5,B4,C5", "C4,D4,E4,D4,C4", &[]);
++        assert_report_case(
++            "original final fifth",
++            "C4,D4,E4,F4",
++            "C5,B4,G4,C5",
++            &[(3, "closing")],
++        );
++        assert_report_case("frame M3", "C4,C4,D4", "C5,E4,D5", &[]);
++        assert_report_case("frame dim4", "C4,C4,D4", "C5,Fb4,D5", &[(1, "dissonance")]);
++        assert_report_case("frame P4", "C4,C4,D4", "C5,F4,D5", &[(1, "dissonance")]);
++        assert_report_case(
++            "frame multiply altered",
++            "C4,C4,D4",
++            "C5,E+12@4,D5",
++            &[(1, "dissonance")],
++        );
++        assert_report_case(
++            "frame signed reverse",
++            "C4,C4,D4",
++            "C5,E-8@4,D5",
++            &[(1, "dissonance"), (1, "voice_crossing")],
++        );
++        assert_report_case("wide clean", "C0,C0,C0", "C1,E255,C1", &[]);
++        assert_report_case("empty", "", "", &[]);
++        assert_report_case("single P1", "C4", "C4", &[]);
++        assert_report_case("single upper P8", "C4", "C5", &[]);
++        assert_report_case("single lower P8", "C5", "C4", &[]);
++        assert_report_case("single upper P5", "C4", "G4", &[(0, "closing")]);
++        assert_report_case(
++            "single lower P5",
++            "C5",
++            "F4",
++            &[(0, "opening"), (0, "closing")],
++        );
++        assert_report_case("single M3", "C4", "E4", &[(0, "opening"), (0, "closing")]);
++        assert_report_case(
++            "single m2",
++            "C4",
++            "Db4",
++            &[(0, "dissonance"), (0, "opening"), (0, "closing")],
++        );
++        assert_report_case("single P12", "C4", "G5", &[(0, "opening"), (0, "closing")]);
++        assert_report_case("single P15", "C4", "C6", &[(0, "opening"), (0, "closing")]);
++        assert_report_case("upper P5 opening", "C4,D4", "G4,D5", &[]);
++        assert_report_case("lower P5 opening", "C5,D5", "F4,D4", &[(0, "opening")]);
++        assert_report_case("existing opening", "C4,D4", "E4,D5", &[(0, "opening")]);
++        assert_report_case("existing closing", "C4,D4", "C5,F4", &[(1, "closing")]);
++        assert_report_case(
++            "fifths",
++            "C4,D4",
++            "G4,A4",
++            &[(1, "closing"), (1, "parallel_perfect")],
++        );
++        assert_report_case("octaves", "C4,D4", "C5,D5", &[(1, "parallel_perfect")]);
++        assert_report_case(
++            "displaced fifth",
++            "C4,D4",
++            "G4,A5",
++            &[(1, "closing"), (1, "parallel_perfect")],
++        );
++        assert_report_case("oblique", "C4,C4", "G4,G5", &[(1, "closing")]);
++        assert_report_case("stationary", "C4,C4", "C5,C5", &[]);
++        assert_report_case("contrary displaced", "C4,D3", "G4,A4", &[(1, "closing")]);
++        assert_report_case("contrary different", "C4,D4", "C5,A4", &[(1, "closing")]);
++        assert_report_case("similar different", "C4,C5", "C5,G5", &[(1, "closing")]);
++        assert_report_case(
++            "direct imperfect",
++            "C4,D4",
++            "E4,A4",
++            &[(0, "opening"), (1, "closing")],
++        );
++        assert_report_case(
++            "altered perfect",
++            "C4,D4",
++            "G+12@4,A5",
++            &[(0, "dissonance"), (0, "opening"), (1, "closing")],
++        );
++        assert_report_case(
++            "crossing independent",
++            "C4,G5",
++            "G4,C5",
++            &[
++                (1, "voice_crossing"),
++                (1, "closing"),
++                (1, "parallel_perfect"),
++            ],
++        );
++        assert_report_case(
++            "late P8 P15",
++            "C4,D4",
++            "C5,D6",
++            &[(1, "closing"), (1, "parallel_perfect")],
++        );
++        assert_report_case(
++            "upper touches",
++            "C4,C4,C4,C4",
++            "C4,E4,C4,A3",
++            &[(3, "voice_crossing"), (3, "closing")],
++        );
++        assert_report_case(
++            "lower touches",
++            "C4,C4,C4,C4",
++            "C4,A3,C4,E4",
++            &[(3, "voice_crossing"), (3, "closing")],
++        );
++        assert_report_case("leading unison lower", "C4,D4", "C4,B3", &[(1, "closing")]);
++        assert_report_case("all unisons", "C4,C4,C4", "C4,C4,C4", &[]);
++        assert_report_case(
++            "enharmonic touch",
++            "Cb4,C4",
++            "B3,G4",
++            &[(0, "dissonance"), (0, "opening"), (1, "closing")],
++        );
++        assert_report_case(
++            "category order",
++            "C4,D4,E4",
++            "G4,A4,D4",
++            &[
++                (2, "dissonance"),
++                (2, "voice_crossing"),
++                (2, "closing"),
++                (1, "parallel_perfect"),
++            ],
++        );
++        assert_report_case(
++            "late fixed side",
++            "C4,C4,C4,C4,C4",
++            "E4,A3,A3,E4,A3",
++            &[
++                (1, "voice_crossing"),
++                (2, "voice_crossing"),
++                (4, "voice_crossing"),
++                (0, "opening"),
++                (4, "closing"),
++            ],
++        );
++        assert_report_case(
++            "existing genuine crossing",
++            "E4,E4",
++            "G4,D4",
++            &[
++                (1, "dissonance"),
++                (1, "voice_crossing"),
++                (0, "opening"),
++                (1, "closing"),
++            ],
++        );
++        assert_report_case(
++            "existing tritone",
++            "C4",
++            "F#4",
++            &[(0, "dissonance"), (0, "opening"), (0, "closing")],
++        );
++    }
++
++    #[test]
++    fn counterpoint_contract_shape_errors_precede_prefix_analysis() {
++        for (cf_len, cp_len) in [(0, 1), (1, 0), (300, 299), (299, 300)] {
++            let cf = vec![n(NoteLetter::C, 0, 4); cf_len];
++            let cp = vec![n(NoteLetter::C, 0, 4); cp_len];
++            let before_cf = cf.clone();
++            let before_cp = cp.clone();
++            let error = check_first_species(&cf, &cp).unwrap_err();
++            assert_eq!(
++                error,
++                CounterpointError::LengthMismatch {
++                    cantus_firmus: cf_len,
++                    counterpoint: cp_len
++                }
++            );
++            assert_eq!(error.to_string(), format!("counterpoint length mismatch: cantus firmus has {cf_len} notes, counterpoint has {cp_len} notes"));
++            assert_eq!(cf, before_cf);
++            assert_eq!(cp, before_cp);
++        }
++    }
++
++    #[test]
++    fn counterpoint_contract_error_propagates_through_boxed_question_mark() {
++        fn composed(
++            cf: &[Note],
++            cp: &[Note],
++        ) -> Result<CounterpointResult, Box<dyn std::error::Error + Send + Sync>> {
++            let report = check_first_species(cf, cp)?;
++            Ok(report)
++        }
++        assert!(
++            composed(&[n(NoteLetter::C, 0, 4)], &[n(NoteLetter::C, 0, 4)])
++                .unwrap()
++                .valid
++        );
++        let error = composed(&[n(NoteLetter::C, 0, 4)], &[]).unwrap_err();
++        let typed = error
++            .downcast_ref::<CounterpointError>()
++            .expect("boxed `?` must preserve the concrete shape error");
++        match typed {
++            CounterpointError::LengthMismatch {
++                cantus_firmus: 1,
++                counterpoint: 0,
++            } => {}
++            _ => panic!("unexpected future counterpoint error: {typed:?}"),
++        }
++    }
++
++    #[cfg(feature = "serde")]
++    #[test]
++    fn counterpoint_contract_serde_is_passive_and_keeps_exact_fields() {
++        let violation = Violation {
++            position: 2,
++            rule: "closing".into(),
++            description: "example".into(),
++        };
++        let value = serde_json::to_value(&violation).unwrap();
++        assert_eq!(
++            value,
++            serde_json::json!({"position": 2, "rule": "closing", "description": "example"})
++        );
++        let report = CounterpointResult {
++            valid: false,
++            violations: vec![violation.clone()],
++        };
++        assert_eq!(
++            serde_json::to_value(&report).unwrap(),
++            serde_json::json!({"valid": false, "violations": [{"position": 2, "rule": "closing", "description": "example"}]})
++        );
++        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({"valid": true, "violations": [{"position": 999, "rule": "future-rule", "description": "external passive data"}]})).unwrap();
++        assert!(inconsistent.valid);
++        assert_eq!(inconsistent.violations[0].position, 999);
++        assert_eq!(inconsistent.violations[0].rule, "future-rule");
++        let empty_invalid: CounterpointResult =
++            serde_json::from_value(serde_json::json!({"valid": false, "violations": []})).unwrap();
++        assert!(!empty_invalid.valid && empty_invalid.violations.is_empty());
++        let generated =
++            check_first_species(&parse_line("C4,D4,E4,D4,C4"), &parse_line("C5,B4,C5,B4,C5"))
++                .unwrap();
++        assert_eq!(
++            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())
++                .unwrap(),
++            generated
++        );
++        let generated_with_violation =
++            check_first_species(&parse_line("C4"), &parse_line("Db4")).unwrap();
++        assert!(!generated_with_violation.valid);
++        assert_eq!(
++            serde_json::from_str::<CounterpointResult>(
++                &serde_json::to_string(&generated_with_violation).unwrap()
++            )
++            .unwrap(),
++            generated_with_violation
++        );
++        let mut editable = report;
++        editable.valid = true;
++        editable.violations[0].position = 777;
++        assert!(editable.valid && editable.violations[0].position == 777);
++    }
+ }

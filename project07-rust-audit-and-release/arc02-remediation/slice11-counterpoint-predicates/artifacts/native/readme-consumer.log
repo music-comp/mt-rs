@@ -1,0 +1,75 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling memchr v2.8.3
+   Compiling serde_core v1.0.229
+   Compiling regex-syntax v0.8.12
+   Compiling thiserror v2.0.21
+   Compiling serde v1.0.229
+   Compiling heck v0.5.0
+   Compiling strum v0.28.0
+   Compiling aho-corasick v1.1.5
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling regex-automata v0.4.19
+   Compiling strum_macros v0.28.0
+   Compiling serde_derive v1.0.229
+   Compiling thiserror-impl v2.0.21
+   Compiling regex v1.13.2
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling slice11-readme-consumer v0.1.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice11-counterpoint-predicates/artifacts/readme-consumer)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 11.33s
+   Doc-tests slice11_readme_consumer
+
+running 18 tests
+test src/lib.rs - (line 172) - compile fail ... ok
+test src/lib.rs - (line 165) - compile fail ... ok
+test src/lib.rs - (line 33) ... FAILED
+test src/lib.rs - (line 233) ... ok
+test src/lib.rs - (line 105) ... ok
+test src/lib.rs - (line 56) ... ok
+test src/lib.rs - (line 1) ... ok
+test src/lib.rs - (line 124) ... ok
+test src/lib.rs - (line 335) ... ok
+test src/lib.rs - (line 75) ... ok
+test src/lib.rs - (line 434) ... ok
+test src/lib.rs - (line 185) ... ok
+test src/lib.rs - (line 205) ... ok
+test src/lib.rs - (line 249) ... ok
+test src/lib.rs - (line 391) ... ok
+test src/lib.rs - (line 367) ... ok
+test src/lib.rs - (line 146) ... ok
+test src/lib.rs - (line 270) ... ok
+
+failures:
+
+---- src/lib.rs - (line 33) stdout ----
+error[E0277]: the `?` operator can only be used in a function that returns `Result` or `Option` (or another type that implements `FromResidual`)
+  --> src/lib.rs:52:57
+   |
+33 | fn main() { #[allow(non_snake_case)] fn _doctest_main_src_lib_rs_33_0() {
+   |                                      ---------------------------------- this function should return `Result` or `Option` to accept `?`
+...
+52 | let result = check_first_species(&cantus, &counterpoint)?;
+   |                                                         ^ cannot use the `?` operator in a function that returns `()`
+   |
+help: consider adding return type
+   |
+33 ~ fn main() { #[allow(non_snake_case)] fn _doctest_main_src_lib_rs_33_0() -> Result<(), Box<dyn std::error::Error>> {
+34 | use music_comp_mt::counterpoint::check_first_species;
+...
+54 | assert!(result.violations.is_empty());
+55 +     Ok(())
+   |
+
+error: aborting due to 1 previous error
+
+For more information about this error, try `rustc --explain E0277`.
+Couldn't compile the test.
+
+failures:
+    src/lib.rs - (line 33)
+
+test result: FAILED. 17 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.52s
+
+error: doctest failed, to rerun pass `--doc`

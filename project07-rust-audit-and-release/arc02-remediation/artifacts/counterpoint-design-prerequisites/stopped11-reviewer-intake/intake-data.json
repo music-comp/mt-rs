@@ -1,0 +1,817 @@
+{
+  "utc": "2026-12-10T09:22:25.707461+00:00",
+  "kind": "STATIC immutable-baseline reviewer intake, not candidate/native/acceptance",
+  "baseline": "2debcad7c29e5db19b9aa35f7b7b8bb0c90446bb",
+  "source_snapshot": "/tmp/mt-rs-root10-candidate2",
+  "all166_tuples_exact": true,
+  "tree": "d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd",
+  "source_lock": "Not accessed live; Root pin separately records bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "packet_full_read": {
+    "cc-prompt.md": {
+      "bytes": 43013,
+      "sha256": "1b35bccf55a92e95e86f2947c0519a1d57df6a35e5c5db9467c8db79ad06492f",
+      "lines": 211
+    },
+    "slice-plan.md": {
+      "bytes": 46254,
+      "sha256": "1e30313868354be5e4cfe7b47a36565d3bf19e7ea90484f5d5fa7ae2fa7b4578",
+      "lines": 162
+    },
+    "ledger.md": {
+      "bytes": 6469,
+      "sha256": "ee1755f2b2032b7bca8743ab925c4ed2226c77ea865d2f65f1bdb84f0ce21f01",
+      "lines": 24
+    }
+  },
+  "nine_initial_firstfive_exact": true,
+  "initial_static_checker_failure": "First comparison expected first_five_fields to be a list; actual Root schema is an ID-keyed dict. Assertion failed before query or any output other than creating this owned directory. Corrected comparison reconstructs the ID map and agrees exactly. No criterion or product drift.",
+  "query": {
+    "argv": [
+      "rg",
+      "-n",
+      "--no-heading",
+      "--color",
+      "never",
+      "--hidden",
+      "--no-ignore",
+      "check_first_species|CounterpointResult|CounterpointError|Violation|counterpoint",
+      "--",
+      "CLAUDE.md",
+      "README.md",
+      "assets/ai/CLAUDE-CODE-COVERAGE.md",
+      "crates/mt-cli/src/cli.rs",
+      "crates/mt-cli/src/main.rs",
+      "crates/mt-cli/tests/cli_tests.rs",
+      "crates/mt/examples/distance_matrix.rs",
+      "crates/mt/examples/farthest.rs",
+      "crates/mt/examples/geodesic.rs",
+      "crates/mt/examples/harmonize_melody.rs",
+      "crates/mt/examples/orbit_progression.rs",
+      "crates/mt/examples/oth_ridge_verify.rs",
+      "crates/mt/src/analysis/mod.rs",
+      "crates/mt/src/analysis/roman.rs",
+      "crates/mt/src/analysis/secondary.rs",
+      "crates/mt/src/chord/errors.rs",
+      "crates/mt/src/chord/mod.rs",
+      "crates/mt/src/chord/number.rs",
+      "crates/mt/src/chord/quality.rs",
+      "crates/mt/src/counterpoint/mod.rs",
+      "crates/mt/src/figured_bass/mod.rs",
+      "crates/mt/src/harmonize/candidates.rs",
+      "crates/mt/src/harmonize/canonicalize.rs",
+      "crates/mt/src/harmonize/functional.rs",
+      "crates/mt/src/harmonize/mod.rs",
+      "crates/mt/src/harmonize/viterbi.rs",
+      "crates/mt/src/harmony/common_tones.rs",
+      "crates/mt/src/harmony/compatibility.rs",
+      "crates/mt/src/harmony/diatonic.rs",
+      "crates/mt/src/harmony/mod.rs",
+      "crates/mt/src/harmony/pivot.rs",
+      "crates/mt/src/interval/errors.rs",
+      "crates/mt/src/interval/mod.rs",
+      "crates/mt/src/lib.rs",
+      "crates/mt/src/neo_riemannian/mod.rs",
+      "crates/mt/src/note/errors.rs",
+      "crates/mt/src/note/key_signature.rs",
+      "crates/mt/src/note/mod.rs",
+      "crates/mt/src/note/pitch.rs",
+      "crates/mt/src/note/pitch_symbol.rs",
+      "crates/mt/src/quartal/centrality.rs",
+      "crates/mt/src/quartal/constructors.rs",
+      "crates/mt/src/quartal/conversion.rs",
+      "crates/mt/src/quartal/display.rs",
+      "crates/mt/src/quartal/duality.rs",
+      "crates/mt/src/quartal/error.rs",
+      "crates/mt/src/quartal/functional.rs",
+      "crates/mt/src/quartal/interval.rs",
+      "crates/mt/src/quartal/mod.rs",
+      "crates/mt/src/quartal/modes.rs",
+      "crates/mt/src/quartal/orbit.rs",
+      "crates/mt/src/quartal/types.rs",
+      "crates/mt/src/quartal/verification.rs",
+      "crates/mt/src/quartal/voicing.rs",
+      "crates/mt/src/quintal/base_space.rs",
+      "crates/mt/src/quintal/centrality.rs",
+      "crates/mt/src/quintal/constructors.rs",
+      "crates/mt/src/quintal/display.rs",
+      "crates/mt/src/quintal/distance.rs",
+      "crates/mt/src/quintal/duality.rs",
+      "crates/mt/src/quintal/error.rs",
+      "crates/mt/src/quintal/fiber.rs",
+      "crates/mt/src/quintal/functional.rs",
+      "crates/mt/src/quintal/geodesics.rs",
+      "crates/mt/src/quintal/group.rs",
+      "crates/mt/src/quintal/mod.rs",
+      "crates/mt/src/quintal/modes.rs",
+      "crates/mt/src/quintal/orbit.rs",
+      "crates/mt/src/quintal/stack.rs",
+      "crates/mt/src/quintal/types.rs",
+      "crates/mt/src/quintal/verification.rs",
+      "crates/mt/src/scale/errors.rs",
+      "crates/mt/src/scale/mod.rs",
+      "crates/mt/src/scale/mode.rs",
+      "crates/mt/src/scale/scale_type.rs",
+      "crates/mt/src/set_class/forte.rs",
+      "crates/mt/src/set_class/mod.rs",
+      "crates/mt/src/voice_leading/min_l1.rs",
+      "crates/mt/src/voice_leading/mod.rs",
+      "crates/mt/tests/analysis/mod.rs",
+      "crates/mt/tests/analysis/test_roman.rs",
+      "crates/mt/tests/analysis/test_secondary.rs",
+      "crates/mt/tests/chord/test_chord.rs",
+      "crates/mt/tests/chord/test_enharmonics.rs",
+      "crates/mt/tests/chord/test_identify.rs",
+      "crates/mt/tests/chord/test_number.rs",
+      "crates/mt/tests/chord/test_quality.rs",
+      "crates/mt/tests/chord/test_regex.rs",
+      "crates/mt/tests/counterpoint/mod.rs",
+      "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "crates/mt/tests/coverage.rs",
+      "crates/mt/tests/figured_bass/mod.rs",
+      "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "crates/mt/tests/harmonize/mod.rs",
+      "crates/mt/tests/harmonize/test_harmonize.rs",
+      "crates/mt/tests/harmony/mod.rs",
+      "crates/mt/tests/harmony/test_common_tones.rs",
+      "crates/mt/tests/harmony/test_compatibility.rs",
+      "crates/mt/tests/harmony/test_diatonic.rs",
+      "crates/mt/tests/harmony/test_pivot.rs",
+      "crates/mt/tests/interval/test_between.rs",
+      "crates/mt/tests/interval/test_compound.rs",
+      "crates/mt/tests/interval/test_interval.rs",
+      "crates/mt/tests/neo_riemannian/mod.rs",
+      "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "crates/mt/tests/note/test_enharmonic.rs",
+      "crates/mt/tests/note/test_key_signature.rs",
+      "crates/mt/tests/note/test_note.rs",
+      "crates/mt/tests/note/test_notes_trait.rs",
+      "crates/mt/tests/note/test_pitch.rs",
+      "crates/mt/tests/note/test_pitch_symbol.rs",
+      "crates/mt/tests/quartal/mod.rs",
+      "crates/mt/tests/quartal/test_centrality.rs",
+      "crates/mt/tests/quartal/test_constructors.rs",
+      "crates/mt/tests/quartal/test_display.rs",
+      "crates/mt/tests/quartal/test_duality.rs",
+      "crates/mt/tests/quartal/test_functional.rs",
+      "crates/mt/tests/quartal/test_modes.rs",
+      "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "crates/mt/tests/quartal/test_root_constructors.rs",
+      "crates/mt/tests/quartal/test_types.rs",
+      "crates/mt/tests/quartal/test_verification.rs",
+      "crates/mt/tests/quartal/test_voicing.rs",
+      "crates/mt/tests/quintal/mod.rs",
+      "crates/mt/tests/quintal/test_base_space.rs",
+      "crates/mt/tests/quintal/test_centrality.rs",
+      "crates/mt/tests/quintal/test_constructors.rs",
+      "crates/mt/tests/quintal/test_display.rs",
+      "crates/mt/tests/quintal/test_distance.rs",
+      "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "crates/mt/tests/quintal/test_duality.rs",
+      "crates/mt/tests/quintal/test_fiber.rs",
+      "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "crates/mt/tests/quintal/test_geodesics.rs",
+      "crates/mt/tests/quintal/test_modes.rs",
+      "crates/mt/tests/quintal/test_orbit.rs",
+      "crates/mt/tests/quintal/test_stack_contract.rs",
+      "crates/mt/tests/quintal/test_types.rs",
+      "crates/mt/tests/quintal/test_verification.rs",
+      "crates/mt/tests/scale/test_additional_scales.rs",
+      "crates/mt/tests/scale/test_exotic_scales.rs",
+      "crates/mt/tests/scale/test_identify.rs",
+      "crates/mt/tests/scale/test_regex.rs",
+      "crates/mt/tests/scale/test_scale.rs",
+      "crates/mt/tests/set_class/mod.rs",
+      "crates/mt/tests/set_class/test_set_class.rs",
+      "crates/mt/tests/tests.rs",
+      "crates/mt/tests/voice_leading/mod.rs",
+      "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "crates/mt/tests/voice_leading/test_voice_leading.rs"
+    ],
+    "cwd": "/tmp/mt-rs-root10-candidate2",
+    "exit": 0,
+    "input_paths": [
+      "CLAUDE.md",
+      "README.md",
+      "assets/ai/CLAUDE-CODE-COVERAGE.md",
+      "crates/mt-cli/src/cli.rs",
+      "crates/mt-cli/src/main.rs",
+      "crates/mt-cli/tests/cli_tests.rs",
+      "crates/mt/examples/distance_matrix.rs",
+      "crates/mt/examples/farthest.rs",
+      "crates/mt/examples/geodesic.rs",
+      "crates/mt/examples/harmonize_melody.rs",
+      "crates/mt/examples/orbit_progression.rs",
+      "crates/mt/examples/oth_ridge_verify.rs",
+      "crates/mt/src/analysis/mod.rs",
+      "crates/mt/src/analysis/roman.rs",
+      "crates/mt/src/analysis/secondary.rs",
+      "crates/mt/src/chord/errors.rs",
+      "crates/mt/src/chord/mod.rs",
+      "crates/mt/src/chord/number.rs",
+      "crates/mt/src/chord/quality.rs",
+      "crates/mt/src/counterpoint/mod.rs",
+      "crates/mt/src/figured_bass/mod.rs",
+      "crates/mt/src/harmonize/candidates.rs",
+      "crates/mt/src/harmonize/canonicalize.rs",
+      "crates/mt/src/harmonize/functional.rs",
+      "crates/mt/src/harmonize/mod.rs",
+      "crates/mt/src/harmonize/viterbi.rs",
+      "crates/mt/src/harmony/common_tones.rs",
+      "crates/mt/src/harmony/compatibility.rs",
+      "crates/mt/src/harmony/diatonic.rs",
+      "crates/mt/src/harmony/mod.rs",
+      "crates/mt/src/harmony/pivot.rs",
+      "crates/mt/src/interval/errors.rs",
+      "crates/mt/src/interval/mod.rs",
+      "crates/mt/src/lib.rs",
+      "crates/mt/src/neo_riemannian/mod.rs",
+      "crates/mt/src/note/errors.rs",
+      "crates/mt/src/note/key_signature.rs",
+      "crates/mt/src/note/mod.rs",
+      "crates/mt/src/note/pitch.rs",
+      "crates/mt/src/note/pitch_symbol.rs",
+      "crates/mt/src/quartal/centrality.rs",
+      "crates/mt/src/quartal/constructors.rs",
+      "crates/mt/src/quartal/conversion.rs",
+      "crates/mt/src/quartal/display.rs",
+      "crates/mt/src/quartal/duality.rs",
+      "crates/mt/src/quartal/error.rs",
+      "crates/mt/src/quartal/functional.rs",
+      "crates/mt/src/quartal/interval.rs",
+      "crates/mt/src/quartal/mod.rs",
+      "crates/mt/src/quartal/modes.rs",
+      "crates/mt/src/quartal/orbit.rs",
+      "crates/mt/src/quartal/types.rs",
+      "crates/mt/src/quartal/verification.rs",
+      "crates/mt/src/quartal/voicing.rs",
+      "crates/mt/src/quintal/base_space.rs",
+      "crates/mt/src/quintal/centrality.rs",
+      "crates/mt/src/quintal/constructors.rs",
+      "crates/mt/src/quintal/display.rs",
+      "crates/mt/src/quintal/distance.rs",
+      "crates/mt/src/quintal/duality.rs",
+      "crates/mt/src/quintal/error.rs",
+      "crates/mt/src/quintal/fiber.rs",
+      "crates/mt/src/quintal/functional.rs",
+      "crates/mt/src/quintal/geodesics.rs",
+      "crates/mt/src/quintal/group.rs",
+      "crates/mt/src/quintal/mod.rs",
+      "crates/mt/src/quintal/modes.rs",
+      "crates/mt/src/quintal/orbit.rs",
+      "crates/mt/src/quintal/stack.rs",
+      "crates/mt/src/quintal/types.rs",
+      "crates/mt/src/quintal/verification.rs",
+      "crates/mt/src/scale/errors.rs",
+      "crates/mt/src/scale/mod.rs",
+      "crates/mt/src/scale/mode.rs",
+      "crates/mt/src/scale/scale_type.rs",
+      "crates/mt/src/set_class/forte.rs",
+      "crates/mt/src/set_class/mod.rs",
+      "crates/mt/src/voice_leading/min_l1.rs",
+      "crates/mt/src/voice_leading/mod.rs",
+      "crates/mt/tests/analysis/mod.rs",
+      "crates/mt/tests/analysis/test_roman.rs",
+      "crates/mt/tests/analysis/test_secondary.rs",
+      "crates/mt/tests/chord/test_chord.rs",
+      "crates/mt/tests/chord/test_enharmonics.rs",
+      "crates/mt/tests/chord/test_identify.rs",
+      "crates/mt/tests/chord/test_number.rs",
+      "crates/mt/tests/chord/test_quality.rs",
+      "crates/mt/tests/chord/test_regex.rs",
+      "crates/mt/tests/counterpoint/mod.rs",
+      "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "crates/mt/tests/coverage.rs",
+      "crates/mt/tests/figured_bass/mod.rs",
+      "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "crates/mt/tests/harmonize/mod.rs",
+      "crates/mt/tests/harmonize/test_harmonize.rs",
+      "crates/mt/tests/harmony/mod.rs",
+      "crates/mt/tests/harmony/test_common_tones.rs",
+      "crates/mt/tests/harmony/test_compatibility.rs",
+      "crates/mt/tests/harmony/test_diatonic.rs",
+      "crates/mt/tests/harmony/test_pivot.rs",
+      "crates/mt/tests/interval/test_between.rs",
+      "crates/mt/tests/interval/test_compound.rs",
+      "crates/mt/tests/interval/test_interval.rs",
+      "crates/mt/tests/neo_riemannian/mod.rs",
+      "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "crates/mt/tests/note/test_enharmonic.rs",
+      "crates/mt/tests/note/test_key_signature.rs",
+      "crates/mt/tests/note/test_note.rs",
+      "crates/mt/tests/note/test_notes_trait.rs",
+      "crates/mt/tests/note/test_pitch.rs",
+      "crates/mt/tests/note/test_pitch_symbol.rs",
+      "crates/mt/tests/quartal/mod.rs",
+      "crates/mt/tests/quartal/test_centrality.rs",
+      "crates/mt/tests/quartal/test_constructors.rs",
+      "crates/mt/tests/quartal/test_display.rs",
+      "crates/mt/tests/quartal/test_duality.rs",
+      "crates/mt/tests/quartal/test_functional.rs",
+      "crates/mt/tests/quartal/test_modes.rs",
+      "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "crates/mt/tests/quartal/test_root_constructors.rs",
+      "crates/mt/tests/quartal/test_types.rs",
+      "crates/mt/tests/quartal/test_verification.rs",
+      "crates/mt/tests/quartal/test_voicing.rs",
+      "crates/mt/tests/quintal/mod.rs",
+      "crates/mt/tests/quintal/test_base_space.rs",
+      "crates/mt/tests/quintal/test_centrality.rs",
+      "crates/mt/tests/quintal/test_constructors.rs",
+      "crates/mt/tests/quintal/test_display.rs",
+      "crates/mt/tests/quintal/test_distance.rs",
+      "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "crates/mt/tests/quintal/test_duality.rs",
+      "crates/mt/tests/quintal/test_fiber.rs",
+      "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "crates/mt/tests/quintal/test_geodesics.rs",
+      "crates/mt/tests/quintal/test_modes.rs",
+      "crates/mt/tests/quintal/test_orbit.rs",
+      "crates/mt/tests/quintal/test_stack_contract.rs",
+      "crates/mt/tests/quintal/test_types.rs",
+      "crates/mt/tests/quintal/test_verification.rs",
+      "crates/mt/tests/scale/test_additional_scales.rs",
+      "crates/mt/tests/scale/test_exotic_scales.rs",
+      "crates/mt/tests/scale/test_identify.rs",
+      "crates/mt/tests/scale/test_regex.rs",
+      "crates/mt/tests/scale/test_scale.rs",
+      "crates/mt/tests/set_class/mod.rs",
+      "crates/mt/tests/set_class/test_set_class.rs",
+      "crates/mt/tests/tests.rs",
+      "crates/mt/tests/voice_leading/mod.rs",
+      "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "crates/mt/tests/voice_leading/test_voice_leading.rs"
+    ],
+    "rows": [
+      {
+        "path": "README.md",
+        "line": 13,
+        "text": "This library covers music-theoretic fundamentals through graduate-level theory: notes, intervals, chords, scales, harmony analysis, voice leading, neo-Riemannian transformations, pitch-class set theory, counterpoint, figured bass, and a complete quintal/quartal voice-leading geometry based on the fiber bundle framework.",
+        "classification": "public documentation; narrow teaching migration"
+      },
+      {
+        "path": "README.md",
+        "line": 128,
+        "text": "| `counterpoint` | First-species rule checking (parallel 5ths/8ves, consonance, voice crossing) |",
+        "classification": "public documentation; narrow teaching migration"
+      },
+      {
+        "path": "README.md",
+        "line": 777,
+        "text": "      neo_riemannian/, set_class/, counterpoint/, figured_bass/",
+        "classification": "public documentation; narrow teaching migration"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 2,
+        "text": "use theory::counterpoint::check_first_species;",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 6,
+        "text": "mod counterpoint_tests {",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 14,
+        "text": "    fn test_valid_counterpoint() {",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 30,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 39,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 51,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 64,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 74,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 82,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 90,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 97,
+        "text": "        let counterpoint = [n(NoteLetter::B, 0, 3), n(NoteLetter::G, 0, 4)];",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 100,
+        "text": "        assert_eq!(counterpoint[0].absolute_semitones(), 59);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 102,
+        "text": "        assert_eq!(counterpoint[1].absolute_semitones(), 67);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 104,
+        "text": "        let result = check_first_species(&cantus_firmus, &counterpoint);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 110,
+        "text": "        let genuine_crossing = check_first_species(",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 122,
+        "text": "        let result = check_first_species(&[], &[]);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 131,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "line": 141,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "eleven preserved integration intents/twelve checker calls; allowed tests"
+      },
+      {
+        "path": "crates/mt/tests/counterpoint/mod.rs",
+        "line": 1,
+        "text": "mod test_counterpoint;",
+        "classification": "module wiring, protected"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 3,
+        "text": "/// A counterpoint rule violation.",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 6,
+        "text": "pub struct Violation {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 15,
+        "text": "/// Result of a counterpoint check.",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 18,
+        "text": "pub struct CounterpointResult {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 20,
+        "text": "    pub violations: Vec<Violation>,",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 32,
+        "text": "/// P4(5) is consonant when the counterpoint is above.",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 42,
+        "text": "/// Check two voices against first-species (note-against-note) counterpoint rules.",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 49,
+        "text": "/// 5. No voice crossing (counterpoint should stay above or below cantus firmus)",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 50,
+        "text": "pub fn check_first_species(cantus_firmus: &[Note], counterpoint: &[Note]) -> CounterpointResult {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 51,
+        "text": "    let n = cantus_firmus.len().min(counterpoint.len());",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 53,
+        "text": "        return CounterpointResult {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 61,
+        "text": "    // Determine if counterpoint starts above or below",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 62,
+        "text": "    let cp_above = absolute_pitch(&counterpoint[0]) >= absolute_pitch(&cantus_firmus[0]);",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 65,
+        "text": "        let ic = interval_class(&cantus_firmus[i], &counterpoint[i]);",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 69,
+        "text": "            violations.push(Violation {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 77,
+        "text": "        let cp_pitch = absolute_pitch(&counterpoint[i]);",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 81,
+        "text": "            violations.push(Violation {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 90,
+        "text": "    let first_ic = interval_class(&cantus_firmus[0], &counterpoint[0]);",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 92,
+        "text": "        violations.push(Violation {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 104,
+        "text": "        let last_ic = interval_class(&cantus_firmus[n - 1], &counterpoint[n - 1]);",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 106,
+        "text": "            violations.push(Violation {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 119,
+        "text": "        let prev_ic = interval_class(&cantus_firmus[i - 1], &counterpoint[i - 1]);",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 120,
+        "text": "        let curr_ic = interval_class(&cantus_firmus[i], &counterpoint[i]);",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 123,
+        "text": "            violations.push(Violation {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 136,
+        "text": "    CounterpointResult {",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/counterpoint/mod.rs",
+        "line": 161,
+        "text": "        let result = check_first_species(&cf, &cp);",
+        "classification": "DTO/checker/helper/inline core regression; allowed owner"
+      },
+      {
+        "path": "crates/mt/src/lib.rs",
+        "line": 39,
+        "text": "pub mod counterpoint;",
+        "classification": "public exposure, protected"
+      },
+      {
+        "path": "crates/mt/tests/tests.rs",
+        "line": 1,
+        "text": "mod counterpoint;",
+        "classification": "root test wiring, protected"
+      }
+    ],
+    "path_counts": {
+      "README.md": 3,
+      "crates/mt/src/counterpoint/mod.rs": 26,
+      "crates/mt/src/lib.rs": 1,
+      "crates/mt/tests/counterpoint/mod.rs": 1,
+      "crates/mt/tests/counterpoint/test_counterpoint.rs": 18,
+      "crates/mt/tests/tests.rs": 1
+    },
+    "independent_Python_all_rows_equal": true,
+    "Root_initial_all_rows_equal": true,
+    "no_missing_extra_duplicate_read_errors": true,
+    "limitations": "Lexical projection only; no compiler call graph/full semantic reading of150 files"
+  },
+  "source_read_extents": {
+    "crates/mt/src/counterpoint/mod.rs": {
+      "bytes": 5452,
+      "sha256": "e6996bb00ac2f9b4eb6829e82f7c9522926db846893b4976a44fdf3d9d48d95c",
+      "actual_lines": 167,
+      "loaded_current_full_or_range": [
+        1,
+        167
+      ]
+    },
+    "crates/mt/tests/counterpoint/test_counterpoint.rs": {
+      "bytes": 5076,
+      "sha256": "40cc7e6cdb6e0c6fd5a3c6e5c77f617d3ab0de90c04ac092f076b35083daf626",
+      "actual_lines": 144,
+      "loaded_current_full_or_range": [
+        1,
+        144
+      ]
+    },
+    "crates/mt/tests/counterpoint/mod.rs": {
+      "bytes": 23,
+      "sha256": "d99a7ff7538e0b095db21425b02f5903ddb991d98a688adc0a09ced2f0f44e07",
+      "actual_lines": 1,
+      "loaded_current_full_or_range": [
+        1,
+        1
+      ]
+    },
+    "crates/mt/src/lib.rs": {
+      "bytes": 1605,
+      "sha256": "0869b064f025e53bb903052d02c0584b5c7a73d4f4a4ba62598a91ba0f6b0a30",
+      "actual_lines": 50,
+      "loaded_current_full_or_range": [
+        1,
+        50
+      ]
+    },
+    "crates/mt/tests/tests.rs": {
+      "bytes": 696,
+      "sha256": "d6859a8a5a1ec44b2c2862406d5932998ad4d735641101c66b5ba75471dc4a5a",
+      "actual_lines": 50,
+      "loaded_current_full_or_range": [
+        1,
+        50
+      ]
+    },
+    "crates/mt/src/note/mod.rs": {
+      "bytes": 18585,
+      "sha256": "2b5ec8c8dc6098541a9f4e2b0ae2579a2b10d5f50f4124619c410329709c73ab",
+      "actual_lines": 568,
+      "loaded_current_full_or_range": [
+        1,
+        65
+      ]
+    },
+    "crates/mt/src/note/pitch.rs": {
+      "bytes": 11836,
+      "sha256": "8925bcf2dab9fd75bd0474dec0cfaa61dff7e219ed761170491039453735bc44",
+      "actual_lines": 343,
+      "loaded_current_full_or_range": [
+        1,
+        95
+      ]
+    },
+    "crates/mt/src/note/errors.rs": {
+      "bytes": 1404,
+      "sha256": "3b22225cbbd34ebb595d088b13cfdaf5fc288b8421595734bccca15ade802cf0",
+      "actual_lines": 48,
+      "loaded_current_full_or_range": [
+        1,
+        48
+      ]
+    },
+    "CLAUDE.md": {
+      "bytes": 6254,
+      "sha256": "938bc3d2945b27abd7f0ff4c056dde46796bc2413a8fa2f6d3ee1e12ae7f5160",
+      "actual_lines": 84,
+      "loaded_current_full_or_range": [
+        1,
+        84
+      ]
+    },
+    "Cargo.toml": {
+      "bytes": 68,
+      "sha256": "f80e950fe3b73a22c68cee2c6f82a96e923355dd28fe83b5b1e83f07ea2d4239",
+      "actual_lines": 3,
+      "loaded_current_full_or_range": [
+        1,
+        3
+      ]
+    },
+    "crates/mt/Cargo.toml": {
+      "bytes": 745,
+      "sha256": "9be3b2c636d677cbc3dfcb18b5d47a8209e0124fddd8de01e45c8f736116022e",
+      "actual_lines": 31,
+      "loaded_current_full_or_range": [
+        1,
+        31
+      ]
+    },
+    "crates/mt-cli/Cargo.toml": {
+      "bytes": 628,
+      "sha256": "d20ae0afdaabe9e38e2f81b60b5d9a6e5726ef400f7c43d48ab219f842b1199a",
+      "actual_lines": 24,
+      "loaded_current_full_or_range": [
+        1,
+        24
+      ]
+    },
+    "Makefile": {
+      "bytes": 18298,
+      "sha256": "8c84458ab64eff6cca2b214c8a20f90356b75f7da1245fe7ab86483580270b27",
+      "actual_lines": 445,
+      "loaded_current_full_or_range": [
+        1,
+        445
+      ]
+    }
+  },
+  "README": {
+    "sha256": "8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f",
+    "lines": 796,
+    "own_prior_read": "Complete796-line/17-body source loaded and executed during actual independent10 C2; this immutable baseline is byte-exact. Current static metadata/fence preservation is no new runtime result.",
+    "current_static_all17_fence_metadata_exact": true,
+    "rust_bodies": 15,
+    "compile_fail_bodies": 2,
+    "final_candidate_population": "Not assumed; enumerate every actual final body, preserve all unrelated initial bodies/assertions/directives, run external required features after candidate transfer."
+  },
+  "static_integer_replay": {
+    "checker": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/counterpoint-design-prerequisites/accepted09-author/check_integer_contract.py",
+    "checker_sha256": "d22dff524fb54567da2585e0224f4a572bba427754f7d11ab1a3877d098d27b7",
+    "expected_input": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/counterpoint-design-prerequisites/accepted09-author/root-retained-expected-input.json",
+    "expected_sha256": "7bbd870e5786adf52135a84622b091517c32e6d1a68f195670826ec1f72a3070",
+    "method": "Existing independently authored Python predicate-collection model fully reread and replayed in memory; changed only fixture path to durable Root-retained expected input and __file__ to owned output home. No product imports/execution/new algorithm or theory choice.",
+    "actual_results": "44 complete report cases; eleven dyads both orders; six shape cases;458752 individual Note coordinates; full sound/staff bounds all match. Not all possible Note pairs/lines.",
+    "output": "integer-checks.json"
+  },
+  "contract_intake": {
+    "canonical_design": {
+      "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/counterpoint-design.md",
+      "bytes": 28058,
+      "lines": 147,
+      "sha256": "3e0e2cc4eef0a576997e96661454213804dfd6c8370aa139607aa5c6e730ab98",
+      "loaded": "Complete, including actual accepted10 promotion"
+    },
+    "historical_data_loaded_full": [
+      "counterpoint-design-prerequisites/root-readback.json",
+      "counterpoint-design-prerequisites/query.json",
+      "root-counterpoint-prerequisites/readiness.json",
+      "root-counterpoint-prerequisites/consumer.rs",
+      "root-counterpoint-prerequisites/actual-debug.log",
+      "accepted09-author/check_integer_contract.py",
+      "accepted09-author/root-retained-expected-input.json all44 reports/all11 dyads/allotherfields"
+    ],
+    "guidance": "Own full10 CF/Rust/anti/core/posture/PM/testing/WV/topical/retrospective loads remain attributed to their actual earlier loading, not newly claimed complete reloads. Current consequential review entrypoints, full review-method/independent-verification and complete API39/EH01/EH14/TD05/DC04/DC05 were freshly read; exact report/error/native/closure obligations loaded in current issued packet. No summary/otheractor receipt treated as first loading. Recover any lost consequential contracts before later candidate judgment.",
+    "parent_current_reads": "Project1\u2013103 (clipped50\u201365 recovered); complete project ledger; arc1\u201345/latest static-next12 section+v1.47; complete arc ledger; planning AGENTS full7. Current eleven accepted/integrated, A07 and12\u201314/A10/higher gates open.",
+    "limits": "Static reviewer readiness only; actual candidate/intake/closure/raw evidence unavailable, no native invoked/no live Source or target accessed."
+  }
+}
