@@ -1,0 +1,81 @@
+README.md:120:| `voice_leading` | Optimal voice assignment minimizing total semitone movement |
+README.md:320:In 0.7, `voice_leading::minimal_movement` returns a `Result` and requires
+README.md:334:use music_comp_mt::voice_leading::{minimal_movement, VoiceLeadingError};
+README.md:340:    let total: u64 = result.total_distance;
+README.md:341:    let first_movement: i16 = result.movements[0].semitones;
+README.md:354:equals positional `quintal::l1_distance` for every such pair, because rank
+README.md:725:      harmony/, analysis/, voice_leading/
+crates/mt/src/quintal/mod.rs:20:pub use crate::voice_leading::min_voiced_chord_l1;
+crates/mt/src/harmonize/mod.rs:21://! distance ([`crate::voice_leading::min_voiced_chord_l1`]).
+crates/mt/src/harmonize/mod.rs:71://! - [`crate::voice_leading::min_voiced_chord_l1`] — the edge-weight function.
+crates/mt/examples/orbit_progression.rs:27:use music_comp_mt::voice_leading::min_voiced_chord_l1;
+crates/mt/src/voice_leading/min_l1.rs:5:const PERMS: [[usize; 4]; 24] = [
+crates/mt/src/voice_leading/min_l1.rs:36:/// MIDI order, rank pairing is already optimal and this equals the positional
+crates/mt/src/voice_leading/min_l1.rs:44:/// inequality proves that this positional assignment has minimum total
+crates/mt/src/voice_leading/min_l1.rs:49:    for perm in &PERMS {
+crates/mt/examples/geodesic.rs:29:use music_comp_mt::voice_leading::min_voiced_chord_l1;
+crates/mt/src/harmonize/viterbi.rs:2:use crate::voice_leading::min_voiced_chord_l1;
+crates/mt/src/quartal/mod.rs:67:pub use crate::voice_leading::min_voiced_chord_l1;
+crates/mt/src/lib.rs:50:pub mod voice_leading;
+crates/mt/tests/voice_leading/test_min_l1.rs:5:use theory::voice_leading::{min_voiced_chord_l1, minimal_movement};
+crates/mt/tests/voice_leading/test_min_l1.rs:49:fn assignment_contract_fixed_matcher_equals_positional_literals() {
+crates/mt/tests/voice_leading/test_min_l1.rs:74:        result.total_distance
+crates/mt/tests/voice_leading/test_min_l1.rs:76:    assert_eq!(u64::from(l1_distance(&a, &b)), result.total_distance);
+crates/mt/tests/voice_leading/test_min_l1.rs:99:            result.total_distance,
+crates/mt/tests/voice_leading/test_min_l1.rs:104:            result.total_distance
+crates/mt/tests/voice_leading/test_min_l1.rs:106:        assert_eq!(u64::from(l1_distance(&a, &b)), result.total_distance);
+crates/mt/tests/tests.rs:21:mod voice_leading;
+crates/mt/tests/voice_leading/mod.rs:2:mod test_voice_leading;
+crates/mt/src/voice_leading/mod.rs:31:    pub total_distance: u64,
+crates/mt/src/voice_leading/mod.rs:89:            total_distance: 0,
+crates/mt/src/voice_leading/mod.rs:112:    let mut total_distance = 0u64;
+crates/mt/src/voice_leading/mod.rs:118:        total_distance = checked_add_distance(total_distance, semitones.unsigned_abs())?;
+crates/mt/src/voice_leading/mod.rs:128:        total_distance,
+crates/mt/tests/voice_leading/test_voice_leading.rs:5:use theory::voice_leading::VoiceMovement;
+crates/mt/tests/voice_leading/test_voice_leading.rs:6:use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};
+crates/mt/tests/voice_leading/test_voice_leading.rs:9:mod voice_leading_tests {
+crates/mt/tests/voice_leading/test_voice_leading.rs:23:        let vl = voice_leading::minimal_movement(&chord, &chord).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:24:        assert_eq!(vl.total_distance, 0);
+crates/mt/tests/voice_leading/test_voice_leading.rs:40:            let result = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:45:            assert_eq!(result.total_distance, 0);
+crates/mt/tests/voice_leading/test_voice_leading.rs:47:            assert_eq!(result.movements[0].semitones, 0);
+crates/mt/tests/voice_leading/test_voice_leading.rs:67:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:68:        assert_eq!(vl.total_distance, 3);
+crates/mt/tests/voice_leading/test_voice_leading.rs:85:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:86:        assert_eq!(vl.total_distance, 1);
+crates/mt/tests/voice_leading/test_voice_leading.rs:93:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:94:        assert_eq!(vl.movements[0].semitones, 4); // up
+crates/mt/tests/voice_leading/test_voice_leading.rs:101:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:102:        assert_eq!(vl.movements[0].semitones, -4); // down
+crates/mt/tests/voice_leading/test_voice_leading.rs:107:        let vl = voice_leading::minimal_movement(&[], &[]).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:108:        assert_eq!(vl.total_distance, 0);
+crates/mt/tests/voice_leading/test_voice_leading.rs:124:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:125:        assert_eq!(vl.total_distance, 0); // optimal swaps the pairing
+crates/mt/tests/voice_leading/test_voice_leading.rs:361:            let result = voice_leading::minimal_movement(&case.from, &case.to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:369:            assert_eq!(result.total_distance, case.total, "{}", case.label);
+crates/mt/tests/voice_leading/test_voice_leading.rs:383:                    movement.semitones, case.movements[source_index],
+crates/mt/tests/voice_leading/test_voice_leading.rs:418:            assert_eq!(voice_leading::minimal_movement(from, to), Err(expected));
+crates/mt/tests/voice_leading/test_voice_leading.rs:421:            voice_leading::minimal_movement(&[], &[]).unwrap(),
+crates/mt/tests/voice_leading/test_voice_leading.rs:424:                total_distance: 0,
+crates/mt/tests/voice_leading/test_voice_leading.rs:433:        Ok(voice_leading::minimal_movement(from, to)?)
+crates/mt/tests/voice_leading/test_voice_leading.rs:443:        assert_eq!(public_assignment(&from, &to).unwrap().total_distance, 2);
+crates/mt/tests/voice_leading/test_voice_leading.rs:543:                        voice_leading::minimal_movement(&from, &to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:545:                            .total_distance,
+crates/mt/tests/voice_leading/test_voice_leading.rs:560:                voice_leading::minimal_movement(&case.from, &case.to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:562:                    .total_distance,
+crates/mt/tests/voice_leading/test_voice_leading.rs:584:            voice_leading::minimal_movement(&five_from, &five_to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:586:                .total_distance,
+crates/mt/tests/voice_leading/test_voice_leading.rs:595:            voice_leading::minimal_movement(&six_from, &six_to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:597:                .total_distance,
+crates/mt/tests/voice_leading/test_voice_leading.rs:605:        let small = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:610:        let total_432 = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:625:        let positive_extreme = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:630:        let negative_extreme = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:639:            assert!(value.get("total_distance").is_some());
+crates/mt/tests/voice_leading/test_voice_leading.rs:641:                value["total_distance"].as_u64(),
+crates/mt/tests/voice_leading/test_voice_leading.rs:642:                Some(result.total_distance)
+crates/mt/tests/voice_leading/test_voice_leading.rs:650:                    Some(i64::from(result.movements[0].semitones))
+crates/mt/tests/voice_leading/test_voice_leading.rs:667:        assert_eq!(total_432.total_distance, 432);
+crates/mt/tests/voice_leading/test_voice_leading.rs:668:        assert_eq!(positive_extreme.movements[0].semitones, 3326);
+crates/mt/tests/voice_leading/test_voice_leading.rs:669:        assert_eq!(negative_extreme.movements[0].semitones, -3326);
+crates/mt/tests/voice_leading/test_voice_leading.rs:678:            "movements": [], "total_distance": -1

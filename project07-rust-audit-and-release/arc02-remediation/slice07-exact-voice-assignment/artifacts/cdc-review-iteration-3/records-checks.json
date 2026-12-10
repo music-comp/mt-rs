@@ -1,0 +1,1652 @@
+{
+  "utc": "2026-12-10T02:50:08.008404+00:00",
+  "all78_current_frozen_record_tuples_exact": true,
+  "all54_nonevolving02_tuples_exact": true,
+  "complete02_close_log_prefixes": [
+    "project07-rust-audit-and-release/arc02-remediation/slice07-exact-voice-assignment/artifacts/execution.log",
+    "project07-rust-audit-and-release/arc02-remediation/slice07-exact-voice-assignment/closing-report.md"
+  ],
+  "all4_pre02_close_verifier_prefix_hashes_exact": true,
+  "all9_first5_exact_317dc5ec_and_pre02_baseline": true,
+  "root_S09_child_removal_is_actual_original_restoration": true,
+  "query_state_actual_bytes": 35177,
+  "query_state_actual_sha256": "7b550fd12d0d84f4a1cf7390f6a821e1b657260a7e2d7ab6649dd1ef10f50879",
+  "six_sibling_artifact_tuples_exact": true,
+  "queries": [
+    {
+      "query": "assignment_calls",
+      "argv": [
+        "rg",
+        "--no-ignore",
+        "--hidden",
+        "-n",
+        "--with-filename",
+        "--no-heading",
+        "--color",
+        "never",
+        "--",
+        "minimal_movement|VoiceLeading|VoiceMovement|min_voiced_chord_l1",
+        "CLAUDE.md",
+        "README.md",
+        "assets/ai/CLAUDE-CODE-COVERAGE.md",
+        "crates/mt-cli/src/cli.rs",
+        "crates/mt-cli/src/main.rs",
+        "crates/mt-cli/tests/cli_tests.rs",
+        "crates/mt/examples/distance_matrix.rs",
+        "crates/mt/examples/farthest.rs",
+        "crates/mt/examples/geodesic.rs",
+        "crates/mt/examples/harmonize_melody.rs",
+        "crates/mt/examples/orbit_progression.rs",
+        "crates/mt/examples/oth_ridge_verify.rs",
+        "crates/mt/src/analysis/mod.rs",
+        "crates/mt/src/analysis/roman.rs",
+        "crates/mt/src/analysis/secondary.rs",
+        "crates/mt/src/chord/errors.rs",
+        "crates/mt/src/chord/mod.rs",
+        "crates/mt/src/chord/number.rs",
+        "crates/mt/src/chord/quality.rs",
+        "crates/mt/src/counterpoint/mod.rs",
+        "crates/mt/src/figured_bass/mod.rs",
+        "crates/mt/src/harmonize/candidates.rs",
+        "crates/mt/src/harmonize/canonicalize.rs",
+        "crates/mt/src/harmonize/functional.rs",
+        "crates/mt/src/harmonize/mod.rs",
+        "crates/mt/src/harmonize/viterbi.rs",
+        "crates/mt/src/harmony/common_tones.rs",
+        "crates/mt/src/harmony/compatibility.rs",
+        "crates/mt/src/harmony/diatonic.rs",
+        "crates/mt/src/harmony/mod.rs",
+        "crates/mt/src/harmony/pivot.rs",
+        "crates/mt/src/interval/errors.rs",
+        "crates/mt/src/interval/mod.rs",
+        "crates/mt/src/lib.rs",
+        "crates/mt/src/neo_riemannian/mod.rs",
+        "crates/mt/src/note/errors.rs",
+        "crates/mt/src/note/key_signature.rs",
+        "crates/mt/src/note/mod.rs",
+        "crates/mt/src/note/pitch.rs",
+        "crates/mt/src/note/pitch_symbol.rs",
+        "crates/mt/src/quartal/centrality.rs",
+        "crates/mt/src/quartal/constructors.rs",
+        "crates/mt/src/quartal/conversion.rs",
+        "crates/mt/src/quartal/display.rs",
+        "crates/mt/src/quartal/duality.rs",
+        "crates/mt/src/quartal/error.rs",
+        "crates/mt/src/quartal/functional.rs",
+        "crates/mt/src/quartal/interval.rs",
+        "crates/mt/src/quartal/mod.rs",
+        "crates/mt/src/quartal/modes.rs",
+        "crates/mt/src/quartal/orbit.rs",
+        "crates/mt/src/quartal/types.rs",
+        "crates/mt/src/quartal/verification.rs",
+        "crates/mt/src/quartal/voicing.rs",
+        "crates/mt/src/quintal/base_space.rs",
+        "crates/mt/src/quintal/centrality.rs",
+        "crates/mt/src/quintal/constructors.rs",
+        "crates/mt/src/quintal/display.rs",
+        "crates/mt/src/quintal/distance.rs",
+        "crates/mt/src/quintal/duality.rs",
+        "crates/mt/src/quintal/error.rs",
+        "crates/mt/src/quintal/fiber.rs",
+        "crates/mt/src/quintal/functional.rs",
+        "crates/mt/src/quintal/geodesics.rs",
+        "crates/mt/src/quintal/group.rs",
+        "crates/mt/src/quintal/mod.rs",
+        "crates/mt/src/quintal/modes.rs",
+        "crates/mt/src/quintal/orbit.rs",
+        "crates/mt/src/quintal/stack.rs",
+        "crates/mt/src/quintal/types.rs",
+        "crates/mt/src/quintal/verification.rs",
+        "crates/mt/src/scale/errors.rs",
+        "crates/mt/src/scale/mod.rs",
+        "crates/mt/src/scale/mode.rs",
+        "crates/mt/src/scale/scale_type.rs",
+        "crates/mt/src/set_class/forte.rs",
+        "crates/mt/src/set_class/mod.rs",
+        "crates/mt/src/voice_leading/min_l1.rs",
+        "crates/mt/src/voice_leading/mod.rs",
+        "crates/mt/tests/analysis/mod.rs",
+        "crates/mt/tests/analysis/test_roman.rs",
+        "crates/mt/tests/analysis/test_secondary.rs",
+        "crates/mt/tests/chord/test_chord.rs",
+        "crates/mt/tests/chord/test_enharmonics.rs",
+        "crates/mt/tests/chord/test_identify.rs",
+        "crates/mt/tests/chord/test_number.rs",
+        "crates/mt/tests/chord/test_quality.rs",
+        "crates/mt/tests/chord/test_regex.rs",
+        "crates/mt/tests/counterpoint/mod.rs",
+        "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "crates/mt/tests/coverage.rs",
+        "crates/mt/tests/figured_bass/mod.rs",
+        "crates/mt/tests/figured_bass/test_figured_bass.rs",
+        "crates/mt/tests/harmonize/mod.rs",
+        "crates/mt/tests/harmonize/test_harmonize.rs",
+        "crates/mt/tests/harmony/mod.rs",
+        "crates/mt/tests/harmony/test_common_tones.rs",
+        "crates/mt/tests/harmony/test_compatibility.rs",
+        "crates/mt/tests/harmony/test_diatonic.rs",
+        "crates/mt/tests/harmony/test_pivot.rs",
+        "crates/mt/tests/interval/test_between.rs",
+        "crates/mt/tests/interval/test_compound.rs",
+        "crates/mt/tests/interval/test_interval.rs",
+        "crates/mt/tests/neo_riemannian/mod.rs",
+        "crates/mt/tests/neo_riemannian/test_nr.rs",
+        "crates/mt/tests/note/test_enharmonic.rs",
+        "crates/mt/tests/note/test_key_signature.rs",
+        "crates/mt/tests/note/test_note.rs",
+        "crates/mt/tests/note/test_notes_trait.rs",
+        "crates/mt/tests/note/test_pitch.rs",
+        "crates/mt/tests/note/test_pitch_symbol.rs",
+        "crates/mt/tests/quartal/mod.rs",
+        "crates/mt/tests/quartal/test_centrality.rs",
+        "crates/mt/tests/quartal/test_constructors.rs",
+        "crates/mt/tests/quartal/test_display.rs",
+        "crates/mt/tests/quartal/test_duality.rs",
+        "crates/mt/tests/quartal/test_functional.rs",
+        "crates/mt/tests/quartal/test_modes.rs",
+        "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+        "crates/mt/tests/quartal/test_root_constructors.rs",
+        "crates/mt/tests/quartal/test_types.rs",
+        "crates/mt/tests/quartal/test_verification.rs",
+        "crates/mt/tests/quartal/test_voicing.rs",
+        "crates/mt/tests/quintal/mod.rs",
+        "crates/mt/tests/quintal/test_base_space.rs",
+        "crates/mt/tests/quintal/test_centrality.rs",
+        "crates/mt/tests/quintal/test_constructors.rs",
+        "crates/mt/tests/quintal/test_display.rs",
+        "crates/mt/tests/quintal/test_distance.rs",
+        "crates/mt/tests/quintal/test_distance_matrix.rs",
+        "crates/mt/tests/quintal/test_duality.rs",
+        "crates/mt/tests/quintal/test_fiber.rs",
+        "crates/mt/tests/quintal/test_fiber_orbits.rs",
+        "crates/mt/tests/quintal/test_geodesics.rs",
+        "crates/mt/tests/quintal/test_modes.rs",
+        "crates/mt/tests/quintal/test_orbit.rs",
+        "crates/mt/tests/quintal/test_stack_contract.rs",
+        "crates/mt/tests/quintal/test_types.rs",
+        "crates/mt/tests/quintal/test_verification.rs",
+        "crates/mt/tests/scale/test_additional_scales.rs",
+        "crates/mt/tests/scale/test_exotic_scales.rs",
+        "crates/mt/tests/scale/test_identify.rs",
+        "crates/mt/tests/scale/test_regex.rs",
+        "crates/mt/tests/scale/test_scale.rs",
+        "crates/mt/tests/set_class/mod.rs",
+        "crates/mt/tests/set_class/test_set_class.rs",
+        "crates/mt/tests/tests.rs",
+        "crates/mt/tests/voice_leading/mod.rs",
+        "crates/mt/tests/voice_leading/test_min_l1.rs",
+        "crates/mt/tests/voice_leading/test_voice_leading.rs"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "started_utc": "2026-12-10T02:50:07.905649+00:00",
+      "exit": 0,
+      "stdout_sha256": "35f96790bdc60510bf62f65ab619617b3e9d6f069c6800e71f60da24f51ad195",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 94,
+      "paths": 11,
+      "fresh_python_full150_row_equality": true,
+      "complete_doer_row_equality": true,
+      "header5_6_assertions": true,
+      "old02_only_rows": [
+        [
+          "crates/mt/tests/voice_leading/test_voice_leading.rs",
+          4,
+          "use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};"
+        ],
+        [
+          "crates/mt/tests/voice_leading/test_voice_leading.rs",
+          6,
+          "use theory::voice_leading::VoiceMovement;"
+        ]
+      ],
+      "new03_only_rows": [
+        [
+          "crates/mt/tests/voice_leading/test_voice_leading.rs",
+          5,
+          "use theory::voice_leading::VoiceMovement;"
+        ],
+        [
+          "crates/mt/tests/voice_leading/test_voice_leading.rs",
+          6,
+          "use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};"
+        ]
+      ]
+    },
+    {
+      "query": "width_and_metric",
+      "argv": [
+        "rg",
+        "--no-ignore",
+        "--hidden",
+        "-n",
+        "--with-filename",
+        "--no-heading",
+        "--color",
+        "never",
+        "--",
+        "total_distance|\\.semitones|voice_leading|positional|PERMS",
+        "CLAUDE.md",
+        "README.md",
+        "assets/ai/CLAUDE-CODE-COVERAGE.md",
+        "crates/mt-cli/src/cli.rs",
+        "crates/mt-cli/src/main.rs",
+        "crates/mt-cli/tests/cli_tests.rs",
+        "crates/mt/examples/distance_matrix.rs",
+        "crates/mt/examples/farthest.rs",
+        "crates/mt/examples/geodesic.rs",
+        "crates/mt/examples/harmonize_melody.rs",
+        "crates/mt/examples/orbit_progression.rs",
+        "crates/mt/examples/oth_ridge_verify.rs",
+        "crates/mt/src/analysis/mod.rs",
+        "crates/mt/src/analysis/roman.rs",
+        "crates/mt/src/analysis/secondary.rs",
+        "crates/mt/src/chord/errors.rs",
+        "crates/mt/src/chord/mod.rs",
+        "crates/mt/src/chord/number.rs",
+        "crates/mt/src/chord/quality.rs",
+        "crates/mt/src/counterpoint/mod.rs",
+        "crates/mt/src/figured_bass/mod.rs",
+        "crates/mt/src/harmonize/candidates.rs",
+        "crates/mt/src/harmonize/canonicalize.rs",
+        "crates/mt/src/harmonize/functional.rs",
+        "crates/mt/src/harmonize/mod.rs",
+        "crates/mt/src/harmonize/viterbi.rs",
+        "crates/mt/src/harmony/common_tones.rs",
+        "crates/mt/src/harmony/compatibility.rs",
+        "crates/mt/src/harmony/diatonic.rs",
+        "crates/mt/src/harmony/mod.rs",
+        "crates/mt/src/harmony/pivot.rs",
+        "crates/mt/src/interval/errors.rs",
+        "crates/mt/src/interval/mod.rs",
+        "crates/mt/src/lib.rs",
+        "crates/mt/src/neo_riemannian/mod.rs",
+        "crates/mt/src/note/errors.rs",
+        "crates/mt/src/note/key_signature.rs",
+        "crates/mt/src/note/mod.rs",
+        "crates/mt/src/note/pitch.rs",
+        "crates/mt/src/note/pitch_symbol.rs",
+        "crates/mt/src/quartal/centrality.rs",
+        "crates/mt/src/quartal/constructors.rs",
+        "crates/mt/src/quartal/conversion.rs",
+        "crates/mt/src/quartal/display.rs",
+        "crates/mt/src/quartal/duality.rs",
+        "crates/mt/src/quartal/error.rs",
+        "crates/mt/src/quartal/functional.rs",
+        "crates/mt/src/quartal/interval.rs",
+        "crates/mt/src/quartal/mod.rs",
+        "crates/mt/src/quartal/modes.rs",
+        "crates/mt/src/quartal/orbit.rs",
+        "crates/mt/src/quartal/types.rs",
+        "crates/mt/src/quartal/verification.rs",
+        "crates/mt/src/quartal/voicing.rs",
+        "crates/mt/src/quintal/base_space.rs",
+        "crates/mt/src/quintal/centrality.rs",
+        "crates/mt/src/quintal/constructors.rs",
+        "crates/mt/src/quintal/display.rs",
+        "crates/mt/src/quintal/distance.rs",
+        "crates/mt/src/quintal/duality.rs",
+        "crates/mt/src/quintal/error.rs",
+        "crates/mt/src/quintal/fiber.rs",
+        "crates/mt/src/quintal/functional.rs",
+        "crates/mt/src/quintal/geodesics.rs",
+        "crates/mt/src/quintal/group.rs",
+        "crates/mt/src/quintal/mod.rs",
+        "crates/mt/src/quintal/modes.rs",
+        "crates/mt/src/quintal/orbit.rs",
+        "crates/mt/src/quintal/stack.rs",
+        "crates/mt/src/quintal/types.rs",
+        "crates/mt/src/quintal/verification.rs",
+        "crates/mt/src/scale/errors.rs",
+        "crates/mt/src/scale/mod.rs",
+        "crates/mt/src/scale/mode.rs",
+        "crates/mt/src/scale/scale_type.rs",
+        "crates/mt/src/set_class/forte.rs",
+        "crates/mt/src/set_class/mod.rs",
+        "crates/mt/src/voice_leading/min_l1.rs",
+        "crates/mt/src/voice_leading/mod.rs",
+        "crates/mt/tests/analysis/mod.rs",
+        "crates/mt/tests/analysis/test_roman.rs",
+        "crates/mt/tests/analysis/test_secondary.rs",
+        "crates/mt/tests/chord/test_chord.rs",
+        "crates/mt/tests/chord/test_enharmonics.rs",
+        "crates/mt/tests/chord/test_identify.rs",
+        "crates/mt/tests/chord/test_number.rs",
+        "crates/mt/tests/chord/test_quality.rs",
+        "crates/mt/tests/chord/test_regex.rs",
+        "crates/mt/tests/counterpoint/mod.rs",
+        "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "crates/mt/tests/coverage.rs",
+        "crates/mt/tests/figured_bass/mod.rs",
+        "crates/mt/tests/figured_bass/test_figured_bass.rs",
+        "crates/mt/tests/harmonize/mod.rs",
+        "crates/mt/tests/harmonize/test_harmonize.rs",
+        "crates/mt/tests/harmony/mod.rs",
+        "crates/mt/tests/harmony/test_common_tones.rs",
+        "crates/mt/tests/harmony/test_compatibility.rs",
+        "crates/mt/tests/harmony/test_diatonic.rs",
+        "crates/mt/tests/harmony/test_pivot.rs",
+        "crates/mt/tests/interval/test_between.rs",
+        "crates/mt/tests/interval/test_compound.rs",
+        "crates/mt/tests/interval/test_interval.rs",
+        "crates/mt/tests/neo_riemannian/mod.rs",
+        "crates/mt/tests/neo_riemannian/test_nr.rs",
+        "crates/mt/tests/note/test_enharmonic.rs",
+        "crates/mt/tests/note/test_key_signature.rs",
+        "crates/mt/tests/note/test_note.rs",
+        "crates/mt/tests/note/test_notes_trait.rs",
+        "crates/mt/tests/note/test_pitch.rs",
+        "crates/mt/tests/note/test_pitch_symbol.rs",
+        "crates/mt/tests/quartal/mod.rs",
+        "crates/mt/tests/quartal/test_centrality.rs",
+        "crates/mt/tests/quartal/test_constructors.rs",
+        "crates/mt/tests/quartal/test_display.rs",
+        "crates/mt/tests/quartal/test_duality.rs",
+        "crates/mt/tests/quartal/test_functional.rs",
+        "crates/mt/tests/quartal/test_modes.rs",
+        "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+        "crates/mt/tests/quartal/test_root_constructors.rs",
+        "crates/mt/tests/quartal/test_types.rs",
+        "crates/mt/tests/quartal/test_verification.rs",
+        "crates/mt/tests/quartal/test_voicing.rs",
+        "crates/mt/tests/quintal/mod.rs",
+        "crates/mt/tests/quintal/test_base_space.rs",
+        "crates/mt/tests/quintal/test_centrality.rs",
+        "crates/mt/tests/quintal/test_constructors.rs",
+        "crates/mt/tests/quintal/test_display.rs",
+        "crates/mt/tests/quintal/test_distance.rs",
+        "crates/mt/tests/quintal/test_distance_matrix.rs",
+        "crates/mt/tests/quintal/test_duality.rs",
+        "crates/mt/tests/quintal/test_fiber.rs",
+        "crates/mt/tests/quintal/test_fiber_orbits.rs",
+        "crates/mt/tests/quintal/test_geodesics.rs",
+        "crates/mt/tests/quintal/test_modes.rs",
+        "crates/mt/tests/quintal/test_orbit.rs",
+        "crates/mt/tests/quintal/test_stack_contract.rs",
+        "crates/mt/tests/quintal/test_types.rs",
+        "crates/mt/tests/quintal/test_verification.rs",
+        "crates/mt/tests/scale/test_additional_scales.rs",
+        "crates/mt/tests/scale/test_exotic_scales.rs",
+        "crates/mt/tests/scale/test_identify.rs",
+        "crates/mt/tests/scale/test_regex.rs",
+        "crates/mt/tests/scale/test_scale.rs",
+        "crates/mt/tests/set_class/mod.rs",
+        "crates/mt/tests/set_class/test_set_class.rs",
+        "crates/mt/tests/tests.rs",
+        "crates/mt/tests/voice_leading/mod.rs",
+        "crates/mt/tests/voice_leading/test_min_l1.rs",
+        "crates/mt/tests/voice_leading/test_voice_leading.rs"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "started_utc": "2026-12-10T02:50:07.934598+00:00",
+      "exit": 0,
+      "stdout_sha256": "63d5cbb639535a53edba3f3510aae552f249eb7851ba057d5378c7d6d29cb590",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lines": 81,
+      "paths": 14,
+      "fresh_python_full150_row_equality": true,
+      "complete_doer_row_equality": true,
+      "header5_6_assertions": true,
+      "old02_only_rows": [
+        [
+          "crates/mt/tests/voice_leading/test_voice_leading.rs",
+          4,
+          "use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};"
+        ],
+        [
+          "crates/mt/tests/voice_leading/test_voice_leading.rs",
+          6,
+          "use theory::voice_leading::VoiceMovement;"
+        ]
+      ],
+      "new03_only_rows": [
+        [
+          "crates/mt/tests/voice_leading/test_voice_leading.rs",
+          5,
+          "use theory::voice_leading::VoiceMovement;"
+        ],
+        [
+          "crates/mt/tests/voice_leading/test_voice_leading.rs",
+          6,
+          "use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};"
+        ]
+      ]
+    }
+  ],
+  "all175_TSV_full_query_path_line_source_tuples_exact_once": true,
+  "classifications": [
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/quintal/mod.rs",
+      "line": "20",
+      "classification": "protected-docs-and-reexports",
+      "complete_source_line": "pub use crate::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "README.md",
+      "line": "320",
+      "classification": "user-documentation",
+      "complete_source_line": "In 0.7, `voice_leading::minimal_movement` returns a `Result` and requires"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "README.md",
+      "line": "322",
+      "classification": "user-documentation",
+      "complete_source_line": "`VoiceLeadingError::LengthMismatch`; two empty slices succeed with an empty"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "README.md",
+      "line": "328",
+      "classification": "user-documentation",
+      "complete_source_line": "`VoiceLeadingError::DistanceOverflow`. These result and width changes, and"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "README.md",
+      "line": "334",
+      "classification": "user-documentation",
+      "complete_source_line": "use music_comp_mt::voice_leading::{minimal_movement, VoiceLeadingError};"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "README.md",
+      "line": "339",
+      "classification": "user-documentation",
+      "complete_source_line": "    let result = minimal_movement(&from, &to)?;"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "README.md",
+      "line": "346",
+      "classification": "user-documentation",
+      "complete_source_line": "    assert!(matches!(minimal_movement(&from, &to[..1]),"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "README.md",
+      "line": "347",
+      "classification": "user-documentation",
+      "complete_source_line": "        Err(VoiceLeadingError::LengthMismatch { from: 2, to: 1 })));"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "README.md",
+      "line": "352",
+      "classification": "user-documentation",
+      "complete_source_line": "The bounded `min_voiced_chord_l1` helper remains a separate four-voice API for"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "line": "47",
+      "classification": "protected-fixed-matcher-owner",
+      "complete_source_line": "pub fn min_voiced_chord_l1(a: &VoicedChord, b: &VoicedChord) -> u32 {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": "27",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "use music_comp_mt::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": "184",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "            let cost = min_voiced_chord_l1(prev, &root);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": "390",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "            let c = min_voiced_chord_l1(&progression[i - 1], chord);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": "447",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "        assert_eq!(min_voiced_chord_l1(&previous, &selected), 0);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": "453",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "        assert_eq!(min_voiced_chord_l1(&high_previous, &high_selected), 0);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "line": "21",
+      "classification": "protected-docs-and-reexports",
+      "complete_source_line": "//! distance ([`crate::voice_leading::min_voiced_chord_l1`])."
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "line": "71",
+      "classification": "protected-docs-and-reexports",
+      "complete_source_line": "//! - [`crate::voice_leading::min_voiced_chord_l1`] \u2014 the edge-weight function."
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": "2",
+      "classification": "protected-fixed-matcher-runtime-consumer",
+      "complete_source_line": "use crate::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": "40",
+      "classification": "protected-fixed-matcher-runtime-consumer",
+      "complete_source_line": "                let edge_cost = min_voiced_chord_l1(c_prev, c_new);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": "91",
+      "classification": "protected-fixed-matcher-runtime-consumer",
+      "complete_source_line": "                .map(|w| min_voiced_chord_l1(&w[0], &w[1]))"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": "126",
+      "classification": "protected-fixed-matcher-runtime-consumer",
+      "complete_source_line": "        // Edge a\u2192c = min_voiced_chord_l1(a, c)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": "127",
+      "classification": "protected-fixed-matcher-runtime-consumer",
+      "complete_source_line": "        // Edge b\u2192c = min_voiced_chord_l1(b, c)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": "128",
+      "classification": "protected-fixed-matcher-runtime-consumer",
+      "complete_source_line": "        let ac = min_voiced_chord_l1(&a, &c);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": "129",
+      "classification": "protected-fixed-matcher-runtime-consumer",
+      "complete_source_line": "        let bc = min_voiced_chord_l1(&b, &c);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "5",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "use theory::voice_leading::{min_voiced_chord_l1, minimal_movement};"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "30",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "    assert_eq!(min_voiced_chord_l1(&a, &a), 0);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "37",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "    assert_eq!(min_voiced_chord_l1(&a, &b), min_voiced_chord_l1(&b, &a));"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "45",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "    assert_eq!(min_voiced_chord_l1(&a, &b), 4);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "59",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "        assert_eq!(min_voiced_chord_l1(&a, &b), expected);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "70",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "    let result = minimal_movement(&a_notes, &b_notes).expect(\"equal voice counts\");"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "73",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "        u64::from(min_voiced_chord_l1(&a, &b)),"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "92",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "        let l1 = min_voiced_chord_l1(&a, &b);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "95",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "        let result = minimal_movement(&a_notes, &b_notes).expect(\"equal voice counts\");"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "100",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "            \"mismatch for {:?} \u2192 {:?}: min_l1={}, minimal_movement={}\","
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": "29",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "use music_comp_mt::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": "164",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "        let cost = min_voiced_chord_l1(start_vc, end_vc);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": "203",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "                let cost = min_voiced_chord_l1(prev, &candidate);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": "232",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "        .map(|w| min_voiced_chord_l1(&w[0], &w[1]))"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": "250",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "            let c = min_voiced_chord_l1(&voicings[i - 1], chord);"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/quartal/mod.rs",
+      "line": "67",
+      "classification": "protected-docs-and-reexports",
+      "complete_source_line": "pub use crate::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "5",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "use theory::voice_leading::VoiceMovement;"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "6",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "23",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&chord, &chord).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "40",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            let result = voice_leading::minimal_movement("
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "67",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "85",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "93",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "101",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "107",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&[], &[]).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "124",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "361",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            let result = voice_leading::minimal_movement(&case.from, &case.to)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "405",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                VoiceLeadingError::LengthMismatch { from: 0, to: 1 },"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "410",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                VoiceLeadingError::LengthMismatch { from: 1, to: 0 },"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "415",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                VoiceLeadingError::LengthMismatch { from: 2, to: 1 },"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "418",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            assert_eq!(voice_leading::minimal_movement(from, to), Err(expected));"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "421",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            voice_leading::minimal_movement(&[], &[]).unwrap(),"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "422",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            VoiceLeading {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "432",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "    ) -> Result<VoiceLeading, Box<dyn Error + Send + Sync>> {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "433",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        Ok(voice_leading::minimal_movement(from, to)?)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "439",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_error_traits::<VoiceLeadingError>();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "447",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            err.downcast_ref::<VoiceLeadingError>(),"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "448",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            Some(&VoiceLeadingError::LengthMismatch { from: 1, to: 0 })"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "453",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            VoiceLeadingError::DistanceOverflow.to_string(),"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "543",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                        voice_leading::minimal_movement(&from, &to)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "560",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                voice_leading::minimal_movement(&case.from, &case.to)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "584",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            voice_leading::minimal_movement(&five_from, &five_to)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "595",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            voice_leading::minimal_movement(&six_from, &six_to)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "605",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let small = voice_leading::minimal_movement("
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "610",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let total_432 = voice_leading::minimal_movement("
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "625",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let positive_extreme = voice_leading::minimal_movement("
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "630",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let negative_extreme = voice_leading::minimal_movement("
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "653",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            let decoded: VoiceLeading = serde_json::from_value(value.clone()).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "664",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            let with_unknown = serde_json::from_value::<VoiceLeading>(with_unknown).unwrap();"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "671",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let wrong_positive: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "674",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let wrong_negative: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "677",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let negative_total: Result<VoiceLeading, _> = serde_json::from_value(serde_json::json!({"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "3",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "pub use min_l1::min_voiced_chord_l1;"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "15",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "pub struct VoiceMovement {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "28",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "pub struct VoiceLeading {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "29",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "    pub movements: Vec<VoiceMovement>,"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "36",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "pub enum VoiceLeadingError {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "43",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "impl fmt::Display for VoiceLeadingError {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "54",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "impl Error for VoiceLeadingError {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "75",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "/// Returns [`VoiceLeadingError::LengthMismatch`] when the slice lengths"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "76",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "/// differ. Returns [`VoiceLeadingError::DistanceOverflow`] if the checked"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "78",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "pub fn minimal_movement(from: &[Note], to: &[Note]) -> Result<VoiceLeading, VoiceLeadingError> {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "80",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "        return Err(VoiceLeadingError::LengthMismatch {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "87",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "        return Ok(VoiceLeading {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "119",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "        movements.push(VoiceMovement {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "126",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "    Ok(VoiceLeading {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "132",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "fn checked_add_distance(total: u64, distance: u16) -> Result<u64, VoiceLeadingError> {"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "135",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "        .ok_or(VoiceLeadingError::DistanceOverflow)"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "140",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "    use super::{checked_add_distance, VoiceLeadingError};"
+    },
+    {
+      "query": "assignment_calls",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "148",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "            Err(VoiceLeadingError::DistanceOverflow)"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "README.md",
+      "line": "120",
+      "classification": "user-documentation",
+      "complete_source_line": "| `voice_leading` | Optimal voice assignment minimizing total semitone movement |"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "README.md",
+      "line": "320",
+      "classification": "user-documentation",
+      "complete_source_line": "In 0.7, `voice_leading::minimal_movement` returns a `Result` and requires"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "README.md",
+      "line": "334",
+      "classification": "user-documentation",
+      "complete_source_line": "use music_comp_mt::voice_leading::{minimal_movement, VoiceLeadingError};"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "README.md",
+      "line": "340",
+      "classification": "user-documentation",
+      "complete_source_line": "    let total: u64 = result.total_distance;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "README.md",
+      "line": "341",
+      "classification": "user-documentation",
+      "complete_source_line": "    let first_movement: i16 = result.movements[0].semitones;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "README.md",
+      "line": "354",
+      "classification": "user-documentation",
+      "complete_source_line": "equals positional `quintal::l1_distance` for every such pair, because rank"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "README.md",
+      "line": "725",
+      "classification": "user-documentation",
+      "complete_source_line": "      harmony/, analysis/, voice_leading/"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/quintal/mod.rs",
+      "line": "20",
+      "classification": "protected-docs-and-reexports",
+      "complete_source_line": "pub use crate::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "line": "21",
+      "classification": "protected-docs-and-reexports",
+      "complete_source_line": "//! distance ([`crate::voice_leading::min_voiced_chord_l1`])."
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "line": "71",
+      "classification": "protected-docs-and-reexports",
+      "complete_source_line": "//! - [`crate::voice_leading::min_voiced_chord_l1`] \u2014 the edge-weight function."
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "line": "5",
+      "classification": "protected-fixed-matcher-owner",
+      "complete_source_line": "const PERMS: [[usize; 4]; 24] = ["
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "line": "36",
+      "classification": "protected-fixed-matcher-owner",
+      "complete_source_line": "/// MIDI order, rank pairing is already optimal and this equals the positional"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "line": "44",
+      "classification": "protected-fixed-matcher-owner",
+      "complete_source_line": "/// inequality proves that this positional assignment has minimum total"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/min_l1.rs",
+      "line": "49",
+      "classification": "protected-fixed-matcher-owner",
+      "complete_source_line": "    for perm in &PERMS {"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": "2",
+      "classification": "protected-fixed-matcher-runtime-consumer",
+      "complete_source_line": "use crate::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": "27",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "use music_comp_mt::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": "29",
+      "classification": "protected-fixed-matcher-examples",
+      "complete_source_line": "use music_comp_mt::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/lib.rs",
+      "line": "50",
+      "classification": "module-and-test-wiring",
+      "complete_source_line": "pub mod voice_leading;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/quartal/mod.rs",
+      "line": "67",
+      "classification": "protected-docs-and-reexports",
+      "complete_source_line": "pub use crate::voice_leading::min_voiced_chord_l1;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "5",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "use theory::voice_leading::{min_voiced_chord_l1, minimal_movement};"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "49",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "fn assignment_contract_fixed_matcher_equals_positional_literals() {"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "74",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "        result.total_distance"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "76",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "    assert_eq!(u64::from(l1_distance(&a, &b)), result.total_distance);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "99",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "            result.total_distance,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "104",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "            result.total_distance"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "line": "106",
+      "classification": "fixed-matcher-and-generic-cross-check-tests",
+      "complete_source_line": "        assert_eq!(u64::from(l1_distance(&a, &b)), result.total_distance);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/tests.rs",
+      "line": "21",
+      "classification": "module-and-test-wiring",
+      "complete_source_line": "mod voice_leading;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "31",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "    pub total_distance: u64,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "89",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "            total_distance: 0,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "112",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "    let mut total_distance = 0u64;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "118",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "        total_distance = checked_add_distance(total_distance, semitones.unsigned_abs())?;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/src/voice_leading/mod.rs",
+      "line": "128",
+      "classification": "generic-assignment-owner",
+      "complete_source_line": "        total_distance,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "5",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "use theory::voice_leading::VoiceMovement;"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "6",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "9",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "mod voice_leading_tests {"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "23",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&chord, &chord).unwrap();"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "24",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(vl.total_distance, 0);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "40",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            let result = voice_leading::minimal_movement("
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "45",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            assert_eq!(result.total_distance, 0);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "47",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            assert_eq!(result.movements[0].semitones, 0);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "67",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "68",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(vl.total_distance, 3);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "85",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "86",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(vl.total_distance, 1);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "93",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "94",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(vl.movements[0].semitones, 4); // up"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "101",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "102",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(vl.movements[0].semitones, -4); // down"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "107",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&[], &[]).unwrap();"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "108",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(vl.total_distance, 0);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "124",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let vl = voice_leading::minimal_movement(&from, &to).unwrap();"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "125",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(vl.total_distance, 0); // optimal swaps the pairing"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "361",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            let result = voice_leading::minimal_movement(&case.from, &case.to)"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "369",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            assert_eq!(result.total_distance, case.total, \"{}\", case.label);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "383",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                    movement.semitones, case.movements[source_index],"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "418",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            assert_eq!(voice_leading::minimal_movement(from, to), Err(expected));"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "421",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            voice_leading::minimal_movement(&[], &[]).unwrap(),"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "424",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                total_distance: 0,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "433",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        Ok(voice_leading::minimal_movement(from, to)?)"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "443",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(public_assignment(&from, &to).unwrap().total_distance, 2);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "543",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                        voice_leading::minimal_movement(&from, &to)"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "545",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                            .total_distance,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "560",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                voice_leading::minimal_movement(&case.from, &case.to)"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "562",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                    .total_distance,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "584",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            voice_leading::minimal_movement(&five_from, &five_to)"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "586",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                .total_distance,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "595",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            voice_leading::minimal_movement(&six_from, &six_to)"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "597",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                .total_distance,"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "605",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let small = voice_leading::minimal_movement("
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "610",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let total_432 = voice_leading::minimal_movement("
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "625",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let positive_extreme = voice_leading::minimal_movement("
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "630",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        let negative_extreme = voice_leading::minimal_movement("
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "639",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            assert!(value.get(\"total_distance\").is_some());"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "641",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                value[\"total_distance\"].as_u64(),"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "642",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                Some(result.total_distance)"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "650",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "                    Some(i64::from(result.movements[0].semitones))"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "667",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(total_432.total_distance, 432);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "668",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(positive_extreme.movements[0].semitones, 3326);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "669",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "        assert_eq!(negative_extreme.movements[0].semitones, -3326);"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+      "line": "678",
+      "classification": "generic-assignment-integration-and-serde-tests",
+      "complete_source_line": "            \"movements\": [], \"total_distance\": -1"
+    },
+    {
+      "query": "width_and_metric",
+      "path": "crates/mt/tests/voice_leading/mod.rs",
+      "line": "2",
+      "classification": "module-and-test-wiring",
+      "complete_source_line": "mod test_voice_leading;"
+    }
+  ],
+  "original07_55_independent_evidence_hashes_exact": true,
+  "accepted08_67_independent_evidence_hashes_exact": true,
+  "core_algorithm_owner_dependency_guards_equal_accepted07": true,
+  "record_qualifications": [
+    "Literal state_bytes/state_hash placeholders remain in CC03 history; Root actual metadata supplement matches bytes.",
+    "Old write-tree was a denied WRITE attempt; no Source/index/ref change observed; no repeat.",
+    "CC fingerprint against already-mutated S09 was insufficient; actual immutable317dc5ec first5 were checked here.",
+    "Only import compiler hygiene/new full rows are fresh; runtime retention stays original-date with claim-specific dependencies."
+  ]
+}
