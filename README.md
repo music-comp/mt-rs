@@ -249,6 +249,53 @@ assert_eq!(scale.tonic(), Pitch::from(C));
 assert_eq!(scale.intervals().len(), 7);
 ```
 
+### Numeric figured-bass realization
+
+`figured_bass::realize` now returns `Result<Vec<Realization>, FiguredBassError>`.
+Each `Figure::interval` is a whole positive interval number (so 10 is a tenth
+and 53 is a fifty-third); it is never reduced to a simple interval. The
+`Figure::accidental` field is a signed semitone delta from the key and mode's
+default for the target note letter, not a sharp/flat glyph selector. The
+realizer keeps the bass spelling and written register, and returns upper notes
+in numeric figure order even when their sounds descend or tie. Each returned
+upper note must sound strictly above its bass; symbolic notes are not limited
+to MIDI's 0–127 range.
+
+Shorthand is selected by the complete distinct figure-number list. A lone 6
+implies a third, while the complete 6/4 list contains only its two requested
+voices. Custom lists such as `[4]`, `[3, 10]`, or `[53]` gain no generic
+thirds, fifths, or octave reduction. Seven diatonic modes, harmonic minor, and
+ascending melodic minor provide seven-letter key defaults; pentatonic, blues,
+chromatic, and whole-tone modes return `UnsupportedKeyMode`.
+
+Handle the result with `?` or a match. `FiguredBassError` is non-exhaustive and
+reports length/mode/request validation, accidental/octave range, or a target
+that is not above its bass. For example, G3 with the complete 6/4 list in C
+major returns exactly C4 and E4:
+
+```rust
+use std::error::Error;
+use music_comp_mt::figured_bass::{realize, Figure};
+use music_comp_mt::note::{Note, NoteLetter, Pitch};
+use music_comp_mt::scale::Mode;
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let bass = [Note::new(Pitch::new(NoteLetter::G, 0), 3)];
+    let figures = vec![vec![
+        Figure { interval: 6, accidental: 0 },
+        Figure { interval: 4, accidental: 0 },
+    ]];
+    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian)?;
+    assert_eq!(result[0].bass, bass[0]);
+    assert_eq!(result[0].upper_voices, [
+        Note::new(Pitch::new(NoteLetter::C, 0), 4),
+        Note::new(Pitch::new(NoteLetter::E, 0), 4),
+    ]);
+    assert_eq!(result[0].upper_voices.iter().map(Note::absolute_semitones).collect::<Vec<_>>(), [60, 64]);
+    Ok(())
+}
+```
+
 ### Reading symbolic notation
 
 The regex constructors recognize the library's existing notation vocabulary. Their `Match`

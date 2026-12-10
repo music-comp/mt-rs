@@ -726,10 +726,16 @@ fn test_figured_bass_64() {
             accidental: 0,
         },
     ]];
-    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian);
+    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian).unwrap();
     assert_eq!(result.len(), 1);
-    // 6/4 has two explicit figures + implied 3rd = 3 upper voices
-    assert_eq!(result[0].upper_voices.len(), 3);
+    // The complete 6/4 list has exactly its two requested upper voices.
+    assert_eq!(
+        result[0].upper_voices,
+        vec![
+            Note::new(Pitch::new(NoteLetter::C, 0), 4),
+            Note::new(Pitch::new(NoteLetter::E, 0), 4),
+        ]
+    );
 }
 
 #[test]
@@ -740,8 +746,15 @@ fn test_figured_bass_flat_accidental() {
         interval: 3,
         accidental: -1,
     }]];
-    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian);
+    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian).unwrap();
     assert_eq!(result.len(), 1);
+    assert_eq!(
+        result[0].upper_voices,
+        vec![
+            Note::new(Pitch::new(NoteLetter::E, -1), 3),
+            Note::new(Pitch::new(NoteLetter::G, 0), 3),
+        ]
+    );
 }
 
 // ============================================================
