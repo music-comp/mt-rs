@@ -400,3 +400,6 @@ Independent acceptance3cfd2663937aa1b7f0418f6b509d7f27084343d1 followed by exact
 
 
 - 2026-12-10 UTC v1.60 — Source13realnativecontrols surfaced Cargo1.100/oldcoverage-toolcompatibility. AfterCCfullSTOP RootprovisionedprivateREAL0.9.4, preservingglobal0.6.21 andall169productbytes/lock/HEAD/index. LeafRootprerequisite02 preservestest-omissionmisreadcorrection/actualall1004tests/newtoolproofpending andexplicitbacktransfer. NoSource/criterion/scope/refinement/floorchange; all9/acceptance/packages/currentCIremainopen.
+
+
+- 2026-12-10 UTC v1.61 — RootinterimartifactMakeinspection returned missingoriginalcheck-depscompatiblepolicyforinitial13repair andexplicitlyadoptedtarget-ownedbin copylocation(defaulttarget/bin,document/preserveold./bin). Scope/criteria/nativefloor/0refinementsunchanged; no liveSource/nativeRootaccess oracceptance. FinalMake/fourcontrols/currentcoverage/full13review remainrequired.
