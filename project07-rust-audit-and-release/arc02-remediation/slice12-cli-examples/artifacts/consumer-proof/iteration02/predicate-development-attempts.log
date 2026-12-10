@@ -1,0 +1,40 @@
+# Refinement02 predicate development against immutable retained C2 records; no Source/native invocation.
+# Commands were run from the slice root with Python 3.15.2 and sys.dont_write_bytecode=True.
+
+Attempt 1 — finite-oracle parser before correcting oracle scope location
+Command: python3 - <<'PY' (import iteration02/process_proof.py, call validate_finite_harmonization on both retained iteration01 debug/release stdout records)
+Exit: 1
+Raw stderr excerpt captured from the tool output:
+Traceback (most recent call last):
+  File "<stdin>", line 12, in <module>
+  File ".../artifacts/consumer-proof/iteration02/process_proof.py", line 424, in validate_finite_harmonization
+    targets = oracle['targets']
+KeyError: 'targets'
+Disposition: the supplied oracle stores targets in each section, not at top level. Corrected the predicate to read the `both` section and assert all section targets agree. No Source/native command or edit occurred for this failure.
+
+Attempt 2 — corrected finite-oracle predicate on retained C2 debug/release stdout
+Command: python3 - <<'PY' (import iteration02/process_proof.py, call validate_finite_harmonization on iteration01 `normal-export-harmonize_melody` and `harmonize-functional-ranking` records for both profiles)
+Exit: 0
+Stdout:
+debug {'profiles_oracles': {'movement': 'matched', 'functional': 'matched'}, 'scope_counts': {'both': 5, 'quintal': 3, 'quartal': 3}, 'progressions': 11, 'chord_tuples': 77, 'edge_values': 66, 'expected_note_events': 308, 'functional_limit': 'All eleven expected paths have zero canonical pathway matches; this fixture has equal functional keys and does not demonstrate a nontrivial reorder.'}
+release {'profiles_oracles': {'movement': 'matched', 'functional': 'matched'}, 'scope_counts': {'both': 5, 'quintal': 3, 'quartal': 3}, 'progressions': 11, 'chord_tuples': 77, 'edge_values': 66, 'expected_note_events': 308, 'functional_limit': 'All eleven expected paths have zero canonical pathway matches; this fixture has equal functional keys and does not demonstrate a nontrivial reorder.'}
+Interpretation: development-only predicate check against retained C2 outputs; not a fresh process run or new native evidence.
+
+Attempt 3 — JSON exact-numeric predicate on retained C2 debug JSON export
+Command: python3 - <<'PY' (import iteration02/process_proof.py, call validate_full_json_export on iteration01 debug `oth-export-full-json` stdout)
+Exit: 0
+Stdout:
+{"boolean_mutation_rejected": true, "exact_numeric_types": true, "modes": 52, "oracle_sha256": "1a2649410ed664f2bbe9cc21a53fd1588dc906747a0ee577a20637f67e9bd75e", "orbits": 14, "parents": 132}
+Interpretation: includes a boolean-mutated copy rejected by the same type predicate; not a new Rust observation.
+
+Attempt 4 — EOT strictness against retained C2 debug/release exported SMFs
+Command: python3 - <<'PY' (import iteration02/process_proof.py, call validate_file on retained iteration01 geodesic/orbit_progression/harmonize_melody SMFs for each profile)
+Exit: 0
+Stdout:
+debug geodesic EOT exact empty/delta0 0
+debug orbit_progression EOT exact empty/delta0 0
+debug harmonize_melody EOT exact empty/delta0 0
+release geodesic EOT exact empty/delta0 0
+release orbit_progression EOT exact empty/delta0 0
+release harmonize_melody EOT exact empty/delta0 0
+Interpretation: development-only parser check on retained C2 files; not fresh iteration02 native/SMF evidence.

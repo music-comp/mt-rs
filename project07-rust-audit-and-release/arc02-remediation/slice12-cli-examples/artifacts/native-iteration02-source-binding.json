@@ -1,0 +1,242 @@
+{
+  "interpretation": "Post-run source-state binding and corrected coverage-column reading; does not alter any native command or raw stream.",
+  "accepted_source11_baseline_commit": "c0c8784fbb5de15980475a73842ee1c1017f0e1d",
+  "unaccepted_source_freeze_path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/iteration02/source-freeze.json",
+  "unaccepted_source_freeze_sha256": "322a243ea114123ad802714760099f5eaa51f824ce491167c9abd51a9ab01a29",
+  "native_record_path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/native-iteration02.json",
+  "gate_count": 15,
+  "all_gate_exits_zero": true,
+  "gates": [
+    {
+      "gate": 1,
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "stdout_sha256": "6cde7505b56949066e1f31d3c6d2f930721f12dca65b7f3e2a176d246a3bde71",
+      "stderr_sha256": "7a0ed4d363fe17e8c3708d43ec450e19034d4094007ea10ab5247790b0e66868",
+      "exit": 0
+    },
+    {
+      "gate": 2,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--locked"
+      ],
+      "stdout_sha256": "f20e34d1084b0137fa71b5859c6d9c7521a7d736a5ddcb546d9d3bc608bd2b32",
+      "stderr_sha256": "26c8621c4e8fd91af46a1a0efc66c6d1f881896a3c31602fc72b0a44b085e768",
+      "exit": 0
+    },
+    {
+      "gate": 3,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi",
+        "--locked"
+      ],
+      "stdout_sha256": "18fdeb3d629e403047c4c95e3baea0e2b4405131a656f22728dcc753c52202d1",
+      "stderr_sha256": "111f019b3078a673a1634178d7e0f13dce6496c5530d4aef9810bb8022d3c4f3",
+      "exit": 0
+    },
+    {
+      "gate": 4,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "serde",
+        "--locked"
+      ],
+      "stdout_sha256": "8e5b1950eae67958a0278c08d5d2dcee03cf1ee5dd325bb4e98bf14ef3a9eb8c",
+      "stderr_sha256": "186f6c85b6f9aa157cf228f62ed61165a6181833267cc1697556806dc4dbab17",
+      "exit": 0
+    },
+    {
+      "gate": 5,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi serde",
+        "--locked"
+      ],
+      "stdout_sha256": "2ff3b66b8f7670711b7e0be0dceafca67683c66a58b0006f48b887b2245fcdfa",
+      "stderr_sha256": "6bb0092f84318a7d5317b9f4b83287d0cfd4dce51bdb1b0950f0757a87c6ba50",
+      "exit": 0
+    },
+    {
+      "gate": 6,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--locked"
+      ],
+      "stdout_sha256": "39704af4c14d021970932ec7d4e60ecfd1288b4f68d3b5b32aa8d9a5a149cf8a",
+      "stderr_sha256": "ed20c2ae7541cad3e3d1c3cbccee685296815b009f1e75034749b90c499f3770",
+      "exit": 0
+    },
+    {
+      "gate": 7,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--release",
+        "--locked"
+      ],
+      "stdout_sha256": "1e1f8352f16769427d4bc5ac147e7c0a958fe3ad4f7f07bf3d77e4d89b8cd539",
+      "stderr_sha256": "187bf4997609b5fc03c385ded954dabd9c607e447a4589dad5d4aba7fb8d8048",
+      "exit": 0
+    },
+    {
+      "gate": 8,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--locked"
+      ],
+      "stdout_sha256": "75ffcba7079ad1286d0e9956d3332f8c5c97766cd3e588d72a268cbc77a72147",
+      "stderr_sha256": "76d9b506fd42ea30dba50a212e8278f372a6393e4e3af739ef3f8a05e501df00",
+      "exit": 0
+    },
+    {
+      "gate": 9,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--release",
+        "--locked"
+      ],
+      "stdout_sha256": "722817a809190beea9fadff05d744cedf4969cd4df14f1f3f3899795427785e5",
+      "stderr_sha256": "9d276a3076e8bad1cdde04366fdb85f68b34e3c79b0d274c8aa49e6bcf350b6f",
+      "exit": 0
+    },
+    {
+      "gate": 10,
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--locked"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "80e570fda2c81bc71be27743c2c0dbcd446f3243a0e96a9adf1d5cb578f028d2",
+      "exit": 0
+    },
+    {
+      "gate": 11,
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--release",
+        "--locked"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "65650847056e7391119ee9fdd98beb67efb828b1f621513a9670b536f91e3833",
+      "exit": 0
+    },
+    {
+      "gate": 12,
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exit": 0
+    },
+    {
+      "gate": 13,
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "stdout_sha256": "7cf71b3912bbf418c1ae7a554193d0135b46605cf58347dd08caca40ba77b420",
+      "stderr_sha256": "7b2231ff511b1285e59875434c5d47cff4c4049a0bfde6fa770cdaff90c35aff",
+      "exit": 0
+    },
+    {
+      "gate": 14,
+      "argv": [
+        "make",
+        "docs"
+      ],
+      "stdout_sha256": "36a0280c2457261f9dd0e6cddeca89a5fca2ee703af2a8b8f201af41774529e1",
+      "stderr_sha256": "e404a62c54f89a0bea8fb70cfa7264f8fa2ed780cc5c277b7170256ada11f68f",
+      "exit": 0
+    },
+    {
+      "gate": 15,
+      "argv": [
+        "cargo",
+        "llvm-cov",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--summary-only",
+        "--fail-under-lines",
+        "90"
+      ],
+      "stdout_sha256": "9c807a1f54515c4cbb4090e0803b99becaa481f1c816ff6b06fe8976cc22c5e6",
+      "stderr_sha256": "caf69a6c1a5288411ae74e8e2c49ff7957d50e5cc6c1e35bee97b81e4a4393a1",
+      "exit": 0
+    }
+  ],
+  "coverage": {
+    "raw_path": "artifacts/native-iteration02/gate15.stdout",
+    "header": "Regions Missed Regions Cover Functions Missed Functions Executed Lines Missed Lines Cover Branches Missed Branches Cover",
+    "regions_total": 11319,
+    "regions_missed": 397,
+    "regions_covered": 10922,
+    "regions_percent": "96.49%",
+    "functions_total": 765,
+    "functions_missed": 25,
+    "functions_covered": 740,
+    "functions_percent": "96.73%",
+    "lines_total": 7195,
+    "lines_missed": 244,
+    "lines_covered": 6951,
+    "lines_percent": "96.61%",
+    "branches_measured": 0,
+    "fail_under_lines": 90
+  }
+}

@@ -1,0 +1,1758 @@
+{
+  "actor": "CC12",
+  "scope": "Complete row-by-row classification of the exact current-source lexical query; lexical hits are witnesses only, not semantic-read certification.",
+  "rows": [
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 4,
+      "text": "use cli::{run, Cli, CliError};",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 12,
+      "text": "/// Returns `CliError::Output` when either writing or flushing fails.",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 13,
+      "text": "fn write_output(mut out: impl Write, text: &str) -> Result<(), CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 14,
+      "text": "    out.write_all(text.as_bytes()).map_err(CliError::Output)?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 15,
+      "text": "    out.flush().map_err(CliError::Output)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 24,
+      "text": "fn output_exit_code(error: &CliError) -> ExitCode {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 26,
+      "text": "        CliError::Output(error) if error.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 31,
+      "text": "fn finish_output(result: Result<(), CliError>) -> ExitCode {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 54,
+      "text": "                let printed = error.print().map_err(CliError::Output);",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 55,
+      "text": "                let flushed = io::stdout().flush().map_err(CliError::Output);",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 138,
+      "text": "            output_exit_code(&CliError::Output(io::Error::new(",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 145,
+      "text": "            output_exit_code(&CliError::Output(io::Error::new(",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 158,
+      "text": "pub enum CliError {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 168,
+      "text": "impl fmt::Display for CliError {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 171,
+      "text": "            CliError::Scale(msg) => write!(f, \"{}\", msg),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 172,
+      "text": "            CliError::Chord(msg) => write!(f, \"{}\", msg),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 173,
+      "text": "            CliError::MissingArgs(msg) => write!(f, \"{}\", msg),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 174,
+      "text": "            CliError::Oth(msg) => write!(f, \"{}\", msg),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 175,
+      "text": "            CliError::InvalidOrbit { input, reason } => {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 178,
+      "text": "            CliError::Verification(error) => write!(f, \"verification failed: {error}\"),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 179,
+      "text": "            CliError::Output(error) => write!(f, \"output failed: {error}\"),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 184,
+      "text": "impl Error for CliError {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 187,
+      "text": "            CliError::Verification(error) => Some(error),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 188,
+      "text": "            CliError::Output(error) => Some(error),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 189,
+      "text": "            CliError::Scale(_)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 190,
+      "text": "            | CliError::Chord(_)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 191,
+      "text": "            | CliError::MissingArgs(_)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 192,
+      "text": "            | CliError::Oth(_)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 193,
+      "text": "            | CliError::InvalidOrbit { .. } => None,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 205,
+      "text": "pub fn run(cli: Cli) -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 221,
+      "text": ") -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 231,
+      "text": "        return Err(CliError::MissingArgs(",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 246,
+      "text": "            .map_err(|e| CliError::Scale(e.to_string())),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 247,
+      "text": "        Err(e) => Err(CliError::Scale(format!(\"{}\", e))),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 251,
+      "text": "fn run_chord(action: Option<ChordAction>, args: Vec<String>) -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 261,
+      "text": "        return Err(CliError::MissingArgs(",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 270,
+      "text": "            .map_err(|e| CliError::Chord(e.to_string())),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 271,
+      "text": "        Err(e) => Err(CliError::Chord(format!(\"{}\", e))),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 281,
+      "text": "/// Returns [`CliError::InvalidOrbit`] with the original input and parser reason",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 283,
+      "text": "fn parse_orbit(s: &str) -> Result<Orbit, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 284,
+      "text": "    s.parse::<Orbit>().map_err(|reason| CliError::InvalidOrbit {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 321,
+      "text": "fn run_oth(action: OthAction) -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 326,
+      "text": "        OthAction::Verify => run_oth_verify(),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 327,
+      "text": "        OthAction::Export => run_oth_export(),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 340,
+      "text": "/// Returns `CliError::InvalidOrbit` with the original input and parser reason",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 346,
+      "text": ") -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 348,
+      "text": "    let parsed_orbit = orbit_filter.as_deref().map(parse_orbit).transpose()?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 456,
+      "text": "fn run_oth_orbits() -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 474,
+      "text": "fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 478,
+      "text": "        let orbit = parse_orbit(&orbit_str)?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 482,
+      "text": "            .map_err(|e| CliError::Oth(format!(\"parent-scale analysis failed: {e}\")))?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 522,
+      "text": "/// Returns `CliError::Oth` if a representative parent-scale analysis or JSON",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 524,
+      "text": "fn run_oth_export() -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 555,
+      "text": "        prime_form: Vec<u8>,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 556,
+      "text": "        representative_pcs: [u8; 4],",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 620,
+      "text": "                .map_err(|e| CliError::Oth(format!(\"parent-scale analysis failed: {e}\")))?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 651,
+      "text": "                prime_form: PitchClassSet::new(&repr_pcs).prime_form(),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 652,
+      "text": "                representative_pcs: repr_pcs,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 680,
+      "text": "    serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!(\"JSON error: {}\", e)))",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 687,
+      "text": "/// Returns `CliError::Verification` for every unrecognized collision or any",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 692,
+      "text": ") -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 702,
+      "text": "        Err(error) => return Err(CliError::Verification(error)),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 706,
+      "text": "        Err(error) => return Err(CliError::Verification(error)),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 723,
+      "text": "/// Returns [`CliError::Verification`] for every unrecognized collision or",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 726,
+      "text": "fn run_oth_verify() -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 737,
+      "text": "fn parse_four<F>(input: &str, parse_token: F, label: &str) -> Result<[u8; 4], CliError>",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 743,
+      "text": "        return Err(CliError::Oth(format!(",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 752,
+      "text": "            parse_token(tok).ok_or_else(|| CliError::Oth(format!(\"invalid {label} {:?}\", tok)))?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 761,
+      "text": ") -> Result<PcChord, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 774,
+      "text": "            return Err(CliError::Oth(",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 780,
+      "text": "        .map_err(|e| CliError::Oth(format!(\"invalid source chord {:?}: {e:?}\", pcs)))",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 821,
+      "text": ") -> Result<String, CliError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 825,
+      "text": "        .ok_or_else(|| CliError::Oth(\"source chord is not in the base space\".into()))?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 833,
+      "text": "            .map_err(|e| CliError::Oth(format!(\"json serialization failed: {e}\"))),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 869,
+      "text": "    // \u2500\u2500\u2500 parse_orbit \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 873,
+      "text": "        let orbit = parse_orbit(\"Q777\").unwrap();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 879,
+      "text": "        let orbit = parse_orbit(\"Q686\").unwrap();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 886,
+      "text": "            parse_orbit(\"Q999\"),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 887,
+      "text": "            Err(CliError::InvalidOrbit { input, .. }) if input == \"Q999\"",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 898,
+      "text": "            let orbit = parse_orbit(name).unwrap();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 899,
+      "text": "            assert_eq!(parse_orbit(&name.to_ascii_lowercase()).unwrap(), orbit);",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 900,
+      "text": "            assert_eq!(parse_orbit(&format!(\"  {name}\\t\")).unwrap(), orbit);",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 909,
+      "text": "                    parse_orbit(input),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 910,
+      "text": "                    Err(CliError::InvalidOrbit { input: ref actual, .. }) if actual == input",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 919,
+      "text": "        let error = parse_orbit(\"Q777suffix\").unwrap_err();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 920,
+      "text": "        assert!(matches!(&error, CliError::InvalidOrbit { input, reason }",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 925,
+      "text": "    // \u2500\u2500\u2500 run_oth_verify \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 929,
+      "text": "        let output = run_oth_verify().unwrap();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 991,
+      "text": "        assert!(matches!(result, Err(CliError::InvalidOrbit { .. })));",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 999,
+      "text": "                Err(CliError::InvalidOrbit { .. })",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1052,
+      "text": "                CliError::Verification(ModeError::MultisetCollision {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1075,
+      "text": "            assert!(matches!(error, CliError::Verification(_)));",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1122,
+      "text": "    // \u2500\u2500\u2500 run_oth_export \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1126,
+      "text": "        let output = run_oth_export().unwrap();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1142,
+      "text": "        let output = run_oth_export().unwrap();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1177,
+      "text": "        let output = run_oth_export().unwrap();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1192,
+      "text": "                orbit[\"representative_pcs\"],",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1195,
+      "text": "            assert_eq!(orbit[\"prime_form\"], serde_json::json!(prime.to_vec()));",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1215,
+      "text": "    // \u2500\u2500\u2500 CliError display \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1219,
+      "text": "        let err = CliError::Oth(\"test error\".into());",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1367,
+      "text": "    /// Invalid note token returns a `CliError::Oth` mentioning the failure.",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1391,
+      "text": "    /// Invalid pitch-class token via `--from-pcs` returns a `CliError::Oth`",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 36,
+      "text": "    export_midi: Option<PathBuf>,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 38,
+      "text": "    bpm: u32,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 53,
+      "text": "        let (mut export_midi, mut duration, mut bpm) = (None, None, None);",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 106,
+      "text": "                    if export_midi.is_some() {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 109,
+      "text": "                    export_midi = Some(PathBuf::from(take_value(&mut args, \"--export-midi\")?));",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 111,
+      "text": "                \"--duration\" => {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 112,
+      "text": "                    if duration.is_some() {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 115,
+      "text": "                    duration = Some(take_value(&mut args, \"--duration\")?);",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 117,
+      "text": "                \"--bpm\" => {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 118,
+      "text": "                    if bpm.is_some() {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 121,
+      "text": "                    bpm = Some(parse_value::<u32>(",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 122,
+      "text": "                        \"--bpm\",",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 123,
+      "text": "                        take_value(&mut args, \"--bpm\")?,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 153,
+      "text": "        let duration_beats = match duration.as_deref().unwrap_or(\"whole\") {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 159,
+      "text": "                    \"--duration\",",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 165,
+      "text": "        let bpm = bpm.unwrap_or(120);",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 166,
+      "text": "        tempo_for_bpm(bpm)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 167,
+      "text": "            .map_err(|error| invalid_value(\"--bpm\", &bpm.to_string(), error.to_string()))?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 173,
+      "text": "            export_midi,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 175,
+      "text": "            bpm,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 352,
+      "text": "fn render_geodesic(",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 474,
+      "text": "    bpm: u32,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 482,
+      "text": "    let tempo = tempo_for_bpm(bpm)?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 485,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 486,
+      "text": "            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 489,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 493,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 498,
+      "text": "        delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 509,
+      "text": "                delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 524,
+      "text": "                    midly::num::u28::new(0)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 537,
+      "text": "        delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 604,
+      "text": "        .map(|one_path| render_geodesic(one_path, &start_vc, &end_vc, args.allow_inversions))",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 628,
+      "text": "    if let Some(destination) = &args.export_midi {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 629,
+      "text": "        let bytes = encode_midi(&rendered[0].0, args.bpm, args.duration_beats)?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 685,
+      "text": "        for flag in [\"--export-midi\", \"--duration\", \"--bpm\"] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 705,
+      "text": "            (\"--duration\", \"half\"),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 706,
+      "text": "            (\"--bpm\", \"121\"),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 722,
+      "text": "                \"--bpm\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 725,
+      "text": "                \"--duration\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 732,
+      "text": "        assert_eq!(parsed.bpm, 120);",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 737,
+      "text": "                .chain([\"--list-all\", \"--bpm\"])",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 742,
+      "text": "        assert!(Args::parse(base.into_iter().chain([\"--bpm\", \"-1\"]).map(str::to_owned)).is_err());",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 743,
+      "text": "        for bpm in [0, 1, 2, 3] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 746,
+      "text": "                    .chain([\"--bpm\", &bpm.to_string()])",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 751,
+      "text": "        for bpm in [4, 120, 60_000_000] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 755,
+      "text": "                        .chain([\"--bpm\", &bpm.to_string()])",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 759,
+      "text": "                .bpm,",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 760,
+      "text": "                bpm",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 763,
+      "text": "        for bpm in [60_000_001_u32, u32::MAX] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 766,
+      "text": "                    .chain([\"--bpm\", &bpm.to_string()])",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 806,
+      "text": "            render_geodesic(&[set], &c3, &c3, false).unwrap(),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 811,
+      "text": "            render_geodesic(&[set], &c3, &c4, false),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 815,
+      "text": "            render_geodesic(&[], &c3, &c3, false),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 829,
+      "text": "        let error = render_geodesic(&path, &start, &end, false).unwrap_err();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 857,
+      "text": "        let (voicings, total) = render_geodesic(&fixed_path, &start, &end, false).unwrap();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 881,
+      "text": "        let (voicings, _) = render_geodesic(&path, &start_vc, &end_vc, false).unwrap();",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "README.md",
+      "line": 513,
+      "text": "assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);",
+      "Root_role": "Allowed README complete-program or contract teaching; final broad14 cleanup stays held"
+    },
+    {
+      "path": "README.md",
+      "line": 519,
+      "text": "assert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);",
+      "Root_role": "Allowed README complete-program or contract teaching; final broad14 cleanup stays held"
+    },
+    {
+      "path": "README.md",
+      "line": 738,
+      "text": "println!(\"Best progression: {} semitones total movement\", results[0].total_movement());",
+      "Root_role": "Allowed README complete-program or contract teaching; final broad14 cleanup stays held"
+    },
+    {
+      "path": "README.md",
+      "line": 740,
+      "text": "    println!(\"  {:?}\", chord.pitches());",
+      "Root_role": "Allowed README complete-program or contract teaching; final broad14 cleanup stays held"
+    },
+    {
+      "path": "README.md",
+      "line": 749,
+      "text": "only their documented finite duration, MIDI, tempo and inversion ranges. A",
+      "Root_role": "Allowed README complete-program or contract teaching; final broad14 cleanup stays held"
+    },
+    {
+      "path": "README.md",
+      "line": 789,
+      "text": "such as `Q(7,7,7)` are rejected. The JSON export's `representative_pcs` records",
+      "Root_role": "Allowed README complete-program or contract teaching; final broad14 cleanup stays held"
+    },
+    {
+      "path": "README.md",
+      "line": 791,
+      "text": "the ordered stack traversal and from physical MIDI voice order. `prime_form`",
+      "Root_role": "Allowed README complete-program or contract teaching; final broad14 cleanup stays held"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 36,
+      "text": "    export_midi: Option<PathBuf>,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 38,
+      "text": "    bpm: u32,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 54,
+      "text": "        let mut export_midi = None;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 55,
+      "text": "        let mut duration = None;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 56,
+      "text": "        let mut bpm = None;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 82,
+      "text": "                    if export_midi.is_some() {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 85,
+      "text": "                    export_midi = Some(PathBuf::from(take_value(&mut args, \"--export-midi\")?));",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 87,
+      "text": "                \"--duration\" => {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 88,
+      "text": "                    if duration.is_some() {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 91,
+      "text": "                    duration = Some(take_value(&mut args, \"--duration\")?);",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 93,
+      "text": "                \"--bpm\" => {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 94,
+      "text": "                    if bpm.is_some() {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 97,
+      "text": "                    bpm = Some(parse_value::<u32>(",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 98,
+      "text": "                        \"--bpm\",",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 99,
+      "text": "                        take_value(&mut args, \"--bpm\")?,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 118,
+      "text": "        let duration_beats = match duration.as_deref().unwrap_or(\"whole\") {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 124,
+      "text": "                    \"--duration\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 138,
+      "text": "        let bpm = bpm.unwrap_or(120);",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 139,
+      "text": "        tempo_for_bpm(bpm)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 140,
+      "text": "            .map_err(|error| invalid_value(\"--bpm\", &bpm.to_string(), error.to_string()))?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 145,
+      "text": "            export_midi,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 147,
+      "text": "            bpm,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 401,
+      "text": "    bpm: u32,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 409,
+      "text": "    let tempo = tempo_for_bpm(bpm)?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 412,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 413,
+      "text": "            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 416,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 420,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 425,
+      "text": "        delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 436,
+      "text": "                delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 451,
+      "text": "                    midly::num::u28::new(0)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 464,
+      "text": "        delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 545,
+      "text": "    if let Some(path) = &args.export_midi {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 546,
+      "text": "        let bytes = encode_midi(&progression, args.bpm, args.duration_beats)?;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 658,
+      "text": "            \"--duration\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 659,
+      "text": "            \"--bpm\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 713,
+      "text": "                \"--duration\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 717,
+      "text": "                    \"--duration\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 719,
+      "text": "                    \"--duration\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 724,
+      "text": "                \"--bpm\",",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 725,
+      "text": "                vec![\"--input\", \"file\", \"--bpm\", \"120\", \"--bpm\", \"121\"],",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 743,
+      "text": "            (\"--bpm\", \"-1\"),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 744,
+      "text": "            (\"--bpm\", \"999999999999\"),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 746,
+      "text": "            (\"--duration\", \"eighth\"),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 750,
+      "text": "        for bpm in [0, 1, 2, 3] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 752,
+      "text": "                Args::parse([\"--input\", \"file\", \"--bpm\", &bpm.to_string()].map(str::to_owned))",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 756,
+      "text": "        for bpm in [4, 120, 60_000_000] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 758,
+      "text": "                Args::parse([\"--input\", \"file\", \"--bpm\", &bpm.to_string()].map(str::to_owned))",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 760,
+      "text": "                    .bpm,",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 761,
+      "text": "                bpm",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 764,
+      "text": "        for bpm in [60_000_001_u32, u32::MAX] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 766,
+      "text": "                Args::parse([\"--input\", \"file\", \"--bpm\", &bpm.to_string()].map(str::to_owned))",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 780,
+      "text": "        for (duration, beats) in [(\"whole\", 4), (\"half\", 2), (\"quarter\", 1)] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 782,
+      "text": "                Args::parse([\"--input\", \"f\", \"--duration\", duration].map(str::to_owned))",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "line": 84,
+      "text": "    pub fn prime_form(&self) -> Vec<u8> {",
+      "Root_role": "Protected production policy reference (prime/Forte/caller dependency); unchanged bytes, not mutable12 owner"
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "line": 126,
+      "text": "        let pf = self.prime_form();",
+      "Root_role": "Protected production policy reference (prime/Forte/caller dependency); unchanged bytes, not mutable12 owner"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 39,
+      "text": "    export_midi: Option<PathBuf>,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 52,
+      "text": "    let mut export_midi = None;",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 81,
+      "text": "            if export_midi.is_some() {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 84,
+      "text": "            export_midi = Some(PathBuf::from(support::take_value(",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 94,
+      "text": "        export_midi,",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 277,
+      "text": "/// Returns raw-key, numerator, tick-duration, or midly encoding failures.",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 286,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 287,
+      "text": "            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(numerator, 3, 24, 8)),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 290,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 294,
+      "text": "            delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 299,
+      "text": "        delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 310,
+      "text": "                delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 332,
+      "text": "        delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 336,
+      "text": "        delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 348,
+      "text": "                    delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 363,
+      "text": "                        midly::num::u28::new(0)",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 377,
+      "text": "        delta: midly::num::u28::new(0),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 458,
+      "text": "    if let Some(path) = &args.export_midi {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 536,
+      "text": "            export_midi: None,",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 563,
+      "text": "            TrackEventKind::Meta(MetaMessage::TimeSignature(7, 3, 24, 8))",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 209,
+      "text": "    Ok(u7::new(raw as u8))",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 212,
+      "text": "/// Validate a positive MIDI note duration before constructing `u28`.",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 220,
+      "text": "            field: \"note duration\",",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 225,
+      "text": "    Ok(u28::new(raw as u32))",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 241,
+      "text": "    Ok(u24::new(raw as u32))",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 249,
+      "text": "pub fn tempo_for_bpm(bpm: u32) -> Result<u24, ExampleError> {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 250,
+      "text": "    if !(4..=60_000_000).contains(&bpm) {",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 253,
+      "text": "            value: u64::from(bpm),",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 257,
+      "text": "    let micros = 60_000_000_u64 / u64::from(bpm);",
+      "Root_role": "Allowed executable production/error/finite/encoding boundary or attached docs; checked source delta and relevant bodies"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 367,
+      "text": "        for bpm in [0, 1, 2, 3, 60_000_001, u32::MAX] {",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 368,
+      "text": "            assert!(tempo_for_bpm(bpm).is_err(), \"accepted bpm {bpm}\");",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 378,
+      "text": "            take_value(&mut args, \"--bpm\"),",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 383,
+      "text": "        let error = parse_value::<u32>(\"--bpm\", \"not-a-number\".to_owned()).unwrap_err();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 387,
+      "text": "        let error = parse_value::<u32>(\"--bpm\", \"-1\".to_owned()).unwrap_err();",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 449,
+      "text": "        let invalid = invalid_value(\"--duration\", \"bad\", \"fixture\");",
+      "Root_role": "Allowed inline test witness; actual body/assertions must substantiate claimed behavior"
+    },
+    {
+      "path": "crates/mt/src/harmonize/functional.rs",
+      "line": 275,
+      "text": "        eprintln!(\"cadence matches: {:?}\", matches);",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 124,
+      "text": "        eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 136,
+      "text": "        eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 148,
+      "text": "        eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 161,
+      "text": "        eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 195,
+      "text": "        eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 114,
+      "text": "        eprintln!(\"single_layer_single: {:?}\", results);",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 132,
+      "text": "        eprintln!(\"edges: a\u2192c={}, b\u2192c={}\", ac, bc);",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 136,
+      "text": "        eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 155,
+      "text": "        eprintln!(\"same_candidate: {:?}\", results);",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 181,
+      "text": "        eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_modes.rs",
+      "line": 189,
+      "text": "            eprintln!(\"{}: {} modes, steps={:?}\", o, n, orbit_step_sequence(o));",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "line": 2,
+      "text": "pub fn lookup(prime_form: &[u8]) -> Option<String> {",
+      "Root_role": "Protected production policy reference (prime/Forte/caller dependency); unchanged bytes, not mutable12 owner"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "line": 3,
+      "text": "    let card = prime_form.len();",
+      "Root_role": "Protected production policy reference (prime/Forte/caller dependency); unchanged bytes, not mutable12 owner"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "line": 10,
+      "text": "        if pf == prime_form {",
+      "Root_role": "Protected production policy reference (prime/Forte/caller dependency); unchanged bytes, not mutable12 owner"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 202,
+      "text": "            let actual_prime = set.prime_form();",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 287,
+      "text": "            assert_eq!(set.prime_form(), prime, \"prime form for {prime:?}\");",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 318,
+      "text": "            let representative_pcs = orbit_modes.modes()[0].pcs_from_c();",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 320,
+      "text": "                representative_pcs, representative,",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 324,
+      "text": "            let set = PitchClassSet::new(&representative_pcs);",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 325,
+      "text": "            assert_eq!(set.prime_form(), expected_prime, \"prime for {orbit:?}\");",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 338,
+      "text": "        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 344,
+      "text": "        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 352,
+      "text": "        assert_eq!(c.prime_form(), d.prime_form());",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 422,
+      "text": "        assert_eq!(pcs.prime_form(), Vec::<u8>::new());",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 182,
+      "text": "    eprintln!(\"\\n=== Fiber-Orbit Verification Results ===\");",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 183,
+      "text": "    eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 187,
+      "text": "    eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 191,
+      "text": "    eprintln!(",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 197,
+      "text": "        eprintln!(\"\\nAll 228 PcChords verified:\");",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 198,
+      "text": "        eprintln!(\"  - exactly 1 quintal T1 orbit per chord\");",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 199,
+      "text": "        eprintln!(\"  - exactly 1 quartal T1 orbit per chord\");",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 200,
+      "text": "        eprintln!(\"  - orbits are disjoint\");",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 201,
+      "text": "        eprintln!(\"  - 8 distinct VoicedChords per chord modulo octave\");",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 203,
+      "text": "        eprintln!(\"\\n{} failures:\", failures.len());",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 205,
+      "text": "            eprintln!(\"  {}\", f);",
+      "Root_role": "Protected test-only reference/diagnostic; not product stdout or Source12 mutation authority"
+    }
+  ]
+}
