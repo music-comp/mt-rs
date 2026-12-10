@@ -1,0 +1,1 @@
+use music_comp_mt::{harmonize::Harmonization,quintal::VoicedChord}; fn main(){let h=Harmonization::new(vec![VoicedChord::new([48,55,62,69]).unwrap()]).unwrap(); assert_eq!(h.chords()[0].pitches(),[48,55,62,69]); assert_eq!(h.total_movement(),0); assert!(h.per_step_movements().is_empty());}

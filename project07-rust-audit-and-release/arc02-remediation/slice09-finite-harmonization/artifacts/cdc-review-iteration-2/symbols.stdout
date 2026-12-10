@@ -1,0 +1,429 @@
+README.md:635:### Melody Harmonization
+README.md:641:Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.
+README.md:644:use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
+README.md:647:let results = harmonize_melody(
+README.md:648:    MelodyInput::PitchClasses(vec![0, 4, 7]),
+README.md:649:    HarmonizeOptions::default(),
+README.md:659:Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`
+crates/mt/src/harmonize/canonicalize.rs:1:use super::{HarmonizeError, HarmonizeOptions, MelodyInput};
+crates/mt/src/harmonize/canonicalize.rs:3:pub(crate) fn canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:4:    melody: &MelodyInput,
+crates/mt/src/harmonize/canonicalize.rs:5:    options: &HarmonizeOptions,
+crates/mt/src/harmonize/canonicalize.rs:6:) -> Result<Vec<u8>, HarmonizeError> {
+crates/mt/src/harmonize/canonicalize.rs:8:        MelodyInput::PitchClasses(pcs) => {
+crates/mt/src/harmonize/canonicalize.rs:10:                return Err(HarmonizeError::EmptyMelody);
+crates/mt/src/harmonize/canonicalize.rs:14:                    return Err(HarmonizeError::InvalidPitchClass(pc));
+crates/mt/src/harmonize/canonicalize.rs:25:                        return Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/canonicalize.rs:34:        MelodyInput::Pitches(pitches) => {
+crates/mt/src/harmonize/canonicalize.rs:36:                return Err(HarmonizeError::EmptyMelody);
+crates/mt/src/harmonize/canonicalize.rs:40:                    return Err(HarmonizeError::InvalidMidiPitch { position, pitch });
+crates/mt/src/harmonize/canonicalize.rs:50:                        return Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/canonicalize.rs:68:        let opts = HarmonizeOptions::default();
+crates/mt/src/harmonize/canonicalize.rs:69:        let result = canonicalize_melody(&MelodyInput::Pitches(vec![72, 76, 79]), &opts).unwrap();
+crates/mt/src/harmonize/canonicalize.rs:75:        let opts = HarmonizeOptions::default();
+crates/mt/src/harmonize/canonicalize.rs:76:        let result = canonicalize_melody(&MelodyInput::PitchClasses(vec![0, 4, 7]), &opts).unwrap();
+crates/mt/src/harmonize/canonicalize.rs:82:        let opts = HarmonizeOptions::default();
+crates/mt/src/harmonize/canonicalize.rs:83:        let result = canonicalize_melody(&MelodyInput::PitchClasses(vec![13]), &opts);
+crates/mt/src/harmonize/canonicalize.rs:84:        assert!(matches!(result, Err(HarmonizeError::InvalidPitchClass(13))));
+crates/mt/src/harmonize/canonicalize.rs:89:        let opts = HarmonizeOptions::default();
+crates/mt/src/harmonize/canonicalize.rs:90:        let result = canonicalize_melody(&MelodyInput::PitchClasses(vec![]), &opts);
+crates/mt/src/harmonize/canonicalize.rs:91:        assert!(matches!(result, Err(HarmonizeError::EmptyMelody)));
+crates/mt/src/harmonize/canonicalize.rs:96:        let opts = HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:100:        let result = canonicalize_melody(&MelodyInput::Pitches(vec![5]), &opts);
+crates/mt/src/harmonize/canonicalize.rs:103:            Err(HarmonizeError::TargetMidiOutOfRange { position: 0, .. })
+crates/mt/src/harmonize/canonicalize.rs:109:        let opts = HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:113:        let result = canonicalize_melody(&MelodyInput::Pitches(vec![127]), &opts);
+crates/mt/src/harmonize/canonicalize.rs:116:            Err(HarmonizeError::TargetMidiOutOfRange { position: 0, .. })
+crates/mt/src/harmonize/canonicalize.rs:122:        let opts = HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:126:        let result = canonicalize_melody(&MelodyInput::Pitches(vec![60, 5, 60]), &opts);
+crates/mt/src/harmonize/canonicalize.rs:129:            Err(HarmonizeError::TargetMidiOutOfRange { position: 1, .. })
+crates/mt/src/harmonize/canonicalize.rs:135:        let options = HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:140:            canonicalize_melody(&MelodyInput::Pitches(vec![0, 128]), &options),
+crates/mt/src/harmonize/canonicalize.rs:141:            Err(HarmonizeError::InvalidMidiPitch {
+crates/mt/src/harmonize/canonicalize.rs:147:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:148:                &MelodyInput::PitchClasses(vec![0, 12]),
+crates/mt/src/harmonize/canonicalize.rs:149:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:155:            Err(HarmonizeError::InvalidPitchClass(12))
+crates/mt/src/harmonize/canonicalize.rs:158:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:159:                &MelodyInput::Pitches(vec![128]),
+crates/mt/src/harmonize/canonicalize.rs:160:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:165:            Err(HarmonizeError::InvalidMidiPitch {
+crates/mt/src/harmonize/canonicalize.rs:171:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:172:                &MelodyInput::Pitches(vec![255]),
+crates/mt/src/harmonize/canonicalize.rs:173:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:178:            Err(HarmonizeError::InvalidMidiPitch {
+crates/mt/src/harmonize/canonicalize.rs:184:            canonicalize_melody(&MelodyInput::PitchClasses(vec![255]), &options),
+crates/mt/src/harmonize/canonicalize.rs:185:            Err(HarmonizeError::InvalidPitchClass(255))
+crates/mt/src/harmonize/canonicalize.rs:192:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:193:                &MelodyInput::Pitches(vec![0]),
+crates/mt/src/harmonize/canonicalize.rs:194:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:199:            Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/canonicalize.rs:205:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:206:                &MelodyInput::Pitches(vec![127]),
+crates/mt/src/harmonize/canonicalize.rs:207:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:212:            Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/canonicalize.rs:218:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:219:                &MelodyInput::PitchClasses(vec![0]),
+crates/mt/src/harmonize/canonicalize.rs:220:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:230:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:231:                &MelodyInput::Pitches(vec![132]),
+crates/mt/src/harmonize/canonicalize.rs:232:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:237:            Err(HarmonizeError::InvalidMidiPitch {
+crates/mt/src/harmonize/canonicalize.rs:243:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:244:                &MelodyInput::PitchClasses(vec![0]),
+crates/mt/src/harmonize/canonicalize.rs:245:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:251:            Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/canonicalize.rs:257:            canonicalize_melody(
+crates/mt/src/harmonize/canonicalize.rs:258:                &MelodyInput::PitchClasses(vec![11]),
+crates/mt/src/harmonize/canonicalize.rs:259:                &HarmonizeOptions {
+crates/mt/src/harmonize/canonicalize.rs:265:            Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/mod.rs:31://! playable placement returns [`HarmonizeError::NoCandidatesForPosition`].
+crates/mt/src/harmonize/mod.rs:45://! use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
+crates/mt/src/harmonize/mod.rs:48://! let results = harmonize_melody(
+crates/mt/src/harmonize/mod.rs:49://!     MelodyInput::PitchClasses(vec![0, 4, 7]),
+crates/mt/src/harmonize/mod.rs:50://!     HarmonizeOptions::default(),
+crates/mt/src/harmonize/mod.rs:61://! # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())
+crates/mt/src/harmonize/mod.rs:66://! Internally, [`harmonize_melody`] runs three stages:
+crates/mt/src/harmonize/mod.rs:106:/// Use [`MelodyInput::PitchClasses`] when you have scale degrees or pitch
+crates/mt/src/harmonize/mod.rs:108:/// [`HarmonizeOptions::melody_octave`]. Use [`MelodyInput::Pitches`] when
+crates/mt/src/harmonize/mod.rs:113:pub enum MelodyInput {
+crates/mt/src/harmonize/mod.rs:117:    /// [`HarmonizeOptions::melody_octave`].
+crates/mt/src/harmonize/mod.rs:134:pub enum DualityScope {
+crates/mt/src/harmonize/mod.rs:144:/// Configuration for [`harmonize_melody`].
+crates/mt/src/harmonize/mod.rs:149:/// use music_comp_mt::harmonize::{HarmonizeOptions, DualityScope};
+crates/mt/src/harmonize/mod.rs:151:/// let opts = HarmonizeOptions {
+crates/mt/src/harmonize/mod.rs:153:///     duality: DualityScope::QuintalOnly,
+crates/mt/src/harmonize/mod.rs:161:pub struct HarmonizeOptions {
+crates/mt/src/harmonize/mod.rs:165:    /// Used only with [`MelodyInput::PitchClasses`]: the scientific octave to
+crates/mt/src/harmonize/mod.rs:168:    /// Voicing perspective(s) to draw from. Default: [`DualityScope::Both`].
+crates/mt/src/harmonize/mod.rs:169:    pub duality: DualityScope,
+crates/mt/src/harmonize/mod.rs:175:impl Default for HarmonizeOptions {
+crates/mt/src/harmonize/mod.rs:177:        HarmonizeOptions {
+crates/mt/src/harmonize/mod.rs:180:            duality: DualityScope::Both,
+crates/mt/src/harmonize/mod.rs:205:pub struct Harmonization {
+crates/mt/src/harmonize/mod.rs:213:impl Harmonization {
+crates/mt/src/harmonize/mod.rs:222:    /// Returns [`HarmonizationError::EmptyProgression`] for no chords,
+crates/mt/src/harmonize/mod.rs:223:    /// [`HarmonizationError::Projection`] when a physical chord cannot be
+crates/mt/src/harmonize/mod.rs:225:    /// [`HarmonizationError::NotOthChord`] when a projected set is outside
+crates/mt/src/harmonize/mod.rs:226:    /// the canonical OTH family, or [`HarmonizationError::MovementOverflow`]
+crates/mt/src/harmonize/mod.rs:228:    pub fn new(chords: Vec<VoicedChord>) -> Result<Self, HarmonizationError> {
+crates/mt/src/harmonize/mod.rs:230:            return Err(HarmonizationError::EmptyProgression);
+crates/mt/src/harmonize/mod.rs:236:                .map_err(|source| HarmonizationError::Projection { position, source })?;
+crates/mt/src/harmonize/mod.rs:238:                return Err(HarmonizationError::NotOthChord { position });
+crates/mt/src/harmonize/mod.rs:276:struct HarmonizationWire {
+crates/mt/src/harmonize/mod.rs:283:impl<'de> serde::Deserialize<'de> for Harmonization {
+crates/mt/src/harmonize/mod.rs:290:        let wire = <HarmonizationWire as serde::Deserialize>::deserialize(deserializer)?;
+crates/mt/src/harmonize/mod.rs:306:/// Errors returned when constructing or validating a [`Harmonization`].
+crates/mt/src/harmonize/mod.rs:310:pub enum HarmonizationError {
+crates/mt/src/harmonize/mod.rs:344:) -> Result<u64, HarmonizationError> {
+crates/mt/src/harmonize/mod.rs:347:        .ok_or(HarmonizationError::MovementOverflow { position })
+crates/mt/src/harmonize/mod.rs:350:/// Errors returned by [`harmonize_melody`].
+crates/mt/src/harmonize/mod.rs:354:pub enum HarmonizeError {
+crates/mt/src/harmonize/mod.rs:359:    /// A pitch class in [`MelodyInput::PitchClasses`] was outside `0..=11`.
+crates/mt/src/harmonize/mod.rs:404:    InvalidHarmonization {
+crates/mt/src/harmonize/mod.rs:406:        source: HarmonizationError,
+crates/mt/src/harmonize/mod.rs:418:/// Each returned [`Harmonization`] has, for every melody position,
+crates/mt/src/harmonize/mod.rs:421:/// [`HarmonizeOptions::top_voice_offset`]. Progressions are ranked by
+crates/mt/src/harmonize/mod.rs:422:/// ascending [`Harmonization::total_movement`].
+crates/mt/src/harmonize/mod.rs:439:/// - [`HarmonizeError::EmptyMelody`] — the input melody contains no notes.
+crates/mt/src/harmonize/mod.rs:440:/// - [`HarmonizeError::InvalidPitchClass`] — a [`MelodyInput::PitchClasses`]
+crates/mt/src/harmonize/mod.rs:442:/// - [`HarmonizeError::InvalidMidiPitch`] — a raw absolute MIDI request is
+crates/mt/src/harmonize/mod.rs:444:/// - [`HarmonizeError::TargetMidiOutOfRange`] — the computed target MIDI pitch
+crates/mt/src/harmonize/mod.rs:446:/// - [`HarmonizeError::QuintalOperation`] / [`HarmonizeError::QuartalOperation`]
+crates/mt/src/harmonize/mod.rs:448:/// - [`HarmonizeError::CandidatePitchClassMismatch`] — a selected recipe did
+crates/mt/src/harmonize/mod.rs:450:/// - [`HarmonizeError::InvalidHarmonization`] — checked result construction or
+crates/mt/src/harmonize/mod.rs:452:/// - [`HarmonizeError::NoCandidatesForPosition`] — no selected cycle recipe
+crates/mt/src/harmonize/mod.rs:458:/// use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
+crates/mt/src/harmonize/mod.rs:460:/// let result = harmonize_melody(
+crates/mt/src/harmonize/mod.rs:461:///     MelodyInput::PitchClasses(vec![0, 4, 7]),
+crates/mt/src/harmonize/mod.rs:462:///     HarmonizeOptions::default(),
+crates/mt/src/harmonize/mod.rs:465:/// # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())
+crates/mt/src/harmonize/mod.rs:476:///     harmonize_melody, DualityScope, HarmonizeOptions, MelodyInput,
+crates/mt/src/harmonize/mod.rs:480:/// let results = harmonize_melody(
+crates/mt/src/harmonize/mod.rs:481:///     MelodyInput::Pitches(vec![72, 76]),
+crates/mt/src/harmonize/mod.rs:482:///     HarmonizeOptions { k: 3, ..Default::default() },
+crates/mt/src/harmonize/mod.rs:494:/// # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())
+crates/mt/src/harmonize/mod.rs:501:/// use music_comp_mt::harmonize::Harmonization;
+crates/mt/src/harmonize/mod.rs:504:/// let _ = Harmonization {
+crates/mt/src/harmonize/mod.rs:512:/// use music_comp_mt::harmonize::Harmonization;
+crates/mt/src/harmonize/mod.rs:514:/// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();
+crates/mt/src/harmonize/mod.rs:519:/// use music_comp_mt::harmonize::Harmonization;
+crates/mt/src/harmonize/mod.rs:521:/// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();
+crates/mt/src/harmonize/mod.rs:526:/// `HarmonizeError` is non-exhaustive so downstream matches keep a future
+crates/mt/src/harmonize/mod.rs:530:/// use music_comp_mt::harmonize::{harmonize_melody, HarmonizeError, HarmonizeOptions, MelodyInput};
+crates/mt/src/harmonize/mod.rs:531:/// let error = harmonize_melody(MelodyInput::PitchClasses(vec![]), HarmonizeOptions::default()).unwrap_err();
+crates/mt/src/harmonize/mod.rs:533:///     HarmonizeError::EmptyMelody => {}
+crates/mt/src/harmonize/mod.rs:534:///     HarmonizeError::InvalidPitchClass(_) => {}
+crates/mt/src/harmonize/mod.rs:535:///     HarmonizeError::InvalidMidiPitch { .. } => {}
+crates/mt/src/harmonize/mod.rs:536:///     HarmonizeError::TargetMidiOutOfRange { .. } => {}
+crates/mt/src/harmonize/mod.rs:537:///     HarmonizeError::CandidatePitchClassMismatch { .. } => {}
+crates/mt/src/harmonize/mod.rs:538:///     HarmonizeError::QuintalOperation { .. } => {}
+crates/mt/src/harmonize/mod.rs:539:///     HarmonizeError::QuartalOperation { .. } => {}
+crates/mt/src/harmonize/mod.rs:540:///     HarmonizeError::InvalidHarmonization { .. } => {}
+crates/mt/src/harmonize/mod.rs:541:///     HarmonizeError::NoCandidatesForPosition { .. } => {}
+crates/mt/src/harmonize/mod.rs:545:/// `HarmonizationError` is also non-exhaustive:
+crates/mt/src/harmonize/mod.rs:548:/// use music_comp_mt::harmonize::{Harmonization, HarmonizationError};
+crates/mt/src/harmonize/mod.rs:549:/// let error = Harmonization::new(vec![]).unwrap_err();
+crates/mt/src/harmonize/mod.rs:551:///     HarmonizationError::EmptyProgression => {}
+crates/mt/src/harmonize/mod.rs:552:///     HarmonizationError::Projection { .. } => {}
+crates/mt/src/harmonize/mod.rs:553:///     HarmonizationError::NotOthChord { .. } => {}
+crates/mt/src/harmonize/mod.rs:554:///     HarmonizationError::MovementOverflow { .. } => {}
+crates/mt/src/harmonize/mod.rs:557:pub fn harmonize_melody(
+crates/mt/src/harmonize/mod.rs:558:    melody: MelodyInput,
+crates/mt/src/harmonize/mod.rs:559:    options: HarmonizeOptions,
+crates/mt/src/harmonize/mod.rs:560:) -> Result<Vec<Harmonization>, HarmonizeError> {
+crates/mt/src/harmonize/mod.rs:561:    let targets = canonicalize::canonicalize_melody(&melody, &options)?;
+crates/mt/src/harmonize/mod.rs:571:        let cands = candidates::candidates_for_top(target, options.duality, &space, pos)?;
+crates/mt/src/harmonize/mod.rs:573:            return Err(HarmonizeError::NoCandidatesForPosition {
+crates/mt/src/harmonize/mod.rs:581:    viterbi::top_k_viterbi(&layers, options.k)
+crates/mt/src/harmonize/mod.rs:593:        let result = Harmonization::new(vec![a, b]).unwrap();
+crates/mt/src/harmonize/mod.rs:599:        let single = Harmonization::new(vec![broader_spacing]).unwrap();
+crates/mt/src/harmonize/mod.rs:609:            Harmonization::new(vec![]),
+crates/mt/src/harmonize/mod.rs:610:            Err(HarmonizationError::EmptyProgression)
+crates/mt/src/harmonize/mod.rs:614:            Harmonization::new(vec![duplicate_pc]),
+crates/mt/src/harmonize/mod.rs:615:            Err(HarmonizationError::Projection {
+crates/mt/src/harmonize/mod.rs:622:            Harmonization::new(vec![non_oth]),
+crates/mt/src/harmonize/mod.rs:623:            Err(HarmonizationError::NotOthChord { position: 0 })
+crates/mt/src/harmonize/mod.rs:627:            Harmonization::new(vec![valid, duplicate_pc, non_oth]),
+crates/mt/src/harmonize/mod.rs:628:            Err(HarmonizationError::Projection {
+crates/mt/src/harmonize/mod.rs:634:            Harmonization::new(vec![valid, non_oth, duplicate_pc]),
+crates/mt/src/harmonize/mod.rs:635:            Err(HarmonizationError::NotOthChord { position: 1 })
+crates/mt/src/harmonize/mod.rs:645:            Err(HarmonizationError::MovementOverflow { position: 2 })
+crates/mt/src/harmonize/mod.rs:651:        let cases: Vec<(HarmonizeError, &str)> = vec![
+crates/mt/src/harmonize/mod.rs:653:                HarmonizeError::EmptyMelody,
+crates/mt/src/harmonize/mod.rs:657:                HarmonizeError::InvalidPitchClass(13),
+crates/mt/src/harmonize/mod.rs:661:                HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/mod.rs:668:                HarmonizeError::NoCandidatesForPosition {
+crates/mt/src/harmonize/functional.rs:3://! Given a validated [`Harmonization`] built by [`Harmonization::new`],
+crates/mt/src/harmonize/functional.rs:4://! [`crate::harmonize::harmonize_melody`], or checked `serde` deserialization,
+crates/mt/src/harmonize/functional.rs:12:use super::Harmonization;
+crates/mt/src/harmonize/functional.rs:41:pub fn match_functional_pathways(harmonization: &Harmonization) -> Vec<MatchedPathway> {
+crates/mt/src/harmonize/functional.rs:107:pub fn classify_trajectory(harmonization: &Harmonization) -> Trajectory {
+crates/mt/src/harmonize/functional.rs:113:                "invariant: checked Harmonization construction or wire deserialization guarantees PcChord projection",
+crates/mt/src/harmonize/functional.rs:116:                "invariant: checked Harmonization construction or wire deserialization guarantees OTH orbit classification",
+crates/mt/src/harmonize/functional.rs:149:    fn make_harmonization(pitches_list: &[[u8; 4]]) -> Harmonization {
+crates/mt/src/harmonize/functional.rs:150:        Harmonization::new(
+crates/mt/examples/harmonize_melody.rs:4://!   cargo run -p music-comp-mt --example harmonize_melody
+crates/mt/examples/harmonize_melody.rs:5://!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional
+crates/mt/examples/harmonize_melody.rs:6://!   cargo run -p music-comp-mt --example harmonize_melody -- --export-midi output.mid
+crates/mt/examples/harmonize_melody.rs:7://!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional --export-midi output.mid
+crates/mt/examples/harmonize_melody.rs:19:    classify_trajectory, harmonize_melody, match_functional_pathways, DualityScope, Harmonization,
+crates/mt/examples/harmonize_melody.rs:20:    HarmonizeOptions, MelodyInput,
+crates/mt/examples/harmonize_melody.rs:68:fn print_harmonization(results: &[Harmonization], label: &str) {
+crates/mt/examples/harmonize_melody.rs:124:fn print_harmonization_functional(results: &[Harmonization], label: &str) {
+crates/mt/examples/harmonize_melody.rs:179:    results: &[&Harmonization],
+crates/mt/examples/harmonize_melody.rs:354:    let print_fn: fn(&[Harmonization], &str) = match sort_mode {
+crates/mt/examples/harmonize_melody.rs:363:    let mut results = harmonize_melody(
+crates/mt/examples/harmonize_melody.rs:364:        MelodyInput::Pitches(melody.clone()),
+crates/mt/examples/harmonize_melody.rs:365:        HarmonizeOptions {
+crates/mt/examples/harmonize_melody.rs:382:    let mut quintal_results = harmonize_melody(
+crates/mt/examples/harmonize_melody.rs:383:        MelodyInput::Pitches(melody.clone()),
+crates/mt/examples/harmonize_melody.rs:384:        HarmonizeOptions {
+crates/mt/examples/harmonize_melody.rs:386:            duality: DualityScope::QuintalOnly,
+crates/mt/examples/harmonize_melody.rs:402:    let mut quartal_results = harmonize_melody(
+crates/mt/examples/harmonize_melody.rs:403:        MelodyInput::Pitches(melody.clone()),
+crates/mt/examples/harmonize_melody.rs:404:        HarmonizeOptions {
+crates/mt/examples/harmonize_melody.rs:406:            duality: DualityScope::QuartalOnly,
+crates/mt/examples/harmonize_melody.rs:423:        let mut all_results: Vec<&Harmonization> = Vec::new();
+crates/mt/src/harmonize/viterbi.rs:4:use super::{Harmonization, HarmonizeError};
+crates/mt/src/harmonize/viterbi.rs:13:pub(crate) fn top_k_viterbi(
+crates/mt/src/harmonize/viterbi.rs:16:) -> Result<Vec<Harmonization>, HarmonizeError> {
+crates/mt/src/harmonize/viterbi.rs:75:            |&(total_cost, mut c_idx, mut p_idx)| -> Result<_, HarmonizeError> {
+crates/mt/src/harmonize/viterbi.rs:97:                let result = Harmonization::new(chords)?;
+crates/mt/src/harmonize/viterbi.rs:113:        let results = top_k_viterbi(&layers, 1).unwrap();
+crates/mt/src/harmonize/viterbi.rs:135:        let results = top_k_viterbi(&layers, 2).unwrap();
+crates/mt/src/harmonize/viterbi.rs:154:        let results = top_k_viterbi(&layers, 5).unwrap();
+crates/mt/src/harmonize/viterbi.rs:163:        let results = top_k_viterbi(&[], 10).unwrap();
+crates/mt/src/harmonize/viterbi.rs:170:        let results = top_k_viterbi(&[vec![c]], 0).unwrap();
+crates/mt/src/harmonize/viterbi.rs:180:        let results = top_k_viterbi(&layers, 10).unwrap();
+crates/mt/src/harmonize/viterbi.rs:210:        let results = top_k_viterbi(&layers, 9).unwrap();
+crates/mt/src/harmonize/viterbi.rs:228:        assert_eq!(top_k_viterbi(&layers, 1).unwrap().len(), 1);
+crates/mt/src/harmonize/candidates.rs:4:use super::{DualityScope, HarmonizeError};
+crates/mt/src/harmonize/candidates.rs:14:pub(crate) fn candidates_for_top(
+crates/mt/src/harmonize/candidates.rs:16:    duality: DualityScope,
+crates/mt/src/harmonize/candidates.rs:19:) -> Result<Vec<VoicedChord>, HarmonizeError> {
+crates/mt/src/harmonize/candidates.rs:21:        return Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/candidates.rs:32:    // shift_to_top call afterward moves each candidate to the actual target.
+crates/mt/src/harmonize/candidates.rs:43:        if matches!(duality, DualityScope::QuintalOnly | DualityScope::Both) {
+crates/mt/src/harmonize/candidates.rs:45:                .map_err(|source| HarmonizeError::QuintalOperation { position, source })?;
+crates/mt/src/harmonize/candidates.rs:47:                .map_err(|source| HarmonizeError::QuintalOperation { position, source })?
+crates/mt/src/harmonize/candidates.rs:50:                    if let Some(candidate) = shift_to_top(&inv, target_top_midi, position)? {
+crates/mt/src/harmonize/candidates.rs:58:        if matches!(duality, DualityScope::QuartalOnly | DualityScope::Both) {
+crates/mt/src/harmonize/candidates.rs:60:                .map_err(|source| HarmonizeError::QuartalOperation { position, source })?;
+crates/mt/src/harmonize/candidates.rs:62:                .map_err(|source| HarmonizeError::QuartalOperation { position, source })?
+crates/mt/src/harmonize/candidates.rs:66:                        shift_to_top(inv.as_voiced(), target_top_midi, position)?
+crates/mt/src/harmonize/candidates.rs:83:pub(crate) fn shift_to_top(
+crates/mt/src/harmonize/candidates.rs:87:) -> Result<Option<VoicedChord>, HarmonizeError> {
+crates/mt/src/harmonize/candidates.rs:89:        return Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/candidates.rs:98:        return Err(HarmonizeError::CandidatePitchClassMismatch {
+crates/mt/src/harmonize/candidates.rs:113:        .map_err(|source| HarmonizeError::QuintalOperation { position, source })
+crates/mt/src/harmonize/candidates.rs:123:        let result = shift_to_top(&c, 69, 0).unwrap().unwrap();
+crates/mt/src/harmonize/candidates.rs:135:        let result = shift_to_top(&c, 81, 0).unwrap().unwrap();
+crates/mt/src/harmonize/candidates.rs:147:        let result = shift_to_top(&c, 57, 0).unwrap().unwrap();
+crates/mt/src/harmonize/candidates.rs:160:        let result = shift_to_top(&c, 9, 3);
+crates/mt/src/harmonize/candidates.rs:174:            shift_to_top(&c, 117, 0).unwrap().unwrap().pitches(),
+crates/mt/src/harmonize/candidates.rs:183:            shift_to_top(&c, 128, 3),
+crates/mt/src/harmonize/candidates.rs:184:            Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/src/harmonize/candidates.rs:194:        let result = shift_to_top(&c, 69, 0).unwrap().unwrap();
+crates/mt/src/harmonize/candidates.rs:210:            shift_to_top(&chord, 69, 3),
+crates/mt/src/harmonize/candidates.rs:211:            Err(HarmonizeError::CandidatePitchClassMismatch {
+crates/mt/src/harmonize/candidates.rs:223:            shift_to_top(&chord, 127, 0).unwrap().unwrap().pitches(),
+crates/mt/src/harmonize/candidates.rs:231:        let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &space, 0).unwrap();
+crates/mt/src/harmonize/candidates.rs:241:        let candidates = candidates_for_top(60, DualityScope::QuartalOnly, &space, 0).unwrap();
+crates/mt/src/harmonize/candidates.rs:252:        let candidates = candidates_for_top(60, DualityScope::Both, &space, 0).unwrap();
+crates/mt/src/harmonize/candidates.rs:262:        let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &space, 0).unwrap();
+crates/mt/src/harmonize/candidates.rs:276:        let quintal = candidates_for_top(14, DualityScope::QuintalOnly, &space, 0).unwrap();
+crates/mt/src/harmonize/candidates.rs:277:        let quartal = candidates_for_top(14, DualityScope::QuartalOnly, &space, 0).unwrap();
+crates/mt/src/harmonize/candidates.rs:278:        let both = candidates_for_top(14, DualityScope::Both, &space, 0).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:5:    harmonize_melody, DualityScope, Harmonization, HarmonizationError, HarmonizeError,
+crates/mt/tests/harmonize/test_harmonize.rs:6:    HarmonizeOptions, MelodyInput,
+crates/mt/tests/harmonize/test_harmonize.rs:12:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:13:        MelodyInput::Pitches(vec![72, 76, 79]),
+crates/mt/tests/harmonize/test_harmonize.rs:14:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:27:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:28:        MelodyInput::PitchClasses(vec![0, 4, 7]),
+crates/mt/tests/harmonize/test_harmonize.rs:29:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:42:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:43:        MelodyInput::Pitches(vec![72]),
+crates/mt/tests/harmonize/test_harmonize.rs:44:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:46:            duality: DualityScope::QuintalOnly,
+crates/mt/tests/harmonize/test_harmonize.rs:59:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:60:        MelodyInput::Pitches(vec![72]),
+crates/mt/tests/harmonize/test_harmonize.rs:61:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:63:            duality: DualityScope::Both,
+crates/mt/tests/harmonize/test_harmonize.rs:75:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:76:        MelodyInput::PitchClasses(vec![0, 4, 7]),
+crates/mt/tests/harmonize/test_harmonize.rs:77:        HarmonizeOptions::default(),
+crates/mt/tests/harmonize/test_harmonize.rs:90:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:91:        MelodyInput::PitchClasses(vec![0, 4, 7, 2]),
+crates/mt/tests/harmonize/test_harmonize.rs:92:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:105:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:106:        MelodyInput::Pitches(vec![72, 72]),
+crates/mt/tests/harmonize/test_harmonize.rs:107:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:119:    let quartal_result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:120:        MelodyInput::Pitches(vec![72]),
+crates/mt/tests/harmonize/test_harmonize.rs:121:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:123:            duality: DualityScope::QuartalOnly,
+crates/mt/tests/harmonize/test_harmonize.rs:128:    let quintal_result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:129:        MelodyInput::Pitches(vec![72]),
+crates/mt/tests/harmonize/test_harmonize.rs:130:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:132:            duality: DualityScope::QuintalOnly,
+crates/mt/tests/harmonize/test_harmonize.rs:154:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:155:        MelodyInput::PitchClasses(vec![]),
+crates/mt/tests/harmonize/test_harmonize.rs:156:        HarmonizeOptions::default(),
+crates/mt/tests/harmonize/test_harmonize.rs:158:    assert!(matches!(result, Err(HarmonizeError::EmptyMelody)));
+crates/mt/tests/harmonize/test_harmonize.rs:163:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:164:        MelodyInput::PitchClasses(vec![13]),
+crates/mt/tests/harmonize/test_harmonize.rs:165:        HarmonizeOptions::default(),
+crates/mt/tests/harmonize/test_harmonize.rs:167:    assert!(matches!(result, Err(HarmonizeError::InvalidPitchClass(13))));
+crates/mt/tests/harmonize/test_harmonize.rs:172:    let opts = HarmonizeOptions::default();
+crates/mt/tests/harmonize/test_harmonize.rs:175:    assert_eq!(opts.duality, DualityScope::Both);
+crates/mt/tests/harmonize/test_harmonize.rs:181:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:182:        MelodyInput::PitchClasses(vec![]),
+crates/mt/tests/harmonize/test_harmonize.rs:183:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:188:    assert!(matches!(result, Err(HarmonizeError::EmptyMelody)));
+crates/mt/tests/harmonize/test_harmonize.rs:193:    let options = HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:199:        harmonize_melody(MelodyInput::Pitches(vec![0, 128]), options.clone()),
+crates/mt/tests/harmonize/test_harmonize.rs:200:        Err(HarmonizeError::InvalidMidiPitch {
+crates/mt/tests/harmonize/test_harmonize.rs:206:        harmonize_melody(MelodyInput::PitchClasses(vec![0, 12]), options),
+crates/mt/tests/harmonize/test_harmonize.rs:207:        Err(HarmonizeError::InvalidPitchClass(12))
+crates/mt/tests/harmonize/test_harmonize.rs:210:        harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:211:            MelodyInput::Pitches(vec![132]),
+crates/mt/tests/harmonize/test_harmonize.rs:212:            HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:218:        Err(HarmonizeError::InvalidMidiPitch {
+crates/mt/tests/harmonize/test_harmonize.rs:224:        harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:225:            MelodyInput::Pitches(vec![0]),
+crates/mt/tests/harmonize/test_harmonize.rs:226:            HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:232:        Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/tests/harmonize/test_harmonize.rs:238:        harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:239:            MelodyInput::Pitches(vec![127]),
+crates/mt/tests/harmonize/test_harmonize.rs:240:            HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:246:        Err(HarmonizeError::TargetMidiOutOfRange {
+crates/mt/tests/harmonize/test_harmonize.rs:251:    assert!(harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:252:        MelodyInput::Pitches(vec![0]),
+crates/mt/tests/harmonize/test_harmonize.rs:253:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:262:        harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:263:            MelodyInput::Pitches(vec![0]),
+crates/mt/tests/harmonize/test_harmonize.rs:264:            HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:270:        Err(HarmonizeError::NoCandidatesForPosition {
+crates/mt/tests/harmonize/test_harmonize.rs:279:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:280:        MelodyInput::PitchClasses(vec![0, 4, 7]),
+crates/mt/tests/harmonize/test_harmonize.rs:281:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:292:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:293:        MelodyInput::Pitches(vec![5]),
+crates/mt/tests/harmonize/test_harmonize.rs:294:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:301:        Err(HarmonizeError::TargetMidiOutOfRange { .. })
+crates/mt/tests/harmonize/test_harmonize.rs:307:    let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:308:        MelodyInput::Pitches(vec![127]),
+crates/mt/tests/harmonize/test_harmonize.rs:309:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:316:        Err(HarmonizeError::TargetMidiOutOfRange { .. })
+crates/mt/tests/harmonize/test_harmonize.rs:322:    let quintal = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:323:        MelodyInput::Pitches(vec![14]),
+crates/mt/tests/harmonize/test_harmonize.rs:324:        HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:327:            duality: DualityScope::QuintalOnly,
+crates/mt/tests/harmonize/test_harmonize.rs:333:        Err(HarmonizeError::NoCandidatesForPosition {
+crates/mt/tests/harmonize/test_harmonize.rs:338:    for duality in [DualityScope::QuartalOnly, DualityScope::Both] {
+crates/mt/tests/harmonize/test_harmonize.rs:339:        let values = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:340:            MelodyInput::Pitches(vec![14]),
+crates/mt/tests/harmonize/test_harmonize.rs:341:            HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:357:        DualityScope::QuintalOnly,
+crates/mt/tests/harmonize/test_harmonize.rs:358:        DualityScope::QuartalOnly,
+crates/mt/tests/harmonize/test_harmonize.rs:359:        DualityScope::Both,
+crates/mt/tests/harmonize/test_harmonize.rs:361:        let result = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:362:            MelodyInput::Pitches(vec![14]),
+crates/mt/tests/harmonize/test_harmonize.rs:363:            HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:370:        if duality == DualityScope::QuintalOnly {
+crates/mt/tests/harmonize/test_harmonize.rs:373:                Err(HarmonizeError::NoCandidatesForPosition {
+crates/mt/tests/harmonize/test_harmonize.rs:391:    let result = Harmonization::new(vec![a, b]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:396:    let broad = Harmonization::new(vec![broad_spacing]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:401:        Harmonization::new(vec![]),
+crates/mt/tests/harmonize/test_harmonize.rs:402:        Err(HarmonizationError::EmptyProgression)
+crates/mt/tests/harmonize/test_harmonize.rs:405:        Harmonization::new(vec![VoicedChord::new([0, 12, 24, 36]).unwrap()]),
+crates/mt/tests/harmonize/test_harmonize.rs:406:        Err(HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:414:        Harmonization::new(vec![non_oth_chord]),
+crates/mt/tests/harmonize/test_harmonize.rs:415:        Err(HarmonizationError::NotOthChord { position: 0 })
+crates/mt/tests/harmonize/test_harmonize.rs:419:        Harmonization::new(vec![valid, duplicate_pc, non_oth_chord]),
+crates/mt/tests/harmonize/test_harmonize.rs:420:        Err(HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:426:        Harmonization::new(vec![valid, non_oth_chord, duplicate_pc]),
+crates/mt/tests/harmonize/test_harmonize.rs:427:        Err(HarmonizationError::NotOthChord { position: 1 })
+crates/mt/tests/harmonize/test_harmonize.rs:434:    let error = Harmonization::new(vec![VoicedChord::new([48, 60, 67, 74]).unwrap()]).unwrap_err();
+crates/mt/tests/harmonize/test_harmonize.rs:437:    let harmonize = HarmonizeError::from(HarmonizationError::EmptyProgression);
+crates/mt/tests/harmonize/test_harmonize.rs:438:    assert!(harmonize.source().unwrap().is::<HarmonizationError>());
+crates/mt/tests/harmonize/test_harmonize.rs:445:    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:454:    let value: Harmonization = serde_json::from_str(valid).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:482:            serde_json::from_str::<Harmonization>(invalid).is_err(),
+crates/mt/tests/harmonize/test_harmonize.rs:567:    let q_operation = HarmonizeError::QuintalOperation {
+crates/mt/tests/harmonize/test_harmonize.rs:579:    let q_decoded = serde_json::from_str::<HarmonizeError>(&q_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:587:        HarmonizeError::QuintalOperation { position: 0, source } if source == &q_expected
+crates/mt/tests/harmonize/test_harmonize.rs:592:    let q4_operation = HarmonizeError::QuartalOperation {
+crates/mt/tests/harmonize/test_harmonize.rs:605:    let q4_decoded = serde_json::from_str::<HarmonizeError>(&q4_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:614:        HarmonizeError::QuartalOperation { position: 2, source } if source == &q4_expected
+crates/mt/tests/harmonize/test_harmonize.rs:628:    let projection = HarmonizeError::InvalidHarmonization {
+crates/mt/tests/harmonize/test_harmonize.rs:629:        source: HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:635:    let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:642:        HarmonizeError::InvalidHarmonization {
+crates/mt/tests/harmonize/test_harmonize.rs:643:            source: HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:651:        .downcast_ref::<HarmonizationError>()
+crates/mt/tests/harmonize/test_harmonize.rs:655:        HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:666:    round_trip!(HarmonizationError, HarmonizationError::EmptyProgression);
+crates/mt/tests/harmonize/test_harmonize.rs:668:        HarmonizationError,
+crates/mt/tests/harmonize/test_harmonize.rs:669:        HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:675:        HarmonizationError,
+crates/mt/tests/harmonize/test_harmonize.rs:676:        HarmonizationError::NotOthChord { position: 1 }
+crates/mt/tests/harmonize/test_harmonize.rs:679:        HarmonizationError,
+crates/mt/tests/harmonize/test_harmonize.rs:680:        HarmonizationError::MovementOverflow { position: 2 }
+crates/mt/tests/harmonize/test_harmonize.rs:684:        HarmonizeError::EmptyMelody,
+crates/mt/tests/harmonize/test_harmonize.rs:685:        HarmonizeError::InvalidPitchClass(12),
+crates/mt/tests/harmonize/test_harmonize.rs:686:        HarmonizeError::InvalidMidiPitch {
+crates/mt/tests/harmonize/test_harmonize.rs:690:        HarmonizeError::TargetMidiOutOfRange {
+crates/mt/tests/harmonize/test_harmonize.rs:694:        HarmonizeError::CandidatePitchClassMismatch {
+crates/mt/tests/harmonize/test_harmonize.rs:702:        HarmonizeError::NoCandidatesForPosition {
+crates/mt/tests/harmonize/test_harmonize.rs:709:        let decoded = serde_json::from_str::<HarmonizeError>(&json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:716:        let _ = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:717:            MelodyInput::Pitches(vec![72]),
+crates/mt/tests/harmonize/test_harmonize.rs:718:            HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:726:        let _ = harmonize_melody(
+crates/mt/tests/harmonize/test_harmonize.rs:727:            MelodyInput::Pitches(vec![128]),
+crates/mt/tests/harmonize/test_harmonize.rs:728:            HarmonizeOptions {
+crates/mt/tests/harmonize/test_harmonize.rs:738:    let harmonize_error = error.downcast_ref::<HarmonizeError>().unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:741:        HarmonizeError::InvalidMidiPitch {

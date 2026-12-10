@@ -1,0 +1,22 @@
+    Checking cdc09-correction-review v0.0.0 (/private/tmp/mt-rs-cdc09-c2-consumer)
+error[E0004]: non-exhaustive patterns: `_` not covered
+   --> examples/privacy_mod_4.rs:4:7
+    |
+  4 | match error {
+    |       ^^^^^ pattern `_` not covered
+    |
+note: `HarmonizeError` defined here
+   --> /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/harmonize/mod.rs:354:1
+    |
+354 | pub enum HarmonizeError {
+    | ^^^^^^^^^^^^^^^^^^^^^^^
+    = note: the matched value is of type `HarmonizeError`
+    = note: `HarmonizeError` is marked as non-exhaustive, so a wildcard `_` is necessary to match exhaustively
+help: ensure that all possible cases are being handled by adding a match arm with a wildcard pattern or an explicit pattern as shown
+    |
+ 13 ~     HarmonizeError::NoCandidatesForPosition { .. } => {},
+ 14 +     _ => todo!()
+    |
+
+For more information about this error, try `rustc --explain E0004`.
+error: could not compile `cdc09-correction-review` (example "privacy_mod_4") due to 1 previous error

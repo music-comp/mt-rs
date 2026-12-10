@@ -1,0 +1,9 @@
+    Checking cdc09-correction-review v0.0.0 (/private/tmp/mt-rs-cdc09-c2-consumer)
+error[E0616]: field `total_movement` of struct `Harmonization` is private
+ --> examples/privacy_mod_2.rs:5:8
+  |
+5 | result.total_movement = 0;
+  |        ^^^^^^^^^^^^^^ private field
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `cdc09-correction-review` (example "privacy_mod_2") due to 1 previous error

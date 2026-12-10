@@ -1,0 +1,536 @@
+[
+  {
+    "name": "01-consumer-lock",
+    "argv": [
+      "cargo",
+      "generate-lockfile",
+      "--offline"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:02:41.012363+00:00",
+    "end_utc": "2026-12-10T06:02:41.125220+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 55,
+      "sha256": "e724fad5fa254a7bf25a4297c5fb2a0e208663ff9ed536e4855bad933443440d"
+    }
+  },
+  {
+    "name": "02-consumer-tests-debug",
+    "argv": [
+      "cargo",
+      "test",
+      "--lib",
+      "--locked",
+      "--offline"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {
+      "CC09_TUPLE_REPORT_PATH": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/debug-tuple.json",
+      "CC09_PATH_REPORT_PATH": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/debug-path.json",
+      "CC09_LOW_REPORT_PATH": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/debug-low.json"
+    },
+    "start_utc": "2026-12-10T06:02:41.125620+00:00",
+    "end_utc": "2026-12-10T06:03:34.941241+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 441,
+      "sha256": "91d5c4a2642e77f20ed2447768d2e06de1f839d14da59f59e99821e14fd2e899"
+    },
+    "stderr": {
+      "bytes": 384,
+      "sha256": "1bcc50f61db3878effde3625c4eb906254e6a41502a71d22fd3ad706170d3117"
+    }
+  },
+  {
+    "name": "03-consumer-emit-debug",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "--offline",
+      "--bin",
+      "oracle_emit"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:03:34.941658+00:00",
+    "end_utc": "2026-12-10T06:04:25.628218+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 717310,
+      "sha256": "d12d48161cc82a3e2510827fc920bad26644f62c137cdbbec4e3ac3a3ada120b"
+    },
+    "stderr": {
+      "bytes": 220,
+      "sha256": "7b11eadffeb171b8242c78ecb9fcee58c5a37a335763edfdd353d49d6b232d59"
+    }
+  },
+  {
+    "name": "02-consumer-tests-release",
+    "argv": [
+      "cargo",
+      "test",
+      "--lib",
+      "--locked",
+      "--offline",
+      "--release"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {
+      "CC09_TUPLE_REPORT_PATH": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/release-tuple.json",
+      "CC09_PATH_REPORT_PATH": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/release-path.json",
+      "CC09_LOW_REPORT_PATH": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/release-low.json"
+    },
+    "start_utc": "2026-12-10T06:04:25.629036+00:00",
+    "end_utc": "2026-12-10T06:04:29.904800+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 440,
+      "sha256": "c66dd0faaf6052267e6e65e84fb66c8f6bf549dc3169b1b003f1b558ee4b3f4a"
+    },
+    "stderr": {
+      "bytes": 375,
+      "sha256": "264ef88408fbc94854400184528a69413b4a53aeb6ca1731680e5bdc5958b8fa"
+    }
+  },
+  {
+    "name": "03-consumer-emit-release",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "--offline",
+      "--bin",
+      "oracle_emit",
+      "--release"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:29.905202+00:00",
+    "end_utc": "2026-12-10T06:04:32.105124+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 717310,
+      "sha256": "d12d48161cc82a3e2510827fc920bad26644f62c137cdbbec4e3ac3a3ada120b"
+    },
+    "stderr": {
+      "bytes": 212,
+      "sha256": "10c9d5bd5218111dd45d70bad188028732b08c2f20cb09ed4aaa8be7aed7d2e5"
+    }
+  },
+  {
+    "name": "04-readme-lock",
+    "argv": [
+      "cargo",
+      "generate-lockfile",
+      "--offline"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-readme",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:32.106019+00:00",
+    "end_utc": "2026-12-10T06:04:32.150415+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 55,
+      "sha256": "bb7bb55445230831aa2def29096b4e8659b133574ba0d1d149d92da19e8476c9"
+    }
+  },
+  {
+    "name": "05-readme-doc",
+    "argv": [
+      "cargo",
+      "test",
+      "--doc",
+      "--locked",
+      "--offline"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-readme",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:32.150774+00:00",
+    "end_utc": "2026-12-10T06:04:34.062425+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 656,
+      "sha256": "8311b1fa37f08aba5848d6777d90b1c180a958572a07e8864de0d131aee8720b"
+    },
+    "stderr": {
+      "bytes": 183,
+      "sha256": "af43bb16dde0edbd15927dd89d08d89fb3cccae3beb5c9ec4c2b87cddb9ca97f"
+    }
+  },
+  {
+    "name": "06-positive",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "--offline",
+      "--example",
+      "positive"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:34.062861+00:00",
+    "end_utc": "2026-12-10T06:04:34.343432+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 226,
+      "sha256": "674be52889de6ba471c5c2672ed6dea7e1c73a73979e75139a7ccbb04b3051b4"
+    }
+  },
+  {
+    "name": "07-privacy-mod-1",
+    "argv": [
+      "cargo",
+      "check",
+      "--locked",
+      "--offline",
+      "--example",
+      "privacy_mod_1"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:34.343850+00:00",
+    "end_utc": "2026-12-10T06:04:34.853981+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "expected_diagnostic": "E0451",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 777,
+      "sha256": "e06deeeb813ec8bf5b7ea995babf6a96c823a1d4ed8b0ce649c46ff3c47b19ff"
+    }
+  },
+  {
+    "name": "07-privacy-mod-2",
+    "argv": [
+      "cargo",
+      "check",
+      "--locked",
+      "--offline",
+      "--example",
+      "privacy_mod_2"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:34.854429+00:00",
+    "end_utc": "2026-12-10T06:04:34.924417+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "expected_diagnostic": "E0616",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 437,
+      "sha256": "01f0adbf2d337bf063f6e48654693118493a333d9f29e6233e2c3f20eeb7f8ff"
+    }
+  },
+  {
+    "name": "07-privacy-mod-3",
+    "argv": [
+      "cargo",
+      "check",
+      "--locked",
+      "--offline",
+      "--example",
+      "privacy_mod_3"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:34.924973+00:00",
+    "end_utc": "2026-12-10T06:04:34.988876+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "expected_diagnostic": "E0594",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 862,
+      "sha256": "4ef67777264a21585cc80071e3ce342cc811bad50da9372ddda6317385a3db95"
+    }
+  },
+  {
+    "name": "07-privacy-mod-4",
+    "argv": [
+      "cargo",
+      "check",
+      "--locked",
+      "--offline",
+      "--example",
+      "privacy_mod_4"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:34.989398+00:00",
+    "end_utc": "2026-12-10T06:04:35.057782+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "expected_diagnostic": "E0004",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 1030,
+      "sha256": "d2a88cd17d5b0097db2f24eacc072ecfe072deb2211518da65cb461fac393912"
+    }
+  },
+  {
+    "name": "07-privacy-mod-5",
+    "argv": [
+      "cargo",
+      "check",
+      "--locked",
+      "--offline",
+      "--example",
+      "privacy_mod_5"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:35.058263+00:00",
+    "end_utc": "2026-12-10T06:04:35.122406+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "expected_diagnostic": "E0004",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 1047,
+      "sha256": "161aff90f6e183e89c56608e8759d41dfd1641e0846000470ba3a66db459b0b7"
+    }
+  },
+  {
+    "name": "08-privacy-readme-1",
+    "argv": [
+      "cargo",
+      "check",
+      "--locked",
+      "--offline",
+      "--example",
+      "privacy_readme_1"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:35.122877+00:00",
+    "end_utc": "2026-12-10T06:04:35.186565+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "expected_diagnostic": "E0616",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 551,
+      "sha256": "05b39a92ad4fcc2ec61e21d318e2d7231d47023800959d04a520974c9a2d92d7"
+    }
+  },
+  {
+    "name": "08-privacy-readme-2",
+    "argv": [
+      "cargo",
+      "check",
+      "--locked",
+      "--offline",
+      "--example",
+      "privacy_readme_2"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:35.187064+00:00",
+    "end_utc": "2026-12-10T06:04:35.252969+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "expected_diagnostic": "E0616",
+    "stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr": {
+      "bytes": 821,
+      "sha256": "5036c368e39a14c6593ff7b5194d609b419f56d6aea9280d4a843357920de31e"
+    }
+  },
+  {
+    "name": "09-example-movement",
+    "argv": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--locked",
+      "--release",
+      "--example",
+      "harmonize_melody",
+      "--",
+      "--sort=movement",
+      "--export-midi",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/movement.mid"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:35.253496+00:00",
+    "end_utc": "2026-12-10T06:04:37.655036+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 6664,
+      "sha256": "b6ba48a08d777469c095d43cd6d3b7137d6ad2e055a2f1db0b02379e1ae968c5"
+    },
+    "stderr": {
+      "bytes": 537,
+      "sha256": "7bcbfd1d514d137fc7126dbe507e77b6e01a73fcf9fe58ed0d5459f3b4de7980"
+    }
+  },
+  {
+    "name": "10-smf-movement",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "--offline",
+      "--release",
+      "--bin",
+      "decode_smf",
+      "--",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/movement.mid",
+      "movement"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:37.655419+00:00",
+    "end_utc": "2026-12-10T06:04:38.090150+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 346,
+      "sha256": "3779308595179f4d6dc1f32c681ddcad361fbed55342f1d3d52ec951fd9b7354"
+    },
+    "stderr": {
+      "bytes": 410,
+      "sha256": "d3aa7219df15dd896461ed2fb90e177d9a5811285ff89643ad6b212cebc7a1a9"
+    }
+  },
+  {
+    "name": "09-example-functional",
+    "argv": [
+      "cargo",
+      "run",
+      "-p",
+      "music-comp-mt",
+      "--locked",
+      "--release",
+      "--example",
+      "harmonize_melody",
+      "--",
+      "--sort=functional",
+      "--export-midi",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/functional.mid"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:38.090564+00:00",
+    "end_utc": "2026-12-10T06:04:38.277484+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 7580,
+      "sha256": "631aeb36797f8030e5d86027578a3fd81703d11413f8c45e58ce3b7f33ddfa83"
+    },
+    "stderr": {
+      "bytes": 367,
+      "sha256": "98df0a4df93fa3a3bb0fb189b2bd796f9410d61c8fb598ed10fe893bd6dbd53e"
+    }
+  },
+  {
+    "name": "10-smf-functional",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "--offline",
+      "--release",
+      "--bin",
+      "decode_smf",
+      "--",
+      "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cdc-review-iteration-2/public/functional.mid",
+      "functional"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc09-c2-consumer",
+    "target": "/private/tmp/mt-rs-cdc09-target",
+    "extra_env": {},
+    "start_utc": "2026-12-10T06:04:38.277870+00:00",
+    "end_utc": "2026-12-10T06:04:38.451813+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "expected_diagnostic": null,
+    "stdout": {
+      "bytes": 350,
+      "sha256": "dcd36d5e6c4a3cf737bafce604792203e88be9810a7cd20aa6452a248f170fe2"
+    },
+    "stderr": {
+      "bytes": 331,
+      "sha256": "ce25a2f40e7b2f24110ed702d5a1870aa3d66d25f25a22195ea7bfa7e33c6161"
+    }
+  }
+]

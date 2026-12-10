@@ -1,0 +1,342 @@
+--- C1/README.md
++++ C2/README.md
+@@ -634,9 +634,11 @@
+ 
+ ### Melody Harmonization
+ 
+-The `harmonize` module finds optimal voice-led chord progressions for a given melody, drawing candidates from the 228-chord OTH base space in the selected quintal and quartal inversion cycles. A position has at most 76 candidates per perspective (152 together); MIDI-range placement can leave fewer. Progressions are ranked by total semitone movement across all four voices. Equal-cost paths retain the stable colexicographic candidate order.
+-
+-Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty sequence of legal ascending OTH voicings and derives the per-step `u32` movement values and checked `u64` total. Read these values through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the cached costs.
++The `harmonize` module requires a nonempty melody. It checks every raw value in input order before computing any targets: `PitchClasses` must be in `0..=11`, and absolute MIDI `Pitches` in `0..=127`. Only after the complete raw pass does it compute signed `i16` targets in input order (`12 * (melody_octave + 1) + pitch_class + top_voice_offset`, or `pitch + top_voice_offset`). Thus a later invalid raw value is reported before an earlier target-range failure. Once all targets are valid, `k = 0` returns an empty list without enumerating candidates; for `k > 0`, the first target with no playable finite placement returns an error.
++
++Candidates come from the 228-chord OTH base space's selected quintal and quartal cycles. Their `{6, 7, 8}` and `{4, 5, 6}` values are modular root steps, not limits on adjacent physical MIDI intervals. A position has at most 76 candidates per perspective (152 together), before finite MIDI placement. Progressions are ranked by total semitone movement across all four voices. For equal-cost paths, colexicographic order compares candidate-index sequences from the last melody position backward, using canonical surviving candidate order (legal sets, quintal before paired quartal, with only unplayable placements omitted).
++
++Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.
+ 
+ ```rust
+ use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
+--- C1/crates/mt/src/harmonize/mod.rs
++++ C2/crates/mt/src/harmonize/mod.rs
+@@ -11,14 +11,33 @@
+ //! Each melody note pins the **top voice** of a four-note voiced chord.
+ //! For every pitch class in the melody, each legal set contributes at most
+ //! one selected inversion per requested perspective. The two selected cycles
+-//! have upward modular root steps in {6, 7, 8} and {4, 5, 6}; those ranges do
+-//! not describe every physical inversion's adjacent MIDI gaps. Seventy-six
+-//! candidates per perspective, or 152 together, are abstract maxima before
+-//! finite MIDI placement. A valid target may have fewer playable candidates.
+-//!
+-//! The algorithm then finds the K lowest-cost paths through the resulting
+-//! layered graph, where edge cost is the assignment-optimal L1 voice-leading
+-//! distance ([`crate::voice_leading::min_voiced_chord_l1`]).
++//! have modular root steps in pitch-class space of {6, 7, 8} for quintal and
++//! {4, 5, 6} for quartal. These selected root steps do not describe every
++//! physical inversion's adjacent MIDI gaps. Seventy-six candidates per
++//! perspective, or 152 together, are abstract maxima before finite MIDI
++//! placement. A valid target may have fewer playable candidates.
++//!
++//! ## Input validation and candidate order
++//!
++//! A nonempty melody is processed in two input-order passes. First, every raw
++//! value is checked (`PitchClasses` must be in `0..=11`; absolute `Pitches`
++//! must be in `0..=127`) before any target arithmetic. Only after that whole
++//! pass succeeds are signed `i16` targets computed in input order:
++//! `12 * (octave + 1) + pitch_class + top_voice_offset` for pitch classes and
++//! `pitch + top_voice_offset` for absolute pitches. Thus a later invalid raw
++//! value is reported before an earlier target that would overflow MIDI range.
++//! After all targets are valid, `k == 0` returns an empty list without
++//! enumerating candidates. For `k > 0`, the first target layer with no finite
++//! playable placement returns [`HarmonizeError::NoCandidatesForPosition`].
++//!
++//! Candidate indices follow the surviving canonical candidate order: legal
++//! OTH pitch-class sets in `BaseSpace` order, the quintal candidate before its
++//! paired quartal candidate for each set, with only unplayable finite
++//! placements omitted. Equal-cost paths use colexicographic order: compare
++//! their candidate-index sequences from the last melody position backward,
++//! taking the first differing index in that surviving order. Edge cost is the
++//! assignment-optimal L1 voice-leading distance
++//! ([`crate::voice_leading::min_voiced_chord_l1`]).
+ //!
+ //! # Quick example
+ //!
+@@ -46,14 +65,15 @@
+ //!
+ //! Internally, [`harmonize_melody`] runs three stages:
+ //!
+-//! 1. **Canonicalize** — convert the input melody to target MIDI pitches
+-//!    by applying [`HarmonizeOptions::top_voice_offset`] (and
+-//!    [`HarmonizeOptions::melody_octave`] for pitch-class input).
+-//! 2. **Enumerate candidates** — for each target, find all voiced chords
+-//!    in the OTH base space whose top voice matches, drawn from quintal
+-//!    and/or quartal inversion cycles per [`DualityScope`].
+-//! 3. **Top-K Viterbi** — a k-best dynamic programming pass over the
+-//!    layered candidate graph, minimizing total L1 voice-leading cost.
++//! 1. **Validate and canonicalize** — reject an empty melody; validate every
++//!    raw input in input order before computing any target; then compute the
++//!    signed `i16` target pitches in input order using the configured offset
++//!    (and octave for pitch-class input).
++//! 2. **Enumerate candidates** — only when `k > 0`, find selected-cycle chords
++//!    whose top voice matches each valid target, omitting only finite MIDI
++//!    placements that cannot fit.
++//! 3. **Top-K Viterbi** — rank paths by checked total L1 voice-leading cost,
++//!    retaining the stable colex order for ties.
+ //!
+ //! # When to use this
+ //!
+@@ -103,9 +123,11 @@
+ 
+ /// Which voicing perspective(s) to draw candidates from.
+ ///
+-/// The OTH base space has two selected inversion cycles per chord:
+-/// one quintal (intervals in {6, 7, 8}) and one quartal (intervals in
+-/// {4, 5, 6}). This enum controls which cycles contribute candidates.
++/// The OTH base space has two selected inversion cycles per chord. Their
++/// modular root steps in pitch-class space are `{6, 7, 8}` for quintal and
++/// `{4, 5, 6}` for quartal. These are selected root steps, not limits on the
++/// adjacent physical MIDI intervals in a returned voicing. This enum controls
++/// which selected cycles contribute candidates.
+ #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+ #[non_exhaustive]
+@@ -164,9 +186,20 @@
+ /// A validated OTH chord progression with derived voice-leading statistics.
+ ///
+ /// Each result contains one strictly ascending [`VoicedChord`] per position.
+-/// Its private costs are derived from those chords. The public factory accepts
+-/// any ascending physical voicings of legal OTH sets; harmonizer results use
+-/// only the two selected inversion cycles.
++/// Its private `u32` edge costs and `u64` total are derived from those chords;
++/// callers read them through immutable getters. The public factory accepts any
++/// nonempty progression of legal OTH sets with arbitrary strictly ascending
++/// physical spacings; harmonizer results use only the two selected inversion
++/// cycles.
++///
++/// With the optional `serde` feature, the wire object has exactly these fields
++/// in order: `chords`, `per_step_movements`, `total_movement`. Deserialization
++/// rebuilds the value through the checked factory, recomputes both caches, and
++/// rejects invalid/empty/non-OTH chords, missing, unknown, or duplicate fields,
++/// wrong primitive types, values outside the `u32`/`u64` wire types, and any
++/// supplied edge or total that differs from the recomputed value. Serde on the
++/// separate error types preserves passive diagnostic payloads; those records
++/// report errors rather than validating or repairing the original request.
+ #[derive(Debug, Clone, PartialEq, Eq)]
+ #[cfg_attr(feature = "serde", derive(serde::Serialize))]
+ pub struct Harmonization {
+@@ -388,6 +421,19 @@
+ /// [`HarmonizeOptions::top_voice_offset`]. Progressions are ranked by
+ /// ascending [`Harmonization::total_movement`].
+ ///
++/// The function first rejects an empty melody. It then validates every raw
++/// input value in input order (`PitchClasses` in `0..=11`, absolute `Pitches`
++/// in `0..=127`) before doing any target arithmetic. Consequently, a later
++/// invalid raw value is returned before an earlier position whose offset
++/// would make its target unplayable. After all raw values pass, it computes
++/// signed `i16` target pitches in input order: `12 * (melody_octave + 1) +
++/// pitch_class + top_voice_offset` for pitch classes, and `pitch +
++/// top_voice_offset` for absolute pitches. A target outside `0..=127` is
++/// returned only after the complete raw-validation pass. Once every target is
++/// valid, `k == 0` returns an empty list without candidate enumeration. Only
++/// for `k > 0` are candidate layers enumerated; the first target with no
++/// playable finite placement returns `NoCandidatesForPosition`.
++///
+ /// # Errors
+ ///
+ /// - [`HarmonizeError::EmptyMelody`] — the input melody contains no notes.
+@@ -473,7 +519,8 @@
+ /// use music_comp_mt::harmonize::Harmonization;
+ /// use music_comp_mt::quintal::VoicedChord;
+ /// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();
+-/// result.chords().clear();
++/// let replacement = VoicedChord::new([50, 57, 64, 71]).unwrap();
++/// result.chords()[0] = replacement;
+ /// ```
+ ///
+ /// `HarmonizeError` is non-exhaustive so downstream matches keep a future
+--- C1/crates/mt/src/harmonize/functional.rs
++++ C2/crates/mt/src/harmonize/functional.rs
+@@ -1,6 +1,7 @@
+ //! Functional pathway matching and trajectory classification for harmonizations.
+ //!
+-//! Given a [`Harmonization`] produced by [`crate::harmonize::harmonize_melody`],
++//! Given a validated [`Harmonization`] built by [`Harmonization::new`],
++//! [`crate::harmonize::harmonize_melody`], or checked `serde` deserialization,
+ //! these helpers detect canonical OTH pathways (Cadence, Departure) and
+ //! classify the progression's degree trajectory (Ascent / Descent / Traverse
+ //! / Mixed). Useful for re-ranking results by functional interest rather
+@@ -109,10 +110,10 @@
+         .iter()
+         .map(|vc| {
+             let pc = vc.to_pc_chord().expect(
+-                "invariant: harmonize_melody output is in BaseSpace (PcChord projection cannot fail)",
++                "invariant: checked Harmonization construction or wire deserialization guarantees PcChord projection",
+             );
+             let orb = classify_orbit(&pc).expect(
+-                "invariant: harmonize_melody output is in BaseSpace (orbit classification cannot fail)",
++                "invariant: checked Harmonization construction or wire deserialization guarantees OTH orbit classification",
+             );
+             orb.degree()
+         })
+--- C1/crates/mt/tests/harmonize/test_harmonize.rs
++++ C2/crates/mt/tests/harmonize/test_harmonize.rs
+@@ -441,6 +441,15 @@
+ #[cfg(feature = "serde")]
+ #[test]
+ fn harmonization_contract_test_harmonization_wire_is_strict_and_recomputes_caches() {
++    let valid_a_b_a = r#"{"chords":[{"pitches":[48,55,62,69]},{"pitches":[50,57,64,71]},{"pitches":[48,55,62,69]}],"per_step_movements":[8,8],"total_movement":16}"#;
++    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();
++    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
++    let b = VoicedChord::new([50, 57, 64, 71]).unwrap();
++    assert_eq!(decoded_a_b_a.chords(), &[a, b, a]);
++    assert_eq!(decoded_a_b_a.per_step_movements(), &[8, 8]);
++    assert_eq!(decoded_a_b_a.total_movement(), 16);
++    assert_eq!(serde_json::to_string(&decoded_a_b_a).unwrap(), valid_a_b_a);
++
+     let valid = r#"{"chords":[{"pitches":[48,55,62,69]},{"pitches":[60,67,74,81]}],"per_step_movements":[48],"total_movement":48}"#;
+     let value: Harmonization = serde_json::from_str(valid).unwrap();
+     assert_eq!(value.total_movement(), 48);
+@@ -456,6 +465,18 @@
+         r#"{"chords":[{"pitches":[48,55,62,128]}],"per_step_movements":[],"total_movement":0}"#,
+         r#"{"chords":[{"pitches":[48,55,62,69]},{"pitches":[50,57,64,71]},{"pitches":[48,55,62,69]}],"per_step_movements":[8],"total_movement":16}"#,
+         r#"{"chords":[],"per_step_movements":[],"total_movement":0}"#,
++        // Same valid A→B→A chords, edge count, and total; one edge is forged.
++        r#"{"chords":[{"pitches":[48,55,62,69]},{"pitches":[50,57,64,71]},{"pitches":[48,55,62,69]}],"per_step_movements":[7,9],"total_movement":16}"#,
++        // Physically ascending but outside the legal OTH family.
++        r#"{"chords":[{"pitches":[60,61,62,63]}],"per_step_movements":[],"total_movement":0}"#,
++        // One beyond the u32 edge-cost wire domain.
++        r#"{"chords":[{"pitches":[48,55,62,69]},{"pitches":[50,57,64,71]}],"per_step_movements":[4294967296],"total_movement":8}"#,
++        // One beyond the u64 total-cost wire domain.
++        r#"{"chords":[{"pitches":[48,55,62,69]}],"per_step_movements":[],"total_movement":18446744073709551616}"#,
++        // Raw JSON string/fractional numbers must not be coerced into integers.
++        r#"{"chords":[{"pitches":[48,55,62,69]},{"pitches":[50,57,64,71]}],"per_step_movements":["8"],"total_movement":8}"#,
++        r#"{"chords":[{"pitches":[48,55,62,69]},{"pitches":[50,57,64,71]}],"per_step_movements":[8.0],"total_movement":8}"#,
++        r#"{"chords":[{"pitches":[48,55,62,69]}],"per_step_movements":[],"total_movement":0.0}"#,
+     ] {
+         assert!(
+             serde_json::from_str::<Harmonization>(invalid).is_err(),
+@@ -557,8 +578,16 @@
+     );
+     let q_decoded = serde_json::from_str::<HarmonizeError>(&q_json).unwrap();
+     assert_eq!(serde_json::to_string(&q_decoded).unwrap(), q_json);
+-    let q_source = q_operation.source().unwrap();
+-    assert!(q_source.is::<Qe>());
++    let q_expected = Qe::MidiPitchOutOfRange {
++        voice: 3,
++        pitch: 129,
++    };
++    assert!(matches!(
++        &q_decoded,
++        HarmonizeError::QuintalOperation { position: 0, source } if source == &q_expected
++    ));
++    let q_source = q_decoded.source().unwrap();
++    assert_eq!(q_source.downcast_ref::<Qe>(), Some(&q_expected));
+ 
+     let q4_operation = HarmonizeError::QuartalOperation {
+         position: 2,
+@@ -575,9 +604,26 @@
+     );
+     let q4_decoded = serde_json::from_str::<HarmonizeError>(&q4_json).unwrap();
+     assert_eq!(serde_json::to_string(&q4_decoded).unwrap(), q4_json);
+-    let q4_source = q4_operation.source().unwrap();
+-    assert!(q4_source.is::<QE>());
+-    assert!(q4_source.source().unwrap().is::<Se>());
++    let q4_expected = QE::StackValidation(Se::IllegalStep {
++        kind: StackKind::Quartal,
++        index: 1,
++        semitones: 19,
++    });
++    assert!(matches!(
++        &q4_decoded,
++        HarmonizeError::QuartalOperation { position: 2, source } if source == &q4_expected
++    ));
++    let q4_source = q4_decoded.source().unwrap();
++    assert_eq!(q4_source.downcast_ref::<QE>(), Some(&q4_expected));
++    let q4_leaf = q4_source.source().unwrap();
++    assert_eq!(
++        q4_leaf.downcast_ref::<Se>(),
++        Some(&Se::IllegalStep {
++            kind: StackKind::Quartal,
++            index: 1,
++            semitones: 19,
++        })
++    );
+ 
+     let projection = HarmonizeError::InvalidHarmonization {
+         source: HarmonizationError::Projection {
+@@ -585,9 +631,37 @@
+             source: Qe::DuplicatePitchClasses,
+         },
+     };
+-    let projection_source = projection.source().unwrap();
+-    assert!(projection_source.is::<HarmonizationError>());
+-    assert!(projection_source.source().unwrap().is::<Qe>());
++    let projection_json = serde_json::to_string(&projection).unwrap();
++    let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();
++    assert_eq!(
++        serde_json::to_string(&projection_decoded).unwrap(),
++        projection_json
++    );
++    assert!(matches!(
++        &projection_decoded,
++        HarmonizeError::InvalidHarmonization {
++            source: HarmonizationError::Projection {
++                position: 4,
++                source: Qe::DuplicatePitchClasses,
++            }
++        }
++    ));
++    let decoded_projection_source = projection_decoded.source().unwrap();
++    let decoded_projection = decoded_projection_source
++        .downcast_ref::<HarmonizationError>()
++        .unwrap();
++    assert!(matches!(
++        decoded_projection,
++        HarmonizationError::Projection {
++            position: 4,
++            source: Qe::DuplicatePitchClasses,
++        }
++    ));
++    let decoded_projection_leaf = decoded_projection_source.source().unwrap();
++    assert_eq!(
++        decoded_projection_leaf.downcast_ref::<Qe>(),
++        Some(&Qe::DuplicatePitchClasses)
++    );
+ 
+     round_trip!(HarmonizationError, HarmonizationError::EmptyProgression);
+     round_trip!(
+@@ -638,7 +712,7 @@
+ }
+ #[test]
+ fn harmonization_contract_test_errors_compose_through_standard_boxed_error() {
+-    fn boxed() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
++    fn boxed_success() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+         let _ = harmonize_melody(
+             MelodyInput::Pitches(vec![72]),
+             HarmonizeOptions {
+@@ -648,5 +722,25 @@
+         )?;
+         Ok(())
+     }
+-    boxed().unwrap();
+-}
++    fn boxed_invalid_raw() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
++        let _ = harmonize_melody(
++            MelodyInput::Pitches(vec![128]),
++            HarmonizeOptions {
++                k: 0,
++                ..Default::default()
++            },
++        )?;
++        Ok(())
++    }
++
++    boxed_success().unwrap();
++    let error = boxed_invalid_raw().unwrap_err();
++    let harmonize_error = error.downcast_ref::<HarmonizeError>().unwrap();
++    assert!(matches!(
++        harmonize_error,
++        HarmonizeError::InvalidMidiPitch {
++            position: 0,
++            pitch: 128,
++        }
++    ));
++}

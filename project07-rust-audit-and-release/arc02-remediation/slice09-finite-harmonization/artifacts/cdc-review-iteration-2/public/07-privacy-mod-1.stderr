@@ -1,0 +1,16 @@
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking cdc09-correction-review v0.0.0 (/private/tmp/mt-rs-cdc09-c2-consumer)
+error[E0451]: fields `chords`, `per_step_movements` and `total_movement` of struct `Harmonization` are private
+ --> examples/privacy_mod_1.rs:6:5
+  |
+5 | let _ = Harmonization {
+  |         ------------- in this type
+6 |     chords: vec![chord],
+  |     ^^^^^^ private field
+7 |     per_step_movements: vec![],
+  |     ^^^^^^^^^^^^^^^^^^ private field
+8 |     total_movement: 0,
+  |     ^^^^^^^^^^^^^^ private field
+
+For more information about this error, try `rustc --explain E0451`.
+error: could not compile `cdc09-correction-review` (example "privacy_mod_1") due to 1 previous error

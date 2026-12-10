@@ -61,3 +61,85 @@ Raw evidence and owned external consumer inputs are enumerated by artifacts/cdc-
 1. Specified finite-candidate/validated-result/checked-ranking behavior is substantially reproduced at C1, but the capability is **not accepted** because R1–R4 and the listed independent gates remain. Source remains uncommitted on e0d5076; Root owns any next correction/integration.
 2. No new feature, finding, dependency or scope policy was discovered. The original docs/regression/evidence obligations need one proportionate preserved correction through Root; no criterion waiver, source self-fix, extra permission flow or ceremonial replay is proposed.
 3. All16 findings/15 capabilities retain their owners. A04 and A13 predecessor acceptance remain historical facts, A05/partial003 and A10 stay open, later10–14/Arc03/both0.7 packages/README/manual/release/final Operator gates remain separate. Stale current parent notes can be reconciled on actual09 acceptance; this failed gate does not advance them.
+
+
+# Current C2 independent acceptance — refinement01, 2026-12-10 UTC
+
+**Accepted for the bounded Slice09 capability.** This labelled current verdict supersedes the failed C1 state for actual C2 only; the COMPLETE preceding C1 verification, failed gate, unrun-check account and evidence remain byte-exact history. Reviewer remains /root/cdc, selected OpenAI gpt-6.1-sol/high, distinct from implementing CC09. All nine original criteria are now met by source-specific review and actual current execution. Source integration/publication remains Root-owned and pending; this is not Arc02/project/release/Operator acceptance.
+
+## Exact assignment, scope and preserved evidence
+
+Governing initial prompt SHA c59aacec9ad1ee8fe41f856e99e9f4c152a928e06d5d469ad99901049edae7f2 at ca25cf7 and first correction SHA 1743b5f4236580e9f89edfc64f3ebb9d14ce8dad3586567d12c59e1e7e1b9b1f at adb5d13 remain unchanged. Actual stopped doer return is f6ef0ab, review transfer 3a274494074b7f72bc6c303388f5206d898f6c45. One formal refinement used out of five. Root candidate2 manifest SHA 477faa8d53f8a1825c75842388fa1d5598e71b6a1074d79af955ae629c97d608 identifies Source HEAD e0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d/release/0.7.x,166-input tree1f0a0f6d6cae5bfddece143d463ef1317cf45745892acb87d27b88fbcfbaff92, patch613828224f1ad7458e813e1955348f35640dbe7d092b208cb617e5109145f2df, ignored lockbd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd and empty index. Actual all 166 keyed tuples/lock/HEAD/index are unchanged before/after reviewer execution. Source is intentionally uncommitted; reviewer never edited/formatted Source or mutated Git/index/ref/remotes.
+
+Reviewed complete initial/refinement/currentplan/ledger, current doer close/log appendices, own full C1 verdict/retro and Root preliminary review/checks/transport/freeze. All 194 Root-frozen review inputs matched before current review append; initial criteria are checked against immutable initial-criteria.json. Current four-file342-line C1→C2 delta was read in full: only README, mod.rs, functional.rs and existing integration tests differ; other162 C1 inputs are exact. Removing actual Rust doc-comment lines gives identical mod.rs non-doc bytes. Functional non-doc bytes are identical after reversing ONLY the two prescribed invariant-message substitutions. The seven other initially changed owners and every protected dependency are exact to C1. Full C1 source/algorithm review therefore remains applicable; this is explicit method/body/input equality, not unchanged-filename reasoning. All existing meaningful assertions and diagnostic variants survive; new permanent controls extend them.
+
+Own consequential CF/Rust/process reading from C1 remains reliable; the actual active correction and current affected bodies/docs/input methods were loaded before judgment. No other actor's read receipts were used as first-hand loading, and no backend-capacity or recollection quiz was invented. Source/example full451-line/terminal accepted15-test qualification from C1 remains explicit. Current code review uses the existing scoped API/error/type/serde/docs rules, not a broad style/missing-docs rewrite.
+
+## R1–R4 resolved against actual artifacts
+
+R1: attached module/function prose now gives empty→complete raw input-order validation→signed target input-order validation→valid k0 handling→first finite empty layer for k>0. PC and absolute formulas/domains/precedence are explicit. Selected modular root steps are separated from physical gaps; canonical survivor order and reverse-index colex ties are defined. Factory/wire prose accurately distinguishes broader legal spacings, private getters, u32 edges/u64 total, exact serialization fields and strict checked wire/cache/numeric/key rejection versus passive error diagnostics. Functional intro and both invariant messages name checked construction/wire. No factory/candidate/DP/wire algorithm changed.
+
+R2: existing integration table now includes valid[A,B,A]/[8,8]/16 and otherwise-valid same-length/same-sum[7,9]/16, non-OTH, integer-width and string/fractional negatives. All prior controls remain. Operation/source tests downcast DECODED quintal/quartal/StackError payloads and decoded InvalidHarmonization→Projection position4→QuintalError. Boxed? now actually propagates raw128 with k0 and checks downcast/payload, while retaining successful composition. Fresh both-profile focused and isolated serde/both tests execute these exact source cases.
+
+R3: current rustdoc uses element assignment through the immutable slice; actual external current snippet rejects101/E0594. Private construction rejectsE0451, field assignmentE0616, and both non-exhaustive enum matchesE0004; the actual two README privacy bodies rejectE0616. All seven negative fixtures were extracted from the complete current bodies and preserved with source bounds, not replaced by generic failing programs. Positive factory/getters execute successfully. This proves the intended reasons rather than treating any compile failure as sufficient.
+
+R4: current return explicitly accounts S01–S09, preserves C1 close/log prefixes and missing-original-raw disclosures, corrects named coverage arithmetic, and captures actual complete both-profile384/path payloads. Root found stale archived3-testlib/omitted emitter and transported the five exact existing current inputs with origin/mtime/hash/limits into root-transport/iteration01-consumer. I inspected the full added fourth test, complete emitter and transport qualification; the first3 tests/decoder match the previously reviewed source. It is adequate CURRENT reproducibility input after independent fresh execution, not a historical per-run source pin or proof the original archive was complete. Original stale files/claims are preserved, not silently replaced. Own external package changes only package/standalone-workspace manifest and exact inherited cached dependency pins, creates its own offline lock, and uses actual Source. Its current 4-test library and emitter both execute in debug/release. This closes current R4 with transparent transport provenance; missing original C1 transient raw streams remain unavailable history, never fabricated.
+
+## Fresh complete native and point-of-use proof
+
+All eleven EXACT original native commands were freshly executed serially on C2, with invocation-local CARGO_TARGET_DIR=/private/tmp/mt-rs-cdc09-target. Raw stdout/stderr were opened before each invocation; real argv/cwd/UTC/exits/hashes are in native/*.receipt.json. Cargo/rustc 1.95.0 were observed, not 1.100. No native gate failed, no library test failed/was ignored, and actual isolated/focused warning lines are zero. Counts below derive actual headers/results, including coverage harness results in stderr rather than assuming stdout-only:
+
+| Native gate | Actual passed components | Result |
+| --- | --- | --- |
+| 01 Workspace all features | 99/86/736/35/11/51 | 0; no failures/ignored |
+| 02 Library default | 91/86/719/51 | 0; no failures/ignored |
+| 03 Library MIDI | 96/86/720/51 | 0; no failures/ignored |
+| 04 Library serde | 94/86/735/51 | 0; no failures/ignored |
+| 05 Library both | 99/86/736/51 | 0; no failures/ignored |
+| 06 Focused debug | 40/0/23 | 0; no failures/ignored |
+| 07 Focused release | 40/0/23 | 0; no failures/ignored |
+| 08 CLI release | 11 | 0; no failures/ignored |
+| 09 make lint | quality command | 0; no failures/ignored |
+| 10 make docs | quality command | 0; no failures/ignored |
+| 11 Direct coverage | 99/86/736/35/11 | 0; no failures/ignored |
+
+Workspace components99+86+736+35+11+51=1018. Isolated TEST/doctest totals947/953/966/972. Focused40 unit+23 integration in EACH profile; the separate coverage integration target selects0/filters86, disclosed rather than counted as exercised. Release CLI11/11. Lint performs fmt/default/all-feature warnings-denied checks; docs denies rustdoc warnings. Direct coverage independently records967 runtime tests (99+86+736+35+11), not doc tests, and the actual named table:
+
+- LINES 6552 total−237 missed=6315 covered;100×6315/6552=96.38278388278388→**96.38%**, above the unchanged90% floor.
+- REGIONS 10323−383=9940,96.29%; FUNCTIONS 718−25=693,96.52%; BRANCHES 0/0 unmeasured. Each computed percentage matches printed output within0.0051 percentage points. No covered-as-total arithmetic or stale C1 percentage substituted.
+
+Current external package cargo-test --lib runs4/4 tests in debug and release; the actual emitter runs both profiles and retains COMPLETE717310-byte JSON each, SHA d12d48161cc82a3e2510827fc920bad26644f62c137cdbbec4e3ac3a3ada120b. Independent Python checks every one of384 target/scope records/33,440 ordered tuples, exact typed empty outcomes/getter edges/totals, range/order/distinctness/top and uniqueness. Both profiles match100 complete top paths (50 binding Quintal+50 supplemental Quartal) from the unchanged438,976-path independent expectations and476 complete filtered low paths (372+104), with exact indices/chords/edges/totals/colex and k boundaries. Full actual payloads, fourth-test reports, current source/manifests/ownlocks and raw streams are durable. A byte hash alone was not the comparison.
+
+Every complete current README Rust body was loaded:749 lines/34470 bytes/SHA 6c07143dd54b98db4dcf8ecc6cac9c48e21ae4a9c4c9e553befa34ee5b749c6f; standalone consumer copy is byte-exact. All 16 Rust-class doctests pass (14 runnable + 2 intended compile_fail), with appropriate both-feature dependencies. Both privacy error codes are independently checked as above. No stale predecessor/fence-only/rustdoc-only substitute.
+
+Both exact optimized real example modes execute, have the prescribed group headings and11 progressions, and export separately preserved SMFs. Actual decoder passes Parallel / 3 tracks / 480 PPQN, independent77 melody on/off pairs/channel0,308 API-getter-matched harmony on/off pairs/channel1,77 groups at 240 ticks and final18480 for EACH. Expected raw API/melody pitches are checked0..127 before comparison. API harmony order is an appropriate serialization/caller witness, not an independent seven-layer optimum claim; candidate/path optimality is established separately. General argument/tempo/broken-pipe/package/version/style work remains12–14.
+
+Final complete explicit150-file rg/Python data equal429 symbol rows/8 paths and82 cache rows/6 paths, zero missing/extra/duplicates. Both independent raw-row arrays and every actual final classified row match current full path/line/text exactly once. Classified method/body groups were reconciled to actual code, including protected unrelated geodesic2 cache terms. This remains lexical coverage, not a compiler call graph. Reviewer schema navigation initially looked for classification on raw rows rather than the final record, had a missing-key and a small Python syntax probe failure, then recovered the actual complete final rows; no Source/raw artifact changed. Recorded qualifications prevent an initial metadata flag being mistaken for proof.
+
+## Complete nine-row disposition and silent-drop gate
+
+| ID | Current independent outcome | Actual evidence |
+| --- | --- | --- |
+| S01 | done | Two-pass/k0/type/first-error source and exact focused cases both profiles; full feature states; raw128 actual boxed error. |
+| S02 | done | Only finite placement absent; typed checked reference errors/order inspected unchanged; fresh 384 ordered payloads both profiles. |
+| S03 | done | Factory/general-spacing/empty/projection/non-OTH/position facts; private caches and immutable APIs; real positive/E0451/E0616/E0594 fixtures. |
+| S04 | done | Strict raw JSON/key/width/cache/primitive controls; all diagnostic variants; decoded exact source chains and actual failing boxed?; isolated features. |
+| S05 | done | Real shared checked u64 helper; protected u32 metric/stable recurrence;8 opposing colex literals; fresh 438976/top50 and372/104 exact public paths. |
+| S06 | done | R1 attached truthful teaching, protected meaningful trajectory/pathway fixtures, getter/u64 callers, current whole README and both real optimized SMF integrations. |
+| S07 | done | All 11 fresh native0, all 16 actual README bodies, meaningful nonzero focused families, independently computed96.38% LINE coverage. |
+| S08 | done | All 166/4refinement/11original scope guards, all 150 current rows/classes, complete current close/walk, qualified recovered consumer/failed history and frozen evidence. |
+| S09 | done | This complete independent gate/current mandatory retrospective, Root exact C2 pin and dated bounded parent reconciliation before closure. |
+
+Nine opening rows→nine actual dispositions; initial first-five cells unchanged. No silent drop, criterion softening, ignored assertion, implicit deferral or no-op. Child status is independent acceptance of this capability, not Source integration or higher acceptance.
+
+## Retention, remaining limits and inventory
+
+C1's complete failed gate/raw records remain unchanged prefixes. Its deep source analysis and unaffected mathematical/helper/ordering facts remain applicable by actual four-file/non-doc/body/input/fixture equality at6b636c/original 2026-12-10 dates. This does NOT assert global equality to C1: the specified docs/invariant strings/tests changed, were inspected and received fresh affected proof. All 11 native and all point-of-use proofs required here were in fact run fresh on C2; no doer attestation or old07/08 run was promoted or used to fill a previously unrun gate.
+
+No required current gate remains unrun. Limits are explicit: no MSRV/registry/package/final CI/tag/GitHub-release proof in09, no full harmony style or all conceivable voicing enumeration, no proof of missing historical failed raw streams/per-run temporary source, and no seven-layer independent optimality oracle inferred from SMF. Newly introduced arbitrary future state is not accepted. Source/lock/dependencies unchanged; no downloads/install/environment persistence. All Source and review-target subprocesses returned; final exact all 166/lock/index guard follows the recorded runs. Own complete evidence/source inputs and current leaf/parent records are inventoried by cdc-review-iteration-2/cdc-review-freeze.json, whose hash is returned separately. Root original 194 freeze and complete C1 prefixes are preserved with authorized evolving records identified.
+
+## Current three-part bubble-up to Arc02
+
+1. **Delivered:** finite candidate/raw validation/private result/checked ranking capability and Harmonization portion of003 accepted at C2 tree1f0a0f6d/patch61382822 on e0d5076, all 9 rows done. Root Source integration is pending; doer and reviewer commits are not Source publication. Current A05 is done on this actual independent proof.
+2. **Arc effect:** no new finding/API/dependency/scope/sequence change. One refinement repaired original docs/regression/evidence duties. Root's qualified existing-consumer transport supplies current reproducibility without rewriting old receipts. Already accepted/integrated original 07/A04 e0d and08/A13 remain accepted; stale CURRENT Notes/roadmap are reconciled, historical states retained.
+3. **Remaining ownership:** bounded003 implementation families in01–03/05/09 have their respective child acceptance; complete finding/arc composition remains A10's distinct fresh higher-scale duty. All 16 findings/15 capabilities remain mapped; figured10/counterpoint11/CLI-examples12/package13/full field manual-final README14, Arc03 clean final archives/both 0.7 publications/currentCI/tag/release and explicit OperatorP07 stay open. P01 done; P02–P09 open. No inherited higher acceptance.

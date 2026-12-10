@@ -1,0 +1,10 @@
+[package]
+name="cdc09-readme-review"
+version="0.0.0"
+edition="2021"
+[workspace]
+[lib]
+path="lib.rs"
+[dependencies]
+music_comp_mt={package="music-comp-mt",path="/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt",features=["midi","serde"]}
+serde_json="=1.0.154"
