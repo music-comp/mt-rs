@@ -1,0 +1,847 @@
+[
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 52,
+    "text": "        features: [\"\", \"--features midi\", \"--features serde\", \"--all-features\"]"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 67,
+    "text": "        run: cargo test --workspace ${{ matrix.features }}"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 69,
+    "text": "  coverage:"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 79,
+    "text": "      - name: Install cargo-llvm-cov"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 80,
+    "text": "        uses: taiki-e/install-action@cargo-llvm-cov"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 85,
+    "text": "          shared-key: \"ci-coverage\""
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 89,
+    "text": "      - name: Check coverage threshold"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 90,
+    "text": "        run: make coverage-check"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 93,
+    "text": "        run: cargo llvm-cov --workspace --all-features --lcov --output-path lcov.info"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 95,
+    "text": "      - name: Upload coverage to Codecov"
+  },
+  {
+    "path": ".gitignore",
+    "line": 13,
+    "text": "Cargo.lock"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 15,
+    "text": "3. **`assets/ai/CLAUDE-CODE-COVERAGE.md`** - Comprehensive test coverage guide"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 22,
+    "text": "cargo build                          # build library + CLI"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 23,
+    "text": "cargo build --features midi          # build with midi_pitch() support"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 24,
+    "text": "cargo test                           # run all tests (846+ default, 851+ midi)"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 25,
+    "text": "cargo test --features midi           # include midi_pitch tests"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 26,
+    "text": "cargo test chord::test_chord         # run a specific test module"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 27,
+    "text": "cargo test --test tests              # run only integration tests"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 28,
+    "text": "cargo clippy --all-targets           # lint (zero warnings expected; gate any new work on \"0 new warnings\")"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 30,
+    "text": "cargo run -- scale C Ionian          # CLI: generate scale"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 31,
+    "text": "cargo run -- chord C# \"Dominant Eleventh\"  # CLI: generate chord"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 32,
+    "text": "cargo run -- scale list              # CLI: list available scales"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 33,
+    "text": "cargo run -- chord list              # CLI: list available chords"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 69,
+    "text": "MIDI pitch; migrating an old MIDI-block argument `b` to a root factory uses"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 80,
+    "text": "- **Perspective-specific views** (rendering, centrality narration, functional-grammar narration, etc.) live in their topical submodule and are re-exported via that submodule's `pub use` block in `quartal/mod.rs`. Example: `quartal::display::render_quartal_chord_dashed`, `quartal::centrality::quartal_saddle_chords`."
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 81,
+    "text": "- **Perspective-invariant infrastructure** (`BaseSpace`, the bare `betweenness_centrality` function, `enumerate_all`, etc.) continues to live in the bottom-of-file `pub use crate::quintal::*` block in `quartal/mod.rs`."
+  },
+  {
+    "path": "Cargo.toml",
+    "line": 3,
+    "text": "resolver = \"2\""
+  },
+  {
+    "path": "LICENSE",
+    "line": 8,
+    "text": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell"
+  },
+  {
+    "path": "Makefile",
+    "line": 52,
+    "text": "\t@echo \"  $(YELLOW)make coverage$(RESET)         - Generate test coverage report\""
+  },
+  {
+    "path": "Makefile",
+    "line": 53,
+    "text": "\t@echo \"  $(YELLOW)make coverage-html$(RESET)    - Generate HTML coverage report\""
+  },
+  {
+    "path": "Makefile",
+    "line": 54,
+    "text": "\t@echo \"  $(YELLOW)make coverage-check$(RESET)   - Verify coverage meets 90% threshold\""
+  },
+  {
+    "path": "Makefile",
+    "line": 57,
+    "text": "\t@echo \"  $(YELLOW)make check-all$(RESET)        - Build + lint + coverage + docs\""
+  },
+  {
+    "path": "Makefile",
+    "line": 65,
+    "text": "\t@echo \"  $(YELLOW)make clean-all$(RESET)        - Full clean (cargo clean)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 68,
+    "text": "\t@echo \"  $(YELLOW)make publish$(RESET)          - Publish all crates to crates.io\""
+  },
+  {
+    "path": "Makefile",
+    "line": 69,
+    "text": "\t@echo \"  $(YELLOW)make publish-dry-run$(RESET)  - Verify crates are ready to publish\""
+  },
+  {
+    "path": "Makefile",
+    "line": 70,
+    "text": "\t@echo \"  $(YELLOW)make publish-one CRATE=name$(RESET) - Publish a single crate\""
+  },
+  {
+    "path": "Makefile",
+    "line": 108,
+    "text": "\t@echo \"  Cargo:          $$(cargo --version 2>/dev/null || echo 'not found')\""
+  },
+  {
+    "path": "Makefile",
+    "line": 110,
+    "text": "\t@echo \"  Clippy:         $$(cargo clippy --version 2>/dev/null || echo 'not found')\""
+  },
+  {
+    "path": "Makefile",
+    "line": 127,
+    "text": "\t@command -v cargo >/dev/null 2>&1 && echo \"$(GREEN)✓ cargo found (version: $$(cargo --version))$(RESET)\" || echo \"$(RED)✗ cargo not found$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 129,
+    "text": "\t@cargo clippy --version >/dev/null 2>&1 && echo \"$(GREEN)✓ clippy found$(RESET)\" || echo \"$(RED)✗ clippy not found (install: rustup component add clippy)$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 130,
+    "text": "\t@cargo llvm-cov --version >/dev/null 2>&1 && echo \"$(GREEN)✓ llvm-cov found$(RESET)\" || echo \"$(RED)✗ llvm-cov not found (install: cargo install cargo-llvm-cov)$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 132,
+    "text": "\t@test -f Cargo.toml && echo \"$(GREEN)✓ Cargo.toml found$(RESET)\" || echo \"$(RED)✗ Cargo.toml not found$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 146,
+    "text": "\t\tcargo build --release; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 148,
+    "text": "\t\tcargo build; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 168,
+    "text": "\t@cargo build --release --workspace"
+  },
+  {
+    "path": "Makefile",
+    "line": 190,
+    "text": "\t@echo \"$(BLUE)Performing full cargo clean...$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 191,
+    "text": "\t@cargo clean"
+  },
+  {
+    "path": "Makefile",
+    "line": 199,
+    "text": "\t@cargo test --all-features --workspace"
+  },
+  {
+    "path": "Makefile",
+    "line": 206,
+    "text": "\t@cargo fmt --all -- --check"
+  },
+  {
+    "path": "Makefile",
+    "line": 209,
+    "text": "\t@cargo clippy --workspace --all-targets -- -D warnings"
+  },
+  {
+    "path": "Makefile",
+    "line": 212,
+    "text": "\t@cargo clippy --workspace --all-targets --all-features -- -D warnings"
+  },
+  {
+    "path": "Makefile",
+    "line": 219,
+    "text": "\t@cargo fmt --all"
+  },
+  {
+    "path": "Makefile",
+    "line": 222,
+    "text": ".PHONY: coverage"
+  },
+  {
+    "path": "Makefile",
+    "line": 223,
+    "text": "coverage:"
+  },
+  {
+    "path": "Makefile",
+    "line": 224,
+    "text": "\t@echo \"$(BLUE)Generating test coverage report...$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 225,
+    "text": "\t@echo \"$(CYAN)• Running tests with coverage (workspace)...$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 226,
+    "text": "\t@cargo llvm-cov --workspace --all-features"
+  },
+  {
+    "path": "Makefile",
+    "line": 228,
+    "text": "\t@echo \"$(YELLOW)→ For detailed HTML report, run: make coverage-html$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 230,
+    "text": ".PHONY: coverage-html"
+  },
+  {
+    "path": "Makefile",
+    "line": 231,
+    "text": "coverage-html:"
+  },
+  {
+    "path": "Makefile",
+    "line": 232,
+    "text": "\t@echo \"$(BLUE)Generating HTML coverage report...$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 233,
+    "text": "\t@echo \"$(CYAN)• Running tests with coverage (workspace)...$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 234,
+    "text": "\t@cargo llvm-cov --html --workspace --all-features"
+  },
+  {
+    "path": "Makefile",
+    "line": 235,
+    "text": "\t@echo \"$(GREEN)✓ HTML coverage report generated$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 238,
+    "text": ".PHONY: coverage-check"
+  },
+  {
+    "path": "Makefile",
+    "line": 239,
+    "text": "coverage-check:"
+  },
+  {
+    "path": "Makefile",
+    "line": 240,
+    "text": "\t@echo \"$(BLUE)Checking coverage threshold (90%)...$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 241,
+    "text": "\t@COVERAGE=$$(cargo llvm-cov --workspace --all-features --summary-only 2>&1 | grep 'TOTAL' | awk '{print $$4}' | tr -d '%'); \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 262,
+    "text": "check-all: common-checks coverage docs"
+  },
+  {
+    "path": "Makefile",
+    "line": 264,
+    "text": "\t@echo \"$(GREEN)✓ Full validation complete (build + lint + coverage + docs)$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 267,
+    "text": "# Ensure cargo-binstall is available for fast tool installation"
+  },
+  {
+    "path": "Makefile",
+    "line": 270,
+    "text": "\t@command -v cargo-binstall >/dev/null 2>&1 || { \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 271,
+    "text": "\t\techo \"$(YELLOW)→ Installing cargo-binstall...$(RESET)\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 272,
+    "text": "\t\tcurl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 278,
+    "text": "\t@command -v cargo-outdated >/dev/null 2>&1 || { \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 279,
+    "text": "\t\techo \"$(YELLOW)→ Installing cargo-outdated...$(RESET)\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 280,
+    "text": "\t\tcargo binstall -y cargo-outdated; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 282,
+    "text": "\t@OUTPUT=$$(cargo outdated --root-deps-only --ignore-external-rel 2>/dev/null); \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 287,
+    "text": "\t\techo \"$(YELLOW)→ Run 'make deps' to update and commit the updated Cargo.lock$(RESET)\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 295,
+    "text": "\t@command -v cargo-upgrade >/dev/null 2>&1 || { \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 296,
+    "text": "\t\techo \"$(YELLOW)→ Installing cargo-edit...$(RESET)\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 297,
+    "text": "\t\tcargo binstall -y cargo-edit; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 299,
+    "text": "\t@cargo upgrade"
+  },
+  {
+    "path": "Makefile",
+    "line": 300,
+    "text": "\t@echo \"$(GREEN)✓ Cargo deps upgraded$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 305,
+    "text": "\t@RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --all-features"
+  },
+  {
+    "path": "Makefile",
+    "line": 351,
+    "text": ".PHONY: publish"
+  },
+  {
+    "path": "Makefile",
+    "line": 352,
+    "text": "publish:"
+  },
+  {
+    "path": "Makefile",
+    "line": 358,
+    "text": "\t@echo \"$(YELLOW)⚠ This will publish all crates in dependency order$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 374,
+    "text": "\t\toutput=$$(cargo publish -p $$crate 2>&1); \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 377,
+    "text": "\t\t\techo \"  $(GREEN)✓$(RESET) $$crate published successfully\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 381,
+    "text": "\t\t\techo \"  $(YELLOW)⊙$(RESET) $$crate already published, skipping\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 389,
+    "text": "\t\t\techo \"  $(YELLOW)→$(RESET) Or wait and run: cd crates/$$crate && cargo publish\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 392,
+    "text": "\t\t\techo \"  $(RED)✗$(RESET) Failed to publish $$crate\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 398,
+    "text": "\t@echo \"$(GREEN)✓ All crates published successfully!$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 401,
+    "text": ".PHONY: publish-dry-run"
+  },
+  {
+    "path": "Makefile",
+    "line": 402,
+    "text": "publish-dry-run:"
+  },
+  {
+    "path": "Makefile",
+    "line": 415,
+    "text": "\t@echo \"$(BLUE)Verifying each crate can be packaged...$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 419,
+    "text": "\t\tif cargo package -p $$crate --allow-dirty --list > /dev/null 2>&1; then \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 420,
+    "text": "\t\t\techo \"  $(GREEN)✓$(RESET) $$crate is ready for publishing\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 423,
+    "text": "\t\t\tcargo package -p $$crate --allow-dirty --list; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 428,
+    "text": "\t@echo \"$(GREEN)✓ All crates ready for publishing!$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 429,
+    "text": "\t@echo \"$(CYAN)→ Run 'make publish' to publish to crates.io$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 430,
+    "text": "\t@echo \"$(CYAN)→ Or 'make publish-one CRATE=crate-name' to publish a single crate$(RESET)\""
+  },
+  {
+    "path": "Makefile",
+    "line": 433,
+    "text": ".PHONY: publish-one"
+  },
+  {
+    "path": "Makefile",
+    "line": 434,
+    "text": "publish-one:"
+  },
+  {
+    "path": "Makefile",
+    "line": 437,
+    "text": "\t\techo \"Usage: make publish-one CRATE=music-comp-mt\"; \\"
+  },
+  {
+    "path": "Makefile",
+    "line": 442,
+    "text": "\t@cargo publish -p $(CRATE)"
+  },
+  {
+    "path": "README.md",
+    "line": 4,
+    "text": "[![Coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)](https://github.com/music-comp/mt-rs)"
+  },
+  {
+    "path": "README.md",
+    "line": 7,
+    "text": "[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)"
+  },
+  {
+    "path": "README.md",
+    "line": 64,
+    "text": "cargo install music-comp-mt-cli"
+  },
+  {
+    "path": "README.md",
+    "line": 184,
+    "text": "MIDI-block argument `b`, use scientific octave `b − 1` (convert to a wider"
+  },
+  {
+    "path": "README.md",
+    "line": 225,
+    "text": "| `serde` | Derives `Serialize`/`Deserialize` on all public types |"
+  },
+  {
+    "path": "README.md",
+    "line": 228,
+    "text": "music-comp-mt = { version = \"0.6\", features = [\"serde\", \"midi\"] }"
+  },
+  {
+    "path": "README.md",
+    "line": 710,
+    "text": "assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes"
+  },
+  {
+    "path": "README.md",
+    "line": 718,
+    "text": "`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches."
+  },
+  {
+    "path": "README.md",
+    "line": 726,
+    "text": "Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values."
+  },
+  {
+    "path": "README.md",
+    "line": 744,
+    "text": "Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`"
+  },
+  {
+    "path": "README.md",
+    "line": 763,
+    "text": "`cargo run -p music-comp-mt --example harmonize_melody`. It uses the fixed"
+  },
+  {
+    "path": "README.md",
+    "line": 805,
+    "text": "the public API end-to-end. They're auto-discovered by Cargo, so the standard"
+  },
+  {
+    "path": "README.md",
+    "line": 806,
+    "text": "`cargo run --example` workflow applies:"
+  },
+  {
+    "path": "README.md",
+    "line": 810,
+    "text": "cargo run -p music-comp-mt --example"
+  },
+  {
+    "path": "README.md",
+    "line": 815,
+    "text": "cargo run -p music-comp-mt --example farthest"
+  },
+  {
+    "path": "README.md",
+    "line": 822,
+    "text": "cargo run -p music-comp-mt --example oth_ridge_verify --release"
+  },
+  {
+    "path": "README.md",
+    "line": 825,
+    "text": "The `-p music-comp-mt` selector tells Cargo which workspace member owns the"
+  },
+  {
+    "path": "README.md",
+    "line": 826,
+    "text": "example; without it Cargo asks you to disambiguate."
+  },
+  {
+    "path": "README.md",
+    "line": 835,
+    "text": "make coverage     # Generate coverage report (96%+)"
+  },
+  {
+    "path": "README.md",
+    "line": 837,
+    "text": "make check-all    # Build + lint + coverage + docs"
+  },
+  {
+    "path": "README.md",
+    "line": 843,
+    "text": "Cargo.toml              workspace root"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 5,
+    "text": "Achieve **95%+ test coverage** through systematic, intelligent test development. Do not stop until this threshold is met."
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 11,
+    "text": "- Target: **95%+ line coverage** minimum"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 80,
+    "text": "  1. Run coverage: `cargo llvm-cov --html`"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 81,
+    "text": "  2. Open coverage report"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 85,
+    "text": "  6. Re-run coverage"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 96,
+    "text": "  4. Re-run full coverage"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 134,
+    "text": "Blockers: [None | Describe any technical blockers]"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 273,
+    "text": "- Verify cargo test includes all test files"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 281,
+    "text": "- Use `cargo test --lib` for fast unit tests"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 298,
+    "text": "When reading `cargo llvm-cov --html`:"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 334,
+    "text": "- [ ] Overall coverage ≥ 95%"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 335,
+    "text": "- [ ] All modules ≥ 90% coverage (no stragglers)"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 348,
+    "text": "WHILE coverage < 95%:"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 349,
+    "text": "    1. Run: cargo llvm-cov --html"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 354,
+    "text": "    6. Run: cargo test"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 357,
+    "text": "    9. Re-run coverage"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 361,
+    "text": "        - Analyze why (blockers, complexity, etc.)"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 364,
+    "text": "        - Document the blocker"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 371,
+    "text": "❌ **Don't:** Skip tests because coverage is \"high enough\""
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 380,
+    "text": "❌ **Don't:** Write tests that don't actually test anything (just for coverage)"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 386,
+    "text": "❌ **Don't:** Give up at 80% coverage"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 396,
+    "text": "$ cargo llvm-cov --summary-only"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 400,
+    "text": "$ cargo llvm-cov --html"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 422,
+    "text": "$ cargo test"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 435,
+    "text": "$ cargo test"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 440,
+    "text": "$ cargo llvm-cov --summary-only"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 469,
+    "text": "[ ] No module below 90% coverage"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 478,
+    "text": "[ ] CI/CD pipeline includes coverage checks"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 1,
+    "text": "[package]"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 12,
+    "text": "edition = \"2021\""
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 13,
+    "text": "rust-version = \"1.80\""
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 21,
+    "text": "music-comp-mt = { version = \"0.6\", path = \"../mt\", features = [\"serde\"] }"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 23,
+    "text": "serde = { version = \"1\", features = [\"derive\"] }"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 24,
+    "text": "serde_json = \"1\""
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 1,
+    "text": "[package]"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 12,
+    "text": "edition = \"2021\""
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 13,
+    "text": "rust-version = \"1.91\""
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 20,
+    "text": "serde = [\"dep:serde\"]"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 27,
+    "text": "serde = { version = \"1\", features = [\"derive\"], optional = true }"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 30,
+    "text": "midly = \"0.5\""
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 31,
+    "text": "serde_json = \"1\""
+  }
+]

@@ -1,0 +1,15 @@
+echo "\033[1;34mChecking for outdated dependencies...\033[0m"
+command -v cargo-outdated >/dev/null 2>&1 || { echo "\033[1;31m✗ cargo-outdated is required; install it explicitly before make check-deps\033[0m"; exit 2; }
+outdated_output=$(cargo outdated --root-deps-only --ignore-external-rel 2>&1); outdated_status=$?; \
+	printf '%s\n\n' "$outdated_output"; \
+	if [ $outdated_status -ne 0 ]; then \
+		echo "\033[1;31m✗ cargo outdated failed with exit $outdated_status\033[0m"; \
+		exit $outdated_status; \
+	fi; \
+	if printf '%s\n' "$outdated_output" | grep -E "^[a-z0-9_-]+[[:space:]]+" | grep -v "^----" | awk '{print $3}' | grep -v "^---$" | grep -v "^Compat$" | grep -E "^[0-9]" | grep -q .; then \
+		echo "\033[1;31m✗ Compatible dependency updates available\033[0m"; \
+		echo "\033[1;33m→ Run 'make deps' to update dependencies explicitly\033[0m"; \
+		exit 1; \
+	else \
+		echo "\033[1;32m✓ All compatible dependencies up to date\033[0m"; \
+	fi

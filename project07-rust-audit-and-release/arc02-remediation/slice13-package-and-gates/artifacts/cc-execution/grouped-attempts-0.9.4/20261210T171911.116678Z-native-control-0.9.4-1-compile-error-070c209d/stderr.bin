@@ -1,0 +1,15 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling probe v0.0.0 (/private/tmp/mt-rs-slice13-cc-target/negative-control-0.9.4/probe)
+error: intentional native gate compile control
+  --> probe/src/lib.rs:27:1
+   |
+27 | compile_error!("intentional native gate compile control");
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+error: process didn't exit successfully: `/Users/oubiwann/.rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/rustc --crate-name probe --edition=2021 probe/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --crate-type lib --emit=dep-info,metadata,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=0328bc48c1fc95da -C extra-filename=-fce3c430cd3a8cf2 --out-dir /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/native-gate/llvm-cov-target/debug/build/probe/fce3c430cd3a8cf2/out --force-warn=unused_crate_dependencies -C instrument-coverage --cfg=coverage` (exit status: 1)
+error: could not compile `probe` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: process didn't exit successfully: `/Users/oubiwann/.rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/rustc --crate-name probe --edition=2021 probe/src/lib.rs --error-format=json --json=diagnostic-rendered-ansi,artifacts,future-incompat,unused-externs-silent --emit=dep-info,link -C embed-bitcode=no -C debuginfo=2 -C split-debuginfo=unpacked --test --check-cfg 'cfg(docsrs,test)' --check-cfg 'cfg(feature, values())' -C metadata=a7b97d495ffd18d5 -C extra-filename=-bb08a370cf98597d --out-dir /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/native-gate/llvm-cov-target/debug/build/probe/bb08a370cf98597d/out --force-warn=unused_crate_dependencies -C instrument-coverage --cfg=coverage` (exit status: 1)
+error: could not compile `probe` (lib test) due to 1 previous error
+error: process didn't exit successfully: `/Users/oubiwann/.rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/cargo test --tests --manifest-path /private/tmp/mt-rs-slice13-cc-target/negative-control-0.9.4/Cargo.toml --target-dir /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/native-gate/llvm-cov-target --workspace --all-features --locked` (exit status: 101)
+make: *** [coverage-check] Error 101

@@ -1,0 +1,54 @@
+echo "\033[1;34mRunning linter checks...\033[0m"
+echo "\033[1;36m• Checking code formatting...\033[0m"
+cargo fmt --all -- --check
+echo "\033[1;32m✓ Format check passed\033[0m"
+echo "\033[1;36m• Running clippy (default features)...\033[0m"
+cargo clippy --workspace --all-targets --locked -- -D warnings
+echo "\033[1;32m✓ Clippy (default) passed\033[0m"
+echo "\033[1;36m• Running clippy (all features)...\033[0m"
+cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+echo "\033[1;32m✓ Clippy (all features) passed\033[0m"
+cargo clippy -p music-comp-mt --no-default-features --all-targets --locked -- -D warnings
+cargo clippy -p music-comp-mt --all-targets --no-default-features --features midi --locked -- -D warnings
+cargo clippy -p music-comp-mt --all-targets --no-default-features --features serde --locked -- -D warnings
+cargo clippy -p music-comp-mt --all-features --all-targets --locked -- -D warnings
+echo "\033[1;32mAll six Clippy states passed\033[0m"
+echo "\033[1;34mCleaning bin directory...\033[0m"
+rm -rf /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/bin
+echo "\033[1;32m✓ Clean complete\033[0m"
+echo "\033[1;34mCreating bin directory...\033[0m"
+mkdir -p /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/bin
+echo "\033[1;32m✓ Directory created\033[0m"
+echo "\033[1;34mBuilding "Music Theory in Rust" in debug mode...\033[0m"
+echo "\033[1;36m• Compiling workspace...\033[0m"
+if [ "debug" = "release" ]; then \
+		cargo build --release --locked; \
+	else \
+		cargo build --locked; \
+	fi
+echo "\033[1;36m• Copying binaries to /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/bin/\033[0m"
+for bin in mt; do \
+		if [ -f /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/debug/$bin ]; then \
+			cp /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/debug/$bin /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/bin/$bin; \
+			echo "  \033[1;32m✓\033[0m $bin"; \
+		else \
+			echo "  \033[1;33m⚠\033[0m $bin not found, skipping"; \
+		fi; \
+	done
+echo "\033[1;32m✓ Build complete\033[0m"
+echo "\033[1;36m→ Binaries available in /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/bin/\033[0m"
+echo "\033[1;34mRunning tests...\033[0m"
+echo "\033[1;36m• Running all workspace tests...\033[0m"
+cargo test --all-features --workspace --locked
+echo "\033[1;32m✓ All tests passed\033[0m"
+echo "\033[1;34mChecking coverage threshold (90%)...\033[0m"
+cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90
+RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features --locked
+echo
+echo "Docs are available here:"
+echo " * /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/doc/music_comp_mt"
+echo " * file:///private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/preflight/doc/music_comp_mt/index.html"
+echo
+echo ""
+echo "\033[1;32m✓ Full validation complete (build + lint + coverage + docs)\033[0m"
+echo ""

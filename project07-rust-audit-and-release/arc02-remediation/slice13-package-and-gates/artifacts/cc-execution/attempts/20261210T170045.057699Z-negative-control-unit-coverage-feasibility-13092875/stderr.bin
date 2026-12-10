@@ -1,0 +1,23 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling probe v0.0.0 (/private/tmp/mt-rs-slice13-cc-target/negative-control/probe)
+warning: unused import: `super::choose`
+  --> probe/src/lib.rs:29:9
+   |
+29 |     use super::choose;
+   |         ^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+error[E0433]: cannot find module or crate `probe` in this scope
+  --> probe/src/lib.rs:33:24
+   |
+33 |             assert_eq!(probe::choose(n), if n < 20 { n } else { 255 });
+   |                        ^^^^^ use of unresolved module or unlinked crate `probe`
+   |
+   = help: if you wanted to use a crate named `probe`, use `cargo add probe` to add it to your `Cargo.toml`
+
+For more information about this error, try `rustc --explain E0433`.
+warning: `probe` (lib test) generated 1 warning
+error: could not compile `probe` (lib test) due to 1 previous error; 1 warning emitted
+error: process didn't exit successfully: `/Users/oubiwann/.rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/cargo test --tests --manifest-path /private/tmp/mt-rs-slice13-cc-target/negative-control/Cargo.toml --target-dir /private/tmp/mt-rs-slice13-cc-target/native-gate/llvm-cov-target --workspace --all-features --locked` (exit status: 101)
+make: *** [coverage-check] Error 1

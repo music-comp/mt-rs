@@ -1,0 +1,321 @@
+{
+  "source_readme_sha256": "ae78ecaad486375f5de2dcab8271b426d47a3b700c1e33a2ec6130040d1a0dfb",
+  "accepted12_source_commit": "ecc80f04ce99d32e7ec824848234ee6aff620756",
+  "source_freeze": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/source-freeze.json",
+  "source_freeze_sha256": "f07fc43e1b86112772ef6c09c41eaed3c6cc4a92e8350cd10b65afa632679532",
+  "consumer_root": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project",
+  "features_by_fence": "default except fence3 midi",
+  "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+  "toolchain": "1.100.1",
+  "fence_count": 18,
+  "standalone_runnable_programs": 16,
+  "positive_getter_controls": 1,
+  "compile_fail_e0616": [
+    {
+      "fence_index": 9,
+      "body_sha256": "a40d2f10fb053b5a33143897a8e5b629caeb1b13afe67975db9ad32a6322b250",
+      "features": [],
+      "expected_diagnostic": "E0616",
+      "stderr_sha256": "43398fd0d3888b53710a8f61553a4d9377235deeaecdfb5345f026ac53795cc5",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/compile-fail-1-check.stderr"
+    },
+    {
+      "fence_index": 10,
+      "body_sha256": "6499ab7aaaa0b014911306fd12ba5481704c09968375a732a666981b2812dfa2",
+      "features": [],
+      "expected_diagnostic": "E0616",
+      "stderr_sha256": "97c85df92ac96e290818f7a7591dc98f8181de57910d62ec968dee960dd99137",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/compile-fail-2-check.stderr"
+    }
+  ],
+  "executions": [
+    {
+      "fence_index": 1,
+      "body_sha256": "2e47c534228354d3d818b6221ed8b8ce8a33e772ebbd71f208bf2f52a9a9d964",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_01"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_01",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "a1eff17006a5a426846e0addde7fae572c9e9d8de3222caf55058fc2ec533c52",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165307.934882Z-readme_01/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165307.934882Z-readme_01/stderr.bin"
+    },
+    {
+      "fence_index": 2,
+      "body_sha256": "6c738a7b77ba3a7dfd3d3ff8658ac9f478a3ce875ce0bb199a1b4c62e9a5e1e8",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_02"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_02",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "21becfa11f00b8940f85346c03552923ecd59cfd6072a72c6bfcf022e6d94f3c",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165308.256591Z-readme_02/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165308.256591Z-readme_02/stderr.bin"
+    },
+    {
+      "fence_index": 3,
+      "body_sha256": "0c883f286630d973cf43be42922a2d59ac7057c3a7c650e8858eb3e69596e108",
+      "features": [
+        "midi"
+      ],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_03"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_03",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "a15bc48ddc70109e2588cd531144dc6f430adb377d75c7841449fb7e80fe47a6",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165309.602420Z-readme_03/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165309.602420Z-readme_03/stderr.bin"
+    },
+    {
+      "fence_index": 4,
+      "body_sha256": "e4c984f27ea1e6c83629f635631414041249582df22cf8a6127167d4a118905f",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_04"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_04",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "5888fff3f861df3fb8fde83de2dc506070b2eaaae39914d4111e95d9da8d21fe",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165309.919724Z-readme_04/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165309.919724Z-readme_04/stderr.bin"
+    },
+    {
+      "fence_index": 5,
+      "body_sha256": "1d8fc16d0df150e9032447874607b32d7475fae460aad5d115ecec73a14f4006",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_05"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_05",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "fe4ed33af0fd1997eb9a005097405ab1683c8e5a7431a5481bcf51686ac4a48f",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165310.218779Z-readme_05/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165310.218779Z-readme_05/stderr.bin"
+    },
+    {
+      "fence_index": 6,
+      "body_sha256": "1ab8fb22c623279ac65b9ea652f258a8788831922400ba4ab34c1d568098a363",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_06"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_06",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "ecdaa50e9ee6adae03adb090b45d529af32a0452fce8bc6dca668a629b8d08e4",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165310.550356Z-readme_06/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165310.550356Z-readme_06/stderr.bin"
+    },
+    {
+      "fence_index": 7,
+      "body_sha256": "d1558a6616d436f4bcba5c4b9ca0b89bf0fb4dc4d185ef5bae651593f31939bf",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_07"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_07",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "61d37299c3459a6b8ea18a4e1d44426dbd2301f710dd1a3205d3b00fbd3255bd",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165310.939261Z-readme_07/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165310.939261Z-readme_07/stderr.bin"
+    },
+    {
+      "fence_index": 8,
+      "body_sha256": "ca602059b4c6ac51609eba720870cb6725773aac004f886f4ba6e486f87c06f8",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_08"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_08",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "96593b292747046bd5e470993a5f6bc19754000f061352d67de3d8f6d03caaf7",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165311.269920Z-readme_08/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165311.269920Z-readme_08/stderr.bin"
+    },
+    {
+      "fence_index": 9,
+      "body_sha256": "37ba396462ff777b4b713bf0df10be749f516fc659c9986951508213039389de",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_09"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_09",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "8972e0ff98df281458624a5ddf8eb19d4592c1d895806b8e45194dfe4e1b618e",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165311.582511Z-readme_09/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165311.582511Z-readme_09/stderr.bin"
+    },
+    {
+      "fence_index": 10,
+      "body_sha256": "a638e21f80afbe5b51c92866ff89550c1c69f62699e1c3c9b5a80f6d2966894f",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_10"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_10",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "5152f0dae33053eb0d6f2576eb0c95ac294944f0f04e6ea65c56d86f5894c2fb",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165311.876732Z-readme_10/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165311.876732Z-readme_10/stderr.bin"
+    },
+    {
+      "fence_index": 11,
+      "body_sha256": "3f24fa0709be08899a995a8cb5b9d21ef3ac27b7e4f814b1a5c7ced3d4be3979",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_11"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_11",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "11d15ed8116ede669039fa40d2656605dbc03dd7ccf24ac71d7143902c6d5f51",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165312.198598Z-readme_11/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165312.198598Z-readme_11/stderr.bin"
+    },
+    {
+      "fence_index": 12,
+      "body_sha256": "67554ca96b32df6601c3bd20c6771cd0000543e502b29d3dbdfd86c15afaa480",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_12"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_12",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "777872ce64ed80d98765ba7c35c9083b822d63ded631ffca3fd5ed6227871578",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165312.730630Z-readme_12/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165312.730630Z-readme_12/stderr.bin"
+    },
+    {
+      "fence_index": 13,
+      "body_sha256": "d3e82c266356ffb8acf492602c256196ca25ea7ed4cf598a4f2d0e0d269c358f",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_13"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_13",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "c0ac25bd1fd4ad6a51d896d6e7ae30eea1e4ebe75c511825b335568115fe68f7",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165313.171766Z-readme_13/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165313.171766Z-readme_13/stderr.bin"
+    },
+    {
+      "fence_index": 14,
+      "body_sha256": "6ec1c6880bc5c967fafcd4d3473eb89923bdeec88469b4c45699be42b1f955b0",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_14"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_14",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "6f500fe9dcf953772002cc2068364d7e252188b13d9bd072e6a82f607caa9433",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165313.506871Z-readme_14/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165313.506871Z-readme_14/stderr.bin"
+    },
+    {
+      "fence_index": 15,
+      "body_sha256": "19898f3a71f2d55410cda2be3d1cb850dc160ec44b998a3d6af8809b50caf612",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_15"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_15",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "b3e076e727ff16c416a30a4162f93f28faa2bd4f0283770b481fde8d8a1db6bc",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165313.835235Z-readme_15/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165313.835235Z-readme_15/stderr.bin"
+    },
+    {
+      "fence_index": 16,
+      "body_sha256": "0d0679bc2b65749530b7b90f63a1208cbe49c0f233b8d2bb6f44be4275445381",
+      "features": [],
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/readme_16"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/readme_16",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "binary_sha256": "ce07ca67eff5a71b3d066878e9d5c62b7b5b669778f4e591b5c828f0b8e550ee",
+      "stdout_sha256": "80b5449f17c13afbc2bc67117db0aae021bcb74a92752b80ec49ca392a89453b",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165314.419712Z-readme_16/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165314.419712Z-readme_16/stderr.bin"
+    },
+    {
+      "kind": "positive public getter control",
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cc-target/readme/debug/public_getters"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/public_getters",
+      "target": "/private/tmp/mt-rs-slice13-cc-target/readme",
+      "toolchain": "1.100.1",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165314.734969Z-public_getters/stdout.bin",
+      "stderr_file": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/execution-attempts/20261210T165314.734969Z-public_getters/stderr.bin"
+    }
+  ]
+}

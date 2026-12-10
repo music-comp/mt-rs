@@ -1,0 +1,23 @@
+   Compiling readme_10 v0.1.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/readme-serde230-retry1/standalone-project/readme_10)
+warning: unused variable: `c_minor`
+ --> src/main.rs:9:5
+  |
+9 | let c_minor = transform(&c_major, NROperation::P).unwrap();
+  |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_c_minor`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `a_minor`
+  --> src/main.rs:12:5
+   |
+12 | let a_minor = transform(&c_major, NROperation::R).unwrap();
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_a_minor`
+
+warning: unused variable: `path`
+  --> src/main.rs:15:5
+   |
+15 | let path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperation::L]).unwrap();
+   |     ^^^^ help: if this is intentional, prefix it with an underscore: `_path`
+
+warning: `readme_10` (bin "readme_10") generated 3 warnings (run `cargo fix --bin "readme_10" -p readme_10` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.19s

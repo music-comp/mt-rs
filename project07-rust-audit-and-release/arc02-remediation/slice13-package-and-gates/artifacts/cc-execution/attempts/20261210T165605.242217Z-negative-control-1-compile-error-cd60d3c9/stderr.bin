@@ -1,0 +1,10 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+warning: process didn't exit successfully: `/Users/oubiwann/.rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/cargo clean --package probe --color never --manifest-path /private/tmp/mt-rs-slice13-cc-target/negative-control/Cargo.toml --target-dir /private/tmp/mt-rs-slice13-cc-target/native-gate/llvm-cov-target --locked` (exit status: 101)
+--- stderr
+error: cannot create the lock file /private/tmp/mt-rs-slice13-cc-target/negative-control/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+
+error: cannot create the lock file /private/tmp/mt-rs-slice13-cc-target/negative-control/Cargo.lock because --locked was passed to prevent this
+help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
+error: process didn't exit successfully: `/Users/oubiwann/.rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/cargo test --tests --manifest-path /private/tmp/mt-rs-slice13-cc-target/negative-control/Cargo.toml --target-dir /private/tmp/mt-rs-slice13-cc-target/native-gate/llvm-cov-target --workspace --all-features --locked` (exit status: 101)
+make: *** [coverage-check] Error 1

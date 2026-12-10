@@ -1,0 +1,20 @@
+    Checking compile_fail_2 v0.1.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cc-execution/standalone-project/compile-fail-2)
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/main.rs:12:7
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |       ^^^^^^^^^ private field
+
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/main.rs:12:28
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |                            ^^^^^^^^^ private field
+   |
+help: a method `intervals` also exists, call it with parentheses
+   |
+12 | scale.intervals[0] = scale.intervals()[1];
+   |                                     ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `compile_fail_2` (bin "compile_fail_2") due to 2 previous errors

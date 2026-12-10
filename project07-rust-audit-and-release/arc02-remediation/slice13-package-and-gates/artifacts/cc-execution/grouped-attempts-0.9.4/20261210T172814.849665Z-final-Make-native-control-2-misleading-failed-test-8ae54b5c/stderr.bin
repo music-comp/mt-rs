@@ -1,0 +1,32 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling probe v0.0.0 (/private/tmp/mt-rs-slice13-cc-target/negative-control-0.9.4/probe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
+     Running unittests src/lib.rs (/private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/native-gate/llvm-cov-target/debug/build/probe/bb08a370cf98597d/out/probe-bb08a370cf98597d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/gate.rs (/private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/native-gate/llvm-cov-target/debug/build/probe/a6703bdddd304046/out/gate-a6703bdddd304046)
+
+running 1 test
+test real_test_prints_misleading_summary_then_fails ... FAILED
+
+failures:
+
+---- real_test_prints_misleading_summary_then_fails stdout ----
+TOTAL 1 0 100.00% 1 0 100.00% 1 0 100.00%
+
+thread 'real_test_prints_misleading_summary_then_fails' (380410050) panicked at probe/tests/gate.rs:4:5:
+intentional real native gate failing-test control
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    real_test_prints_misleading_summary_then_fails
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test gate`
+error: process didn't exit successfully: `/Users/oubiwann/.rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/cargo test --tests --manifest-path /private/tmp/mt-rs-slice13-cc-target/negative-control-0.9.4/Cargo.toml --target-dir /private/tmp/mt-rs-slice13-cc-target/coverage-llvm-cov-0.9.4/native-gate/llvm-cov-target --workspace --all-features --locked` (exit status: 101)
+make: *** [coverage-check] Error 101

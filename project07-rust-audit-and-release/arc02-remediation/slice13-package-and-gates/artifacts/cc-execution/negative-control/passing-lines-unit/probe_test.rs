@@ -1,0 +1,1 @@
+unit-test-module embedded in src/lib.rs; see probe_src_lib.rs
