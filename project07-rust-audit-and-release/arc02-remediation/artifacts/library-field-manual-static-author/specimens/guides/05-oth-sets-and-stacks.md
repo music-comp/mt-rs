@@ -1,0 +1,105 @@
+# OTH sets, named stacks and physical voicings
+
+Static specimen at immutable4871c6b. Expected outputs below were derived from inspected implementations and integer arithmetic; none compiled or ran here. Revalidate final accepted source and all examples before delivery.
+
+Open Tone Harmony uses four distinct PCs with a legal ordered traversal. A quintal traversal has upward modulo12 steps in6..8; a quartal traversal has steps in4..6. Pure perfect fifths7/7/7 and perfect fourths5/5/5 are particular recipes. These semitone families do not themselves encode written letter qualities.
+
+`PcChord` stores the sorted set and loses input root/order. `PcStack` validates and preserves a named traversal. `VoicedChord` stores ascending physical MIDI and can contain repeated PCs; its gaps need not be a legal root-stack recipe. All three can describe related music while promising different information.
+
+```rust
+use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let set = PcChord::new([9, 0, 7, 2])?;
+    let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9])?;
+    assert_eq!(set.pcs(), [0, 2, 7, 9]);
+    assert_eq!(stack.pitch_classes_in_stack_order(), [0, 7, 2, 9]);
+    assert_eq!(stack.intervals_upward_mod12(), [7, 7, 7]);
+    assert_eq!(stack.to_pc_chord(), set);
+    let dual = stack.dual();
+    assert_eq!(dual.kind(), StackKind::Quartal);
+    assert_eq!(dual.pitch_classes_in_stack_order(), [9, 2, 7, 0]);
+    assert_eq!(dual.intervals_upward_mod12(), [5, 5, 5]);
+    assert_eq!(dual.to_pc_chord(), set);
+    let physical = VoicedChord::new([48, 55, 62, 69])?;
+    assert_eq!(physical.to_pc_chord()?, set);
+    assert_eq!(physical.pitch_classes_in_voice_order(), [0, 7, 2, 9]);
+    assert_eq!(physical.pitches_descending(), [69, 62, 55, 48]);
+    assert_eq!(physical.signed_intervals_descending(), [-7, -7, -7]);
+    let altered = PcStack::from_intervals(StackKind::Quintal, 0, [6, 7, 8])?;
+    assert_eq!(altered.pitch_classes_in_stack_order(), [0, 6, 1, 9]);
+    assert_eq!(altered.dual().intervals_upward_mod12(), [4, 5, 6]);
+    let asymmetric = PcStack::from_intervals(StackKind::Quintal, 0, [7, 7, 8])?;
+    assert_eq!(asymmetric.dual().intervals_upward_mod12(), [4, 5, 5]);
+    let c_fourths = PcStack::from_intervals(StackKind::Quartal, 0, [5, 5, 5])?;
+    assert_eq!(c_fourths.pitch_classes_in_stack_order(), [0, 5, 10, 3]);
+    assert_eq!(c_fourths.to_pc_chord().pcs(), [0, 3, 5, 10]);
+    assert_ne!(c_fourths.to_pc_chord(), set);
+    Ok(())
+}
+```
+
+Modular duality reverses one selected PC traversal and complements the reversed steps: `(a,b,c)` becomes `(12-c,12-b,12-a)`. Physically reversing stored MIDI gives descending negative gaps. It does not magically become a new ascending fourth voicing. Choose an octave lift explicitly when constructing physical sound from a modular traversal.
+
+## Independent selection and selected-stack duality
+
+`quintal_stack` selects the lexical smallest legal quintal traversal. `quartal_stack` independently selects the lexical smallest quartal traversal. `quartal_stack_from_quintal` dualizes the selected quintal traversal. Those policies differ for13 of the228 legal sets. A caller preserving an explicit input traversal should keep its PcStack rather than project to a set and hope canonical selection recovers it.
+
+The quartal module re-exports the same PcChord type. Importing it through quartal does not change the compatibility `interval_structure` method, which still describes the selected quintal stack. Use explicitly named methods. Quartal rendering uses independent quartal selection; quartal_root and pc_chord_quartal_intervals use the selected-quintal dual. Names referring to a perspective do not override these documented policies.
+
+```rust
+use music_comp_mt::quartal::{pc_chord_quartal_intervals, render_quartal_chord_dashed};
+use music_comp_mt::quintal::{render_chord_dashed, render_pcset_dashed, PcChord};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let witness = PcChord::new([0, 1, 6, 7])?;
+    let fifths = witness.quintal_stack().ok_or("quintal stack missing")?;
+    let independent = witness.quartal_stack().ok_or("quartal stack missing")?;
+    let paired = witness.quartal_stack_from_quintal().ok_or("dual missing")?;
+    assert_eq!(fifths.pitch_classes_in_stack_order(), [0, 6, 1, 7]);
+    assert_eq!(independent.pitch_classes_in_stack_order(), [1, 7, 0, 6]);
+    assert_eq!(paired.pitch_classes_in_stack_order(), [7, 1, 6, 0]);
+    assert_ne!(independent, paired);
+    assert_eq!(witness.interval_structure().ok_or("structure missing")?.intervals(), [6, 7, 6]);
+    assert_eq!(pc_chord_quartal_intervals(&witness).ok_or("quartal structure missing")?.intervals(), [6, 5, 6]);
+    assert_eq!(render_chord_dashed(&witness), "C–F#–C#–G");
+    assert_eq!(render_quartal_chord_dashed(&witness), "C#–G–C–F#");
+    assert_eq!(render_pcset_dashed(&witness), "C–C#–F#–G");
+    Ok(())
+}
+```
+
+Renderers use sharps-only PC names and fall back to sorted set rendering when a legal stack is absent. They do not preserve an original written-flat spelling or prove the displayed order is the constructor's paired selection.
+
+## Scientific factory octaves and raw MIDI
+
+OTH root factories take signed i8 scientific octave labels for the selected bottom PC. They use `12i16*(i16::from(octave)+1)+bottom_pc`. C at4 is MIDI60;−1 retains MIDI0..11. The quartal root's bottom is selected by reversing the chosen quintal stack, so CGDA's quartal root starts on A, not C.
+
+```rust
+use music_comp_mt::quartal::{from_stacked_fourths, from_stacked_fourths_voiced, quartal_root};
+use music_comp_mt::quintal::{quintal_root, PcChord, QuintalError, VoicedChord};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let cgda = PcChord::new([0, 2, 7, 9])?;
+    assert_eq!(quintal_root(&cgda, 4)?.pitches(), [60, 67, 74, 81]);
+    assert_eq!(quartal_root(&cgda, 4)?.pitches(), [69, 74, 79, 84]);
+    assert_eq!(quintal_root(&cgda, -1)?.pitches(), [0, 7, 14, 21]);
+    assert_eq!(quintal_root(&cgda, 3)?.pitches(), [48, 55, 62, 69]);
+    assert_eq!(from_stacked_fourths(0, &[5, 5, 5])?.pcs(), [0, 3, 5, 10]);
+    assert_eq!(from_stacked_fourths_voiced(57, &[5, 5, 5])?.pitches(), [57, 62, 67, 72]);
+    assert!(matches!(quintal_root(&cgda, 21),
+        Err(QuintalError::MidiPitchOutOfRange { voice: 0, pitch: 264 })));
+    let physical_only = VoicedChord::new([0, 12, 24, 36])?;
+    assert_eq!(physical_only.to_pc_chord(), Err(QuintalError::DuplicatePitchClasses));
+    let non_oth = PcChord::new([0, 1, 2, 3])?;
+    assert!(!non_oth.is_legal());
+    assert_eq!(quintal_root(&non_oth, 4), Err(QuintalError::NoLegalStacking));
+    Ok(())
+}
+```
+
+`from_stacked_fourths` and `pure_quartal_stack` return sorted PcChord sets despite their recipe-oriented names; keep PcStack when order matters. `pure_quartal_stack` has a documented programmer-precondition root0..11 and panics outside it; use fallible from_stacked_fourths for external values. The voiced constructor instead accepts an absolute MIDI root;57 stays57. A legacy numeric-block argument b migrates to scientific b−1 after widening to signed arithmetic. Do not subtract in u8 or blindly shift raw MIDI tuples.
+
+Stack input validation checks PC range before duplicates before steps. Raw recipes are checked before modular accumulation, so19 is an illegal raw step, not silently normalized to7. Physical validation checks finite MIDI before strict order. Projection and OTH membership are later checks. Under serde, named PcStack wire preserves kind and ordered PCs while validating its invariant; sorted PcChord wire canonicalizes valid PC order. These are separate data shapes.
+
+Owners: [sets/physical carriers](../../../../crates/mt/src/quintal/types.rs), [stacks](../../../../crates/mt/src/quintal/stack.rs), [scientific quintal roots](../../../../crates/mt/src/quintal/constructors.rs), [quartal constructors](../../../../crates/mt/src/quartal/constructors.rs), [quartal conversion policy](../../../../crates/mt/src/quartal/conversion.rs), [rendering](../../../../crates/mt/src/quartal/display.rs). Main discriminating tests: [stack contract](../../../../crates/mt/tests/quintal/test_stack_contract.rs), especially stack_order_and_set_order_are_separate, physical_direction_is_not_stack_duality, exhaustive_stack_selection_matches_independent_495_set_oracle and scientific_octave_contract tests; [quartal roots](../../../../crates/mt/tests/quartal/test_root_constructors.rs).
