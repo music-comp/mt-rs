@@ -1,7 +1,9 @@
 extern crate music_comp_mt as theory;
 use std::error::Error;
 use theory::note::{Note, NoteLetter, Pitch};
-use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError, VoiceMovement};
+#[cfg(feature = "serde")]
+use theory::voice_leading::VoiceMovement;
+use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};
 
 #[cfg(test)]
 mod voice_leading_tests {
