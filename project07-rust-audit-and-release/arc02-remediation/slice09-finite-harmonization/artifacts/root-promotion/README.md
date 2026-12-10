@@ -1,0 +1,1 @@
+Root actual accepted07 correction/08 source/data promotion. All166 inputs match reviewed1fb3b87e; initial query/fence population is complete data, not Rust09 proof. New Source edits require complete final fresh queries after formatting plus independent fullrow and exact-once classification equality.

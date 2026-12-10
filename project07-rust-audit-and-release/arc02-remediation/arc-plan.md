@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Nine bounded capabilities integrated through Source38f2d98. Original07 import follow-through and combined A04 core composition are now independently accepted at166-input1fb3b87e, awaiting Root one-file integration. Result003/harmonization09 and later/A10/release gates remain open. Historical issue/failure states are preserved; the current table/latest dated disposition govern.
+Status: active. Nine bounded capabilities integrated/pushed through Sourcee0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d/166-input1fb3b87e; original07 follow-through and combined A04 accepted. Root opened initial09 finite-harmonization on that actual baseline; publication/explicit11pathSource-target dispatch govern. Later10–14/A10/fullfinding/Arc03/release/Operator gates remain open. Historical issue/failure states preserved.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -23,9 +23,9 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and caller plumbing — independently accepted/integrated/pushed source1923fcf |
 | 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence and explicit fallback teaching — independently accepted C2/4922d4d5; integrated/pushed sourcecf6d5dd |
 | 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation — independently accepted C2/fd7daa59, integrated/pushed source7b265370; manual/release publication remain later owners |
-| 07 | A04, delivery3 | Exact generic assignment plus original07 import follow-through independently accepted at1fb3b87e after02/03; all9 rows done, fresh isolated compiler/five-run public core composition; Root integration pending, bounded A04 accepted |
+| 07 | A04, delivery3 | Exact generic assignment plus original07 import follow-through independently accepted at1fb3b87e after02/03; all9 rows done, fresh isolated compiler/five-run public core composition; integrated/pushed exact one-file correction sourcee0d5076, bounded A04 accepted |
 | 08 | A13 | Canonical set normal-order packing — independently accepted166-input266647d6 after refinement01, all9 rows done; integrated/pushed source38f2d98; other repairs/composition remain open |
-| 09 | A05 | Coherent finite harmonization/candidate/result repair |
+| 09 | A05 | Coherent finite harmonization/candidate/result repair — initial slice09-finite-harmonization open set on accepted e0d5076/1fb3b87e; all9rowsopen, publication/explicitRoottransferrequired |
 | 10 | A06 | Exact numeric figured-bass realization |
 | 11 | A07 | Correct documented counterpoint subset |
 | 12 | A08 | CLI and runnable/MIDI examples |
@@ -221,3 +221,11 @@ Root read/guarded all08 independent acceptance records, published1cc7c58 and int
 3. **Silent-drop/remaining owners:** all original07 first-five criteria exact, old close/verifier prefixes and actual evidence retained. Full finding003 includes result/harmonization09 beyond core003, and A10 composition remains open. Figured10/counterpoint11 musical repairs/interactions, CLI/examples12, package/MSRV/advisory/CI13, comprehensive manual/final README14, Arc03/final clean archives/registry/tag/GitHub-release and Operator project gates remain separate. All16 findings/15 capabilities persist; A04 acceptance is not whole-release acceptance.
 
 - 2026-12-10 UTC v1.32 — Original07 refinement02/03 independently accepted at1fb3b87e after affected compiler/current-row proof; actual five-state public execution now establishes combined A04 core composition. Current table/A04 status updated because its formerly pending warning and reproduced-integration obligations are fulfilled. Source integration pending; all prior history/v1.31 and higher owners remain. No new scope, criterion waiver or Source edit by CDC.
+
+## Root original07 integration and Slice09 issue —2026-12-10 UTC
+
+Root read complete new independent07 verification/retro appendices/9rows/parent, checked44evidence+6records/oldfullprefixes/initialfirst5/all166Source and publishedc2e9633. Exact one-file import candidate was committed/pushed e0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d; every166committed blob equals accepted1fb3b87e, lockbd95283unchanged, clean/emptyindex andgithubremoteexact. See sibling07 artifacts/iteration02-source-integration.json; old4871c6b integrationrecord stays intact. A04 boundedcorecomposition accepted; no full003/A10/higher closure.
+
+Root promoted fully adopted09packet after complete fresh source/caller/error/seed/fixedmetric/README/fence/lock checks at actuale0d5076. Current150-file queries230/8symbols+37/7caches allread/classified; geodesic2hits unrelated. Same11paths/9criteria/nonexhaustivecheckedresult/source-error/finiteOption/u64colex/full384+438976/low/privatewire/SMF/native90LINE/wholeREADME proof. Existing static-prepared CC09 LunaHigh implements after explicitexclusiveSource/privateTmpTargettransfer; CDC SolHigh independentlyreviews stoppedcandidate. Coherentactualintake proceeds without anotherpermission; realdrift/lost-contract/headroomgapstops. No09runtime/sourceedit/acceptance atissue; all9open/0refinements.
+
+- 2026-12-10 UTC v1.33 — actual original07 correctionintegration/A04 and initial09 issue. Retain all16findings/15capabilities/first5/history; no new Source design/slice/stage/waiver/publication claim. Root final-query method carries the actual postfmt fullrow/Python/TSV check and namedLINE/component readback so corrected receipts follow finalbytes.
