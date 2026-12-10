@@ -1,0 +1,75 @@
+{
+  "source_pin": "e0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d",
+  "planning_pin": "49cf19f",
+  "query_kind": "retained raw native observation parsed; no fresh native run or independent graph/count rederivation",
+  "protected_input_comparison": [
+    {
+      "path": "crates/mt/src/quintal/base_space.rs",
+      "e0d_sha256": "dfa6bb695b9b877ad55b13e04d6a0eabd142ee13aa01dc9e8a8d646c59954b6d",
+      "retained_sha256": "dfa6bb695b9b877ad55b13e04d6a0eabd142ee13aa01dc9e8a8d646c59954b6d",
+      "byte_equal": true
+    },
+    {
+      "path": "crates/mt/src/quintal/types.rs",
+      "e0d_sha256": "d26a5603d399b5510b89db23c5a3e7c686d840d4a95508292d007c4d22e06b5e",
+      "retained_sha256": "d26a5603d399b5510b89db23c5a3e7c686d840d4a95508292d007c4d22e06b5e",
+      "byte_equal": true
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "e0d_sha256": "e3c6a6a3887c383a371287089ab505f3b0501af20ec7b3b051a90d3da4d6ab8a",
+      "retained_sha256": "e3c6a6a3887c383a371287089ab505f3b0501af20ec7b3b051a90d3da4d6ab8a",
+      "byte_equal": true
+    },
+    {
+      "path": "crates/mt/src/quintal/geodesics.rs",
+      "e0d_sha256": "8433ae13d48f6ea512a5c5ba61cc1f18083c3420e8a3bb889ca73806e68359dd",
+      "retained_sha256": "8433ae13d48f6ea512a5c5ba61cc1f18083c3420e8a3bb889ca73806e68359dd",
+      "byte_equal": true
+    }
+  ],
+  "historical_graph_log": {
+    "path": "project07-rust-audit-and-release/arc01-diagnosis/slice01-oth-representation/artifacts/root-independent-review/geometry-release.log",
+    "sha256": "e524ffa7c898682cf0f43c89ae37fd4c8285a664d79abe68e19f3278769733c4",
+    "GRAPH_JSON_line": 1,
+    "sources": 228,
+    "ordered_pairs_including_diagonal": 51984,
+    "maximum_count": 1136,
+    "maximum_pair_count": 12,
+    "first_maximum_pair": {
+      "source": [
+        0,
+        1,
+        4,
+        9
+      ],
+      "target": [
+        3,
+        6,
+        7,
+        10
+      ],
+      "distance": 8,
+      "count": 1136
+    },
+    "cgda_maximum_all_targets": 298,
+    "cgda_distance7_maximum": 298
+  },
+  "historical_log_identity_crosscheck": {
+    "logs": [
+      {
+        "path": "project07-rust-audit-and-release/arc01-diagnosis/slice01-oth-representation/artifacts/cdc-public-probe/geometry-release.log",
+        "sha256": "855522e81520ced9b03f36fe9db569b1c130bcffdb1f4f106bdca6fa1b540f0c",
+        "graph_json_line": 4,
+        "maximum": 1136
+      },
+      {
+        "path": "project07-rust-audit-and-release/arc01-diagnosis/slice01-oth-representation/artifacts/root-independent-review/geometry-release.log",
+        "sha256": "e524ffa7c898682cf0f43c89ae37fd4c8285a664d79abe68e19f3278769733c4",
+        "graph_json_line": 1,
+        "maximum": 1136
+      }
+    ],
+    "GRAPH_JSON_arrays_equal": true
+  }
+}
