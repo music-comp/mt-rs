@@ -1,7 +1,7 @@
 # Music Theory for Rust
 
 [![CI](https://github.com/music-comp/mt-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/music-comp/mt-rs/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)](https://github.com/music-comp/mt-rs)
+[![Coverage](https://img.shields.io/badge/coverage-gate-90%25-minimum-blue)](https://github.com/music-comp/mt-rs)
 [![Crates.io](https://img.shields.io/crates/v/music-comp-mt.svg)](https://crates.io/crates/music-comp-mt)
 [![Documentation](https://docs.rs/music-comp-mt/badge.svg)](https://docs.rs/music-comp-mt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
@@ -22,7 +22,7 @@ Note that this project started as a fork of Ozan Kaşıkçı's [excellent librar
 
 ```toml
 [dependencies]
-music-comp-mt = "0.6"
+music-comp-mt = "0.7"
 ```
 
 ```rust
@@ -61,13 +61,13 @@ let scales = Scale::identify(&[
 ### As a CLI
 
 ```sh
-cargo install music-comp-mt-cli
+cargo install music-comp-mt-cli --version 0.7.0 --locked
 ```
 
-After building with `make build`, the binary is at `./bin/mt`:
+After building with `make build`, the binary is at `./target/bin/mt` by default:
 
 ```sh
-$ ./bin/mt scale C Ionian
+$ ./target/bin/mt scale C Ionian
 Notes:
   1: C
   2: D
@@ -78,14 +78,14 @@ Notes:
   7: B
   8: C
 
-$ ./bin/mt chord G "dominant seventh"
+$ ./target/bin/mt chord G "dominant seventh"
 Notes:
   1: G
   2: B
   3: D
   4: F
 
-$ ./bin/mt scale D Locrian
+$ ./target/bin/mt scale D Locrian
 Notes:
   1: D
   2: Eb
@@ -96,8 +96,8 @@ Notes:
   7: C
   8: D
 
-$ ./bin/mt scale list
-$ ./bin/mt chord list
+$ ./target/bin/mt scale list
+$ ./target/bin/mt chord list
 ```
 
 ## Modules
@@ -225,7 +225,7 @@ assert_eq!(
 | `serde` | Derives `Serialize`/`Deserialize` on all public types |
 
 ```toml
-music-comp-mt = { version = "0.6", features = ["serde", "midi"] }
+music-comp-mt = { version = "0.7", features = ["serde", "midi"] }
 ```
 
 ## Core Note API in 0.7
@@ -830,12 +830,20 @@ example; without it Cargo asks you to disambiguate.
 ```sh
 git clone https://github.com/music-comp/mt-rs && cd mt-rs
 make build        # Build library + CLI
-make test         # Run all 600 tests
+make test         # Run the workspace test suite
 make lint         # Clippy + fmt (same checks as CI)
-make coverage     # Generate coverage report (96%+)
+make coverage     # Generate a workspace coverage report
 make docs         # Build rustdoc (warnings as errors)
 make check-all    # Build + lint + coverage + docs
 ```
+
+### Package and Release Checks
+
+Both crates are version 0.7.0 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
+
+`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.0 library already being visible to the registry index; local package validation does not establish that registry condition.
+
+The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.
 
 ## Project Structure
 

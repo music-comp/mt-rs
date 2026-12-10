@@ -11,9 +11,11 @@ RESET := \033[0m
 # Variables
 PROJECT_NAME := "Music Theory in Rust"
 CODE_NAME := "mt-rs"
-BIN_DIR := ./bin
+CARGO_TARGET_DIR ?= $(CURDIR)/target
+BIN_DIR := $(CARGO_TARGET_DIR)/bin
 MODE := debug
-TARGET := ./target/$(MODE)
+export CARGO_TARGET_DIR
+TARGET := $(CARGO_TARGET_DIR)/$(MODE)
 GIT_COMMIT := $(shell git rev-parse --short HEAD 2>/dev/null || echo "unknown")
 GIT_BRANCH := $(shell git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "unknown")
 BUILD_TIME := $(shell date -u '+%Y-%m-%dT%H:%M:%SZ')
@@ -47,14 +49,14 @@ help:
 	@echo ""
 	@echo "$(GREEN)Testing & Quality:$(RESET)"
 	@echo "  $(YELLOW)make test$(RESET)             - Run all tests"
-	@echo "  $(YELLOW)make lint$(RESET)             - Run fmt + clippy (default + all features)"
+	@echo "  $(YELLOW)make lint$(RESET)             - Run fmt + six Clippy states"
 	@echo "  $(YELLOW)make format$(RESET)           - Format all code with rustfmt"
 	@echo "  $(YELLOW)make coverage$(RESET)         - Generate test coverage report"
 	@echo "  $(YELLOW)make coverage-html$(RESET)    - Generate HTML coverage report"
 	@echo "  $(YELLOW)make coverage-check$(RESET)   - Verify coverage meets 90% threshold"
 	@echo "  $(YELLOW)make docs$(RESET)             - Build rustdoc (warnings as errors)"
 	@echo "  $(YELLOW)make check$(RESET)            - Build + lint + test"
-	@echo "  $(YELLOW)make check-all$(RESET)        - Build + lint + coverage + docs"
+	@echo "  $(YELLOW)make check-all$(RESET)        - Build + lint + tests + coverage + docs"
 	@echo ""
 	@echo "$(GREEN)Dependencies:$(RESET)"
 	@echo "  $(YELLOW)make check-deps$(RESET)       - Check for outdated dependencies"
@@ -143,9 +145,9 @@ build: clean $(BIN_DIR)
 	@echo "$(BLUE)Building $(PROJECT_NAME) in $(MODE) mode...$(RESET)"
 	@echo "$(CYAN)• Compiling workspace...$(RESET)"
 	@if [ "$(MODE)" = "release" ]; then \
-		cargo build --release; \
+		cargo build --release --locked; \
 	else \
-		cargo build; \
+		cargo build --locked; \
 	fi
 	@echo "$(CYAN)• Copying binaries to $(BIN_DIR)/$(RESET)"
 	@for bin in $(BINARIES); do \
@@ -161,11 +163,11 @@ build: clean $(BIN_DIR)
 
 .PHONY: build-release
 build-release: MODE = release
-build-release: TARGET = ./target/$(MODE)
+build-release: TARGET = $(CARGO_TARGET_DIR)/$(MODE)
 build-release: clean $(BIN_DIR)
 	@echo "$(BLUE)Building $(PROJECT_NAME) in release mode...$(RESET)"
 	@echo "$(CYAN)• Compiling optimized workspace...$(RESET)"
-	@cargo build --release --workspace
+	@cargo build --release --workspace --locked
 	@echo "$(CYAN)• Copying binaries to $(BIN_DIR)/$(RESET)"
 	@for bin in $(BINARIES); do \
 		if [ -f $(TARGET)/$$bin ]; then \
@@ -196,7 +198,7 @@ clean-all: clean
 test:
 	@echo "$(BLUE)Running tests...$(RESET)"
 	@echo "$(CYAN)• Running all workspace tests...$(RESET)"
-	@cargo test --all-features --workspace
+	@cargo test --all-features --workspace --locked
 	@echo "$(GREEN)✓ All tests passed$(RESET)"
 
 .PHONY: lint
@@ -206,11 +208,16 @@ lint:
 	@cargo fmt --all -- --check
 	@echo "$(GREEN)✓ Format check passed$(RESET)"
 	@echo "$(CYAN)• Running clippy (default features)...$(RESET)"
-	@cargo clippy --workspace --all-targets -- -D warnings
+	@cargo clippy --workspace --all-targets --locked -- -D warnings
 	@echo "$(GREEN)✓ Clippy (default) passed$(RESET)"
 	@echo "$(CYAN)• Running clippy (all features)...$(RESET)"
-	@cargo clippy --workspace --all-targets --all-features -- -D warnings
+	@cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 	@echo "$(GREEN)✓ Clippy (all features) passed$(RESET)"
+	@cargo clippy -p music-comp-mt --no-default-features --all-targets --locked -- -D warnings
+	@cargo clippy -p music-comp-mt --all-targets --no-default-features --features midi --locked -- -D warnings
+	@cargo clippy -p music-comp-mt --all-targets --no-default-features --features serde --locked -- -D warnings
+	@cargo clippy -p music-comp-mt --all-features --all-targets --locked -- -D warnings
+	@echo "$(GREEN)All six Clippy states passed$(RESET)"
 
 .PHONY: format
 format:
@@ -223,7 +230,7 @@ format:
 coverage:
 	@echo "$(BLUE)Generating test coverage report...$(RESET)"
 	@echo "$(CYAN)• Running tests with coverage (workspace)...$(RESET)"
-	@cargo llvm-cov --workspace --all-features
+	@cargo llvm-cov --workspace --all-features --locked
 	@echo "$(GREEN)✓ Coverage report generated$(RESET)"
 	@echo "$(YELLOW)→ For detailed HTML report, run: make coverage-html$(RESET)"
 
@@ -231,25 +238,18 @@ coverage:
 coverage-html:
 	@echo "$(BLUE)Generating HTML coverage report...$(RESET)"
 	@echo "$(CYAN)• Running tests with coverage (workspace)...$(RESET)"
-	@cargo llvm-cov --html --workspace --all-features
+	@cargo llvm-cov --html --workspace --all-features --locked
 	@echo "$(GREEN)✓ HTML coverage report generated$(RESET)"
-	@echo "$(CYAN)→ Report: target/llvm-cov/html/index.html$(RESET)"
+	@echo "$(CYAN)→ Report: $(CARGO_TARGET_DIR)/llvm-cov/html/index.html$(RESET)"
 
 .PHONY: coverage-check
 coverage-check:
 	@echo "$(BLUE)Checking coverage threshold (90%)...$(RESET)"
-	@COVERAGE=$$(cargo llvm-cov --workspace --all-features --summary-only 2>&1 | grep 'TOTAL' | awk '{print $$4}' | tr -d '%'); \
-	echo "$(CYAN)• Coverage: $${COVERAGE}%$(RESET)"; \
-	if [ $$(echo "$${COVERAGE} < 90" | bc -l) -eq 1 ]; then \
-		echo "$(RED)✗ Coverage $${COVERAGE}% is below 90% threshold$(RESET)"; \
-		exit 1; \
-	else \
-		echo "$(GREEN)✓ Coverage $${COVERAGE}% meets threshold$(RESET)"; \
-	fi
+	@cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90
 
 # Common checks
 .PHONY: common-checks
-common-checks: check-deps lint build
+common-checks: lint build
 
 # Combined check targets
 .PHONY: check
@@ -259,54 +259,49 @@ check: common-checks test
 	@echo ""
 
 .PHONY: check-all
-check-all: common-checks coverage docs
+check-all: common-checks test coverage-check docs
 	@echo ""
 	@echo "$(GREEN)✓ Full validation complete (build + lint + coverage + docs)$(RESET)"
 	@echo ""
 
-# Ensure cargo-binstall is available for fast tool installation
-.PHONY: ensure-binstall
-ensure-binstall:
-	@command -v cargo-binstall >/dev/null 2>&1 || { \
-		echo "$(YELLOW)→ Installing cargo-binstall...$(RESET)"; \
-		curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash; \
-	}
-
+# Routine dependency inspection never installs tools or updates the lockfile.
 .PHONY: check-deps
-check-deps: ensure-binstall
+check-deps:
 	@echo "$(BLUE)Checking for outdated dependencies...$(RESET)"
-	@command -v cargo-outdated >/dev/null 2>&1 || { \
-		echo "$(YELLOW)→ Installing cargo-outdated...$(RESET)"; \
-		cargo binstall -y cargo-outdated; \
-	}
-	@OUTPUT=$$(cargo outdated --root-deps-only --ignore-external-rel 2>/dev/null); \
-	echo "$$OUTPUT"; \
-	echo ""; \
-	if echo "$$OUTPUT" | grep -E "^[a-z0-9_-]+\s+" | grep -v "^----" | awk '{print $$3}' | grep -v "^---$$" | grep -v "^Compat$$" | grep -E "^[0-9]" | grep -q .; then \
+	@command -v cargo-outdated >/dev/null 2>&1 || { echo "$(RED)✗ cargo-outdated is required; install it explicitly before make check-deps$(RESET)"; exit 2; }
+	@outdated_output=$$(cargo outdated --root-deps-only --ignore-external-rel 2>&1); outdated_status=$$?; \
+	printf '%s\n\n' "$$outdated_output"; \
+	if [ $$outdated_status -ne 0 ]; then \
+		echo "$(RED)✗ cargo outdated failed with exit $$outdated_status$(RESET)"; \
+		exit $$outdated_status; \
+	fi; \
+	if printf '%s\n' "$$outdated_output" | grep -E "^[a-z0-9_-]+[[:space:]]+" | grep -v "^----" | awk '{print $$3}' | grep -v "^---$$" | grep -v "^Compat$$" | grep -E "^[0-9]" | grep -q .; then \
 		echo "$(RED)✗ Compatible dependency updates available$(RESET)"; \
-		echo "$(YELLOW)→ Run 'make deps' to update and commit the updated Cargo.lock$(RESET)"; \
+		echo "$(YELLOW)→ Run 'make deps' to update dependencies explicitly$(RESET)"; \
 		exit 1; \
 	else \
-		echo "$(GREEN)✓ All dependencies up to date$(RESET)"; \
+		echo "$(GREEN)✓ No compatible updates reported by cargo outdated$(RESET)"; \
 	fi
+
 .PHONY: deps
-deps: ensure-binstall
-	@echo "$(BLUE)Updating dependencies ...$(RESET)"
-	@command -v cargo-upgrade >/dev/null 2>&1 || { \
-		echo "$(YELLOW)→ Installing cargo-edit...$(RESET)"; \
-		cargo binstall -y cargo-edit; \
-	}
+deps:
+	@command -v cargo-upgrade >/dev/null 2>&1 || { echo "$(RED)✗ cargo-upgrade is required; install cargo-edit explicitly before make deps$(RESET)"; exit 2; }
 	@cargo upgrade
-	@echo "$(GREEN)✓ Cargo deps upgraded$(RESET)"
+
+.PHONY: package-check
+package-check:
+	@echo "$(BLUE)Extracting and validating both workspace packages...$(RESET)"
+	@cargo package --workspace --all-features --locked
+	@echo "$(GREEN)✓ Package extraction/build checks passed (no publication)$(RESET)"
 
 .PHONY: docs
-docs: DOCS_PATH = target/doc/music_comp_mt
+docs: DOCS_PATH = $(CARGO_TARGET_DIR)/doc/music_comp_mt
 docs:
-	@RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
+	@RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features --locked
 	@echo
 	@echo "Docs are available here:"
 	@echo " * $(DOCS_PATH)"
-	@echo " * file://$(shell pwd)/$(DOCS_PATH)/index.html"
+	@echo " * file://$(DOCS_PATH)/index.html"
 	@echo
 
 # Utility targets
@@ -400,35 +395,9 @@ publish:
 
 .PHONY: publish-dry-run
 publish-dry-run:
-	@echo ""
-	@echo "$(CYAN)╔══════════════════════════════════════════════════════════╗$(RESET)"
-	@echo "$(CYAN)║$(RESET) $(BLUE)Dry Run: Publishing $(PROJECT_NAME) Crates$(RESET)          $(CYAN)║$(RESET)"
-	@echo "$(CYAN)╚══════════════════════════════════════════════════════════╝$(RESET)"
-	@echo ""
-	@echo "$(BLUE)Publishing order (in dependency order):$(RESET)"
-	@i=1; \
-	for crate in $(PUBLISH_ORDER); do \
-		echo "  $(YELLOW)$$i.$(RESET) $$crate"; \
-		i=$$((i+1)); \
-	done
-	@echo ""
-	@echo "$(BLUE)Verifying each crate can be packaged...$(RESET)"
-	@for crate in $(PUBLISH_ORDER); do \
-		echo ""; \
-		echo "$(CYAN)• Packaging $$crate...$(RESET)"; \
-		if cargo package -p $$crate --allow-dirty --list > /dev/null 2>&1; then \
-			echo "  $(GREEN)✓$(RESET) $$crate is ready for publishing"; \
-		else \
-			echo "  $(RED)✗$(RESET) $$crate failed validation"; \
-			cargo package -p $$crate --allow-dirty --list; \
-			exit 1; \
-		fi; \
-	done
-	@echo ""
-	@echo "$(GREEN)✓ All crates ready for publishing!$(RESET)"
-	@echo "$(CYAN)→ Run 'make publish' to publish to crates.io$(RESET)"
-	@echo "$(CYAN)→ Or 'make publish-one CRATE=crate-name' to publish a single crate$(RESET)"
-	@echo ""
+	@echo "$(YELLOW)Cargo publish dry-run requires music-comp-mt 0.7.0 to be visible in the registry index.$(RESET)"
+	@cargo publish -p music-comp-mt --all-features --locked --dry-run
+	@cargo publish -p music-comp-mt-cli --all-features --locked --dry-run
 
 .PHONY: publish-one
 publish-one:

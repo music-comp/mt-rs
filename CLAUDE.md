@@ -18,19 +18,26 @@ For Rust code quality, load these resources in priority order:
 
 ## Build & Test Commands
 
-```bash
-cargo build                          # build library + CLI
-cargo build --features midi          # build with midi_pitch() support
-cargo test                           # run all tests (846+ default, 851+ midi)
-cargo test --features midi           # include midi_pitch tests
-cargo test chord::test_chord         # run a specific test module
-cargo test --test tests              # run only integration tests
-cargo clippy --all-targets           # lint (zero warnings expected; gate any new work on "0 new warnings")
+Both workspace crates are version 0.7.0 and require Rust 1.91.0 or newer. The tracked `Cargo.lock` is used by validation commands.
 
-cargo run -- scale C Ionian          # CLI: generate scale
-cargo run -- chord C# "Dominant Eleventh"  # CLI: generate chord
-cargo run -- scale list              # CLI: list available scales
-cargo run -- chord list              # CLI: list available chords
+```bash
+cargo build --workspace --locked
+cargo build -p music-comp-mt --features midi --locked
+cargo test --workspace --all-features --locked
+cargo test -p music-comp-mt --no-default-features --features midi,serde --locked
+cargo test -p music-comp-mt chord::test_chord --locked
+cargo test -p music-comp-mt --test tests --locked
+cargo clippy --workspace --all-targets --locked -- -D warnings
+
+cargo run -p music-comp-mt-cli --locked -- scale C Ionian
+cargo run -p music-comp-mt-cli --locked -- chord C# "Dominant Eleventh"
+cargo run -p music-comp-mt-cli --locked -- scale list
+cargo run -p music-comp-mt-cli --locked -- chord list
+
+make lint           # fmt + workspace and isolated library Clippy modes
+make coverage-check # enforce the native 90% line-coverage floor
+make package-check  # extract and build both packages; does not publish
+make publish-dry-run # real Cargo publish dry runs; requires registry library visibility
 ```
 
 ## Architecture

@@ -2,11 +2,12 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, release/0.7.x]
   pull_request:
     branches: [main]
   schedule:
     - cron: "0 4 * * *"
+  workflow_dispatch:
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -41,30 +42,89 @@ jobs:
       - name: Build docs (warnings as errors)
         run: make docs
 
-  test:
-    name: Test (${{ matrix.os }}, ${{ matrix.features }})
+  test-stable:
+    name: Stable tests (${{ matrix.os }})
     needs: check
     runs-on: ${{ matrix.os }}
+    env:
+      RUSTFLAGS: "-D warnings"
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        features: ["", "--features midi", "--features serde", "--all-features"]
     steps:
       - uses: actions/checkout@v4
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Show selected stable toolchain
+        run: |
+          rustc --version
+          cargo --version
+
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          shared-key: "ci-test-${{ matrix.os }}"
+          shared-key: "ci-test-stable-${{ matrix.os }}"
           cache-on-failure: true
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      - name: Run tests
-        run: cargo test --workspace ${{ matrix.features }}
+      - name: Workspace all-feature tests
+        run: cargo test --workspace --all-features --locked
+
+      - name: Library default tests
+        run: cargo test -p music-comp-mt --locked
+
+      - name: Library midi tests
+        run: cargo test -p music-comp-mt --no-default-features --features midi --locked
+
+      - name: Library serde tests
+        run: cargo test -p music-comp-mt --no-default-features --features serde --locked
+
+      - name: Library midi and serde tests
+        run: cargo test -p music-comp-mt --no-default-features --features midi,serde --locked
+
+  test-msrv:
+    name: MSRV 1.91.0 tests (ubuntu-latest)
+    needs: check
+    runs-on: ubuntu-latest
+    env:
+      RUSTFLAGS: "-D warnings"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Rust 1.91.0
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: 1.91.0
+
+      - name: Show exact MSRV toolchain
+        run: |
+          rustc +1.91.0 --version
+          cargo +1.91.0 --version
+
+      - name: Cache dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: "ci-test-msrv-1.91.0"
+          cache-on-failure: true
+          save-if: ${{ github.ref == 'refs/heads/main' }}
+
+      - name: Workspace all-feature tests
+        run: cargo +1.91.0 test --workspace --all-features --locked
+
+      - name: Library default tests
+        run: cargo +1.91.0 test -p music-comp-mt --locked
+
+      - name: Library midi tests
+        run: cargo +1.91.0 test -p music-comp-mt --no-default-features --features midi --locked
+
+      - name: Library serde tests
+        run: cargo +1.91.0 test -p music-comp-mt --no-default-features --features serde --locked
+
+      - name: Library midi and serde tests
+        run: cargo +1.91.0 test -p music-comp-mt --no-default-features --features midi,serde --locked
 
   coverage:
     name: Coverage
@@ -90,7 +150,7 @@ jobs:
         run: make coverage-check
 
       - name: Generate LCOV report
-        run: cargo llvm-cov --workspace --all-features --lcov --output-path lcov.info
+        run: cargo llvm-cov --workspace --all-features --locked --lcov --output-path lcov.info
 
       - name: Upload coverage to Codecov
         if: github.ref == 'refs/heads/main'
