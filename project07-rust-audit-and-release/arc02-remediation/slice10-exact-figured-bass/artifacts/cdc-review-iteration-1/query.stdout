@@ -1,0 +1,68 @@
+README.md:129:| `figured_bass` | Realize figured bass symbols into chord voicings |
+README.md:254:`figured_bass::realize` now returns `Result<Vec<Realization>, FiguredBassError>`.
+README.md:278:use music_comp_mt::figured_bass::{realize, Figure};
+README.md:285:        Figure { interval: 6, accidental: 0 },
+README.md:286:        Figure { interval: 4, accidental: 0 },
+README.md:288:    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian)?;
+README.md:777:      neo_riemannian/, set_class/, counterpoint/, figured_bass/
+crates/mt/src/figured_bass/mod.rs:12:pub struct Figure {
+crates/mt/src/figured_bass/mod.rs:27:pub struct Realization {
+crates/mt/src/figured_bass/mod.rs:103:/// use music_comp_mt::figured_bass::{realize, Figure};
+crates/mt/src/figured_bass/mod.rs:108:/// let figures = vec![vec![Figure { interval: 6, accidental: 0 },
+crates/mt/src/figured_bass/mod.rs:109:///                       Figure { interval: 4, accidental: 0 }]];
+crates/mt/src/figured_bass/mod.rs:110:/// let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian)?;
+crates/mt/src/figured_bass/mod.rs:117:pub fn realize(
+crates/mt/src/figured_bass/mod.rs:122:) -> Result<Vec<Realization>, FiguredBassError> {
+crates/mt/src/figured_bass/mod.rs:209:        results.push(Realization {
+crates/mt/src/figured_bass/mod.rs:317:    fn figure(interval: u8, accidental: i8) -> Figure {
+crates/mt/src/figured_bass/mod.rs:318:        Figure {
+crates/mt/src/figured_bass/mod.rs:325:    fn figured_bass_contract_helper_complete_list_expansion() {
+crates/mt/src/figured_bass/mod.rs:348:    fn figured_bass_contract_helper_nine_key_letter_maps() {
+crates/mt/src/lib.rs:40:pub mod figured_bass;
+crates/mt/tests/figured_bass/test_figured_bass.rs:3:use theory::figured_bass::{realize, Figure, FiguredBassError, Realization};
+crates/mt/tests/figured_bass/test_figured_bass.rs:8:mod figured_bass_tests {
+crates/mt/tests/figured_bass/test_figured_bass.rs:15:    fn f(interval: u8, accidental: i8) -> Figure {
+crates/mt/tests/figured_bass/test_figured_bass.rs:16:        Figure {
+crates/mt/tests/figured_bass/test_figured_bass.rs:37:        let result = realize(&bass_notes, &figure_lists, key, mode).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:70:    ) -> Result<Vec<Realization>, FiguredBassError> {
+crates/mt/tests/figured_bass/test_figured_bass.rs:71:        realize(&[bass], &[figures], key, mode)
+crates/mt/tests/figured_bass/test_figured_bass.rs:134:        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:155:            assert!(realize(&[], &[], Pitch::from(C), mode).unwrap().is_empty());
+crates/mt/tests/figured_bass/test_figured_bass.rs:198:    fn figured_bass_contract_all_18_literal_records() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:389:    fn figured_bass_contract_all_shorthands_and_permutations() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:501:    fn figured_bass_contract_custom_and_compound_lists_stay_exact() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:573:    fn figured_bass_contract_nine_modes_have_literal_seven_letter_prefixes() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:612:    fn figured_bass_contract_relative_deltas_and_only_requested_defaults_are_checked() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:663:    fn figured_bass_contract_length_mode_empty_and_wide_length_precedence() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:667:            realize(&bass, &[], tonic, Mode::Blues),
+crates/mt/tests/figured_bass/test_figured_bass.rs:674:            realize(&[], &[vec![f(0, 0)]], tonic, Mode::Ionian),
+crates/mt/tests/figured_bass/test_figured_bass.rs:683:            realize(&many_bass, &fewer_figures, tonic, Mode::Ionian),
+crates/mt/tests/figured_bass/test_figured_bass.rs:698:                realize(&[], &[], tonic, mode),
+crates/mt/tests/figured_bass/test_figured_bass.rs:708:                realize(&[], &[], tonic, mode).unwrap(),
+crates/mt/tests/figured_bass/test_figured_bass.rs:709:                Vec::<Realization>::new()
+crates/mt/tests/figured_bass/test_figured_bass.rs:715:    fn figured_bass_contract_all_lists_preflight_before_physical_work() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:734:            realize(&basses, &lists, tonic, Mode::Ionian),
+crates/mt/tests/figured_bass/test_figured_bass.rs:743:            realize(&basses, &lists, tonic, Mode::Ionian),
+crates/mt/tests/figured_bass/test_figured_bass.rs:755:            realize(&invalid_basses, &invalid_lists, tonic, Mode::Ionian),
+crates/mt/tests/figured_bass/test_figured_bass.rs:763:    fn figured_bass_contract_reports_first_resolved_physical_error() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:783:            realize(&basses, &lists, key, Mode::Ionian),
+crates/mt/tests/figured_bass/test_figured_bass.rs:794:    fn figured_bass_contract_strict_sound_no_lift_and_equal_enharmonic_bass() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:844:    fn figured_bass_contract_range_payloads_and_accidental_before_octave() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:926:    fn figured_bass_contract_error_trait_display_and_boxed_conversion() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:993:        fn use_question_mark() -> Result<Vec<Realization>, Box<dyn std::error::Error + Send + Sync>>
+crates/mt/tests/figured_bass/test_figured_bass.rs:995:            Ok(realize(
+crates/mt/tests/figured_bass/test_figured_bass.rs:1003:            realize(&[], &[], Pitch::from(C), Mode::Blues)?;
+crates/mt/tests/figured_bass/test_figured_bass.rs:1024:    fn figured_bass_contract_passive_dto_wire_and_semantic_boundary() {
+crates/mt/tests/figured_bass/test_figured_bass.rs:1075:        let mut report: Realization = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:1085:        let decoded: Realization = serde_json::from_value(below_bass).unwrap();
+crates/mt/tests/coverage.rs:715:fn test_figured_bass_64() {
+crates/mt/tests/coverage.rs:716:    use theory::figured_bass::{realize, Figure};
+crates/mt/tests/coverage.rs:720:        Figure {
+crates/mt/tests/coverage.rs:724:        Figure {
+crates/mt/tests/coverage.rs:729:    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian).unwrap();
+crates/mt/tests/coverage.rs:742:fn test_figured_bass_flat_accidental() {
+crates/mt/tests/coverage.rs:743:    use theory::figured_bass::{realize, Figure};
+crates/mt/tests/coverage.rs:745:    let figures = vec![vec![Figure {
+crates/mt/tests/coverage.rs:749:    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian).unwrap();
+crates/mt/tests/figured_bass/mod.rs:1:mod test_figured_bass;
+crates/mt/tests/tests.rs:2:mod figured_bass;

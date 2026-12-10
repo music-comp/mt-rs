@@ -1,0 +1,112 @@
+{
+  "source_tree": "f0f7faf1faf147afa5bb70f3a890c77dfb4c263e9153a477fac5884c6a3ecbe9",
+  "results": [
+    {
+      "label": "focused-debug",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--locked",
+        "figured_bass"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc10-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T07:51:11.702083+00:00",
+      "end_utc": "2026-12-10T07:51:20.306442+00:00",
+      "elapsed_seconds": 8.604255875572562,
+      "exit": 0,
+      "stdout": {
+        "path": "focused-debug.stdout",
+        "bytes": 2832,
+        "sha256": "f7f62548b4a738d763f54bd4ba2a39898c07aae1e3e84478b24ce298da845a6f"
+      },
+      "stderr": {
+        "path": "focused-debug.stderr",
+        "bytes": 1350,
+        "sha256": "81adca7fdec6d5405fdc65372d3b757ab1a5087a019f7e59f66c0b2a4478e23b"
+      },
+      "actual_families": [
+        {
+          "scope": "library private/helper",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "scope": "coverage integration",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "scope": "public integration",
+          "passed": 20,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    },
+    {
+      "label": "focused-release",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--locked",
+        "--release",
+        "figured_bass"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc10-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T07:51:20.307115+00:00",
+      "end_utc": "2026-12-10T07:51:29.630515+00:00",
+      "elapsed_seconds": 9.323337292298675,
+      "exit": 0,
+      "stdout": {
+        "path": "focused-release.stdout",
+        "bytes": 2832,
+        "sha256": "17dd152fa207378cb702c91111d3115a7a7609241d91c20241a8b2c2ce771f37"
+      },
+      "stderr": {
+        "path": "focused-release.stderr",
+        "bytes": 1345,
+        "sha256": "61ddb3dd9a6aade3272a427cc8f79d3b4f71771c1d1606bc034f10564bc7ea94"
+      },
+      "actual_families": [
+        {
+          "scope": "library private/helper",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "scope": "coverage integration",
+          "passed": 2,
+          "failed": 0,
+          "ignored": 0
+        },
+        {
+          "scope": "public integration",
+          "passed": 20,
+          "failed": 0,
+          "ignored": 0
+        }
+      ]
+    }
+  ]
+}

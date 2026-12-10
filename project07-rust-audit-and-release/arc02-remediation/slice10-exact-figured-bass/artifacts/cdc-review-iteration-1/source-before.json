@@ -1,0 +1,22 @@
+{
+  "utc": "2026-12-10T07:49:05.515113+00:00",
+  "source": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "head": "99414b62886a6a4f0dcb4482c72cf6cd4ac967b2",
+  "branch": "release/0.7.x",
+  "source_file_count": 166,
+  "source_tree_sha256": "f0f7faf1faf147afa5bb70f3a890c77dfb4c263e9153a477fac5884c6a3ecbe9",
+  "patch_sha256": "5b19044b651179b0d4bb9e82046ac840decf3d1aa726995b13f4c14025227ae3",
+  "all_source_tuples_exact": true,
+  "lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "index_empty": true,
+  "status": " M README.md\n M crates/mt/src/figured_bass/mod.rs\n M crates/mt/tests/coverage.rs\n M crates/mt/tests/figured_bass/test_figured_bass.rs\n",
+  "frozen_inputs_checked": 91,
+  "all_frozen_inputs_exact": true,
+  "own_native_runs": 0,
+  "reviewer_guard_correction": {
+    "initial_attempt": "Python guard raised unlabelled AssertionError before writing its result; all file/hash/lock/HEAD/index checks had passed. No Cargo/native or Source mutation.",
+    "cause": "A generic helper called strip() on porcelain status before slicing the first path; removing its initial status space turned README.md into EADME.md.",
+    "actual_raw_status": " M README.md\n M crates/mt/src/figured_bass/mod.rs\n M crates/mt/tests/coverage.rs\n M crates/mt/tests/figured_bass/test_figured_bass.rs\n",
+    "resolution": "Read raw porcelain stdout without stripping before path parsing; exact4 paths now compare. This was a reviewer checker bug, not Source drift. Original tool traceback remains in the conversation."
+  }
+}
