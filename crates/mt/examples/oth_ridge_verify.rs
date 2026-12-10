@@ -22,17 +22,24 @@ use music_comp_mt::quintal::{
 
 const RIDGE_ORBITS: [Orbit; 3] = [Orbit::Q777, Orbit::Q787, Orbit::Q686];
 
-fn header(s: &str) {
-    println!("\n=== {} ===", s);
+macro_rules! emit_line {
+    ($out:expr, $($arg:tt)*) => {{
+        $out.push_str(&format!($($arg)*));
+        $out.push('\n');
+    }};
 }
 
-fn section(s: &str) {
-    println!("\n--- {} ---", s);
+fn header(out: &mut String, s: &str) {
+    emit_line!(out, "\n=== {} ===", s);
 }
 
-fn check(label: &str, ok: bool) {
+fn section(out: &mut String, s: &str) {
+    emit_line!(out, "\n--- {} ---", s);
+}
+
+fn check(out: &mut String, label: &str, ok: bool) {
     let mark = if ok { "PASS" } else { "FAIL" };
-    println!("  [{mark}] {label}");
+    emit_line!(out, "  [{mark}] {label}");
 }
 
 /// Try to build a [6,8] voicing for a given pcset by trying each pitch class
@@ -71,27 +78,32 @@ fn recipe_str(is: IntervalStructure) -> String {
     format!("({},{},{})", is.0, is.1, is.2)
 }
 
-fn main() {
+fn run() -> String {
+    let mut output = String::new();
     let space = BaseSpace::new();
 
     // ------------------------------------------------------------------
     // 1. Cardinality of B and the orbit decomposition.
     // ------------------------------------------------------------------
-    header("Layer 1 — base-space cardinality and orbits");
-    println!("|B| = {}", space.len());
-    check("|B| = 228", space.len() == 228);
+    header(&mut output, "Layer 1 — base-space cardinality and orbits");
+    emit_line!(&mut output, "|B| = {}", space.len());
+    check(&mut output, "|B| = 228", space.len() == 228);
 
     let mut orbit_chords: BTreeMap<Orbit, Vec<PcChord>> = BTreeMap::new();
     for &c in space.chords() {
         let o = classify_orbit(&c).expect("every chord in B classifies");
         orbit_chords.entry(o).or_default().push(c);
     }
-    check("# orbits = 14", orbit_chords.len() == 14);
+    check(&mut output, "# orbits = 14", orbit_chords.len() == 14);
 
     let total_from_orbits: usize = orbit_chords.values().map(|v| v.len()).sum();
-    check("orbit sizes sum to 228", total_from_orbits == 228);
+    check(
+        &mut output,
+        "orbit sizes sum to 228",
+        total_from_orbits == 228,
+    );
 
-    section("orbit table (size, declared degree, recipe)");
+    section(&mut output, "orbit table (size, declared degree, recipe)");
     let mut size_distribution: BTreeMap<usize, usize> = BTreeMap::new();
     for o in Orbit::all() {
         let chords = &orbit_chords[o];
@@ -99,6 +111,7 @@ fn main() {
         let declared_degree = o.degree();
         // Confirm declared size matches the actual orbit count in B.
         check(
+            &mut output,
             &format!(
                 "{} declared size {} matches actual {}",
                 o,
@@ -111,6 +124,7 @@ fn main() {
         let actual_degrees: BTreeSet<usize> =
             chords.iter().map(|c| space.degree(c).unwrap()).collect();
         check(
+            &mut output,
             &format!(
                 "{} all chords have degree {} (saw {:?})",
                 o, declared_degree, actual_degrees
@@ -118,7 +132,8 @@ fn main() {
             actual_degrees.len() == 1 && actual_degrees.contains(&declared_degree),
         );
         *size_distribution.entry(declared_size).or_insert(0) += 1;
-        println!(
+        emit_line!(
+            &mut output,
             "  {:5} size={:>2} degree={} recipe={}",
             format!("{:?}", o),
             declared_size,
@@ -126,22 +141,23 @@ fn main() {
             recipe_str(orbit_recipe(*o)),
         );
     }
-    println!("size distribution: {:?}", size_distribution);
+    emit_line!(&mut output, "size distribution: {:?}", size_distribution);
 
     // ------------------------------------------------------------------
     // 2. Summit and ridge.
     // ------------------------------------------------------------------
-    header("Layer 2 — Summit + ridge identification");
+    header(&mut output, "Layer 2 — Summit + ridge identification");
     let max_degree = Orbit::all().iter().map(|o| o.degree()).max().unwrap();
-    check("max orbit degree = 8", max_degree == 8);
+    check(&mut output, "max orbit degree = 8", max_degree == 8);
 
     let degree8_orbits: Vec<Orbit> = Orbit::all()
         .iter()
         .copied()
         .filter(|o| o.degree() == 8)
         .collect();
-    println!("degree-8 orbits: {:?}", degree8_orbits);
+    emit_line!(&mut output, "degree-8 orbits: {:?}", degree8_orbits);
     check(
+        &mut output,
         "degree-8 orbits = {Q777, Q787, Q686}",
         degree8_orbits.len() == 3
             && degree8_orbits.contains(&Orbit::Q777)
@@ -150,19 +166,33 @@ fn main() {
     );
 
     let ridge_size: usize = degree8_orbits.iter().map(|o| o.size()).sum();
-    println!("|ridge| (sum of degree-8 orbit sizes) = {}", ridge_size);
-    check("|ridge| = 30 (= 12 + 12 + 6)", ridge_size == 30);
+    emit_line!(
+        &mut output,
+        "|ridge| (sum of degree-8 orbit sizes) = {}",
+        ridge_size
+    );
+    check(
+        &mut output,
+        "|ridge| = 30 (= 12 + 12 + 6)",
+        ridge_size == 30,
+    );
 
     // Summit uniqueness as the orbit of *unique* maximum degree?
     // Strictly false: three orbits all hit degree 8. So "Summit" is a
     // distinguished point only after a second criterion is applied.
-    println!("  NOTE: 'Summit' is not the unique max-degree orbit — three orbits tie at degree 8.");
-    println!("        The Summit / Plateau / Saddle distinction must come from another property.");
+    emit_line!(
+        &mut output,
+        "  NOTE: 'Summit' is not the unique max-degree orbit — three orbits tie at degree 8."
+    );
+    emit_line!(
+        &mut output,
+        "        The Summit / Plateau / Saddle distinction must come from another property."
+    );
 
     // ------------------------------------------------------------------
     // 3. Saddle triple property.
     // ------------------------------------------------------------------
-    header("Layer 3 — Saddle triple-property check");
+    header(&mut output, "Layer 3 — Saddle triple-property check");
     let bc: HashMap<PcChord, f64> = betweenness_centrality(&space);
 
     // Aggregate betweenness by orbit.
@@ -173,19 +203,24 @@ fn main() {
         *orbit_bc_sum.entry(o).or_insert(0.0) += val;
         *orbit_bc_count.entry(o).or_insert(0) += 1;
     }
-    section("orbit-level betweenness (mean over orbit)");
+    section(&mut output, "orbit-level betweenness (mean over orbit)");
     let mut orbit_bc_mean: Vec<(Orbit, f64)> = orbit_bc_sum
         .iter()
         .map(|(o, sum)| (*o, sum / orbit_bc_count[o] as f64))
         .collect();
     orbit_bc_mean.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
     for (o, mean) in &orbit_bc_mean {
-        println!("  {:?}  {:.6}", o, mean);
+        emit_line!(&mut output, "  {:?}  {:.6}", o, mean);
     }
 
     let max_bc_orbit = orbit_bc_mean[0].0;
-    println!("orbit of max mean betweenness: {:?}", max_bc_orbit);
+    emit_line!(
+        &mut output,
+        "orbit of max mean betweenness: {:?}",
+        max_bc_orbit
+    );
     check(
+        &mut output,
         "max-betweenness orbit is Q686 (Saddle)",
         max_bc_orbit == Orbit::Q686,
     );
@@ -193,7 +228,10 @@ fn main() {
     // Inversion stability: how many of the four T1-cycle inversions of a
     // representative voicing land in B (i.e., have an interval structure
     // in [6,8]). Class B chords give 2; Class A chords give 1.
-    section("inversion stability per orbit (count of inversions whose stacking is legal)");
+    section(
+        &mut output,
+        "inversion stability per orbit (count of inversions whose stacking is legal)",
+    );
     let mut inv_in_base: BTreeMap<Orbit, usize> = BTreeMap::new();
     for o in Orbit::all() {
         let rep_pc = orbit_chords[o][0];
@@ -205,7 +243,8 @@ fn main() {
             .filter(|v| v.interval_structure().is_legal())
             .count();
         inv_in_base.insert(*o, count);
-        println!(
+        emit_line!(
+            &mut output,
             "  {:?}  recipe={}  inversions-in-B={}",
             o,
             recipe_str(orbit_recipe(*o)),
@@ -218,27 +257,34 @@ fn main() {
         .filter(|(_, &v)| v == max_inv_stability)
         .map(|(o, _)| *o)
         .collect();
-    println!(
+    emit_line!(
+        &mut output,
         "max inversion stability = {} achieved by: {:?}",
-        max_inv_stability, max_inv_orbits
+        max_inv_stability,
+        max_inv_orbits
     );
     check(
+        &mut output,
         "Q686 attains max inversion stability",
         max_inv_orbits.contains(&Orbit::Q686),
     );
     let q686_unique = max_inv_orbits.len() == 1 && max_inv_orbits[0] == Orbit::Q686;
     check(
+        &mut output,
         "Q686 is the *unique* max-inversion-stability orbit",
         q686_unique,
     );
 
     // Max degree among all orbits is 8 — Q686 ties; not strictly maximum.
     let q686_degree = Orbit::Q686.degree();
-    println!(
+    emit_line!(
+        &mut output,
         "Q686 degree = {}, global max degree = {}",
-        q686_degree, max_degree
+        q686_degree,
+        max_degree
     );
     check(
+        &mut output,
         "Q686 has max degree (tied with Q777, Q787)",
         q686_degree == max_degree,
     );
@@ -246,7 +292,7 @@ fn main() {
     // ------------------------------------------------------------------
     // 4. Orbit-adjacency multigraph (foundational for connector profiles).
     // ------------------------------------------------------------------
-    header("Layer 4 — orbit-adjacency multigraph");
+    header(&mut output, "Layer 4 — orbit-adjacency multigraph");
     // For each pair (i, j), edge_count[(i,j)] = number of *unordered* edges
     // in B with one endpoint in orbit i and the other in orbit j.
     // For directed-adjacency-from-orbit-i, we use directed_count[(i,j)].
@@ -268,13 +314,17 @@ fn main() {
 
     // Sanity: per-chord total neighbors should equal declared degree for
     // every orbit.
-    section("sanity: sum of per-chord neighbor counts = declared degree");
+    section(
+        &mut output,
+        "sanity: sum of per-chord neighbor counts = declared degree",
+    );
     for &from in Orbit::all() {
         let total: f64 = Orbit::all()
             .iter()
             .map(|&to| per_chord_count(from, to))
             .sum();
         check(
+            &mut output,
             &format!("{:?} per-chord neighbor sum = {}", from, from.degree()),
             (total - from.degree() as f64).abs() < 1e-9,
         );
@@ -283,18 +333,29 @@ fn main() {
     // ------------------------------------------------------------------
     // 5. Connector-profile theorem (Theorem D).
     // ------------------------------------------------------------------
-    header("Layer 5 — connector-profile theorem (Theorem D)");
+    header(
+        &mut output,
+        "Layer 5 — connector-profile theorem (Theorem D)",
+    );
     let connectors = [Orbit::Q776, Orbit::Q786, Orbit::Q867, Orbit::Q877];
-    section("per-chord neighbor counts FROM each connector orbit TO each ridge orbit");
-    println!(
+    section(
+        &mut output,
+        "per-chord neighbor counts FROM each connector orbit TO each ridge orbit",
+    );
+    emit_line!(
+        &mut output,
         "  {:>5} | {:>6} {:>6} {:>6}",
-        "from", "Q777", "Q787", "Q686"
+        "from",
+        "Q777",
+        "Q787",
+        "Q686"
     );
     for &c in &connectors {
         let to_summit = per_chord_count(c, Orbit::Q777);
         let to_plateau = per_chord_count(c, Orbit::Q787);
         let to_saddle = per_chord_count(c, Orbit::Q686);
-        println!(
+        emit_line!(
+            &mut output,
             "  {:>5} | {:>6.2} {:>6.2} {:>6.2}",
             format!("{:?}", c),
             to_summit,
@@ -309,12 +370,13 @@ fn main() {
         (Orbit::Q867, [1.0, 0.0, 0.0]),
         (Orbit::Q877, [1.0, 1.0, 0.0]),
     ];
-    section("verifying Theorem D values exactly");
+    section(&mut output, "verifying Theorem D values exactly");
     for (c, [s, p, sa]) in theorem_d {
         let to_s = per_chord_count(c, Orbit::Q777);
         let to_p = per_chord_count(c, Orbit::Q787);
         let to_sa = per_chord_count(c, Orbit::Q686);
         check(
+            &mut output,
             &format!(
                 "{:?} -> (Summit={:.2}, Plateau={:.2}, Saddle={:.2}) expected ({}, {}, {})",
                 c, to_s, to_p, to_sa, s, p, sa
@@ -326,12 +388,15 @@ fn main() {
     // ------------------------------------------------------------------
     // 6. Ridge-edge theorem and length-2 ridge walks.
     // ------------------------------------------------------------------
-    header("Layer 6 — ridge-edge theorem + length-2 ridge walks");
+    header(
+        &mut output,
+        "Layer 6 — ridge-edge theorem + length-2 ridge walks",
+    );
     let ridge_set: BTreeSet<PcChord> = RIDGE_ORBITS
         .iter()
         .flat_map(|o| orbit_chords[o].iter().copied())
         .collect();
-    println!("|ridge_set| = {}", ridge_set.len());
+    emit_line!(&mut output, "|ridge_set| = {}", ridge_set.len());
 
     // Direct ridge-to-ridge edges in B?
     let mut ridge_to_ridge_edges = 0usize;
@@ -344,6 +409,7 @@ fn main() {
         }
     }
     check(
+        &mut output,
         "no atomic edges between ridge chords (ridge-edge theorem)",
         ridge_to_ridge_edges == 0,
     );
@@ -378,22 +444,38 @@ fn main() {
         }
     }
 
-    section("length-2 ordered walks by (endpoint-orbit-pair, connector orbit)");
+    section(
+        &mut output,
+        "length-2 ordered walks by (endpoint-orbit-pair, connector orbit)",
+    );
     let mut walk_rows: Vec<((Orbit, Orbit, Orbit), usize)> =
         walk_catalog.iter().map(|(k, v)| (*k, *v)).collect();
     walk_rows.sort_by_key(|row| std::cmp::Reverse(row.1));
     for ((oa, ob, om), count) in &walk_rows {
-        println!("  {{{:?}, {:?}}} via {:?}  count = {}", oa, ob, om, count);
+        emit_line!(
+            &mut output,
+            "  {{{:?}, {:?}}} via {:?}  count = {}",
+            oa,
+            ob,
+            om,
+            count
+        );
     }
-    println!(
+    emit_line!(
+        &mut output,
         "total ordered length-2 ridge walks = {}",
         total_walks_ordered
     );
     check(
+        &mut output,
         "total ordered length-2 ridge walks = 384",
         total_walks_ordered == 384,
     );
-    check("# distinct walk types = 6", walk_catalog.len() == 6);
+    check(
+        &mut output,
+        "# distinct walk types = 6",
+        walk_catalog.len() == 6,
+    );
 
     // Q786-mediated walks fraction.
     let via_q786: usize = walk_catalog
@@ -402,11 +484,15 @@ fn main() {
         .map(|(_, c)| *c)
         .sum();
     let frac = via_q786 as f64 / total_walks_ordered as f64;
-    println!(
+    emit_line!(
+        &mut output,
         "ordered walks via Q786 = {} / {} = {:.4}",
-        via_q786, total_walks_ordered, frac
+        via_q786,
+        total_walks_ordered,
+        frac
     );
     check(
+        &mut output,
         "Q786 mediates 75% of all length-2 ridge walks (NOT 87.5%)",
         (frac - 0.75).abs() < 1e-9,
     );
@@ -414,8 +500,14 @@ fn main() {
     // ------------------------------------------------------------------
     // 7. Recipe-perturbation graph at the orbit level.
     // ------------------------------------------------------------------
-    header("Layer 7 — recipe-perturbation reachability per orbit");
-    section("R(orbit) := {orbit' : exists chord in orbit with a B-neighbor in orbit'}");
+    header(
+        &mut output,
+        "Layer 7 — recipe-perturbation reachability per orbit",
+    );
+    section(
+        &mut output,
+        "R(orbit) := {orbit' : exists chord in orbit with a B-neighbor in orbit'}",
+    );
     for &from in Orbit::all() {
         let mut reachable: BTreeSet<Orbit> = BTreeSet::new();
         for &c in &orbit_chords[&from] {
@@ -426,7 +518,7 @@ fn main() {
             }
         }
         let r_str: Vec<String> = reachable.iter().map(|o| format!("{:?}", o)).collect();
-        println!("  R({:?}) = {{{}}}", from, r_str.join(", "));
+        emit_line!(&mut output, "  R({:?}) = {{{}}}", from, r_str.join(", "));
     }
 
     // Universal connector check: which orbits lie in R(Q777) ∩ R(Q787) ∩ R(Q686)?
@@ -445,11 +537,13 @@ fn main() {
             tri_intersection.insert(candidate);
         }
     }
-    println!(
+    emit_line!(
+        &mut output,
         "R(Q777) ∩ R(Q787) ∩ R(Q686) = {:?}",
         tri_intersection.iter().collect::<Vec<_>>()
     );
     check(
+        &mut output,
         "Q786 is the unique orbit reachable from all three ridge orbits in 1 step",
         tri_intersection.len() == 1 && tri_intersection.contains(&Orbit::Q786),
     );
@@ -463,6 +557,7 @@ fn main() {
             .any(|&nidx| classify_orbit(&space.chords()[nidx]) == Some(Orbit::Q877))
     });
     check(
+        &mut output,
         "Saddle (Q686) cannot reach Q877 in one step (wing asymmetry)",
         !q877_from_q686,
     );
@@ -470,7 +565,10 @@ fn main() {
     // ------------------------------------------------------------------
     // 8. Pcset-vs-voicing distinction at the [6,8] level.
     // ------------------------------------------------------------------
-    header("Layer 8 — pcset adjacency vs single-voice register-stable voicing motion");
+    header(
+        &mut output,
+        "Layer 8 — pcset adjacency vs single-voice register-stable voicing motion",
+    );
     // For each ridge chord, build a [6,8] voicing from the retained C3 anchor. Then for each
     // pcset-neighbor (single-voice perturbation in B), determine whether
     // *some* [6,8] voicing of the neighbor is reachable from the source
@@ -561,18 +659,25 @@ fn main() {
             }
         }
     }
-    println!(
+    emit_line!(
+        &mut output,
         "of {} pcset edges out of ridge chords, {} require fiber rotation at the voicing level",
-        total_pcset_edges, requires_rotation
+        total_pcset_edges,
+        requires_rotation
     );
     check(
+        &mut output,
         "AT LEAST ONE pcset edge needs voicing rotation (pcset-vs-voicing distinction is real)",
         requires_rotation > 0,
     );
     if !sample_witnesses.is_empty() {
-        section("witness pairs (pcset adjacency requiring fiber rotation)");
+        section(
+            &mut output,
+            "witness pairs (pcset adjacency requiring fiber rotation)",
+        );
         for (src, dst, sp, dp) in sample_witnesses {
-            println!(
+            emit_line!(
+                &mut output,
                 "  {:?}  pcs={:?} -- atomic --> {:?}  pcs={:?}",
                 classify_orbit(&src).unwrap(),
                 sp,
@@ -582,7 +687,32 @@ fn main() {
         }
     }
 
-    println!("\nDone.");
+    emit_line!(&mut output, "\nDone.");
+    output
+}
+
+fn finish(text: String) -> std::process::ExitCode {
+    use std::io::Write as _;
+    let mut stdout = std::io::stdout().lock();
+    match stdout
+        .write_all(text.as_bytes())
+        .and_then(|()| stdout.flush())
+    {
+        Ok(()) => std::process::ExitCode::SUCCESS,
+        Err(error) if error.kind() == std::io::ErrorKind::BrokenPipe => {
+            std::process::ExitCode::SUCCESS
+        }
+        Err(error) => {
+            let mut stderr = std::io::stderr().lock();
+            let _ = writeln!(stderr, "error: stdout write/flush failed: {error}");
+            let _ = stderr.flush();
+            std::process::ExitCode::from(1)
+        }
+    }
+}
+
+fn main() -> std::process::ExitCode {
+    finish(run())
 }
 
 #[cfg(test)]

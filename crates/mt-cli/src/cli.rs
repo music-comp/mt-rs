@@ -4,11 +4,12 @@ use music_comp_mt::note::Notes;
 use music_comp_mt::quintal::{
     all_modes, geodesic_distribution, modes_by_opening_interval, modes_in_cluster, orbit_modes,
     pc_to_note_name, render_chord_dashed, step_vocabulary_cluster, verify_fiber_mode_connection,
-    verify_multiset_uniqueness, BaseSpace, GeodesicDistribution, Orbit, PcChord,
+    verify_multiset_uniqueness, BaseSpace, GeodesicDistribution, ModeError, Orbit, PcChord,
     StepVocabularyCluster,
 };
 use music_comp_mt::scale::{Direction, Scale};
-use std::fmt;
+use music_comp_mt::set_class::PitchClassSet;
+use std::{error::Error, fmt, io};
 
 const AVAILABLE_SCALES: [&str; 14] = [
     "Major|Ionian",
@@ -159,6 +160,9 @@ pub enum CliError {
     Chord(String),
     MissingArgs(String),
     Oth(String),
+    InvalidOrbit { input: String, reason: String },
+    Verification(ModeError),
+    Output(io::Error),
 }
 
 impl fmt::Display for CliError {
@@ -168,11 +172,36 @@ impl fmt::Display for CliError {
             CliError::Chord(msg) => write!(f, "{}", msg),
             CliError::MissingArgs(msg) => write!(f, "{}", msg),
             CliError::Oth(msg) => write!(f, "{}", msg),
+            CliError::InvalidOrbit { input, reason } => {
+                write!(f, "invalid orbit {:?}: {}", input, reason)
+            }
+            CliError::Verification(error) => write!(f, "verification failed: {error}"),
+            CliError::Output(error) => write!(f, "output failed: {error}"),
         }
     }
 }
 
-/// Run the CLI with the parsed arguments. Returns Ok(output) or Err(error).
+impl Error for CliError {
+    fn source(&self) -> Option<&(dyn Error + 'static)> {
+        match self {
+            CliError::Verification(error) => Some(error),
+            CliError::Output(error) => Some(error),
+            CliError::Scale(_)
+            | CliError::Chord(_)
+            | CliError::MissingArgs(_)
+            | CliError::Oth(_)
+            | CliError::InvalidOrbit { .. } => None,
+        }
+    }
+}
+
+/// Run the CLI with parsed arguments and return the rendered output text.
+///
+/// # Errors
+///
+/// Returns the typed application failure for invalid arguments, parsing,
+/// verification, or OTH analysis. This function does not write stdout, so
+/// output-stream failures are reported by the process boundary instead.
 pub fn run(cli: Cli) -> Result<String, CliError> {
     match cli.command {
         Commands::Scale {
@@ -245,14 +274,17 @@ fn run_chord(action: Option<ChordAction>, args: Vec<String>) -> Result<String, C
 
 // ─── OTH subcommands ────────────────────────────────────────────────────
 
-/// Parse an orbit string like "Q777" into an Orbit.
+/// Parse an Orbit using the library's exact, trimmed, case-insensitive grammar.
+///
+/// # Errors
+///
+/// Returns [`CliError::InvalidOrbit`] with the original input and parser reason
+/// when the value is not one of the fourteen named OTH orbits.
 fn parse_orbit(s: &str) -> Result<Orbit, CliError> {
-    for orbit in Orbit::all() {
-        if format!("{}", orbit).contains(s) || format!("{:?}", orbit).contains(s) {
-            return Ok(*orbit);
-        }
-    }
-    Err(CliError::Oth(format!("unknown orbit: {}", s)))
+    s.parse::<Orbit>().map_err(|reason| CliError::InvalidOrbit {
+        input: s.to_owned(),
+        reason,
+    })
 }
 
 /// Parse a single note name into its pitch class. Accepts ASCII (`b`, `#`)
@@ -301,11 +333,19 @@ fn run_oth(action: OthAction) -> Result<String, CliError> {
     }
 }
 
+/// Render OTH modes using the optional exact orbit and opening filters.
+///
+/// # Errors
+///
+/// Returns `CliError::InvalidOrbit` with the original input and parser reason
+/// if a supplied orbit is not one of the fourteen exact names. The orbit is
+/// validated before the opening-filter result is selected.
 fn run_oth_modes(
     orbit_filter: Option<String>,
     opening_filter: Option<u8>,
 ) -> Result<String, CliError> {
     let mut output = String::new();
+    let parsed_orbit = orbit_filter.as_deref().map(parse_orbit).transpose()?;
 
     if let Some(opening) = opening_filter {
         let modes = modes_by_opening_interval(opening);
@@ -327,8 +367,7 @@ fn run_oth_modes(
         return Ok(output);
     }
 
-    if let Some(orbit_str) = orbit_filter {
-        let orbit = parse_orbit(&orbit_str)?;
+    if let Some(orbit) = parsed_orbit {
         let om = orbit_modes(&orbit);
         output.push_str(&format!(
             "{} — {} distinct modes, cluster: {}\n",
@@ -476,6 +515,12 @@ fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliErro
     Ok(output)
 }
 
+/// Serialize the complete OTH mode and parent-scale export as JSON.
+///
+/// # Errors
+///
+/// Returns `CliError::Oth` if a representative parent-scale analysis or JSON
+/// serialization fails. The caller writes the completed string separately.
 fn run_oth_export() -> Result<String, CliError> {
     use music_comp_mt::quintal::parent_scales;
     use serde::Serialize;
@@ -507,7 +552,8 @@ fn run_oth_export() -> Result<String, CliError> {
     struct ExportOrbit {
         quintal_label: String,
         forte: String,
-        prime_form: [u8; 4],
+        prime_form: Vec<u8>,
+        representative_pcs: [u8; 4],
         step_size_multiset: [u8; 4],
         step_cluster: String,
         parent_scales: Vec<ExportParentScale>,
@@ -602,7 +648,8 @@ fn run_oth_export() -> Result<String, CliError> {
             orbits.push(ExportOrbit {
                 quintal_label: format!("{:?}", om.orbit()),
                 forte: om.forte_number().unwrap_or_default(),
-                prime_form: repr_pcs,
+                prime_form: PitchClassSet::new(&repr_pcs).prime_form(),
+                representative_pcs: repr_pcs,
                 step_size_multiset: om.step_size_multiset(),
                 step_cluster: id.to_string(),
                 parent_scales: export_scales,
@@ -633,20 +680,51 @@ fn run_oth_export() -> Result<String, CliError> {
     serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!("JSON error: {}", e)))
 }
 
-fn run_oth_verify() -> Result<String, CliError> {
+/// Render verifier outcomes, allowing only the exact known collision payloads.
+///
+/// # Errors
+///
+/// Returns `CliError::Verification` for every unrecognized collision or any
+/// other uniqueness or fiber-mode verifier failure.
+fn render_verification_results(
+    uniqueness: Result<(), ModeError>,
+    fiber: Result<(), ModeError>,
+) -> Result<String, CliError> {
     let mut output = String::new();
-    match verify_multiset_uniqueness() {
+    match uniqueness {
         Ok(()) => output.push_str("  multiset uniqueness: PASS\n"),
-        Err(e) => output.push_str(&format!(
-            "  multiset uniqueness: EXPECTED COLLISION — {}\n",
-            e
-        )),
+        Err(ModeError::MultisetCollision { a, b, multiset }) if known_collision(a, b, multiset) => {
+            output.push_str(&format!(
+                "  multiset uniqueness: KNOWN INFORMATIONAL COLLISION — {} / {}; {:?}. Uniqueness did not pass.\n",
+                a, b, multiset
+            ));
+        }
+        Err(error) => return Err(CliError::Verification(error)),
     }
-    match verify_fiber_mode_connection() {
+    match fiber {
         Ok(()) => output.push_str("  fiber-mode connection: PASS\n"),
-        Err(e) => output.push_str(&format!("  fiber-mode connection: FAIL — {}\n", e)),
+        Err(error) => return Err(CliError::Verification(error)),
     }
     Ok(output)
+}
+
+fn known_collision(a: Orbit, b: Orbit, multiset: [u8; 4]) -> bool {
+    let pair_matches = |left, right| (a == left && b == right) || (a == right && b == left);
+    (pair_matches(Orbit::Q777, Orbit::Q877) && multiset == [2, 2, 3, 5])
+        || (pair_matches(Orbit::Q787, Orbit::Q786) && multiset == [2, 3, 3, 4])
+        || (pair_matches(Orbit::Q686, Orbit::Q688) && multiset == [2, 2, 4, 4])
+        || (pair_matches(Orbit::Q878, Orbit::Q876) && multiset == [1, 3, 3, 5])
+}
+
+/// Run the public OTH verification checks and render their real outcomes.
+///
+/// # Errors
+///
+/// Returns [`CliError::Verification`] for every unrecognized collision or
+/// other verifier failure. The documented known collision is informational;
+/// it does not mean uniqueness passed.
+fn run_oth_verify() -> Result<String, CliError> {
+    render_verification_results(verify_multiset_uniqueness(), verify_fiber_mode_connection())
 }
 
 // ─── geodesic-distribution ──────────────────────────────────────────────────
@@ -804,7 +882,44 @@ mod tests {
 
     #[test]
     fn test_parse_orbit_unknown() {
-        assert!(parse_orbit("Q999").is_err());
+        assert!(matches!(
+            parse_orbit("Q999"),
+            Err(CliError::InvalidOrbit { input, .. }) if input == "Q999"
+        ));
+    }
+
+    #[test]
+    fn orbit_parser_accepts_exact_names_case_and_outer_whitespace() {
+        let names = [
+            "Q777", "Q767", "Q787", "Q676", "Q686", "Q878", "Q868", "Q776", "Q877", "Q867", "Q876",
+            "Q788", "Q786", "Q688",
+        ];
+        for name in names {
+            let orbit = parse_orbit(name).unwrap();
+            assert_eq!(parse_orbit(&name.to_ascii_lowercase()).unwrap(), orbit);
+            assert_eq!(parse_orbit(&format!("  {name}\t")).unwrap(), orbit);
+        }
+    }
+
+    #[test]
+    fn orbit_parser_rejects_substrings_display_forms_and_empty_input() {
+        for input in ["", "Q", "Q777suffix", "prefixQ777", "Q(7,7,7)", "Q999"] {
+            assert!(
+                matches!(
+                    parse_orbit(input),
+                    Err(CliError::InvalidOrbit { input: ref actual, .. }) if actual == input
+                ),
+                "accepted {input:?}"
+            );
+        }
+    }
+
+    #[test]
+    fn invalid_orbit_retains_input_reason_without_fabricated_source() {
+        let error = parse_orbit("Q777suffix").unwrap_err();
+        assert!(matches!(&error, CliError::InvalidOrbit { input, reason }
+            if input == "Q777suffix" && !reason.is_empty()));
+        assert!(Error::source(&error).is_none());
     }
 
     // ─── run_oth_verify ─────────────────────────────────────────────────
@@ -813,7 +928,8 @@ mod tests {
     fn test_run_oth_verify_contains_expected_output() {
         let output = run_oth_verify().unwrap();
         assert!(output.contains("fiber-mode connection: PASS"));
-        assert!(output.contains("multiset uniqueness: EXPECTED COLLISION"));
+        assert!(output.contains("multiset uniqueness: KNOWN INFORMATIONAL COLLISION"));
+        assert!(output.contains("Uniqueness did not pass."));
     }
 
     // ─── run_oth_orbits ─────────────────────────────────────────────────
@@ -847,18 +963,118 @@ mod tests {
     fn test_run_oth_modes_by_opening_interval() {
         let output = run_oth_modes(None, Some(1)).unwrap();
         assert!(output.contains("opening interval 1"));
-        // All listed modes should have opening: 1
-        for line in output.lines() {
-            if line.contains("opening:") {
-                assert!(line.contains("opening: 1"), "unexpected line: {}", line);
-            }
+        let expected = [
+            ("Q(7,6,7)", 1, [1, 6, 1, 4]),
+            ("Q(7,6,7)", 3, [1, 4, 1, 6]),
+            ("Q(6,7,6)", 1, [1, 5, 1, 5]),
+            ("Q(8,7,8)", 4, [1, 3, 5, 3]),
+            ("Q(7,7,6)", 3, [1, 4, 2, 5]),
+            ("Q(8,6,7)", 3, [1, 3, 2, 6]),
+            ("Q(8,7,6)", 3, [1, 3, 3, 5]),
+            ("Q(7,8,8)", 4, [1, 3, 4, 4]),
+        ];
+        let rows: Vec<_> = output.lines().skip(2).collect();
+        assert_eq!(rows.len(), expected.len());
+        for (line, (orbit, rotation, steps)) in rows.iter().zip(expected) {
+            let prefix = format!("  {orbit}");
+            let steps = format!(" M{rotation}  {steps:?}  ");
+            assert!(
+                line.starts_with(&prefix) && line.contains(&steps),
+                "expected orbit prefix {prefix:?} and row values {steps:?}, got {line:?}"
+            );
         }
     }
 
     #[test]
     fn test_run_oth_modes_unknown_orbit() {
         let result = run_oth_modes(Some("Q999".into()), None);
-        assert!(result.is_err());
+        assert!(matches!(result, Err(CliError::InvalidOrbit { .. })));
+    }
+
+    #[test]
+    fn provided_orbit_is_validated_before_opening_selection() {
+        for invalid in ["prefixQ777", "Q777suffix", ""] {
+            assert!(matches!(
+                run_oth_modes(Some(invalid.to_owned()), Some(1)),
+                Err(CliError::InvalidOrbit { .. })
+            ));
+        }
+        let opening = run_oth_modes(None, Some(1)).unwrap();
+        for valid in ["Q777", "q777", "  Q777  "] {
+            assert_eq!(
+                run_oth_modes(Some(valid.to_owned()), Some(1)).unwrap(),
+                opening
+            );
+        }
+    }
+
+    #[test]
+    fn only_exact_known_verification_collisions_are_informational() {
+        let pairs = [
+            (Orbit::Q777, Orbit::Q877, [2, 2, 3, 5]),
+            (Orbit::Q787, Orbit::Q786, [2, 3, 3, 4]),
+            (Orbit::Q686, Orbit::Q688, [2, 2, 4, 4]),
+            (Orbit::Q878, Orbit::Q876, [1, 3, 3, 5]),
+        ];
+        for (a, b, multiset) in pairs {
+            for (left, right) in [(a, b), (b, a)] {
+                let output = render_verification_results(
+                    Err(ModeError::MultisetCollision {
+                        a: left,
+                        b: right,
+                        multiset,
+                    }),
+                    Ok(()),
+                )
+                .unwrap();
+                assert!(output.contains("KNOWN INFORMATIONAL COLLISION"));
+                assert!(output.contains("Uniqueness did not pass."));
+            }
+        }
+    }
+
+    #[test]
+    fn unexpected_verification_errors_remain_typed_failures() {
+        let collisions = [
+            (Orbit::Q777, Orbit::Q787, [2, 2, 3, 5]),
+            (Orbit::Q777, Orbit::Q877, [2, 3, 3, 5]),
+            (Orbit::Q777, Orbit::Q877, [2, 3, 2, 5]),
+            (Orbit::Q777, Orbit::Q777, [2, 2, 3, 5]),
+        ];
+        for (a, b, multiset) in collisions {
+            let error = render_verification_results(
+                Err(ModeError::MultisetCollision { a, b, multiset }),
+                Ok(()),
+            )
+            .unwrap_err();
+            assert!(matches!(
+                error,
+                CliError::Verification(ModeError::MultisetCollision {
+                    a: actual_a,
+                    b: actual_b,
+                    multiset: actual_multiset,
+                }) if actual_a == a && actual_b == b && actual_multiset == multiset
+            ));
+        }
+
+        for error in [
+            ModeError::InvalidRotation(4),
+            ModeError::InvalidStepSum {
+                orbit: Orbit::Q777,
+                steps: [2, 5, 2, 4],
+                sum: 13,
+            },
+            ModeError::FiberModeMismatch {
+                orbit: Orbit::Q777,
+                rotation: 0,
+                expected: [2, 5, 2, 3],
+                actual: [3, 5, 2, 2],
+            },
+        ] {
+            let error = render_verification_results(Ok(()), Err(error)).unwrap_err();
+            assert!(matches!(error, CliError::Verification(_)));
+            assert!(Error::source(&error).is_some());
+        }
     }
 
     // ─── run_oth_parent_scales ──────────────────────────────────────────
@@ -937,6 +1153,46 @@ mod tests {
                     assert_eq!(sum, 12, "steps {:?} don't sum to 12", mode["steps"]);
                 }
             }
+        }
+    }
+
+    #[test]
+    fn export_separates_representative_pitch_classes_from_prime_form() {
+        let expected = [
+            ("Q777", [0, 2, 7, 9], [0, 2, 5, 7]),
+            ("Q767", [0, 1, 7, 8], [0, 1, 5, 6]),
+            ("Q787", [0, 3, 7, 10], [0, 3, 5, 8]),
+            ("Q676", [0, 1, 6, 7], [0, 1, 6, 7]),
+            ("Q686", [0, 2, 6, 8], [0, 2, 6, 8]),
+            ("Q878", [0, 3, 8, 11], [0, 3, 4, 7]),
+            ("Q868", [0, 2, 8, 10], [0, 2, 4, 6]),
+            ("Q776", [0, 2, 7, 8], [0, 1, 5, 7]),
+            ("Q877", [0, 3, 8, 10], [0, 2, 4, 7]),
+            ("Q867", [0, 2, 8, 9], [0, 1, 4, 6]),
+            ("Q876", [0, 3, 8, 9], [0, 1, 4, 7]),
+            ("Q788", [0, 3, 7, 11], [0, 1, 4, 8]),
+            ("Q786", [0, 3, 7, 9], [0, 2, 5, 8]),
+            ("Q688", [0, 2, 6, 10], [0, 2, 4, 8]),
+        ];
+        let output = run_oth_export().unwrap();
+        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+        let orbits: Vec<_> = parsed["clusters"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .flat_map(|cluster| cluster["orbits"].as_array().unwrap())
+            .collect();
+        assert_eq!(orbits.len(), expected.len());
+        for (label, representative, prime) in expected {
+            let orbit = orbits
+                .iter()
+                .find(|orbit| orbit["quintal_label"] == label)
+                .unwrap();
+            assert_eq!(
+                orbit["representative_pcs"],
+                serde_json::json!(representative.to_vec())
+            );
+            assert_eq!(orbit["prime_form"], serde_json::json!(prime.to_vec()));
         }
     }
 

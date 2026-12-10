@@ -743,7 +743,26 @@ for chord in results[0].chords() {
 
 Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`
 
-The `mt harmonize` CLI subcommand arrives in v0.6.x with the CLI integration bundle.
+The melody example accepts `--sort=functional` or `--sort=movement` and an
+optional `--export-midi PATH`; an empty `--sort=` is a missing value, while an
+unsupported nonempty value is invalid. The geodesic and orbit examples accept
+only their documented finite duration, MIDI, tempo and inversion ranges. A
+geodesic path with no edges is a zero-cost one-chord path only when its start
+and end are the same physical four-pitch MIDI tuple; the same pitch-class set
+in another register is a distinct endpoint. All request validation and full
+SMF encoding complete before an export path is opened. A later filesystem
+write failure is reported with its original I/O source; no rollback is
+promised after a partial write.
+
+Geodesic voicing choices keep the established voice-leading cost, bottom-pitch,
+then first-encountered order. Orbit progression choices keep cost, bottom
+pitch, then lexical sorted pitch-class-set order. These tie rules are part of
+the examples' reproducible output.
+
+For melody harmonization, run the existing `harmonize_melody` example with
+`cargo run -p music-comp-mt --example harmonize_melody`. It uses the fixed
+seven-note melody and prints the three supported scope analyses; there is no
+`mt harmonize` CLI subcommand.
 
 ### Open Tone Harmony CLI Commands
 
@@ -763,6 +782,22 @@ mt oth geodesic-distribution --from "C,G,D,A"               # by note names (Db/
 mt oth geodesic-distribution --from-pcs "0,2,6,8"           # by pitch classes
 mt oth geodesic-distribution --from "C,G,D,A" --format json # machine-readable JSON
 ```
+
+When `oth modes` receives both `--orbit` and `--opening`, it validates the
+Orbit name and then shows the opening-filter result. Orbit names must be one of
+the fourteen exact names such as `Q777`; prefixes, suffixes, and display forms
+such as `Q(7,7,7)` are rejected. The JSON export's `representative_pcs` records
+the selected orbit recipe as a sorted pitch-class set; it is separate from
+the ordered stack traversal and from physical MIDI voice order. `prime_form`
+is the canonical transposition/inversion set-class representative under the
+accepted T/I policy. A zero-based normal form does not perform inversion
+equivalence: for example, the major-triad normal order is `[0, 4, 7]`, while
+its prime form is `[0, 3, 7]`. `oth verify` reports the known multiset collisions as
+informational and says explicitly that uniqueness did not pass. A broken pipe
+from direct stdout is a quiet successful exit; other stdout write or flush
+failures, application/file/encoding failures, and invalid supplied Orbits exit
+1. Structural Clap usage errors exit 2. Help/version output uses Clap's own
+renderer and reports a failed stdout write or flush as status 1.
 
 ### Runnable Examples
 
