@@ -1,0 +1,15 @@
+    Checking cc09-public-oracle v0.1.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-iteration01/privacy)
+error[E0451]: fields `chords`, `per_step_movements` and `total_movement` of struct `Harmonization` are private
+ --> examples/private_field.rs:5:9
+  |
+4 |     let _ = Harmonization {
+  |             ------------- in this type
+5 |         chords: vec![VoicedChord::new([48, 55, 62, 69]).unwrap()],
+  |         ^^^^^^ private field
+6 |         per_step_movements: vec![],
+  |         ^^^^^^^^^^^^^^^^^^ private field
+7 |         total_movement: 0,
+  |         ^^^^^^^^^^^^^^ private field
+
+For more information about this error, try `rustc --explain E0451`.
+error: could not compile `cc09-public-oracle` (example "private_field") due to 1 previous error

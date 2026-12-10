@@ -1,0 +1,12 @@
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/tests/harmonize/test_harmonize.rs:633:
+     };
+     let projection_json = serde_json::to_string(&projection).unwrap();
+     let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();
+-    assert_eq!(serde_json::to_string(&projection_decoded).unwrap(), projection_json);
++    assert_eq!(
++        serde_json::to_string(&projection_decoded).unwrap(),
++        projection_json
++    );
+     assert!(matches!(
+         &projection_decoded,
+         HarmonizeError::InvalidHarmonization {

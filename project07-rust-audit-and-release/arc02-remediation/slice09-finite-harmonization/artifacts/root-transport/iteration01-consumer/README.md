@@ -1,0 +1,5 @@
+# Root transport of current refinement01 public consumer
+
+After stopped author handback Root found that the owning112-artifact collection retained the earlier three-test lib.rs and omitted the cargo-run oracle_emit.rs. Root recovered these five exact existing temporary package inputs with their actual Cargo default-layout hierarchy; original CC artifacts/claims remain unchanged and qualified by root-transport.json. No code was authored or rerun here, and no historical per-run source pin is invented.
+
+The src/lib.rs fourth test persists complete actual reports only when CC09_TUPLE_REPORT_PATH / CC09_PATH_REPORT_PATH / CC09_LOW_REPORT_PATH variables are set. A fresh verifier should use its own output paths or unset these variables. oracle_emit writes its complete actual report to stdout. Both use preserved independent planning fixtures at explicit absolute paths; retain their identities, and use an owned external workspace/target for current independent execution. This transport addresses an input-preservation gap; it is not Source acceptance or a replacement for the distinct review.

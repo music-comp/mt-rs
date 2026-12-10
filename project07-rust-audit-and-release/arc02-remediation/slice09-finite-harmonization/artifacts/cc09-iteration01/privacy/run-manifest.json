@@ -1,0 +1,96 @@
+{
+  "attempts": [
+    {
+      "attempt": "00",
+      "command": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-iteration01/privacy/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--example",
+        "getter"
+      ],
+      "exit": 1,
+      "stdout": "attempt-00-getter.stdout",
+      "stderr": "attempt-00-getter.stderr",
+      "cause": "implicit membership in enclosing mt-rs workspace; standalone [workspace] added"
+    },
+    {
+      "attempt": "01",
+      "example": "getter",
+      "command": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-iteration01/privacy/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--example",
+        "getter"
+      ],
+      "exit": 0,
+      "stdout": "attempt-01-getter.stdout",
+      "stderr": "attempt-01-getter.stderr"
+    },
+    {
+      "attempt": "01",
+      "example": "assignment",
+      "command": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-iteration01/privacy/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--example",
+        "assignment"
+      ],
+      "exit": 101,
+      "expected": "E0594",
+      "stdout": "attempt-01-assignment.stdout",
+      "stderr": "attempt-01-assignment.stderr"
+    },
+    {
+      "attempt": "01",
+      "example": "private_field struct literal",
+      "command": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-iteration01/privacy/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--example",
+        "private_field"
+      ],
+      "exit": 101,
+      "observed": "E0451",
+      "note": "struct-literal construction reports inaccessible fields collectively; exact direct member access was used for the required E0616 proof",
+      "stdout": "attempt-01-private_field.stdout",
+      "stderr": "attempt-01-private_field.stderr"
+    },
+    {
+      "attempt": "02",
+      "example": "private_field direct member access",
+      "command": [
+        "cargo",
+        "check",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-iteration01/privacy/Cargo.toml",
+        "--offline",
+        "--locked",
+        "--example",
+        "private_field"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-iteration01/privacy",
+      "started_utc": "2026-12-10T05:15:00.627577+00:00",
+      "ended_utc": "2026-12-10T05:15:00.715705+00:00",
+      "exit": 101,
+      "expected": "E0616",
+      "stdout": "attempt-02-private_field.stdout",
+      "stderr": "attempt-02-private_field.stderr"
+    }
+  ]
+}

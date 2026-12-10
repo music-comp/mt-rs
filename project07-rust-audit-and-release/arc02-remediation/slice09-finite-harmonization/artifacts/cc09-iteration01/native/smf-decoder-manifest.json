@@ -1,0 +1,48 @@
+[
+  {
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cc09-iteration01-consumer/Cargo.toml",
+      "--offline",
+      "--locked",
+      "--release",
+      "--bin",
+      "decode_smf",
+      "--",
+      "/private/tmp/mt-rs-cc09-iteration01-consumers/movement.mid",
+      "movement"
+    ],
+    "cwd": "/private/tmp/mt-rs-cc09-iteration01-consumer",
+    "started_utc": "2026-12-10T05:16:41.364344+00:00",
+    "ended_utc": "2026-12-10T05:16:41.792738+00:00",
+    "exit": 0,
+    "stdout": "smf-movement.stdout",
+    "stderr": "smf-movement.stderr",
+    "input_midi": "/private/tmp/mt-rs-cc09-iteration01-consumers/movement.mid"
+  },
+  {
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cc09-iteration01-consumer/Cargo.toml",
+      "--offline",
+      "--locked",
+      "--release",
+      "--bin",
+      "decode_smf",
+      "--",
+      "/private/tmp/mt-rs-cc09-iteration01-consumers/functional.mid",
+      "functional"
+    ],
+    "cwd": "/private/tmp/mt-rs-cc09-iteration01-consumer",
+    "started_utc": "2026-12-10T05:16:41.793012+00:00",
+    "ended_utc": "2026-12-10T05:16:41.969942+00:00",
+    "exit": 0,
+    "stdout": "smf-functional.stdout",
+    "stderr": "smf-functional.stderr",
+    "input_midi": "/private/tmp/mt-rs-cc09-iteration01-consumers/functional.mid"
+  }
+]

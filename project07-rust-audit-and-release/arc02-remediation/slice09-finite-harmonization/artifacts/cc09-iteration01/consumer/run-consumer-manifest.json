@@ -1,0 +1,43 @@
+[
+  {
+    "profile": "debug",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cc09-iteration01-consumer/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--bin",
+      "oracle_emit"
+    ],
+    "cwd": "/private/tmp/mt-rs-cc09-iteration01-consumer",
+    "started_utc": "2026-12-10T05:30:02.378721+00:00",
+    "ended_utc": "2026-12-10T05:30:53.247345+00:00",
+    "exit": 0,
+    "stdout": "run-debug-actual.jsonl",
+    "stderr": "run-debug.stderr",
+    "stdout_bytes": 717310
+  },
+  {
+    "profile": "release",
+    "command": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cc09-iteration01-consumer/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--bin",
+      "oracle_emit",
+      "--release"
+    ],
+    "cwd": "/private/tmp/mt-rs-cc09-iteration01-consumer",
+    "started_utc": "2026-12-10T05:30:53.247659+00:00",
+    "ended_utc": "2026-12-10T05:30:55.441421+00:00",
+    "exit": 0,
+    "stdout": "run-release-actual.jsonl",
+    "stderr": "run-release.stderr",
+    "stdout_bytes": 717310
+  }
+]

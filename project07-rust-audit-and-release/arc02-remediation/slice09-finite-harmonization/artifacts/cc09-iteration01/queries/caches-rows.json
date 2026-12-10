@@ -1,0 +1,412 @@
+[
+  {
+    "path": "README.md",
+    "line": 641,
+    "text": "Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values."
+  },
+  {
+    "path": "README.md",
+    "line": 653,
+    "text": "println!(\"Best progression: {} semitones total movement\", results[0].total_movement());"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 55,
+    "text": "//! assert!(results[0].total_movement() <= results.last().unwrap().total_movement());"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 196,
+    "text": "/// in order: `chords`, `per_step_movements`, `total_movement`. Deserialization"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 208,
+    "text": "    per_step_movements: Vec<u32>,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 210,
+    "text": "    total_movement: u64,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 242,
+    "text": "        let mut per_step_movements = Vec::with_capacity(chords.len().saturating_sub(1));"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 243,
+    "text": "        let mut total_movement = 0u64;"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 246,
+    "text": "            total_movement = checked_add_movement(total_movement, distance, edge + 1)?;"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 247,
+    "text": "            per_step_movements.push(distance);"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 252,
+    "text": "            per_step_movements,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 253,
+    "text": "            total_movement,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 263,
+    "text": "    pub fn per_step_movements(&self) -> &[u32] {"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 264,
+    "text": "        &self.per_step_movements"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 268,
+    "text": "    pub fn total_movement(&self) -> u64 {"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 269,
+    "text": "        self.total_movement"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 278,
+    "text": "    per_step_movements: Vec<u32>,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 279,
+    "text": "    total_movement: u64,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 292,
+    "text": "        if result.per_step_movements != wire.per_step_movements {"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 297,
+    "text": "        if result.total_movement != wire.total_movement {"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 422,
+    "text": "/// ascending [`Harmonization::total_movement`]."
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 489,
+    "text": "///     assert_eq!(r.per_step_movements().len(), 1);"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 490,
+    "text": "///     assert_eq!(r.total_movement(), u64::from(r.per_step_movements()[0]));"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 493,
+    "text": "/// assert!(results[0].total_movement() <= results[2].total_movement());"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 506,
+    "text": "///     per_step_movements: vec![],"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 507,
+    "text": "///     total_movement: 0,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 515,
+    "text": "/// result.total_movement = 0;"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 595,
+    "text": "        assert_eq!(result.per_step_movements(), &[8]);"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 596,
+    "text": "        assert_eq!(result.total_movement(), 8);"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 601,
+    "text": "        assert!(single.per_step_movements().is_empty());"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 602,
+    "text": "        assert_eq!(single.total_movement(), 0);"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 74,
+    "text": "            h.total_movement()"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 87,
+    "text": "        if !h.per_step_movements().is_empty() {"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 88,
+    "text": "            println!(\"  Step costs: {:?}\", h.per_step_movements());"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 150,
+    "text": "            h.total_movement(),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 169,
+    "text": "        if !h.per_step_movements().is_empty() {"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 170,
+    "text": "            println!(\"  Step costs: {:?}\", h.per_step_movements());"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 376,
+    "text": "                .then(a.total_movement().cmp(&b.total_movement()))"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 396,
+    "text": "                .then(a.total_movement().cmp(&b.total_movement()))"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 416,
+    "text": "                .then(a.total_movement().cmp(&b.total_movement()))"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 98,
+    "text": "                debug_assert_eq!(result.total_movement(), total_cost);"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 117,
+    "text": "        assert_eq!(results[0].per_step_movements(), &[] as &[u32]);"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 118,
+    "text": "        assert_eq!(results[0].total_movement(), 0);"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 140,
+    "text": "                .map(|r| r.total_movement())"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 145,
+    "text": "        assert!(results[0].total_movement() <= results[1].total_movement());"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 146,
+    "text": "        assert_eq!(results[0].total_movement(), u64::from(ac.min(bc)));"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 157,
+    "text": "        assert_eq!(results[0].total_movement(), 0);"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 185,
+    "text": "                .map(|r| r.total_movement())"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 189,
+    "text": "            assert!(w[0].total_movement() <= w[1].total_movement());"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 225,
+    "text": "            assert_eq!(result.per_step_movements(), edges.as_slice());"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 226,
+    "text": "            assert_eq!(result.total_movement(), total);"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 534,
+    "text": "        let (fixed_voicings, total_movement) ="
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 544,
+    "text": "        assert_eq!(total_movement, 2);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 89,
+    "text": "fn harmonization_contract_test_total_movement_is_monotonic_in_returned_order() {"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 99,
+    "text": "        assert!(window[0].total_movement() <= window[1].total_movement());"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 113,
+    "text": "    assert_eq!(result[0].total_movement(), 0);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 393,
+    "text": "    assert_eq!(result.per_step_movements(), &[8]);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 394,
+    "text": "    assert_eq!(result.total_movement(), 8);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 398,
+    "text": "    assert!(broad.per_step_movements().is_empty());"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 399,
+    "text": "    assert_eq!(broad.total_movement(), 0);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 444,
+    "text": "    let valid_a_b_a = r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]},{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[8,8],\"total_movement\":16}\"#;"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 449,
+    "text": "    assert_eq!(decoded_a_b_a.per_step_movements(), &[8, 8]);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 450,
+    "text": "    assert_eq!(decoded_a_b_a.total_movement(), 16);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 453,
+    "text": "    let valid = r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[60,67,74,81]}],\"per_step_movements\":[48],\"total_movement\":48}\"#;"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 455,
+    "text": "    assert_eq!(value.total_movement(), 48);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 458,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":0,\"extra\":true}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 459,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[1],\"total_movement\":1}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 460,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":1}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 461,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[]}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 462,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":0,\"total_movement\":0}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 463,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,60,67,74]}],\"per_step_movements\":[],\"total_movement\":0}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 464,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[60,55,62,69]}],\"per_step_movements\":[],\"total_movement\":0}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 465,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,128]}],\"per_step_movements\":[],\"total_movement\":0}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 466,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]},{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[8],\"total_movement\":16}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 467,
+    "text": "        r#\"{\"chords\":[],\"per_step_movements\":[],\"total_movement\":0}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 469,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]},{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[7,9],\"total_movement\":16}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 471,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[60,61,62,63]}],\"per_step_movements\":[],\"total_movement\":0}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 473,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]}],\"per_step_movements\":[4294967296],\"total_movement\":8}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 475,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":18446744073709551616}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 477,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]}],\"per_step_movements\":[\"8\"],\"total_movement\":8}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 478,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]}],\"per_step_movements\":[8.0],\"total_movement\":8}\"#,"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 479,
+    "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":0.0}\"#,"
+  }
+]

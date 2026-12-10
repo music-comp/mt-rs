@@ -1,0 +1,3153 @@
+{
+  "method": "explicit tracked Rust/Markdown path list from git ls-files -z; current full path/line/text reconstructed independently with Python stdlib; compared row multisets and uniqueness against uncapped rg output; per-row exact-once classification",
+  "population": {
+    "git_ls_files_argv": [
+      "git",
+      "ls-files",
+      "-z"
+    ],
+    "tracked_files": 166,
+    "rust_markdown_files": 150,
+    "excluded_tracked_files": 16,
+    "paths_file": "tracked-rust-markdown-paths.txt",
+    "including_hidden_or_reference_files": true,
+    "read_errors": []
+  },
+  "queries": {
+    "symbols": {
+      "pattern": "harmonize_melody|HarmonizeError|Harmonization|MelodyInput|HarmonizeOptions|DualityScope|canonicalize_melody|candidates_for_top|shift_to_top|top_k_viterbi",
+      "actual_rows": 429,
+      "independent_rows": 429,
+      "unique_rows": 429,
+      "whole_row_equality": true,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "duplicate_rows": 0,
+      "classified_exactly_once": true,
+      "classification_counts": {
+        "docs": 14,
+        "consumer/example": 22,
+        "consumer/functional caller": 7,
+        "test": 105,
+        "producer/raw request and target validation": 13,
+        "producer/ranking and cached costs": 5,
+        "request and public configuration API": 16,
+        "validated result, factory and wire": 15,
+        "typed error boundary": 8,
+        "orchestration and public docs": 53,
+        "producer/finite candidate helper": 19,
+        "test/public API and wire": 152
+      },
+      "path_counts": {
+        "README.md": 7,
+        "crates/mt/examples/harmonize_melody.rs": 22,
+        "crates/mt/src/harmonize/functional.rs": 9,
+        "crates/mt/src/harmonize/canonicalize.rs": 72,
+        "crates/mt/src/harmonize/viterbi.rs": 13,
+        "crates/mt/src/harmonize/mod.rs": 117,
+        "crates/mt/src/harmonize/candidates.rs": 37,
+        "crates/mt/tests/harmonize/test_harmonize.rs": 152
+      },
+      "rows": [
+        {
+          "path": "README.md",
+          "line": 635,
+          "text": "### Melody Harmonization",
+          "classification": "docs"
+        },
+        {
+          "path": "README.md",
+          "line": 641,
+          "text": "Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.",
+          "classification": "docs"
+        },
+        {
+          "path": "README.md",
+          "line": 644,
+          "text": "use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};",
+          "classification": "docs"
+        },
+        {
+          "path": "README.md",
+          "line": 647,
+          "text": "let results = harmonize_melody(",
+          "classification": "docs"
+        },
+        {
+          "path": "README.md",
+          "line": 648,
+          "text": "    MelodyInput::PitchClasses(vec![0, 4, 7]),",
+          "classification": "docs"
+        },
+        {
+          "path": "README.md",
+          "line": 649,
+          "text": "    HarmonizeOptions::default(),",
+          "classification": "docs"
+        },
+        {
+          "path": "README.md",
+          "line": 659,
+          "text": "Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 4,
+          "text": "//!   cargo run -p music-comp-mt --example harmonize_melody",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 5,
+          "text": "//!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 6,
+          "text": "//!   cargo run -p music-comp-mt --example harmonize_melody -- --export-midi output.mid",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 7,
+          "text": "//!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional --export-midi output.mid",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 19,
+          "text": "    classify_trajectory, harmonize_melody, match_functional_pathways, DualityScope, Harmonization,",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 20,
+          "text": "    HarmonizeOptions, MelodyInput,",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 68,
+          "text": "fn print_harmonization(results: &[Harmonization], label: &str) {",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 124,
+          "text": "fn print_harmonization_functional(results: &[Harmonization], label: &str) {",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 179,
+          "text": "    results: &[&Harmonization],",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 354,
+          "text": "    let print_fn: fn(&[Harmonization], &str) = match sort_mode {",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 363,
+          "text": "    let mut results = harmonize_melody(",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 364,
+          "text": "        MelodyInput::Pitches(melody.clone()),",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 365,
+          "text": "        HarmonizeOptions {",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 382,
+          "text": "    let mut quintal_results = harmonize_melody(",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 383,
+          "text": "        MelodyInput::Pitches(melody.clone()),",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 384,
+          "text": "        HarmonizeOptions {",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 386,
+          "text": "            duality: DualityScope::QuintalOnly,",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 402,
+          "text": "    let mut quartal_results = harmonize_melody(",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 403,
+          "text": "        MelodyInput::Pitches(melody.clone()),",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 404,
+          "text": "        HarmonizeOptions {",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 406,
+          "text": "            duality: DualityScope::QuartalOnly,",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 423,
+          "text": "        let mut all_results: Vec<&Harmonization> = Vec::new();",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 3,
+          "text": "//! Given a validated [`Harmonization`] built by [`Harmonization::new`],",
+          "classification": "consumer/functional caller"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 4,
+          "text": "//! [`crate::harmonize::harmonize_melody`], or checked `serde` deserialization,",
+          "classification": "consumer/functional caller"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 12,
+          "text": "use super::Harmonization;",
+          "classification": "consumer/functional caller"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 41,
+          "text": "pub fn match_functional_pathways(harmonization: &Harmonization) -> Vec<MatchedPathway> {",
+          "classification": "consumer/functional caller"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 107,
+          "text": "pub fn classify_trajectory(harmonization: &Harmonization) -> Trajectory {",
+          "classification": "consumer/functional caller"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 113,
+          "text": "                \"invariant: checked Harmonization construction or wire deserialization guarantees PcChord projection\",",
+          "classification": "consumer/functional caller"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 116,
+          "text": "                \"invariant: checked Harmonization construction or wire deserialization guarantees OTH orbit classification\",",
+          "classification": "consumer/functional caller"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 149,
+          "text": "    fn make_harmonization(pitches_list: &[[u8; 4]]) -> Harmonization {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 150,
+          "text": "        Harmonization::new(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 1,
+          "text": "use super::{HarmonizeError, HarmonizeOptions, MelodyInput};",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 3,
+          "text": "pub(crate) fn canonicalize_melody(",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 4,
+          "text": "    melody: &MelodyInput,",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 5,
+          "text": "    options: &HarmonizeOptions,",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 6,
+          "text": ") -> Result<Vec<u8>, HarmonizeError> {",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 8,
+          "text": "        MelodyInput::PitchClasses(pcs) => {",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 10,
+          "text": "                return Err(HarmonizeError::EmptyMelody);",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 14,
+          "text": "                    return Err(HarmonizeError::InvalidPitchClass(pc));",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 25,
+          "text": "                        return Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 34,
+          "text": "        MelodyInput::Pitches(pitches) => {",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 36,
+          "text": "                return Err(HarmonizeError::EmptyMelody);",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 40,
+          "text": "                    return Err(HarmonizeError::InvalidMidiPitch { position, pitch });",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 50,
+          "text": "                        return Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "producer/raw request and target validation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 68,
+          "text": "        let opts = HarmonizeOptions::default();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 69,
+          "text": "        let result = canonicalize_melody(&MelodyInput::Pitches(vec![72, 76, 79]), &opts).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 75,
+          "text": "        let opts = HarmonizeOptions::default();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 76,
+          "text": "        let result = canonicalize_melody(&MelodyInput::PitchClasses(vec![0, 4, 7]), &opts).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 82,
+          "text": "        let opts = HarmonizeOptions::default();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 83,
+          "text": "        let result = canonicalize_melody(&MelodyInput::PitchClasses(vec![13]), &opts);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 84,
+          "text": "        assert!(matches!(result, Err(HarmonizeError::InvalidPitchClass(13))));",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 89,
+          "text": "        let opts = HarmonizeOptions::default();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 90,
+          "text": "        let result = canonicalize_melody(&MelodyInput::PitchClasses(vec![]), &opts);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 91,
+          "text": "        assert!(matches!(result, Err(HarmonizeError::EmptyMelody)));",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 96,
+          "text": "        let opts = HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 100,
+          "text": "        let result = canonicalize_melody(&MelodyInput::Pitches(vec![5]), &opts);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 103,
+          "text": "            Err(HarmonizeError::TargetMidiOutOfRange { position: 0, .. })",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 109,
+          "text": "        let opts = HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 113,
+          "text": "        let result = canonicalize_melody(&MelodyInput::Pitches(vec![127]), &opts);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 116,
+          "text": "            Err(HarmonizeError::TargetMidiOutOfRange { position: 0, .. })",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 122,
+          "text": "        let opts = HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 126,
+          "text": "        let result = canonicalize_melody(&MelodyInput::Pitches(vec![60, 5, 60]), &opts);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 129,
+          "text": "            Err(HarmonizeError::TargetMidiOutOfRange { position: 1, .. })",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 135,
+          "text": "        let options = HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 140,
+          "text": "            canonicalize_melody(&MelodyInput::Pitches(vec![0, 128]), &options),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 141,
+          "text": "            Err(HarmonizeError::InvalidMidiPitch {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 147,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 148,
+          "text": "                &MelodyInput::PitchClasses(vec![0, 12]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 149,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 155,
+          "text": "            Err(HarmonizeError::InvalidPitchClass(12))",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 158,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 159,
+          "text": "                &MelodyInput::Pitches(vec![128]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 160,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 165,
+          "text": "            Err(HarmonizeError::InvalidMidiPitch {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 171,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 172,
+          "text": "                &MelodyInput::Pitches(vec![255]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 173,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 178,
+          "text": "            Err(HarmonizeError::InvalidMidiPitch {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 184,
+          "text": "            canonicalize_melody(&MelodyInput::PitchClasses(vec![255]), &options),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 185,
+          "text": "            Err(HarmonizeError::InvalidPitchClass(255))",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 192,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 193,
+          "text": "                &MelodyInput::Pitches(vec![0]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 194,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 199,
+          "text": "            Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 205,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 206,
+          "text": "                &MelodyInput::Pitches(vec![127]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 207,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 212,
+          "text": "            Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 218,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 219,
+          "text": "                &MelodyInput::PitchClasses(vec![0]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 220,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 230,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 231,
+          "text": "                &MelodyInput::Pitches(vec![132]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 232,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 237,
+          "text": "            Err(HarmonizeError::InvalidMidiPitch {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 243,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 244,
+          "text": "                &MelodyInput::PitchClasses(vec![0]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 245,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 251,
+          "text": "            Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 257,
+          "text": "            canonicalize_melody(",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 258,
+          "text": "                &MelodyInput::PitchClasses(vec![11]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 259,
+          "text": "                &HarmonizeOptions {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 265,
+          "text": "            Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 4,
+          "text": "use super::{Harmonization, HarmonizeError};",
+          "classification": "producer/ranking and cached costs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 13,
+          "text": "pub(crate) fn top_k_viterbi(",
+          "classification": "producer/ranking and cached costs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 16,
+          "text": ") -> Result<Vec<Harmonization>, HarmonizeError> {",
+          "classification": "producer/ranking and cached costs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 75,
+          "text": "            |&(total_cost, mut c_idx, mut p_idx)| -> Result<_, HarmonizeError> {",
+          "classification": "producer/ranking and cached costs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 97,
+          "text": "                let result = Harmonization::new(chords)?;",
+          "classification": "producer/ranking and cached costs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 113,
+          "text": "        let results = top_k_viterbi(&layers, 1).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 135,
+          "text": "        let results = top_k_viterbi(&layers, 2).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 154,
+          "text": "        let results = top_k_viterbi(&layers, 5).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 163,
+          "text": "        let results = top_k_viterbi(&[], 10).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 170,
+          "text": "        let results = top_k_viterbi(&[vec![c]], 0).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 180,
+          "text": "        let results = top_k_viterbi(&layers, 10).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 210,
+          "text": "        let results = top_k_viterbi(&layers, 9).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 228,
+          "text": "        assert_eq!(top_k_viterbi(&layers, 1).unwrap().len(), 1);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 31,
+          "text": "//! playable placement returns [`HarmonizeError::NoCandidatesForPosition`].",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 45,
+          "text": "//! use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 48,
+          "text": "//! let results = harmonize_melody(",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 49,
+          "text": "//!     MelodyInput::PitchClasses(vec![0, 4, 7]),",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 50,
+          "text": "//!     HarmonizeOptions::default(),",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 61,
+          "text": "//! # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 66,
+          "text": "//! Internally, [`harmonize_melody`] runs three stages:",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 106,
+          "text": "/// Use [`MelodyInput::PitchClasses`] when you have scale degrees or pitch",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 108,
+          "text": "/// [`HarmonizeOptions::melody_octave`]. Use [`MelodyInput::Pitches`] when",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 113,
+          "text": "pub enum MelodyInput {",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 117,
+          "text": "    /// [`HarmonizeOptions::melody_octave`].",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 134,
+          "text": "pub enum DualityScope {",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 144,
+          "text": "/// Configuration for [`harmonize_melody`].",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 149,
+          "text": "/// use music_comp_mt::harmonize::{HarmonizeOptions, DualityScope};",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 151,
+          "text": "/// let opts = HarmonizeOptions {",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 153,
+          "text": "///     duality: DualityScope::QuintalOnly,",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 161,
+          "text": "pub struct HarmonizeOptions {",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 165,
+          "text": "    /// Used only with [`MelodyInput::PitchClasses`]: the scientific octave to",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 168,
+          "text": "    /// Voicing perspective(s) to draw from. Default: [`DualityScope::Both`].",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 169,
+          "text": "    pub duality: DualityScope,",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 175,
+          "text": "impl Default for HarmonizeOptions {",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 177,
+          "text": "        HarmonizeOptions {",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 180,
+          "text": "            duality: DualityScope::Both,",
+          "classification": "request and public configuration API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 205,
+          "text": "pub struct Harmonization {",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 213,
+          "text": "impl Harmonization {",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 222,
+          "text": "    /// Returns [`HarmonizationError::EmptyProgression`] for no chords,",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 223,
+          "text": "    /// [`HarmonizationError::Projection`] when a physical chord cannot be",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 225,
+          "text": "    /// [`HarmonizationError::NotOthChord`] when a projected set is outside",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 226,
+          "text": "    /// the canonical OTH family, or [`HarmonizationError::MovementOverflow`]",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 228,
+          "text": "    pub fn new(chords: Vec<VoicedChord>) -> Result<Self, HarmonizationError> {",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 230,
+          "text": "            return Err(HarmonizationError::EmptyProgression);",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 236,
+          "text": "                .map_err(|source| HarmonizationError::Projection { position, source })?;",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 238,
+          "text": "                return Err(HarmonizationError::NotOthChord { position });",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 276,
+          "text": "struct HarmonizationWire {",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 283,
+          "text": "impl<'de> serde::Deserialize<'de> for Harmonization {",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 290,
+          "text": "        let wire = <HarmonizationWire as serde::Deserialize>::deserialize(deserializer)?;",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 306,
+          "text": "/// Errors returned when constructing or validating a [`Harmonization`].",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 310,
+          "text": "pub enum HarmonizationError {",
+          "classification": "validated result, factory and wire"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 344,
+          "text": ") -> Result<u64, HarmonizationError> {",
+          "classification": "typed error boundary"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 347,
+          "text": "        .ok_or(HarmonizationError::MovementOverflow { position })",
+          "classification": "typed error boundary"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 350,
+          "text": "/// Errors returned by [`harmonize_melody`].",
+          "classification": "typed error boundary"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 354,
+          "text": "pub enum HarmonizeError {",
+          "classification": "typed error boundary"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 359,
+          "text": "    /// A pitch class in [`MelodyInput::PitchClasses`] was outside `0..=11`.",
+          "classification": "typed error boundary"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 404,
+          "text": "    InvalidHarmonization {",
+          "classification": "typed error boundary"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 406,
+          "text": "        source: HarmonizationError,",
+          "classification": "typed error boundary"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 418,
+          "text": "/// Each returned [`Harmonization`] has, for every melody position,",
+          "classification": "typed error boundary"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 421,
+          "text": "/// [`HarmonizeOptions::top_voice_offset`]. Progressions are ranked by",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 422,
+          "text": "/// ascending [`Harmonization::total_movement`].",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 439,
+          "text": "/// - [`HarmonizeError::EmptyMelody`] \u2014 the input melody contains no notes.",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 440,
+          "text": "/// - [`HarmonizeError::InvalidPitchClass`] \u2014 a [`MelodyInput::PitchClasses`]",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 442,
+          "text": "/// - [`HarmonizeError::InvalidMidiPitch`] \u2014 a raw absolute MIDI request is",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 444,
+          "text": "/// - [`HarmonizeError::TargetMidiOutOfRange`] \u2014 the computed target MIDI pitch",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 446,
+          "text": "/// - [`HarmonizeError::QuintalOperation`] / [`HarmonizeError::QuartalOperation`]",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 448,
+          "text": "/// - [`HarmonizeError::CandidatePitchClassMismatch`] \u2014 a selected recipe did",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 450,
+          "text": "/// - [`HarmonizeError::InvalidHarmonization`] \u2014 checked result construction or",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 452,
+          "text": "/// - [`HarmonizeError::NoCandidatesForPosition`] \u2014 no selected cycle recipe",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 458,
+          "text": "/// use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 460,
+          "text": "/// let result = harmonize_melody(",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 461,
+          "text": "///     MelodyInput::PitchClasses(vec![0, 4, 7]),",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 462,
+          "text": "///     HarmonizeOptions::default(),",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 465,
+          "text": "/// # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 476,
+          "text": "///     harmonize_melody, DualityScope, HarmonizeOptions, MelodyInput,",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 480,
+          "text": "/// let results = harmonize_melody(",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 481,
+          "text": "///     MelodyInput::Pitches(vec![72, 76]),",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 482,
+          "text": "///     HarmonizeOptions { k: 3, ..Default::default() },",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 494,
+          "text": "/// # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 501,
+          "text": "/// use music_comp_mt::harmonize::Harmonization;",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 504,
+          "text": "/// let _ = Harmonization {",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 512,
+          "text": "/// use music_comp_mt::harmonize::Harmonization;",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 514,
+          "text": "/// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 519,
+          "text": "/// use music_comp_mt::harmonize::Harmonization;",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 521,
+          "text": "/// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 526,
+          "text": "/// `HarmonizeError` is non-exhaustive so downstream matches keep a future",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 530,
+          "text": "/// use music_comp_mt::harmonize::{harmonize_melody, HarmonizeError, HarmonizeOptions, MelodyInput};",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 531,
+          "text": "/// let error = harmonize_melody(MelodyInput::PitchClasses(vec![]), HarmonizeOptions::default()).unwrap_err();",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 533,
+          "text": "///     HarmonizeError::EmptyMelody => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 534,
+          "text": "///     HarmonizeError::InvalidPitchClass(_) => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 535,
+          "text": "///     HarmonizeError::InvalidMidiPitch { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 536,
+          "text": "///     HarmonizeError::TargetMidiOutOfRange { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 537,
+          "text": "///     HarmonizeError::CandidatePitchClassMismatch { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 538,
+          "text": "///     HarmonizeError::QuintalOperation { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 539,
+          "text": "///     HarmonizeError::QuartalOperation { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 540,
+          "text": "///     HarmonizeError::InvalidHarmonization { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 541,
+          "text": "///     HarmonizeError::NoCandidatesForPosition { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 545,
+          "text": "/// `HarmonizationError` is also non-exhaustive:",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 548,
+          "text": "/// use music_comp_mt::harmonize::{Harmonization, HarmonizationError};",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 549,
+          "text": "/// let error = Harmonization::new(vec![]).unwrap_err();",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 551,
+          "text": "///     HarmonizationError::EmptyProgression => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 552,
+          "text": "///     HarmonizationError::Projection { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 553,
+          "text": "///     HarmonizationError::NotOthChord { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 554,
+          "text": "///     HarmonizationError::MovementOverflow { .. } => {}",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 557,
+          "text": "pub fn harmonize_melody(",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 558,
+          "text": "    melody: MelodyInput,",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 559,
+          "text": "    options: HarmonizeOptions,",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 560,
+          "text": ") -> Result<Vec<Harmonization>, HarmonizeError> {",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 561,
+          "text": "    let targets = canonicalize::canonicalize_melody(&melody, &options)?;",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 571,
+          "text": "        let cands = candidates::candidates_for_top(target, options.duality, &space, pos)?;",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 573,
+          "text": "            return Err(HarmonizeError::NoCandidatesForPosition {",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 581,
+          "text": "    viterbi::top_k_viterbi(&layers, options.k)",
+          "classification": "orchestration and public docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 593,
+          "text": "        let result = Harmonization::new(vec![a, b]).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 599,
+          "text": "        let single = Harmonization::new(vec![broader_spacing]).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 609,
+          "text": "            Harmonization::new(vec![]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 610,
+          "text": "            Err(HarmonizationError::EmptyProgression)",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 614,
+          "text": "            Harmonization::new(vec![duplicate_pc]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 615,
+          "text": "            Err(HarmonizationError::Projection {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 622,
+          "text": "            Harmonization::new(vec![non_oth]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 623,
+          "text": "            Err(HarmonizationError::NotOthChord { position: 0 })",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 627,
+          "text": "            Harmonization::new(vec![valid, duplicate_pc, non_oth]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 628,
+          "text": "            Err(HarmonizationError::Projection {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 634,
+          "text": "            Harmonization::new(vec![valid, non_oth, duplicate_pc]),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 635,
+          "text": "            Err(HarmonizationError::NotOthChord { position: 1 })",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 645,
+          "text": "            Err(HarmonizationError::MovementOverflow { position: 2 })",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 651,
+          "text": "        let cases: Vec<(HarmonizeError, &str)> = vec![",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 653,
+          "text": "                HarmonizeError::EmptyMelody,",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 657,
+          "text": "                HarmonizeError::InvalidPitchClass(13),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 661,
+          "text": "                HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 668,
+          "text": "                HarmonizeError::NoCandidatesForPosition {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 4,
+          "text": "use super::{DualityScope, HarmonizeError};",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 14,
+          "text": "pub(crate) fn candidates_for_top(",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 16,
+          "text": "    duality: DualityScope,",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 19,
+          "text": ") -> Result<Vec<VoicedChord>, HarmonizeError> {",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 21,
+          "text": "        return Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 32,
+          "text": "    // shift_to_top call afterward moves each candidate to the actual target.",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 43,
+          "text": "        if matches!(duality, DualityScope::QuintalOnly | DualityScope::Both) {",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 45,
+          "text": "                .map_err(|source| HarmonizeError::QuintalOperation { position, source })?;",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 47,
+          "text": "                .map_err(|source| HarmonizeError::QuintalOperation { position, source })?",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 50,
+          "text": "                    if let Some(candidate) = shift_to_top(&inv, target_top_midi, position)? {",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 58,
+          "text": "        if matches!(duality, DualityScope::QuartalOnly | DualityScope::Both) {",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 60,
+          "text": "                .map_err(|source| HarmonizeError::QuartalOperation { position, source })?;",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 62,
+          "text": "                .map_err(|source| HarmonizeError::QuartalOperation { position, source })?",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 66,
+          "text": "                        shift_to_top(inv.as_voiced(), target_top_midi, position)?",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 83,
+          "text": "pub(crate) fn shift_to_top(",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 87,
+          "text": ") -> Result<Option<VoicedChord>, HarmonizeError> {",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 89,
+          "text": "        return Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 98,
+          "text": "        return Err(HarmonizeError::CandidatePitchClassMismatch {",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 113,
+          "text": "        .map_err(|source| HarmonizeError::QuintalOperation { position, source })",
+          "classification": "producer/finite candidate helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 123,
+          "text": "        let result = shift_to_top(&c, 69, 0).unwrap().unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 135,
+          "text": "        let result = shift_to_top(&c, 81, 0).unwrap().unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 147,
+          "text": "        let result = shift_to_top(&c, 57, 0).unwrap().unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 160,
+          "text": "        let result = shift_to_top(&c, 9, 3);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 174,
+          "text": "            shift_to_top(&c, 117, 0).unwrap().unwrap().pitches(),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 183,
+          "text": "            shift_to_top(&c, 128, 3),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 184,
+          "text": "            Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 194,
+          "text": "        let result = shift_to_top(&c, 69, 0).unwrap().unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 210,
+          "text": "            shift_to_top(&chord, 69, 3),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 211,
+          "text": "            Err(HarmonizeError::CandidatePitchClassMismatch {",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 223,
+          "text": "            shift_to_top(&chord, 127, 0).unwrap().unwrap().pitches(),",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 231,
+          "text": "        let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &space, 0).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 241,
+          "text": "        let candidates = candidates_for_top(60, DualityScope::QuartalOnly, &space, 0).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 252,
+          "text": "        let candidates = candidates_for_top(60, DualityScope::Both, &space, 0).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 262,
+          "text": "        let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &space, 0).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 276,
+          "text": "        let quintal = candidates_for_top(14, DualityScope::QuintalOnly, &space, 0).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 277,
+          "text": "        let quartal = candidates_for_top(14, DualityScope::QuartalOnly, &space, 0).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 278,
+          "text": "        let both = candidates_for_top(14, DualityScope::Both, &space, 0).unwrap();",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 5,
+          "text": "    harmonize_melody, DualityScope, Harmonization, HarmonizationError, HarmonizeError,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 6,
+          "text": "    HarmonizeOptions, MelodyInput,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 12,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 13,
+          "text": "        MelodyInput::Pitches(vec![72, 76, 79]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 14,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 27,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 28,
+          "text": "        MelodyInput::PitchClasses(vec![0, 4, 7]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 29,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 42,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 43,
+          "text": "        MelodyInput::Pitches(vec![72]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 44,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 46,
+          "text": "            duality: DualityScope::QuintalOnly,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 59,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 60,
+          "text": "        MelodyInput::Pitches(vec![72]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 61,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 63,
+          "text": "            duality: DualityScope::Both,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 75,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 76,
+          "text": "        MelodyInput::PitchClasses(vec![0, 4, 7]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 77,
+          "text": "        HarmonizeOptions::default(),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 90,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 91,
+          "text": "        MelodyInput::PitchClasses(vec![0, 4, 7, 2]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 92,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 105,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 106,
+          "text": "        MelodyInput::Pitches(vec![72, 72]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 107,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 119,
+          "text": "    let quartal_result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 120,
+          "text": "        MelodyInput::Pitches(vec![72]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 121,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 123,
+          "text": "            duality: DualityScope::QuartalOnly,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 128,
+          "text": "    let quintal_result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 129,
+          "text": "        MelodyInput::Pitches(vec![72]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 130,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 132,
+          "text": "            duality: DualityScope::QuintalOnly,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 154,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 155,
+          "text": "        MelodyInput::PitchClasses(vec![]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 156,
+          "text": "        HarmonizeOptions::default(),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 158,
+          "text": "    assert!(matches!(result, Err(HarmonizeError::EmptyMelody)));",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 163,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 164,
+          "text": "        MelodyInput::PitchClasses(vec![13]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 165,
+          "text": "        HarmonizeOptions::default(),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 167,
+          "text": "    assert!(matches!(result, Err(HarmonizeError::InvalidPitchClass(13))));",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 172,
+          "text": "    let opts = HarmonizeOptions::default();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 175,
+          "text": "    assert_eq!(opts.duality, DualityScope::Both);",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 181,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 182,
+          "text": "        MelodyInput::PitchClasses(vec![]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 183,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 188,
+          "text": "    assert!(matches!(result, Err(HarmonizeError::EmptyMelody)));",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 193,
+          "text": "    let options = HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 199,
+          "text": "        harmonize_melody(MelodyInput::Pitches(vec![0, 128]), options.clone()),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 200,
+          "text": "        Err(HarmonizeError::InvalidMidiPitch {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 206,
+          "text": "        harmonize_melody(MelodyInput::PitchClasses(vec![0, 12]), options),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 207,
+          "text": "        Err(HarmonizeError::InvalidPitchClass(12))",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 210,
+          "text": "        harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 211,
+          "text": "            MelodyInput::Pitches(vec![132]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 212,
+          "text": "            HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 218,
+          "text": "        Err(HarmonizeError::InvalidMidiPitch {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 224,
+          "text": "        harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 225,
+          "text": "            MelodyInput::Pitches(vec![0]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 226,
+          "text": "            HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 232,
+          "text": "        Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 238,
+          "text": "        harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 239,
+          "text": "            MelodyInput::Pitches(vec![127]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 240,
+          "text": "            HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 246,
+          "text": "        Err(HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 251,
+          "text": "    assert!(harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 252,
+          "text": "        MelodyInput::Pitches(vec![0]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 253,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 262,
+          "text": "        harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 263,
+          "text": "            MelodyInput::Pitches(vec![0]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 264,
+          "text": "            HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 270,
+          "text": "        Err(HarmonizeError::NoCandidatesForPosition {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 279,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 280,
+          "text": "        MelodyInput::PitchClasses(vec![0, 4, 7]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 281,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 292,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 293,
+          "text": "        MelodyInput::Pitches(vec![5]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 294,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 301,
+          "text": "        Err(HarmonizeError::TargetMidiOutOfRange { .. })",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 307,
+          "text": "    let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 308,
+          "text": "        MelodyInput::Pitches(vec![127]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 309,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 316,
+          "text": "        Err(HarmonizeError::TargetMidiOutOfRange { .. })",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 322,
+          "text": "    let quintal = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 323,
+          "text": "        MelodyInput::Pitches(vec![14]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 324,
+          "text": "        HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 327,
+          "text": "            duality: DualityScope::QuintalOnly,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 333,
+          "text": "        Err(HarmonizeError::NoCandidatesForPosition {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 338,
+          "text": "    for duality in [DualityScope::QuartalOnly, DualityScope::Both] {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 339,
+          "text": "        let values = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 340,
+          "text": "            MelodyInput::Pitches(vec![14]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 341,
+          "text": "            HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 357,
+          "text": "        DualityScope::QuintalOnly,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 358,
+          "text": "        DualityScope::QuartalOnly,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 359,
+          "text": "        DualityScope::Both,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 361,
+          "text": "        let result = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 362,
+          "text": "            MelodyInput::Pitches(vec![14]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 363,
+          "text": "            HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 370,
+          "text": "        if duality == DualityScope::QuintalOnly {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 373,
+          "text": "                Err(HarmonizeError::NoCandidatesForPosition {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 391,
+          "text": "    let result = Harmonization::new(vec![a, b]).unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 396,
+          "text": "    let broad = Harmonization::new(vec![broad_spacing]).unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 401,
+          "text": "        Harmonization::new(vec![]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 402,
+          "text": "        Err(HarmonizationError::EmptyProgression)",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 405,
+          "text": "        Harmonization::new(vec![VoicedChord::new([0, 12, 24, 36]).unwrap()]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 406,
+          "text": "        Err(HarmonizationError::Projection {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 414,
+          "text": "        Harmonization::new(vec![non_oth_chord]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 415,
+          "text": "        Err(HarmonizationError::NotOthChord { position: 0 })",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 419,
+          "text": "        Harmonization::new(vec![valid, duplicate_pc, non_oth_chord]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 420,
+          "text": "        Err(HarmonizationError::Projection {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 426,
+          "text": "        Harmonization::new(vec![valid, non_oth_chord, duplicate_pc]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 427,
+          "text": "        Err(HarmonizationError::NotOthChord { position: 1 })",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 434,
+          "text": "    let error = Harmonization::new(vec![VoicedChord::new([48, 60, 67, 74]).unwrap()]).unwrap_err();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 437,
+          "text": "    let harmonize = HarmonizeError::from(HarmonizationError::EmptyProgression);",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 438,
+          "text": "    assert!(harmonize.source().unwrap().is::<HarmonizationError>());",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 445,
+          "text": "    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 454,
+          "text": "    let value: Harmonization = serde_json::from_str(valid).unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 482,
+          "text": "            serde_json::from_str::<Harmonization>(invalid).is_err(),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 567,
+          "text": "    let q_operation = HarmonizeError::QuintalOperation {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 579,
+          "text": "    let q_decoded = serde_json::from_str::<HarmonizeError>(&q_json).unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 587,
+          "text": "        HarmonizeError::QuintalOperation { position: 0, source } if source == &q_expected",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 592,
+          "text": "    let q4_operation = HarmonizeError::QuartalOperation {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 605,
+          "text": "    let q4_decoded = serde_json::from_str::<HarmonizeError>(&q4_json).unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 614,
+          "text": "        HarmonizeError::QuartalOperation { position: 2, source } if source == &q4_expected",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 628,
+          "text": "    let projection = HarmonizeError::InvalidHarmonization {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 629,
+          "text": "        source: HarmonizationError::Projection {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 635,
+          "text": "    let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 642,
+          "text": "        HarmonizeError::InvalidHarmonization {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 643,
+          "text": "            source: HarmonizationError::Projection {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 651,
+          "text": "        .downcast_ref::<HarmonizationError>()",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 655,
+          "text": "        HarmonizationError::Projection {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 666,
+          "text": "    round_trip!(HarmonizationError, HarmonizationError::EmptyProgression);",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 668,
+          "text": "        HarmonizationError,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 669,
+          "text": "        HarmonizationError::Projection {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 675,
+          "text": "        HarmonizationError,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 676,
+          "text": "        HarmonizationError::NotOthChord { position: 1 }",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 679,
+          "text": "        HarmonizationError,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 680,
+          "text": "        HarmonizationError::MovementOverflow { position: 2 }",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 684,
+          "text": "        HarmonizeError::EmptyMelody,",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 685,
+          "text": "        HarmonizeError::InvalidPitchClass(12),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 686,
+          "text": "        HarmonizeError::InvalidMidiPitch {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 690,
+          "text": "        HarmonizeError::TargetMidiOutOfRange {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 694,
+          "text": "        HarmonizeError::CandidatePitchClassMismatch {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 702,
+          "text": "        HarmonizeError::NoCandidatesForPosition {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 709,
+          "text": "        let decoded = serde_json::from_str::<HarmonizeError>(&json).unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 716,
+          "text": "        let _ = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 717,
+          "text": "            MelodyInput::Pitches(vec![72]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 718,
+          "text": "            HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 726,
+          "text": "        let _ = harmonize_melody(",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 727,
+          "text": "            MelodyInput::Pitches(vec![128]),",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 728,
+          "text": "            HarmonizeOptions {",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 738,
+          "text": "    let harmonize_error = error.downcast_ref::<HarmonizeError>().unwrap();",
+          "classification": "test/public API and wire"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 741,
+          "text": "        HarmonizeError::InvalidMidiPitch {",
+          "classification": "test/public API and wire"
+        }
+      ],
+      "rg_stdout_sha256": "9d7fcf083ab396ea569af0c4ffc535383175ac9be27ed8ba30b3ddf85476e800"
+    },
+    "caches": {
+      "pattern": "per_step_movements|total_movement",
+      "actual_rows": 82,
+      "independent_rows": 82,
+      "unique_rows": 82,
+      "whole_row_equality": true,
+      "missing_rows": 0,
+      "extra_rows": 0,
+      "duplicate_rows": 0,
+      "classified_exactly_once": true,
+      "classification_counts": {
+        "docs": 2,
+        "validated result/cache API": 25,
+        "test": 14,
+        "consumer/example": 9,
+        "ranking/cache helper": 1,
+        "unrelated lexical local total_movement": 2,
+        "test/public result and cache": 29
+      },
+      "path_counts": {
+        "README.md": 2,
+        "crates/mt/src/harmonize/mod.rs": 29,
+        "crates/mt/examples/harmonize_melody.rs": 9,
+        "crates/mt/src/harmonize/viterbi.rs": 11,
+        "crates/mt/examples/geodesic.rs": 2,
+        "crates/mt/tests/harmonize/test_harmonize.rs": 29
+      },
+      "rows": [
+        {
+          "path": "README.md",
+          "line": 641,
+          "text": "Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.",
+          "classification": "docs"
+        },
+        {
+          "path": "README.md",
+          "line": 653,
+          "text": "println!(\"Best progression: {} semitones total movement\", results[0].total_movement());",
+          "classification": "docs"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 55,
+          "text": "//! assert!(results[0].total_movement() <= results.last().unwrap().total_movement());",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 196,
+          "text": "/// in order: `chords`, `per_step_movements`, `total_movement`. Deserialization",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 208,
+          "text": "    per_step_movements: Vec<u32>,",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 210,
+          "text": "    total_movement: u64,",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 242,
+          "text": "        let mut per_step_movements = Vec::with_capacity(chords.len().saturating_sub(1));",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 243,
+          "text": "        let mut total_movement = 0u64;",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 246,
+          "text": "            total_movement = checked_add_movement(total_movement, distance, edge + 1)?;",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 247,
+          "text": "            per_step_movements.push(distance);",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 252,
+          "text": "            per_step_movements,",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 253,
+          "text": "            total_movement,",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 263,
+          "text": "    pub fn per_step_movements(&self) -> &[u32] {",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 264,
+          "text": "        &self.per_step_movements",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 268,
+          "text": "    pub fn total_movement(&self) -> u64 {",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 269,
+          "text": "        self.total_movement",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 278,
+          "text": "    per_step_movements: Vec<u32>,",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 279,
+          "text": "    total_movement: u64,",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 292,
+          "text": "        if result.per_step_movements != wire.per_step_movements {",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 297,
+          "text": "        if result.total_movement != wire.total_movement {",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 422,
+          "text": "/// ascending [`Harmonization::total_movement`].",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 489,
+          "text": "///     assert_eq!(r.per_step_movements().len(), 1);",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 490,
+          "text": "///     assert_eq!(r.total_movement(), u64::from(r.per_step_movements()[0]));",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 493,
+          "text": "/// assert!(results[0].total_movement() <= results[2].total_movement());",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 506,
+          "text": "///     per_step_movements: vec![],",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 507,
+          "text": "///     total_movement: 0,",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 515,
+          "text": "/// result.total_movement = 0;",
+          "classification": "validated result/cache API"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 595,
+          "text": "        assert_eq!(result.per_step_movements(), &[8]);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 596,
+          "text": "        assert_eq!(result.total_movement(), 8);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 601,
+          "text": "        assert!(single.per_step_movements().is_empty());",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 602,
+          "text": "        assert_eq!(single.total_movement(), 0);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 74,
+          "text": "            h.total_movement()",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 87,
+          "text": "        if !h.per_step_movements().is_empty() {",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 88,
+          "text": "            println!(\"  Step costs: {:?}\", h.per_step_movements());",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 150,
+          "text": "            h.total_movement(),",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 169,
+          "text": "        if !h.per_step_movements().is_empty() {",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 170,
+          "text": "            println!(\"  Step costs: {:?}\", h.per_step_movements());",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 376,
+          "text": "                .then(a.total_movement().cmp(&b.total_movement()))",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 396,
+          "text": "                .then(a.total_movement().cmp(&b.total_movement()))",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 416,
+          "text": "                .then(a.total_movement().cmp(&b.total_movement()))",
+          "classification": "consumer/example"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 98,
+          "text": "                debug_assert_eq!(result.total_movement(), total_cost);",
+          "classification": "ranking/cache helper"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 117,
+          "text": "        assert_eq!(results[0].per_step_movements(), &[] as &[u32]);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 118,
+          "text": "        assert_eq!(results[0].total_movement(), 0);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 140,
+          "text": "                .map(|r| r.total_movement())",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 145,
+          "text": "        assert!(results[0].total_movement() <= results[1].total_movement());",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 146,
+          "text": "        assert_eq!(results[0].total_movement(), u64::from(ac.min(bc)));",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 157,
+          "text": "        assert_eq!(results[0].total_movement(), 0);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 185,
+          "text": "                .map(|r| r.total_movement())",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 189,
+          "text": "            assert!(w[0].total_movement() <= w[1].total_movement());",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 225,
+          "text": "            assert_eq!(result.per_step_movements(), edges.as_slice());",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 226,
+          "text": "            assert_eq!(result.total_movement(), total);",
+          "classification": "test"
+        },
+        {
+          "path": "crates/mt/examples/geodesic.rs",
+          "line": 534,
+          "text": "        let (fixed_voicings, total_movement) =",
+          "classification": "unrelated lexical local total_movement"
+        },
+        {
+          "path": "crates/mt/examples/geodesic.rs",
+          "line": 544,
+          "text": "        assert_eq!(total_movement, 2);",
+          "classification": "unrelated lexical local total_movement"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 89,
+          "text": "fn harmonization_contract_test_total_movement_is_monotonic_in_returned_order() {",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 99,
+          "text": "        assert!(window[0].total_movement() <= window[1].total_movement());",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 113,
+          "text": "    assert_eq!(result[0].total_movement(), 0);",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 393,
+          "text": "    assert_eq!(result.per_step_movements(), &[8]);",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 394,
+          "text": "    assert_eq!(result.total_movement(), 8);",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 398,
+          "text": "    assert!(broad.per_step_movements().is_empty());",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 399,
+          "text": "    assert_eq!(broad.total_movement(), 0);",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 444,
+          "text": "    let valid_a_b_a = r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]},{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[8,8],\"total_movement\":16}\"#;",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 449,
+          "text": "    assert_eq!(decoded_a_b_a.per_step_movements(), &[8, 8]);",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 450,
+          "text": "    assert_eq!(decoded_a_b_a.total_movement(), 16);",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 453,
+          "text": "    let valid = r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[60,67,74,81]}],\"per_step_movements\":[48],\"total_movement\":48}\"#;",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 455,
+          "text": "    assert_eq!(value.total_movement(), 48);",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 458,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":0,\"extra\":true}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 459,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[1],\"total_movement\":1}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 460,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":1}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 461,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[]}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 462,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":0,\"total_movement\":0}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 463,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,60,67,74]}],\"per_step_movements\":[],\"total_movement\":0}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 464,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[60,55,62,69]}],\"per_step_movements\":[],\"total_movement\":0}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 465,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,128]}],\"per_step_movements\":[],\"total_movement\":0}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 466,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]},{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[8],\"total_movement\":16}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 467,
+          "text": "        r#\"{\"chords\":[],\"per_step_movements\":[],\"total_movement\":0}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 469,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]},{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[7,9],\"total_movement\":16}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 471,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[60,61,62,63]}],\"per_step_movements\":[],\"total_movement\":0}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 473,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]}],\"per_step_movements\":[4294967296],\"total_movement\":8}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 475,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":18446744073709551616}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 477,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]}],\"per_step_movements\":[\"8\"],\"total_movement\":8}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 478,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]},{\"pitches\":[50,57,64,71]}],\"per_step_movements\":[8.0],\"total_movement\":8}\"#,",
+          "classification": "test/public result and cache"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 479,
+          "text": "        r#\"{\"chords\":[{\"pitches\":[48,55,62,69]}],\"per_step_movements\":[],\"total_movement\":0.0}\"#,",
+          "classification": "test/public result and cache"
+        }
+      ],
+      "rg_stdout_sha256": "0034395eff8d364be34bb20228b080688fd88e7aea708a4cdb393343fd7b2724"
+    }
+  }
+}
