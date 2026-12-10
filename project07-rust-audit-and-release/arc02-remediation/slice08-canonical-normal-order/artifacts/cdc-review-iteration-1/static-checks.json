@@ -1,0 +1,749 @@
+{
+  "utc": "2026-12-10T01:42:10.645886+00:00",
+  "all166_tuples_exact": true,
+  "all162_protected_inputs_equal_HEAD": true,
+  "normal_form_doc_body_only_production_change": true,
+  "public_test_and_README_diffs_purely_additive": true,
+  "all50_Root_frozen_record_hashes_exact": true,
+  "original_CC_close_log_full_prefixes_preserved": true,
+  "all9_original_first5_exact": true,
+  "fixture": {
+    "bytes": 376425,
+    "sha256": "e299d9ee2725337bcc557ebed19c9745a7e2d9109a5608f99186c71df3eac26b",
+    "all4096_independent_normals_primes_vectors_exact": true,
+    "independent_method": "unwrapped contiguous circular rotations; minimum-span offsets in two orientations; unordered pair distances, no production outputs used as expectations",
+    "historical_Root_native_authorship": "all4096 at89 remains Root execution, compared mathematically here, not rerun/relabeled",
+    "normal_changes_vs_historical": 639,
+    "prime_vector_label_mismatches_vs_historical": 0,
+    "prime_cardinality_counts": [
+      1,
+      1,
+      6,
+      12,
+      29,
+      38,
+      50,
+      38,
+      29,
+      12,
+      6,
+      1,
+      1
+    ],
+    "lookup_entries": 41,
+    "optional_labels": {
+      "None": 3381,
+      "Some": 715
+    },
+    "scope": "complete trichord/tetrachord table compatibility, not external catalog certification or a universal normal convention"
+  },
+  "query": {
+    "argv": [
+      "rg",
+      "--no-ignore",
+      "--hidden",
+      "-n",
+      "--with-filename",
+      "--no-heading",
+      "--color",
+      "never",
+      "--",
+      "\\b(?:normal_form|prime_form|interval_vector|forte_number|PitchClassSet)\\b",
+      "CLAUDE.md",
+      "README.md",
+      "assets/ai/CLAUDE-CODE-COVERAGE.md",
+      "crates/mt-cli/src/cli.rs",
+      "crates/mt-cli/src/main.rs",
+      "crates/mt-cli/tests/cli_tests.rs",
+      "crates/mt/examples/distance_matrix.rs",
+      "crates/mt/examples/farthest.rs",
+      "crates/mt/examples/geodesic.rs",
+      "crates/mt/examples/harmonize_melody.rs",
+      "crates/mt/examples/orbit_progression.rs",
+      "crates/mt/examples/oth_ridge_verify.rs",
+      "crates/mt/src/analysis/mod.rs",
+      "crates/mt/src/analysis/roman.rs",
+      "crates/mt/src/analysis/secondary.rs",
+      "crates/mt/src/chord/errors.rs",
+      "crates/mt/src/chord/mod.rs",
+      "crates/mt/src/chord/number.rs",
+      "crates/mt/src/chord/quality.rs",
+      "crates/mt/src/counterpoint/mod.rs",
+      "crates/mt/src/figured_bass/mod.rs",
+      "crates/mt/src/harmonize/candidates.rs",
+      "crates/mt/src/harmonize/canonicalize.rs",
+      "crates/mt/src/harmonize/functional.rs",
+      "crates/mt/src/harmonize/mod.rs",
+      "crates/mt/src/harmonize/viterbi.rs",
+      "crates/mt/src/harmony/common_tones.rs",
+      "crates/mt/src/harmony/compatibility.rs",
+      "crates/mt/src/harmony/diatonic.rs",
+      "crates/mt/src/harmony/mod.rs",
+      "crates/mt/src/harmony/pivot.rs",
+      "crates/mt/src/interval/errors.rs",
+      "crates/mt/src/interval/mod.rs",
+      "crates/mt/src/lib.rs",
+      "crates/mt/src/neo_riemannian/mod.rs",
+      "crates/mt/src/note/errors.rs",
+      "crates/mt/src/note/key_signature.rs",
+      "crates/mt/src/note/mod.rs",
+      "crates/mt/src/note/pitch.rs",
+      "crates/mt/src/note/pitch_symbol.rs",
+      "crates/mt/src/quartal/centrality.rs",
+      "crates/mt/src/quartal/constructors.rs",
+      "crates/mt/src/quartal/conversion.rs",
+      "crates/mt/src/quartal/display.rs",
+      "crates/mt/src/quartal/duality.rs",
+      "crates/mt/src/quartal/error.rs",
+      "crates/mt/src/quartal/functional.rs",
+      "crates/mt/src/quartal/interval.rs",
+      "crates/mt/src/quartal/mod.rs",
+      "crates/mt/src/quartal/modes.rs",
+      "crates/mt/src/quartal/orbit.rs",
+      "crates/mt/src/quartal/types.rs",
+      "crates/mt/src/quartal/verification.rs",
+      "crates/mt/src/quartal/voicing.rs",
+      "crates/mt/src/quintal/base_space.rs",
+      "crates/mt/src/quintal/centrality.rs",
+      "crates/mt/src/quintal/constructors.rs",
+      "crates/mt/src/quintal/display.rs",
+      "crates/mt/src/quintal/distance.rs",
+      "crates/mt/src/quintal/duality.rs",
+      "crates/mt/src/quintal/error.rs",
+      "crates/mt/src/quintal/fiber.rs",
+      "crates/mt/src/quintal/functional.rs",
+      "crates/mt/src/quintal/geodesics.rs",
+      "crates/mt/src/quintal/group.rs",
+      "crates/mt/src/quintal/mod.rs",
+      "crates/mt/src/quintal/modes.rs",
+      "crates/mt/src/quintal/orbit.rs",
+      "crates/mt/src/quintal/stack.rs",
+      "crates/mt/src/quintal/types.rs",
+      "crates/mt/src/quintal/verification.rs",
+      "crates/mt/src/scale/errors.rs",
+      "crates/mt/src/scale/mod.rs",
+      "crates/mt/src/scale/mode.rs",
+      "crates/mt/src/scale/scale_type.rs",
+      "crates/mt/src/set_class/forte.rs",
+      "crates/mt/src/set_class/mod.rs",
+      "crates/mt/src/voice_leading/min_l1.rs",
+      "crates/mt/src/voice_leading/mod.rs",
+      "crates/mt/tests/analysis/mod.rs",
+      "crates/mt/tests/analysis/test_roman.rs",
+      "crates/mt/tests/analysis/test_secondary.rs",
+      "crates/mt/tests/chord/test_chord.rs",
+      "crates/mt/tests/chord/test_enharmonics.rs",
+      "crates/mt/tests/chord/test_identify.rs",
+      "crates/mt/tests/chord/test_number.rs",
+      "crates/mt/tests/chord/test_quality.rs",
+      "crates/mt/tests/chord/test_regex.rs",
+      "crates/mt/tests/counterpoint/mod.rs",
+      "crates/mt/tests/counterpoint/test_counterpoint.rs",
+      "crates/mt/tests/coverage.rs",
+      "crates/mt/tests/figured_bass/mod.rs",
+      "crates/mt/tests/figured_bass/test_figured_bass.rs",
+      "crates/mt/tests/harmonize/mod.rs",
+      "crates/mt/tests/harmonize/test_harmonize.rs",
+      "crates/mt/tests/harmony/mod.rs",
+      "crates/mt/tests/harmony/test_common_tones.rs",
+      "crates/mt/tests/harmony/test_compatibility.rs",
+      "crates/mt/tests/harmony/test_diatonic.rs",
+      "crates/mt/tests/harmony/test_pivot.rs",
+      "crates/mt/tests/interval/test_between.rs",
+      "crates/mt/tests/interval/test_compound.rs",
+      "crates/mt/tests/interval/test_interval.rs",
+      "crates/mt/tests/neo_riemannian/mod.rs",
+      "crates/mt/tests/neo_riemannian/test_nr.rs",
+      "crates/mt/tests/note/test_enharmonic.rs",
+      "crates/mt/tests/note/test_key_signature.rs",
+      "crates/mt/tests/note/test_note.rs",
+      "crates/mt/tests/note/test_notes_trait.rs",
+      "crates/mt/tests/note/test_pitch.rs",
+      "crates/mt/tests/note/test_pitch_symbol.rs",
+      "crates/mt/tests/quartal/mod.rs",
+      "crates/mt/tests/quartal/test_centrality.rs",
+      "crates/mt/tests/quartal/test_constructors.rs",
+      "crates/mt/tests/quartal/test_display.rs",
+      "crates/mt/tests/quartal/test_duality.rs",
+      "crates/mt/tests/quartal/test_functional.rs",
+      "crates/mt/tests/quartal/test_modes.rs",
+      "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+      "crates/mt/tests/quartal/test_root_constructors.rs",
+      "crates/mt/tests/quartal/test_types.rs",
+      "crates/mt/tests/quartal/test_verification.rs",
+      "crates/mt/tests/quartal/test_voicing.rs",
+      "crates/mt/tests/quintal/mod.rs",
+      "crates/mt/tests/quintal/test_base_space.rs",
+      "crates/mt/tests/quintal/test_centrality.rs",
+      "crates/mt/tests/quintal/test_constructors.rs",
+      "crates/mt/tests/quintal/test_display.rs",
+      "crates/mt/tests/quintal/test_distance.rs",
+      "crates/mt/tests/quintal/test_distance_matrix.rs",
+      "crates/mt/tests/quintal/test_duality.rs",
+      "crates/mt/tests/quintal/test_fiber.rs",
+      "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "crates/mt/tests/quintal/test_geodesics.rs",
+      "crates/mt/tests/quintal/test_modes.rs",
+      "crates/mt/tests/quintal/test_orbit.rs",
+      "crates/mt/tests/quintal/test_stack_contract.rs",
+      "crates/mt/tests/quintal/test_types.rs",
+      "crates/mt/tests/quintal/test_verification.rs",
+      "crates/mt/tests/scale/test_additional_scales.rs",
+      "crates/mt/tests/scale/test_exotic_scales.rs",
+      "crates/mt/tests/scale/test_identify.rs",
+      "crates/mt/tests/scale/test_regex.rs",
+      "crates/mt/tests/scale/test_scale.rs",
+      "crates/mt/tests/set_class/mod.rs",
+      "crates/mt/tests/set_class/test_set_class.rs",
+      "crates/mt/tests/tests.rs",
+      "crates/mt/tests/voice_leading/mod.rs",
+      "crates/mt/tests/voice_leading/test_min_l1.rs",
+      "crates/mt/tests/voice_leading/test_voice_leading.rs"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "started_utc": "2026-12-10T01:42:10.610589+00:00",
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "dade0b09200f0f647147defbea3584464bf6d502c0a63d8d891df99bb050fdd8",
+    "rows": 128,
+    "paths": 7,
+    "full_row_equality_to_doer": true,
+    "all_matching_lines_by_path": {
+      "README.md": [
+        {
+          "line": 127,
+          "text": "| `set_class` | `PitchClassSet` with normal/prime form, T_n, I_n, interval vector, Forte numbers |"
+        },
+        {
+          "line": 411,
+          "text": "`PitchClassSet` is unordered set data. Its normal order is a canonical cyclic"
+        },
+        {
+          "line": 424,
+          "text": "use music_comp_mt::set_class::PitchClassSet;"
+        },
+        {
+          "line": 426,
+          "text": "let major_triad = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 427,
+          "text": "assert_eq!(major_triad.normal_form(), vec![0, 4, 7]);"
+        },
+        {
+          "line": 428,
+          "text": "assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);"
+        },
+        {
+          "line": 429,
+          "text": "assert_eq!(major_triad.forte_number(), Some(\"3-11\".to_string()));"
+        },
+        {
+          "line": 430,
+          "text": "assert_eq!(major_triad.interval_vector(), [0, 0, 1, 1, 1, 0]);"
+        },
+        {
+          "line": 432,
+          "text": "let wrapped = PitchClassSet::new(&[1, 4, 8, 9]);"
+        },
+        {
+          "line": 433,
+          "text": "assert_eq!(wrapped.normal_form(), vec![8, 9, 1, 4]);"
+        },
+        {
+          "line": 434,
+          "text": "assert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);"
+        },
+        {
+          "line": 435,
+          "text": "assert_eq!(wrapped.forte_number(), Some(\"4-20\".to_string()));"
+        },
+        {
+          "line": 437,
+          "text": "let deeper_tie = PitchClassSet::new(&[0, 1, 5, 6, 8]);"
+        },
+        {
+          "line": 438,
+          "text": "assert_eq!(deeper_tie.normal_form(), vec![5, 6, 8, 0, 1]);"
+        }
+      ],
+      "crates/mt-cli/src/cli.rs": [
+        {
+          "line": 339,
+          "text": "        if let Some(forte) = om.forte_number() {"
+        },
+        {
+          "line": 388,
+          "text": "            let forte = om.forte_number().unwrap_or_default();"
+        },
+        {
+          "line": 421,
+          "text": "        let forte = om.forte_number().unwrap_or_default();"
+        },
+        {
+          "line": 510,
+          "text": "        prime_form: [u8; 4],"
+        },
+        {
+          "line": 604,
+          "text": "                forte: om.forte_number().unwrap_or_default(),"
+        },
+        {
+          "line": 605,
+          "text": "                prime_form: repr_pcs,"
+        }
+      ],
+      "crates/mt/src/quintal/modes.rs": [
+        {
+          "line": 9,
+          "text": "use crate::set_class::PitchClassSet;"
+        },
+        {
+          "line": 541,
+          "text": "    pub fn forte_number(&self) -> Option<String> {"
+        },
+        {
+          "line": 544,
+          "text": "        let pcs_set = PitchClassSet::new(&pcs);"
+        },
+        {
+          "line": 545,
+          "text": "        pcs_set.forte_number()"
+        },
+        {
+          "line": 1005,
+          "text": "        assert!(om.forte_number().is_some());"
+        }
+      ],
+      "crates/mt/src/set_class/forte.rs": [
+        {
+          "line": 2,
+          "text": "pub fn lookup(prime_form: &[u8]) -> Option<String> {"
+        },
+        {
+          "line": 3,
+          "text": "    let card = prime_form.len();"
+        },
+        {
+          "line": 10,
+          "text": "        if pf == prime_form {"
+        }
+      ],
+      "crates/mt/src/set_class/mod.rs": [
+        {
+          "line": 8,
+          "text": "pub struct PitchClassSet {"
+        },
+        {
+          "line": 12,
+          "text": "impl PitchClassSet {"
+        },
+        {
+          "line": 15,
+          "text": "        PitchClassSet {"
+        },
+        {
+          "line": 35,
+          "text": "        PitchClassSet {"
+        },
+        {
+          "line": 43,
+          "text": "        PitchClassSet {"
+        },
+        {
+          "line": 57,
+          "text": "    pub fn normal_form(&self) -> Vec<u8> {"
+        },
+        {
+          "line": 84,
+          "text": "    pub fn prime_form(&self) -> Vec<u8> {"
+        },
+        {
+          "line": 91,
+          "text": "            let nf = self.transpose(n).normal_form();"
+        },
+        {
+          "line": 98,
+          "text": "            let nf = self.invert(n).normal_form();"
+        },
+        {
+          "line": 109,
+          "text": "    pub fn interval_vector(&self) -> [u8; 6] {"
+        },
+        {
+          "line": 125,
+          "text": "    pub fn forte_number(&self) -> Option<String> {"
+        },
+        {
+          "line": 126,
+          "text": "        let pf = self.prime_form();"
+        },
+        {
+          "line": 132,
+          "text": "impl<'de> serde::Deserialize<'de> for PitchClassSet {"
+        },
+        {
+          "line": 166,
+          "text": "        assert_eq!(PitchClassSet::new(&[255]).pcs, [3].into_iter().collect());"
+        },
+        {
+          "line": 167,
+          "text": "        let set = PitchClassSet::new(&[0, 11]);"
+        },
+        {
+          "line": 175,
+          "text": "        let set = PitchClassSet::new(&[0, 2, 7]);"
+        },
+        {
+          "line": 179,
+          "text": "        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();"
+        },
+        {
+          "line": 180,
+          "text": "        assert_eq!(decoded, PitchClassSet::new(&[0, 2, 7]));"
+        },
+        {
+          "line": 183,
+          "text": "        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());"
+        },
+        {
+          "line": 186,
+          "text": "        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());"
+        },
+        {
+          "line": 189,
+          "text": "        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());"
+        }
+      ],
+      "crates/mt/tests/quintal/test_modes.rs": [
+        {
+          "line": 202,
+          "text": "    assert_eq!(om.forte_number(), Some(\"4-23\".to_string()));"
+        }
+      ],
+      "crates/mt/tests/set_class/test_set_class.rs": [
+        {
+          "line": 3,
+          "text": "use theory::set_class::PitchClassSet;"
+        },
+        {
+          "line": 21,
+          "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 30,
+          "text": "        let pcs = PitchClassSet::new(&[13, 16, 19]);"
+        },
+        {
+          "line": 39,
+          "text": "        let pcs = PitchClassSet::new(&[0, 0, 4, 7, 7]);"
+        },
+        {
+          "line": 45,
+          "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 54,
+          "text": "        let pcs = PitchClassSet::new(&[10, 11]);"
+        },
+        {
+          "line": 63,
+          "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 72,
+          "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 73,
+          "text": "        assert_eq!(pcs.normal_form(), vec![0, 4, 7]);"
+        },
+        {
+          "line": 78,
+          "text": "        let pcs = PitchClassSet::new(&[7, 0, 4]);"
+        },
+        {
+          "line": 79,
+          "text": "        assert_eq!(pcs.normal_form(), vec![0, 4, 7]);"
+        },
+        {
+          "line": 84,
+          "text": "        let pcs = PitchClassSet::new(&[11, 0, 1]);"
+        },
+        {
+          "line": 85,
+          "text": "        assert_eq!(pcs.normal_form(), vec![11, 0, 1]);"
+        },
+        {
+          "line": 90,
+          "text": "        let pcs = PitchClassSet::new(&[0, 5, 7]);"
+        },
+        {
+          "line": 91,
+          "text": "        assert_eq!(pcs.normal_form(), vec![5, 7, 0]);"
+        },
+        {
+          "line": 96,
+          "text": "        let pcs = PitchClassSet::new(&[1, 4, 8, 9]);"
+        },
+        {
+          "line": 97,
+          "text": "        assert_eq!(pcs.normal_form(), vec![8, 9, 1, 4]);"
+        },
+        {
+          "line": 102,
+          "text": "        let pcs = PitchClassSet::new(&[0, 1, 5, 6, 8]);"
+        },
+        {
+          "line": 103,
+          "text": "        assert_eq!(pcs.normal_form(), vec![5, 6, 8, 0, 1]);"
+        },
+        {
+          "line": 108,
+          "text": "        assert_eq!(PitchClassSet::new(&[]).normal_form(), Vec::<u8>::new());"
+        },
+        {
+          "line": 109,
+          "text": "        assert_eq!(PitchClassSet::new(&[7]).normal_form(), vec![7]);"
+        },
+        {
+          "line": 111,
+          "text": "            PitchClassSet::new(&(0..12).collect::<Vec<_>>()).normal_form(),"
+        },
+        {
+          "line": 115,
+          "text": "        let diminished_seventh = PitchClassSet::new(&[0, 3, 6, 9]);"
+        },
+        {
+          "line": 116,
+          "text": "        assert_eq!(diminished_seventh.normal_form(), vec![0, 3, 6, 9]);"
+        },
+        {
+          "line": 118,
+          "text": "            diminished_seventh.transpose(3).normal_form(),"
+        },
+        {
+          "line": 149,
+          "text": "            assert!(case_object.contains_key(\"interval_vector\"));"
+        },
+        {
+          "line": 154,
+          "text": "            let set = PitchClassSet::new(&pcs);"
+        },
+        {
+          "line": 158,
+          "text": "                json_u8_array(&case[\"interval_vector\"]).try_into().unwrap();"
+        },
+        {
+          "line": 182,
+          "text": "            let actual_normal = set.normal_form();"
+        },
+        {
+          "line": 202,
+          "text": "            let actual_prime = set.prime_form();"
+        },
+        {
+          "line": 208,
+          "text": "            let actual_vector = set.interval_vector();"
+        },
+        {
+          "line": 222,
+          "text": "            if set.forte_number().is_some() {"
+        },
+        {
+          "line": 286,
+          "text": "            let set = PitchClassSet::new(prime);"
+        },
+        {
+          "line": 287,
+          "text": "            assert_eq!(set.prime_form(), prime, \"prime form for {prime:?}\");"
+        },
+        {
+          "line": 289,
+          "text": "                set.forte_number().as_deref(),"
+        },
+        {
+          "line": 324,
+          "text": "            let set = PitchClassSet::new(&representative_pcs);"
+        },
+        {
+          "line": 325,
+          "text": "            assert_eq!(set.prime_form(), expected_prime, \"prime for {orbit:?}\");"
+        },
+        {
+          "line": 327,
+          "text": "                orbit_modes.forte_number().as_deref(),"
+        },
+        {
+          "line": 337,
+          "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 338,
+          "text": "        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);"
+        },
+        {
+          "line": 343,
+          "text": "        let pcs = PitchClassSet::new(&[0, 3, 7]);"
+        },
+        {
+          "line": 344,
+          "text": "        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);"
+        },
+        {
+          "line": 350,
+          "text": "        let c = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 351,
+          "text": "        let d = PitchClassSet::new(&[2, 6, 9]);"
+        },
+        {
+          "line": 352,
+          "text": "        assert_eq!(c.prime_form(), d.prime_form());"
+        },
+        {
+          "line": 360,
+          "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 361,
+          "text": "        assert_eq!(pcs.interval_vector(), [0, 0, 1, 1, 1, 0]);"
+        },
+        {
+          "line": 368,
+          "text": "        let pcs = PitchClassSet::new(&[0, 1, 2]);"
+        },
+        {
+          "line": 369,
+          "text": "        assert_eq!(pcs.interval_vector(), [2, 1, 0, 0, 0, 0]);"
+        },
+        {
+          "line": 375,
+          "text": "        let pcs = PitchClassSet::new(&[0, 6]);"
+        },
+        {
+          "line": 376,
+          "text": "        assert_eq!(pcs.interval_vector(), [0, 0, 0, 0, 0, 1]);"
+        },
+        {
+          "line": 381,
+          "text": "        let pcs = PitchClassSet::new(&[0, 4, 7]);"
+        },
+        {
+          "line": 382,
+          "text": "        assert_eq!(pcs.forte_number(), Some(\"3-11\".to_string()));"
+        },
+        {
+          "line": 387,
+          "text": "        let pcs = PitchClassSet::new(&[0, 3, 6]);"
+        },
+        {
+          "line": 388,
+          "text": "        assert_eq!(pcs.forte_number(), Some(\"3-10\".to_string()));"
+        },
+        {
+          "line": 393,
+          "text": "        let pcs = PitchClassSet::new(&[0, 4, 8]);"
+        },
+        {
+          "line": 394,
+          "text": "        assert_eq!(pcs.forte_number(), Some(\"3-12\".to_string()));"
+        },
+        {
+          "line": 399,
+          "text": "        let pcs = PitchClassSet::new(&[0, 1, 2]);"
+        },
+        {
+          "line": 400,
+          "text": "        assert_eq!(pcs.forte_number(), Some(\"3-1\".to_string()));"
+        },
+        {
+          "line": 406,
+          "text": "        let pcs = PitchClassSet::new(&[0, 3, 6, 9]);"
+        },
+        {
+          "line": 407,
+          "text": "        assert_eq!(pcs.forte_number(), Some(\"4-28\".to_string()));"
+        },
+        {
+          "line": 413,
+          "text": "        let pcs = PitchClassSet::new(&[2, 6, 9]);"
+        },
+        {
+          "line": 414,
+          "text": "        assert_eq!(pcs.forte_number(), Some(\"3-11\".to_string()));"
+        },
+        {
+          "line": 419,
+          "text": "        let pcs = PitchClassSet::new(&[]);"
+        },
+        {
+          "line": 421,
+          "text": "        assert_eq!(pcs.normal_form(), Vec::<u8>::new());"
+        },
+        {
+          "line": 422,
+          "text": "        assert_eq!(pcs.prime_form(), Vec::<u8>::new());"
+        },
+        {
+          "line": 423,
+          "text": "        assert_eq!(pcs.forte_number(), None);"
+        },
+        {
+          "line": 428,
+          "text": "        assert_eq!(PitchClassSet::new(&[255]), PitchClassSet::new(&[3]));"
+        },
+        {
+          "line": 429,
+          "text": "        let set = PitchClassSet::new(&[0, 11]);"
+        },
+        {
+          "line": 430,
+          "text": "        assert_eq!(set.transpose(u8::MAX), PitchClassSet::new(&[2, 3]));"
+        },
+        {
+          "line": 431,
+          "text": "        assert_eq!(set.invert(u8::MAX), PitchClassSet::new(&[3, 4]));"
+        },
+        {
+          "line": 437,
+          "text": "        let set = PitchClassSet::new(&[0, 2, 7]);"
+        },
+        {
+          "line": 441,
+          "text": "            serde_json::from_value::<PitchClassSet>(value.clone()).unwrap(),"
+        },
+        {
+          "line": 447,
+          "text": "            serde_json::from_value::<PitchClassSet>(unsorted_repeated).unwrap(),"
+        },
+        {
+          "line": 453,
+          "text": "            serde_json::from_value::<PitchClassSet>(with_unknown).unwrap(),"
+        },
+        {
+          "line": 458,
+          "text": "        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());"
+        },
+        {
+          "line": 460,
+          "text": "        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());"
+        },
+        {
+          "line": 464,
+          "text": "        assert!(serde_json::from_str::<PitchClassSet>(&duplicate).is_err());"
+        }
+      ]
+    },
+    "classification": {
+      "README.md": "set teaching/current public example only",
+      "crates/mt-cli/src/cli.rs": "modes/orbits/export Forte consumers; prime_form DTO is unchanged representative-valued RUST011",
+      "crates/mt/src/quintal/modes.rs": "protected Forte helper and existing positive test",
+      "crates/mt/src/set_class/forte.rs": "protected lookup input/entry loop",
+      "crates/mt/src/set_class/mod.rs": "set/normal/prime/vector/serde/private controls",
+      "crates/mt/tests/quintal/test_modes.rs": "protected Q777 Forte assertion",
+      "crates/mt/tests/set_class/test_set_class.rs": "preserved raw/serde/musical and added literals/finite/41/14 typed controls"
+    }
+  }
+}

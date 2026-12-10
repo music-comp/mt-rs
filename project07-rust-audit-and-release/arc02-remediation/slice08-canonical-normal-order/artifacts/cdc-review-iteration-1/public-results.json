@@ -1,0 +1,261 @@
+[
+  {
+    "label": "consumer-lock",
+    "argv": [
+      "cargo",
+      "generate-lockfile",
+      "--offline"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc08-public-2ughmpzc",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:17.261561+00:00",
+    "ended_utc": "2026-12-10T01:48:17.303238+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "1928b9c34cdd1e7ed9944dc21c7d4b4e1a5d44c505cbab1ff3c39a1782607d6f"
+  },
+  {
+    "label": "readme-whole",
+    "argv": [
+      "cargo",
+      "test",
+      "--doc",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cdc08-public-2ughmpzc/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--",
+      "--test-threads=1"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc08-public-2ughmpzc",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:17.303443+00:00",
+    "ended_utc": "2026-12-10T01:48:22.562583+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "98d8c505f62a76b0224712fff180b552918a33103536272ee94f03cff3d3dcf8",
+    "stderr_sha256": "d59e1940f252a7ce0ebfea6c04ae937af5d54c94b9b56994b94b2d9b86cf4216"
+  },
+  {
+    "label": "privacy-1",
+    "argv": [
+      "cargo",
+      "check",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cdc08-public-2ughmpzc/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--bin",
+      "privacy_1"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc08-public-2ughmpzc",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:22.562818+00:00",
+    "ended_utc": "2026-12-10T01:48:23.637763+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "97867d2d1db314e52a72a57cc02d27d3ea252d2221e8a797743b422b5ce90a1f",
+    "actual_fixture_sha256_before_invocation": "8dbd114c3f1be6db2d5d89026ef6cf9f97be06b7ee5367a42bb29c90904e1edc"
+  },
+  {
+    "label": "getter-1",
+    "argv": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cdc08-public-2ughmpzc/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--bin",
+      "getter_1"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc08-public-2ughmpzc",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:23.638130+00:00",
+    "ended_utc": "2026-12-10T01:48:23.893205+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "e40a86f40cb00f71b181c638958b28162701807a79db4af74487a12d43786be1",
+    "actual_fixture_sha256_before_invocation": "2f6f42a23643b2147fc6bd026a24aafbb759a197afa9c9a05e59d0404321e850"
+  },
+  {
+    "label": "privacy-2",
+    "argv": [
+      "cargo",
+      "check",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cdc08-public-2ughmpzc/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--bin",
+      "privacy_2"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc08-public-2ughmpzc",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:23.893505+00:00",
+    "ended_utc": "2026-12-10T01:48:23.958448+00:00",
+    "exit": 101,
+    "expected_exit": 101,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "b3aaca08429ef80c5f10d9ceb83782d78f285e6acb7674910ac03a7ec98f6537",
+    "actual_fixture_sha256_before_invocation": "45503210e2aae0cebb1d013966cb900203ea0eb483037795ba28176b505308e5"
+  },
+  {
+    "label": "getter-2",
+    "argv": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/private/tmp/mt-rs-cdc08-public-2ughmpzc/Cargo.toml",
+      "--locked",
+      "--offline",
+      "--bin",
+      "getter_2"
+    ],
+    "cwd": "/private/tmp/mt-rs-cdc08-public-2ughmpzc",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:23.958683+00:00",
+    "ended_utc": "2026-12-10T01:48:24.240850+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stderr_sha256": "6b68f85925c52d8706e02ed95bb8f1979f8167e15d927ec466f01bf4f27824d2",
+    "actual_fixture_sha256_before_invocation": "315479bc555bf118674852d89467ed1ce23727005fba5015d07e008fd065bc76"
+  },
+  {
+    "label": "cli-debug-orbits",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "-p",
+      "music-comp-mt-cli",
+      "--",
+      "oth",
+      "orbits"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:24.241117+00:00",
+    "ended_utc": "2026-12-10T01:48:26.370270+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "3eb22213fab2f2dc1b54c359cda89322ecd6ccbbac0699c376d4c3771ba0e396",
+    "stderr_sha256": "92e1f03087333ebf96d70a7c15cd1ce0f887906f30a2ac4ede8e503fb7c6e732"
+  },
+  {
+    "label": "cli-debug-modes",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "-p",
+      "music-comp-mt-cli",
+      "--",
+      "oth",
+      "modes",
+      "--orbit",
+      "Q777"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:26.370663+00:00",
+    "ended_utc": "2026-12-10T01:48:26.599488+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "069465eb3e87b2e19bda9df84f643319e449508af72a3bbdcb3a3cb535502bda",
+    "stderr_sha256": "8d1bc5515a49ef3d3e45314b51e361fc82a36f39573644df97550972f8f81cb7"
+  },
+  {
+    "label": "cli-debug-export",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "-p",
+      "music-comp-mt-cli",
+      "--",
+      "oth",
+      "export"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:26.599797+00:00",
+    "ended_utc": "2026-12-10T01:48:26.829335+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "101f263a33c5b315b6e6758b26a88b3edbace42ee8e4dbe9132a9b5aa4e07647",
+    "stderr_sha256": "f783e2d12835794c3277f3f5425b5a7d380f0d4bc8397da7f394593627705a86"
+  },
+  {
+    "label": "cli-release-orbits",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "-p",
+      "music-comp-mt-cli",
+      "--release",
+      "--",
+      "oth",
+      "orbits"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:26.830030+00:00",
+    "ended_utc": "2026-12-10T01:48:31.888375+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "3eb22213fab2f2dc1b54c359cda89322ecd6ccbbac0699c376d4c3771ba0e396",
+    "stderr_sha256": "be66ecc2d8a31a4b4a2ace1a93314a77160597949a782e807b0e047e843395e0"
+  },
+  {
+    "label": "cli-release-modes",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "-p",
+      "music-comp-mt-cli",
+      "--release",
+      "--",
+      "oth",
+      "modes",
+      "--orbit",
+      "Q777"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:31.888618+00:00",
+    "ended_utc": "2026-12-10T01:48:32.093097+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "069465eb3e87b2e19bda9df84f643319e449508af72a3bbdcb3a3cb535502bda",
+    "stderr_sha256": "b1f24667fbab96b3ab989a3e57ecb5913fd71ef073def59d0c44954081ec7943"
+  },
+  {
+    "label": "cli-release-export",
+    "argv": [
+      "cargo",
+      "run",
+      "--locked",
+      "-p",
+      "music-comp-mt-cli",
+      "--release",
+      "--",
+      "oth",
+      "export"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc08-target",
+    "started_utc": "2026-12-10T01:48:32.093348+00:00",
+    "ended_utc": "2026-12-10T01:48:32.268395+00:00",
+    "exit": 0,
+    "expected_exit": 0,
+    "stdout_sha256": "101f263a33c5b315b6e6758b26a88b3edbace42ee8e4dbe9132a9b5aa4e07647",
+    "stderr_sha256": "7790550bcf2aba20193542f9c545000c7a81a7b883dd907b13ba196267e7389d"
+  }
+]
