@@ -125,8 +125,46 @@ $ ./bin/mt chord list
 |--------|-------------|
 | `neo_riemannian` | P, R, L operations on triads with chaining |
 | `set_class` | `PitchClassSet` with normal/prime form, T_n, I_n, interval vector, Forte numbers |
-| `counterpoint` | First-species rule checking (parallel 5ths/8ves, consonance, voice crossing) |
+| `counterpoint` | Five first-species predicates: vertical consonance, opening, closing, same-direction same-perfect-family motion (including octave displacement), and voice crossing |
 | `figured_bass` | Realize figured bass symbols into chord voicings |
+
+First-species checking borrows two equally sized note lines and returns a
+`Result<CounterpointResult, CounterpointError>`. Unequal lengths are the only
+input-shape error; equal empty lines produce an empty valid report. Musical
+rule violations are reported in `Ok` with `valid == false`. The report checks
+vertical consonance, role-aware opening and closing, parallel perfect-family
+motion, and fixed-side voice crossing. Its motion rule includes octave
+displacement and is not a complete style certification. Sound is taken from
+the written notes, so symbolic notes outside MIDI's 0–127 range remain
+checkable. A closing must be a unison or single octave; an opening may also be
+a fifth only when the counterpoint sounds above the cantus firmus.
+
+```rust
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    use music_comp_mt::counterpoint::check_first_species;
+    use music_comp_mt::note::{Note, NoteLetter, Pitch};
+
+    let note = |letter, octave| Note::new(Pitch::new(letter, 0), octave);
+    let cantus = [
+        note(NoteLetter::C, 4),
+        note(NoteLetter::D, 4),
+        note(NoteLetter::E, 4),
+        note(NoteLetter::D, 4),
+        note(NoteLetter::C, 4),
+    ];
+    let counterpoint = [
+        note(NoteLetter::C, 5),
+        note(NoteLetter::B, 4),
+        note(NoteLetter::C, 5),
+        note(NoteLetter::B, 4),
+        note(NoteLetter::C, 5),
+    ];
+    let result = check_first_species(&cantus, &counterpoint)?;
+    assert!(result.valid);
+    assert!(result.violations.is_empty());
+    Ok(())
+}
+```
 
 ### Quintal/Quartal Voice-Leading Geometry
 
