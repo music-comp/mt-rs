@@ -1,0 +1,304 @@
+{
+  "utc": "2026-12-10T14:52:08.533175+00:00",
+  "inventory_files_checked": 392,
+  "inventory_mismatches": [],
+  "native_gate_metadata": [
+    {
+      "name": "frozen-debug-cli-build",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:27:49.887220+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"build\", \"-p\", \"music-comp-mt-cli\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "frozen-debug-examples-build",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:27:49.935338+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"build\", \"-p\", \"music-comp-mt\", \"--examples\", \"--all-features\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "frozen-release-cli-build",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:27:50.586571+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"build\", \"-p\", \"music-comp-mt-cli\", \"--release\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "frozen-release-examples-build",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:27:50.634391+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"build\", \"-p\", \"music-comp-mt\", \"--examples\", \"--all-features\", \"--release\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "frozen-process-proof-debug",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:28:01.467866+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/consumer-proof/iteration01",
+        "argv: [\"python3\", \"process_proof.py\", \"debug\"]",
+        "exit: 1",
+        "--- stdout ---",
+        ""
+      ]
+    },
+    {
+      "name": "frozen-process-proof-debug-retry",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:28:51.481003+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/consumer-proof/iteration01",
+        "argv: [\"python3\", \"process_proof.py\", \"debug\"]",
+        "exit: 0",
+        "--- stdout ---",
+        "PASS (debug): actual CLI + all six example binaries tolerate closed stdout; matrix/farthest/ridge reports and geodesic zero-edge behavior are checked; invalid application/file cases fail before stdout and preserve sentinels; whole/half/quarter exports and all three valid exports precede quiet stdout cancellation and decode with expected SMF headers/tracks/tempo/ticks/notes; functional ranking is ordered by path count then movement."
+      ]
+    },
+    {
+      "name": "frozen-process-proof-release-retry",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:29:08.370754+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/consumer-proof/iteration01",
+        "argv: [\"python3\", \"process_proof.py\", \"release\"]",
+        "exit: 0",
+        "--- stdout ---",
+        "PASS (release): actual CLI + all six example binaries tolerate closed stdout; matrix/farthest/ridge reports and geodesic zero-edge behavior are checked; invalid application/file cases fail before stdout and preserve sentinels; whole/half/quarter exports and all three valid exports precede quiet stdout cancellation and decode with expected SMF headers/tracks/tempo/ticks/notes; functional ranking is ordered by path count then movement."
+      ]
+    },
+    {
+      "name": "01-workspace-all-features",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:29:43.012947+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"--workspace\", \"--all-features\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "02-library-no-default",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:29:54.099449+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"-p\", \"music-comp-mt\", \"--no-default-features\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "03-library-midi",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:04.006163+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"-p\", \"music-comp-mt\", \"--no-default-features\", \"--features\", \"midi\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "04-library-serde",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:13.676331+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"-p\", \"music-comp-mt\", \"--no-default-features\", \"--features\", \"serde\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "05-library-midi-serde",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:23.589947+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"-p\", \"music-comp-mt\", \"--no-default-features\", \"--features\", \"\\\"midi\", \"serde\\\"\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 101",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "06-cli-debug",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:23.618743+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"-p\", \"music-comp-mt-cli\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "07-cli-release",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:25.094576+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"-p\", \"music-comp-mt-cli\", \"--release\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "08-examples-debug-tests",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:26.684458+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"-p\", \"music-comp-mt\", \"--examples\", \"--all-features\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "09-examples-release-tests",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:29.275983+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"test\", \"-p\", \"music-comp-mt\", \"--examples\", \"--all-features\", \"--release\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "10-examples-debug-build",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:30.536638+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"build\", \"-p\", \"music-comp-mt\", \"--examples\", \"--all-features\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "11-examples-release-build",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:30.585087+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"build\", \"-p\", \"music-comp-mt\", \"--examples\", \"--all-features\", \"--release\", \"--locked\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "12-format-check",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:30.632554+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"fmt\", \"--all\", \"--\", \"--check\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "13-lint",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:30.895820+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"bash\", \"-lc\", \"make lint\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "14-docs",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:32.110398+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"bash\", \"-lc\", \"make docs\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    },
+    {
+      "name": "15-line-coverage-90",
+      "metadata_prefix": [
+        "UTC start: 2026-12-10T14:30:32.968491+00:00",
+        "cwd: /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "argv: [\"cargo\", \"llvm-cov\", \"--workspace\", \"--all-features\", \"--locked\", \"--summary-only\", \"--fail-under-lines\", \"90\"]",
+        "CARGO_TARGET_DIR: /private/tmp/mt-rs-cc12-target",
+        "exit: 0",
+        "--- stdout ---"
+      ]
+    }
+  ],
+  "corrected05": {
+    "utc_start": "2026-12-10T14:38:20.067818+00:00",
+    "utc_finish": "2026-12-10T14:38:30.038031+00:00",
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "midi serde",
+      "--locked"
+    ],
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cc12-target",
+    "exit_code": 0,
+    "stdout": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/iteration01/gate05-corrected.stdout",
+    "stderr": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/iteration01/gate05-corrected.stderr"
+  },
+  "corrected05_summaries": [
+    "test result: ok. 106 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+    "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+    "test result: ok. 752 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.33s",
+    "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.46s"
+  ],
+  "coverage": {
+    "lines_total": 7186,
+    "lines_missed": 244,
+    "lines_covered": 6942,
+    "percentage_exact": 96.60450876704704,
+    "printed": 96.6
+  },
+  "cache_observations": [
+    {
+      "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target",
+      "mtime_ns": 1796773680055316040,
+      "immediate_entries": 9
+    },
+    {
+      "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug",
+      "mtime_ns": 1796906574800583112,
+      "immediate_entries": 78
+    },
+    {
+      "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/deps",
+      "mtime_ns": 1796913387203166945,
+      "immediate_entries": 109313
+    },
+    {
+      "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/target/debug/incremental",
+      "mtime_ns": 1796913384418677484,
+      "immediate_entries": 198
+    }
+  ],
+  "cache_limitation": "No historical descendant baseline exists for attribution; these current directory observations do NOT establish untouched descendants or precise write time. Source/lock/root pin exact; all generated descendants retained; no cleanup/rollback/native execution by Root."
+}

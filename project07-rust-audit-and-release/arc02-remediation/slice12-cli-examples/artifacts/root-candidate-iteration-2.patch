@@ -1,0 +1,5149 @@
+diff --git a/README.md b/README.md
+index 5b1112b..0e5ef8d 100644
+--- a/README.md
++++ b/README.md
+@@ -743,7 +743,26 @@ for chord in results[0].chords() {
+ 
+ Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`
+ 
+-The `mt harmonize` CLI subcommand arrives in v0.6.x with the CLI integration bundle.
++The melody example accepts `--sort=functional` or `--sort=movement` and an
++optional `--export-midi PATH`; an empty `--sort=` is a missing value, while an
++unsupported nonempty value is invalid. The geodesic and orbit examples accept
++only their documented finite duration, MIDI, tempo and inversion ranges. A
++geodesic path with no edges is a zero-cost one-chord path only when its start
++and end are the same physical four-pitch MIDI tuple; the same pitch-class set
++in another register is a distinct endpoint. All request validation and full
++SMF encoding complete before an export path is opened. A later filesystem
++write failure is reported with its original I/O source; no rollback is
++promised after a partial write.
++
++Geodesic voicing choices keep the established voice-leading cost, bottom-pitch,
++then first-encountered order. Orbit progression choices keep cost, bottom
++pitch, then lexical sorted pitch-class-set order. These tie rules are part of
++the examples' reproducible output.
++
++For melody harmonization, run the existing `harmonize_melody` example with
++`cargo run -p music-comp-mt --example harmonize_melody`. It uses the fixed
++seven-note melody and prints the three supported scope analyses; there is no
++`mt harmonize` CLI subcommand.
+ 
+ ### Open Tone Harmony CLI Commands
+ 
+@@ -764,6 +783,22 @@ mt oth geodesic-distribution --from-pcs "0,2,6,8"           # by pitch classes
+ mt oth geodesic-distribution --from "C,G,D,A" --format json # machine-readable JSON
+ ```
+ 
++When `oth modes` receives both `--orbit` and `--opening`, it validates the
++Orbit name and then shows the opening-filter result. Orbit names must be one of
++the fourteen exact names such as `Q777`; prefixes, suffixes, and display forms
++such as `Q(7,7,7)` are rejected. The JSON export's `representative_pcs` records
++the selected orbit recipe as a sorted pitch-class set; it is separate from
++the ordered stack traversal and from physical MIDI voice order. `prime_form`
++is the canonical transposition/inversion set-class representative under the
++accepted T/I policy. A zero-based normal form does not perform inversion
++equivalence: for example, the major-triad normal order is `[0, 4, 7]`, while
++its prime form is `[0, 3, 7]`. `oth verify` reports the known multiset collisions as
++informational and says explicitly that uniqueness did not pass. A broken pipe
++from direct stdout is a quiet successful exit; other stdout write or flush
++failures, application/file/encoding failures, and invalid supplied Orbits exit
++1. Structural Clap usage errors exit 2. Help/version output uses Clap's own
++renderer and reports a failed stdout write or flush as status 1.
++
+ ### Runnable Examples
+ 
+ The `crates/mt/examples/` directory ships exploratory programs that exercise
+diff --git a/crates/mt-cli/src/cli.rs b/crates/mt-cli/src/cli.rs
+index b7f3837..4f027fc 100644
+--- a/crates/mt-cli/src/cli.rs
++++ b/crates/mt-cli/src/cli.rs
+@@ -4,11 +4,12 @@ use music_comp_mt::note::Notes;
+ use music_comp_mt::quintal::{
+     all_modes, geodesic_distribution, modes_by_opening_interval, modes_in_cluster, orbit_modes,
+     pc_to_note_name, render_chord_dashed, step_vocabulary_cluster, verify_fiber_mode_connection,
+-    verify_multiset_uniqueness, BaseSpace, GeodesicDistribution, Orbit, PcChord,
++    verify_multiset_uniqueness, BaseSpace, GeodesicDistribution, ModeError, Orbit, PcChord,
+     StepVocabularyCluster,
+ };
+ use music_comp_mt::scale::{Direction, Scale};
+-use std::fmt;
++use music_comp_mt::set_class::PitchClassSet;
++use std::{error::Error, fmt, io};
+ 
+ const AVAILABLE_SCALES: [&str; 14] = [
+     "Major|Ionian",
+@@ -159,6 +160,9 @@ pub enum CliError {
+     Chord(String),
+     MissingArgs(String),
+     Oth(String),
++    InvalidOrbit { input: String, reason: String },
++    Verification(ModeError),
++    Output(io::Error),
+ }
+ 
+ impl fmt::Display for CliError {
+@@ -168,11 +172,36 @@ impl fmt::Display for CliError {
+             CliError::Chord(msg) => write!(f, "{}", msg),
+             CliError::MissingArgs(msg) => write!(f, "{}", msg),
+             CliError::Oth(msg) => write!(f, "{}", msg),
++            CliError::InvalidOrbit { input, reason } => {
++                write!(f, "invalid orbit {:?}: {}", input, reason)
++            }
++            CliError::Verification(error) => write!(f, "verification failed: {error}"),
++            CliError::Output(error) => write!(f, "output failed: {error}"),
++        }
++    }
++}
++
++impl Error for CliError {
++    fn source(&self) -> Option<&(dyn Error + 'static)> {
++        match self {
++            CliError::Verification(error) => Some(error),
++            CliError::Output(error) => Some(error),
++            CliError::Scale(_)
++            | CliError::Chord(_)
++            | CliError::MissingArgs(_)
++            | CliError::Oth(_)
++            | CliError::InvalidOrbit { .. } => None,
+         }
+     }
+ }
+ 
+-/// Run the CLI with the parsed arguments. Returns Ok(output) or Err(error).
++/// Run the CLI with parsed arguments and return the rendered output text.
++///
++/// # Errors
++///
++/// Returns the typed application failure for invalid arguments, parsing,
++/// verification, or OTH analysis. This function does not write stdout, so
++/// output-stream failures are reported by the process boundary instead.
+ pub fn run(cli: Cli) -> Result<String, CliError> {
+     match cli.command {
+         Commands::Scale {
+@@ -245,14 +274,17 @@ fn run_chord(action: Option<ChordAction>, args: Vec<String>) -> Result<String, C
+ 
+ // ─── OTH subcommands ────────────────────────────────────────────────────
+ 
+-/// Parse an orbit string like "Q777" into an Orbit.
++/// Parse an Orbit using the library's exact, trimmed, case-insensitive grammar.
++///
++/// # Errors
++///
++/// Returns [`CliError::InvalidOrbit`] with the original input and parser reason
++/// when the value is not one of the fourteen named OTH orbits.
+ fn parse_orbit(s: &str) -> Result<Orbit, CliError> {
+-    for orbit in Orbit::all() {
+-        if format!("{}", orbit).contains(s) || format!("{:?}", orbit).contains(s) {
+-            return Ok(*orbit);
+-        }
+-    }
+-    Err(CliError::Oth(format!("unknown orbit: {}", s)))
++    s.parse::<Orbit>().map_err(|reason| CliError::InvalidOrbit {
++        input: s.to_owned(),
++        reason,
++    })
+ }
+ 
+ /// Parse a single note name into its pitch class. Accepts ASCII (`b`, `#`)
+@@ -301,11 +333,19 @@ fn run_oth(action: OthAction) -> Result<String, CliError> {
+     }
+ }
+ 
++/// Render OTH modes using the optional exact orbit and opening filters.
++///
++/// # Errors
++///
++/// Returns `CliError::InvalidOrbit` with the original input and parser reason
++/// if a supplied orbit is not one of the fourteen exact names. The orbit is
++/// validated before the opening-filter result is selected.
+ fn run_oth_modes(
+     orbit_filter: Option<String>,
+     opening_filter: Option<u8>,
+ ) -> Result<String, CliError> {
+     let mut output = String::new();
++    let parsed_orbit = orbit_filter.as_deref().map(parse_orbit).transpose()?;
+ 
+     if let Some(opening) = opening_filter {
+         let modes = modes_by_opening_interval(opening);
+@@ -327,8 +367,7 @@ fn run_oth_modes(
+         return Ok(output);
+     }
+ 
+-    if let Some(orbit_str) = orbit_filter {
+-        let orbit = parse_orbit(&orbit_str)?;
++    if let Some(orbit) = parsed_orbit {
+         let om = orbit_modes(&orbit);
+         output.push_str(&format!(
+             "{} — {} distinct modes, cluster: {}\n",
+@@ -476,6 +515,12 @@ fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliErro
+     Ok(output)
+ }
+ 
++/// Serialize the complete OTH mode and parent-scale export as JSON.
++///
++/// # Errors
++///
++/// Returns `CliError::Oth` if a representative parent-scale analysis or JSON
++/// serialization fails. The caller writes the completed string separately.
+ fn run_oth_export() -> Result<String, CliError> {
+     use music_comp_mt::quintal::parent_scales;
+     use serde::Serialize;
+@@ -507,7 +552,8 @@ fn run_oth_export() -> Result<String, CliError> {
+     struct ExportOrbit {
+         quintal_label: String,
+         forte: String,
+-        prime_form: [u8; 4],
++        prime_form: Vec<u8>,
++        representative_pcs: [u8; 4],
+         step_size_multiset: [u8; 4],
+         step_cluster: String,
+         parent_scales: Vec<ExportParentScale>,
+@@ -602,7 +648,8 @@ fn run_oth_export() -> Result<String, CliError> {
+             orbits.push(ExportOrbit {
+                 quintal_label: format!("{:?}", om.orbit()),
+                 forte: om.forte_number().unwrap_or_default(),
+-                prime_form: repr_pcs,
++                prime_form: PitchClassSet::new(&repr_pcs).prime_form(),
++                representative_pcs: repr_pcs,
+                 step_size_multiset: om.step_size_multiset(),
+                 step_cluster: id.to_string(),
+                 parent_scales: export_scales,
+@@ -633,22 +680,53 @@ fn run_oth_export() -> Result<String, CliError> {
+     serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!("JSON error: {}", e)))
+ }
+ 
+-fn run_oth_verify() -> Result<String, CliError> {
++/// Render verifier outcomes, allowing only the exact known collision payloads.
++///
++/// # Errors
++///
++/// Returns `CliError::Verification` for every unrecognized collision or any
++/// other uniqueness or fiber-mode verifier failure.
++fn render_verification_results(
++    uniqueness: Result<(), ModeError>,
++    fiber: Result<(), ModeError>,
++) -> Result<String, CliError> {
+     let mut output = String::new();
+-    match verify_multiset_uniqueness() {
++    match uniqueness {
+         Ok(()) => output.push_str("  multiset uniqueness: PASS\n"),
+-        Err(e) => output.push_str(&format!(
+-            "  multiset uniqueness: EXPECTED COLLISION — {}\n",
+-            e
+-        )),
++        Err(ModeError::MultisetCollision { a, b, multiset }) if known_collision(a, b, multiset) => {
++            output.push_str(&format!(
++                "  multiset uniqueness: KNOWN INFORMATIONAL COLLISION — {} / {}; {:?}. Uniqueness did not pass.\n",
++                a, b, multiset
++            ));
++        }
++        Err(error) => return Err(CliError::Verification(error)),
+     }
+-    match verify_fiber_mode_connection() {
++    match fiber {
+         Ok(()) => output.push_str("  fiber-mode connection: PASS\n"),
+-        Err(e) => output.push_str(&format!("  fiber-mode connection: FAIL — {}\n", e)),
++        Err(error) => return Err(CliError::Verification(error)),
+     }
+     Ok(output)
+ }
+ 
++fn known_collision(a: Orbit, b: Orbit, multiset: [u8; 4]) -> bool {
++    let pair_matches = |left, right| (a == left && b == right) || (a == right && b == left);
++    (pair_matches(Orbit::Q777, Orbit::Q877) && multiset == [2, 2, 3, 5])
++        || (pair_matches(Orbit::Q787, Orbit::Q786) && multiset == [2, 3, 3, 4])
++        || (pair_matches(Orbit::Q686, Orbit::Q688) && multiset == [2, 2, 4, 4])
++        || (pair_matches(Orbit::Q878, Orbit::Q876) && multiset == [1, 3, 3, 5])
++}
++
++/// Run the public OTH verification checks and render their real outcomes.
++///
++/// # Errors
++///
++/// Returns [`CliError::Verification`] for every unrecognized collision or
++/// other verifier failure. The documented known collision is informational;
++/// it does not mean uniqueness passed.
++fn run_oth_verify() -> Result<String, CliError> {
++    render_verification_results(verify_multiset_uniqueness(), verify_fiber_mode_connection())
++}
++
+ // ─── geodesic-distribution ──────────────────────────────────────────────────
+ 
+ /// Default source chord: C–G–D–A (pcs `[0, 2, 7, 9]`), per the spec.
+@@ -804,7 +882,44 @@ mod tests {
+ 
+     #[test]
+     fn test_parse_orbit_unknown() {
+-        assert!(parse_orbit("Q999").is_err());
++        assert!(matches!(
++            parse_orbit("Q999"),
++            Err(CliError::InvalidOrbit { input, .. }) if input == "Q999"
++        ));
++    }
++
++    #[test]
++    fn orbit_parser_accepts_exact_names_case_and_outer_whitespace() {
++        let names = [
++            "Q777", "Q767", "Q787", "Q676", "Q686", "Q878", "Q868", "Q776", "Q877", "Q867", "Q876",
++            "Q788", "Q786", "Q688",
++        ];
++        for name in names {
++            let orbit = parse_orbit(name).unwrap();
++            assert_eq!(parse_orbit(&name.to_ascii_lowercase()).unwrap(), orbit);
++            assert_eq!(parse_orbit(&format!("  {name}\t")).unwrap(), orbit);
++        }
++    }
++
++    #[test]
++    fn orbit_parser_rejects_substrings_display_forms_and_empty_input() {
++        for input in ["", "Q", "Q777suffix", "prefixQ777", "Q(7,7,7)", "Q999"] {
++            assert!(
++                matches!(
++                    parse_orbit(input),
++                    Err(CliError::InvalidOrbit { input: ref actual, .. }) if actual == input
++                ),
++                "accepted {input:?}"
++            );
++        }
++    }
++
++    #[test]
++    fn invalid_orbit_retains_input_reason_without_fabricated_source() {
++        let error = parse_orbit("Q777suffix").unwrap_err();
++        assert!(matches!(&error, CliError::InvalidOrbit { input, reason }
++            if input == "Q777suffix" && !reason.is_empty()));
++        assert!(Error::source(&error).is_none());
+     }
+ 
+     // ─── run_oth_verify ─────────────────────────────────────────────────
+@@ -813,7 +928,8 @@ mod tests {
+     fn test_run_oth_verify_contains_expected_output() {
+         let output = run_oth_verify().unwrap();
+         assert!(output.contains("fiber-mode connection: PASS"));
+-        assert!(output.contains("multiset uniqueness: EXPECTED COLLISION"));
++        assert!(output.contains("multiset uniqueness: KNOWN INFORMATIONAL COLLISION"));
++        assert!(output.contains("Uniqueness did not pass."));
+     }
+ 
+     // ─── run_oth_orbits ─────────────────────────────────────────────────
+@@ -847,18 +963,113 @@ mod tests {
+     fn test_run_oth_modes_by_opening_interval() {
+         let output = run_oth_modes(None, Some(1)).unwrap();
+         assert!(output.contains("opening interval 1"));
+-        // All listed modes should have opening: 1
+-        for line in output.lines() {
+-            if line.contains("opening:") {
+-                assert!(line.contains("opening: 1"), "unexpected line: {}", line);
+-            }
++        let expected = [
++            ("Q(7,6,7)", 1, [1, 6, 1, 4]),
++            ("Q(7,6,7)", 3, [1, 4, 1, 6]),
++            ("Q(6,7,6)", 1, [1, 5, 1, 5]),
++            ("Q(8,7,8)", 4, [1, 3, 5, 3]),
++            ("Q(7,7,6)", 3, [1, 4, 2, 5]),
++            ("Q(8,6,7)", 3, [1, 3, 2, 6]),
++            ("Q(8,7,6)", 3, [1, 3, 3, 5]),
++            ("Q(7,8,8)", 4, [1, 3, 4, 4]),
++        ];
++        let rows: Vec<_> = output.lines().skip(2).collect();
++        assert_eq!(rows.len(), expected.len());
++        for (line, (orbit, rotation, steps)) in rows.iter().zip(expected) {
++            let prefix = format!("  {orbit}");
++            let steps = format!(" M{rotation}  {steps:?}  ");
++            assert!(
++                line.starts_with(&prefix) && line.contains(&steps),
++                "expected orbit prefix {prefix:?} and row values {steps:?}, got {line:?}"
++            );
+         }
+     }
+ 
+     #[test]
+     fn test_run_oth_modes_unknown_orbit() {
+         let result = run_oth_modes(Some("Q999".into()), None);
+-        assert!(result.is_err());
++        assert!(matches!(result, Err(CliError::InvalidOrbit { .. })));
++    }
++
++    #[test]
++    fn provided_orbit_is_validated_before_opening_selection() {
++        for invalid in ["prefixQ777", "Q777suffix", ""] {
++            assert!(matches!(
++                run_oth_modes(Some(invalid.to_owned()), Some(1)),
++                Err(CliError::InvalidOrbit { .. })
++            ));
++        }
++        let opening = run_oth_modes(None, Some(1)).unwrap();
++        for valid in ["Q777", "q777", "  Q777  "] {
++            assert_eq!(
++                run_oth_modes(Some(valid.to_owned()), Some(1)).unwrap(),
++                opening
++            );
++        }
++    }
++
++    #[test]
++    fn only_exact_known_verification_collisions_are_informational() {
++        let pairs = [
++            (Orbit::Q777, Orbit::Q877, [2, 2, 3, 5]),
++            (Orbit::Q787, Orbit::Q786, [2, 3, 3, 4]),
++            (Orbit::Q686, Orbit::Q688, [2, 2, 4, 4]),
++            (Orbit::Q878, Orbit::Q876, [1, 3, 3, 5]),
++        ];
++        for (a, b, multiset) in pairs {
++            for (left, right) in [(a, b), (b, a)] {
++                let output = render_verification_results(
++                    Err(ModeError::MultisetCollision {
++                        a: left,
++                        b: right,
++                        multiset,
++                    }),
++                    Ok(()),
++                )
++                .unwrap();
++                assert!(output.contains("KNOWN INFORMATIONAL COLLISION"));
++                assert!(output.contains("Uniqueness did not pass."));
++            }
++        }
++    }
++
++    #[test]
++    fn unexpected_verification_errors_remain_typed_failures() {
++        let collisions = [
++            (Orbit::Q777, Orbit::Q787, [2, 2, 3, 5]),
++            (Orbit::Q777, Orbit::Q877, [2, 3, 3, 5]),
++            (Orbit::Q777, Orbit::Q777, [2, 2, 3, 5]),
++        ];
++        for (a, b, multiset) in collisions {
++            let error = render_verification_results(
++                Err(ModeError::MultisetCollision { a, b, multiset }),
++                Ok(()),
++            )
++            .unwrap_err();
++            assert!(matches!(
++                error,
++                CliError::Verification(ModeError::MultisetCollision { .. })
++            ));
++        }
++
++        for error in [
++            ModeError::InvalidRotation(4),
++            ModeError::InvalidStepSum {
++                orbit: Orbit::Q777,
++                steps: [2, 5, 2, 4],
++                sum: 13,
++            },
++            ModeError::FiberModeMismatch {
++                orbit: Orbit::Q777,
++                rotation: 0,
++                expected: [2, 5, 2, 3],
++                actual: [3, 5, 2, 2],
++            },
++        ] {
++            let error = render_verification_results(Ok(()), Err(error)).unwrap_err();
++            assert!(matches!(error, CliError::Verification(_)));
++            assert!(Error::source(&error).is_some());
++        }
+     }
+ 
+     // ─── run_oth_parent_scales ──────────────────────────────────────────
+@@ -940,6 +1151,46 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn export_separates_representative_pitch_classes_from_prime_form() {
++        let expected = [
++            ("Q777", [0, 2, 7, 9], [0, 2, 5, 7]),
++            ("Q767", [0, 1, 7, 8], [0, 1, 5, 6]),
++            ("Q787", [0, 3, 7, 10], [0, 3, 5, 8]),
++            ("Q676", [0, 1, 6, 7], [0, 1, 6, 7]),
++            ("Q686", [0, 2, 6, 8], [0, 2, 6, 8]),
++            ("Q878", [0, 3, 8, 11], [0, 3, 4, 7]),
++            ("Q868", [0, 2, 8, 10], [0, 2, 4, 6]),
++            ("Q776", [0, 2, 7, 8], [0, 1, 5, 7]),
++            ("Q877", [0, 3, 8, 10], [0, 2, 4, 7]),
++            ("Q867", [0, 2, 8, 9], [0, 1, 4, 6]),
++            ("Q876", [0, 3, 8, 9], [0, 1, 4, 7]),
++            ("Q788", [0, 3, 7, 11], [0, 1, 4, 8]),
++            ("Q786", [0, 3, 7, 9], [0, 2, 5, 8]),
++            ("Q688", [0, 2, 6, 10], [0, 2, 4, 8]),
++        ];
++        let output = run_oth_export().unwrap();
++        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
++        let orbits: Vec<_> = parsed["clusters"]
++            .as_array()
++            .unwrap()
++            .iter()
++            .flat_map(|cluster| cluster["orbits"].as_array().unwrap())
++            .collect();
++        assert_eq!(orbits.len(), expected.len());
++        for (label, representative, prime) in expected {
++            let orbit = orbits
++                .iter()
++                .find(|orbit| orbit["quintal_label"] == label)
++                .unwrap();
++            assert_eq!(
++                orbit["representative_pcs"],
++                serde_json::json!(representative.to_vec())
++            );
++            assert_eq!(orbit["prime_form"], serde_json::json!(prime.to_vec()));
++        }
++    }
++
+     // ─── run (dispatch) ─────────────────────────────────────────────────
+ 
+     #[test]
+diff --git a/crates/mt-cli/src/main.rs b/crates/mt-cli/src/main.rs
+index fa7492f..f44db5c 100644
+--- a/crates/mt-cli/src/main.rs
++++ b/crates/mt-cli/src/main.rs
+@@ -1,15 +1,149 @@
+ mod cli;
+ 
+ use clap::Parser;
+-use cli::{run, Cli};
++use cli::{run, Cli, CliError};
++use std::io::{self, Write};
++use std::process::ExitCode;
+ 
+-fn main() {
+-    let cli = Cli::parse();
+-    match run(cli) {
+-        Ok(output) => print!("{}", output),
+-        Err(e) => {
+-            eprintln!("error: {}", e);
+-            std::process::exit(1);
++/// Write all output and flush the stream, preserving the original I/O error.
++///
++/// # Errors
++///
++/// Returns `CliError::Output` when either writing or flushing fails.
++fn write_output(mut out: impl Write, text: &str) -> Result<(), CliError> {
++    out.write_all(text.as_bytes()).map_err(CliError::Output)?;
++    out.flush().map_err(CliError::Output)
++}
++
++fn report_error(error: &dyn std::fmt::Display) {
++    let mut stderr = io::stderr().lock();
++    let _ = writeln!(stderr, "error: {error}");
++    let _ = stderr.flush();
++}
++
++fn output_exit_code(error: &CliError) -> ExitCode {
++    match error {
++        CliError::Output(error) if error.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
++        _ => ExitCode::from(1),
++    }
++}
++
++fn finish_output(result: Result<(), CliError>) -> ExitCode {
++    match result {
++        Ok(()) => ExitCode::SUCCESS,
++        Err(error) => {
++            let code = output_exit_code(&error);
++            if code != ExitCode::SUCCESS {
++                report_error(&error);
++            }
++            code
++        }
++    }
++}
++
++fn main() -> ExitCode {
++    let cli = match Cli::try_parse() {
++        Ok(cli) => cli,
++        Err(error) => {
++            let code = error.exit_code().clamp(0, u8::MAX as i32) as u8;
++            if error.use_stderr() {
++                // Structural Clap errors keep Clap's status and best-effort diagnostic.
++                let _ = error.print();
++                let _ = io::stderr().flush();
++            } else {
++                let printed = error.print().map_err(CliError::Output);
++                let flushed = io::stdout().flush().map_err(CliError::Output);
++                return finish_output(printed.and(flushed));
++            }
++            return ExitCode::from(code);
+         }
++    };
++
++    let output = match run(cli) {
++        Ok(output) => output,
++        Err(error) => {
++            report_error(&error);
++            return ExitCode::from(1);
++        }
++    };
++
++    finish_output(write_output(io::stdout().lock(), &output))
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use std::io;
++
++    struct FailWriter(io::ErrorKind);
++
++    impl Write for FailWriter {
++        fn write(&mut self, _buf: &[u8]) -> io::Result<usize> {
++            Err(io::Error::new(self.0, "writer failure"))
++        }
++
++        fn flush(&mut self) -> io::Result<()> {
++            Ok(())
++        }
++    }
++
++    struct FlushFailWriter;
++
++    impl Write for FlushFailWriter {
++        fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
++            Ok(buf.len())
++        }
++
++        fn flush(&mut self) -> io::Result<()> {
++            Err(io::Error::new(io::ErrorKind::BrokenPipe, "flush failure"))
++        }
++    }
++
++    #[test]
++    fn writer_preserves_non_broken_pipe_error_kind() {
++        let error = write_output(FailWriter(io::ErrorKind::PermissionDenied), "x").unwrap_err();
++        let source = std::error::Error::source(&error).unwrap();
++        assert_eq!(
++            source.downcast_ref::<io::Error>().unwrap().kind(),
++            io::ErrorKind::PermissionDenied
++        );
++    }
++
++    #[test]
++    fn writer_preserves_write_broken_pipe() {
++        let error = write_output(FailWriter(io::ErrorKind::BrokenPipe), "x").unwrap_err();
++        let source = std::error::Error::source(&error).unwrap();
++        assert_eq!(
++            source.downcast_ref::<io::Error>().unwrap().kind(),
++            io::ErrorKind::BrokenPipe
++        );
++    }
++
++    #[test]
++    fn writer_preserves_flush_failure() {
++        let error = write_output(FlushFailWriter, "x").unwrap_err();
++        let source = std::error::Error::source(&error).unwrap();
++        assert_eq!(
++            source.downcast_ref::<io::Error>().unwrap().kind(),
++            io::ErrorKind::BrokenPipe
++        );
++    }
++
++    #[test]
++    fn only_direct_output_broken_pipe_is_quiet() {
++        assert_eq!(
++            output_exit_code(&CliError::Output(io::Error::new(
++                io::ErrorKind::BrokenPipe,
++                "closed stdout",
++            ))),
++            ExitCode::SUCCESS
++        );
++        assert_eq!(
++            output_exit_code(&CliError::Output(io::Error::new(
++                io::ErrorKind::FileTooLarge,
++                "stdout limit",
++            ))),
++            ExitCode::from(1)
++        );
+     }
+ }
+diff --git a/crates/mt-cli/tests/cli_tests.rs b/crates/mt-cli/tests/cli_tests.rs
+index 32f2d87..3d61da9 100644
+--- a/crates/mt-cli/tests/cli_tests.rs
++++ b/crates/mt-cli/tests/cli_tests.rs
+@@ -172,3 +172,82 @@ fn parser_contract_cli_reports_recognition_errors_on_stderr() {
+     assert_eq!(invalid_mode.stdout, b"");
+     assert_eq!(invalid_mode.stderr, b"error: cannot determine mode\n");
+ }
++
++#[test]
++fn oth_orbit_commands_accept_all_exact_names_case_and_outer_whitespace() {
++    let names = [
++        "Q777", "Q767", "Q787", "Q676", "Q686", "Q878", "Q868", "Q776", "Q877", "Q867", "Q876",
++        "Q788", "Q786", "Q688",
++    ];
++    for name in names {
++        for command in ["modes", "parent-scales"] {
++            for input in [
++                name.to_owned(),
++                name.to_ascii_lowercase(),
++                format!("  {name}  "),
++            ] {
++                let output = mt()
++                    .args(["oth", command, "--orbit", input.as_str()])
++                    .output()
++                    .unwrap();
++                assert_eq!(output.status.code(), Some(0), "{command} {input:?}");
++                assert!(output.stderr.is_empty(), "{command} {input:?}");
++                assert!(!output.stdout.is_empty(), "{command} {input:?}");
++            }
++        }
++    }
++}
++
++#[test]
++fn oth_orbit_commands_reject_non_exact_names_before_stdout() {
++    for (command, input) in [
++        ("modes", ""),
++        ("modes", "Q"),
++        ("modes", "Q777suffix"),
++        ("modes", "prefixQ777"),
++        ("modes", "Q(7,7,7)"),
++        ("modes", "Q999"),
++        ("parent-scales", "Q777suffix"),
++        ("parent-scales", "prefixQ777"),
++        ("parent-scales", ""),
++    ] {
++        let output = mt()
++            .args(["oth", command, "--orbit", input])
++            .output()
++            .unwrap();
++        assert_eq!(output.status.code(), Some(1), "{command} {input:?}");
++        assert!(output.stdout.is_empty(), "{command} {input:?}");
++        let stderr = String::from_utf8_lossy(&output.stderr);
++        assert!(stderr.contains("invalid orbit"), "{stderr}");
++        assert!(stderr.contains(input), "{stderr}");
++    }
++}
++
++#[test]
++fn supplied_orbit_is_checked_before_opening_filter_precedence() {
++    let opening = mt()
++        .args(["oth", "modes", "--opening", "1"])
++        .output()
++        .unwrap();
++    assert_eq!(opening.status.code(), Some(0));
++
++    for orbit in ["Q777", "q777", "  Q777  "] {
++        let combined = mt()
++            .args(["oth", "modes", "--orbit", orbit, "--opening", "1"])
++            .output()
++            .unwrap();
++        assert_eq!(combined.status.code(), Some(0), "{orbit:?}");
++        assert_eq!(combined.stdout, opening.stdout, "{orbit:?}");
++        assert!(combined.stderr.is_empty());
++    }
++
++    for orbit in ["prefixQ777", "Q777suffix", ""] {
++        let combined = mt()
++            .args(["oth", "modes", "--orbit", orbit, "--opening", "1"])
++            .output()
++            .unwrap();
++        assert_eq!(combined.status.code(), Some(1), "{orbit:?}");
++        assert!(combined.stdout.is_empty(), "{orbit:?}");
++        assert!(String::from_utf8_lossy(&combined.stderr).contains("invalid orbit"));
++    }
++}
+diff --git a/crates/mt/examples/distance_matrix.rs b/crates/mt/examples/distance_matrix.rs
+index a02aebd..46a6fcf 100644
+--- a/crates/mt/examples/distance_matrix.rs
++++ b/crates/mt/examples/distance_matrix.rs
+@@ -34,36 +34,57 @@ fn pcs_to_str(pcs: &[u8; 4]) -> String {
+     format!("{}-{}-{}-{}", pcs[0], pcs[1], pcs[2], pcs[3])
+ }
+ 
+-fn main() {
++fn run() -> String {
+     let space = BaseSpace::new();
+     let chords: Vec<PcChord> = space.chords().to_vec();
+-
+-    println!("source_pcs,source_orbit,target_pcs,target_orbit,distance");
+-
++    let mut output = String::from("source_pcs,source_orbit,target_pcs,target_orbit,distance\n");
+     for source in &chords {
+         let source_orbit = classify_orbit(source)
+             .expect("every chord in the base space is classified into an orbit");
+         let distances = all_distances_from(&space, source);
+-
+-        // Iterate over `chords` (not the HashMap) so row ordering is deterministic.
+         for target in &chords {
+             if target == source {
+                 continue;
+             }
+-            let d = distances
++            let distance = distances
+                 .get(target)
+                 .copied()
+                 .expect("base space is connected; every other chord is reachable");
+             let target_orbit = classify_orbit(target)
+                 .expect("every chord in the base space is classified into an orbit");
+-            println!(
+-                "{},{:?},{},{:?},{}",
++            output.push_str(&format!(
++                "{},{:?},{},{:?},{}\n",
+                 pcs_to_str(&source.pcs()),
+                 source_orbit,
+                 pcs_to_str(&target.pcs()),
+                 target_orbit,
+-                d
+-            );
++                distance
++            ));
++        }
++    }
++    output
++}
++
++fn finish(text: String) -> std::process::ExitCode {
++    use std::io::Write as _;
++    let mut stdout = std::io::stdout().lock();
++    match stdout
++        .write_all(text.as_bytes())
++        .and_then(|()| stdout.flush())
++    {
++        Ok(()) => std::process::ExitCode::SUCCESS,
++        Err(error) if error.kind() == std::io::ErrorKind::BrokenPipe => {
++            std::process::ExitCode::SUCCESS
++        }
++        Err(error) => {
++            let mut stderr = std::io::stderr().lock();
++            let _ = writeln!(stderr, "error: stdout write/flush failed: {error}");
++            let _ = stderr.flush();
++            std::process::ExitCode::from(1)
+         }
+     }
+ }
++
++fn main() -> std::process::ExitCode {
++    finish(run())
++}
+diff --git a/crates/mt/examples/farthest.rs b/crates/mt/examples/farthest.rs
+index 3a29d3c..c878b9d 100644
+--- a/crates/mt/examples/farthest.rs
++++ b/crates/mt/examples/farthest.rs
+@@ -2,46 +2,68 @@ use music_comp_mt::quintal::{
+     all_distances_from, betweenness_centrality, count_geodesics, saddle_chords, BaseSpace, PcChord,
+ };
+ 
+-fn main() {
++fn run() -> String {
+     let space = BaseSpace::new();
+     let from = PcChord::from_unsorted(&[0, 2, 7, 9]).unwrap();
+     let dists = all_distances_from(&space, &from);
+     let mut by_dist: std::collections::BTreeMap<u8, Vec<PcChord>> = Default::default();
+-    for (c, d) in &dists {
+-        by_dist.entry(*d).or_default().push(*c);
++    for (chord, distance) in &dists {
++        by_dist.entry(*distance).or_default().push(*chord);
+     }
+-    println!("Distance distribution from C-D-G-A {:?}:", from.pcs());
++    let mut text = format!("Distance distribution from C-D-G-A {:?}:\n", from.pcs());
+     let mut total = 0;
+-    for (d, set) in &by_dist {
+-        println!("  d={}: {} chords", d, set.len());
++    for (distance, set) in &by_dist {
++        text.push_str(&format!("  d={}: {} chords\n", distance, set.len()));
+         total += set.len();
+     }
+-    println!("  total: {}", total);
+-
++    text.push_str(&format!("  total: {}\n", total));
+     let dmax = *by_dist.keys().max().unwrap();
+-    println!("\nFarthest chords (d={}):", dmax);
+-    for c in &by_dist[&dmax] {
+-        let pcs = c.pcs();
+-        let g = count_geodesics(&space, &from, c);
+-        println!("  {:?} - {} geodesics", pcs, g);
++    text.push_str(&format!("\nFarthest chords (d={}):\n", dmax));
++    for chord in &by_dist[&dmax] {
++        text.push_str(&format!(
++            "  {:?} - {} geodesics\n",
++            chord.pcs(),
++            count_geodesics(&space, &from, chord)
++        ));
+     }
+-
+-    // Also show d=6 and d=7
+     if let Some(set) = by_dist.get(&6) {
+         let max_g = set
+             .iter()
+-            .map(|c| count_geodesics(&space, &from, c))
++            .map(|chord| count_geodesics(&space, &from, chord))
+             .max()
+             .unwrap_or(0);
+-        println!("\nMax geodesics at d=6: {}", max_g);
++        text.push_str(&format!("\nMax geodesics at d=6: {}\n", max_g));
+     }
+-
+-    // Saddle betweenness
+     let bc = betweenness_centrality(&space);
+-    let cr = saddle_chords(&space);
+-    println!("\nSaddle chords (n={}):", cr.len());
+-    for c in &cr {
+-        let v = bc.get(c).copied().unwrap_or(0.0);
+-        println!("  {:?} bc={:.6}", c.pcs(), v);
++    let central = saddle_chords(&space);
++    text.push_str(&format!("\nSaddle chords (n={}):\n", central.len()));
++    for chord in &central {
++        let value = bc.get(chord).copied().unwrap_or(0.0);
++        text.push_str(&format!("  {:?} bc={:.6}\n", chord.pcs(), value));
++    }
++    text
++}
++
++fn finish(text: String) -> std::process::ExitCode {
++    use std::io::Write as _;
++    let mut stdout = std::io::stdout().lock();
++    match stdout
++        .write_all(text.as_bytes())
++        .and_then(|()| stdout.flush())
++    {
++        Ok(()) => std::process::ExitCode::SUCCESS,
++        Err(error) if error.kind() == std::io::ErrorKind::BrokenPipe => {
++            std::process::ExitCode::SUCCESS
++        }
++        Err(error) => {
++            let mut stderr = std::io::stderr().lock();
++            let _ = writeln!(stderr, "error: stdout write/flush failed: {error}");
++            let _ = stderr.flush();
++            std::process::ExitCode::from(1)
++        }
+     }
+ }
++
++fn main() -> std::process::ExitCode {
++    finish(run())
++}
+diff --git a/crates/mt/examples/geodesic.rs b/crates/mt/examples/geodesic.rs
+index b2cb6df..bf17b96 100644
+--- a/crates/mt/examples/geodesic.rs
++++ b/crates/mt/examples/geodesic.rs
+@@ -4,48 +4,214 @@
+ //! geodesic and renders it as a voice-led progression with optional MIDI export.
+ //!
+ //! Run with:
+-//!   cargo run -p music-comp-mt --example geodesic -- \
+-//!       --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3
+-//!   cargo run -p music-comp-mt --example geodesic -- \
+-//!       --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 \
+-//!       --allow-inversions --export-midi out.mid
+-//!   cargo run -p music-comp-mt --example geodesic -- \
+-//!       --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 --list-all
++//!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3
++//!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 --allow-inversions --export-midi out.mid
++//!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 --list-all
+ 
+-use std::env;
+-use std::fs;
+-use std::path::PathBuf;
++use std::{collections::BTreeSet, env, path::PathBuf};
+ 
+-use midly::num::{u15, u24, u28, u4, u7};
++use midly::num::{u15, u4};
+ use midly::{
+     Format, Header, MetaMessage, MidiMessage, Smf, Timing, Track, TrackEvent, TrackEventKind,
+ };
+-
+-use music_comp_mt::note::parse_midi_pitch;
++use music_comp_mt::note::{parse_midi_pitch, NoteError};
+ use music_comp_mt::quintal::{
+     classify_orbit, distance, geodesics, inversion_cycle, pc_to_note_name, quintal_root, BaseSpace,
+-    Orbit, PcChord, VoicedChord,
++    Orbit, PcChord, QuintalError, VoicedChord,
+ };
+ use music_comp_mt::voice_leading::min_voiced_chord_l1;
+ 
++pub mod support;
++use support::{
++    encode_smf, invalid_value, midi_key, note_duration, parse_value, take_value, tempo_for_bpm,
++    write_midi, ArgumentError, ExampleError,
++};
++
++#[derive(Debug)]
++struct Args {
++    start_orbit: Orbit,
++    start_pitch: u8,
++    end_orbit: Orbit,
++    end_pitch: u8,
++    export_midi: Option<PathBuf>,
++    duration_beats: u32,
++    bpm: u32,
++    allow_inversions: bool,
++    list_all: bool,
++}
++
++impl Args {
++    /// Parse the existing geodesic example flags with duplicate and value checks.
++    ///
++    /// # Errors
++    ///
++    /// Returns a recoverable argument error, preserving numeric and pitch parser sources.
++    fn parse(args: impl IntoIterator<Item = String>) -> Result<Self, ArgumentError> {
++        let mut args = args.into_iter().peekable();
++        let (mut start_orbit, mut start_pitch, mut end_orbit, mut end_pitch) =
++            (None, None, None, None);
++        let (mut export_midi, mut duration, mut bpm) = (None, None, None);
++        let (mut allow_inversions, mut list_all) = (false, false);
++        let (mut saw_allow, mut saw_list) = (false, false);
++        while let Some(flag) = args.next() {
++            match flag.as_str() {
++                "--start-orbit" => {
++                    if start_orbit.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    let value = take_value(&mut args, "--start-orbit")?;
++                    start_orbit = Some(value.parse().map_err(|reason: String| {
++                        invalid_value("--start-orbit", &value, reason)
++                    })?);
++                }
++                "--start-pitch" => {
++                    if start_pitch.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    let value = take_value(&mut args, "--start-pitch")?;
++                    start_pitch = Some(parse_midi_pitch(&value).map_err(|source: NoteError| {
++                        ArgumentError::InvalidValue {
++                            flag: "--start-pitch".to_owned(),
++                            value,
++                            reason: source.to_string(),
++                            source: Some(Box::new(source)),
++                        }
++                    })?);
++                }
++                "--end-orbit" => {
++                    if end_orbit.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    let value = take_value(&mut args, "--end-orbit")?;
++                    end_orbit =
++                        Some(value.parse().map_err(|reason: String| {
++                            invalid_value("--end-orbit", &value, reason)
++                        })?);
++                }
++                "--end-pitch" => {
++                    if end_pitch.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    let value = take_value(&mut args, "--end-pitch")?;
++                    end_pitch = Some(parse_midi_pitch(&value).map_err(|source: NoteError| {
++                        ArgumentError::InvalidValue {
++                            flag: "--end-pitch".to_owned(),
++                            value,
++                            reason: source.to_string(),
++                            source: Some(Box::new(source)),
++                        }
++                    })?);
++                }
++                "--export-midi" => {
++                    if export_midi.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    export_midi = Some(PathBuf::from(take_value(&mut args, "--export-midi")?));
++                }
++                "--duration" => {
++                    if duration.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    duration = Some(take_value(&mut args, "--duration")?);
++                }
++                "--bpm" => {
++                    if bpm.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    bpm = Some(parse_value::<u32>(
++                        "--bpm",
++                        take_value(&mut args, "--bpm")?,
++                    )?);
++                }
++                "--allow-inversions" => {
++                    if std::mem::replace(&mut saw_allow, true) {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    allow_inversions = true;
++                }
++                "--list-all" => {
++                    if std::mem::replace(&mut saw_list, true) {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    list_all = true;
++                }
++                _ => return Err(ArgumentError::UnknownFlag { flag }),
++            }
++        }
++        let start_orbit = start_orbit.ok_or_else(|| ArgumentError::MissingValue {
++            flag: "--start-orbit".to_owned(),
++        })?;
++        let start_pitch = start_pitch.ok_or_else(|| ArgumentError::MissingValue {
++            flag: "--start-pitch".to_owned(),
++        })?;
++        let end_orbit = end_orbit.ok_or_else(|| ArgumentError::MissingValue {
++            flag: "--end-orbit".to_owned(),
++        })?;
++        let end_pitch = end_pitch.ok_or_else(|| ArgumentError::MissingValue {
++            flag: "--end-pitch".to_owned(),
++        })?;
++        let duration_beats = match duration.as_deref().unwrap_or("whole") {
++            "whole" => 4,
++            "half" => 2,
++            "quarter" => 1,
++            value => {
++                return Err(invalid_value(
++                    "--duration",
++                    value,
++                    "expected whole, half, or quarter",
++                ))
++            }
++        };
++        let bpm = bpm.unwrap_or(120);
++        tempo_for_bpm(bpm)
++            .map_err(|error| invalid_value("--bpm", &bpm.to_string(), error.to_string()))?;
++        Ok(Self {
++            start_orbit,
++            start_pitch,
++            end_orbit,
++            end_pitch,
++            export_midi,
++            duration_beats,
++            bpm,
++            allow_inversions,
++            list_all,
++        })
++    }
++}
++
+ fn midi_to_name(midi: u8) -> String {
+-    let pc = midi % 12;
+-    let octave = (midi / 12) as i8 - 1;
+-    format!("{}{}", pc_to_note_name(pc), octave)
++    format!("{}{}", pc_to_note_name(midi % 12), (midi / 12) as i8 - 1)
++}
++
++fn domain_error(
++    context: impl Into<String>,
++    source: impl std::error::Error + Send + Sync + 'static,
++) -> ExampleError {
++    ExampleError::Domain {
++        context: context.into(),
++        source: Box::new(source),
++    }
+ }
+ 
+-fn translate_bottom(chord: &VoicedChord, target: u8) -> Option<VoicedChord> {
+-    let pitches = chord.pitches();
+-    let delta = i16::from(target) - i16::from(pitches[0]);
+-    let wide = pitches.map(|pitch| i16::from(pitch) + delta);
++/// Translate a chord by a requested number of octaves; an out-of-range tuple
++/// is an expected finite placement absence, while checked construction failures propagate.
++///
++/// # Errors
++///
++/// Returns the actual checked `VoicedChord` error if an in-range tuple fails construction.
++fn translate_octaves(
++    chord: &VoicedChord,
++    octaves: i16,
++) -> Result<Option<VoicedChord>, ExampleError> {
++    let shift = 12_i16 * octaves;
++    let wide = chord.pitches().map(|pitch| i16::from(pitch) + shift);
+     if wide.iter().any(|pitch| !(0..=127).contains(pitch)) {
+-        return None;
++        return Ok(None);
+     }
+-    let narrowed = wide
+-        .map(|pitch| u8::try_from(pitch).ok())
+-        .into_iter()
+-        .collect::<Option<Vec<_>>>()?;
+-    VoicedChord::new(narrowed.try_into().ok()?).ok()
++    let pitches = wide.map(|pitch| pitch as u8);
++    VoicedChord::new(pitches)
++        .map(Some)
++        .map_err(|source| domain_error("translated physical voicing", source))
+ }
+ 
+ fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {
+@@ -57,17 +223,21 @@ fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {
+         .collect()
+ }
+ 
++/// Resolve an exact physical endpoint from its orbit and requested bottom MIDI pitch.
++///
++/// # Errors
++///
++/// Propagates actual root/cycle/construction sources and reports a typed argument
++/// error when the requested pitch cannot be represented by an allowed placement.
+ fn resolve_endpoint(
+     orbit: Orbit,
+     pitch: u8,
+     allow_inversions: bool,
+     space: &BaseSpace,
+-) -> Result<(PcChord, VoicedChord), String> {
++) -> Result<(PcChord, VoicedChord), ExampleError> {
+     let target_pc = pitch % 12;
+     let orbit_chords = chords_in_orbit(orbit, space);
+-
+     if allow_inversions {
+-        // Any inversion can match — find a PcChord containing target_pc
+         let mut has_matching_pc = false;
+         let mut has_matching_inversion = false;
+         for pc_chord in &orbit_chords {
+@@ -75,472 +245,664 @@ fn resolve_endpoint(
+                 continue;
+             }
+             has_matching_pc = true;
+-            let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+-            let cycle = inversion_cycle(&root).map_err(|e| e.to_string())?;
+-            for inv in cycle {
+-                if inv.pitches()[0] % 12 == target_pc {
++            let root = quintal_root(pc_chord, 3)
++                .map_err(|source: QuintalError| domain_error("reference quintal root", source))?;
++            let cycle = inversion_cycle(&root).map_err(|source: QuintalError| {
++                domain_error("reference inversion cycle", source)
++            })?;
++            for inversion in cycle {
++                if inversion.pitches()[0] % 12 == target_pc {
+                     has_matching_inversion = true;
+-                    if let Some(shifted) = translate_bottom(&inv, pitch) {
+-                        return Ok((*pc_chord, shifted));
++                    if let Some(shifted) = translate_octaves(
++                        &inversion,
++                        i16::from(pitch) / 12 - i16::from(inversion.pitches()[0]) / 12,
++                    )? {
++                        if shifted.pitches()[0] == pitch {
++                            return Ok((*pc_chord, shifted));
++                        }
+                     }
+                 }
+             }
+         }
+-        let valid_pcs: std::collections::BTreeSet<u8> = orbit_chords
+-            .iter()
+-            .flat_map(|pc| pc.pcs().into_iter())
+-            .collect();
++        let valid_pcs: BTreeSet<u8> = orbit_chords.iter().flat_map(|pc| pc.pcs()).collect();
+         let names: Vec<&str> = valid_pcs.iter().map(|&pc| pc_to_note_name(pc)).collect();
+-        if has_matching_pc && has_matching_inversion {
+-            return Err(format!(
+-                "orbit {:?} has matching inversion bottom PC {}, but pitch {} is outside MIDI range",
+-                orbit,
+-                pc_to_note_name(target_pc),
+-                pitch
+-            ));
+-        }
+-        if has_matching_pc {
+-            return Err(format!(
+-                "orbit {:?} contains PC {}, but no permitted inversion has it as bottom voice",
+-                orbit,
++        let reason = if has_matching_pc && has_matching_inversion {
++            format!(
++                "matching inversion bottom PC {} has no finite placement",
+                 pc_to_note_name(target_pc)
+-            ));
+-        }
+-        Err(format!(
+-            "orbit {:?} has no chord with bottom-voice {} (with inversions); valid PCs: {}",
+-            orbit,
+-            pc_to_note_name(target_pc),
+-            names.join(", ")
+-        ))
+-    } else {
+-        // Root position only; search at scientific octave 3 / MIDI 48 and
+-        // translate exactly to the requested absolute MIDI pitch.
+-        let mut has_matching_root = false;
+-        for pc_chord in &orbit_chords {
+-            let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+-            if root.pitches()[0] % 12 == target_pc {
+-                has_matching_root = true;
+-                if let Some(shifted) = translate_bottom(&root, pitch) {
++            )
++        } else if has_matching_pc {
++            format!(
++                "orbit contains PC {}, but no permitted inversion has it as bottom voice",
++                pc_to_note_name(target_pc)
++            )
++        } else {
++            format!(
++                "orbit has no chord with bottom-voice {} (with inversions); valid PCs: {}",
++                pc_to_note_name(target_pc),
++                names.join(", ")
++            )
++        };
++        return Err(ExampleError::Arguments(invalid_value(
++            "endpoint pitch",
++            &pitch.to_string(),
++            reason,
++        )));
++    }
++
++    let mut has_matching_root = false;
++    let mut valid_bottom_pcs = BTreeSet::new();
++    for pc_chord in &orbit_chords {
++        let root = quintal_root(pc_chord, 3)
++            .map_err(|source: QuintalError| domain_error("reference quintal root", source))?;
++        let root_pc = root.pitches()[0] % 12;
++        valid_bottom_pcs.insert(root_pc);
++        if root_pc == target_pc {
++            has_matching_root = true;
++            let octave_shift = i16::from(pitch) / 12 - i16::from(root.pitches()[0]) / 12;
++            if let Some(shifted) = translate_octaves(&root, octave_shift)? {
++                if shifted.pitches()[0] == pitch {
+                     return Ok((*pc_chord, shifted));
+                 }
+             }
+         }
+-        if has_matching_root {
+-            return Err(format!(
+-                "orbit {:?} has a root-position match for {}, but pitch {} makes every matching voicing unplayable",
+-                orbit,
+-                pc_to_note_name(target_pc),
+-                pitch
+-            ));
+-        }
+-        // Error with valid root-position bottom PCs
+-        let valid_pcs: std::collections::BTreeSet<u8> = orbit_chords
+-            .iter()
+-            .filter_map(|pc| {
+-                let root = quintal_root(pc, 3).ok()?;
+-                Some(root.pitches()[0] % 12)
+-            })
+-            .collect();
+-        let names: Vec<&str> = valid_pcs.iter().map(|&pc| pc_to_note_name(pc)).collect();
+-        Err(format!(
+-            "orbit {:?} in root position has no chord with bottom-voice {}; valid bottom PCs: {}",
+-            orbit,
++    }
++    let names: Vec<&str> = valid_bottom_pcs
++        .iter()
++        .map(|&pc| pc_to_note_name(pc))
++        .collect();
++    let reason = if has_matching_root {
++        format!(
++            "root-position match for {} has no finite placement",
++            pc_to_note_name(target_pc)
++        )
++    } else {
++        format!(
++            "root-position orbit has no bottom voice {}; valid bottom PCs: {}",
+             pc_to_note_name(target_pc),
+             names.join(", ")
+-        ))
+-    }
++        )
++    };
++    Err(ExampleError::Arguments(invalid_value(
++        "endpoint pitch",
++        &pitch.to_string(),
++        reason,
++    )))
++}
++
++/// Add one graph edge to the accumulated path movement.
++///
++/// # Errors
++///
++/// Returns `ExampleError::MovementOverflow` if widening the edge to `u64` and
++/// adding it would exceed the representable total.
++fn checked_total(total: u64, edge: u32) -> Result<u64, ExampleError> {
++    total
++        .checked_add(u64::from(edge))
++        .ok_or(ExampleError::MovementOverflow)
+ }
+ 
++/// Render one graph path into exact physical voicings using the accepted finite
++/// placement and first-encountered tie policy.
++///
++/// # Errors
++///
++/// Returns `NoPath`, rejects a zero-edge physical tuple mismatch, propagates
++/// genuine checked domain sources, and reports checked aggregate overflow.
+ fn render_geodesic(
+     path: &[PcChord],
+     start_vc: &VoicedChord,
+     end_vc: &VoicedChord,
+     allow_inversions: bool,
+-) -> Result<(Vec<VoicedChord>, u32), String> {
+-    if path.len() <= 1 {
++) -> Result<(Vec<VoicedChord>, u64), ExampleError> {
++    if path.is_empty() {
++        return Err(ExampleError::NoPath);
++    }
++    if path.len() == 1 {
++        if start_vc.pitches() != end_vc.pitches() {
++            return Err(ExampleError::ZeroEdgeEndpointMismatch {
++                start: start_vc.pitches(),
++                end: end_vc.pitches(),
++            });
++        }
+         return Ok((vec![*start_vc], 0));
+     }
+     if path.len() == 2 {
+-        let cost = min_voiced_chord_l1(start_vc, end_vc);
++        let cost = u64::from(min_voiced_chord_l1(start_vc, end_vc));
+         return Ok((vec![*start_vc, *end_vc], cost));
+     }
+ 
+-    let mut voicings: Vec<VoicedChord> = Vec::with_capacity(path.len());
++    let mut voicings = Vec::with_capacity(path.len());
+     voicings.push(*start_vc);
+-
+-    // Render intermediate positions (1..len-1)
+     let last_idx = path.len() - 1;
+     for pc_chord in &path[1..last_idx] {
+-        let prev = voicings.last().unwrap();
++        let prev = *voicings.last().expect("start chord was inserted");
+         let low_octave = (i16::from(prev.pitches()[0]) / 12 - 2).max(-1);
+         let high_octave = i16::from(prev.pitches()[3]) / 12;
+-
++        let root = quintal_root(pc_chord, 3)
++            .map_err(|source: QuintalError| domain_error("intermediate reference root", source))?;
++        let candidates = if allow_inversions {
++            inversion_cycle(&root)
++                .map_err(|source: QuintalError| {
++                    domain_error("intermediate inversion cycle", source)
++                })?
++                .to_vec()
++        } else {
++            vec![root]
++        };
+         let mut best: Option<(u32, VoicedChord)> = None;
+-
+         for base_octave in low_octave..=high_octave {
+-            let root = match quintal_root(pc_chord, 3) {
+-                Ok(r) => r,
+-                Err(_) => continue,
+-            };
+-
+-            let candidates: Vec<VoicedChord> = if allow_inversions {
+-                match inversion_cycle(&root) {
+-                    Ok(cycle) => cycle.to_vec(),
+-                    Err(_) => continue,
+-                }
+-            } else {
+-                vec![root]
+-            };
+-
+-            let shift = 12i16 * (base_octave - 3);
+-            for candidate in candidates.into_iter().filter_map(|candidate| {
+-                let wide = candidate.pitches().map(|pitch| i16::from(pitch) + shift);
+-                if wide.iter().any(|pitch| !(0..=127).contains(pitch)) {
+-                    return None;
+-                }
+-                VoicedChord::new(wide.map(|pitch| pitch as u8)).ok()
+-            }) {
+-                let cost = min_voiced_chord_l1(prev, &candidate);
+-                let dominated = match &best {
+-                    Some((best_cost, best_vc)) => {
++            for candidate in &candidates {
++                let Some(placed) = translate_octaves(candidate, base_octave - 3)? else {
++                    continue;
++                };
++                let cost = min_voiced_chord_l1(&prev, &placed);
++                let replace = match &best {
++                    Some((best_cost, best_chord)) => {
+                         cost < *best_cost
+-                            || (cost == *best_cost && candidate.pitches()[0] < best_vc.pitches()[0])
++                            || (cost == *best_cost && placed.pitches()[0] < best_chord.pitches()[0])
+                     }
+                     None => true,
+                 };
+-                if dominated {
+-                    best = Some((cost, candidate));
++                if replace {
++                    best = Some((cost, placed));
+                 }
+             }
+         }
+-
+         let Some((_, selected)) = best else {
+-            return Err(format!(
+-                "no playable voicing for intermediate chord {:?}",
+-                pc_chord.pcs()
+-            ));
++            return Err(ExampleError::Arguments(invalid_value(
++                "intermediate chord",
++                &format!("{:?}", pc_chord.pcs()),
++                "no playable finite voicing",
++            )));
+         };
+         voicings.push(selected);
+     }
+-
+-    // Final position: use the resolved end voicing
+     voicings.push(*end_vc);
+-
+-    // Compute total L1
+-    let total: u32 = voicings
+-        .windows(2)
+-        .map(|w| min_voiced_chord_l1(&w[0], &w[1]))
+-        .sum();
+-
++    let mut total = 0_u64;
++    for pair in voicings.windows(2) {
++        total = checked_total(total, min_voiced_chord_l1(&pair[0], &pair[1]))?;
++    }
+     Ok((voicings, total))
+ }
+ 
+-fn print_geodesic(voicings: &[VoicedChord], _total_cost: u32, label: &str) {
+-    println!("{}", label);
+-    for (i, chord) in voicings.iter().enumerate() {
+-        let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
+-        let pc_chord = chord.to_pc_chord().expect("valid chord");
++fn render_geodesic_text(voicings: &[VoicedChord], label: &str) -> String {
++    let mut text = format!("{label}\n");
++    for (index, chord) in voicings.iter().enumerate() {
++        let names: Vec<String> = chord
++            .pitches()
++            .iter()
++            .map(|&pitch| midi_to_name(pitch))
++            .collect();
++        let pc_chord = chord
++            .to_pc_chord()
++            .expect("rendered physical chord has four distinct PCs");
+         let orbit = classify_orbit(&pc_chord)
+-            .map(|o| format!("{}", o))
+-            .unwrap_or_else(|| "?".to_string());
++            .map(|value| format!("{value}"))
++            .unwrap_or_else(|| "?".to_owned());
+         let region = classify_orbit(&pc_chord)
+-            .map(|o| format!("{}", o.functional_region()))
+-            .unwrap_or_else(|| "?".to_string());
+-        let step_cost = if i > 0 {
+-            let c = min_voiced_chord_l1(&voicings[i - 1], chord);
+-            format!("  (L1: {})", c)
++            .map(|value| format!("{}", value.functional_region()))
++            .unwrap_or_else(|| "?".to_owned());
++        let step = if index > 0 {
++            format!(
++                "  (L1: {})",
++                min_voiced_chord_l1(&voicings[index - 1], chord)
++            )
+         } else {
+             String::new()
+         };
+-        println!(
+-            "  Position {}: {} ({}, {}){}",
+-            i + 1,
++        text.push_str(&format!(
++            "  Position {}: {} ({}, {}){}\n",
++            index + 1,
+             names.join("\u{2013}"),
+             orbit,
+             region,
+-            step_cost
+-        );
++            step
++        ));
+     }
+-    println!();
++    text.push('\n');
++    text
+ }
+ 
+-fn export_midi(
+-    path: &PathBuf,
++/// Build a full geodesic SMF buffer before any destination is opened.
++///
++/// # Errors
++///
++/// Returns finite MIDI range failures, checked tick errors, or the exact midly encoding leaf.
++fn encode_midi(
+     chords: &[VoicedChord],
+     bpm: u32,
+     duration_beats: u32,
+-) -> Result<(), Box<dyn std::error::Error>> {
+-    let ticks_per_quarter: u16 = 480;
+-    let note_duration = ticks_per_quarter as u32 * duration_beats;
+-
+-    let mut conductor: Track = Vec::new();
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),
+-    });
+-    let microseconds_per_beat = 60_000_000 / bpm;
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::Tempo(u24::new(microseconds_per_beat))),
+-    });
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+-    });
+-
+-    let mut track: Track = Vec::new();
+-    track.push(TrackEvent {
+-        delta: u28::new(0),
++) -> Result<Vec<u8>, ExampleError> {
++    let note_ticks = note_duration(
++        480_u64
++            .checked_mul(u64::from(duration_beats))
++            .ok_or(ExampleError::MovementOverflow)?,
++    )?;
++    let tempo = tempo_for_bpm(bpm)?;
++    let conductor: Track = vec![
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),
++        },
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::Tempo(tempo)),
++        },
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
++        },
++    ];
++    let mut track: Track = vec![TrackEvent {
++        delta: midly::num::u28::new(0),
+         kind: TrackEventKind::Midi {
+             channel: u4::new(0),
+             message: MidiMessage::ProgramChange {
+-                program: u7::new(0),
++                program: midi_key(0)?,
+             },
+         },
+-    });
+-
++    }];
+     for chord in chords {
+         for &pitch in chord.pitches().iter() {
+             track.push(TrackEvent {
+-                delta: u28::new(0),
++                delta: midly::num::u28::new(0),
+                 kind: TrackEventKind::Midi {
+                     channel: u4::new(0),
+                     message: MidiMessage::NoteOn {
+-                        key: u7::new(pitch),
+-                        vel: u7::new(80),
++                        key: midi_key(u16::from(pitch))?,
++                        vel: midi_key(80)?,
+                     },
+                 },
+             });
+         }
+-        for (i, &pitch) in chord.pitches().iter().enumerate() {
+-            let delta = if i == 0 { note_duration } else { 0 };
++        for (index, &pitch) in chord.pitches().iter().enumerate() {
+             track.push(TrackEvent {
+-                delta: u28::new(delta),
++                delta: if index == 0 {
++                    note_ticks
++                } else {
++                    midly::num::u28::new(0)
++                },
+                 kind: TrackEventKind::Midi {
+                     channel: u4::new(0),
+                     message: MidiMessage::NoteOff {
+-                        key: u7::new(pitch),
+-                        vel: u7::new(0),
++                        key: midi_key(u16::from(pitch))?,
++                        vel: midi_key(0)?,
+                     },
+                 },
+             });
+         }
+     }
+-
+     track.push(TrackEvent {
+-        delta: u28::new(0),
++        delta: midly::num::u28::new(0),
+         kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+     });
+-
+     let smf = Smf {
+         header: Header {
+             format: Format::Parallel,
+-            timing: Timing::Metrical(u15::new(ticks_per_quarter)),
++            timing: Timing::Metrical(u15::new(480)),
+         },
+         tracks: vec![conductor, track],
+     };
+-
+-    let mut buf = Vec::new();
+-    smf.write(&mut buf)?;
+-    fs::write(path, &buf)?;
+-    println!("Exported {} chords to {:?}", chords.len(), path);
+-    Ok(())
++    encode_smf(&smf)
+ }
+ 
+-fn main() -> Result<(), Box<dyn std::error::Error>> {
+-    let args: Vec<String> = env::args().collect();
+-
+-    let get_flag = |name: &str| -> Option<&str> {
+-        args.iter()
+-            .position(|a| a == name)
+-            .map(|i| args[i + 1].as_str())
+-    };
+-
+-    let start_orbit_str = get_flag("--start-orbit").ok_or("--start-orbit is required")?;
+-    let start_pitch_str = get_flag("--start-pitch").ok_or("--start-pitch is required")?;
+-    let end_orbit_str = get_flag("--end-orbit").ok_or("--end-orbit is required")?;
+-    let end_pitch_str = get_flag("--end-pitch").ok_or("--end-pitch is required")?;
+-
+-    let allow_inversions = args.iter().any(|a| a == "--allow-inversions");
+-    let list_all = args.iter().any(|a| a == "--list-all");
+-
+-    let midi_path = get_flag("--export-midi").map(PathBuf::from);
+-
+-    let duration_str = get_flag("--duration").unwrap_or("whole");
+-    let bpm: u32 = get_flag("--bpm")
+-        .map(|s| s.parse().expect("--bpm must be an integer"))
+-        .unwrap_or(120);
+-
+-    let duration_beats: u32 = match duration_str {
+-        "whole" => 4,
+-        "half" => 2,
+-        "quarter" => 1,
+-        other => {
+-            eprintln!(
+-                "unknown --duration: {:?} (expected: whole, half, quarter)",
+-                other
+-            );
+-            std::process::exit(1);
+-        }
+-    };
+-
+-    let start_orbit: Orbit = start_orbit_str
+-        .parse()
+-        .map_err(|e| format!("invalid --start-orbit: {}", e))?;
+-    let end_orbit: Orbit = end_orbit_str
+-        .parse()
+-        .map_err(|e| format!("invalid --end-orbit: {}", e))?;
+-    let start_pitch = parse_midi_pitch(start_pitch_str)
+-        .map_err(|_| format!("invalid --start-pitch: {:?}", start_pitch_str))?;
+-    let end_pitch = parse_midi_pitch(end_pitch_str)
+-        .map_err(|_| format!("invalid --end-pitch: {:?}", end_pitch_str))?;
+-
++/// Execute a fully validated geodesic request and prepare its complete text.
++///
++/// # Errors
++///
++/// Returns argument, domain, path, MIDI, and physical endpoint errors before stdout.
++fn run(args: Args) -> Result<String, ExampleError> {
+     let space = BaseSpace::new();
+-
+-    // Resolve endpoints
+-    let (start_pc, start_vc) =
+-        resolve_endpoint(start_orbit, start_pitch, allow_inversions, &space)?;
+-    let (end_pc, end_vc) = resolve_endpoint(end_orbit, end_pitch, allow_inversions, &space)?;
+-
+-    // Find geodesics
+-    let dist = distance(&space, &start_pc, &end_pc);
+-    let paths = geodesics(&space, &start_pc, &end_pc);
+-
++    let (start_pc, start_vc) = resolve_endpoint(
++        args.start_orbit,
++        args.start_pitch,
++        args.allow_inversions,
++        &space,
++    )?;
++    let (end_pc, end_vc) = resolve_endpoint(
++        args.end_orbit,
++        args.end_pitch,
++        args.allow_inversions,
++        &space,
++    )?;
++    let path = geodesics(&space, &start_pc, &end_pc);
++    if path.is_empty() {
++        return Err(ExampleError::NoPath);
++    }
++    let graph_distance = distance(&space, &start_pc, &end_pc).ok_or(ExampleError::NoPath)?;
+     let start_names: Vec<String> = start_vc
+         .pitches()
+         .iter()
+-        .map(|&p| midi_to_name(p))
++        .map(|&pitch| midi_to_name(pitch))
+         .collect();
+-    let end_names: Vec<String> = end_vc.pitches().iter().map(|&p| midi_to_name(p)).collect();
+-
+-    println!(
+-        "Start: {} ({}, PCs {:?})",
++    let end_names: Vec<String> = end_vc
++        .pitches()
++        .iter()
++        .map(|&pitch| midi_to_name(pitch))
++        .collect();
++    let mut text = format!(
++        "Start: {} ({}, PCs {:?})\n",
+         start_names.join("\u{2013}"),
+-        start_orbit,
++        args.start_orbit,
+         start_pc.pcs()
+     );
+-    println!(
+-        "End:   {} ({}, PCs {:?})",
++    text.push_str(&format!(
++        "End:   {} ({}, PCs {:?})\n",
+         end_names.join("\u{2013}"),
+-        end_orbit,
++        args.end_orbit,
+         end_pc.pcs()
+-    );
+-    println!(
+-        "Chord-graph distance: {} edge{}",
+-        dist.unwrap_or(0),
+-        if dist == Some(1) { "" } else { "s" }
+-    );
+-    println!("Geodesics found: {}\n", paths.len());
+-
+-    if paths.is_empty() {
+-        println!("No geodesic found (chords may not be in the base space).");
+-        return Ok(());
+-    }
+-
+-    // Render all geodesics
+-    let mut rendered: Vec<(Vec<VoicedChord>, u32)> = paths
++    ));
++    text.push_str(&format!(
++        "Chord-graph distance: {} edge{}\n",
++        graph_distance,
++        if graph_distance == 1 { "" } else { "s" }
++    ));
++    text.push_str(&format!("Geodesics found: {}\n\n", path.len()));
++    let mut rendered = path
+         .iter()
+-        .map(|path| render_geodesic(path, &start_vc, &end_vc, allow_inversions))
+-        .collect::<Result<_, _>>()?;
+-
+-    // Sort by total cost
++        .map(|one_path| render_geodesic(one_path, &start_vc, &end_vc, args.allow_inversions))
++        .collect::<Result<Vec<_>, _>>()?;
+     rendered.sort_by_key(|(_, cost)| *cost);
+-
+-    if list_all {
+-        for (i, (voicings, total)) in rendered.iter().enumerate() {
+-            print_geodesic(
++    let selected = if args.list_all {
++        let mut sections = String::new();
++        for (index, (voicings, cost)) in rendered.iter().enumerate() {
++            sections.push_str(&render_geodesic_text(
+                 voicings,
+-                *total,
+                 &format!(
+                     "Geodesic {} (total voice movement: {} semitones):",
+-                    i + 1,
+-                    total
++                    index + 1,
++                    cost
+                 ),
+-            );
++            ));
+         }
++        sections
+     } else {
+-        let (best_voicings, best_cost) = &rendered[0];
+-        print_geodesic(
+-            best_voicings,
+-            *best_cost,
+-            &format!(
+-                "Best geodesic (total voice movement: {} semitones):",
+-                best_cost
+-            ),
+-        );
+-    }
+-
+-    // MIDI export (best geodesic only)
+-    if let Some(path) = midi_path {
+-        let (best_voicings, _) = &rendered[0];
+-        export_midi(&path, best_voicings, bpm, duration_beats)?;
++        let (voicings, cost) = rendered.first().ok_or(ExampleError::NoPath)?;
++        render_geodesic_text(
++            voicings,
++            &format!("Best geodesic (total voice movement: {} semitones):", cost),
++        )
++    };
++    text.push_str(&selected);
++    if let Some(destination) = &args.export_midi {
++        let bytes = encode_midi(&rendered[0].0, args.bpm, args.duration_beats)?;
++        write_midi(destination, &bytes)?;
++        text.push_str(&format!(
++            "Exported {} chords to {:?}\n",
++            rendered[0].0.len(),
++            destination
++        ));
+     }
++    Ok(text)
++}
+ 
+-    Ok(())
++fn main() -> std::process::ExitCode {
++    let args = match Args::parse(env::args().skip(1)) {
++        Ok(args) => args,
++        Err(error) => return support::finish(Err(ExampleError::Arguments(error))),
++    };
++    support::finish(run(args))
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn args_keep_required_values_boolean_adjacency_and_reject_bad_values() {
++        let required = [
++            "--start-orbit",
++            "--start-pitch",
++            "--end-orbit",
++            "--end-pitch",
++        ];
++        let base = [
++            "--start-orbit",
++            "Q777",
++            "--start-pitch",
++            "C3",
++            "--end-orbit",
++            "Q686",
++            "--end-pitch",
++            "C3",
++        ];
++        for missing in required {
++            let mut args = Vec::new();
++            for pair in base.chunks_exact(2) {
++                if pair[0] != missing {
++                    args.extend(pair.iter().map(|value| (*value).to_owned()));
++                }
++            }
++            assert!(
++                matches!(
++                    Args::parse(args),
++                    Err(ArgumentError::MissingValue { flag }) if flag == missing
++                ),
++                "{missing}"
++            );
++        }
++        for flag in ["--export-midi", "--duration", "--bpm"] {
++            let mut values = base.map(str::to_owned).to_vec();
++            values.push(flag.to_owned());
++            assert!(matches!(
++                Args::parse(values),
++                Err(ArgumentError::MissingValue { flag: actual }) if actual == flag
++            ));
++            let mut before_next = base.map(str::to_owned).to_vec();
++            before_next.extend([flag.to_owned(), "--allow-inversions".to_owned()]);
++            assert!(matches!(
++                Args::parse(before_next),
++                Err(ArgumentError::MissingValue { flag: actual }) if actual == flag
++            ));
++        }
++        for (flag, value) in [
++            ("--start-orbit", "Q787"),
++            ("--start-pitch", "D3"),
++            ("--end-orbit", "Q777"),
++            ("--end-pitch", "D3"),
++            ("--export-midi", "again.mid"),
++            ("--duration", "half"),
++            ("--bpm", "121"),
++        ] {
++            let mut args = base.map(str::to_owned).to_vec();
++            args.extend([flag.to_owned(), value.to_owned()]);
++            if !base.contains(&flag) {
++                args.extend([flag.to_owned(), value.to_owned()]);
++            }
++            assert!(matches!(
++                Args::parse(args),
++                Err(ArgumentError::DuplicateFlag { flag: duplicate }) if duplicate == flag
++            ));
++        }
++        let mut adjacent = base.map(str::to_owned).to_vec();
++        adjacent.extend(
++            [
++                "--allow-inversions",
++                "--bpm",
++                "120",
++                "--list-all",
++                "--duration",
++                "half",
++            ]
++            .map(str::to_owned),
++        );
++        let parsed = Args::parse(adjacent).unwrap();
++        assert!(parsed.allow_inversions && parsed.list_all);
++        assert_eq!(parsed.bpm, 120);
++        assert_eq!(parsed.duration_beats, 2);
++
++        assert!(Args::parse(
++            base.into_iter()
++                .chain(["--list-all", "--bpm"])
++                .map(str::to_owned)
++        )
++        .is_err());
++        assert!(Args::parse(base.into_iter().chain(["--wat"]).map(str::to_owned)).is_err());
++        assert!(Args::parse(base.into_iter().chain(["--bpm", "-1"]).map(str::to_owned)).is_err());
++        for bpm in [0, 1, 2, 3] {
++            assert!(Args::parse(
++                base.into_iter()
++                    .chain(["--bpm", &bpm.to_string()])
++                    .map(str::to_owned)
++            )
++            .is_err());
++        }
++        for bpm in [4, 120, 60_000_000] {
++            assert_eq!(
++                Args::parse(
++                    base.into_iter()
++                        .chain(["--bpm", &bpm.to_string()])
++                        .map(str::to_owned)
++                )
++                .unwrap()
++                .bpm,
++                bpm
++            );
++        }
++        for bpm in [60_000_001_u32, u32::MAX] {
++            assert!(Args::parse(
++                base.into_iter()
++                    .chain(["--bpm", &bpm.to_string()])
++                    .map(str::to_owned)
++            )
++            .is_err());
++        }
++        assert!(matches!(Args::parse(
++            base.into_iter()
++                .chain(["--list-all", "--list-all"])
++                .map(str::to_owned)
++        ), Err(ArgumentError::DuplicateFlag { flag }) if flag == "--list-all"));
++    }
++
+     #[test]
+     fn scientific_octave_contract_endpoint_uses_absolute_c3_and_lowest_c() {
+         let space = BaseSpace::new();
+         let (set, c3) = resolve_endpoint(Orbit::Q777, 48, false, &space).unwrap();
+         assert_eq!(c3.pitches(), [48, 55, 62, 69]);
+         assert_eq!(classify_orbit(&set), Some(Orbit::Q777));
+-
+         let (_, low_c) = resolve_endpoint(Orbit::Q777, 0, false, &space).unwrap();
+         assert_eq!(low_c.pitches(), [0, 7, 14, 21]);
+-
+-        for allow_inversions in [false, true] {
+-            let (c4_set, c4) = resolve_endpoint(Orbit::Q777, 60, allow_inversions, &space).unwrap();
++        for allow in [false, true] {
++            let (c4_set, c4) = resolve_endpoint(Orbit::Q777, 60, allow, &space).unwrap();
+             assert_eq!(c4.pitches()[0], 60);
+             assert_eq!(c4.to_pc_chord().unwrap(), c4_set);
+             assert_eq!(classify_orbit(&c4_set), Some(Orbit::Q777));
+-            if !allow_inversions {
+-                assert_eq!(c4.pitches(), [60, 67, 74, 81]);
+-            }
+-
+-            let (low_set, low) =
+-                resolve_endpoint(Orbit::Q777, 0, allow_inversions, &space).unwrap();
++            let (low_set, low) = resolve_endpoint(Orbit::Q777, 0, allow, &space).unwrap();
+             assert_eq!(low.pitches()[0], 0);
+             assert_eq!(low.to_pc_chord().unwrap(), low_set);
+-            assert_eq!(classify_orbit(&low_set), Some(Orbit::Q777));
+-
+-            assert!(resolve_endpoint(Orbit::Q777, 127, allow_inversions, &space).is_err());
++            assert!(resolve_endpoint(Orbit::Q777, 127, allow, &space).is_err());
+         }
++        let (_, false_inversion_c4) = resolve_endpoint(Orbit::Q777, 60, false, &space).unwrap();
++        assert_eq!(false_inversion_c4.pitches(), [60, 67, 74, 81]);
+     }
+ 
+     #[test]
+-    fn scientific_octave_contract_render_search_preserves_each_path_set() {
+-        let space = BaseSpace::new();
+-        let (start, start_vc) = resolve_endpoint(Orbit::Q777, 0, false, &space).unwrap();
+-        let (end, end_vc) = resolve_endpoint(Orbit::Q686, 0, false, &space).unwrap();
+-        let path = geodesics(&space, &start, &end).remove(0);
+-        let (voicings, _) = render_geodesic(&path, &start_vc, &end_vc, false).unwrap();
+-        assert_eq!(voicings.len(), path.len());
+-        for (voicing, expected_set) in voicings.iter().zip(path) {
+-            assert_eq!(voicing.to_pc_chord().unwrap(), expected_set);
++    fn same_vertex_requires_identical_physical_tuples_and_empty_path_fails() {
++        let set = PcChord::new([0, 2, 7, 9]).unwrap();
++        let c3 = VoicedChord::new([48, 55, 62, 69]).unwrap();
++        assert_eq!(
++            render_geodesic(&[set], &c3, &c3, false).unwrap(),
++            (vec![c3], 0)
++        );
++        let c4 = VoicedChord::new([60, 67, 74, 81]).unwrap();
++        assert!(matches!(
++            render_geodesic(&[set], &c3, &c4, false),
++            Err(ExampleError::ZeroEdgeEndpointMismatch { .. })
++        ));
++        assert!(matches!(
++            render_geodesic(&[], &c3, &c3, false),
++            Err(ExampleError::NoPath)
++        ));
++    }
++
++    #[test]
++    fn checked_construction_error_from_intermediate_is_not_skipped() {
++        let path = [
++            PcChord::new([0, 2, 7, 9]).unwrap(),
++            PcChord::new([0, 1, 2, 3]).unwrap(),
++            PcChord::new([0, 2, 6, 8]).unwrap(),
++        ];
++        let start = VoicedChord::new([48, 55, 62, 69]).unwrap();
++        let end = VoicedChord::new([48, 54, 62, 68]).unwrap();
++        let error = render_geodesic(&path, &start, &end, false).unwrap_err();
++        let mut source = std::error::Error::source(&error);
++        let mut found = false;
++        while let Some(current) = source {
++            if current
++                .downcast_ref::<QuintalError>()
++                .is_some_and(|error| matches!(error, QuintalError::NoLegalStacking { .. }))
++            {
++                found = true;
++                break;
++            }
++            source = current.source();
+         }
++        assert!(
++            found,
++            "source chain did not retain NoLegalStacking: {error}"
++        );
++    }
+ 
++    #[test]
++    fn fixed_physical_path_and_checked_cost_are_preserved() {
+         let fixed_path = [
+             PcChord::new([0, 2, 7, 9]).unwrap(),
+             PcChord::new([0, 2, 6, 9]).unwrap(),
+             PcChord::new([0, 2, 6, 8]).unwrap(),
+         ];
+-        let fixed_start = VoicedChord::new([0, 7, 14, 21]).unwrap();
+-        let fixed_end = VoicedChord::new([0, 6, 14, 20]).unwrap();
+-        let (fixed_voicings, total_movement) =
+-            render_geodesic(&fixed_path, &fixed_start, &fixed_end, false).unwrap();
+-        assert_eq!(fixed_voicings.len(), 3);
++        let start = VoicedChord::new([0, 7, 14, 21]).unwrap();
++        let end = VoicedChord::new([0, 6, 14, 20]).unwrap();
++        let (voicings, total) = render_geodesic(&fixed_path, &start, &end, false).unwrap();
+         assert_eq!(
+-            fixed_voicings
++            voicings
+                 .iter()
+                 .map(VoicedChord::pitches)
+                 .collect::<Vec<_>>(),
+             vec![[0, 7, 14, 21], [0, 6, 14, 21], [0, 6, 14, 20]]
+         );
+-        assert_eq!(total_movement, 2);
++        assert_eq!(total, 2);
++        for (voiced, projected) in voicings.iter().zip(fixed_path.iter()) {
++            assert_eq!(voiced.to_pc_chord().unwrap(), *projected);
++        }
++        assert!(matches!(
++            checked_total(u64::MAX, 1),
++            Err(ExampleError::MovementOverflow)
++        ));
++    }
++
++    #[test]
++    fn decoded_smf_has_literal_a7_chord_events() {
++        let chord = VoicedChord::new([105, 112, 119, 126]).unwrap();
++        let bytes = encode_midi(&[chord], 120, 4).unwrap();
++        let parsed = Smf::parse(&bytes).unwrap();
++        assert_eq!(parsed.header.format, Format::Parallel);
++        assert_eq!(parsed.header.timing, Timing::Metrical(u15::new(480)));
++        assert_eq!(parsed.tracks.len(), 2);
++        let events = &parsed.tracks[1];
++        let notes: Vec<_> = events
++            .iter()
++            .filter_map(|event| match event.kind {
++                TrackEventKind::Midi {
++                    channel,
++                    message: MidiMessage::NoteOn { key, vel },
++                } if vel.as_int() == 80 => Some((channel.as_int(), key.as_int())),
++                _ => None,
++            })
++            .collect();
++        assert_eq!(notes, [(0, 105), (0, 112), (0, 119), (0, 126)]);
++        assert_eq!(
++            events
++                .iter()
++                .filter(|event| matches!(
++                    event.kind,
++                    TrackEventKind::Midi {
++                        message: MidiMessage::NoteOff { .. },
++                        ..
++                    }
++                ))
++                .count(),
++            4
++        );
+     }
+ }
+diff --git a/crates/mt/examples/harmonize_melody.rs b/crates/mt/examples/harmonize_melody.rs
+index 8790222..638ef6c 100644
+--- a/crates/mt/examples/harmonize_melody.rs
++++ b/crates/mt/examples/harmonize_melody.rs
+@@ -6,15 +6,12 @@
+ //!   cargo run -p music-comp-mt --example harmonize_melody -- --export-midi output.mid
+ //!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional --export-midi output.mid
+ 
+-use std::env;
+-use std::fs;
+-use std::path::PathBuf;
++use std::{env, path::PathBuf};
+ 
+-use midly::num::{u15, u24, u28, u4, u7};
++use midly::num::{u15, u4};
+ use midly::{
+     Format, Header, MetaMessage, MidiMessage, Smf, Timing, Track, TrackEvent, TrackEventKind,
+ };
+-
+ use music_comp_mt::harmonize::{
+     classify_trajectory, harmonize_melody, match_functional_pathways, DualityScope, Harmonization,
+     HarmonizeOptions, MelodyInput,
+@@ -25,360 +22,389 @@ use music_comp_mt::quintal::{
+     classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, VoicedChord,
+ };
+ 
+-fn midi_to_name(midi: u8) -> String {
+-    let pc = midi % 12;
+-    let octave = (midi / 12) as i8 - 1;
+-    format!("{}{}", pc_to_note_name(pc), octave)
++pub mod support;
++use support::{encode_smf, invalid_value, midi_key, note_duration, ArgumentError, ExampleError};
++
++const MELODY: [u8; 7] = [60, 62, 64, 62, 67, 69, 72];
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq)]
++enum SortMode {
++    Movement,
++    Functional,
+ }
+ 
+-fn orbit_and_inversion(chord: &VoicedChord) -> (String, String) {
+-    let pc_chord = chord.to_pc_chord().expect("valid voiced chord");
+-    let orbit_label = match classify_orbit(&pc_chord) {
+-        Some(orbit) => format!("{}", orbit),
+-        None => "unknown".to_string(),
+-    };
++#[derive(Debug)]
++struct Args {
++    sort: SortMode,
++    export_midi: Option<PathBuf>,
++}
++
++/// Parse the example's optional output sort and MIDI destination arguments.
++///
++/// # Errors
++///
++/// Returns `MissingValue` for a bare `--sort`, `--sort=`, or a missing export
++/// path; `DuplicateFlag` for repeated logical options; `UnknownFlag` for other
++/// flags; and `InvalidValue` for a nonempty unsupported sort value.
++fn parse_args(args: impl IntoIterator<Item = String>) -> Result<Args, support::ArgumentError> {
++    let mut args = args.into_iter().peekable();
++    let mut sort = None;
++    let mut export_midi = None;
++    while let Some(arg) = args.next() {
++        if let Some(value) = arg.strip_prefix("--sort=") {
++            if sort.is_some() {
++                return Err(support::ArgumentError::DuplicateFlag {
++                    flag: "--sort".to_owned(),
++                });
++            }
++            sort = Some(match value {
++                "" => {
++                    return Err(ArgumentError::MissingValue {
++                        flag: "--sort".to_owned(),
++                    });
++                }
++                "movement" => SortMode::Movement,
++                "functional" => SortMode::Functional,
++                other => {
++                    return Err(invalid_value(
++                        "--sort",
++                        other,
++                        "expected movement or functional",
++                    ))
++                }
++            });
++        } else if arg == "--sort" {
++            return Err(support::ArgumentError::MissingValue {
++                flag: "--sort".to_owned(),
++            });
++        } else if arg == "--export-midi" {
++            if export_midi.is_some() {
++                return Err(support::ArgumentError::DuplicateFlag { flag: arg });
++            }
++            export_midi = Some(PathBuf::from(support::take_value(
++                &mut args,
++                "--export-midi",
++            )?));
++        } else {
++            return Err(support::ArgumentError::UnknownFlag { flag: arg });
++        }
++    }
++    Ok(Args {
++        sort: sort.unwrap_or(SortMode::Movement),
++        export_midi,
++    })
++}
+ 
+-    let chord_pcs: [u8; 4] = chord.pitches().map(|p| p % 12);
++fn midi_to_name(midi: u8) -> String {
++    format!("{}{}", pc_to_note_name(midi % 12), (midi / 12) as i8 - 1)
++}
++
++fn domain_error(
++    context: impl Into<String>,
++    source: impl std::error::Error + Send + Sync + 'static,
++) -> ExampleError {
++    ExampleError::Domain {
++        context: context.into(),
++        source: Box::new(source),
++    }
++}
+ 
+-    // Check quintal cycle
+-    let q_root = quintal_root(&pc_chord, 3).expect("legal chord");
++/// Describe a physical OTH chord's orbit and matching inversion cycle.
++///
++/// # Errors
++///
++/// Returns original projection, root, or cycle errors rather than panicking.
++fn orbit_and_inversion(chord: &VoicedChord) -> Result<(String, String), ExampleError> {
++    let pc_chord = chord
++        .to_pc_chord()
++        .map_err(|source| domain_error("project harmonized chord", source))?;
++    let orbit = classify_orbit(&pc_chord).ok_or_else(|| {
++        ExampleError::Arguments(invalid_value(
++            "harmonization result",
++            &format!("{:?}", pc_chord.pcs()),
++            "not classified in the OTH space",
++        ))
++    })?;
++    let chord_pcs = chord.pitches().map(|pitch| pitch % 12);
++    let q_root = quintal_root(&pc_chord, 3)
++        .map_err(|source| domain_error("display quintal root", source))?;
+     let q_cycle =
+-        inversion_cycle(&q_root).expect("scientific octave 3 chord has a safe full cycle");
+-    if let Some(idx) = q_cycle
++        inversion_cycle(&q_root).map_err(|source| domain_error("display quintal cycle", source))?;
++    if let Some(index) = q_cycle
+         .iter()
+-        .position(|vc| vc.pitches().map(|p| p % 12) == chord_pcs)
++        .position(|value| value.pitches().map(|pitch| pitch % 12) == chord_pcs)
+     {
+-        return (orbit_label, format!("quintal inv {}", idx));
++        return Ok((format!("{}", orbit), format!("quintal inv {index}")));
+     }
+-
+-    // Check quartal cycle
+-    let qv_root = quartal_root(&pc_chord, 3).expect("legal chord");
+-    let qv_cycle = quartal_inversion_cycle(&qv_root)
+-        .expect("scientific octave 3 chord has a safe full quartal cycle");
+-    if let Some(idx) = qv_cycle
++    let quartal_root = quartal_root(&pc_chord, 3)
++        .map_err(|source| domain_error("display quartal root", source))?;
++    let quartal_cycle = quartal_inversion_cycle(&quartal_root)
++        .map_err(|source| domain_error("display quartal cycle", source))?;
++    if let Some(index) = quartal_cycle
+         .iter()
+-        .position(|vc| vc.as_voiced().pitches().map(|p| p % 12) == chord_pcs)
++        .position(|value| value.as_voiced().pitches().map(|pitch| pitch % 12) == chord_pcs)
+     {
+-        return (orbit_label, format!("quartal inv {}", idx));
++        return Ok((format!("{}", orbit), format!("quartal inv {index}")));
+     }
++    Ok((format!("{}", orbit), "unknown inv".to_owned()))
++}
+ 
+-    (orbit_label, "unknown inv".to_string())
++/// Classify the chord's projected pitch-class set into a functional region.
++///
++/// # Errors
++///
++/// Returns `ExampleError::Domain` with the original projection error if the
++/// physical voicing cannot form a pitch-class set. `Ok(None)` is a valid
++/// projection whose set is outside the OTH orbit classification.
++fn chord_region(chord: &VoicedChord) -> Result<Option<FunctionalRegion>, ExampleError> {
++    let pc = chord
++        .to_pc_chord()
++        .map_err(|source| domain_error("classify harmonized chord", source))?;
++    Ok(classify_orbit(&pc).map(|orbit| orbit.functional_region()))
+ }
+ 
+-fn print_harmonization(results: &[Harmonization], label: &str) {
+-    println!("=== {} ===\n", label);
+-    for (i, h) in results.iter().enumerate() {
+-        println!(
+-            "Progression {} (total movement: {} semitones)",
+-            i + 1,
+-            h.total_movement()
+-        );
+-        for (pos, chord) in h.chords().iter().enumerate() {
+-            let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
+-            let (orbit, inv) = orbit_and_inversion(chord);
+-            println!(
+-                "  Position {}: {} (Orbit: {}, {})",
+-                pos + 1,
++/// Render movement-ranked progressions and their physical voice positions.
++///
++/// # Errors
++///
++/// Returns the original typed projection, root, or inversion-cycle failure
++/// encountered while describing a chord.
++fn print_harmonization(results: &[Harmonization], label: &str) -> Result<String, ExampleError> {
++    let mut text = format!("=== {} ===\n\n", label);
++    for (index, harmonization) in results.iter().enumerate() {
++        text.push_str(&format!(
++            "Progression {} (total movement: {} semitones)\n",
++            index + 1,
++            harmonization.total_movement()
++        ));
++        for (position, chord) in harmonization.chords().iter().enumerate() {
++            let names: Vec<String> = chord
++                .pitches()
++                .iter()
++                .map(|&pitch| midi_to_name(pitch))
++                .collect();
++            let (orbit, inversion) = orbit_and_inversion(chord)?;
++            text.push_str(&format!(
++                "  Position {}: {} (Orbit: {}, {})\n",
++                position + 1,
+                 names.join("\u{2013}"),
+                 orbit,
+-                inv
+-            );
++                inversion
++            ));
+         }
+-        if !h.per_step_movements().is_empty() {
+-            println!("  Step costs: {:?}", h.per_step_movements());
+-        }
+-        println!();
+-    }
+-}
+-
+-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+-enum SortMode {
+-    Movement,
+-    Functional,
+-}
+-
+-fn parse_sort_mode(args: &[String]) -> Result<SortMode, String> {
+-    for arg in args {
+-        if let Some(value) = arg.strip_prefix("--sort=") {
+-            return match value {
+-                "movement" => Ok(SortMode::Movement),
+-                "functional" => Ok(SortMode::Functional),
+-                other => Err(format!(
+-                    "unknown --sort value: {:?} (expected one of: movement, functional)",
+-                    other
+-                )),
+-            };
++        if !harmonization.per_step_movements().is_empty() {
++            text.push_str(&format!(
++                "  Step costs: {:?}\n",
++                harmonization.per_step_movements()
++            ));
+         }
++        text.push('\n');
+     }
+-    Ok(SortMode::Movement)
++    Ok(text)
+ }
+ 
+-fn chord_region(chord: &VoicedChord) -> Option<FunctionalRegion> {
+-    chord
+-        .to_pc_chord()
+-        .ok()
+-        .and_then(|pc| classify_orbit(&pc))
+-        .map(|orb| orb.functional_region())
+-}
+-
+-fn print_harmonization_functional(results: &[Harmonization], label: &str) {
+-    println!("=== {} ===\n", label);
+-    for (i, h) in results.iter().enumerate() {
+-        let pathway_matches = match_functional_pathways(h);
+-        let trajectory = classify_trajectory(h);
+-
+-        let pathway_summary: String = if pathway_matches.is_empty() {
+-            "no pathways".to_string()
++/// Render progression pathways, trajectories, and per-chord functional labels.
++///
++/// # Errors
++///
++/// Returns the original typed projection, root, or inversion-cycle failure
++/// encountered while describing a chord or functional region.
++fn print_harmonization_functional(
++    results: &[Harmonization],
++    label: &str,
++) -> Result<String, ExampleError> {
++    let mut text = format!("=== {} ===\n\n", label);
++    for (index, harmonization) in results.iter().enumerate() {
++        let matches = match_functional_pathways(harmonization);
++        let trajectory = classify_trajectory(harmonization);
++        let pathway_summary = if matches.is_empty() {
++            "no pathways".to_owned()
+         } else {
+-            pathway_matches
++            matches
+                 .iter()
+-                .map(|m| {
++                .map(|matched| {
+                     format!(
+                         "{}@{}\u{2013}{}",
+-                        m.pathway,
+-                        m.start_position + 1,
+-                        m.end_position + 1
++                        matched.pathway,
++                        matched.start_position + 1,
++                        matched.end_position + 1
+                     )
+                 })
+                 .collect::<Vec<_>>()
+                 .join(", ")
+         };
+-
+-        println!(
+-            "Progression {} (total movement: {} semitones | {}, {})",
+-            i + 1,
+-            h.total_movement(),
++        text.push_str(&format!(
++            "Progression {} (total movement: {} semitones | {}, {})\n",
++            index + 1,
++            harmonization.total_movement(),
+             pathway_summary,
+             trajectory
+-        );
+-        for (pos, chord) in h.chords().iter().enumerate() {
+-            let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
+-            let (orbit, inv) = orbit_and_inversion(chord);
+-            let region = chord_region(chord)
+-                .map(|r| format!("{}", r))
+-                .unwrap_or_else(|| "?".to_string());
+-            println!(
+-                "  Position {}: {} [{}] (Orbit: {}, {})",
+-                pos + 1,
++        ));
++        for (position, chord) in harmonization.chords().iter().enumerate() {
++            let names: Vec<String> = chord
++                .pitches()
++                .iter()
++                .map(|&pitch| midi_to_name(pitch))
++                .collect();
++            let (orbit, inversion) = orbit_and_inversion(chord)?;
++            let region = chord_region(chord)?
++                .map(|value| format!("{value}"))
++                .unwrap_or_else(|| "?".to_owned());
++            text.push_str(&format!(
++                "  Position {}: {} [{}] (Orbit: {}, {})\n",
++                position + 1,
+                 names.join("\u{2013}"),
+                 region,
+                 orbit,
+-                inv
+-            );
++                inversion
++            ));
+         }
+-        if !h.per_step_movements().is_empty() {
+-            println!("  Step costs: {:?}", h.per_step_movements());
++        if !harmonization.per_step_movements().is_empty() {
++            text.push_str(&format!(
++                "  Step costs: {:?}\n",
++                harmonization.per_step_movements()
++            ));
+         }
+-        println!();
++        text.push('\n');
+     }
++    Ok(text)
+ }
+ 
+-fn export_midi(
+-    path: &PathBuf,
+-    melody: &[u8],
+-    results: &[&Harmonization],
+-) -> Result<(), Box<dyn std::error::Error>> {
+-    let ticks_per_quarter = 480u16;
+-    let eighth_note = (ticks_per_quarter / 2) as u32;
+-    let melody_len = melody.len();
+-
+-    // Track 0: conductor (time signature + tempo)
+-    let mut conductor: Track = Vec::new();
+-
+-    // Time signature: melody_len / 8
+-    // Format: nn dd cc bb where nn=numerator, dd=log2(denominator), cc=clocks, bb=32nds
+-    let time_sig_data = [melody_len as u8, 3, 24, 8]; // N/8
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::TimeSignature(
+-            time_sig_data[0],
+-            time_sig_data[1],
+-            time_sig_data[2],
+-            time_sig_data[3],
+-        )),
+-    });
+-
+-    // Tempo: 120 BPM = 500000 microseconds per quarter
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::Tempo(u24::new(500_000))),
+-    });
+-
+-    // End of conductor track
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+-    });
+-
+-    // Track 1: Melody (treble clef, channel 0)
+-    let mut treble: Track = Vec::new();
+-
+-    // Program change: Acoustic Grand Piano (program 0)
+-    treble.push(TrackEvent {
+-        delta: u28::new(0),
++/// Build and encode the complete fixed-melody MIDI export before opening a path.
++///
++/// # Errors
++///
++/// Returns raw-key, numerator, tick-duration, or midly encoding failures.
++fn encode_midi(melody: &[u8], results: &[&Harmonization]) -> Result<Vec<u8>, ExampleError> {
++    for &pitch in melody {
++        midi_key(u16::from(pitch))?;
++    }
++    let numerator = support::time_signature_numerator(melody.len())?;
++    let eighth_note = note_duration(240)?;
++    let conductor = vec![
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(numerator, 3, 24, 8)),
++        },
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::Tempo(support::midi_tempo(500_000)?)),
++        },
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
++        },
++    ];
++    let mut treble: Track = vec![TrackEvent {
++        delta: midly::num::u28::new(0),
+         kind: TrackEventKind::Midi {
+             channel: u4::new(0),
+             message: MidiMessage::ProgramChange {
+-                program: u7::new(0),
++                program: midi_key(0)?,
+             },
+         },
+-    });
+-
+-    // Repeat melody for each progression (one measure per progression)
+-    for _ in 0..results.len() {
+-        for &pitch in melody.iter() {
+-            // Note on (delta=0: immediately after previous note-off)
++    }];
++    for _ in results {
++        for &pitch in melody {
+             treble.push(TrackEvent {
+-                delta: u28::new(0),
++                delta: midly::num::u28::new(0),
+                 kind: TrackEventKind::Midi {
+                     channel: u4::new(0),
+                     message: MidiMessage::NoteOn {
+-                        key: u7::new(pitch),
+-                        vel: u7::new(80),
++                        key: midi_key(u16::from(pitch))?,
++                        vel: midi_key(80)?,
+                     },
+                 },
+             });
+-
+-            // Note off after one eighth note
+             treble.push(TrackEvent {
+-                delta: u28::new(eighth_note),
++                delta: eighth_note,
+                 kind: TrackEventKind::Midi {
+                     channel: u4::new(0),
+                     message: MidiMessage::NoteOff {
+-                        key: u7::new(pitch),
+-                        vel: u7::new(0),
++                        key: midi_key(u16::from(pitch))?,
++                        vel: midi_key(0)?,
+                     },
+                 },
+             });
+         }
+     }
+-
+     treble.push(TrackEvent {
+-        delta: u28::new(0),
++        delta: midly::num::u28::new(0),
+         kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+     });
+-
+-    // Track 2: Harmony (bass clef, channel 1)
+-    let mut bass: Track = Vec::new();
+-
+-    // Program change: Acoustic Grand Piano (program 0) on channel 1
+-    bass.push(TrackEvent {
+-        delta: u28::new(0),
++    let mut bass: Track = vec![TrackEvent {
++        delta: midly::num::u28::new(0),
+         kind: TrackEventKind::Midi {
+             channel: u4::new(1),
+             message: MidiMessage::ProgramChange {
+-                program: u7::new(0),
++                program: midi_key(0)?,
+             },
+         },
+-    });
+-
++    }];
+     for result in results {
+-        for chord in result.chords().iter() {
+-            // All 4 chord notes on simultaneously (delta=0 for all)
++        for chord in result.chords() {
+             for &pitch in chord.pitches().iter() {
+                 bass.push(TrackEvent {
+-                    delta: u28::new(0),
++                    delta: midly::num::u28::new(0),
+                     kind: TrackEventKind::Midi {
+                         channel: u4::new(1),
+                         message: MidiMessage::NoteOn {
+-                            key: u7::new(pitch),
+-                            vel: u7::new(70),
++                            key: midi_key(u16::from(pitch))?,
++                            vel: midi_key(70)?,
+                         },
+                     },
+                 });
+             }
+-
+-            // All 4 notes off after one eighth note
+-            for (voice_idx, &pitch) in chord.pitches().iter().enumerate() {
+-                let delta = if voice_idx == 0 { eighth_note } else { 0 };
+-
++            for (voice, &pitch) in chord.pitches().iter().enumerate() {
+                 bass.push(TrackEvent {
+-                    delta: u28::new(delta),
++                    delta: if voice == 0 {
++                        eighth_note
++                    } else {
++                        midly::num::u28::new(0)
++                    },
+                     kind: TrackEventKind::Midi {
+                         channel: u4::new(1),
+                         message: MidiMessage::NoteOff {
+-                            key: u7::new(pitch),
+-                            vel: u7::new(0),
++                            key: midi_key(u16::from(pitch))?,
++                            vel: midi_key(0)?,
+                         },
+                     },
+                 });
+             }
+         }
+     }
+-
+     bass.push(TrackEvent {
+-        delta: u28::new(0),
++        delta: midly::num::u28::new(0),
+         kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+     });
+-
+     let smf = Smf {
+         header: Header {
+             format: Format::Parallel,
+-            timing: Timing::Metrical(u15::new(ticks_per_quarter)),
++            timing: Timing::Metrical(u15::new(480)),
+         },
+         tracks: vec![conductor, treble, bass],
+     };
+-
+-    let mut buf = Vec::new();
+-    smf.write(&mut buf)?;
+-    fs::write(path, &buf)?;
+-
+-    println!(
+-        "Exported {} progressions ({} measures of {}/8) to {:?}",
+-        results.len(),
+-        results.len(),
+-        melody_len,
+-        path
+-    );
+-
+-    Ok(())
++    encode_smf(&smf)
+ }
+ 
+-fn main() -> Result<(), Box<dyn std::error::Error>> {
+-    let args: Vec<String> = env::args().collect();
+-    let midi_path = args
+-        .iter()
+-        .position(|a| a == "--export-midi")
+-        .map(|i| PathBuf::from(&args[i + 1]));
+-
+-    let sort_mode = match parse_sort_mode(&args) {
+-        Ok(mode) => mode,
+-        Err(msg) => {
+-            eprintln!("Error: {}", msg);
+-            std::process::exit(1);
+-        }
+-    };
+-
+-    let melody: Vec<u8> = vec![60, 62, 64, 62, 67, 69, 72];
+-
+-    let print_fn: fn(&[Harmonization], &str) = match sort_mode {
+-        SortMode::Movement => print_harmonization,
+-        SortMode::Functional => print_harmonization_functional,
+-    };
+-
+-    // Example A: C4-D4-E4-D4-G4-A4-C5 melody, default options, K=5
+-    println!(
+-        "Melody: C4\u{2013}D4\u{2013}E4\u{2013}D4\u{2013}G4\u{2013}A4\u{2013}C5 (MIDI 60, 62, 64, 62, 67, 69, 72)\n"
+-    );
++/// Run all three fixed teaching scopes, prepare text, and only then write optional MIDI.
++///
++/// # Errors
++///
++/// Returns the original typed harmonization/presentation/MIDI/file errors before stdout.
++fn run(args: Args) -> Result<String, ExampleError> {
++    for &pitch in &MELODY {
++        midi_key(u16::from(pitch))?;
++    }
++    let melody = MELODY.to_vec();
+     let mut results = harmonize_melody(
+         MelodyInput::Pitches(melody.clone()),
+         HarmonizeOptions {
+             k: 5,
+             ..Default::default()
+         },
+-    )?;
+-    if sort_mode == SortMode::Functional {
+-        results.sort_by(|a, b| {
+-            let a_matches = match_functional_pathways(a).len();
+-            let b_matches = match_functional_pathways(b).len();
+-            b_matches
+-                .cmp(&a_matches)
+-                .then(a.total_movement().cmp(&b.total_movement()))
+-        });
+-    }
+-    print_fn(&results, "Both dualities (quintal + quartal), K=5");
+-
+-    // Example B: Same melody, quintal voicings only, K=3
++    )
++    .map_err(|source| domain_error("harmonize both dualities", source))?;
+     let mut quintal_results = harmonize_melody(
+         MelodyInput::Pitches(melody.clone()),
+         HarmonizeOptions {
+@@ -386,19 +412,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+             duality: DualityScope::QuintalOnly,
+             ..Default::default()
+         },
+-    )?;
+-    if sort_mode == SortMode::Functional {
+-        quintal_results.sort_by(|a, b| {
+-            let a_matches = match_functional_pathways(a).len();
+-            let b_matches = match_functional_pathways(b).len();
+-            b_matches
+-                .cmp(&a_matches)
+-                .then(a.total_movement().cmp(&b.total_movement()))
+-        });
+-    }
+-    print_fn(&quintal_results, "Quintal only, K=3");
+-
+-    // Example C: Same melody, quartal voicings only, K=3
++    )
++    .map_err(|source| domain_error("harmonize quintal scope", source))?;
+     let mut quartal_results = harmonize_melody(
+         MelodyInput::Pitches(melody.clone()),
+         HarmonizeOptions {
+@@ -406,46 +421,184 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
+             duality: DualityScope::QuartalOnly,
+             ..Default::default()
+         },
+-    )?;
+-    if sort_mode == SortMode::Functional {
++    )
++    .map_err(|source| domain_error("harmonize quartal scope", source))?;
++    if args.sort == SortMode::Functional {
++        results.sort_by(|a, b| {
++            match_functional_pathways(b)
++                .len()
++                .cmp(&match_functional_pathways(a).len())
++                .then(a.total_movement().cmp(&b.total_movement()))
++        });
++        quintal_results.sort_by(|a, b| {
++            match_functional_pathways(b)
++                .len()
++                .cmp(&match_functional_pathways(a).len())
++                .then(a.total_movement().cmp(&b.total_movement()))
++        });
+         quartal_results.sort_by(|a, b| {
+-            let a_matches = match_functional_pathways(a).len();
+-            let b_matches = match_functional_pathways(b).len();
+-            b_matches
+-                .cmp(&a_matches)
++            match_functional_pathways(b)
++                .len()
++                .cmp(&match_functional_pathways(a).len())
+                 .then(a.total_movement().cmp(&b.total_movement()))
+         });
+     }
+-    print_fn(&quartal_results, "Quartal only, K=3");
+-
+-    // MIDI export if requested — includes all progressions from all sections
+-    if let Some(path) = midi_path {
++    let mut text = "Melody: C4\u{2013}D4\u{2013}E4\u{2013}D4\u{2013}G4\u{2013}A4\u{2013}C5 (MIDI 60, 62, 64, 62, 67, 69, 72)\n\n".to_owned();
++    let present = if args.sort == SortMode::Movement {
++        print_harmonization
++    } else {
++        print_harmonization_functional
++    };
++    text.push_str(&present(
++        &results,
++        "Both dualities (quintal + quartal), K=5",
++    )?);
++    text.push_str(&present(&quintal_results, "Quintal only, K=3")?);
++    text.push_str(&present(&quartal_results, "Quartal only, K=3")?);
++    if let Some(path) = &args.export_midi {
+         let mut all_results: Vec<&Harmonization> = Vec::new();
+         all_results.extend(results.iter());
+         all_results.extend(quintal_results.iter());
+         all_results.extend(quartal_results.iter());
+-        export_midi(&path, &melody, &all_results)?;
++        let bytes = encode_midi(&melody, &all_results)?;
++        support::write_midi(path, &bytes)?;
++        text.push_str(&format!(
++            "Exported {} progressions ({} measures of {}/8) to {:?}\n",
++            all_results.len(),
++            all_results.len(),
++            melody.len(),
++            path
++        ));
+     }
++    Ok(text)
++}
+ 
+-    Ok(())
++fn main() -> std::process::ExitCode {
++    let args = match parse_args(env::args().skip(1)) {
++        Ok(args) => args,
++        Err(error) => return support::finish(Err(ExampleError::Arguments(error))),
++    };
++    support::finish(run(args))
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn parse_sort_mode_preserves_equals_grammar_and_recovers_errors() {
++        assert_eq!(
++            parse_args(Vec::<String>::new()).unwrap().sort,
++            SortMode::Movement
++        );
++        assert_eq!(
++            parse_args(["--sort=functional"].map(str::to_owned))
++                .unwrap()
++                .sort,
++            SortMode::Functional
++        );
++        for args in [
++            vec!["--sort"],
++            vec!["--sort movement"],
++            vec!["--sort=movement", "--sort=functional"],
++            vec!["--bad"],
++        ] {
++            assert!(parse_args(args.into_iter().map(str::to_owned)).is_err());
++        }
++        assert!(matches!(
++            parse_args(["--sort="].map(str::to_owned)),
++            Err(ArgumentError::MissingValue { flag }) if flag == "--sort"
++        ));
++        assert!(parse_args(["--export-midi"].map(str::to_owned)).is_err());
++        assert!(
++            parse_args(["--export-midi", "a", "--export-midi", "b"].map(str::to_owned)).is_err()
++        );
++    }
++
+     #[test]
+     fn scientific_octave_contract_keeps_both_stack_labels_on_midi_seed() {
+         let quintal = VoicedChord::new([60, 67, 74, 81]).unwrap();
+         assert_eq!(
+-            orbit_and_inversion(&quintal),
++            orbit_and_inversion(&quintal).unwrap(),
+             ("Q(7,7,7) [major]".into(), "quintal inv 0".into())
+         );
+-
+         let quartal = VoicedChord::new([69, 74, 79, 84]).unwrap();
+         assert_eq!(
+-            orbit_and_inversion(&quartal),
++            orbit_and_inversion(&quartal).unwrap(),
+             ("Q(7,7,7) [major]".into(), "quartal inv 0".into())
+         );
+     }
++
++    #[test]
++    fn fixed_harmonization_has_both_dualities_and_expected_scopes() {
++        let text = run(Args {
++            sort: SortMode::Movement,
++            export_midi: None,
++        })
++        .unwrap();
++        assert!(text.contains("Both dualities (quintal + quartal), K=5"));
++        assert!(text.contains("Quintal only, K=3"));
++        assert!(text.contains("Quartal only, K=3"));
++        assert_eq!(text.matches("Progression ").count(), 11);
++    }
++
++    #[test]
++    fn decoded_harmonize_smf_retains_seven_note_melody_tracks_and_timing() {
++        let both = harmonize_melody(
++            MelodyInput::Pitches(MELODY.to_vec()),
++            HarmonizeOptions {
++                k: 1,
++                ..Default::default()
++            },
++        )
++        .unwrap();
++        let refs: Vec<_> = both.iter().collect();
++        let bytes = encode_midi(&MELODY, &refs).unwrap();
++        let smf = Smf::parse(&bytes).unwrap();
++        assert_eq!(smf.header.format, Format::Parallel);
++        assert_eq!(smf.header.timing, Timing::Metrical(u15::new(480)));
++        assert_eq!(smf.tracks.len(), 3);
++        assert!(matches!(
++            smf.tracks[0][0].kind,
++            TrackEventKind::Meta(MetaMessage::TimeSignature(7, 3, 24, 8))
++        ));
++        assert!(
++            matches!(smf.tracks[0][1].kind, TrackEventKind::Meta(MetaMessage::Tempo(value)) if value.as_int() == 500_000)
++        );
++        let melody_notes: Vec<_> = smf.tracks[1]
++            .iter()
++            .filter_map(|event| match event.kind {
++                TrackEventKind::Midi {
++                    channel,
++                    message: MidiMessage::NoteOn { key, vel },
++                } if channel.as_int() == 0 && vel.as_int() == 80 => Some(key.as_int()),
++                _ => None,
++            })
++            .collect();
++        assert_eq!(melody_notes, MELODY);
++        assert_eq!(
++            smf.tracks[1]
++                .iter()
++                .filter(|event| matches!(
++                    event.kind,
++                    TrackEventKind::Midi {
++                        message: MidiMessage::NoteOff { .. },
++                        ..
++                    }
++                ))
++                .count(),
++            7
++        );
++        assert!(matches!(
++            smf.tracks[0].last().unwrap().kind,
++            TrackEventKind::Meta(MetaMessage::EndOfTrack)
++        ));
++    }
++
++    #[test]
++    fn numerator_conversion_checks_before_narrowing() {
++        assert_eq!(support::time_signature_numerator(7).unwrap(), 7);
++        assert_eq!(support::time_signature_numerator(255).unwrap(), 255);
++        assert!(support::time_signature_numerator(256).is_err());
++    }
+ }
+diff --git a/crates/mt/examples/orbit_progression.rs b/crates/mt/examples/orbit_progression.rs
+index 7e083a5..2e18327 100644
+--- a/crates/mt/examples/orbit_progression.rs
++++ b/crates/mt/examples/orbit_progression.rs
+@@ -10,53 +10,210 @@
+ //!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --root-pitch C3 --inversion 2
+ //!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --export-midi out.mid
+ 
+-use std::env;
+-use std::fs;
+-use std::path::PathBuf;
++use std::{collections::BTreeSet, env, fs, path::PathBuf};
+ 
+-use midly::num::{u15, u24, u28, u4, u7};
++use midly::num::{u15, u4};
+ use midly::{
+     Format, Header, MetaMessage, MidiMessage, Smf, Timing, Track, TrackEvent, TrackEventKind,
+ };
+-
+-use music_comp_mt::note::parse_midi_pitch;
++use music_comp_mt::note::{parse_midi_pitch, NoteError};
+ use music_comp_mt::quintal::{
+     classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, t1, BaseSpace, Orbit, PcChord,
+-    VoicedChord,
++    QuintalError, VoicedChord,
+ };
+ use music_comp_mt::voice_leading::min_voiced_chord_l1;
+ 
++pub mod support;
++use support::{
++    encode_smf, invalid_value, midi_key, note_duration, parse_value, take_value, tempo_for_bpm,
++    write_midi, ArgumentError, ExampleError,
++};
++
++#[derive(Debug)]
++struct Args {
++    input: String,
++    root_pitch: u8,
++    export_midi: Option<PathBuf>,
++    duration_beats: u32,
++    bpm: u32,
++    inversion: usize,
++}
++
++impl Args {
++    /// Parse the existing private example interface once, rejecting duplicate,
++    /// missing, unknown, and invalid values before doing musical work.
++    ///
++    /// # Errors
++    ///
++    /// Returns a recoverable argument error with the responsible flag and,
++    /// where parsing failed, its original standard-library source error.
++    fn parse(args: impl IntoIterator<Item = String>) -> Result<Self, ArgumentError> {
++        let mut args = args.into_iter().peekable();
++        let mut input = None;
++        let mut root_pitch = None;
++        let mut export_midi = None;
++        let mut duration = None;
++        let mut bpm = None;
++        let mut inversion = None;
++
++        while let Some(flag) = args.next() {
++            match flag.as_str() {
++                "--input" => {
++                    if input.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    input = Some(take_value(&mut args, "--input")?);
++                }
++                "--root-pitch" => {
++                    if root_pitch.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    let value = take_value(&mut args, "--root-pitch")?;
++                    root_pitch = Some(parse_midi_pitch(&value).map_err(|source: NoteError| {
++                        ArgumentError::InvalidValue {
++                            flag: "--root-pitch".to_owned(),
++                            value,
++                            reason: source.to_string(),
++                            source: Some(Box::new(source)),
++                        }
++                    })?);
++                }
++                "--export-midi" => {
++                    if export_midi.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    export_midi = Some(PathBuf::from(take_value(&mut args, "--export-midi")?));
++                }
++                "--duration" => {
++                    if duration.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    duration = Some(take_value(&mut args, "--duration")?);
++                }
++                "--bpm" => {
++                    if bpm.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    bpm = Some(parse_value::<u32>(
++                        "--bpm",
++                        take_value(&mut args, "--bpm")?,
++                    )?);
++                }
++                "--inversion" => {
++                    if inversion.is_some() {
++                        return Err(ArgumentError::DuplicateFlag { flag });
++                    }
++                    inversion = Some(parse_value::<usize>(
++                        "--inversion",
++                        take_value(&mut args, "--inversion")?,
++                    )?);
++                }
++                _ => return Err(ArgumentError::UnknownFlag { flag }),
++            }
++        }
++
++        let input = input.ok_or_else(|| ArgumentError::MissingValue {
++            flag: "--input".to_owned(),
++        })?;
++        let duration_beats = match duration.as_deref().unwrap_or("whole") {
++            "whole" => 4,
++            "half" => 2,
++            "quarter" => 1,
++            value => {
++                return Err(invalid_value(
++                    "--duration",
++                    value,
++                    "expected whole, half, or quarter",
++                ))
++            }
++        };
++        let inversion = inversion.unwrap_or(0);
++        if inversion > 3 {
++            return Err(invalid_value(
++                "--inversion",
++                &inversion.to_string(),
++                "expected 0, 1, 2, or 3",
++            ));
++        }
++        let bpm = bpm.unwrap_or(120);
++        tempo_for_bpm(bpm)
++            .map_err(|error| invalid_value("--bpm", &bpm.to_string(), error.to_string()))?;
++
++        Ok(Self {
++            input,
++            root_pitch: root_pitch.unwrap_or(48),
++            export_midi,
++            duration_beats,
++            bpm,
++            inversion,
++        })
++    }
++}
++
+ fn midi_to_name(midi: u8) -> String {
+     let pc = midi % 12;
+     let octave = (midi / 12) as i8 - 1;
+     format!("{}{}", pc_to_note_name(pc), octave)
+ }
+ 
+-fn translate_bottom(chord: &VoicedChord, target: u8) -> Option<VoicedChord> {
++/// Translate a physical chord so its bottom voice reaches a target key.
++///
++/// # Errors
++///
++/// Returns the original checked `VoicedChord` construction error if an
++/// in-range translated tuple is not a valid ascending MIDI chord. A widened
++/// tuple outside MIDI range is the expected finite-search absence (`Ok(None)`).
++fn translate_bottom(chord: &VoicedChord, target: u8) -> Result<Option<VoicedChord>, ExampleError> {
+     let pitches = chord.pitches();
+     let delta = i16::from(target) - i16::from(pitches[0]);
+     let wide = pitches.map(|pitch| i16::from(pitch) + delta);
+     if wide.iter().any(|pitch| !(0..=127).contains(pitch)) {
+-        return None;
++        return Ok(None);
+     }
+-    VoicedChord::new(wide.map(|pitch| pitch as u8)).ok()
++    let translated = wide.map(|pitch| pitch as u8);
++    VoicedChord::new(translated)
++        .map(Some)
++        .map_err(|source| ExampleError::Domain {
++            context: format!("checked translated voicing {translated:?}"),
++            source: Box::new(source),
++        })
+ }
+ 
+-fn parse_input_file(path: &str) -> Result<Vec<(Orbit, usize)>, String> {
+-    let content = fs::read_to_string(path).map_err(|e| format!("cannot read {}: {}", path, e))?;
++/// Read exact named orbits from a UTF-8 text file, skipping blanks and comments.
++///
++/// # Errors
++///
++/// Returns `ExampleError::FileIo` with the original path and I/O source when
++/// reading fails, or `ExampleError::Arguments(InvalidValue)` with the line
++/// number and original orbit text for malformed or empty input.
++fn parse_input_file(path: &str) -> Result<Vec<(Orbit, usize)>, ExampleError> {
++    let content = fs::read_to_string(path).map_err(|source| ExampleError::FileIo {
++        operation: "read orbit input",
++        path: PathBuf::from(path),
++        source,
++    })?;
+     let mut orbits = Vec::new();
+     for (line_num, line) in content.lines().enumerate() {
+         let trimmed = line.trim();
+         if trimmed.is_empty() || trimmed.starts_with('#') {
+             continue;
+         }
+-        let orbit: Orbit = trimmed
+-            .parse()
+-            .map_err(|e| format!("line {}: {}", line_num + 1, e))?;
++        let orbit: Orbit = trimmed.parse().map_err(|reason: String| {
++            ExampleError::Arguments(ArgumentError::InvalidValue {
++                flag: format!("--input line {}", line_num + 1),
++                value: trimmed.to_owned(),
++                reason,
++                source: None,
++            })
++        })?;
+         orbits.push((orbit, line_num + 1));
+     }
+     if orbits.is_empty() {
+-        return Err("input file contains no orbit lines".to_string());
++        return Err(ExampleError::Arguments(invalid_value(
++            "--input",
++            path,
++            "file contains no orbit lines",
++        )));
+     }
+     Ok(orbits)
+ }
+@@ -70,352 +227,343 @@ fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {
+         .collect()
+ }
+ 
++fn domain_error(
++    context: impl Into<String>,
++    source: impl std::error::Error + Send + Sync + 'static,
++) -> ExampleError {
++    ExampleError::Domain {
++        context: context.into(),
++        source: Box::new(source),
++    }
++}
++
++fn unplayable_error(orbit: Orbit, root_pc: u8, root_pitch: u8, detail: &str) -> ExampleError {
++    ExampleError::Arguments(invalid_value(
++        "--root-pitch",
++        &root_pitch.to_string(),
++        format!(
++            "{detail} for orbit {orbit:?} at pitch class {}",
++            pc_to_note_name(root_pc)
++        ),
++    ))
++}
++
++/// Select the requested orbit's first matching legal physical placement.
++///
++/// # Errors
++///
++/// Returns a typed domain error from root/cycle construction or a named
++/// recoverable argument error when no permitted physical placement exists.
+ fn place_first_chord(
+     orbit: Orbit,
+     root_pitch: u8,
+     space: &BaseSpace,
+-) -> Result<VoicedChord, String> {
++) -> Result<VoicedChord, ExampleError> {
+     let root_pc = root_pitch % 12;
+     let orbit_chords = chords_in_orbit(orbit, space);
+-
+-    // Find all PcChords in the orbit whose quintal root starts at root_pc
+-    // (i.e., quintal_root(pc, octave).pitches[0] % 12 == root_pc)
+-    let mut matching_chords: Vec<&PcChord> = Vec::new();
++    let mut matching_chords = Vec::new();
+     for pc_chord in &orbit_chords {
+-        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
++        let root = quintal_root(pc_chord, 3)
++            .map_err(|source: QuintalError| domain_error("reference quintal root", source))?;
+         if root.pitches()[0] % 12 == root_pc {
+             matching_chords.push(pc_chord);
+         }
+     }
+-
+-    // Preserve lexical matching order and skip only candidates that cannot be
+-    // translated to the exact requested register.
+     matching_chords.sort_by_key(|pc| pc.pcs());
+     for pc_chord in &matching_chords {
+-        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+-        if let Some(shifted) = translate_bottom(&root, root_pitch) {
++        let root = quintal_root(pc_chord, 3)
++            .map_err(|source: QuintalError| domain_error("reference quintal root", source))?;
++        if let Some(shifted) = translate_bottom(&root, root_pitch)? {
+             return Ok(shifted);
+         }
+     }
+     if !matching_chords.is_empty() {
+-        return Err(format!(
+-            "orbit {:?} has a root-position match for {}, but pitch {} makes every matching voicing unplayable",
++        return Err(unplayable_error(
+             orbit,
+-            pc_to_note_name(root_pc),
+-            root_pitch
++            root_pc,
++            root_pitch,
++            "all root-position matches are outside MIDI range",
+         ));
+     }
+ 
+-    // Root position had no match. Try each containing chord in lexical order
+-    // and keep the existing first matching inversion policy within that chord.
+     let mut has_pc: Vec<&PcChord> = orbit_chords
+         .iter()
+         .filter(|pc| pc.pcs().contains(&root_pc))
+         .collect();
+     has_pc.sort_by_key(|pc| pc.pcs());
+     if has_pc.is_empty() {
+-        let valid_pcs: std::collections::BTreeSet<u8> = orbit_chords
+-            .iter()
+-            .flat_map(|pc| pc.pcs().into_iter())
+-            .collect();
++        let valid_pcs: BTreeSet<u8> = orbit_chords.iter().flat_map(|pc| pc.pcs()).collect();
+         let names: Vec<&str> = valid_pcs.iter().map(|&pc| pc_to_note_name(pc)).collect();
+-        return Err(format!(
+-            "orbit {:?} has no chord containing PC {}; valid PCs: {}",
++        return Err(unplayable_error(
+             orbit,
+-            pc_to_note_name(root_pc),
+-            names.join(", ")
++            root_pc,
++            root_pitch,
++            &format!(
++                "no chord contains requested pitch class; valid PCs: {}",
++                names.join(", ")
++            ),
+         ));
+     }
+-    let mut has_matching_inversion = false;
++    let mut had_matching_inversion = false;
+     for pc_chord in has_pc {
+-        let root = quintal_root(pc_chord, 3).map_err(|e| e.to_string())?;
+-        let cycle = inversion_cycle(&root).map_err(|e| e.to_string())?;
++        let root = quintal_root(pc_chord, 3)
++            .map_err(|source: QuintalError| domain_error("reference quintal root", source))?;
++        let cycle = inversion_cycle(&root)
++            .map_err(|source: QuintalError| domain_error("reference inversion cycle", source))?;
+         if let Some(candidate) = cycle.iter().find(|inv| inv.pitches()[0] % 12 == root_pc) {
+-            has_matching_inversion = true;
+-            if let Some(shifted) = translate_bottom(candidate, root_pitch) {
++            had_matching_inversion = true;
++            if let Some(shifted) = translate_bottom(candidate, root_pitch)? {
+                 return Ok(shifted);
+             }
+         }
+     }
+-    if has_matching_inversion {
+-        Err(format!(
+-            "orbit {:?} has a matching inversion for {}, but pitch {} makes every matching voicing unplayable",
+-            orbit,
+-            pc_to_note_name(root_pc),
+-            root_pitch
+-        ))
++    let detail = if had_matching_inversion {
++        "all permitted matching inversions are outside MIDI range"
+     } else {
+-        Err(format!(
+-            "orbit {:?} contains PC {}, but no permitted inversion has it as bottom voice",
+-            orbit,
+-            pc_to_note_name(root_pc)
+-        ))
+-    }
++        "no permitted inversion has the requested bottom pitch class"
++    };
++    Err(unplayable_error(orbit, root_pc, root_pitch, detail))
+ }
+ 
++/// Add a finite per-edge movement to the accumulated total.
++///
++/// # Errors
++///
++/// Returns `ExampleError::MovementOverflow` if the widened `u32` edge cannot
++/// be added to the current `u64` total.
++fn checked_total(total: u64, edge: u32) -> Result<u64, ExampleError> {
++    total
++        .checked_add(u64::from(edge))
++        .ok_or(ExampleError::MovementOverflow)
++}
++
++/// Pick the least-cost root-position chord using the existing cost/bottom/set tie order.
++///
++/// # Errors
++///
++/// Propagates actual checked root, translation, and cycle construction errors;
++/// returns a recoverable argument error only when no finite candidate exists.
+ fn pick_next_chord(
+     prev: &VoicedChord,
+     orbit: Orbit,
+     space: &BaseSpace,
+-) -> Result<VoicedChord, String> {
++) -> Result<VoicedChord, ExampleError> {
+     let orbit_chords = chords_in_orbit(orbit, space);
+     let low_octave = (i16::from(prev.pitches()[0]) / 12 - 2).max(-1);
+     let high_octave = i16::from(prev.pitches()[3]) / 12;
+-
+-    let mut best: Option<(u32, VoicedChord, [u8; 4])> = None;
++    let mut best: Option<(u64, VoicedChord, [u8; 4])> = None;
+ 
+     for pc_chord in &orbit_chords {
++        let reference = quintal_root(pc_chord, 3)
++            .map_err(|source: QuintalError| domain_error("reference quintal root", source))?;
+         for base_octave in low_octave..=high_octave {
+-            let reference = match quintal_root(pc_chord, 3) {
+-                Ok(r) => r,
+-                Err(_) => continue,
+-            };
+-            let target_bottom = 12 * (base_octave + 1) + i16::from(reference.pitches()[0] % 12);
+-            let Ok(target_bottom) = u8::try_from(target_bottom) else {
++            let bottom = 12 * (base_octave + 1) + i16::from(reference.pitches()[0] % 12);
++            if !(0..=127).contains(&bottom) {
+                 continue;
+-            };
+-            let Some(root) = translate_bottom(&reference, target_bottom) else {
++            }
++            let Some(root) = translate_bottom(&reference, bottom as u8)? else {
+                 continue;
+             };
+-            // Only consider root position (inversion 0) for voice-leading
+-            if root.pitches().iter().any(|&p| p > 127) {
+-                continue;
+-            }
+-            let cost = min_voiced_chord_l1(prev, &root);
++            let edge = min_voiced_chord_l1(prev, &root);
++            let cost = u64::from(edge);
++            let pcs = pc_chord.pcs();
+             let dominated = match &best {
+-                Some((best_cost, best_vc, best_pcs)) => {
++                Some((best_cost, best_chord, best_pcs)) => {
+                     cost < *best_cost
+-                        || (cost == *best_cost && root.pitches()[0] < best_vc.pitches()[0])
++                        || (cost == *best_cost && root.pitches()[0] < best_chord.pitches()[0])
+                         || (cost == *best_cost
+-                            && root.pitches()[0] == best_vc.pitches()[0]
+-                            && pc_chord.pcs() < *best_pcs)
++                            && root.pitches()[0] == best_chord.pitches()[0]
++                            && pcs < *best_pcs)
+                 }
+                 None => true,
+             };
+             if dominated {
+-                best = Some((cost, root, pc_chord.pcs()));
++                best = Some((cost, root, pcs));
+             }
+         }
+     }
+-
+-    best.map(|(_, vc, _)| vc)
+-        .ok_or_else(|| format!("no valid candidate in orbit {:?}", orbit))
++    best.map(|(_, chord, _)| chord).ok_or_else(|| {
++        ExampleError::Arguments(invalid_value(
++            "orbit",
++            &format!("{orbit:?}"),
++            "no finite root-position candidate",
++        ))
++    })
+ }
+ 
+-fn export_midi(
+-    path: &PathBuf,
++/// Build and fully encode a MIDI file in memory.
++///
++/// # Errors
++///
++/// Returns finite MIDI validation or the exact midly encoding error.
++fn encode_midi(
+     chords: &[VoicedChord],
+     bpm: u32,
+     duration_beats: u32,
+-) -> Result<(), Box<dyn std::error::Error>> {
++) -> Result<Vec<u8>, ExampleError> {
+     let ticks_per_quarter: u16 = 480;
+-    let note_duration = ticks_per_quarter as u32 * duration_beats;
+-
+-    let mut conductor: Track = Vec::new();
+-    // Time signature: 4/4
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),
+-    });
+-    // Tempo
+-    let microseconds_per_beat = 60_000_000 / bpm;
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::Tempo(u24::new(microseconds_per_beat))),
+-    });
+-    conductor.push(TrackEvent {
+-        delta: u28::new(0),
+-        kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+-    });
+-
+-    let mut track: Track = Vec::new();
+-    track.push(TrackEvent {
+-        delta: u28::new(0),
++    let note_ticks = 480_u64
++        .checked_mul(u64::from(duration_beats))
++        .ok_or(ExampleError::MovementOverflow)?;
++    let note_ticks = note_duration(note_ticks)?;
++    let tempo = tempo_for_bpm(bpm)?;
++    let mut conductor: Track = vec![
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),
++        },
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::Tempo(tempo)),
++        },
++        TrackEvent {
++            delta: midly::num::u28::new(0),
++            kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
++        },
++    ];
++    let mut track: Track = vec![TrackEvent {
++        delta: midly::num::u28::new(0),
+         kind: TrackEventKind::Midi {
+             channel: u4::new(0),
+             message: MidiMessage::ProgramChange {
+-                program: u7::new(0),
++                program: midi_key(0)?,
+             },
+         },
+-    });
+-
++    }];
+     for chord in chords {
+-        // Note-on for all 4 voices
+         for &pitch in chord.pitches().iter() {
+             track.push(TrackEvent {
+-                delta: u28::new(0),
++                delta: midly::num::u28::new(0),
+                 kind: TrackEventKind::Midi {
+                     channel: u4::new(0),
+                     message: MidiMessage::NoteOn {
+-                        key: u7::new(pitch),
+-                        vel: u7::new(80),
++                        key: midi_key(u16::from(pitch))?,
++                        vel: midi_key(80)?,
+                     },
+                 },
+             });
+         }
+-        // Note-off after duration
+-        for (i, &pitch) in chord.pitches().iter().enumerate() {
+-            let delta = if i == 0 { note_duration } else { 0 };
++        for (index, &pitch) in chord.pitches().iter().enumerate() {
+             track.push(TrackEvent {
+-                delta: u28::new(delta),
++                delta: if index == 0 {
++                    note_ticks
++                } else {
++                    midly::num::u28::new(0)
++                },
+                 kind: TrackEventKind::Midi {
+                     channel: u4::new(0),
+                     message: MidiMessage::NoteOff {
+-                        key: u7::new(pitch),
+-                        vel: u7::new(0),
++                        key: midi_key(u16::from(pitch))?,
++                        vel: midi_key(0)?,
+                     },
+                 },
+             });
+         }
+     }
+-
+     track.push(TrackEvent {
+-        delta: u28::new(0),
++        delta: midly::num::u28::new(0),
+         kind: TrackEventKind::Meta(MetaMessage::EndOfTrack),
+     });
+-
+     let smf = Smf {
+         header: Header {
+             format: Format::Parallel,
+             timing: Timing::Metrical(u15::new(ticks_per_quarter)),
+         },
+-        tracks: vec![conductor, track],
++        tracks: vec![std::mem::take(&mut conductor), track],
+     };
+-
+-    let mut buf = Vec::new();
+-    smf.write(&mut buf)?;
+-    fs::write(path, &buf)?;
+-    println!("Exported {} chords to {:?}", chords.len(), path);
+-    Ok(())
++    encode_smf(&smf)
+ }
+ 
+-fn main() -> Result<(), Box<dyn std::error::Error>> {
+-    let args: Vec<String> = env::args().collect();
+-
+-    let input_path = args
+-        .iter()
+-        .position(|a| a == "--input")
+-        .map(|i| args[i + 1].clone())
+-        .ok_or("--input <path> is required")?;
+-
+-    let root_pitch_str = args
+-        .iter()
+-        .position(|a| a == "--root-pitch")
+-        .map(|i| args[i + 1].as_str())
+-        .unwrap_or("C3");
+-
+-    let midi_path = args
+-        .iter()
+-        .position(|a| a == "--export-midi")
+-        .map(|i| PathBuf::from(&args[i + 1]));
+-
+-    let duration_str = args
+-        .iter()
+-        .position(|a| a == "--duration")
+-        .map(|i| args[i + 1].as_str())
+-        .unwrap_or("whole");
+-
+-    let bpm: u32 = args
+-        .iter()
+-        .position(|a| a == "--bpm")
+-        .map(|i| args[i + 1].parse().expect("--bpm must be an integer"))
+-        .unwrap_or(120);
+-
+-    let inversion: usize = args
+-        .iter()
+-        .position(|a| a == "--inversion")
+-        .map(|i| {
+-            let v: usize = args[i + 1]
+-                .parse()
+-                .expect("--inversion must be 0, 1, 2, or 3");
+-            if v > 3 {
+-                eprintln!("--inversion must be 0, 1, 2, or 3 (got {})", v);
+-                std::process::exit(1);
+-            }
+-            v
+-        })
+-        .unwrap_or(0);
+-
+-    let duration_beats: u32 = match duration_str {
+-        "whole" => 4,
+-        "half" => 2,
+-        "quarter" => 1,
+-        other => {
+-            eprintln!(
+-                "unknown --duration: {:?} (expected: whole, half, quarter)",
+-                other
+-            );
+-            std::process::exit(1);
+-        }
+-    };
+-
+-    let root_midi = parse_midi_pitch(root_pitch_str)
+-        .map_err(|_| format!("invalid --root-pitch: {:?}", root_pitch_str))?;
+-
+-    let orbit_sequence = parse_input_file(&input_path)?;
++fn run(args: Args) -> Result<String, ExampleError> {
++    let orbit_sequence = parse_input_file(&args.input)?;
+     let space = BaseSpace::new();
+-
+-    // Build the progression
+-    let mut progression: Vec<VoicedChord> = Vec::with_capacity(orbit_sequence.len());
+-
+-    let first = place_first_chord(orbit_sequence[0].0, root_midi, &space)?;
+-    progression.push(first);
+-
+-    for i in 1..orbit_sequence.len() {
+-        let next = pick_next_chord(&progression[i - 1], orbit_sequence[i].0, &space)?;
++    let mut progression = Vec::with_capacity(orbit_sequence.len());
++    progression.push(place_first_chord(
++        orbit_sequence[0].0,
++        args.root_pitch,
++        &space,
++    )?);
++    for (orbit, _) in orbit_sequence.iter().skip(1) {
++        let next = pick_next_chord(
++            progression.last().expect("one initial chord exists"),
++            *orbit,
++            &space,
++        )?;
+         progression.push(next);
+     }
+-
+-    // Apply inversion transform: t1 applied N times to each chord
+-    if inversion > 0 {
+-        for chord in progression.iter_mut() {
+-            for _ in 0..inversion {
+-                *chord = t1(chord).map_err(|error| {
+-                    format!(
+-                        "requested inversion failed for {:?}: {error}",
+-                        chord.pitches()
+-                    )
+-                })?;
+-            }
++    for chord in &mut progression {
++        for _ in 0..args.inversion {
++            *chord = t1(chord).map_err(|source| domain_error("requested inversion", source))?;
+         }
+     }
+ 
+-    // Print the progression
+-    let mut total_cost: u32 = 0;
+-    for (i, chord) in progression.iter().enumerate() {
+-        let orbit = orbit_sequence[i].0;
++    let mut text = String::new();
++    let mut total_cost = 0_u64;
++    for (index, chord) in progression.iter().enumerate() {
++        let orbit = orbit_sequence[index].0;
+         let region = orbit.functional_region();
+-        let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
+-        let step_cost = if i > 0 {
+-            let c = min_voiced_chord_l1(&progression[i - 1], chord);
+-            total_cost += c;
+-            format!("  (L1: {})", c)
++        let names: Vec<String> = chord
++            .pitches()
++            .iter()
++            .map(|&pitch| midi_to_name(pitch))
++            .collect();
++        let step = if index > 0 {
++            let edge = min_voiced_chord_l1(&progression[index - 1], chord);
++            total_cost = checked_total(total_cost, edge)?;
++            format!("  (L1: {})", edge)
+         } else {
+             String::new()
+         };
+-        println!(
+-            "Position {}: {} ({}, {}){}",
+-            i + 1,
++        text.push_str(&format!(
++            "Position {}: {} ({}, {}){}\n",
++            index + 1,
+             names.join("\u{2013}"),
+             orbit,
+             region,
+-            step_cost
+-        );
++            step
++        ));
+     }
+-    println!("\nTotal voice-leading cost: {} semitones", total_cost);
+-
+-    // MIDI export
+-    if let Some(path) = midi_path {
+-        export_midi(&path, &progression, bpm, duration_beats)?;
++    text.push_str(&format!(
++        "\nTotal voice-leading cost: {} semitones\n",
++        total_cost
++    ));
++
++    if let Some(path) = &args.export_midi {
++        let bytes = encode_midi(&progression, args.bpm, args.duration_beats)?;
++        write_midi(path, &bytes)?;
++        text.push_str(&format!(
++            "Exported {} chords to {:?}\n",
++            progression.len(),
++            path
++        ));
+     }
++    Ok(text)
++}
+ 
+-    Ok(())
++fn main() -> std::process::ExitCode {
++    let args = match Args::parse(env::args().skip(1)) {
++        Ok(args) => args,
++        Err(error) => return support::finish(Err(ExampleError::Arguments(error))),
++    };
++    support::finish(run(args))
+ }
+ 
+ #[cfg(test)]
+ mod tests {
+     use super::*;
+ 
++    fn args(input: String, rest: &[&str]) -> Args {
++        let mut values = vec!["--input".to_owned(), input];
++        values.extend(rest.iter().map(|value| (*value).to_owned()));
++        Args::parse(values).unwrap()
++    }
++
++    fn one_orbit_file() -> PathBuf {
++        let path = env::temp_dir().join(format!("mt-orbit-progression-{}.txt", std::process::id()));
++        fs::write(&path, "Q777\n").unwrap();
++        path
++    }
++
+     #[test]
+     fn scientific_octave_contract_places_c4_and_c_minus_one_and_rejects_g9() {
+         let space = BaseSpace::new();
+@@ -442,14 +590,294 @@ mod tests {
+     fn scientific_octave_contract_dynamic_search_includes_lowest_octave() {
+         let space = BaseSpace::new();
+         let previous = VoicedChord::new([0, 7, 14, 21]).unwrap();
+-        let selected = pick_next_chord(&previous, Orbit::Q777, &space).unwrap();
+-        assert_eq!(selected.pitches(), [0, 7, 14, 21]);
+-        assert_eq!(min_voiced_chord_l1(&previous, &selected), 0);
+-
++        assert_eq!(
++            pick_next_chord(&previous, Orbit::Q777, &space)
++                .unwrap()
++                .pitches(),
++            [0, 7, 14, 21]
++        );
+         let high_previous = VoicedChord::new([106, 113, 120, 127]).unwrap();
+-        assert_eq!(high_previous.to_pc_chord().unwrap().pcs(), [0, 5, 7, 10]);
+-        let high_selected = pick_next_chord(&high_previous, Orbit::Q777, &space).unwrap();
+-        assert_eq!(high_selected.pitches(), [106, 113, 120, 127]);
+-        assert_eq!(min_voiced_chord_l1(&high_previous, &high_selected), 0);
++        assert_eq!(
++            pick_next_chord(&high_previous, Orbit::Q777, &space)
++                .unwrap()
++                .pitches(),
++            [106, 113, 120, 127]
++        );
++        assert_eq!(
++            pick_next_chord(&high_previous, Orbit::Q777, &space)
++                .unwrap()
++                .to_pc_chord()
++                .unwrap()
++                .pcs(),
++            [0, 5, 7, 10]
++        );
++    }
++
++    #[test]
++    fn finite_selection_uses_bottom_pitch_after_cost_for_q878() {
++        let space = BaseSpace::new();
++        let previous = VoicedChord::new([52, 60, 66, 73]).unwrap();
++        let selected = pick_next_chord(&previous, Orbit::Q878, &space).unwrap();
++        let lexically_earlier_tie = VoicedChord::new([52, 60, 67, 75]).unwrap();
++        assert_eq!(selected.pitches(), [51, 59, 66, 74]);
++        assert_eq!(selected.to_pc_chord().unwrap().pcs(), [2, 3, 6, 11]);
++        assert_eq!(min_voiced_chord_l1(&previous, &selected), 3);
++        assert_eq!(min_voiced_chord_l1(&previous, &lexically_earlier_tie), 3);
++        assert!(selected.pitches()[0] < lexically_earlier_tie.pitches()[0]);
++    }
++
++    #[test]
++    fn fixed_q686_selection_matches_the_independent_cost_two_witness() {
++        let previous = VoicedChord::new([48, 55, 62, 69]).unwrap();
++        let selected = pick_next_chord(&previous, Orbit::Q686, &BaseSpace::new()).unwrap();
++        assert_eq!(selected.pitches(), [48, 54, 62, 68]);
++        assert_eq!(selected.to_pc_chord().unwrap().pcs(), [0, 2, 6, 8]);
++        assert_eq!(min_voiced_chord_l1(&previous, &selected), 2);
++    }
++
++    #[test]
++    fn args_reject_every_missing_or_duplicate_value_recoverably() {
++        let value_flags = [
++            "--input",
++            "--root-pitch",
++            "--export-midi",
++            "--duration",
++            "--bpm",
++            "--inversion",
++        ];
++        for flag in value_flags {
++            let parsed = if flag == "--input" {
++                Args::parse([flag].map(str::to_owned))
++            } else {
++                Args::parse(["--input", "file", flag].map(str::to_owned))
++            };
++            assert!(
++                matches!(parsed, Err(ArgumentError::MissingValue { .. })),
++                "{flag}"
++            );
++            let before_next = if flag == "--input" {
++                vec![flag.to_owned(), "--root-pitch".to_owned(), "C3".to_owned()]
++            } else {
++                vec![
++                    "--input".into(),
++                    "file".into(),
++                    flag.into(),
++                    "--inversion".into(),
++                    "0".into(),
++                ]
++            };
++            assert!(matches!(
++                Args::parse(before_next),
++                Err(ArgumentError::MissingValue { flag: missing }) if missing == flag
++            ));
++        }
++        let duplicate_cases = [
++            ("--input", vec!["--input", "file", "--input", "again"]),
++            (
++                "--root-pitch",
++                vec![
++                    "--input",
++                    "file",
++                    "--root-pitch",
++                    "C3",
++                    "--root-pitch",
++                    "D3",
++                ],
++            ),
++            (
++                "--export-midi",
++                vec![
++                    "--input",
++                    "file",
++                    "--export-midi",
++                    "a.mid",
++                    "--export-midi",
++                    "b.mid",
++                ],
++            ),
++            (
++                "--duration",
++                vec![
++                    "--input",
++                    "file",
++                    "--duration",
++                    "whole",
++                    "--duration",
++                    "half",
++                ],
++            ),
++            (
++                "--bpm",
++                vec!["--input", "file", "--bpm", "120", "--bpm", "121"],
++            ),
++            (
++                "--inversion",
++                vec!["--input", "file", "--inversion", "0", "--inversion", "1"],
++            ),
++        ];
++        for (flag, values) in duplicate_cases {
++            assert!(matches!(
++                Args::parse(values.into_iter().map(str::to_owned)),
++                Err(ArgumentError::DuplicateFlag { flag: duplicate }) if duplicate == flag
++            ));
++        }
++        assert!(matches!(
++            Args::parse(["--input", "file", "--wat"].map(str::to_owned)),
++            Err(ArgumentError::UnknownFlag { .. })
++        ));
++        for (flag, value) in [
++            ("--bpm", "-1"),
++            ("--bpm", "999999999999"),
++            ("--inversion", "4"),
++            ("--duration", "eighth"),
++        ] {
++            assert!(Args::parse(["--input", "file", flag, value].map(str::to_owned)).is_err());
++        }
++        for bpm in [0, 1, 2, 3] {
++            assert!(
++                Args::parse(["--input", "file", "--bpm", &bpm.to_string()].map(str::to_owned))
++                    .is_err()
++            );
++        }
++        for bpm in [4, 120, 60_000_000] {
++            assert_eq!(
++                Args::parse(["--input", "file", "--bpm", &bpm.to_string()].map(str::to_owned))
++                    .unwrap()
++                    .bpm,
++                bpm
++            );
++        }
++        for bpm in [60_000_001_u32, u32::MAX] {
++            assert!(
++                Args::parse(["--input", "file", "--bpm", &bpm.to_string()].map(str::to_owned))
++                    .is_err()
++            );
++        }
++    }
++
++    #[test]
++    fn default_and_named_duration_values_are_preserved() {
++        assert_eq!(
++            Args::parse(["--input", "f"].map(str::to_owned))
++                .unwrap()
++                .duration_beats,
++            4
++        );
++        for (duration, beats) in [("whole", 4), ("half", 2), ("quarter", 1)] {
++            assert_eq!(
++                Args::parse(["--input", "f", "--duration", duration].map(str::to_owned))
++                    .unwrap()
++                    .duration_beats,
++                beats
++            );
++        }
++        for inversion in 0..=3 {
++            assert_eq!(
++                Args::parse(
++                    ["--input", "f", "--inversion", &inversion.to_string()].map(str::to_owned)
++                )
++                .unwrap()
++                .inversion,
++                inversion
++            );
++        }
++    }
++
++    #[test]
++    fn translated_expected_absence_is_separate_from_checked_errors() {
++        let root = quintal_root(&PcChord::new([0, 2, 7, 9]).unwrap(), 3).unwrap();
++        assert!(translate_bottom(&root, 127).unwrap().is_none());
++        let nonlegal = PcChord::new([0, 1, 2, 3]).unwrap();
++        let error = quintal_root(&nonlegal, 3).unwrap_err();
++        let propagated = domain_error("nonlegal root", error);
++        assert!(std::error::Error::source(&propagated)
++            .unwrap()
++            .is::<QuintalError>());
++    }
++
++    #[test]
++    fn movement_uses_checked_wide_total() {
++        assert_eq!(checked_total(2, 3).unwrap(), 5);
++        assert!(matches!(
++            checked_total(u64::MAX, 1),
++            Err(ExampleError::MovementOverflow)
++        ));
++    }
++
++    #[test]
++    fn literal_q777_a7_smf_and_invalid_inversion_preserve_destination() {
++        let bytes =
++            encode_midi(&[VoicedChord::new([105, 112, 119, 126]).unwrap()], 120, 4).unwrap();
++        let smf = Smf::parse(&bytes).unwrap();
++        assert_eq!(smf.header.format, Format::Parallel);
++        assert_eq!(smf.tracks.len(), 2);
++        let keys: Vec<u8> = smf.tracks[1]
++            .iter()
++            .filter_map(|event| match event.kind {
++                TrackEventKind::Midi {
++                    message: MidiMessage::NoteOn { key, vel },
++                    ..
++                } if vel.as_int() == 80 => Some(key.as_int()),
++                _ => None,
++            })
++            .collect();
++        assert_eq!(keys, [105, 112, 119, 126]);
++
++        let input = one_orbit_file();
++        let output = env::temp_dir().join(format!("mt-orbit-inv-{}.mid", std::process::id()));
++        fs::write(&output, b"sentinel").unwrap();
++        let result = run(args(
++            input.display().to_string(),
++            &[
++                "--root-pitch",
++                "A7",
++                "--inversion",
++                "1",
++                "--export-midi",
++                output.to_str().unwrap(),
++            ],
++        ));
++        let error = result.unwrap_err();
++        let mut source = std::error::Error::source(&error);
++        let mut midi_error = false;
++        while let Some(current) = source {
++            if current
++                .downcast_ref::<QuintalError>()
++                .is_some_and(|source| {
++                    matches!(
++                        source,
++                        QuintalError::MidiPitchOutOfRange {
++                            voice: 3,
++                            pitch: 129
++                        }
++                    )
++                })
++            {
++                midi_error = true;
++                break;
++            }
++            source = current.source();
++        }
++        assert!(midi_error, "lost nested voice-3 pitch-129 source: {error}");
++        assert_eq!(fs::read(&output).unwrap(), b"sentinel");
++        let absent =
++            env::temp_dir().join(format!("mt-orbit-inv-absent-{}.mid", std::process::id()));
++        let _ = fs::remove_file(&absent);
++        assert!(run(args(
++            input.display().to_string(),
++            &[
++                "--root-pitch",
++                "A7",
++                "--inversion",
++                "1",
++                "--export-midi",
++                absent.to_str().unwrap()
++            ],
++        ))
++        .is_err());
++        assert!(!absent.exists());
++        let _ = fs::remove_file(input);
++        let _ = fs::remove_file(output);
++        let _ = fs::remove_file(absent);
+     }
+ }
+diff --git a/crates/mt/examples/oth_ridge_verify.rs b/crates/mt/examples/oth_ridge_verify.rs
+index 595d3c3..ed736a2 100644
+--- a/crates/mt/examples/oth_ridge_verify.rs
++++ b/crates/mt/examples/oth_ridge_verify.rs
+@@ -22,17 +22,24 @@ use music_comp_mt::quintal::{
+ 
+ const RIDGE_ORBITS: [Orbit; 3] = [Orbit::Q777, Orbit::Q787, Orbit::Q686];
+ 
+-fn header(s: &str) {
+-    println!("\n=== {} ===", s);
++macro_rules! emit_line {
++    ($out:expr, $($arg:tt)*) => {{
++        $out.push_str(&format!($($arg)*));
++        $out.push('\n');
++    }};
+ }
+ 
+-fn section(s: &str) {
+-    println!("\n--- {} ---", s);
++fn header(out: &mut String, s: &str) {
++    emit_line!(out, "\n=== {} ===", s);
+ }
+ 
+-fn check(label: &str, ok: bool) {
++fn section(out: &mut String, s: &str) {
++    emit_line!(out, "\n--- {} ---", s);
++}
++
++fn check(out: &mut String, label: &str, ok: bool) {
+     let mark = if ok { "PASS" } else { "FAIL" };
+-    println!("  [{mark}] {label}");
++    emit_line!(out, "  [{mark}] {label}");
+ }
+ 
+ /// Try to build a [6,8] voicing for a given pcset by trying each pitch class
+@@ -71,27 +78,32 @@ fn recipe_str(is: IntervalStructure) -> String {
+     format!("({},{},{})", is.0, is.1, is.2)
+ }
+ 
+-fn main() {
++fn run() -> String {
++    let mut output = String::new();
+     let space = BaseSpace::new();
+ 
+     // ------------------------------------------------------------------
+     // 1. Cardinality of B and the orbit decomposition.
+     // ------------------------------------------------------------------
+-    header("Layer 1 — base-space cardinality and orbits");
+-    println!("|B| = {}", space.len());
+-    check("|B| = 228", space.len() == 228);
++    header(&mut output, "Layer 1 — base-space cardinality and orbits");
++    emit_line!(&mut output, "|B| = {}", space.len());
++    check(&mut output, "|B| = 228", space.len() == 228);
+ 
+     let mut orbit_chords: BTreeMap<Orbit, Vec<PcChord>> = BTreeMap::new();
+     for &c in space.chords() {
+         let o = classify_orbit(&c).expect("every chord in B classifies");
+         orbit_chords.entry(o).or_default().push(c);
+     }
+-    check("# orbits = 14", orbit_chords.len() == 14);
++    check(&mut output, "# orbits = 14", orbit_chords.len() == 14);
+ 
+     let total_from_orbits: usize = orbit_chords.values().map(|v| v.len()).sum();
+-    check("orbit sizes sum to 228", total_from_orbits == 228);
++    check(
++        &mut output,
++        "orbit sizes sum to 228",
++        total_from_orbits == 228,
++    );
+ 
+-    section("orbit table (size, declared degree, recipe)");
++    section(&mut output, "orbit table (size, declared degree, recipe)");
+     let mut size_distribution: BTreeMap<usize, usize> = BTreeMap::new();
+     for o in Orbit::all() {
+         let chords = &orbit_chords[o];
+@@ -99,6 +111,7 @@ fn main() {
+         let declared_degree = o.degree();
+         // Confirm declared size matches the actual orbit count in B.
+         check(
++            &mut output,
+             &format!(
+                 "{} declared size {} matches actual {}",
+                 o,
+@@ -111,6 +124,7 @@ fn main() {
+         let actual_degrees: BTreeSet<usize> =
+             chords.iter().map(|c| space.degree(c).unwrap()).collect();
+         check(
++            &mut output,
+             &format!(
+                 "{} all chords have degree {} (saw {:?})",
+                 o, declared_degree, actual_degrees
+@@ -118,7 +132,8 @@ fn main() {
+             actual_degrees.len() == 1 && actual_degrees.contains(&declared_degree),
+         );
+         *size_distribution.entry(declared_size).or_insert(0) += 1;
+-        println!(
++        emit_line!(
++            &mut output,
+             "  {:5} size={:>2} degree={} recipe={}",
+             format!("{:?}", o),
+             declared_size,
+@@ -126,22 +141,23 @@ fn main() {
+             recipe_str(orbit_recipe(*o)),
+         );
+     }
+-    println!("size distribution: {:?}", size_distribution);
++    emit_line!(&mut output, "size distribution: {:?}", size_distribution);
+ 
+     // ------------------------------------------------------------------
+     // 2. Summit and ridge.
+     // ------------------------------------------------------------------
+-    header("Layer 2 — Summit + ridge identification");
++    header(&mut output, "Layer 2 — Summit + ridge identification");
+     let max_degree = Orbit::all().iter().map(|o| o.degree()).max().unwrap();
+-    check("max orbit degree = 8", max_degree == 8);
++    check(&mut output, "max orbit degree = 8", max_degree == 8);
+ 
+     let degree8_orbits: Vec<Orbit> = Orbit::all()
+         .iter()
+         .copied()
+         .filter(|o| o.degree() == 8)
+         .collect();
+-    println!("degree-8 orbits: {:?}", degree8_orbits);
++    emit_line!(&mut output, "degree-8 orbits: {:?}", degree8_orbits);
+     check(
++        &mut output,
+         "degree-8 orbits = {Q777, Q787, Q686}",
+         degree8_orbits.len() == 3
+             && degree8_orbits.contains(&Orbit::Q777)
+@@ -150,19 +166,33 @@ fn main() {
+     );
+ 
+     let ridge_size: usize = degree8_orbits.iter().map(|o| o.size()).sum();
+-    println!("|ridge| (sum of degree-8 orbit sizes) = {}", ridge_size);
+-    check("|ridge| = 30 (= 12 + 12 + 6)", ridge_size == 30);
++    emit_line!(
++        &mut output,
++        "|ridge| (sum of degree-8 orbit sizes) = {}",
++        ridge_size
++    );
++    check(
++        &mut output,
++        "|ridge| = 30 (= 12 + 12 + 6)",
++        ridge_size == 30,
++    );
+ 
+     // Summit uniqueness as the orbit of *unique* maximum degree?
+     // Strictly false: three orbits all hit degree 8. So "Summit" is a
+     // distinguished point only after a second criterion is applied.
+-    println!("  NOTE: 'Summit' is not the unique max-degree orbit — three orbits tie at degree 8.");
+-    println!("        The Summit / Plateau / Saddle distinction must come from another property.");
++    emit_line!(
++        &mut output,
++        "  NOTE: 'Summit' is not the unique max-degree orbit — three orbits tie at degree 8."
++    );
++    emit_line!(
++        &mut output,
++        "        The Summit / Plateau / Saddle distinction must come from another property."
++    );
+ 
+     // ------------------------------------------------------------------
+     // 3. Saddle triple property.
+     // ------------------------------------------------------------------
+-    header("Layer 3 — Saddle triple-property check");
++    header(&mut output, "Layer 3 — Saddle triple-property check");
+     let bc: HashMap<PcChord, f64> = betweenness_centrality(&space);
+ 
+     // Aggregate betweenness by orbit.
+@@ -173,19 +203,24 @@ fn main() {
+         *orbit_bc_sum.entry(o).or_insert(0.0) += val;
+         *orbit_bc_count.entry(o).or_insert(0) += 1;
+     }
+-    section("orbit-level betweenness (mean over orbit)");
++    section(&mut output, "orbit-level betweenness (mean over orbit)");
+     let mut orbit_bc_mean: Vec<(Orbit, f64)> = orbit_bc_sum
+         .iter()
+         .map(|(o, sum)| (*o, sum / orbit_bc_count[o] as f64))
+         .collect();
+     orbit_bc_mean.sort_by(|a, b| b.1.partial_cmp(&a.1).unwrap());
+     for (o, mean) in &orbit_bc_mean {
+-        println!("  {:?}  {:.6}", o, mean);
++        emit_line!(&mut output, "  {:?}  {:.6}", o, mean);
+     }
+ 
+     let max_bc_orbit = orbit_bc_mean[0].0;
+-    println!("orbit of max mean betweenness: {:?}", max_bc_orbit);
++    emit_line!(
++        &mut output,
++        "orbit of max mean betweenness: {:?}",
++        max_bc_orbit
++    );
+     check(
++        &mut output,
+         "max-betweenness orbit is Q686 (Saddle)",
+         max_bc_orbit == Orbit::Q686,
+     );
+@@ -193,7 +228,10 @@ fn main() {
+     // Inversion stability: how many of the four T1-cycle inversions of a
+     // representative voicing land in B (i.e., have an interval structure
+     // in [6,8]). Class B chords give 2; Class A chords give 1.
+-    section("inversion stability per orbit (count of inversions whose stacking is legal)");
++    section(
++        &mut output,
++        "inversion stability per orbit (count of inversions whose stacking is legal)",
++    );
+     let mut inv_in_base: BTreeMap<Orbit, usize> = BTreeMap::new();
+     for o in Orbit::all() {
+         let rep_pc = orbit_chords[o][0];
+@@ -205,7 +243,8 @@ fn main() {
+             .filter(|v| v.interval_structure().is_legal())
+             .count();
+         inv_in_base.insert(*o, count);
+-        println!(
++        emit_line!(
++            &mut output,
+             "  {:?}  recipe={}  inversions-in-B={}",
+             o,
+             recipe_str(orbit_recipe(*o)),
+@@ -218,27 +257,34 @@ fn main() {
+         .filter(|(_, &v)| v == max_inv_stability)
+         .map(|(o, _)| *o)
+         .collect();
+-    println!(
++    emit_line!(
++        &mut output,
+         "max inversion stability = {} achieved by: {:?}",
+-        max_inv_stability, max_inv_orbits
++        max_inv_stability,
++        max_inv_orbits
+     );
+     check(
++        &mut output,
+         "Q686 attains max inversion stability",
+         max_inv_orbits.contains(&Orbit::Q686),
+     );
+     let q686_unique = max_inv_orbits.len() == 1 && max_inv_orbits[0] == Orbit::Q686;
+     check(
++        &mut output,
+         "Q686 is the *unique* max-inversion-stability orbit",
+         q686_unique,
+     );
+ 
+     // Max degree among all orbits is 8 — Q686 ties; not strictly maximum.
+     let q686_degree = Orbit::Q686.degree();
+-    println!(
++    emit_line!(
++        &mut output,
+         "Q686 degree = {}, global max degree = {}",
+-        q686_degree, max_degree
++        q686_degree,
++        max_degree
+     );
+     check(
++        &mut output,
+         "Q686 has max degree (tied with Q777, Q787)",
+         q686_degree == max_degree,
+     );
+@@ -246,7 +292,7 @@ fn main() {
+     // ------------------------------------------------------------------
+     // 4. Orbit-adjacency multigraph (foundational for connector profiles).
+     // ------------------------------------------------------------------
+-    header("Layer 4 — orbit-adjacency multigraph");
++    header(&mut output, "Layer 4 — orbit-adjacency multigraph");
+     // For each pair (i, j), edge_count[(i,j)] = number of *unordered* edges
+     // in B with one endpoint in orbit i and the other in orbit j.
+     // For directed-adjacency-from-orbit-i, we use directed_count[(i,j)].
+@@ -268,13 +314,17 @@ fn main() {
+ 
+     // Sanity: per-chord total neighbors should equal declared degree for
+     // every orbit.
+-    section("sanity: sum of per-chord neighbor counts = declared degree");
++    section(
++        &mut output,
++        "sanity: sum of per-chord neighbor counts = declared degree",
++    );
+     for &from in Orbit::all() {
+         let total: f64 = Orbit::all()
+             .iter()
+             .map(|&to| per_chord_count(from, to))
+             .sum();
+         check(
++            &mut output,
+             &format!("{:?} per-chord neighbor sum = {}", from, from.degree()),
+             (total - from.degree() as f64).abs() < 1e-9,
+         );
+@@ -283,18 +333,29 @@ fn main() {
+     // ------------------------------------------------------------------
+     // 5. Connector-profile theorem (Theorem D).
+     // ------------------------------------------------------------------
+-    header("Layer 5 — connector-profile theorem (Theorem D)");
++    header(
++        &mut output,
++        "Layer 5 — connector-profile theorem (Theorem D)",
++    );
+     let connectors = [Orbit::Q776, Orbit::Q786, Orbit::Q867, Orbit::Q877];
+-    section("per-chord neighbor counts FROM each connector orbit TO each ridge orbit");
+-    println!(
++    section(
++        &mut output,
++        "per-chord neighbor counts FROM each connector orbit TO each ridge orbit",
++    );
++    emit_line!(
++        &mut output,
+         "  {:>5} | {:>6} {:>6} {:>6}",
+-        "from", "Q777", "Q787", "Q686"
++        "from",
++        "Q777",
++        "Q787",
++        "Q686"
+     );
+     for &c in &connectors {
+         let to_summit = per_chord_count(c, Orbit::Q777);
+         let to_plateau = per_chord_count(c, Orbit::Q787);
+         let to_saddle = per_chord_count(c, Orbit::Q686);
+-        println!(
++        emit_line!(
++            &mut output,
+             "  {:>5} | {:>6.2} {:>6.2} {:>6.2}",
+             format!("{:?}", c),
+             to_summit,
+@@ -309,12 +370,13 @@ fn main() {
+         (Orbit::Q867, [1.0, 0.0, 0.0]),
+         (Orbit::Q877, [1.0, 1.0, 0.0]),
+     ];
+-    section("verifying Theorem D values exactly");
++    section(&mut output, "verifying Theorem D values exactly");
+     for (c, [s, p, sa]) in theorem_d {
+         let to_s = per_chord_count(c, Orbit::Q777);
+         let to_p = per_chord_count(c, Orbit::Q787);
+         let to_sa = per_chord_count(c, Orbit::Q686);
+         check(
++            &mut output,
+             &format!(
+                 "{:?} -> (Summit={:.2}, Plateau={:.2}, Saddle={:.2}) expected ({}, {}, {})",
+                 c, to_s, to_p, to_sa, s, p, sa
+@@ -326,12 +388,15 @@ fn main() {
+     // ------------------------------------------------------------------
+     // 6. Ridge-edge theorem and length-2 ridge walks.
+     // ------------------------------------------------------------------
+-    header("Layer 6 — ridge-edge theorem + length-2 ridge walks");
++    header(
++        &mut output,
++        "Layer 6 — ridge-edge theorem + length-2 ridge walks",
++    );
+     let ridge_set: BTreeSet<PcChord> = RIDGE_ORBITS
+         .iter()
+         .flat_map(|o| orbit_chords[o].iter().copied())
+         .collect();
+-    println!("|ridge_set| = {}", ridge_set.len());
++    emit_line!(&mut output, "|ridge_set| = {}", ridge_set.len());
+ 
+     // Direct ridge-to-ridge edges in B?
+     let mut ridge_to_ridge_edges = 0usize;
+@@ -344,6 +409,7 @@ fn main() {
+         }
+     }
+     check(
++        &mut output,
+         "no atomic edges between ridge chords (ridge-edge theorem)",
+         ridge_to_ridge_edges == 0,
+     );
+@@ -378,22 +444,38 @@ fn main() {
+         }
+     }
+ 
+-    section("length-2 ordered walks by (endpoint-orbit-pair, connector orbit)");
++    section(
++        &mut output,
++        "length-2 ordered walks by (endpoint-orbit-pair, connector orbit)",
++    );
+     let mut walk_rows: Vec<((Orbit, Orbit, Orbit), usize)> =
+         walk_catalog.iter().map(|(k, v)| (*k, *v)).collect();
+     walk_rows.sort_by_key(|row| std::cmp::Reverse(row.1));
+     for ((oa, ob, om), count) in &walk_rows {
+-        println!("  {{{:?}, {:?}}} via {:?}  count = {}", oa, ob, om, count);
++        emit_line!(
++            &mut output,
++            "  {{{:?}, {:?}}} via {:?}  count = {}",
++            oa,
++            ob,
++            om,
++            count
++        );
+     }
+-    println!(
++    emit_line!(
++        &mut output,
+         "total ordered length-2 ridge walks = {}",
+         total_walks_ordered
+     );
+     check(
++        &mut output,
+         "total ordered length-2 ridge walks = 384",
+         total_walks_ordered == 384,
+     );
+-    check("# distinct walk types = 6", walk_catalog.len() == 6);
++    check(
++        &mut output,
++        "# distinct walk types = 6",
++        walk_catalog.len() == 6,
++    );
+ 
+     // Q786-mediated walks fraction.
+     let via_q786: usize = walk_catalog
+@@ -402,11 +484,15 @@ fn main() {
+         .map(|(_, c)| *c)
+         .sum();
+     let frac = via_q786 as f64 / total_walks_ordered as f64;
+-    println!(
++    emit_line!(
++        &mut output,
+         "ordered walks via Q786 = {} / {} = {:.4}",
+-        via_q786, total_walks_ordered, frac
++        via_q786,
++        total_walks_ordered,
++        frac
+     );
+     check(
++        &mut output,
+         "Q786 mediates 75% of all length-2 ridge walks (NOT 87.5%)",
+         (frac - 0.75).abs() < 1e-9,
+     );
+@@ -414,8 +500,14 @@ fn main() {
+     // ------------------------------------------------------------------
+     // 7. Recipe-perturbation graph at the orbit level.
+     // ------------------------------------------------------------------
+-    header("Layer 7 — recipe-perturbation reachability per orbit");
+-    section("R(orbit) := {orbit' : exists chord in orbit with a B-neighbor in orbit'}");
++    header(
++        &mut output,
++        "Layer 7 — recipe-perturbation reachability per orbit",
++    );
++    section(
++        &mut output,
++        "R(orbit) := {orbit' : exists chord in orbit with a B-neighbor in orbit'}",
++    );
+     for &from in Orbit::all() {
+         let mut reachable: BTreeSet<Orbit> = BTreeSet::new();
+         for &c in &orbit_chords[&from] {
+@@ -426,7 +518,7 @@ fn main() {
+             }
+         }
+         let r_str: Vec<String> = reachable.iter().map(|o| format!("{:?}", o)).collect();
+-        println!("  R({:?}) = {{{}}}", from, r_str.join(", "));
++        emit_line!(&mut output, "  R({:?}) = {{{}}}", from, r_str.join(", "));
+     }
+ 
+     // Universal connector check: which orbits lie in R(Q777) ∩ R(Q787) ∩ R(Q686)?
+@@ -445,11 +537,13 @@ fn main() {
+             tri_intersection.insert(candidate);
+         }
+     }
+-    println!(
++    emit_line!(
++        &mut output,
+         "R(Q777) ∩ R(Q787) ∩ R(Q686) = {:?}",
+         tri_intersection.iter().collect::<Vec<_>>()
+     );
+     check(
++        &mut output,
+         "Q786 is the unique orbit reachable from all three ridge orbits in 1 step",
+         tri_intersection.len() == 1 && tri_intersection.contains(&Orbit::Q786),
+     );
+@@ -463,6 +557,7 @@ fn main() {
+             .any(|&nidx| classify_orbit(&space.chords()[nidx]) == Some(Orbit::Q877))
+     });
+     check(
++        &mut output,
+         "Saddle (Q686) cannot reach Q877 in one step (wing asymmetry)",
+         !q877_from_q686,
+     );
+@@ -470,7 +565,10 @@ fn main() {
+     // ------------------------------------------------------------------
+     // 8. Pcset-vs-voicing distinction at the [6,8] level.
+     // ------------------------------------------------------------------
+-    header("Layer 8 — pcset adjacency vs single-voice register-stable voicing motion");
++    header(
++        &mut output,
++        "Layer 8 — pcset adjacency vs single-voice register-stable voicing motion",
++    );
+     // For each ridge chord, build a [6,8] voicing from the retained C3 anchor. Then for each
+     // pcset-neighbor (single-voice perturbation in B), determine whether
+     // *some* [6,8] voicing of the neighbor is reachable from the source
+@@ -561,18 +659,25 @@ fn main() {
+             }
+         }
+     }
+-    println!(
++    emit_line!(
++        &mut output,
+         "of {} pcset edges out of ridge chords, {} require fiber rotation at the voicing level",
+-        total_pcset_edges, requires_rotation
++        total_pcset_edges,
++        requires_rotation
+     );
+     check(
++        &mut output,
+         "AT LEAST ONE pcset edge needs voicing rotation (pcset-vs-voicing distinction is real)",
+         requires_rotation > 0,
+     );
+     if !sample_witnesses.is_empty() {
+-        section("witness pairs (pcset adjacency requiring fiber rotation)");
++        section(
++            &mut output,
++            "witness pairs (pcset adjacency requiring fiber rotation)",
++        );
+         for (src, dst, sp, dp) in sample_witnesses {
+-            println!(
++            emit_line!(
++                &mut output,
+                 "  {:?}  pcs={:?} -- atomic --> {:?}  pcs={:?}",
+                 classify_orbit(&src).unwrap(),
+                 sp,
+@@ -582,7 +687,32 @@ fn main() {
+         }
+     }
+ 
+-    println!("\nDone.");
++    emit_line!(&mut output, "\nDone.");
++    output
++}
++
++fn finish(text: String) -> std::process::ExitCode {
++    use std::io::Write as _;
++    let mut stdout = std::io::stdout().lock();
++    match stdout
++        .write_all(text.as_bytes())
++        .and_then(|()| stdout.flush())
++    {
++        Ok(()) => std::process::ExitCode::SUCCESS,
++        Err(error) if error.kind() == std::io::ErrorKind::BrokenPipe => {
++            std::process::ExitCode::SUCCESS
++        }
++        Err(error) => {
++            let mut stderr = std::io::stderr().lock();
++            let _ = writeln!(stderr, "error: stdout write/flush failed: {error}");
++            let _ = stderr.flush();
++            std::process::ExitCode::from(1)
++        }
++    }
++}
++
++fn main() -> std::process::ExitCode {
++    finish(run())
+ }
+ 
+ #[cfg(test)]
+diff --git a/crates/mt/examples/support/mod.rs b/crates/mt/examples/support/mod.rs
+new file mode 100644
+index 0000000..6aeac1b
+--- /dev/null
++++ b/crates/mt/examples/support/mod.rs
+@@ -0,0 +1,452 @@
++//! Private argument, MIDI-boundary, and output helpers shared by examples.
++
++use midly::{
++    num::{u24, u28, u7},
++    Smf,
++};
++use std::{
++    error::Error,
++    fmt, io as std_io,
++    path::{Path, PathBuf},
++    str::FromStr,
++};
++
++type BoxError = Box<dyn Error + Send + Sync + 'static>;
++
++#[derive(Debug)]
++pub enum ArgumentError {
++    MissingValue {
++        flag: String,
++    },
++    UnknownFlag {
++        flag: String,
++    },
++    DuplicateFlag {
++        flag: String,
++    },
++    InvalidValue {
++        flag: String,
++        value: String,
++        reason: String,
++        source: Option<BoxError>,
++    },
++}
++
++impl fmt::Display for ArgumentError {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::MissingValue { flag } => write!(f, "missing value for {flag}"),
++            Self::UnknownFlag { flag } => write!(f, "unknown flag {flag}"),
++            Self::DuplicateFlag { flag } => write!(f, "duplicate flag {flag}"),
++            Self::InvalidValue {
++                flag,
++                value,
++                reason,
++                ..
++            } => {
++                write!(f, "invalid value {value:?} for {flag}: {reason}")
++            }
++        }
++    }
++}
++
++impl Error for ArgumentError {
++    fn source(&self) -> Option<&(dyn Error + 'static)> {
++        match self {
++            Self::InvalidValue {
++                source: Some(source),
++                ..
++            } => Some(source.as_ref()),
++            Self::MissingValue { .. }
++            | Self::UnknownFlag { .. }
++            | Self::DuplicateFlag { .. }
++            | Self::InvalidValue { source: None, .. } => None,
++        }
++    }
++}
++
++#[derive(Debug)]
++pub enum ExampleError {
++    Arguments(ArgumentError),
++    Domain {
++        context: String,
++        source: BoxError,
++    },
++    Output(std_io::Error),
++    FileIo {
++        operation: &'static str,
++        path: PathBuf,
++        source: std_io::Error,
++    },
++    MidiValidation {
++        field: &'static str,
++        value: u64,
++        expected: &'static str,
++    },
++    MidiEncoding {
++        reason: &'static str,
++    },
++    NoPath,
++    ZeroEdgeEndpointMismatch {
++        start: [u8; 4],
++        end: [u8; 4],
++    },
++    MovementOverflow,
++}
++
++impl fmt::Display for ExampleError {
++    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
++        match self {
++            Self::Arguments(error) => write!(f, "{error}"),
++            Self::Domain { context, source } => write!(f, "{context}: {source}"),
++            Self::Output(error) => write!(f, "stdout write/flush failed: {error}"),
++            Self::FileIo {
++                operation,
++                path,
++                source,
++            } => {
++                write!(f, "{operation} {:?} failed: {source}", path)
++            }
++            Self::MidiValidation {
++                field,
++                value,
++                expected,
++            } => {
++                write!(f, "invalid MIDI {field} {value}; expected {expected}")
++            }
++            Self::MidiEncoding { reason } => write!(f, "MIDI encoding failed: {reason}"),
++            Self::NoPath => f.write_str("no geodesic path exists between the requested endpoints"),
++            Self::ZeroEdgeEndpointMismatch { start, end } => write!(
++                f,
++                "zero-edge path endpoints have different physical MIDI tuples: {start:?} != {end:?}"
++            ),
++            Self::MovementOverflow => f.write_str("total movement exceeds u64"),
++        }
++    }
++}
++
++impl Error for ExampleError {
++    fn source(&self) -> Option<&(dyn Error + 'static)> {
++        match self {
++            Self::Arguments(error) => Some(error),
++            Self::Domain { source, .. } => Some(source.as_ref()),
++            Self::Output(error) | Self::FileIo { source: error, .. } => Some(error),
++            Self::MidiValidation { .. }
++            | Self::MidiEncoding { .. }
++            | Self::NoPath
++            | Self::ZeroEdgeEndpointMismatch { .. }
++            | Self::MovementOverflow => None,
++        }
++    }
++}
++
++/// Read a value without consuming the next flag when this flag is missing.
++///
++/// # Errors
++///
++/// Returns `MissingValue` at end-of-input or when the next token is another
++/// double-dash flag. A negative numeric token such as `-1` is consumed.
++pub fn take_value<I>(args: &mut std::iter::Peekable<I>, flag: &str) -> Result<String, ArgumentError>
++where
++    I: Iterator<Item = String>,
++{
++    match args.peek() {
++        None => Err(ArgumentError::MissingValue {
++            flag: flag.to_owned(),
++        }),
++        Some(next) if next.starts_with("--") => Err(ArgumentError::MissingValue {
++            flag: flag.to_owned(),
++        }),
++        Some(_) => args.next().ok_or_else(|| ArgumentError::MissingValue {
++            flag: flag.to_owned(),
++        }),
++    }
++}
++
++/// Parse a flag value and retain the actual parser error as its source.
++///
++/// # Errors
++///
++/// Returns `InvalidValue` with the original text, flag, and parser source.
++pub fn parse_value<T>(flag: &str, value: String) -> Result<T, ArgumentError>
++where
++    T: FromStr,
++    T::Err: Error + Send + Sync + 'static,
++{
++    value
++        .parse::<T>()
++        .map_err(|source| ArgumentError::InvalidValue {
++            flag: flag.to_owned(),
++            value,
++            reason: source.to_string(),
++            source: Some(Box::new(source)),
++        })
++}
++
++/// Construct a recoverable value error when no underlying parser exists.
++pub fn invalid_value(flag: &str, value: &str, reason: impl Into<String>) -> ArgumentError {
++    ArgumentError::InvalidValue {
++        flag: flag.to_owned(),
++        value: value.to_owned(),
++        reason: reason.into(),
++        source: None,
++    }
++}
++
++/// Validate a raw MIDI key before constructing midly's masking `u7`.
++///
++/// # Errors
++///
++/// Returns `MidiValidation` unless the raw key is 0 through 127.
++pub fn midi_key(raw: u16) -> Result<u7, ExampleError> {
++    if raw > 127 {
++        return Err(ExampleError::MidiValidation {
++            field: "key",
++            value: u64::from(raw),
++            expected: "0..=127",
++        });
++    }
++    Ok(u7::new(raw as u8))
++}
++
++/// Validate a positive MIDI note duration before constructing `u28`.
++///
++/// # Errors
++///
++/// Returns `MidiValidation` for zero or a value above the 28-bit MIDI limit.
++pub fn note_duration(raw: u64) -> Result<u28, ExampleError> {
++    if !(1..=0x0fff_ffff).contains(&raw) {
++        return Err(ExampleError::MidiValidation {
++            field: "note duration",
++            value: raw,
++            expected: "1..=268435455 ticks",
++        });
++    }
++    Ok(u28::new(raw as u32))
++}
++
++/// Validate a tempo payload before constructing `u24`.
++///
++/// # Errors
++///
++/// Returns `MidiValidation` unless the microseconds-per-beat value is 1..=0xFFFFFF.
++pub fn midi_tempo(raw: u64) -> Result<u24, ExampleError> {
++    if !(1..=0x00ff_ffff).contains(&raw) {
++        return Err(ExampleError::MidiValidation {
++            field: "tempo",
++            value: raw,
++            expected: "1..=16777215 microseconds per beat",
++        });
++    }
++    Ok(u24::new(raw as u32))
++}
++
++/// Convert integer BPM to the exact supported MIDI tempo payload.
++///
++/// # Errors
++///
++/// Returns `MidiValidation` outside BPM 4..=60,000,000.
++pub fn tempo_for_bpm(bpm: u32) -> Result<u24, ExampleError> {
++    if !(4..=60_000_000).contains(&bpm) {
++        return Err(ExampleError::MidiValidation {
++            field: "BPM",
++            value: u64::from(bpm),
++            expected: "4..=60000000",
++        });
++    }
++    let micros = 60_000_000_u64 / u64::from(bpm);
++    midi_tempo(micros)
++}
++
++/// Validate a positive time-signature numerator before narrowing to `u8`.
++///
++/// # Errors
++///
++/// Returns `MidiValidation` unless the value fits the MIDI byte field.
++pub fn time_signature_numerator(raw: usize) -> Result<u8, ExampleError> {
++    if !(1..=u8::MAX as usize).contains(&raw) {
++        return Err(ExampleError::MidiValidation {
++            field: "time-signature numerator",
++            value: raw as u64,
++            expected: "1..=255",
++        });
++    }
++    Ok(raw as u8)
++}
++
++/// Fully encode a Standard MIDI File in memory before any path is opened.
++///
++/// # Errors
++///
++/// Returns the exact midly Vec-writer diagnostic as a source-less
++/// `MidiEncoding` error.
++pub fn encode_smf(smf: &Smf<'_>) -> Result<Vec<u8>, ExampleError> {
++    let mut bytes = Vec::new();
++    smf.write(&mut bytes)
++        .map_err(|reason| ExampleError::MidiEncoding { reason })?;
++    Ok(bytes)
++}
++
++/// Write an already validated complete MIDI buffer to the requested path.
++///
++/// # Errors
++///
++/// Returns an operation/path-associated error retaining the original I/O error.
++pub fn write_midi(path: &Path, bytes: &[u8]) -> Result<(), ExampleError> {
++    std::fs::write(path, bytes).map_err(|source| ExampleError::FileIo {
++        operation: "write MIDI file",
++        path: path.to_path_buf(),
++        source,
++    })
++}
++
++/// Write and flush example output, preserving the original I/O error.
++///
++/// # Errors
++///
++/// Returns `Output` when either write or flush fails.
++pub fn write_output(mut out: impl std_io::Write, text: &str) -> Result<(), ExampleError> {
++    out.write_all(text.as_bytes())
++        .map_err(ExampleError::Output)?;
++    out.flush().map_err(ExampleError::Output)
++}
++
++/// Finish an example's already-computed result, quietly accepting only direct
++/// stdout BrokenPipe and reporting all other errors best-effort on stderr.
++pub fn finish(result: Result<String, ExampleError>) -> std::process::ExitCode {
++    let text = match result {
++        Ok(text) => text,
++        Err(error) => {
++            report_error(&error);
++            return std::process::ExitCode::from(1);
++        }
++    };
++    match write_output(std_io::stdout().lock(), &text) {
++        Ok(()) => std::process::ExitCode::SUCCESS,
++        Err(ExampleError::Output(error)) if error.kind() == std_io::ErrorKind::BrokenPipe => {
++            std::process::ExitCode::SUCCESS
++        }
++        Err(error) => {
++            report_error(&error);
++            std::process::ExitCode::from(1)
++        }
++    }
++}
++
++fn report_error(error: &dyn fmt::Display) {
++    use std_io::Write as _;
++    let mut stderr = std_io::stderr().lock();
++    let _ = writeln!(stderr, "error: {error}");
++    let _ = stderr.flush();
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn midi_boundaries_are_checked_before_narrowing() {
++        assert_eq!(midi_key(0).unwrap().as_int(), 0);
++        assert_eq!(midi_key(127).unwrap().as_int(), 127);
++        for key in [128, 255] {
++            assert!(matches!(
++                midi_key(key),
++                Err(ExampleError::MidiValidation { .. })
++            ));
++        }
++        assert!(note_duration(0).is_err());
++        assert_eq!(note_duration(0x0fff_ffff).unwrap().as_int(), 0x0fff_ffff);
++        assert!(note_duration(0x1000_0000).is_err());
++        assert_eq!(midi_tempo(1).unwrap().as_int(), 1);
++        assert_eq!(midi_tempo(0x00ff_ffff).unwrap().as_int(), 0x00ff_ffff);
++        assert!(midi_tempo(0).is_err());
++        assert!(midi_tempo(0x0100_0000).is_err());
++        assert_eq!(tempo_for_bpm(4).unwrap().as_int(), 15_000_000);
++        assert_eq!(tempo_for_bpm(120).unwrap().as_int(), 500_000);
++        assert_eq!(tempo_for_bpm(60_000_000).unwrap().as_int(), 1);
++        for bpm in [0, 1, 2, 3, 60_000_001, u32::MAX] {
++            assert!(tempo_for_bpm(bpm).is_err(), "accepted bpm {bpm}");
++        }
++        assert_eq!(time_signature_numerator(255).unwrap(), 255);
++        assert!(time_signature_numerator(256).is_err());
++    }
++
++    #[test]
++    fn argument_value_parser_preserves_next_flag_and_integer_source() {
++        let mut args = ["--next".to_owned()].into_iter().peekable();
++        assert!(matches!(
++            take_value(&mut args, "--bpm"),
++            Err(ArgumentError::MissingValue { .. })
++        ));
++        assert_eq!(args.peek().map(String::as_str), Some("--next"));
++
++        let error = parse_value::<u32>("--bpm", "not-a-number".to_owned()).unwrap_err();
++        assert!(Error::source(&error)
++            .and_then(|source| source.downcast_ref::<std::num::ParseIntError>())
++            .is_some());
++        let error = parse_value::<u32>("--bpm", "-1".to_owned()).unwrap_err();
++        assert!(matches!(error, ArgumentError::InvalidValue { .. }));
++    }
++
++    struct WriteFailure(std_io::ErrorKind);
++
++    impl std_io::Write for WriteFailure {
++        fn write(&mut self, _buf: &[u8]) -> std_io::Result<usize> {
++            Err(std_io::Error::new(self.0, "write failed"))
++        }
++
++        fn flush(&mut self) -> std_io::Result<()> {
++            Ok(())
++        }
++    }
++
++    struct FlushFailure;
++
++    impl std_io::Write for FlushFailure {
++        fn write(&mut self, buf: &[u8]) -> std_io::Result<usize> {
++            Ok(buf.len())
++        }
++
++        fn flush(&mut self) -> std_io::Result<()> {
++            Err(std_io::Error::other("flush failed"))
++        }
++    }
++
++    #[test]
++    fn output_write_and_flush_failures_preserve_error_kinds() {
++        let error =
++            write_output(WriteFailure(std_io::ErrorKind::PermissionDenied), "x").unwrap_err();
++        assert_eq!(
++            Error::source(&error)
++                .unwrap()
++                .downcast_ref::<std_io::Error>()
++                .unwrap()
++                .kind(),
++            std_io::ErrorKind::PermissionDenied
++        );
++        let error = write_output(FlushFailure, "x").unwrap_err();
++        assert_eq!(
++            Error::source(&error)
++                .unwrap()
++                .downcast_ref::<std_io::Error>()
++                .unwrap()
++                .kind(),
++            std_io::ErrorKind::Other
++        );
++    }
++
++    #[test]
++    fn path_errors_keep_io_source_and_string_leaves_stay_source_less() {
++        let path = std::env::temp_dir();
++        let error = write_midi(&path, b"not a file").unwrap_err();
++        assert!(matches!(error, ExampleError::FileIo { .. }));
++        assert!(Error::source(&error)
++            .and_then(|source| source.downcast_ref::<std_io::Error>())
++            .is_some());
++
++        let encoding = ExampleError::MidiEncoding { reason: "fixture" };
++        assert!(Error::source(&encoding).is_none());
++        let invalid = invalid_value("--duration", "bad", "fixture");
++        assert!(Error::source(&invalid).is_none());
++    }
++}

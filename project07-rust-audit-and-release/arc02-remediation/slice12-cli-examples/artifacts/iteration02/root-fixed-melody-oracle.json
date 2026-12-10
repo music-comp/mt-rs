@@ -1,0 +1,1090 @@
+{
+  "status": "PROSPECTIVE INDEPENDENT EXPECTATIONS ONLY; no current Rust/process/SMF acceptance or product invocation",
+  "source12_C2_tree": "2f1dd422acd09332df0e3c4e89d395df155b6534ef8638e17022a87be279d6a2",
+  "accepted09_candidate_fixture": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-execution/oracle/candidate-tuples-384.json",
+  "candidate_fixture_sha256": "d8991bf69a25d2749147a07c7852f1ce5fc9c649a72cd01350ff7d40680b0e7a",
+  "critical_protected_library_hashes": {
+    "crates/mt/src/harmonize/candidates.rs": "4ff433831937e7f3a88af9722a93511d157c5a3875e85168fe9ff418cd4373d5",
+    "crates/mt/src/harmonize/canonicalize.rs": "f8f1c6b0ef024d776a5e8c89b585f810896083e33897d176db6d35188a16cef8",
+    "crates/mt/src/harmonize/functional.rs": "d73b940afd91e0eec36eaaa981490dc6883301c361ea3884197554235ad84c47",
+    "crates/mt/src/harmonize/mod.rs": "dde345eda1922e98baaa5c32a07c3be1597aa5f89abbfca6860c0f1ab0816384",
+    "crates/mt/src/harmonize/viterbi.rs": "940bfa77a7581920faecd180a0f37befba70803493bcbbbcd095957fe588de04",
+    "crates/mt/src/quartal/centrality.rs": "6ee360c8df4b25451256dffe924f98b37f42e03591679fdabf2823f70fd05a8e",
+    "crates/mt/src/quartal/constructors.rs": "3fbb136ef4bcdab35ec8e7139da65beead4590b60ec971297052cfb10c8a1e6c",
+    "crates/mt/src/quartal/conversion.rs": "dd773daa90883364607a4bfabe63f9ff0b0ac293eae57bb303e539ff5539a79d",
+    "crates/mt/src/quartal/display.rs": "9d7928ce16ff1ec199473dbbf21d771cfd635e7df3fe93cc2ef84e3bd6f7be30",
+    "crates/mt/src/quartal/duality.rs": "7c90a5a0aea06a343be9d07101b3d605bf821731cafcb1385d423150ee3da4ff",
+    "crates/mt/src/quartal/error.rs": "601726e34145d0802b42a81244d8af52c0f629cb2f64174e15179ccc268379dd",
+    "crates/mt/src/quartal/functional.rs": "97f2d722787592ebbadb710d218447178ad17df56c961d4c9ad5449a2bb3102d",
+    "crates/mt/src/quartal/interval.rs": "ce9915c30fb85f6b633c29bc263b46551bfc968856a3342bdf6b9502d84f6d53",
+    "crates/mt/src/quartal/mod.rs": "89d8a64c4a468387085a6e2ae49552ea64e1268d07a041a6ad6a659188ba496d",
+    "crates/mt/src/quartal/modes.rs": "0082e109fb5fc6a69982b55ffa9787f7a1076589f8918f829f47f13f4524c294",
+    "crates/mt/src/quartal/orbit.rs": "e143a59205dd32ba946ac07c32a34b7f57f0b34b2b171ba06131e639618f5574",
+    "crates/mt/src/quartal/types.rs": "af75f5cb6771b6ec2901a359ac6e6e586a3ac2d7a17ef74b4ccf6fb177a6be8d",
+    "crates/mt/src/quartal/verification.rs": "0ca2f64e13c20e03d207a4e519299ed5904eca6d89b9a3674c6980189bfabec8",
+    "crates/mt/src/quartal/voicing.rs": "ac53623dbbe1552b60a7c0763fe437a0f5fb947b6e0ff8f212c2e7e9dd2bea90",
+    "crates/mt/src/quintal/base_space.rs": "dfa6bb695b9b877ad55b13e04d6a0eabd142ee13aa01dc9e8a8d646c59954b6d",
+    "crates/mt/src/quintal/centrality.rs": "5507f7e4fda4bd4e9124cd0858c03c6ad1670feaf9af4868ac67e321122e7b5d",
+    "crates/mt/src/quintal/constructors.rs": "e5c9881481fdeb009054ee9796bcdea35ba2fa9817686c9d5e53fd87bda3b035",
+    "crates/mt/src/quintal/display.rs": "cbf13a391d62ba44f759facbd231243084fc7705ba398e2aa59fd7e3cc398d54",
+    "crates/mt/src/quintal/distance.rs": "1398c27120ef3606d1f1c62a2bbbafdf6a65a9ab802d02a4f87b7d518bb1b064",
+    "crates/mt/src/quintal/duality.rs": "c750f3adae941503d0bd4282544bb212930b6a0a896cae0341287698a237e851",
+    "crates/mt/src/quintal/error.rs": "9490c512dd343198ec988a28a63903805cbfa00f6cbe6523bed26796b8bb044f",
+    "crates/mt/src/quintal/fiber.rs": "ba5bcbd84109eef6ca8307a0f2ca9bbac055ce990f0beff36b9beae53916e6b5",
+    "crates/mt/src/quintal/functional.rs": "ae1e4ae0b511af3f14eba297446a1ad0f0b545578d4e4da97db880a367c828d3",
+    "crates/mt/src/quintal/geodesics.rs": "8433ae13d48f6ea512a5c5ba61cc1f18083c3420e8a3bb889ca73806e68359dd",
+    "crates/mt/src/quintal/group.rs": "c0169421a6d1b15029aac53df9f2454bb02d1d9ccb84ef07b79b27e1d8e0b9d1",
+    "crates/mt/src/quintal/mod.rs": "0d5ab326bf310a8118e168db8d1f163d07c1e6132046bc51a6acfea64744b2d2",
+    "crates/mt/src/quintal/modes.rs": "10578f6d0d476ff4839e2de7ccef84df4e595a824b1a63efbb5af81374f34cf2",
+    "crates/mt/src/quintal/orbit.rs": "794959d034b9b9de984a1aba3d14c175bb8704c2a7488c6bc74324cdc1fcb864",
+    "crates/mt/src/quintal/stack.rs": "01add87b829909f927df0d4843e5999a0816f7101a171c19426a36a6679185e9",
+    "crates/mt/src/quintal/types.rs": "d26a5603d399b5510b89db23c5a3e7c686d840d4a95508292d007c4d22e06b5e",
+    "crates/mt/src/quintal/verification.rs": "8f5faa591a1e77169f94ab54ddfee6d77876ec1e0172d2a1c8a6516233f95c4a"
+  },
+  "method": "Global best-first reversed-index path enumeration using exact scalar prefix minimum-cost bounds, sorted by total and colex indices; independent selected-layer tuples from accepted09 full 384-case mathematical fixture. No production top-K code used.",
+  "method_controls": [
+    {
+      "scope": "quintal",
+      "whole_exhaustive_oracle_paths_compared": 50,
+      "exhaustive_population": 438976,
+      "best_first_pops": 102
+    },
+    {
+      "scope": "quartal",
+      "whole_exhaustive_oracle_paths_compared": 50,
+      "exhaustive_population": 438976,
+      "best_first_pops": 102
+    }
+  ],
+  "small_complete_literal_paths_compared": 12,
+  "melody": [
+    60,
+    62,
+    64,
+    62,
+    67,
+    69,
+    72
+  ],
+  "top_voice_offset": -12,
+  "sections": [
+    {
+      "scope": "both",
+      "k": 5,
+      "targets": [
+        48,
+        50,
+        52,
+        50,
+        55,
+        57,
+        60
+      ],
+      "layer_counts": [
+        152,
+        152,
+        152,
+        152,
+        152,
+        152,
+        152
+      ],
+      "best_first_pops": 18,
+      "paths": [
+        {
+          "indices": [
+            151,
+            23,
+            33,
+            23,
+            4,
+            4,
+            0
+          ],
+          "chords": [
+            [
+              35,
+              42,
+              44,
+              48
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              44,
+              52
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              49,
+              55
+            ],
+            [
+              36,
+              42,
+              49,
+              57
+            ],
+            [
+              37,
+              42,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            3,
+            2,
+            2,
+            10,
+            2,
+            7
+          ],
+          "total": 26,
+          "orbits": [
+            "Q867",
+            "Q686",
+            "Q688",
+            "Q686",
+            "Q676",
+            "Q876",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Saddle",
+            "Precipice",
+            "Saddle",
+            "Narrows",
+            "Slope",
+            "Slope"
+          ],
+          "pathways": []
+        },
+        {
+          "indices": [
+            151,
+            139,
+            33,
+            23,
+            4,
+            4,
+            0
+          ],
+          "chords": [
+            [
+              35,
+              42,
+              44,
+              48
+            ],
+            [
+              35,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              44,
+              52
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              49,
+              55
+            ],
+            [
+              36,
+              42,
+              49,
+              57
+            ],
+            [
+              37,
+              42,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            2,
+            3,
+            2,
+            10,
+            2,
+            7
+          ],
+          "total": 26,
+          "orbits": [
+            "Q867",
+            "Q786",
+            "Q688",
+            "Q686",
+            "Q676",
+            "Q876",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Slope",
+            "Precipice",
+            "Saddle",
+            "Narrows",
+            "Slope",
+            "Slope"
+          ],
+          "pathways": []
+        },
+        {
+          "indices": [
+            151,
+            139,
+            139,
+            23,
+            4,
+            4,
+            0
+          ],
+          "chords": [
+            [
+              35,
+              42,
+              44,
+              48
+            ],
+            [
+              35,
+              42,
+              44,
+              50
+            ],
+            [
+              35,
+              42,
+              44,
+              52
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              49,
+              55
+            ],
+            [
+              36,
+              42,
+              49,
+              57
+            ],
+            [
+              37,
+              42,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            2,
+            2,
+            3,
+            10,
+            2,
+            7
+          ],
+          "total": 26,
+          "orbits": [
+            "Q867",
+            "Q786",
+            "Q877",
+            "Q686",
+            "Q676",
+            "Q876",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Slope",
+            "Plateau",
+            "Saddle",
+            "Narrows",
+            "Slope",
+            "Slope"
+          ],
+          "pathways": []
+        },
+        {
+          "indices": [
+            151,
+            23,
+            33,
+            25,
+            4,
+            4,
+            0
+          ],
+          "chords": [
+            [
+              35,
+              42,
+              44,
+              48
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              44,
+              52
+            ],
+            [
+              36,
+              42,
+              45,
+              50
+            ],
+            [
+              36,
+              42,
+              49,
+              55
+            ],
+            [
+              36,
+              42,
+              49,
+              57
+            ],
+            [
+              37,
+              42,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            3,
+            2,
+            3,
+            9,
+            2,
+            7
+          ],
+          "total": 26,
+          "orbits": [
+            "Q867",
+            "Q686",
+            "Q688",
+            "Q786",
+            "Q676",
+            "Q876",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Saddle",
+            "Precipice",
+            "Slope",
+            "Narrows",
+            "Slope",
+            "Slope"
+          ],
+          "pathways": []
+        },
+        {
+          "indices": [
+            151,
+            139,
+            33,
+            25,
+            4,
+            4,
+            0
+          ],
+          "chords": [
+            [
+              35,
+              42,
+              44,
+              48
+            ],
+            [
+              35,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              44,
+              52
+            ],
+            [
+              36,
+              42,
+              45,
+              50
+            ],
+            [
+              36,
+              42,
+              49,
+              55
+            ],
+            [
+              36,
+              42,
+              49,
+              57
+            ],
+            [
+              37,
+              42,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            2,
+            3,
+            3,
+            9,
+            2,
+            7
+          ],
+          "total": 26,
+          "orbits": [
+            "Q867",
+            "Q786",
+            "Q688",
+            "Q786",
+            "Q676",
+            "Q876",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Slope",
+            "Precipice",
+            "Slope",
+            "Narrows",
+            "Slope",
+            "Slope"
+          ],
+          "pathways": []
+        }
+      ]
+    },
+    {
+      "scope": "quintal",
+      "k": 3,
+      "targets": [
+        48,
+        50,
+        52,
+        50,
+        55,
+        57,
+        60
+      ],
+      "layer_counts": [
+        76,
+        76,
+        76,
+        76,
+        76,
+        76,
+        76
+      ],
+      "best_first_pops": 12,
+      "paths": [
+        {
+          "indices": [
+            75,
+            11,
+            16,
+            11,
+            0,
+            0,
+            0
+          ],
+          "chords": [
+            [
+              30,
+              35,
+              44,
+              48
+            ],
+            [
+              30,
+              36,
+              44,
+              50
+            ],
+            [
+              30,
+              36,
+              44,
+              52
+            ],
+            [
+              30,
+              36,
+              44,
+              50
+            ],
+            [
+              36,
+              40,
+              49,
+              55
+            ],
+            [
+              36,
+              40,
+              49,
+              57
+            ],
+            [
+              37,
+              42,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            3,
+            2,
+            2,
+            20,
+            2,
+            9
+          ],
+          "total": 38,
+          "orbits": [
+            "Q867",
+            "Q686",
+            "Q688",
+            "Q686",
+            "Q876",
+            "Q878",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Saddle",
+            "Precipice",
+            "Saddle",
+            "Slope",
+            "Valley",
+            "Slope"
+          ],
+          "pathways": []
+        },
+        {
+          "indices": [
+            75,
+            69,
+            16,
+            11,
+            0,
+            0,
+            0
+          ],
+          "chords": [
+            [
+              30,
+              35,
+              44,
+              48
+            ],
+            [
+              30,
+              35,
+              44,
+              50
+            ],
+            [
+              30,
+              36,
+              44,
+              52
+            ],
+            [
+              30,
+              36,
+              44,
+              50
+            ],
+            [
+              36,
+              40,
+              49,
+              55
+            ],
+            [
+              36,
+              40,
+              49,
+              57
+            ],
+            [
+              37,
+              42,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            2,
+            3,
+            2,
+            20,
+            2,
+            9
+          ],
+          "total": 38,
+          "orbits": [
+            "Q867",
+            "Q786",
+            "Q688",
+            "Q686",
+            "Q876",
+            "Q878",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Slope",
+            "Precipice",
+            "Saddle",
+            "Slope",
+            "Valley",
+            "Slope"
+          ],
+          "pathways": []
+        },
+        {
+          "indices": [
+            75,
+            69,
+            69,
+            11,
+            0,
+            0,
+            0
+          ],
+          "chords": [
+            [
+              30,
+              35,
+              44,
+              48
+            ],
+            [
+              30,
+              35,
+              44,
+              50
+            ],
+            [
+              30,
+              35,
+              44,
+              52
+            ],
+            [
+              30,
+              36,
+              44,
+              50
+            ],
+            [
+              36,
+              40,
+              49,
+              55
+            ],
+            [
+              36,
+              40,
+              49,
+              57
+            ],
+            [
+              37,
+              42,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            2,
+            2,
+            3,
+            20,
+            2,
+            9
+          ],
+          "total": 38,
+          "orbits": [
+            "Q867",
+            "Q786",
+            "Q877",
+            "Q686",
+            "Q876",
+            "Q878",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Slope",
+            "Plateau",
+            "Saddle",
+            "Slope",
+            "Valley",
+            "Slope"
+          ],
+          "pathways": []
+        }
+      ]
+    },
+    {
+      "scope": "quartal",
+      "k": 3,
+      "targets": [
+        48,
+        50,
+        52,
+        50,
+        55,
+        57,
+        60
+      ],
+      "layer_counts": [
+        76,
+        76,
+        76,
+        76,
+        76,
+        76,
+        76
+      ],
+      "best_first_pops": 12,
+      "paths": [
+        {
+          "indices": [
+            75,
+            11,
+            16,
+            11,
+            0,
+            0,
+            0
+          ],
+          "chords": [
+            [
+              35,
+              42,
+              44,
+              48
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              44,
+              52
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              40,
+              48,
+              49,
+              55
+            ],
+            [
+              40,
+              48,
+              49,
+              57
+            ],
+            [
+              42,
+              49,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            3,
+            2,
+            2,
+            20,
+            2,
+            9
+          ],
+          "total": 38,
+          "orbits": [
+            "Q867",
+            "Q686",
+            "Q688",
+            "Q686",
+            "Q876",
+            "Q878",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Saddle",
+            "Precipice",
+            "Saddle",
+            "Slope",
+            "Valley",
+            "Slope"
+          ],
+          "pathways": []
+        },
+        {
+          "indices": [
+            75,
+            69,
+            16,
+            11,
+            0,
+            0,
+            0
+          ],
+          "chords": [
+            [
+              35,
+              42,
+              44,
+              48
+            ],
+            [
+              35,
+              42,
+              44,
+              50
+            ],
+            [
+              36,
+              42,
+              44,
+              52
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              40,
+              48,
+              49,
+              55
+            ],
+            [
+              40,
+              48,
+              49,
+              57
+            ],
+            [
+              42,
+              49,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            2,
+            3,
+            2,
+            20,
+            2,
+            9
+          ],
+          "total": 38,
+          "orbits": [
+            "Q867",
+            "Q786",
+            "Q688",
+            "Q686",
+            "Q876",
+            "Q878",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Slope",
+            "Precipice",
+            "Saddle",
+            "Slope",
+            "Valley",
+            "Slope"
+          ],
+          "pathways": []
+        },
+        {
+          "indices": [
+            75,
+            69,
+            69,
+            11,
+            0,
+            0,
+            0
+          ],
+          "chords": [
+            [
+              35,
+              42,
+              44,
+              48
+            ],
+            [
+              35,
+              42,
+              44,
+              50
+            ],
+            [
+              35,
+              42,
+              44,
+              52
+            ],
+            [
+              36,
+              42,
+              44,
+              50
+            ],
+            [
+              40,
+              48,
+              49,
+              55
+            ],
+            [
+              40,
+              48,
+              49,
+              57
+            ],
+            [
+              42,
+              49,
+              52,
+              60
+            ]
+          ],
+          "per_step": [
+            2,
+            2,
+            3,
+            20,
+            2,
+            9
+          ],
+          "total": 38,
+          "orbits": [
+            "Q867",
+            "Q786",
+            "Q877",
+            "Q686",
+            "Q876",
+            "Q878",
+            "Q867"
+          ],
+          "regions": [
+            "Slope",
+            "Slope",
+            "Plateau",
+            "Saddle",
+            "Slope",
+            "Valley",
+            "Slope"
+          ],
+          "pathways": []
+        }
+      ]
+    }
+  ],
+  "functional_expected_mapping": {
+    "Q777": "Summit",
+    "Q787": "Plateau",
+    "Q877": "Plateau",
+    "Q786": "Slope",
+    "Q776": "Slope",
+    "Q876": "Slope",
+    "Q867": "Slope",
+    "Q767": "Valley",
+    "Q868": "Valley",
+    "Q878": "Valley",
+    "Q686": "Saddle",
+    "Q688": "Precipice",
+    "Q788": "Precipice",
+    "Q676": "Narrows"
+  },
+  "canonical_pathways": {
+    "Cadence": [
+      "Saddle",
+      "Slope",
+      "Summit"
+    ],
+    "Departure": [
+      "Summit",
+      "Plateau",
+      "Slope",
+      "Saddle"
+    ]
+  },
+  "functional_limits": "All eleven expected paths have zero canonical matches. Functional mode preserves movement/colex identities for this fixed fixture; do not claim a nontrivial reorder witness or add a public melody option."
+}
