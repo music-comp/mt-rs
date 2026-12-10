@@ -1,0 +1,116 @@
+crates/mt/src/counterpoint/mod.rs:3:/// A counterpoint rule violation.
+crates/mt/src/counterpoint/mod.rs:5:/// Values returned by [`check_first_species`] use zero-based positions in the
+crates/mt/src/counterpoint/mod.rs:11:pub struct Violation {
+crates/mt/src/counterpoint/mod.rs:20:/// Result of a counterpoint check.
+crates/mt/src/counterpoint/mod.rs:26:pub struct CounterpointResult {
+crates/mt/src/counterpoint/mod.rs:28:    pub violations: Vec<Violation>,
+crates/mt/src/counterpoint/mod.rs:31:/// The input shape prevents a first-species counterpoint check.
+crates/mt/src/counterpoint/mod.rs:34:pub enum CounterpointError {
+crates/mt/src/counterpoint/mod.rs:35:    /// The cantus firmus and counterpoint have different note counts.
+crates/mt/src/counterpoint/mod.rs:36:    #[error("counterpoint length mismatch: cantus firmus has {cantus_firmus} notes, counterpoint has {counterpoint} notes")]
+crates/mt/src/counterpoint/mod.rs:39:        counterpoint: usize,
+crates/mt/src/counterpoint/mod.rs:81:fn vertical_interval(cantus_firmus: &Note, counterpoint: &Note) -> VerticalInterval {
+crates/mt/src/counterpoint/mod.rs:83:    let cp_staff = staff_coordinate(counterpoint);
+crates/mt/src/counterpoint/mod.rs:85:    let cp_sound = sound(counterpoint);
+crates/mt/src/counterpoint/mod.rs:105:fn is_opening(cantus_firmus: &Note, counterpoint: &Note) -> bool {
+crates/mt/src/counterpoint/mod.rs:106:    let interval = vertical_interval(cantus_firmus, counterpoint);
+crates/mt/src/counterpoint/mod.rs:109:        (4, 7) => sound(counterpoint) > sound(cantus_firmus),
+crates/mt/src/counterpoint/mod.rs:114:fn is_closing(cantus_firmus: &Note, counterpoint: &Note) -> bool {
+crates/mt/src/counterpoint/mod.rs:115:    let interval = vertical_interval(cantus_firmus, counterpoint);
+crates/mt/src/counterpoint/mod.rs:131:    violations: &mut Vec<Violation>,
+crates/mt/src/counterpoint/mod.rs:136:    violations.push(Violation {
+crates/mt/src/counterpoint/mod.rs:146:/// species-counterpoint style validator.
+crates/mt/src/counterpoint/mod.rs:155:/// a perfect fifth only when the counterpoint sounds above the cantus firmus.
+crates/mt/src/counterpoint/mod.rs:175:/// input. `CounterpointResult` is passive when externally constructed or
+crates/mt/src/counterpoint/mod.rs:186:/// use music_comp_mt::counterpoint::check_first_species;
+crates/mt/src/counterpoint/mod.rs:198:/// let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/src/counterpoint/mod.rs:205:/// Returns [`CounterpointError::LengthMismatch`] exactly when the input
+crates/mt/src/counterpoint/mod.rs:208:pub fn check_first_species(
+crates/mt/src/counterpoint/mod.rs:210:    counterpoint: &[Note],
+crates/mt/src/counterpoint/mod.rs:211:) -> Result<CounterpointResult, CounterpointError> {
+crates/mt/src/counterpoint/mod.rs:212:    if cantus_firmus.len() != counterpoint.len() {
+crates/mt/src/counterpoint/mod.rs:213:        return Err(CounterpointError::LengthMismatch {
+crates/mt/src/counterpoint/mod.rs:215:            counterpoint: counterpoint.len(),
+crates/mt/src/counterpoint/mod.rs:221:    for (position, (cf, cp)) in cantus_firmus.iter().zip(counterpoint).enumerate() {
+crates/mt/src/counterpoint/mod.rs:250:    if let (Some(cf), Some(cp)) = (cantus_firmus.first(), counterpoint.first()) {
+crates/mt/src/counterpoint/mod.rs:260:    if let (Some(cf), Some(cp)) = (cantus_firmus.last(), counterpoint.last()) {
+crates/mt/src/counterpoint/mod.rs:278:            sound(&counterpoint[position - 1]),
+crates/mt/src/counterpoint/mod.rs:279:            sound(&counterpoint[position]),
+crates/mt/src/counterpoint/mod.rs:284:        let previous = vertical_interval(&cantus_firmus[position - 1], &counterpoint[position - 1]);
+crates/mt/src/counterpoint/mod.rs:285:        let current = vertical_interval(&cantus_firmus[position], &counterpoint[position]);
+crates/mt/src/counterpoint/mod.rs:301:    Ok(CounterpointResult {
+crates/mt/src/counterpoint/mod.rs:317:    fn counterpoint_contract_quality_uses_written_interval_and_signed_sound() {
+crates/mt/src/counterpoint/mod.rs:410:    fn counterpoint_contract_full_span_and_enharmonic_sound_are_safe() {
+crates/mt/src/counterpoint/mod.rs:424:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/src/counterpoint/mod.rs:429:    fn counterpoint_contract_endpoint_roles_and_singletons() {
+crates/mt/src/counterpoint/mod.rs:464:            check_first_species(std::slice::from_ref(&c4), &[n(NoteLetter::G, 0, 4)])
+crates/mt/src/counterpoint/mod.rs:473:            check_first_species(&[n(NoteLetter::C, 0, 5)], &[n(NoteLetter::F, 0, 4)])
+crates/mt/src/counterpoint/mod.rs:484:    fn counterpoint_contract_parallel_motion_uses_sound_direction_and_family() {
+crates/mt/src/counterpoint/mod.rs:485:        let fifths = check_first_species(
+crates/mt/src/counterpoint/mod.rs:494:        let octave_displacement = check_first_species(
+crates/mt/src/counterpoint/mod.rs:503:        let oblique = check_first_species(
+crates/mt/src/counterpoint/mod.rs:515:    fn counterpoint_contract_length_error_is_typed_and_descriptive() {
+crates/mt/src/counterpoint/mod.rs:516:        let error = check_first_species(&[n(NoteLetter::C, 0, 4)], &[]).unwrap_err();
+crates/mt/src/counterpoint/mod.rs:519:            CounterpointError::LengthMismatch {
+crates/mt/src/counterpoint/mod.rs:521:                counterpoint: 0
+crates/mt/src/counterpoint/mod.rs:526:            "counterpoint length mismatch: cantus firmus has 1 notes, counterpoint has 0 notes"
+crates/mt/src/counterpoint/mod.rs:530:        assert_send_sync_static::<CounterpointError>();
+crates/mt/src/counterpoint/mod.rs:537:    fn counterpoint_contract_report_order_and_empty_compatibility() {
+crates/mt/src/counterpoint/mod.rs:538:        let empty = check_first_species(&[], &[]).unwrap();
+crates/mt/src/counterpoint/mod.rs:540:        let ordered = check_first_species(
+README.md:13:This library covers music-theoretic fundamentals through graduate-level theory: notes, intervals, chords, scales, harmony analysis, voice leading, neo-Riemannian transformations, pitch-class set theory, counterpoint, figured bass, and a complete quintal/quartal voice-leading geometry based on the fiber bundle framework.
+README.md:128:| `counterpoint` | Five first-species predicates: vertical consonance, opening, closing, same-direction same-perfect-family motion (including octave displacement), and voice crossing |
+README.md:132:`Result<CounterpointResult, CounterpointError>`. Unequal lengths are the only
+README.md:140:a fifth only when the counterpoint sounds above the cantus firmus.
+README.md:144:    use music_comp_mt::counterpoint::check_first_species;
+README.md:155:    let counterpoint = [
+README.md:162:    let result = check_first_species(&cantus, &counterpoint)?;
+README.md:815:      neo_riemannian/, set_class/, counterpoint/, figured_bass/
+crates/mt/src/lib.rs:39:pub mod counterpoint;
+crates/mt/tests/counterpoint/test_counterpoint.rs:3:use theory::counterpoint::Violation;
+crates/mt/tests/counterpoint/test_counterpoint.rs:4:use theory::counterpoint::{check_first_species, CounterpointError, CounterpointResult};
+crates/mt/tests/counterpoint/test_counterpoint.rs:8:mod counterpoint_tests {
+crates/mt/tests/counterpoint/test_counterpoint.rs:62:            check_first_species(&cf, &cp).unwrap_or_else(|error| panic!("{label}: {error}"));
+crates/mt/tests/counterpoint/test_counterpoint.rs:78:        assert_eq!(cp, before_cp, "checker changed counterpoint in {label}");
+crates/mt/tests/counterpoint/test_counterpoint.rs:82:    fn test_valid_counterpoint() {
+crates/mt/tests/counterpoint/test_counterpoint.rs:98:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:107:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:119:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:132:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:142:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:150:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:158:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:165:        let counterpoint = [n(NoteLetter::B, 0, 3), n(NoteLetter::G, 0, 4)];
+crates/mt/tests/counterpoint/test_counterpoint.rs:168:        assert_eq!(counterpoint[0].absolute_semitones(), 59);
+crates/mt/tests/counterpoint/test_counterpoint.rs:170:        assert_eq!(counterpoint[1].absolute_semitones(), 67);
+crates/mt/tests/counterpoint/test_counterpoint.rs:172:        let result = check_first_species(&cantus_firmus, &counterpoint).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:178:        let octave_boundary = check_first_species(
+crates/mt/tests/counterpoint/test_counterpoint.rs:190:        let higher_boundary = check_first_species(
+crates/mt/tests/counterpoint/test_counterpoint.rs:202:        let genuine_crossing = check_first_species(
+crates/mt/tests/counterpoint/test_counterpoint.rs:215:        let result = check_first_species(&[], &[]).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:224:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:234:        let result = check_first_species(&cf, &cp).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:239:    fn counterpoint_contract_all_literal_reports() {
+crates/mt/tests/counterpoint/test_counterpoint.rs:440:    fn counterpoint_contract_shape_errors_precede_prefix_analysis() {
+crates/mt/tests/counterpoint/test_counterpoint.rs:446:            let error = check_first_species(&cf, &cp).unwrap_err();
+crates/mt/tests/counterpoint/test_counterpoint.rs:449:                CounterpointError::LengthMismatch {
+crates/mt/tests/counterpoint/test_counterpoint.rs:451:                    counterpoint: cp_len
+crates/mt/tests/counterpoint/test_counterpoint.rs:454:            assert_eq!(error.to_string(), format!("counterpoint length mismatch: cantus firmus has {cf_len} notes, counterpoint has {cp_len} notes"));
+crates/mt/tests/counterpoint/test_counterpoint.rs:461:    fn counterpoint_contract_error_propagates_through_boxed_question_mark() {
+crates/mt/tests/counterpoint/test_counterpoint.rs:465:        ) -> Result<CounterpointResult, Box<dyn std::error::Error + Send + Sync>> {
+crates/mt/tests/counterpoint/test_counterpoint.rs:466:            let report = check_first_species(cf, cp)?;
+crates/mt/tests/counterpoint/test_counterpoint.rs:476:            .downcast_ref::<CounterpointError>()
+crates/mt/tests/counterpoint/test_counterpoint.rs:479:            CounterpointError::LengthMismatch {
+crates/mt/tests/counterpoint/test_counterpoint.rs:481:                counterpoint: 0,
+crates/mt/tests/counterpoint/test_counterpoint.rs:483:            _ => panic!("unexpected future counterpoint error: {typed:?}"),
+crates/mt/tests/counterpoint/test_counterpoint.rs:489:    fn counterpoint_contract_serde_is_passive_and_keeps_exact_fields() {
+crates/mt/tests/counterpoint/test_counterpoint.rs:490:        let violation = Violation {
+crates/mt/tests/counterpoint/test_counterpoint.rs:500:        let report = CounterpointResult {
+crates/mt/tests/counterpoint/test_counterpoint.rs:508:        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({"valid": true, "violations": [{"position": 999, "rule": "future-rule", "description": "external passive data"}]})).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:512:        let empty_invalid: CounterpointResult =
+crates/mt/tests/counterpoint/test_counterpoint.rs:516:            check_first_species(&parse_line("C4,D4,E4,D4,C4"), &parse_line("C5,B4,C5,B4,C5"))
+crates/mt/tests/counterpoint/test_counterpoint.rs:519:            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())
+crates/mt/tests/counterpoint/test_counterpoint.rs:524:            check_first_species(&parse_line("C4"), &parse_line("Db4")).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:527:            serde_json::from_str::<CounterpointResult>(
+crates/mt/tests/counterpoint/mod.rs:1:mod test_counterpoint;
+crates/mt/tests/tests.rs:1:mod counterpoint;

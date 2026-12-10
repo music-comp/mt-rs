@@ -1,0 +1,14 @@
+    Checking readme-privacy-chord-private v0.1.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice11-counterpoint-predicates/artifacts/iteration01/readme-privacy-probes/chord-private)
+error[E0616]: field `root` of struct `Chord` is private
+ --> src/bin/probe.rs:7:23
+  |
+7 |     let _root = chord.root;
+  |                       ^^^^ private field
+  |
+help: a method `root` also exists, call it with parentheses
+  |
+7 |     let _root = chord.root();
+  |                           ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `readme-privacy-chord-private` (bin "probe") due to 1 previous error

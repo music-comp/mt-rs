@@ -1,0 +1,174 @@
+--- C1/crates/mt/src/counterpoint/mod.rs
++++ iteration01/crates/mt/src/counterpoint/mod.rs
+@@ -105,7 +105,7 @@
+ fn is_opening(cantus_firmus: &Note, counterpoint: &Note) -> bool {
+     let interval = vertical_interval(cantus_firmus, counterpoint);
+     match (interval.staff_steps, interval.signed_sound) {
+-        (0, 0) | (7, 12) | (7, -12) => true,
++        (0, 0) | (7, 12) => true,
+         (4, 7) => sound(counterpoint) > sound(cantus_firmus),
+         _ => false,
+     }
+@@ -115,7 +115,7 @@
+     let interval = vertical_interval(cantus_firmus, counterpoint);
+     matches!(
+         (interval.staff_steps, interval.signed_sound),
+-        (0, 0) | (7, 12) | (7, -12)
++        (0, 0) | (7, 12)
+     )
+ }
+ 
+@@ -140,14 +140,45 @@
+     });
+ }
+ 
+-/// Check two equally sized voices against five first-species predicates:
+-/// vertical consonance, opening, closing, parallel perfect consonances, and
+-/// voice crossing. Violations are reported in that category order, except
+-/// that vertical and crossing findings are emitted beat by beat.
+-///
+-/// A musical violation is a successful result with `valid == false`. The only
+-/// error is unequal input lengths; equal empty slices remain a valid empty
+-/// report. Returned violation positions are zero-based indices in the input.
++/// Check equally sized symbolic voices against exactly five first-species
++/// predicates: vertical consonance, opening, closing, parallel perfect
++/// intervals, and voice crossing. This is a bounded rule check, not a full
++/// species-counterpoint style validator.
++///
++/// Vertical quality uses the complete signed written interval after ordering
++/// the notes by staff position and sound. It is not reduced to pitch class or
++/// octave family: a written fourth remains dissonant, as do reversed-sound or
++/// altered lookalikes. Proper written thirds, sixths, and perfect interval
++/// families remain consonant at compound spans.
++///
++/// The opening accepts a perfect unison, a perfect octave on either side, or
++/// a perfect fifth only when the counterpoint sounds above the cantus firmus.
++/// The closing accepts only a perfect unison or a single perfect octave on
++/// either side. Both endpoint predicates are checked even for a singleton;
++/// fifths are not closing intervals, and compound twelfths or fifteenths do
++/// not substitute for the required single octave.
++///
++/// A parallel-perfect finding requires both voices to move in the same
++/// nonzero sounding direction and retain the same perfect family, including
++/// octave displacement within that family. Stationary, oblique, contrary, or
++/// different-family motion is excluded. The check makes no claim about
++/// direct or hidden perfect intervals, all-consecutive-perfect rules,
++/// antiparallel motion, or other full-style constraints.
++///
++/// Voice crossing tracks the first strict sounding side of the cantus firmus.
++/// Equal-sounding notes touch neither side and do not reset that reference;
++/// the detector does not impose a general no-overlap rule.
++///
++/// Findings are ordered by category: vertical dissonance and crossing in
++/// beat order, then opening, closing, and parallel-perfect findings in beat
++/// order. Each returned position is the zero-based index in the analyzed
++/// input. `CounterpointResult` is passive when externally constructed or
++/// deserialized; only a result returned by this function carries these
++/// checking guarantees. `valid` means that no one of these five predicates
++/// found a violation. A musical violation is still `Ok` with `valid == false`.
++/// The only error is unequal input lengths. Notes remain symbolic values and
++/// are not constrained to MIDI's playable range; equal empty slices retain
++/// their empty-valid-report compatibility.
+ ///
+ /// # Examples
+ ///
+@@ -408,6 +439,27 @@
+         ));
+         assert!(!is_closing(&c4, &n(NoteLetter::G, 0, 4)));
+         assert!(!is_closing(&c4, &n(NoteLetter::G, 0, 5)));
++        let reversed_written_octave = n(NoteLetter::C, -24, 5);
++        let relation = vertical_interval(&c4, &reversed_written_octave);
++        assert_eq!(relation.staff_steps, 7);
++        assert_eq!(relation.signed_sound, -12);
++        assert_eq!(relation.family, IntervalFamily::Dissonant);
++        assert_eq!(
++            vertical_interval(&reversed_written_octave, &c4).staff_steps,
++            relation.staff_steps
++        );
++        assert_eq!(
++            vertical_interval(&reversed_written_octave, &c4).signed_sound,
++            relation.signed_sound
++        );
++        assert_eq!(
++            vertical_interval(&reversed_written_octave, &c4).family,
++            relation.family
++        );
++        assert!(!is_opening(&c4, &reversed_written_octave));
++        assert!(!is_closing(&c4, &reversed_written_octave));
++        assert!(!is_opening(&reversed_written_octave, &c4));
++        assert!(!is_closing(&reversed_written_octave, &c4));
+         assert_eq!(
+             check_first_species(std::slice::from_ref(&c4), &[n(NoteLetter::G, 0, 4)])
+                 .unwrap()
+@@ -513,9 +565,4 @@
+         );
+         assert!(!ordered.valid);
+     }
+-
+-    #[allow(dead_code)]
+-    fn _letter_index_is_the_public_repr_contract(letter: NoteLetter) -> i32 {
+-        letter as i32
+-    }
+-}
++}
+--- C1/crates/mt/tests/counterpoint/test_counterpoint.rs
++++ iteration01/crates/mt/tests/counterpoint/test_counterpoint.rs
+@@ -80,7 +80,7 @@
+ 
+     #[test]
+     fn test_valid_counterpoint() {
+-        // A clean five-beat line with a unison close and no parallels.
++        // A clean five-beat line with a single-octave close and no parallels.
+         let cf = vec![
+             n(NoteLetter::C, 0, 4),
+             n(NoteLetter::D, 0, 4),
+@@ -265,6 +265,49 @@
+         assert_report_case("single P1", "C4", "C4", &[]);
+         assert_report_case("single upper P8", "C4", "C5", &[]);
+         assert_report_case("single lower P8", "C5", "C4", &[]);
++        assert_report_case(
++            "reversed-written-octave singleton",
++            "C4",
++            "C-24@5",
++            &[(0, "dissonance"), (0, "opening"), (0, "closing")],
++        );
++        assert_report_case(
++            "reversed-written-octave singleton roles swapped",
++            "C-24@5",
++            "C4",
++            &[(0, "dissonance"), (0, "opening"), (0, "closing")],
++        );
++        assert_report_case(
++            "reversed-written-octave opening-only",
++            "C4,C4",
++            "C-24@5,C3",
++            &[(0, "dissonance"), (0, "opening")],
++        );
++        assert_report_case(
++            "reversed-written-octave opening-only roles swapped",
++            "C-24@5,C3",
++            "C4,C4",
++            &[(0, "dissonance"), (0, "opening")],
++        );
++        assert_report_case(
++            "reversed-written-octave closing-only",
++            "C4,C4",
++            "C3,C-24@5",
++            &[(1, "dissonance"), (1, "closing")],
++        );
++        assert_report_case(
++            "reversed-written-octave closing-only roles swapped",
++            "C3,C-24@5",
++            "C4,C4",
++            &[(1, "dissonance"), (1, "closing")],
++        );
++        assert_report_case("ordinary lower octave stationary", "C4,C4", "C3,C3", &[]);
++        assert_report_case(
++            "ordinary lower octave stationary roles swapped",
++            "C3,C3",
++            "C4,C4",
++            &[],
++        );
+         assert_report_case("single upper P5", "C4", "G4", &[(0, "closing")]);
+         assert_report_case(
+             "single lower P5",
