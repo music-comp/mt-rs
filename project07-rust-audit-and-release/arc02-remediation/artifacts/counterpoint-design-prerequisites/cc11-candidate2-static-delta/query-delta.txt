@@ -1,0 +1,12 @@
+Command: rg --hidden --no-ignore -n -e 'check_first_species|CounterpointResult|CounterpointError|Violation|counterpoint' <explicit 150-path list>
+Snapshot paths: 150 .rs/.md inputs, explicit list retained in snapshot-query-inputs.txt
+Complete result rows: 50
+Unique hit paths: 6
+Path counts: README.md=3; crates/mt/src/counterpoint/mod.rs=26; crates/mt/src/lib.rs=1; crates/mt/tests/counterpoint/mod.rs=1; crates/mt/tests/counterpoint/test_counterpoint.rs=18; crates/mt/tests/tests.rs=1
+Rows compared with corrected994 snapshot: 50 versus 50
+Relative-path + matched-text multiset equality: true
+Only location delta: README.md line 730 in 994 snapshot -> line 777 in candidate2; matched text unchanged
+Other 49 path/line/text records: exact same locations and text
+New counterpoint caller or CounterpointError occurrence: none
+Query is lexical coverage, not a compiler call graph or full semantic read of all 150 files
+No query read error observed

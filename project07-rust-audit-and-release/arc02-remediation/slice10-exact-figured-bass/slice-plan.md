@@ -1,6 +1,6 @@
 # Slice10 — exact numeric figured-bass realization
 
-Current status —2026-12-10 UTC: C2 d004275c independently accepted after refinement01; complete nine-row verification and mandatory retrospective written, all11 fresh native gates and both17-body external README configurations passed. Root integration/readback is pending. Eleven capabilities independently accepted, ten integrated through99414b6; later11–14 and higher release/Operator gates stay open. The author-draft/issue/return paragraphs below preserve their historical states.
+Current status —2026-12-10 UTC: C2 d004275c independently accepted after refinement01; complete nine-row verification and mandatory retrospective written, all11 fresh native gates and both17-body external README configurations passed. Root integration/readback is complete atSource2debcad. Eleven capabilities independently accepted and integrated; later11–14 and higher release/Operator gates stay open. The author-draft/issue/return paragraphs below preserve their historical states.
 
 Status: UNISSUED author draft under `/tmp/mt-rs-slice10-draft` only, prepared against immutable accepted06 `cf6d5dd554926b692d4f4f22f234d4321f616f54`. Root must fully review/adopt and reconcile actual accepted15/07/08/09 before creating/publishing a formal open set or transferring Source/target. Proposed later home is PROJECT/arc02-remediation/slice10-exact-figured-bass; literal aliases are in cc-prompt.md. This draft is not an issued assignment, Rust candidate, implementation acceptance or source custody.
 
@@ -124,3 +124,8 @@ Refinement01 has executed and all CC10 Source/native/target/planning activity is
 ## Independent C2 close —2026-12-10 UTC
 
 Distinct CDC accepted the bounded four-path capability after complete source/contract review and actual fresh proof. Full failed C1 verification remains an exact prefix; no old unrun broad result was inherited as current evidence. See cdc-verification.md, cdc-retrospective.md and artifacts/cdc-review-iteration-2/review-inventory.json. Source/lock/index are unchanged; stopped custody and exact final hashes are recorded in that review home. Root alone integrates/promotes11. This routine close changes no prompt, original criterion, source allowance or refinement cap.
+
+
+## Root accepted-source integration —2026-12-10 UTC
+
+After independent acceptance8380d70, Root committed exactly four reviewed paths asSource2debcad7c29e5db19b9aa35f7b7b8bb0c90446bb, rechecked every166committed blob and unchanged separateignoredlock, pushed GitHubrelease/0.7.x and read back the same fullSHA. Receipt: artifacts/root-source-integration.json. This completes the previously pending Root integration and enables current-source11promotion. No code changed after independent review; its dated frozen records/inventory retain their original pre-integration parent/leaf hashes. Current implementation/acceptance authority remains the completed refinement01; later/higher gates remain open.
