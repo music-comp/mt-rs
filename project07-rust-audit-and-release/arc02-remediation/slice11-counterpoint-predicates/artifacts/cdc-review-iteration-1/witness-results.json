@@ -1,0 +1,158 @@
+{
+  "source_tree": "cd11a2e24e5cdc8e0dc8c2d72bc252c2f15863d2c1bea933f9a0558674be0e66",
+  "consumer_actual_root": "/private/tmp/mt-rs-cdc11-c1-endpoints-9z_d7e6z",
+  "results": [
+    {
+      "label": "tools-cargo",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T10:26:05.969172+00:00",
+      "end_utc": "2026-12-10T10:26:05.996425+00:00",
+      "elapsed_seconds": 0.027198247611522675,
+      "exit": 0,
+      "stdout": {
+        "path": "tools-cargo.stdout",
+        "bytes": 36,
+        "sha256": "c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5"
+      },
+      "stderr": {
+        "path": "tools-cargo.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "tools-rustc",
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T10:26:05.996811+00:00",
+      "end_utc": "2026-12-10T10:26:06.024692+00:00",
+      "elapsed_seconds": 0.027887791395187378,
+      "exit": 0,
+      "stdout": {
+        "path": "tools-rustc.stdout",
+        "bytes": 192,
+        "sha256": "e61cba8ded8c60e985f759f74a221c4773649021477d00b44c7af411eb8c218c"
+      },
+      "stderr": {
+        "path": "tools-rustc.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "consumer-lock",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc11-c1-endpoints-9z_d7e6z/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc11-c1-endpoints-9z_d7e6z",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T10:26:06.025056+00:00",
+      "end_utc": "2026-12-10T10:26:06.084734+00:00",
+      "elapsed_seconds": 0.05969779193401337,
+      "exit": 0,
+      "stdout": {
+        "path": "consumer-lock.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "path": "consumer-lock.stderr",
+        "bytes": 55,
+        "sha256": "4db3452458e7648e94cbac3051b29ed4e8acafb84584d0b27babe4ec6a9ad3ac"
+      }
+    },
+    {
+      "label": "consumer-debug",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc11-c1-endpoints-9z_d7e6z/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc11-c1-endpoints-9z_d7e6z",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T10:26:06.085090+00:00",
+      "end_utc": "2026-12-10T10:26:09.696795+00:00",
+      "elapsed_seconds": 3.6117690410465,
+      "exit": 101,
+      "stdout": {
+        "path": "consumer-debug.stdout",
+        "bytes": 458,
+        "sha256": "edfd46184c8095feed55df14bd6aff62b70e5998c26c79bc7b0114ee611dff8c"
+      },
+      "stderr": {
+        "path": "consumer-debug.stderr",
+        "bytes": 1040,
+        "sha256": "1f990374332801188c8473a726eef04dceae4401a48d16d8e14119a39112f1ba"
+      }
+    },
+    {
+      "label": "consumer-release",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc11-c1-endpoints-9z_d7e6z/Cargo.toml",
+        "--release"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc11-c1-endpoints-9z_d7e6z",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc11-target",
+        "CARGO_NET_OFFLINE": "true",
+        "RUSTFLAGS": null,
+        "RUSTDOCFLAGS": null
+      },
+      "start_utc": "2026-12-10T10:26:09.697270+00:00",
+      "end_utc": "2026-12-10T10:26:13.415815+00:00",
+      "elapsed_seconds": 3.7186125852167606,
+      "exit": 101,
+      "stdout": {
+        "path": "consumer-release.stdout",
+        "bytes": 458,
+        "sha256": "edfd46184c8095feed55df14bd6aff62b70e5998c26c79bc7b0114ee611dff8c"
+      },
+      "stderr": {
+        "path": "consumer-release.stderr",
+        "bytes": 1032,
+        "sha256": "7036f9e4ef1f1b85f6e052e79087d4ecf2c58dbc9ac25835557e09ea56bc43f5"
+      }
+    }
+  ]
+}
