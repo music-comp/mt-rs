@@ -1,0 +1,588 @@
+crates/mt-cli/src/main.rs:73:#[cfg(test)]
+assets/ai/CLAUDE-CODE-COVERAGE.md:149:#[cfg(test)]
+assets/ai/CLAUDE-CODE-COVERAGE.md:274:- Check for conditional compilation (#[cfg])
+crates/mt/src/chord/number.rs:21:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt-cli/src/cli.rs:526:    use serde::Serialize;
+crates/mt-cli/src/cli.rs:680:    serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!("JSON error: {}", e)))
+crates/mt-cli/src/cli.rs:828:        GeodesicFormat::Json => serde_json::to_string_pretty(&dist)
+crates/mt-cli/src/cli.rs:837:#[cfg(test)]
+crates/mt-cli/src/cli.rs:1127:        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+crates/mt-cli/src/cli.rs:1143:        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+crates/mt-cli/src/cli.rs:1178:        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+crates/mt-cli/src/cli.rs:1193:                serde_json::json!(representative.to_vec())
+crates/mt-cli/src/cli.rs:1195:            assert_eq!(orbit["prime_form"], serde_json::json!(prime.to_vec()));
+crates/mt-cli/src/cli.rs:1342:            serde_json::from_str(&run(default_cli).unwrap()).unwrap();
+crates/mt-cli/src/cli.rs:1344:            serde_json::from_str(&run(transposed_cli).unwrap()).unwrap();
+crates/mt-cli/src/cli.rs:1409:    /// JSON output round-trips through `GeodesicDistribution` via serde.
+crates/mt-cli/src/cli.rs:1414:        let parsed: GeodesicDistribution = serde_json::from_str(&output).unwrap();
+crates/mt/src/chord/mod.rs:17:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/chord/mod.rs:425:#[cfg(feature = "serde")]
+crates/mt/src/chord/mod.rs:426:impl<'de> serde::Deserialize<'de> for Chord {
+crates/mt/src/chord/mod.rs:429:        D: serde::Deserializer<'de>,
+crates/mt/src/chord/mod.rs:431:        #[derive(serde::Deserialize)]
+crates/mt/src/chord/mod.rs:432:        #[serde(deny_unknown_fields)]
+crates/mt/src/chord/mod.rs:442:        use serde::de::Error as _;
+crates/mt/src/chord/mod.rs:464:#[cfg(test)]
+crates/mt/src/chord/mod.rs:546:    #[cfg(feature = "serde")]
+crates/mt/src/chord/mod.rs:549:        let value = serde_json::to_value(Chord::default()).unwrap();
+crates/mt/src/chord/mod.rs:550:        assert!(serde_json::from_value::<Chord>(value.clone()).is_ok());
+crates/mt/src/chord/mod.rs:553:        assert!(serde_json::from_value::<Chord>(missing).is_err());
+crates/mt/src/chord/mod.rs:555:        unknown["extra"] = serde_json::json!(true);
+crates/mt/src/chord/mod.rs:556:        assert!(serde_json::from_value::<Chord>(unknown).is_err());
+crates/mt/src/chord/mod.rs:558:        stale["intervals"][0]["quality"] = serde_json::json!("Minor");
+crates/mt/src/chord/mod.rs:559:        assert!(serde_json::from_value::<Chord>(stale).is_err());
+crates/mt/src/chord/mod.rs:561:        inversion["inversion"] = serde_json::json!(255);
+crates/mt/src/chord/mod.rs:562:        assert!(serde_json::from_value::<Chord>(inversion).is_err());
+crates/mt/src/chord/mod.rs:564:        equivalent["quality"] = serde_json::json!("Dominant");
+crates/mt/src/chord/mod.rs:565:        assert!(serde_json::from_value::<Chord>(equivalent).is_ok());
+README.md:225:| `serde` | Derives `Serialize`/`Deserialize` on all public types |
+README.md:228:music-comp-mt = { version = "0.6", features = ["serde", "midi"] }
+README.md:718:`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.
+README.md:726:Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.
+crates/mt/src/analysis/roman.rs:8:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/analysis/secondary.rs:9:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/examples/oth_ridge_verify.rs:718:#[cfg(test)]
+crates/mt/src/note/pitch_symbol.rs:6:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/examples/support/mod.rs:3:use midly::{
+crates/mt/examples/support/mod.rs:196:/// Validate a raw MIDI key before constructing midly's masking `u7`.
+crates/mt/examples/support/mod.rs:281:/// Returns the exact midly Vec-writer diagnostic as a source-less
+crates/mt/examples/support/mod.rs:343:#[cfg(test)]
+crates/mt/examples/orbit_progression.rs:15:use midly::num::{u15, u4};
+crates/mt/examples/orbit_progression.rs:16:use midly::{
+crates/mt/examples/orbit_progression.rs:398:/// Returns finite MIDI validation or the exact midly encoding error.
+crates/mt/examples/orbit_progression.rs:412:            delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:416:            delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:420:            delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:425:        delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:436:                delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:451:                    midly::num::u28::new(0)
+crates/mt/examples/orbit_progression.rs:464:        delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:488:/// `MidiValidation` and midly serialization failures as `MidiEncoding` before
+crates/mt/examples/orbit_progression.rs:565:#[cfg(test)]
+crates/mt/examples/harmonize_melody.rs:11:use midly::num::{u15, u4};
+crates/mt/examples/harmonize_melody.rs:12:use midly::{
+crates/mt/examples/harmonize_melody.rs:277:/// Returns raw-key, numerator, tick-duration, or midly encoding failures.
+crates/mt/examples/harmonize_melody.rs:286:            delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:290:            delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:294:            delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:299:        delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:310:                delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:332:        delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:336:        delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:348:                    delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:363:                        midly::num::u28::new(0)
+crates/mt/examples/harmonize_melody.rs:377:        delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:484:#[cfg(test)]
+crates/mt/src/harmony/diatonic.rs:7:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/examples/geodesic.rs:13:use midly::num::{u15, u4};
+crates/mt/examples/geodesic.rs:14:use midly::{
+crates/mt/examples/geodesic.rs:471:/// Returns finite MIDI range failures, checked tick errors, or the exact midly encoding leaf.
+crates/mt/examples/geodesic.rs:485:            delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:489:            delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:493:            delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:498:        delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:509:                delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:524:                    midly::num::u28::new(0)
+crates/mt/examples/geodesic.rs:537:        delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:648:#[cfg(test)]
+crates/mt/src/harmonize/viterbi.rs:105:#[cfg(test)]
+crates/mt/src/quartal/types.rs:11:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quartal/types.rs:38:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmonize/canonicalize.rs:62:#[cfg(test)]
+crates/mt/src/harmonize/candidates.rs:116:#[cfg(test)]
+crates/mt/src/harmonize/mod.rs:111:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmonize/mod.rs:132:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmonize/mod.rs:160:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmonize/mod.rs:195:/// With the optional `serde` feature, the wire object has exactly these fields
+crates/mt/src/harmonize/mod.rs:204:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/harmonize/mod.rs:273:#[cfg(feature = "serde")]
+crates/mt/src/harmonize/mod.rs:274:#[derive(serde::Deserialize)]
+crates/mt/src/harmonize/mod.rs:275:#[serde(deny_unknown_fields)]
+crates/mt/src/harmonize/mod.rs:282:#[cfg(feature = "serde")]
+crates/mt/src/harmonize/mod.rs:283:impl<'de> serde::Deserialize<'de> for Harmonization {
+crates/mt/src/harmonize/mod.rs:286:        D: serde::Deserializer<'de>,
+crates/mt/src/harmonize/mod.rs:288:        use serde::de::Error as _;
+crates/mt/src/harmonize/mod.rs:290:        let wire = <HarmonizationWire as serde::Deserialize>::deserialize(deserializer)?;
+crates/mt/src/harmonize/mod.rs:309:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmonize/mod.rs:352:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmonize/mod.rs:584:#[cfg(test)]
+crates/mt/src/harmonize/functional.rs:4://! [`crate::harmonize::harmonize_melody`], or checked `serde` deserialization,
+crates/mt/src/harmonize/functional.rs:20:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmonize/functional.rs:79:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmonize/functional.rs:144:#[cfg(test)]
+crates/mt/src/note/pitch.rs:27:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/note/pitch.rs:79:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/chord/quality.rs:38:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/figured_bass/mod.rs:11:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/figured_bass/mod.rs:23:/// optional serde representation do not certify those properties for an
+crates/mt/src/figured_bass/mod.rs:26:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/figured_bass/mod.rs:325:#[cfg(test)]
+crates/mt/src/counterpoint/mod.rs:10:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/counterpoint/mod.rs:25:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/counterpoint/mod.rs:307:#[cfg(test)]
+crates/mt/src/quartal/verification.rs:122:#[cfg(test)]
+crates/mt/src/note/mod.rs:20:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/note/mod.rs:51:    #[cfg(feature = "midi")]
+crates/mt/src/note/mod.rs:234:#[cfg(test)]
+crates/mt/src/note/mod.rs:288:    #[cfg(feature = "midi")]
+crates/mt/src/note/mod.rs:295:    #[cfg(feature = "midi")]
+crates/mt/src/note/mod.rs:302:    #[cfg(feature = "midi")]
+crates/mt/src/note/mod.rs:312:    #[cfg(feature = "midi")]
+crates/mt/src/note/mod.rs:320:    #[cfg(feature = "midi")]
+crates/mt/src/quintal/geodesics.rs:236:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/geodesics.rs:250:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/geodesics.rs:269:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/geodesics.rs:287:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/neo_riemannian/mod.rs:6:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/note/key_signature.rs:182:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/tests/counterpoint/test_counterpoint.rs:2:#[cfg(feature = "serde")]
+crates/mt/tests/counterpoint/test_counterpoint.rs:7:#[cfg(test)]
+crates/mt/tests/counterpoint/test_counterpoint.rs:487:    #[cfg(feature = "serde")]
+crates/mt/tests/counterpoint/test_counterpoint.rs:489:    fn counterpoint_contract_serde_is_passive_and_keeps_exact_fields() {
+crates/mt/tests/counterpoint/test_counterpoint.rs:495:        let value = serde_json::to_value(&violation).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:498:            serde_json::json!({"position": 2, "rule": "closing", "description": "example"})
+crates/mt/tests/counterpoint/test_counterpoint.rs:505:            serde_json::to_value(&report).unwrap(),
+crates/mt/tests/counterpoint/test_counterpoint.rs:506:            serde_json::json!({"valid": false, "violations": [{"position": 2, "rule": "closing", "description": "example"}]})
+crates/mt/tests/counterpoint/test_counterpoint.rs:508:        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({"valid": true, "violations": [{"position": 999, "rule": "future-rule", "description": "external passive data"}]})).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:513:            serde_json::from_value(serde_json::json!({"valid": false, "violations": []})).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:519:            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())
+crates/mt/tests/counterpoint/test_counterpoint.rs:527:            serde_json::from_str::<CounterpointResult>(
+crates/mt/tests/counterpoint/test_counterpoint.rs:528:                &serde_json::to_string(&generated_with_violation).unwrap()
+crates/mt/src/quartal/orbit.rs:22:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/harmony/pivot.rs:10:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/interval/mod.rs:15:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/interval/mod.rs:40:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/interval/mod.rs:84:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/interval/mod.rs:96:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/interval/mod.rs:455:#[cfg(test)]
+crates/mt/src/quartal/error.rs:8:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/duality.rs:105:#[cfg(test)]
+crates/mt/src/set_class/mod.rs:7:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/set_class/mod.rs:131:#[cfg(feature = "serde")]
+crates/mt/src/set_class/mod.rs:132:impl<'de> serde::Deserialize<'de> for PitchClassSet {
+crates/mt/src/set_class/mod.rs:135:        D: serde::Deserializer<'de>,
+crates/mt/src/set_class/mod.rs:137:        #[derive(serde::Deserialize)]
+crates/mt/src/set_class/mod.rs:141:        use serde::de::Error as _;
+crates/mt/src/set_class/mod.rs:160:#[cfg(test)]
+crates/mt/src/set_class/mod.rs:172:    #[cfg(feature = "serde")]
+crates/mt/src/set_class/mod.rs:176:        let value = serde_json::to_value(set).unwrap();
+crates/mt/src/set_class/mod.rs:178:        duplicate["pcs"] = serde_json::json!([7, 0, 7, 2]);
+crates/mt/src/set_class/mod.rs:179:        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();
+crates/mt/src/set_class/mod.rs:182:        unknown["ignored"] = serde_json::json!(true);
+crates/mt/src/set_class/mod.rs:183:        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());
+crates/mt/src/set_class/mod.rs:185:        out_of_range["pcs"] = serde_json::json!([255]);
+crates/mt/src/set_class/mod.rs:186:        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+crates/mt/src/set_class/mod.rs:189:        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+crates/mt/src/quintal/fiber.rs:18:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/quintal/fiber.rs:70:#[cfg(feature = "serde")]
+crates/mt/src/quintal/fiber.rs:71:impl<'de> serde::Deserialize<'de> for ChordScale {
+crates/mt/src/quintal/fiber.rs:72:    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+crates/mt/src/quintal/fiber.rs:73:        #[derive(serde::Deserialize)]
+crates/mt/src/quintal/fiber.rs:74:        #[serde(deny_unknown_fields)]
+crates/mt/src/quintal/fiber.rs:79:        let wire = <Wire as serde::Deserialize>::deserialize(deserializer)?;
+crates/mt/src/quintal/fiber.rs:80:        let scale = ChordScale::new(wire.pcs).map_err(serde::de::Error::custom)?;
+crates/mt/src/quintal/fiber.rs:82:            return Err(serde::de::Error::custom(
+crates/mt/src/quintal/centrality.rs:119:#[cfg(test)]
+crates/mt/tests/interval/test_compound.rs:4:#[cfg(test)]
+crates/mt/tests/chord/test_regex.rs:14:#[cfg(test)]
+crates/mt/src/quintal/functional.rs:11:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/functional.rs:62:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/functional.rs:104:#[cfg(test)]
+crates/mt/src/quintal/error.rs:6:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/base_space.rs:1:#[cfg(feature = "serde")]
+crates/mt/src/quintal/base_space.rs:2:use serde::{Deserialize, Deserializer};
+crates/mt/src/quintal/base_space.rs:70:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/quintal/base_space.rs:76:#[cfg(feature = "serde")]
+crates/mt/src/quintal/base_space.rs:83:        #[serde(deny_unknown_fields)]
+crates/mt/src/quintal/base_space.rs:92:            return Err(serde::de::Error::custom(
+crates/mt/src/scale/mode.rs:52:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/types.rs:11:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/types.rs:34:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/quintal/types.rs:151:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/quintal/types.rs:157:#[cfg(feature = "serde")]
+crates/mt/src/quintal/types.rs:158:impl<'de> serde::Deserialize<'de> for PcChord {
+crates/mt/src/quintal/types.rs:159:    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+crates/mt/src/quintal/types.rs:160:        #[derive(serde::Deserialize)]
+crates/mt/src/quintal/types.rs:161:        #[serde(deny_unknown_fields)]
+crates/mt/src/quintal/types.rs:165:        let wire = <Wire as serde::Deserialize>::deserialize(deserializer)?;
+crates/mt/src/quintal/types.rs:166:        PcChord::new(wire.pcs).map_err(serde::de::Error::custom)
+crates/mt/src/quintal/types.rs:275:#[cfg(feature = "serde")]
+crates/mt/src/quintal/types.rs:276:impl<'de> serde::Deserialize<'de> for VoicedChord {
+crates/mt/src/quintal/types.rs:277:    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+crates/mt/src/quintal/types.rs:278:        #[derive(serde::Deserialize)]
+crates/mt/src/quintal/types.rs:279:        #[serde(deny_unknown_fields)]
+crates/mt/src/quintal/types.rs:283:        let wire = <Wire as serde::Deserialize>::deserialize(deserializer)?;
+crates/mt/src/quintal/types.rs:284:        VoicedChord::new(wire.pitches).map_err(serde::de::Error::custom)
+crates/mt/src/quintal/types.rs:292:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/tests/chord/test_enharmonics.rs:30:#[cfg(test)]
+crates/mt/tests/chord/test_chord.rs:11:#[cfg(feature = "serde")]
+crates/mt/tests/chord/test_chord.rs:71:#[cfg(test)]
+crates/mt/tests/chord/test_chord.rs:558:    #[cfg(feature = "serde")]
+crates/mt/tests/chord/test_chord.rs:562:        let wire = serde_json::to_value(&chord).unwrap();
+crates/mt/tests/chord/test_chord.rs:565:        let decoded = serde_json::from_value::<Chord>(wire.clone()).unwrap();
+crates/mt/tests/chord/test_chord.rs:578:        invalid["inversion"] = serde_json::json!(3);
+crates/mt/tests/chord/test_chord.rs:579:        assert!(serde_json::from_value::<Chord>(invalid).is_err());
+crates/mt/tests/chord/test_chord.rs:582:    #[cfg(feature = "serde")]
+crates/mt/tests/chord/test_chord.rs:585:        let value = serde_json::to_value(Chord::default()).unwrap();
+crates/mt/tests/chord/test_chord.rs:586:        let decoded = serde_json::from_value::<Chord>(value.clone()).unwrap();
+crates/mt/tests/chord/test_chord.rs:589:        let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/chord/test_chord.rs:601:                serde_json::from_value::<Chord>(missing).is_err(),
+crates/mt/tests/chord/test_chord.rs:606:                serde_json::from_str::<Chord>(&duplicate).is_err(),
+crates/mt/tests/chord/test_chord.rs:612:        unknown["extra"] = serde_json::json!(true);
+crates/mt/tests/chord/test_chord.rs:613:        assert!(serde_json::from_value::<Chord>(unknown).is_err());
+crates/mt/tests/chord/test_chord.rs:616:        stale_kind["quality"] = serde_json::json!("Minor");
+crates/mt/tests/chord/test_chord.rs:617:        assert!(serde_json::from_value::<Chord>(stale_kind).is_err());
+crates/mt/tests/chord/test_chord.rs:620:        stale_interval_metadata["intervals"][0]["quality"] = serde_json::json!("Minor");
+crates/mt/tests/chord/test_chord.rs:621:        assert!(serde_json::from_value::<Chord>(stale_interval_metadata).is_err());
+crates/mt/tests/chord/test_chord.rs:624:        inversion["inversion"] = serde_json::json!(255);
+crates/mt/tests/chord/test_chord.rs:625:        assert!(serde_json::from_value::<Chord>(inversion).is_err());
+crates/mt/tests/chord/test_chord.rs:628:        equivalent["quality"] = serde_json::json!("Dominant");
+crates/mt/tests/chord/test_chord.rs:629:        let equivalent = serde_json::from_value::<Chord>(equivalent).unwrap();
+crates/mt/tests/chord/test_chord.rs:642:        let high_wire = serde_json::to_value(&high).unwrap();
+crates/mt/tests/chord/test_chord.rs:643:        let high_decoded = serde_json::from_value::<Chord>(high_wire).unwrap();
+crates/mt/src/quintal/orbit.rs:21:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/orbit.rs:219:#[cfg(test)]
+crates/mt/tests/harmony/test_pivot.rs:6:#[cfg(test)]
+crates/mt/src/quintal/stack.rs:10:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/stack.rs:11:#[cfg_attr(feature = "serde", serde(rename_all = "snake_case"))]
+crates/mt/src/quintal/stack.rs:30:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/stack.rs:74:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/quintal/stack.rs:214:#[cfg(feature = "serde")]
+crates/mt/src/quintal/stack.rs:215:impl<'de> serde::Deserialize<'de> for PcStack {
+crates/mt/src/quintal/stack.rs:218:        D: serde::Deserializer<'de>,
+crates/mt/src/quintal/stack.rs:220:        #[derive(serde::Deserialize)]
+crates/mt/src/quintal/stack.rs:221:        #[serde(deny_unknown_fields)]
+crates/mt/src/quintal/stack.rs:228:        Self::new(value.kind, value.pitch_classes_in_stack_order).map_err(serde::de::Error::custom)
+crates/mt/tests/interval/test_between.rs:5:#[cfg(test)]
+crates/mt/src/scale/scale_type.rs:6:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/modes.rs:10:#[cfg(feature = "serde")]
+crates/mt/src/quintal/modes.rs:11:use serde::{Deserialize, Deserializer, Serialize, Serializer};
+crates/mt/src/quintal/modes.rs:90:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/quintal/modes.rs:123:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/quintal/modes.rs:194:#[cfg(feature = "serde")]
+crates/mt/src/quintal/modes.rs:201:        #[serde(deny_unknown_fields)]
+crates/mt/src/quintal/modes.rs:210:        let mode = Self::new(wire.orbit, wire.rotation).map_err(serde::de::Error::custom)?;
+crates/mt/src/quintal/modes.rs:212:            return Err(serde::de::Error::custom(
+crates/mt/src/quintal/modes.rs:460:#[cfg(feature = "serde")]
+crates/mt/src/quintal/modes.rs:487:#[cfg(feature = "serde")]
+crates/mt/src/quintal/modes.rs:494:        #[serde(deny_unknown_fields)]
+crates/mt/src/quintal/modes.rs:506:            .map_err(serde::de::Error::custom)?;
+crates/mt/src/quintal/modes.rs:512:            return Err(serde::de::Error::custom(
+crates/mt/src/quintal/modes.rs:526:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/quintal/modes.rs:571:#[cfg(feature = "serde")]
+crates/mt/src/quintal/modes.rs:578:        #[serde(deny_unknown_fields)]
+crates/mt/src/quintal/modes.rs:593:            return Err(serde::de::Error::custom(
+crates/mt/src/quintal/modes.rs:602:                return Err(serde::de::Error::custom(
+crates/mt/src/quintal/modes.rs:607:                return Err(serde::de::Error::custom(
+crates/mt/src/quintal/modes.rs:817:/// the normalization of caller-supplied nested parent subsets in [`OrbitModes`] serde.
+crates/mt/src/quintal/modes.rs:887:#[cfg(test)]
+crates/mt/tests/analysis/test_secondary.rs:7:#[cfg(test)]
+crates/mt/tests/harmonize/test_harmonize.rs:441:#[cfg(feature = "serde")]
+crates/mt/tests/harmonize/test_harmonize.rs:445:    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:451:    assert_eq!(serde_json::to_string(&decoded_a_b_a).unwrap(), valid_a_b_a);
+crates/mt/tests/harmonize/test_harmonize.rs:454:    let value: Harmonization = serde_json::from_str(valid).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:456:    assert_eq!(serde_json::to_string(&value).unwrap(), valid);
+crates/mt/tests/harmonize/test_harmonize.rs:482:            serde_json::from_str::<Harmonization>(invalid).is_err(),
+crates/mt/tests/harmonize/test_harmonize.rs:488:#[cfg(feature = "serde")]
+crates/mt/tests/harmonize/test_harmonize.rs:490:fn harmonization_contract_test_diagnostic_errors_serde_round_trip() {
+crates/mt/tests/harmonize/test_harmonize.rs:498:            let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:500:                serde_json::from_str::<$type>(&json).unwrap(),
+crates/mt/tests/harmonize/test_harmonize.rs:574:    let q_json = serde_json::to_string(&q_operation).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:579:    let q_decoded = serde_json::from_str::<HarmonizeError>(&q_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:580:    assert_eq!(serde_json::to_string(&q_decoded).unwrap(), q_json);
+crates/mt/tests/harmonize/test_harmonize.rs:600:    let q4_json = serde_json::to_string(&q4_operation).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:605:    let q4_decoded = serde_json::from_str::<HarmonizeError>(&q4_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:606:    assert_eq!(serde_json::to_string(&q4_decoded).unwrap(), q4_json);
+crates/mt/tests/harmonize/test_harmonize.rs:634:    let projection_json = serde_json::to_string(&projection).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:635:    let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:637:        serde_json::to_string(&projection_decoded).unwrap(),
+crates/mt/tests/harmonize/test_harmonize.rs:708:        let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:709:        let decoded = serde_json::from_str::<HarmonizeError>(&json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:710:        assert_eq!(serde_json::to_string(&decoded).unwrap(), json);
+crates/mt/tests/chord/test_number.rs:4:#[cfg(test)]
+crates/mt/src/scale/mod.rs:18:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/scale/mod.rs:26:#[cfg_attr(feature = "serde", derive(serde::Serialize))]
+crates/mt/src/scale/mod.rs:374:#[cfg(feature = "serde")]
+crates/mt/src/scale/mod.rs:377:    D: serde::Deserializer<'de>,
+crates/mt/src/scale/mod.rs:379:    <Option<Mode> as serde::Deserialize>::deserialize(deserializer)
+crates/mt/src/scale/mod.rs:382:#[cfg(feature = "serde")]
+crates/mt/src/scale/mod.rs:383:impl<'de> serde::Deserialize<'de> for Scale {
+crates/mt/src/scale/mod.rs:386:        D: serde::Deserializer<'de>,
+crates/mt/src/scale/mod.rs:388:        #[derive(serde::Deserialize)]
+crates/mt/src/scale/mod.rs:389:        #[serde(deny_unknown_fields)]
+crates/mt/src/scale/mod.rs:394:            #[serde(deserialize_with = "deserialize_required_mode")]
+crates/mt/src/scale/mod.rs:400:        use serde::de::Error as _;
+crates/mt/src/scale/mod.rs:426:#[cfg(test)]
+crates/mt/src/scale/mod.rs:543:    #[cfg(feature = "serde")]
+crates/mt/src/scale/mod.rs:554:        let value = serde_json::to_value(&scale).unwrap();
+crates/mt/src/scale/mod.rs:555:        assert!(serde_json::from_value::<Scale>(value.clone()).is_ok());
+crates/mt/src/scale/mod.rs:558:        assert!(serde_json::from_value::<Scale>(missing_mode).is_err());
+crates/mt/src/scale/mod.rs:560:        unknown["extra"] = serde_json::json!(true);
+crates/mt/src/scale/mod.rs:561:        assert!(serde_json::from_value::<Scale>(unknown).is_err());
+crates/mt/src/scale/mod.rs:563:        incompatible["mode"] = serde_json::json!("PentatonicMajor");
+crates/mt/src/scale/mod.rs:564:        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
+crates/mt/src/scale/mod.rs:566:        noncanonical["intervals"][0]["quality"] = serde_json::json!("Minor");
+crates/mt/src/scale/mod.rs:567:        assert!(serde_json::from_value::<Scale>(noncanonical).is_err());
+crates/mt/src/scale/mod.rs:569:        equivalent["mode"] = serde_json::json!("Ionian");
+crates/mt/src/scale/mod.rs:570:        assert!(serde_json::from_value::<Scale>(equivalent).is_ok());
+crates/mt/src/scale/mod.rs:580:        let mut stale = serde_json::to_value(ascending).unwrap();
+crates/mt/src/scale/mod.rs:581:        stale["direction"] = serde_json::json!("Descending");
+crates/mt/src/scale/mod.rs:582:        assert!(serde_json::from_value::<Scale>(stale).is_err());
+crates/mt/src/scale/mod.rs:591:        let mut equivalent_direction = serde_json::to_value(diatonic).unwrap();
+crates/mt/src/scale/mod.rs:592:        equivalent_direction["direction"] = serde_json::json!("Descending");
+crates/mt/src/scale/mod.rs:593:        assert!(serde_json::from_value::<Scale>(equivalent_direction).is_ok());
+crates/mt/tests/quintal/test_centrality.rs:48:    let fixture: serde_json::Value =
+crates/mt/tests/quintal/test_centrality.rs:49:        serde_json::from_str(include_str!("centrality_expected.json")).unwrap();
+crates/mt/tests/quintal/test_centrality.rs:76:        let pcs: [u8; 4] = serde_json::from_value(row["pcs"].clone())
+crates/mt/tests/note/test_note.rs:4:#[cfg(test)]
+crates/mt/tests/note/test_note.rs:45:    #[cfg(feature = "midi")]
+crates/mt/tests/analysis/test_roman.rs:7:#[cfg(test)]
+crates/mt/tests/quintal/test_base_space.rs:3:#[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_base_space.rs:7:#[cfg(test)]
+crates/mt/tests/quintal/test_base_space.rs:234:    #[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_base_space.rs:236:    fn metadata_base_space_serde_accepts_only_canonical_indexed_graph() {
+crates/mt/tests/quintal/test_base_space.rs:237:        use serde_json::json;
+crates/mt/tests/quintal/test_base_space.rs:239:        let mut value = serde_json::to_value(&original).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:240:        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:280:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:283:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:286:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:289:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:292:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:295:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:301:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:311:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:323:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:326:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:330:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:340:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:343:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:346:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:362:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:365:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:368:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:370:            serde_json::from_str::<BaseSpace>(r#"{"chords":[],"chords":[],"adjacency":[]}"#)
+crates/mt/tests/quintal/test_base_space.rs:377:        let normalized: BaseSpace = serde_json::from_value(value).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:385:    #[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_base_space.rs:387:    fn metadata_base_space_serde_rejects_independent_shape_and_duplicate_cases() {
+crates/mt/tests/quintal/test_base_space.rs:388:        use serde_json::json;
+crates/mt/tests/quintal/test_base_space.rs:391:        let canonical = serde_json::to_value(&original).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:397:        bad["chords"][0] = serde_json::to_value(valid_but_illegal).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:398:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:402:        assert!(serde_json::from_value::<BaseSpace>(missing_row).is_err());
+crates/mt/tests/quintal/test_base_space.rs:409:        assert!(serde_json::from_value::<BaseSpace>(extra_row).is_err());
+crates/mt/tests/quintal/test_base_space.rs:414:        assert!(serde_json::from_value::<BaseSpace>(both_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:417:        assert!(serde_json::from_value::<BaseSpace>(only_chords_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:420:        assert!(serde_json::from_value::<BaseSpace>(only_adjacency_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:422:        let chords = serde_json::to_string(&canonical["chords"]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:423:        let adjacency = serde_json::to_string(&canonical["adjacency"]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:426:        assert!(serde_json::from_str::<BaseSpace>(&duplicate_key).is_err());
+crates/mt/tests/chord/test_identify.rs:5:#[cfg(test)]
+crates/mt/tests/chord/test_quality.rs:4:#[cfg(test)]
+crates/mt/src/voice_leading/mod.rs:14:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/voice_leading/mod.rs:27:#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+crates/mt/src/voice_leading/mod.rs:138:#[cfg(test)]
+crates/mt/tests/note/test_key_signature.rs:6:#[cfg(test)]
+crates/mt/tests/harmony/test_compatibility.rs:7:#[cfg(test)]
+crates/mt/tests/quintal/test_types.rs:4:#[cfg(test)]
+crates/mt/tests/quintal/test_types.rs:93:#[cfg(test)]
+crates/mt/tests/quintal/test_types.rs:154:#[cfg(test)]
+crates/mt/tests/quintal/test_types.rs:217:#[cfg(test)]
+crates/mt/tests/figured_bass/test_figured_bass.rs:7:#[cfg(test)]
+crates/mt/tests/figured_bass/test_figured_bass.rs:1075:    #[cfg(feature = "serde")]
+crates/mt/tests/figured_bass/test_figured_bass.rs:1079:            serde_json::from_value(serde_json::json!({"interval": 3, "accidental": 1})).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:1082:        let figure_wire = serde_json::json!({"interval": 3, "accidental": 1});
+crates/mt/tests/figured_bass/test_figured_bass.rs:1083:        assert_eq!(serde_json::to_value(&figure).unwrap(), figure_wire);
+crates/mt/tests/figured_bass/test_figured_bass.rs:1085:            serde_json::from_value::<Figure>(figure_wire).unwrap(),
+crates/mt/tests/figured_bass/test_figured_bass.rs:1089:            serde_json::from_value(serde_json::json!({"interval": 0, "accidental": 0})).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:1103:        let duplicate: Vec<Figure> = serde_json::from_value(serde_json::json!([
+crates/mt/tests/figured_bass/test_figured_bass.rs:1121:        assert!(serde_json::from_value::<Figure>(
+crates/mt/tests/figured_bass/test_figured_bass.rs:1122:            serde_json::json!({"interval": 256, "accidental": 0})
+crates/mt/tests/figured_bass/test_figured_bass.rs:1125:        assert!(serde_json::from_value::<Figure>(
+crates/mt/tests/figured_bass/test_figured_bass.rs:1126:            serde_json::json!({"interval": 3, "accidental": 128})
+crates/mt/tests/figured_bass/test_figured_bass.rs:1130:        let value = serde_json::json!({
+crates/mt/tests/figured_bass/test_figured_bass.rs:1134:        let mut report: Realization = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:1135:        assert_eq!(serde_json::to_value(&report).unwrap(), value);
+crates/mt/tests/figured_bass/test_figured_bass.rs:1140:        let below_bass = serde_json::json!({
+crates/mt/tests/figured_bass/test_figured_bass.rs:1144:        let decoded: Realization = serde_json::from_value(below_bass).unwrap();
+crates/mt/tests/note/test_enharmonic.rs:5:#[cfg(test)]
+crates/mt/tests/quintal/test_stack_contract.rs:520:#[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_stack_contract.rs:522:fn semantic_serde_keeps_shapes_and_checks_derived_facts() {
+crates/mt/tests/quintal/test_stack_contract.rs:523:    let pc: PcChord = serde_json::from_str(r#"{"pcs":[9,0,7,2]}"#).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:526:        serde_json::to_value(pc).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:527:        serde_json::json!({"pcs":[0,2,7,9]})
+crates/mt/tests/quintal/test_stack_contract.rs:529:    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,0,7,9]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:530:    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,2,7,9],"extra":1}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:532:    let voice: VoicedChord = serde_json::from_str(r#"{"pitches":[0,12,24,36]}"#).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:534:    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,2,1,3]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:535:    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,1,2,128]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:538:    let scale_json = serde_json::to_value(scale).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:540:        serde_json::from_value::<theory::quintal::ChordScale>(scale_json.clone()).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:543:    assert!(serde_json::from_value::<theory::quintal::ChordScale>(
+crates/mt/tests/quintal/test_stack_contract.rs:544:        serde_json::json!({"pcs":[0,2,7,9],"steps":[2,5,2,2]})
+crates/mt/tests/quintal/test_stack_contract.rs:548:        serde_json::from_value::<QuartalVoicedChord>(serde_json::json!({"pitches":[0,2,1,3]}))
+crates/mt/tests/quintal/test_stack_contract.rs:553:#[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_stack_contract.rs:555:fn serde_preserves_stack_order_and_validates_payloads() {
+crates/mt/tests/quintal/test_stack_contract.rs:557:    let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:562:    assert_eq!(serde_json::from_str::<PcStack>(&json).unwrap(), value);
+crates/mt/tests/quintal/test_stack_contract.rs:566:    let quintal_json = serde_json::to_value(quintal).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:569:        serde_json::json!({
+crates/mt/tests/quintal/test_stack_contract.rs:575:        serde_json::from_value::<PcStack>(quintal_json).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:581:    let quartal_json = serde_json::to_value(quartal).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:584:        serde_json::json!({
+crates/mt/tests/quintal/test_stack_contract.rs:590:        serde_json::from_value::<PcStack>(quartal_json).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:603:            serde_json::from_str::<PcStack>(invalid).is_err(),
+crates/mt/tests/scale/test_additional_scales.rs:20:#[cfg(test)]
+crates/mt/tests/harmony/test_common_tones.rs:5:#[cfg(test)]
+crates/mt/tests/harmony/test_diatonic.rs:7:#[cfg(test)]
+crates/mt/tests/quintal/test_modes.rs:711:#[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_modes.rs:713:fn metadata_serde_checks_mode_parent_and_orbit_snapshots() {
+crates/mt/tests/quintal/test_modes.rs:714:    use serde_json::json;
+crates/mt/tests/quintal/test_modes.rs:716:    let mode_json = serde_json::to_value(mode).unwrap();
+crates/mt/tests/quintal/test_modes.rs:718:        serde_json::from_value::<OthMode>(mode_json.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:728:        assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:732:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:735:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:738:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:741:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:744:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:745:    assert!(serde_json::from_str::<OthMode>(
+crates/mt/tests/quintal/test_modes.rs:749:    assert!(serde_json::from_str::<OthMode>(
+crates/mt/tests/quintal/test_modes.rs:754:    let q686_wire = serde_json::to_value(q686_r2).unwrap();
+crates/mt/tests/quintal/test_modes.rs:756:        serde_json::from_value::<OthMode>(q686_wire).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:761:    let parent_json = serde_json::to_value(&parent).unwrap();
+crates/mt/tests/quintal/test_modes.rs:763:        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:768:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:784:            serde_json::from_value::<ParentScale>(invalid).is_err(),
+crates/mt/tests/quintal/test_modes.rs:790:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:793:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:794:    assert!(serde_json::from_str::<ParentScale>(
+crates/mt/tests/quintal/test_modes.rs:800:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:803:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:806:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:818:        let wire = serde_json::to_value(&scale).unwrap();
+crates/mt/tests/quintal/test_modes.rs:819:        assert_eq!(serde_json::from_value::<ParentScale>(wire).unwrap(), scale);
+crates/mt/tests/quintal/test_modes.rs:824:        let wire = serde_json::to_value(&snapshot).unwrap();
+crates/mt/tests/quintal/test_modes.rs:826:            serde_json::from_value::<theory::quintal::OrbitModes>(wire).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:833:    let value = serde_json::to_value(&om).unwrap();
+crates/mt/tests/quintal/test_modes.rs:835:        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:840:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:844:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:847:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:850:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:853:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:854:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(
+crates/mt/tests/quintal/test_modes.rs:860:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:863:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:869:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+crates/mt/tests/quintal/test_modes.rs:873:    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:875:        serde_json::to_value(&q777_parents[4]).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:876:        serde_json::to_value(&q777_parents[2]).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:877:        serde_json::to_value(&q777_parents[0]).unwrap()
+crates/mt/tests/quintal/test_modes.rs:879:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+crates/mt/tests/quintal/test_modes.rs:896:    let mut duplicate_contained = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:897:    let valid_parent = serde_json::to_value(&q777_parents[0]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:899:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(duplicate_contained).is_err());
+crates/mt/tests/quintal/test_modes.rs:902:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:905:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:906:    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:908:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:911:#[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_modes.rs:913:fn metadata_serde_rejects_wrong_lengths_and_equivalent_parent_fractions() {
+crates/mt/tests/quintal/test_modes.rs:914:    use serde_json::json;
+crates/mt/tests/quintal/test_modes.rs:916:    let canonical_mode = serde_json::to_value(OthMode::new(Orbit::Q777, 0).unwrap()).unwrap();
+crates/mt/tests/quintal/test_modes.rs:921:            serde_json::from_value::<OthMode>(short).is_err(),
+crates/mt/tests/quintal/test_modes.rs:928:            serde_json::from_value::<OthMode>(long).is_err(),
+crates/mt/tests/quintal/test_modes.rs:948:        let mut wire = serde_json::to_value(scale).unwrap();
+crates/mt/tests/quintal/test_modes.rs:952:            serde_json::from_value::<ParentScale>(wire).is_err(),
+crates/mt/tests/quintal/test_modes.rs:960:#[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_modes.rs:962:fn metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection() {
+crates/mt/tests/quintal/test_modes.rs:978:        let mut outer = serde_json::to_value(orbit_modes(&left)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:979:        let other = serde_json::to_value(orbit_modes(&right)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:982:            serde_json::from_value::<theory::quintal::OrbitModes>(outer).is_err(),
+crates/mt/tests/quintal/test_modes.rs:989:    let canonical = serde_json::to_string(&orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:994:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(&duplicate).is_err());
+crates/mt/tests/quintal/test_modes.rs:997:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(legacy_composite_invalid).is_err());
+crates/mt/tests/quintal/test_modes.rs:1000:#[cfg(feature = "serde")]
+crates/mt/tests/quintal/test_modes.rs:1002:fn metadata_serde_parent_factory_and_containment_have_separate_boundaries() {
+crates/mt/tests/quintal/test_modes.rs:1003:    use serde_json::json;
+crates/mt/tests/quintal/test_modes.rs:1009:    let mut q777 = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1010:    q777["parent_scales"] = json!([serde_json::to_value(valid_uncontained).unwrap()]);
+crates/mt/tests/quintal/test_modes.rs:1011:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(q777).is_err());
+crates/mt/tests/quintal/test_modes.rs:1015:    let mut summit = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1017:        serde_json::to_value(summit_f).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:1018:        serde_json::to_value(summit_c).unwrap()
+crates/mt/tests/quintal/test_modes.rs:1020:    let summit: theory::quintal::OrbitModes = serde_json::from_value(summit).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1032:    let mut saddle = serde_json::to_value(orbit_modes(&Orbit::Q686)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1034:        serde_json::to_value(saddle_root_2).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:1035:        serde_json::to_value(saddle_root_0).unwrap()
+crates/mt/tests/quintal/test_modes.rs:1037:    let saddle: theory::quintal::OrbitModes = serde_json::from_value(saddle).unwrap();
+crates/mt/tests/scale/test_scale.rs:14:#[cfg(feature = "serde")]
+crates/mt/tests/scale/test_scale.rs:74:#[cfg(test)]
+crates/mt/tests/scale/test_scale.rs:603:    #[cfg(feature = "serde")]
+crates/mt/tests/scale/test_scale.rs:614:        let value = serde_json::to_value(&scale).unwrap();
+crates/mt/tests/scale/test_scale.rs:618:            serde_json::from_value::<Scale>(value.clone()).unwrap(),
+crates/mt/tests/scale/test_scale.rs:622:        let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/scale/test_scale.rs:634:                serde_json::from_value::<Scale>(missing).is_err(),
+crates/mt/tests/scale/test_scale.rs:639:                serde_json::from_str::<Scale>(&duplicate).is_err(),
+crates/mt/tests/scale/test_scale.rs:645:        unknown["extra"] = serde_json::json!(true);
+crates/mt/tests/scale/test_scale.rs:646:        assert!(serde_json::from_value::<Scale>(unknown).is_err());
+crates/mt/tests/scale/test_scale.rs:648:        let mut incompatible = serde_json::to_value(Scale::default()).unwrap();
+crates/mt/tests/scale/test_scale.rs:649:        incompatible["mode"] = serde_json::json!("HarmonicMinor");
+crates/mt/tests/scale/test_scale.rs:650:        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
+crates/mt/tests/scale/test_scale.rs:653:        stale_melodic_direction["direction"] = serde_json::json!("Descending");
+crates/mt/tests/scale/test_scale.rs:654:        assert!(serde_json::from_value::<Scale>(stale_melodic_direction).is_err());
+crates/mt/tests/scale/test_scale.rs:656:        let mut stale_recipe = serde_json::to_value(Scale::default()).unwrap();
+crates/mt/tests/scale/test_scale.rs:657:        stale_recipe["intervals"][0]["semitone_count"] = serde_json::json!(3);
+crates/mt/tests/scale/test_scale.rs:658:        assert!(serde_json::from_value::<Scale>(stale_recipe).is_err());
+crates/mt/tests/scale/test_scale.rs:660:        let mut equivalent_direction = serde_json::to_value(Scale::default()).unwrap();
+crates/mt/tests/scale/test_scale.rs:661:        equivalent_direction["direction"] = serde_json::json!("Descending");
+crates/mt/tests/scale/test_scale.rs:662:        let decoded = serde_json::from_value::<Scale>(equivalent_direction).unwrap();
+crates/mt/tests/scale/test_scale.rs:674:        let high_wire = serde_json::to_value(&high).unwrap();
+crates/mt/tests/scale/test_scale.rs:675:        assert_eq!(serde_json::from_value::<Scale>(high_wire).unwrap(), high);
+crates/mt/tests/note/test_pitch.rs:7:#[cfg(test)]
+crates/mt/tests/note/test_pitch.rs:393:    #[cfg(feature = "serde")]
+crates/mt/tests/note/test_pitch.rs:394:    fn test_pitch_serde_round_trip() {
+crates/mt/tests/note/test_pitch.rs:396:        let json = serde_json::to_string(&pitch).unwrap();
+crates/mt/tests/note/test_pitch.rs:397:        let deserialized: Pitch = serde_json::from_str(&json).unwrap();
+crates/mt/tests/note/test_pitch.rs:405:        let json = serde_json::to_string(&chord).unwrap();
+crates/mt/tests/note/test_pitch.rs:406:        let deserialized: theory::chord::Chord = serde_json::from_str(&json).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:4:#[cfg(feature = "serde")]
+crates/mt/tests/voice_leading/test_voice_leading.rs:8:#[cfg(test)]
+crates/mt/tests/voice_leading/test_voice_leading.rs:602:    #[cfg(feature = "serde")]
+crates/mt/tests/voice_leading/test_voice_leading.rs:604:    fn assignment_contract_passive_serde_widths_and_unknown_fields() {
+crates/mt/tests/voice_leading/test_voice_leading.rs:637:            let value = serde_json::to_value(result).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:653:            let decoded: VoiceLeading = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:659:                .insert("future".into(), serde_json::json!(true));
+crates/mt/tests/voice_leading/test_voice_leading.rs:663:                .insert("future_movement".into(), serde_json::json!(1));
+crates/mt/tests/voice_leading/test_voice_leading.rs:664:            let with_unknown = serde_json::from_value::<VoiceLeading>(with_unknown).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:671:        let wrong_positive: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+crates/mt/tests/voice_leading/test_voice_leading.rs:674:        let wrong_negative: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+crates/mt/tests/voice_leading/test_voice_leading.rs:677:        let negative_total: Result<VoiceLeading, _> = serde_json::from_value(serde_json::json!({
+crates/mt/tests/neo_riemannian/test_nr.rs:18:#[cfg(test)]
+crates/mt/tests/interval/test_interval.rs:5:#[cfg(test)]
+crates/mt/tests/voice_leading/test_min_l1.rs:22:        #[cfg(feature = "midi")]
+crates/mt/tests/note/test_notes_trait.rs:14:#[cfg(test)]
+crates/mt/tests/note/test_pitch_symbol.rs:4:#[cfg(test)]
+crates/mt/tests/scale/test_regex.rs:5:#[cfg(test)]
+crates/mt/tests/scale/test_identify.rs:5:#[cfg(test)]
+crates/mt/tests/quintal/test_distance.rs:7:#[cfg(test)]
+crates/mt/tests/set_class/test_set_class.rs:5:#[cfg(test)]
+crates/mt/tests/set_class/test_set_class.rs:10:    fn json_u8_array(value: &serde_json::Value) -> Vec<u8> {
+crates/mt/tests/set_class/test_set_class.rs:125:        let fixture: serde_json::Value =
+crates/mt/tests/set_class/test_set_class.rs:126:            serde_json::from_str(include_str!("normal_order_expected.json")).unwrap();
+crates/mt/tests/set_class/test_set_class.rs:434:    #[cfg(feature = "serde")]
+crates/mt/tests/set_class/test_set_class.rs:438:        let value = serde_json::to_value(&set).unwrap();
+crates/mt/tests/set_class/test_set_class.rs:441:            serde_json::from_value::<PitchClassSet>(value.clone()).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:445:        let unsorted_repeated = serde_json::json!({ "pcs": [7, 0, 7, 2] });
+crates/mt/tests/set_class/test_set_class.rs:447:            serde_json::from_value::<PitchClassSet>(unsorted_repeated).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:451:        let with_unknown = serde_json::json!({ "pcs": [0, 2, 7], "ignored": true });
+crates/mt/tests/set_class/test_set_class.rs:453:            serde_json::from_value::<PitchClassSet>(with_unknown).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:457:        let out_of_range = serde_json::json!({ "pcs": [255] });
+crates/mt/tests/set_class/test_set_class.rs:458:        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+crates/mt/tests/set_class/test_set_class.rs:459:        let missing = serde_json::json!({});
+crates/mt/tests/set_class/test_set_class.rs:460:        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+crates/mt/tests/set_class/test_set_class.rs:462:        let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/set_class/test_set_class.rs:464:        assert!(serde_json::from_str::<PitchClassSet>(&duplicate).is_err());
+crates/mt/tests/quintal/test_geodesics.rs:8:#[cfg(test)]
+crates/mt/tests/scale/test_exotic_scales.rs:30:#[cfg(test)]

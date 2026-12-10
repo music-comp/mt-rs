@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Thirteen bounded capabilities independently accepted; twelve integrated/pushed through Sourcec0c8784fbb5de15980475a73842ee1c1017f0e1d. Slice12/A08 candidate3/tree8d1f4800 accepted after formal refinement02 with all9 original rows, fresh15 native/full consumers/mandatory retrospective; exact Source12 integration pending Root. Later13–14/A10/full-finding/Arc03/release/Operator gates remain open; historical states preserved.
+Status: active. Thirteen bounded capabilities independently accepted and integrated/pushed through Sourceecc80f04ce99d32e7ec824848234ee6aff620756. Slice12/A08 candidate3/tree8d1f4800 accepted after formal refinement02 with all9 original rows, fresh15 native/full consumers/mandatory retrospective; exact Source12 integration/readback complete as ecc80f04ce99d32e7ec824848234ee6aff620756; initial13 package/gates promoted, custody follows explicit publication transfer. Later13–14/A10/full-finding/Arc03/release/Operator gates remain open; historical states preserved.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -28,7 +28,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 09 | A05 | Finite harmonization/private result/checked colex repair — independently accepted C2/1f0a0f6d after refinement01; all9 original rows, full current independent native/public/README/SMF proof; exact Source99414b6 integrated/pushed |
 | 10 | A06 | Exact numeric figured-bass realization — C2 d004275c independently accepted, all9 rows/fresh11 native/both17-body README/retrospective complete; exactSource2debcad integrated/pushed/readback |
 | 11 | A07 | Correct documented five-predicate counterpoint subset — C2f3126c00 independently accepted, all9 rows/native/public/README/retrospective; exactSourcec0c8784fbb5de15980475a73842ee1c1017f0e1d integrated/pushed/readback |
-| 12 | A08 | CLI and six runnable/MIDI examples — independently accepted candidate3/tree8d1f4800 after refinement02, all9 rows/fresh15 native/full process/JSON/finite/SMF/README/retrospective; Source12 integration pending Root |
+| 12 | A08 | CLI and six runnable/MIDI examples — independently accepted candidate3/tree8d1f4800 after refinement02, all9 rows/fresh15 native/full process/JSON/finite/SMF/README/retrospective; exact Sourceecc80f0 integrated/pushed/readback |
 | 13 | A09 | Package, native gates, MSRV/dependencies/CI and legacy odm configuration retirement |
 | 14 | A12 | Comprehensive task-routed library field manual, README/CLAUDE discovery and exact held source-doc corrections (including20 DC04 attached blocks/11comments-only paths; revalidate accepted13) |
 
@@ -387,3 +387,10 @@ Bounded A08/RUST-011/012 closes at candidate3 tree8d1f4800/overlayba31137a after
 No new architecture, finding, capability, sequence or criterion is introduced. Current body/table/A08 evidence is reconciled;13 package/gates then14 field manual, A10/full-finding composition, Arc03/final post-doc packages/currentCI/both publications/main/tag/GitHub release/final Operator PROJECT acceptance remain open. Input snapshot/UTC/fence-index/capture limits are explicit in the review, not erased.
 
 - 2026-12-10 UTC v1.57 — Slice12/A08 independently accepted at candidate3 after refinement02; full9-row/fresh native-consumer proof/mandatory retrospective and dated bounded status completed. Source integration pending Root; all original criteria/history and later owners retained.
+
+
+## Root Source12 integration and initial13 promotion —2026-12-10 UTC
+
+Independent acceptance3cfd2663937aa1b7f0418f6b509d7f27084343d1 followed by exact original11-path Source12 commit/pushecc80f04ce99d32e7ec824848234ee6aff620756. All167 committed blobs/tree8d1f4800 and inheritedignoredlockbd exactly equal acceptedpin, clean index/product and actualGitHubhead confirmed; slice12 artifacts/root-source-integration.json. Thirteen capabilities nowintegrated. Currentinitial13 package/gates is promoted on that exactbaseline with full27-row applicableguidance/currentowner/query/README/metadata/prerequisite binding, actualstable1.100.1 andMSRV1.91.0, realnativefailurecontrols andall9open. No13source/native/advisory/package/CIacceptance. Later14/A12/A10/full16findingdisposition/Arc03/finalpost14archives/BOTHpublications/install/main/tag/GHrelease/OperatorPROJECTacceptance remain.
+
+- 2026-12-10 UTC v1.58 — Root exactSource12integration/currentinitial13promotion after completeindependentreview; preservedoriginalcriteria/failedhistory/parentfirstfive. ExplicitpostpublicationtransfergovernsCC13custody.
