@@ -1,0 +1,228 @@
+{
+  "reviewer": "Root",
+  "kind": "static/current-byte and doer-stream readback; not independent native proof",
+  "c2_source_tree_sha256": "d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd",
+  "patch": "4e9b6122531128516619009730508d9f73a1232cab83ea6c812cac2cbcfd5772",
+  "c1_delta_paths": [
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs"
+  ],
+  "protected_c1_tuples": 164,
+  "current_source_inputs_verified": 166,
+  "query": {
+    "input_count": 150,
+    "row_count": 70,
+    "path_counts": {
+      "README.md": 7,
+      "crates/mt/src/figured_bass/mod.rs": 13,
+      "crates/mt/src/lib.rs": 1,
+      "crates/mt/tests/coverage.rs": 9,
+      "crates/mt/tests/figured_bass/mod.rs": 1,
+      "crates/mt/tests/figured_bass/test_figured_bass.rs": 38,
+      "crates/mt/tests/tests.rs": 1
+    },
+    "full_tuple_equality": "Root fresh scan == rg == independent Python == classifications; each unique",
+    "path_classifications": "all150 exact once and counts checked"
+  },
+  "firstfive": "all9 exact initial",
+  "consumer_inputs": [
+    {
+      "mode": "default",
+      "manifest": "[package]\nname = \"mt-rs-readme-consumer-iteration01-default\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[workspace]\n\n[dependencies]\nmusic-comp-mt = { path = \"/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt\" }\n",
+      "lib": "#![doc = include_str!(\"README.md\")]\n",
+      "recorded_exit": 0
+    },
+    {
+      "mode": "all-features",
+      "manifest": "[package]\nname = \"mt-rs-readme-consumer-iteration01-all-features\"\nversion = \"0.1.0\"\nedition = \"2021\"\n\n[workspace]\n\n[dependencies]\nmusic-comp-mt = { path = \"/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt\", default-features = false, features = [\"midi\", \"serde\"] }\n",
+      "lib": "#![doc = include_str!(\"README.md\")]\n",
+      "recorded_exit": 0
+    }
+  ],
+  "doer_native_stream_readback": [
+    {
+      "path": "native-01-workspace.log",
+      "bytes": 81376,
+      "sha256": "702c1692215f06e425225ef1f0c4e1e34efe4b588979741b67289d2b99c50ea5",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:17:44Z",
+        "   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        "   Compiling music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)",
+        "    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.38s"
+      ],
+      "test_family_counts": [
+        101,
+        86,
+        748,
+        35,
+        11,
+        52
+      ],
+      "total_row": null
+    },
+    {
+      "path": "native-02-no-default.log",
+      "bytes": 75727,
+      "sha256": "870cb94e86cae71e48a8a8e1fa1fe1fbc24aac9f3fed61f646a01c64173d9ee8",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:18:09Z",
+        "   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        "    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.12s",
+        "     Running unittests src/lib.rs (/private/tmp/mt-rs-cc10-target/debug/deps/music_comp_mt-4150e6003aff71fa)"
+      ],
+      "test_family_counts": [
+        93,
+        86,
+        730,
+        52
+      ],
+      "total_row": null
+    },
+    {
+      "path": "native-03-midi.log",
+      "bytes": 76058,
+      "sha256": "62963a8c11c07a9d87c43871089c157909186fc87bfe3f1253ee453709f6f2bb",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:18:22Z",
+        "   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        "    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.09s",
+        "     Running unittests src/lib.rs (/private/tmp/mt-rs-cc10-target/debug/deps/music_comp_mt-4cfc36469476706f)"
+      ],
+      "test_family_counts": [
+        98,
+        86,
+        731,
+        52
+      ],
+      "total_row": null
+    },
+    {
+      "path": "native-04-serde.log",
+      "bytes": 77749,
+      "sha256": "e3b54f12207b96760b6ba770af3a8a79de3efa3d55f548949bf9ac9317221af7",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:18:35Z",
+        "   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        "    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.48s",
+        "     Running unittests src/lib.rs (/private/tmp/mt-rs-cc10-target/debug/deps/music_comp_mt-864ee850f108258d)"
+      ],
+      "test_family_counts": [
+        96,
+        86,
+        747,
+        52
+      ],
+      "total_row": null
+    },
+    {
+      "path": "native-05-all-features.log",
+      "bytes": 78082,
+      "sha256": "4b6ffca528bc7edb4b246ba1f180c80c812faaac8e5a32298786b26d6d11c0bc",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:18:48Z",
+        "   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        "    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.80s",
+        "     Running unittests src/lib.rs (/private/tmp/mt-rs-cc10-target/debug/deps/music_comp_mt-b840a6d3d531706a)"
+      ],
+      "test_family_counts": [
+        101,
+        86,
+        748,
+        52
+      ],
+      "total_row": null
+    },
+    {
+      "path": "native-07-focused-release.log",
+      "bytes": 3445,
+      "sha256": "e20565cc3df15ebfdcde04bb6540ccd970c9a11ee2205a052de6d82499f0ae34",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:19:17Z",
+        "   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        "    Finished `release` profile [optimized] target(s) in 5.53s",
+        "     Running unittests src/lib.rs (/private/tmp/mt-rs-cc10-target/release/deps/music_comp_mt-2e24bdd0c4ecd22b)"
+      ],
+      "test_family_counts": [
+        2,
+        2,
+        20
+      ],
+      "total_row": null
+    },
+    {
+      "path": "native-08-cli-release.log",
+      "bytes": 1176,
+      "sha256": "1f9db1b7da98ae9f2521ea5bdb2bb1f9b92cb85a4f3c3ec9f387dacb4221ae8c",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:19:23Z",
+        "   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        "   Compiling music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)",
+        "    Finished `release` profile [optimized] target(s) in 2.64s"
+      ],
+      "test_family_counts": [
+        11
+      ],
+      "total_row": null
+    },
+    {
+      "path": "native-09-make-lint.log",
+      "bytes": 1021,
+      "sha256": "6b46295751c128291eaaff8a21c7183d50f5373d0e9952d1ebb3978e9bc8e6df",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:19:33Z",
+        "\u001b[1;34mRunning linter checks...\u001b[0m",
+        "\u001b[1;36m\u2022 Checking code formatting...\u001b[0m",
+        "\u001b[1;32m\u2713 Format check passed\u001b[0m"
+      ],
+      "test_family_counts": [],
+      "total_row": null
+    },
+    {
+      "path": "native-10-make-docs.log",
+      "bytes": 789,
+      "sha256": "90066c90255d3170c5689bbfe72f291bcdd1e19064f8f70e008479284580755b",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:19:43Z",
+        "    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        " Documenting music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        " Documenting music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)"
+      ],
+      "test_family_counts": [],
+      "total_row": null
+    },
+    {
+      "path": "native-11-llvm-cov.log",
+      "bytes": 90623,
+      "sha256": "f81d015458a6ada3304646456a5a03b91c381e3d0f7f0f9118637f44d77a361c",
+      "command_header": [
+        "cwd=/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+        "started=2026-12-10T08:19:51Z",
+        "info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage",
+        "   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)",
+        "   Compiling music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)"
+      ],
+      "test_family_counts": [
+        101,
+        86,
+        748,
+        35,
+        11
+      ],
+      "total_row": "TOTAL                                  10482               380    96.37%         721                25    96.53%        6675               235    96.48%           0                 0         -"
+    }
+  ],
+  "covered_lines": 6440,
+  "total_lines": 6675,
+  "line_percent": 96.47940074906367,
+  "main_preservation": "all3 dirty docs exact; original ignored lock34d575 exact restored; original mtime unknown",
+  "limits": "Only current bytes and existing streams read by Root; command execution/exits/final-byte applicability doer attestation pending CDC fresh full accepting gate; C1 missing failure raw log remains unavailable."
+}

@@ -1,0 +1,422 @@
+[
+  {
+    "path": "README.md",
+    "line": 129,
+    "text": "| `figured_bass` | Realize figured bass symbols into chord voicings |",
+    "classification": "README docs/examples"
+  },
+  {
+    "path": "README.md",
+    "line": 254,
+    "text": "`figured_bass::realize` now returns `Result<Vec<Realization>, FiguredBassError>`.",
+    "classification": "README docs/examples"
+  },
+  {
+    "path": "README.md",
+    "line": 278,
+    "text": "use music_comp_mt::figured_bass::{realize, Figure};",
+    "classification": "README docs/examples"
+  },
+  {
+    "path": "README.md",
+    "line": 285,
+    "text": "        Figure { interval: 6, accidental: 0 },",
+    "classification": "README docs/examples"
+  },
+  {
+    "path": "README.md",
+    "line": 286,
+    "text": "        Figure { interval: 4, accidental: 0 },",
+    "classification": "README docs/examples"
+  },
+  {
+    "path": "README.md",
+    "line": 288,
+    "text": "    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian)?;",
+    "classification": "README docs/examples"
+  },
+  {
+    "path": "README.md",
+    "line": 777,
+    "text": "      neo_riemannian/, set_class/, counterpoint/, figured_bass/",
+    "classification": "README docs/examples"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 12,
+    "text": "pub struct Figure {",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 27,
+    "text": "pub struct Realization {",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 103,
+    "text": "/// use music_comp_mt::figured_bass::{realize, Figure};",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 108,
+    "text": "/// let figures = vec![vec![Figure { interval: 6, accidental: 0 },",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 109,
+    "text": "///                       Figure { interval: 4, accidental: 0 }]];",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 110,
+    "text": "/// let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian)?;",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 133,
+    "text": "pub fn realize(",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 138,
+    "text": ") -> Result<Vec<Realization>, FiguredBassError> {",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 223,
+    "text": "        results.push(Realization {",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 331,
+    "text": "    fn figure(interval: u8, accidental: i8) -> Figure {",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 332,
+    "text": "        Figure {",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 339,
+    "text": "    fn figured_bass_contract_helper_complete_list_expansion() {",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 362,
+    "text": "    fn figured_bass_contract_helper_nine_key_letter_maps() {",
+    "classification": "owner API/errors/validation/expansion/helpers"
+  },
+  {
+    "path": "crates/mt/src/lib.rs",
+    "line": 40,
+    "text": "pub mod figured_bass;",
+    "classification": "public module exposure"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 715,
+    "text": "fn test_figured_bass_64() {",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 716,
+    "text": "    use theory::figured_bass::{realize, Figure};",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 720,
+    "text": "        Figure {",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 724,
+    "text": "        Figure {",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 729,
+    "text": "    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian).unwrap();",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 742,
+    "text": "fn test_figured_bass_flat_accidental() {",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 743,
+    "text": "    use theory::figured_bass::{realize, Figure};",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 745,
+    "text": "    let figures = vec![vec![Figure {",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 749,
+    "text": "    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian).unwrap();",
+    "classification": "coverage callers and assertions"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/mod.rs",
+    "line": 1,
+    "text": "mod test_figured_bass;",
+    "classification": "figured-bass test module wiring"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 3,
+    "text": "use theory::figured_bass::{realize, Figure, FiguredBassError, Realization};",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 8,
+    "text": "mod figured_bass_tests {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 15,
+    "text": "    fn f(interval: u8, accidental: i8) -> Figure {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 16,
+    "text": "        Figure {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 37,
+    "text": "        let result = realize(&bass_notes, &figure_lists, key, mode).unwrap();",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 70,
+    "text": "    ) -> Result<Vec<Realization>, FiguredBassError> {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 71,
+    "text": "        realize(&[bass], &[figures], key, mode)",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 134,
+    "text": "        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian).unwrap();",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 155,
+    "text": "            assert!(realize(&[], &[], Pitch::from(C), mode).unwrap().is_empty());",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 198,
+    "text": "    fn figured_bass_contract_all_18_literal_records() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 389,
+    "text": "    fn figured_bass_contract_all_shorthands_and_permutations() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 501,
+    "text": "    fn figured_bass_contract_custom_and_compound_lists_stay_exact() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 582,
+    "text": "    fn figured_bass_contract_nine_modes_have_literal_seven_letter_prefixes() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 621,
+    "text": "    fn figured_bass_contract_relative_deltas_and_only_requested_defaults_are_checked() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 672,
+    "text": "    fn figured_bass_contract_length_mode_empty_and_wide_length_precedence() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 676,
+    "text": "            realize(&bass, &[], tonic, Mode::Blues),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 683,
+    "text": "            realize(&[], &[vec![f(0, 0)]], tonic, Mode::Ionian),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 692,
+    "text": "            realize(&many_bass, &fewer_figures, tonic, Mode::Ionian),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 707,
+    "text": "                realize(&[], &[], tonic, mode),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 721,
+    "text": "                realize(&[], &[], tonic, mode).unwrap(),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 722,
+    "text": "                Vec::<Realization>::new()",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 728,
+    "text": "    fn figured_bass_contract_all_lists_preflight_before_physical_work() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 747,
+    "text": "            realize(&basses, &lists, tonic, Mode::Ionian),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 756,
+    "text": "            realize(&basses, &lists, tonic, Mode::Ionian),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 768,
+    "text": "            realize(&invalid_basses, &invalid_lists, tonic, Mode::Ionian),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 779,
+    "text": "            realize(",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 799,
+    "text": "            realize(",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 816,
+    "text": "    fn figured_bass_contract_reports_first_resolved_physical_error() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 836,
+    "text": "            realize(&basses, &lists, key, Mode::Ionian),",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 847,
+    "text": "    fn figured_bass_contract_strict_sound_no_lift_and_equal_enharmonic_bass() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 897,
+    "text": "    fn figured_bass_contract_range_payloads_and_accidental_before_octave() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 979,
+    "text": "    fn figured_bass_contract_error_trait_display_and_boxed_conversion() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1046,
+    "text": "        fn use_question_mark() -> Result<Vec<Realization>, Box<dyn std::error::Error + Send + Sync>>",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1048,
+    "text": "            Ok(realize(",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1056,
+    "text": "            realize(&[], &[], Pitch::from(C), Mode::Blues)?;",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1077,
+    "text": "    fn figured_bass_contract_passive_dto_wire_and_semantic_boundary() {",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1134,
+    "text": "        let mut report: Realization = serde_json::from_value(value.clone()).unwrap();",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1144,
+    "text": "        let decoded: Realization = serde_json::from_value(below_bass).unwrap();",
+    "classification": "public integration callers and contract tests"
+  },
+  {
+    "path": "crates/mt/tests/tests.rs",
+    "line": 2,
+    "text": "mod figured_bass;",
+    "classification": "integration test module wiring"
+  }
+]

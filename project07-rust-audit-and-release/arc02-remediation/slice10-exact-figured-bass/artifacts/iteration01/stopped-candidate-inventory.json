@@ -1,0 +1,397 @@
+{
+  "recorded_utc": "2026-12-10T08:40:21.462013+00:00",
+  "assignment": "Slice10 refinement01; first numbered refinement; proposed C2 only",
+  "root_candidate_pin": {
+    "tree_sha256": "d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd",
+    "patch_sha256": "4e9b6122531128516619009730508d9f73a1232cab83ea6c812cac2cbcfd5772",
+    "base_head": "99414b62886a6a4f0dcb4482c72cf6cd4ac967b2",
+    "ignored_source_lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+    "owner": "Root"
+  },
+  "cc10_final_source_guard": {
+    "observed_utc": "2026-12-10T08:35:13.921547+00:00",
+    "source": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "branch": "release/0.7.x",
+    "head": "99414b62886a6a4f0dcb4482c72cf6cd4ac967b2",
+    "tracked_input_count": 166,
+    "c1_tuple_pin": "f0f7faf1faf147afa5bb70f3a890c77dfb4c263e9153a477fac5884c6a3ecbe9",
+    "c1_to_c2_changed_paths": [
+      "crates/mt/src/figured_bass/mod.rs",
+      "crates/mt/tests/figured_bass/test_figured_bass.rs"
+    ],
+    "outside_two_file_allowance": [],
+    "git_status": [
+      " M README.md",
+      " M crates/mt/src/figured_bass/mod.rs",
+      " M crates/mt/tests/coverage.rs",
+      " M crates/mt/tests/figured_bass/test_figured_bass.rs"
+    ],
+    "staged_paths": [],
+    "source_cargo_lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+    "source_cargo_lock_matches_c1": true,
+    "changed_file_hashes": {
+      "crates/mt/src/figured_bass/mod.rs": {
+        "bytes": 14105,
+        "sha256": "c62afe690849c82f720790f99ff5cb559d979353570e2a8b705ae8f4eacf4a95"
+      },
+      "crates/mt/tests/figured_bass/test_figured_bass.rs": {
+        "bytes": 35961,
+        "sha256": "aa5bca4f40608b279d5cc787fad46a0cdbe12d31e2e8ad19929001b525b2ca36"
+      }
+    },
+    "preserved_readme_coverage": {
+      "README.md": {
+        "bytes": 36672,
+        "sha256": "8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f"
+      },
+      "crates/mt/tests/coverage.rs": {
+        "bytes": 25560,
+        "sha256": "ad589bf3fba9882249b14291517b2a13e831be98b4fca5908705debb13bea012"
+      }
+    },
+    "guard_method": "read-only git branch/head/ls-files/status/diff-cached-name-only and byte/SHA comparison against all166 C1 tuples; no write-tree/index mutation/Cargo/native/formatter",
+    "all166_tuple_comparison_exact": true,
+    "custody": "Source/native/target returned after this guard; candidate unaccepted/unintegrated",
+    "root_c2_pin_received": {
+      "tree_sha256": "d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd",
+      "patch_sha256": "4e9b6122531128516619009730508d9f73a1232cab83ea6c812cac2cbcfd5772",
+      "base_head": "99414b62886a6a4f0dcb4482c72cf6cd4ac967b2",
+      "source_lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+      "attribution": "Root message after CC10 stopped Source custody"
+    }
+  },
+  "method_guard": "C1-to-C2 differences limited to owner module and existing integration file; exact C1 tuple check covers all166; other164 match; protected README and coverage hashes unchanged; lock unchanged; no staged paths or Git writes.",
+  "query": {
+    "candidate_tree_sha256": "d004275c43d3750fd818deaa9103d566b81d183de06372db795fc3c98404cdbd",
+    "baseline_input_population_tree_sha256": "f0f7faf1faf147afa5bb70f3a890c77dfb4c263e9153a477fac5884c6a3ecbe9",
+    "input_paths": 150,
+    "tracked_paths": 166,
+    "excluded_non_rust_markdown_paths": 16,
+    "rows": 70,
+    "paths": 7,
+    "full_tuple_set_equal": true,
+    "duplicate_rows": 0,
+    "read_errors": 0,
+    "classifications_exact_once": 70
+  },
+  "readme_consumers": {
+    "rust_class_fences": 17,
+    "default_pass": "ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.85s",
+    "combined_midi_serde_pass": "ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.82s",
+    "inputs_record": "readme-consumer-inputs.json"
+  },
+  "native": {
+    "commands": 11,
+    "all_exit_zero": true,
+    "focused_families": "2 helper/unit + 2 coverage + 20 public integration in debug and release",
+    "coverage": "Lines 6675 total - 235 missed = 6440 covered, 96.47940074906367041198501872659176029963%, above90% floor",
+    "logs": "native-01..05, focused-debug-attempt01, native-07..11"
+  },
+  "ledger": {
+    "path": "ledger.md",
+    "bytes": 6106,
+    "sha256": "1dbcc9fcd41170dac9df269e30623bde7bd7324b22e41d263ad9247ff4df9d78"
+  },
+  "closing_report": {
+    "path": "closing-report.md",
+    "bytes": 17434,
+    "sha256": "5e96f335429f8540e93e814f4dd6c124d1d33cff20d1e5c6b3cc0b09a249bbdc"
+  },
+  "root_owned_main_incident_artifacts": [
+    {
+      "path": "artifacts/root-main-lock-incident/root-incident.json",
+      "owner": "Root",
+      "bytes": 2108,
+      "sha256": "b29be7abf92a083806e8760aa90ed934e33ad85c6c1b877741b6c083bab460fa"
+    },
+    {
+      "path": "artifacts/root-main-lock-incident/main-Cargo.lock-after-mistake",
+      "owner": "Root",
+      "bytes": 10443,
+      "sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd"
+    },
+    {
+      "path": "artifacts/root-main-lock-incident/main-Cargo.lock-preserved-original",
+      "owner": "Root",
+      "bytes": 10161,
+      "sha256": "34d575ac0fc494c0feafe387c42843662f9aab72670e102d1d866274bb5f49d3"
+    }
+  ],
+  "historical_c1_review_records": {
+    "review": "artifacts/cdc-review-iteration-1/query.stdout and native-results.json plus complete cdc-verification.md",
+    "qualification": "C1 default consumer missing-lock raw failure was overwritten before review and remains irrecoverable; not reconstructed. Root restored MAIN lock to preserved original bytes, original mtime unknown."
+  },
+  "all_iteration01_files": [
+    {
+      "path": "coverage-accounting.txt",
+      "owner": "CC10 evidence",
+      "bytes": 1147,
+      "sha256": "b6903f9da917b2db1f0c566633fb3ac541ce170497b9fc80a12ddf832ef919e2"
+    },
+    {
+      "path": "execution.log",
+      "owner": "CC10 evidence",
+      "bytes": 15353,
+      "sha256": "9d2a8b1089e6eef0538ac0e83f53dd513619e371f1f98262f3a9a8bfdfe0a352"
+    },
+    {
+      "path": "final-source-guard.json",
+      "owner": "CC10 evidence",
+      "bytes": 2276,
+      "sha256": "1ff896d9b3c9c332a04e9cce99ff9fd311622c30c868939a942a9a67b016ba40"
+    },
+    {
+      "path": "fmt-01.log",
+      "owner": "CC10 evidence",
+      "bytes": 7,
+      "sha256": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061"
+    },
+    {
+      "path": "focused-debug-attempt01.log",
+      "owner": "CC10 evidence",
+      "bytes": 3450,
+      "sha256": "73e235e4932fef53b0465b9dd68650456465d6be000fefae78b29a510cf996b9"
+    },
+    {
+      "path": "ledger-firstfive-check.json",
+      "owner": "CC10 evidence",
+      "bytes": 290,
+      "sha256": "7d172f882a9b5d4e903e1e1ef524b310bba52f4af5a4b3c0bd70ebd15e403447"
+    },
+    {
+      "path": "native-01-workspace.log",
+      "owner": "CC10 evidence",
+      "bytes": 81376,
+      "sha256": "702c1692215f06e425225ef1f0c4e1e34efe4b588979741b67289d2b99c50ea5"
+    },
+    {
+      "path": "native-02-no-default.log",
+      "owner": "CC10 evidence",
+      "bytes": 75727,
+      "sha256": "870cb94e86cae71e48a8a8e1fa1fe1fbc24aac9f3fed61f646a01c64173d9ee8"
+    },
+    {
+      "path": "native-03-midi.log",
+      "owner": "CC10 evidence",
+      "bytes": 76058,
+      "sha256": "62963a8c11c07a9d87c43871089c157909186fc87bfe3f1253ee453709f6f2bb"
+    },
+    {
+      "path": "native-04-serde.log",
+      "owner": "CC10 evidence",
+      "bytes": 77749,
+      "sha256": "e3b54f12207b96760b6ba770af3a8a79de3efa3d55f548949bf9ac9317221af7"
+    },
+    {
+      "path": "native-05-all-features.log",
+      "owner": "CC10 evidence",
+      "bytes": 78082,
+      "sha256": "4b6ffca528bc7edb4b246ba1f180c80c812faaac8e5a32298786b26d6d11c0bc"
+    },
+    {
+      "path": "native-07-focused-release.log",
+      "owner": "CC10 evidence",
+      "bytes": 3445,
+      "sha256": "e20565cc3df15ebfdcde04bb6540ccd970c9a11ee2205a052de6d82499f0ae34"
+    },
+    {
+      "path": "native-08-cli-release.log",
+      "owner": "CC10 evidence",
+      "bytes": 1176,
+      "sha256": "1f9db1b7da98ae9f2521ea5bdb2bb1f9b92cb85a4f3c3ec9f387dacb4221ae8c"
+    },
+    {
+      "path": "native-09-make-lint.log",
+      "owner": "CC10 evidence",
+      "bytes": 1021,
+      "sha256": "6b46295751c128291eaaff8a21c7183d50f5373d0e9952d1ebb3978e9bc8e6df"
+    },
+    {
+      "path": "native-10-make-docs.log",
+      "owner": "CC10 evidence",
+      "bytes": 789,
+      "sha256": "90066c90255d3170c5689bbfe72f291bcdd1e19064f8f70e008479284580755b"
+    },
+    {
+      "path": "native-11-llvm-cov.log",
+      "owner": "CC10 evidence",
+      "bytes": 90623,
+      "sha256": "f81d015458a6ada3304646456a5a03b91c381e3d0f7f0f9118637f44d77a361c"
+    },
+    {
+      "path": "query-classifications.json",
+      "owner": "CC10 evidence",
+      "bytes": 15152,
+      "sha256": "a522f14a90393a6501d051a3e75e4980881ee26dbd4207c779ff98246bc7b3d0"
+    },
+    {
+      "path": "query-comparison-attempt02.log",
+      "owner": "CC10 evidence",
+      "bytes": 761,
+      "sha256": "5531f6477d0df0e607d8d8a688f7e5741112df9260b3e05ceccd6bb83280e54e"
+    },
+    {
+      "path": "query-comparison-failed-attempt01.log",
+      "owner": "CC10 evidence",
+      "bytes": 144,
+      "sha256": "3b329c0071099ce3bdb8dcfa84021823a53a406780361284c31f9807397ad586"
+    },
+    {
+      "path": "query-comparison.json",
+      "owner": "CC10 evidence",
+      "bytes": 754,
+      "sha256": "182ea7448eb8e9f2d43da1093da329e4be681b8800059be5cb326c8d369b0dc9"
+    },
+    {
+      "path": "query-delta-vs-c1.json",
+      "owner": "CC10 evidence",
+      "bytes": 412,
+      "sha256": "234ac54ec3b70ff9656afc118141e55638d74a3f08a9d160ef06c951b61f9234"
+    },
+    {
+      "path": "query-independently-scan.py",
+      "owner": "CC10 evidence",
+      "bytes": 1140,
+      "sha256": "8e4ae668524ebee370876c5479812635d515d993bfe125bcc99d22b364d4234f"
+    },
+    {
+      "path": "query-input-classifications.json",
+      "owner": "CC10 evidence",
+      "bytes": 29529,
+      "sha256": "4c9e7cae633537493900a50a36702a8ab3753b6ab3d90e4ff5147c941c937cc5"
+    },
+    {
+      "path": "query-inputs.txt",
+      "owner": "CC10 evidence",
+      "bytes": 5429,
+      "sha256": "72c3f60437a3cf7e81855f8f5111e4c41017eefdb59a7ba2bd9218008e36408d"
+    },
+    {
+      "path": "query-python-errors.json",
+      "owner": "CC10 evidence",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "query-python-rows.json",
+      "owner": "CC10 evidence",
+      "bytes": 10535,
+      "sha256": "b142cab4414a3fb735b7c8328581e7fa6ecd1ffa68130305b5c79abcc22b4281"
+    },
+    {
+      "path": "query-python.stderr",
+      "owner": "CC10 evidence",
+      "bytes": 29,
+      "sha256": "dc9f34badc0747c48c3a6ba39df6c04752a3c19b7763172d6b39fe8e997ae446"
+    },
+    {
+      "path": "query-python.stdout",
+      "owner": "CC10 evidence",
+      "bytes": 6962,
+      "sha256": "e335e45218a27da00dfc36c15ce03d64ee2ad5c9ae8f5827542931e57fa01f5e"
+    },
+    {
+      "path": "query-rg-run.json",
+      "owner": "CC10 evidence",
+      "bytes": 13201,
+      "sha256": "8ab98c60de745e5e0813db47b009862c4858c8ca42c4b7dd6c2272549a1c28ae"
+    },
+    {
+      "path": "query-rg.stderr",
+      "owner": "CC10 evidence",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "query-rg.stdout",
+      "owner": "CC10 evidence",
+      "bytes": 6962,
+      "sha256": "30e160e0693ed860f6aaf222f798c2d1786b6093e0b2193d3d437cf1cb6ca2d1"
+    },
+    {
+      "path": "readme-consumer-all-features/Cargo.lock",
+      "owner": "CC10 generated consumer input",
+      "bytes": 4538,
+      "sha256": "05e3a60b25846517e67571d328ee2fd5a097718e1db1b676901b2c53b2b5444a"
+    },
+    {
+      "path": "readme-consumer-all-features/Cargo.toml",
+      "owner": "CC10 evidence",
+      "bytes": 287,
+      "sha256": "780649825ca48b458dddf506525dd2bf4bc04cf429bff6dee60363e4893b080f"
+    },
+    {
+      "path": "readme-consumer-all-features/src/README.md",
+      "owner": "CC10 evidence",
+      "bytes": 36672,
+      "sha256": "8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f"
+    },
+    {
+      "path": "readme-consumer-all-features/src/lib.rs",
+      "owner": "CC10 evidence",
+      "bytes": 36,
+      "sha256": "589985073ffaf4bd534c415c7bfa64965880e8b345332f0df2156dcfb3d8bcaf"
+    },
+    {
+      "path": "readme-consumer-all-features-lock.log",
+      "owner": "CC10 evidence",
+      "bytes": 658,
+      "sha256": "642f6ac3c050c2a39c8bff0d2ffe1d91aa84750f5d465a7fc18293e1607113da"
+    },
+    {
+      "path": "readme-consumer-all-features-tests.log",
+      "owner": "CC10 evidence",
+      "bytes": 2410,
+      "sha256": "6419f9c26381c0ececc67f508231f8ef68ed004d180af844ff9536ea4ad3125b"
+    },
+    {
+      "path": "readme-consumer-default/Cargo.lock",
+      "owner": "CC10 generated consumer input",
+      "bytes": 3791,
+      "sha256": "01ad92d994a610488fd84a49b84ac2b5603029924b7b4ee1e84a4ae170516d57"
+    },
+    {
+      "path": "readme-consumer-default/Cargo.toml",
+      "owner": "CC10 evidence",
+      "bytes": 226,
+      "sha256": "795d041117f15de783b27a71ec6eb99a073831c43a1eb59c09bf9f73acc07a13"
+    },
+    {
+      "path": "readme-consumer-default/src/README.md",
+      "owner": "CC10 evidence",
+      "bytes": 36672,
+      "sha256": "8024daf0173760813c8b930ec4151218ea9ed774f62f79ab46b1aaf85058909f"
+    },
+    {
+      "path": "readme-consumer-default/src/lib.rs",
+      "owner": "CC10 evidence",
+      "bytes": 36,
+      "sha256": "589985073ffaf4bd534c415c7bfa64965880e8b345332f0df2156dcfb3d8bcaf"
+    },
+    {
+      "path": "readme-consumer-default-lock.log",
+      "owner": "CC10 evidence",
+      "bytes": 643,
+      "sha256": "afa6b4ad29daeac28185f7cd8c706fc56ee0ec307270b60ab4c9220a49c2eaa4"
+    },
+    {
+      "path": "readme-consumer-default-tests.log",
+      "owner": "CC10 evidence",
+      "bytes": 2284,
+      "sha256": "fb46f3f4ed4e98c0d72e90666f9f0208d7d85721d495143a38682c7ae06df53f"
+    },
+    {
+      "path": "readme-consumer-inputs.json",
+      "owner": "CC10 evidence",
+      "bytes": 2588,
+      "sha256": "264fb344713412102bc99063028de85f4ecbf0cbf5399b31c314a194e1461f42"
+    },
+    {
+      "path": "readme-rust-class-fences.json",
+      "owner": "CC10 evidence",
+      "bytes": 24122,
+      "sha256": "7da1c188634d522578d3d7b81ef7fca01d7fbed17b8b22bcd316cd53ac337303"
+    }
+  ],
+  "self_exclusion": "Inventory does not hash/list itself. Final inventory creation is the final planning write; no Source/native activity follows."
+}
