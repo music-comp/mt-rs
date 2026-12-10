@@ -50,3 +50,8 @@ A new published manual URL cannot be honestly verified before its reviewed sourc
 ## Root source-extent qualification —2026-12-10 UTC
 
 Root's pre-issue09 preparation prose used the historical431-line size for harmonize_melody.rs. The actual e0d file is451lines/SHAe496c289aa3b934e4b2c39ba985868f3b8a27e3bcf9fa85a8872011f2a2c04f5. Root now read410–451 from its OWN immutable snapshot: main closes431 and the remaining20lines are the accepted15scientific stack-label regression. This corrects the numeric/extent receipt without rewriting the initial assignment or treating it as an additional API/repair requirement. The actual09manifest already requires the complete currentexample includingtests; CC and CDC independently reported complete451line-ownreads. Every productbody/requiredoraclerule remains unchanged, and the protected15regression remains mandatorypreservation. No liveSource/native access or candidateacceptance follows.
+
+
+## Higher-scale independence routing
+
+Root refreshed the complete current code-review entrypoint/method, PM04sliceclose and WV03/04/05. WV05Higher-Scale table requires a fresh independent arc verifier bydefault in the existing Two-Contributor Workflow. At actualA10/Arc02close, use a fresh selectedSolHighcontext that did not implement Source or assemble the arcclose, rather than promoting the continuing child's reviewer to independent acceptance of its own assembly. Independent current-scale composition/runtime evidence remains mandatory; childacceptedpointers alone do not establish it. Projectclosure retains independentreview AND explicitOperatorP07, with source/package/publication evidence and chronology distinct. This is normative routing preparation, not a new questionnaire, formalassignment or presentclosure.
