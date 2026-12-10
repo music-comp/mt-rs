@@ -1,0 +1,303 @@
+[
+  {
+    "label": "tool1",
+    "argv": [
+      "rustc",
+      "--version"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:03:30.404832+00:00",
+    "end_utc": "2026-12-10T16:03:30.560571+00:00",
+    "exit": 0,
+    "stdout": "tool1.stdout",
+    "stderr": "tool1.stderr"
+  },
+  {
+    "label": "tool2",
+    "argv": [
+      "cargo",
+      "--version"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:03:30.564484+00:00",
+    "end_utc": "2026-12-10T16:03:30.678476+00:00",
+    "exit": 0,
+    "stdout": "tool2.stdout",
+    "stderr": "tool2.stderr"
+  },
+  {
+    "label": "gate01",
+    "argv": [
+      "cargo",
+      "test",
+      "--workspace",
+      "--all-features",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:03:30.679461+00:00",
+    "end_utc": "2026-12-10T16:04:15.562078+00:00",
+    "exit": 0,
+    "stdout": "gate01.stdout",
+    "stderr": "gate01.stderr"
+  },
+  {
+    "label": "gate02",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:04:15.562368+00:00",
+    "end_utc": "2026-12-10T16:04:30.094876+00:00",
+    "exit": 0,
+    "stdout": "gate02.stdout",
+    "stderr": "gate02.stderr"
+  },
+  {
+    "label": "gate03",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "midi",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:04:30.095228+00:00",
+    "end_utc": "2026-12-10T16:04:43.485265+00:00",
+    "exit": 0,
+    "stdout": "gate03.stdout",
+    "stderr": "gate03.stderr"
+  },
+  {
+    "label": "gate04",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "serde",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:04:43.485690+00:00",
+    "end_utc": "2026-12-10T16:04:59.396530+00:00",
+    "exit": 0,
+    "stdout": "gate04.stdout",
+    "stderr": "gate04.stderr"
+  },
+  {
+    "label": "gate05",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--no-default-features",
+      "--features",
+      "midi serde",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:04:59.396878+00:00",
+    "end_utc": "2026-12-10T16:05:14.049799+00:00",
+    "exit": 0,
+    "stdout": "gate05.stdout",
+    "stderr": "gate05.stderr"
+  },
+  {
+    "label": "gate06",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt-cli",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:14.050099+00:00",
+    "end_utc": "2026-12-10T16:05:15.768693+00:00",
+    "exit": 0,
+    "stdout": "gate06.stdout",
+    "stderr": "gate06.stderr"
+  },
+  {
+    "label": "gate07",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt-cli",
+      "--release",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:15.769046+00:00",
+    "end_utc": "2026-12-10T16:05:17.560393+00:00",
+    "exit": 0,
+    "stdout": "gate07.stdout",
+    "stderr": "gate07.stderr"
+  },
+  {
+    "label": "gate08",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--examples",
+      "--all-features",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:17.560724+00:00",
+    "end_utc": "2026-12-10T16:05:22.052119+00:00",
+    "exit": 0,
+    "stdout": "gate08.stdout",
+    "stderr": "gate08.stderr"
+  },
+  {
+    "label": "gate09",
+    "argv": [
+      "cargo",
+      "test",
+      "-p",
+      "music-comp-mt",
+      "--examples",
+      "--all-features",
+      "--release",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:22.052508+00:00",
+    "end_utc": "2026-12-10T16:05:27.536229+00:00",
+    "exit": 0,
+    "stdout": "gate09.stdout",
+    "stderr": "gate09.stderr"
+  },
+  {
+    "label": "gate10",
+    "argv": [
+      "cargo",
+      "build",
+      "-p",
+      "music-comp-mt",
+      "--examples",
+      "--all-features",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:27.536574+00:00",
+    "end_utc": "2026-12-10T16:05:28.121101+00:00",
+    "exit": 0,
+    "stdout": "gate10.stdout",
+    "stderr": "gate10.stderr"
+  },
+  {
+    "label": "gate11",
+    "argv": [
+      "cargo",
+      "build",
+      "-p",
+      "music-comp-mt",
+      "--examples",
+      "--all-features",
+      "--release",
+      "--locked"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:28.121391+00:00",
+    "end_utc": "2026-12-10T16:05:29.133803+00:00",
+    "exit": 0,
+    "stdout": "gate11.stdout",
+    "stderr": "gate11.stderr"
+  },
+  {
+    "label": "gate12",
+    "argv": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:29.134214+00:00",
+    "end_utc": "2026-12-10T16:05:29.441737+00:00",
+    "exit": 0,
+    "stdout": "gate12.stdout",
+    "stderr": "gate12.stderr"
+  },
+  {
+    "label": "gate13",
+    "argv": [
+      "make",
+      "lint"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:29.442165+00:00",
+    "end_utc": "2026-12-10T16:05:37.504056+00:00",
+    "exit": 0,
+    "stdout": "gate13.stdout",
+    "stderr": "gate13.stderr"
+  },
+  {
+    "label": "gate14",
+    "argv": [
+      "make",
+      "docs"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:37.504522+00:00",
+    "end_utc": "2026-12-10T16:05:40.723814+00:00",
+    "exit": 0,
+    "stdout": "gate14.stdout",
+    "stderr": "gate14.stderr"
+  },
+  {
+    "label": "gate15",
+    "argv": [
+      "cargo",
+      "llvm-cov",
+      "--workspace",
+      "--all-features",
+      "--locked",
+      "--summary-only",
+      "--fail-under-lines",
+      "90"
+    ],
+    "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+    "start_utc": "2026-12-10T16:05:40.727455+00:00",
+    "end_utc": "2026-12-10T16:11:21.981216+00:00",
+    "exit": 0,
+    "stdout": "gate15.stdout",
+    "stderr": "gate15.stderr"
+  }
+]

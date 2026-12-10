@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Twelve capabilities independently accepted and integrated/pushed through Sourcec0c8784fbb5de15980475a73842ee1c1017f0e1d. Slice11/A07 C2f3126c00 exact source integration/readback complete. Initial12 CLI/examples returned stopped C1; its full independent review requiresR1–R4 changes. Firstformalrefinement01 is issued, with acceptance/source integration pending and separate postpublication transfer governing implementation ownership. Later12–14/A10/full-finding/Arc03/release/Operator gates remain open; historical states preserved.
+Status: active. Thirteen bounded capabilities independently accepted; twelve integrated/pushed through Sourcec0c8784fbb5de15980475a73842ee1c1017f0e1d. Slice12/A08 candidate3/tree8d1f4800 accepted after formal refinement02 with all9 original rows, fresh15 native/full consumers/mandatory retrospective; exact Source12 integration pending Root. Later13–14/A10/full-finding/Arc03/release/Operator gates remain open; historical states preserved.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -28,7 +28,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 09 | A05 | Finite harmonization/private result/checked colex repair — independently accepted C2/1f0a0f6d after refinement01; all9 original rows, full current independent native/public/README/SMF proof; exact Source99414b6 integrated/pushed |
 | 10 | A06 | Exact numeric figured-bass realization — C2 d004275c independently accepted, all9 rows/fresh11 native/both17-body README/retrospective complete; exactSource2debcad integrated/pushed/readback |
 | 11 | A07 | Correct documented five-predicate counterpoint subset — C2f3126c00 independently accepted, all9 rows/native/public/README/retrospective; exactSourcec0c8784fbb5de15980475a73842ee1c1017f0e1d integrated/pushed/readback |
-| 12 | A08 | CLI and runnable/MIDI examples — current initial eleven-path/nine-row assignment issued on acceptedSourcec0c8784fbb5de15980475a73842ee1c1017f0e1d; C1 independent review requiresR1–R4; refinement01 exact8pathrepair/proofcompletion issued, all9rows/A08open |
+| 12 | A08 | CLI and six runnable/MIDI examples — independently accepted candidate3/tree8d1f4800 after refinement02, all9 rows/fresh15 native/full process/JSON/finite/SMF/README/retrospective; Source12 integration pending Root |
 | 13 | A09 | Package, native gates, MSRV/dependencies/CI and legacy odm configuration retirement |
 | 14 | A12 | Comprehensive task-routed library field manual, README/CLAUDE discovery and exact held source-doc corrections (including20 DC04 attached blocks/11comments-only paths; revalidate accepted13) |
 
@@ -379,3 +379,11 @@ Source12formal02returnedcompleteSTOP,candidate3all167tree8d1f4800/overlayba31137
 DistinctexistingCDCSolHighassignedWHOLEscopeacceptingreviewcycle2(candidate3afterrefinement02), ALL15fresh/currentconsumers/query/guards/mandatoryretro/datedboundedparents. Explicitcustodyfollowsseparatepostpublicationmessage. C1failedverificationprefixretained; C2RootintakewasnotCDC2. All9/A08/integration/13/A09/14/A12/A10/Arc03/both0.7/currentCI/main/tag/GHrelease/finalOperatorPROJECTacceptanceremainopen; no newrelease-approvalquestion.
 
 - 2026-12-10 UTC v1.56 — Candidate3 stopped evidence/Root pin/readback and independent whole-original-scope accepting review assigned. Refinementcount2of5; noSource12integrationyet.
+
+## Slice12 independent acceptance —2026-12-10 UTC
+
+Bounded A08/RUST-011/012 closes at candidate3 tree8d1f4800/overlayba31137a after two formal refinements. See slice12-cli-examples/cdc-verification.md current nine-row gate and cdc-retrospective.md. All15 fresh native commands, actual96.61LINE, both127-case full process/metadata/finite/SMF proofs, real verifier supplements and all16 standalone README bodies/getter/intended privacy controls pass. Source11c0 remains integrated predecessor; Root owns exact Source12 integration. The complete failed C1 prefix and C2 Root-only intake remain preserved.
+
+No new architecture, finding, capability, sequence or criterion is introduced. Current body/table/A08 evidence is reconciled;13 package/gates then14 field manual, A10/full-finding composition, Arc03/final post-doc packages/currentCI/both publications/main/tag/GitHub release/final Operator PROJECT acceptance remain open. Input snapshot/UTC/fence-index/capture limits are explicit in the review, not erased.
+
+- 2026-12-10 UTC v1.57 — Slice12/A08 independently accepted at candidate3 after refinement02; full9-row/fresh native-consumer proof/mandatory retrospective and dated bounded status completed. Source integration pending Root; all original criteria/history and later owners retained.

@@ -1,0 +1,78 @@
+--- C1/crates/mt-cli/src/cli.rs
++++ C3/crates/mt-cli/src/cli.rs
+@@ -195,7 +195,13 @@
+     }
+ }
+ 
+-/// Run the CLI with the parsed arguments. Returns Ok(output) or Err(error).
++/// Run the CLI with parsed arguments and return the rendered output text.
++///
++/// # Errors
++///
++/// Returns the typed application failure for invalid arguments, parsing,
++/// verification, or OTH analysis. This function does not write stdout, so
++/// output-stream failures are reported by the process boundary instead.
+ pub fn run(cli: Cli) -> Result<String, CliError> {
+     match cli.command {
+         Commands::Scale {
+@@ -327,6 +333,13 @@
+     }
+ }
+ 
++/// Render OTH modes using the optional exact orbit and opening filters.
++///
++/// # Errors
++///
++/// Returns `CliError::InvalidOrbit` with the original input and parser reason
++/// if a supplied orbit is not one of the fourteen exact names. The orbit is
++/// validated before the opening-filter result is selected.
+ fn run_oth_modes(
+     orbit_filter: Option<String>,
+     opening_filter: Option<u8>,
+@@ -502,6 +515,12 @@
+     Ok(output)
+ }
+ 
++/// Serialize the complete OTH mode and parent-scale export as JSON.
++///
++/// # Errors
++///
++/// Returns `CliError::Oth` if a representative parent-scale analysis or JSON
++/// serialization fails. The caller writes the completed string separately.
+ fn run_oth_export() -> Result<String, CliError> {
+     use music_comp_mt::quintal::parent_scales;
+     use serde::Serialize;
+@@ -661,6 +680,12 @@
+     serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!("JSON error: {}", e)))
+ }
+ 
++/// Render verifier outcomes, allowing only the exact known collision payloads.
++///
++/// # Errors
++///
++/// Returns `CliError::Verification` for every unrecognized collision or any
++/// other uniqueness or fiber-mode verifier failure.
+ fn render_verification_results(
+     uniqueness: Result<(), ModeError>,
+     fiber: Result<(), ModeError>,
+@@ -1013,6 +1038,7 @@
+         let collisions = [
+             (Orbit::Q777, Orbit::Q787, [2, 2, 3, 5]),
+             (Orbit::Q777, Orbit::Q877, [2, 3, 3, 5]),
++            (Orbit::Q777, Orbit::Q877, [2, 3, 2, 5]),
+             (Orbit::Q777, Orbit::Q777, [2, 2, 3, 5]),
+         ];
+         for (a, b, multiset) in collisions {
+@@ -1023,7 +1049,11 @@
+             .unwrap_err();
+             assert!(matches!(
+                 error,
+-                CliError::Verification(ModeError::MultisetCollision { .. })
++                CliError::Verification(ModeError::MultisetCollision {
++                    a: actual_a,
++                    b: actual_b,
++                    multiset: actual_multiset,
++                }) if actual_a == a && actual_b == b && actual_multiset == multiset
+             ));
+         }
+ 

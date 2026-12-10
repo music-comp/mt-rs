@@ -1,0 +1,110 @@
+--- 
++++ 
+@@ -9,23 +9,24 @@
+ import signal
+ import subprocess
+ import sys
++from datetime import datetime, timezone
+ from pathlib import Path
+ 
+ SOURCE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x')
+ PROFILE = sys.argv[1] if len(sys.argv) > 1 else 'debug'
+ if PROFILE not in ('debug', 'release'):
+     raise SystemExit('profile must be debug or release')
+-TARGET = Path('/private/tmp/mt-rs-cc12-target') / PROFILE
++TARGET = Path('/private/tmp/mt-rs-cdc12-target') / PROFILE
+ ROOT = Path(__file__).parent
+ INPUT = ROOT / 'orbits.txt'
+ INPUT.write_text('# fixed process fixture\nQ777\nQ686\n')
+ CENTRALITY_ORACLE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice04-centrality-normalization/artifacts/centrality_expected.json')
+ STATIC_ORACLE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/cli-package-design-prerequisites/initial12-reviewer-static-intake/static-math.json')
+-ORBIT_TIE_ORACLE = ROOT.parents[1] / 'iteration01/root-orbit-tie-oracle.json'
+-Q686_ORACLE = ROOT.parents[1] / 'iteration01/root-q686-oracle.json'
+-FINITE_MELODY_ORACLE = ROOT.parents[1] / 'iteration02/root-fixed-melody-oracle.json'
++ORBIT_TIE_ORACLE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/iteration01/root-orbit-tie-oracle.json')
++Q686_ORACLE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/iteration01/root-q686-oracle.json')
++FINITE_MELODY_ORACLE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/iteration02/root-fixed-melody-oracle.json')
+ FINITE_CANDIDATES = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice09-finite-harmonization/artifacts/cc09-execution/oracle/candidate-tuples-384.json')
+-SOURCE_FREEZE = ROOT.parents[1] / 'iteration02/source-freeze.json'
++SOURCE_FREEZE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/iteration02/source-freeze.json')
+ SOURCE_FREEZE_SHA256 = hashlib.sha256(SOURCE_FREEZE.read_bytes()).hexdigest()
+ 
+ BINARIES = {
+@@ -46,6 +47,7 @@
+ def launch_closed_reader(name, executable, args):
+     read_fd, write_fd = os.pipe()
+     os.close(read_fd)  # Deliberately before child creation.
++    started_utc = datetime.now(timezone.utc).isoformat()
+     argv = [str(executable), *args]
+     try:
+         process = subprocess.Popen(argv, cwd=SOURCE, stdout=write_fd,
+@@ -53,7 +55,7 @@
+     finally:
+         os.close(write_fd)
+     stderr = process.communicate(timeout=120)[1]
+-    record = {'case': name, 'argv': argv, 'cwd': str(SOURCE),
++    record = {'case': name, 'start_utc': started_utc, 'end_utc': datetime.now(timezone.utc).isoformat(), 'CARGO_TARGET_DIR': '/private/tmp/mt-rs-cdc12-target', 'argv': argv, 'cwd': str(SOURCE),
+               'binary_sha256': hashlib.sha256(executable.read_bytes()).hexdigest(),
+               'target_root': str(TARGET), 'accepted_source11_baseline_commit': 'c0c8784fbb5de15980475a73842ee1c1017f0e1d',
+               'source_freeze': str(SOURCE_FREEZE), 'source_freeze_sha256': SOURCE_FREEZE_SHA256,
+@@ -66,10 +68,11 @@
+ 
+ 
+ def run_captured(name, executable, args):
++    started_utc = datetime.now(timezone.utc).isoformat()
+     argv = [str(executable), *args]
+     completed = subprocess.run(argv, cwd=SOURCE, stdout=subprocess.PIPE,
+                                stderr=subprocess.PIPE, timeout=120)
+-    records.append({'case': name, 'argv': argv, 'cwd': str(SOURCE),
++    records.append({'case': name, 'start_utc': started_utc, 'end_utc': datetime.now(timezone.utc).isoformat(), 'CARGO_TARGET_DIR': '/private/tmp/mt-rs-cdc12-target', 'argv': argv, 'cwd': str(SOURCE),
+                     'binary_sha256': hashlib.sha256(executable.read_bytes()).hexdigest(),
+                     'target_root': str(TARGET), 'accepted_source11_baseline_commit': 'c0c8784fbb5de15980475a73842ee1c1017f0e1d',
+                     'source_freeze': str(SOURCE_FREEZE), 'source_freeze_sha256': SOURCE_FREEZE_SHA256,
+@@ -81,12 +84,13 @@
+ 
+ 
+ def run_to_file(name, executable, args, output_path):
++    started_utc = datetime.now(timezone.utc).isoformat()
+     argv = [str(executable), *args]
+     with output_path.open('wb') as output_file:
+         completed = subprocess.run(argv, cwd=SOURCE, stdout=output_file,
+                                    stderr=subprocess.PIPE, timeout=120)
+     raw = output_path.read_bytes()
+-    records.append({'case': name, 'argv': argv, 'cwd': str(SOURCE),
++    records.append({'case': name, 'start_utc': started_utc, 'end_utc': datetime.now(timezone.utc).isoformat(), 'CARGO_TARGET_DIR': '/private/tmp/mt-rs-cdc12-target', 'argv': argv, 'cwd': str(SOURCE),
+                     'binary_sha256': hashlib.sha256(executable.read_bytes()).hexdigest(),
+                     'target_root': str(TARGET), 'accepted_source11_baseline_commit': 'c0c8784fbb5de15980475a73842ee1c1017f0e1d',
+                     'source_freeze': str(SOURCE_FREEZE), 'source_freeze_sha256': SOURCE_FREEZE_SHA256,
+@@ -102,13 +106,14 @@
+         signal.signal(signal.SIGXFSZ, signal.SIG_IGN)
+         resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))
+ 
++    started_utc = datetime.now(timezone.utc).isoformat()
+     argv = [str(executable), *args]
+     with output_path.open('wb') as output_file:
+         completed = subprocess.run(argv, cwd=SOURCE, stdout=output_file,
+                                    stderr=subprocess.PIPE, timeout=120,
+                                    preexec_fn=constrain_child)
+     raw = output_path.read_bytes()
+-    records.append({'case': name, 'argv': argv, 'cwd': str(SOURCE),
++    records.append({'case': name, 'start_utc': started_utc, 'end_utc': datetime.now(timezone.utc).isoformat(), 'CARGO_TARGET_DIR': '/private/tmp/mt-rs-cdc12-target', 'argv': argv, 'cwd': str(SOURCE),
+                     'binary_sha256': hashlib.sha256(executable.read_bytes()).hexdigest(),
+                     'target_root': str(TARGET), 'accepted_source11_baseline_commit': 'c0c8784fbb5de15980475a73842ee1c1017f0e1d',
+                     'source_freeze': str(SOURCE_FREEZE), 'source_freeze_sha256': SOURCE_FREEZE_SHA256,
+@@ -315,6 +320,7 @@
+                    'even_steps_only', 'contains_tritone_step']
+     rows = expected['rows']
+     row_by_orbit = {row['orbit']: row for row in rows}
++    forte_by_orbit = dict(zip(['Q777','Q767','Q787','Q676','Q686','Q878','Q868','Q776','Q877','Q867','Q876','Q788','Q786','Q688'], ['4-23','4-8','4-26','4-9','4-25','4-17','4-21','4-16','4-22','4-z15','4-18','4-19','4-27','4-24']))
+     orbit_order = ['Q777', 'Q767', 'Q787', 'Q676', 'Q686', 'Q878', 'Q868',
+                    'Q776', 'Q877', 'Q867', 'Q876', 'Q788', 'Q786', 'Q688']
+     assert set(row_by_orbit) == set(orbit_order) and len(orbit_order) == 14
+@@ -346,7 +352,7 @@
+             assert set(item) == {'quintal_label', 'forte', 'prime_form', 'representative_pcs',
+                                  'step_size_multiset', 'step_cluster', 'parent_scales', 'modes'}
+             assert item['quintal_label'] == row['orbit']
+-            assert isinstance(item['forte'], str) and item['forte']
++            assert item['forte'] == forte_by_orbit[row['orbit']]
+             assert item['representative_pcs'] == row['representative_pcs']
+             assert item['prime_form'] == row['prime_form']
+             assert item['step_size_multiset'] == sorted(row['steps'])

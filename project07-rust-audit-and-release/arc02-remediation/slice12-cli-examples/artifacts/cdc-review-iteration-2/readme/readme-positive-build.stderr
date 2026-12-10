@@ -1,0 +1,124 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+   Compiling mt_rs_readme_programs v0.1.0 (/private/tmp/mt-rs-cdc12-readme-candidate3)
+warning: unused imports: `Direction`, `Mode`, and `ScaleType`
+ --> src/bin/readme_01.rs:4:35
+  |
+4 | use music_comp_mt::scale::{Scale, ScaleType, Mode, Direction};
+  |                                   ^^^^^^^^^  ^^^^  ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `count_geodesics`, `enumerate_all`, `l1_distance`, and `t1`
+ --> src/bin/readme_12.rs:4:5
+  |
+4 |     enumerate_all, classify_orbit, distance, diameter, center,
+  |     ^^^^^^^^^^^^^
+5 |     saddle_chords, count_geodesics, geodesic_distribution,
+  |                    ^^^^^^^^^^^^^^^
+6 |     render_chord_dashed, render_pcset_dashed,
+7 |     chord_scale, inversion_cycle, l1_distance, t1,
+  |                                   ^^^^^^^^^^^  ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `chords`
+ --> src/bin/readme_09.rs:9:5
+  |
+9 | let chords = harmony::diatonic_triads(Pitch::from(C), Mode::Ionian);
+  |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_chords`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused imports: `PcChord`, `from_stacked_fourths`, `quartal_inversion_cycle`, and `quintal_to_quartal_structure`
+ --> src/bin/readme_13.rs:4:25
+  |
+4 |     pure_quartal_stack, from_stacked_fourths,
+  |                         ^^^^^^^^^^^^^^^^^^^^
+5 |     quartal_inversion_cycle, quartal_l1_distances,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+6 |     quintal_to_quartal_structure, pc_chord_quartal_intervals,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |     BaseSpace, PcChord,
+  |                ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `pivots`
+  --> src/bin/readme_09.rs:23:5
+   |
+23 | let pivots = harmony::pivot_chords(
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_pivots`
+
+warning: unused import: `self`
+ --> src/bin/readme_13.rs:9:30
+  |
+9 | use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+  |                              ^^^^
+
+warning: unused variable: `c_minor`
+ --> src/bin/readme_10.rs:9:5
+  |
+9 | let c_minor = transform(&c_major, NROperation::P).unwrap();
+  |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_c_minor`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `a_minor`
+  --> src/bin/readme_10.rs:12:5
+   |
+12 | let a_minor = transform(&c_major, NROperation::R).unwrap();
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_a_minor`
+
+warning: unused variable: `path`
+  --> src/bin/readme_10.rs:15:5
+   |
+15 | let path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperation::L]).unwrap();
+   |     ^^^^ help: if this is intentional, prefix it with an underscore: `_path`
+
+warning: unused variable: `notes`
+  --> src/bin/readme_01.rs:13:5
+   |
+13 | let notes = gm.notes().unwrap();  // G, Bb, D — not G, A#, D
+   |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_notes`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `matches`
+  --> src/bin/readme_01.rs:16:5
+   |
+16 | let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_matches`
+
+warning: unused variable: `interval`
+  --> src/bin/readme_01.rs:20:5
+   |
+20 | let interval = Interval::between(
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interval`
+
+warning: unused variable: `scales`
+  --> src/bin/readme_01.rs:27:5
+   |
+27 | let scales = Scale::identify(&[
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_scales`
+
+warning: unused variable: `transposed`
+  --> src/bin/readme_11.rs:19:5
+   |
+19 | let transposed = major_triad.transpose(5);  // T_5
+   |     ^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_transposed`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `inverted`
+  --> src/bin/readme_11.rs:20:5
+   |
+20 | let inverted = major_triad.invert(0);       // I_0
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_inverted`
+
+warning: `mt_rs_readme_programs` (bin "readme_09") generated 2 warnings (run `cargo fix --bin "readme_09" -p mt_rs_readme_programs` to apply 2 suggestions)
+warning: `mt_rs_readme_programs` (bin "readme_10") generated 3 warnings (run `cargo fix --bin "readme_10" -p mt_rs_readme_programs` to apply 3 suggestions)
+warning: `mt_rs_readme_programs` (bin "readme_01") generated 5 warnings (run `cargo fix --bin "readme_01" -p mt_rs_readme_programs` to apply 5 suggestions)
+warning: `mt_rs_readme_programs` (bin "readme_11") generated 2 warnings (run `cargo fix --bin "readme_11" -p mt_rs_readme_programs` to apply 2 suggestions)
+warning: `mt_rs_readme_programs` (bin "readme_13") generated 2 warnings (run `cargo fix --bin "readme_13" -p mt_rs_readme_programs` to apply 2 suggestions)
+warning: `mt_rs_readme_programs` (bin "readme_12") generated 1 warning (run `cargo fix --bin "readme_12" -p mt_rs_readme_programs` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.88s

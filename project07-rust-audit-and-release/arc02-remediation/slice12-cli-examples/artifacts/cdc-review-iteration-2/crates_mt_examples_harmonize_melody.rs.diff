@@ -1,0 +1,95 @@
+--- C1/crates/mt/examples/harmonize_melody.rs
++++ C3/crates/mt/examples/harmonize_melody.rs
+@@ -23,7 +23,7 @@
+ };
+ 
+ pub mod support;
+-use support::{encode_smf, invalid_value, midi_key, note_duration, ExampleError};
++use support::{encode_smf, invalid_value, midi_key, note_duration, ArgumentError, ExampleError};
+ 
+ const MELODY: [u8; 7] = [60, 62, 64, 62, 67, 69, 72];
+ 
+@@ -39,6 +39,13 @@
+     export_midi: Option<PathBuf>,
+ }
+ 
++/// Parse the example's optional output sort and MIDI destination arguments.
++///
++/// # Errors
++///
++/// Returns `MissingValue` for a bare `--sort`, `--sort=`, or a missing export
++/// path; `DuplicateFlag` for repeated logical options; `UnknownFlag` for other
++/// flags; and `InvalidValue` for a nonempty unsupported sort value.
+ fn parse_args(args: impl IntoIterator<Item = String>) -> Result<Args, support::ArgumentError> {
+     let mut args = args.into_iter().peekable();
+     let mut sort = None;
+@@ -51,6 +58,11 @@
+                 });
+             }
+             sort = Some(match value {
++                "" => {
++                    return Err(ArgumentError::MissingValue {
++                        flag: "--sort".to_owned(),
++                    });
++                }
+                 "movement" => SortMode::Movement,
+                 "functional" => SortMode::Functional,
+                 other => {
+@@ -137,6 +149,13 @@
+     Ok((format!("{}", orbit), "unknown inv".to_owned()))
+ }
+ 
++/// Classify the chord's projected pitch-class set into a functional region.
++///
++/// # Errors
++///
++/// Returns `ExampleError::Domain` with the original projection error if the
++/// physical voicing cannot form a pitch-class set. `Ok(None)` is a valid
++/// projection whose set is outside the OTH orbit classification.
+ fn chord_region(chord: &VoicedChord) -> Result<Option<FunctionalRegion>, ExampleError> {
+     let pc = chord
+         .to_pc_chord()
+@@ -144,6 +163,12 @@
+     Ok(classify_orbit(&pc).map(|orbit| orbit.functional_region()))
+ }
+ 
++/// Render movement-ranked progressions and their physical voice positions.
++///
++/// # Errors
++///
++/// Returns the original typed projection, root, or inversion-cycle failure
++/// encountered while describing a chord.
+ fn print_harmonization(results: &[Harmonization], label: &str) -> Result<String, ExampleError> {
+     let mut text = format!("=== {} ===\n\n", label);
+     for (index, harmonization) in results.iter().enumerate() {
+@@ -178,6 +203,12 @@
+     Ok(text)
+ }
+ 
++/// Render progression pathways, trajectories, and per-chord functional labels.
++///
++/// # Errors
++///
++/// Returns the original typed projection, root, or inversion-cycle failure
++/// encountered while describing a chord or functional region.
+ fn print_harmonization_functional(
+     results: &[Harmonization],
+     label: &str,
+@@ -468,13 +499,16 @@
+         );
+         for args in [
+             vec!["--sort"],
+-            vec!["--sort="],
+             vec!["--sort movement"],
+             vec!["--sort=movement", "--sort=functional"],
+             vec!["--bad"],
+         ] {
+             assert!(parse_args(args.into_iter().map(str::to_owned)).is_err());
+         }
++        assert!(matches!(
++            parse_args(["--sort="].map(str::to_owned)),
++            Err(ArgumentError::MissingValue { flag }) if flag == "--sort"
++        ));
+         assert!(parse_args(["--export-midi"].map(str::to_owned)).is_err());
+         assert!(
+             parse_args(["--export-midi", "a", "--export-midi", "b"].map(str::to_owned)).is_err()

@@ -1,0 +1,13 @@
+--- C1/crates/mt/examples/support/mod.rs
++++ C3/crates/mt/examples/support/mod.rs
+@@ -157,7 +157,9 @@
+         Some(next) if next.starts_with("--") => Err(ArgumentError::MissingValue {
+             flag: flag.to_owned(),
+         }),
+-        Some(_) => Ok(args.next().unwrap_or_default()),
++        Some(_) => args.next().ok_or_else(|| ArgumentError::MissingValue {
++            flag: flag.to_owned(),
++        }),
+     }
+ }
+ 

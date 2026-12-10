@@ -1,6 +1,6 @@
 # Slice 12 plan — CLI and executable examples
 
-Status: REFINEMENT02 RETURNED FOR INDEPENDENT REVIEW —2026-12-10 UTC. Candidate3 tree8d1f4800 is unaccepted; current assignment remains cc-prompt-iteration02.md (2of5). Root verified stopped bytes/evidence; all9 original criteria require distinct acceptance.
+Status: INDEPENDENTLY ACCEPTED candidate3 —2026-12-10 UTC. All9 original rows done at tree8d1f4800 after formal refinement02 (2of5); C1 failed/C2 Root-only intake preserved. Exact Source12 integration pending Root; accepted Source11c0 remains predecessor.
 
 ## Outcome, scope and authority
 
@@ -212,3 +212,9 @@ CC12 formal02 returned completeSource/native/target/leafSTOP. Root pin3 all167tr
 All15freshauthorgates0; explicitone-valuegate05; actualnamedLINES7195−244=6951/96.61 separatelyRegions96.49/FN96.73/branchesunmeasured. Both127caseprofiles/16READMEprograms+getter/twoE0616/full14/52/132/types/11path77tuples66edges/308independentons+offspassauthorproof; correctedconsumertrack2ratherthanmelodytrack1failureretained. Sourcefreeze322a243...actual4hashesmatchpin; noSourcechangeafterfreeze.615inventoryentrieschecked:614exactplusDECLAREDpre-bubblecanonicalcloseexactprefix/finalthreepartsappend. QueryextraRoot_rolelegacykeyandincidentalordercausedoverstrictRootdictcomparisonfalsefailure; actual292path/line/texttupleszero missing/extra,correctedcomparisonandqualificationretained. ActorCC12metadataisnotRootreadingattestation. Currentcanonicalclosefullbytesnowfrozenforreview.
 
 NoapparentremainingblockerRootintake; ALL9remainproposed/openuntilactualindependentgate. Existing/root/cdcSolHighgets artifacts/cdc-review-iteration-2/root-review-assignment.md andcompleteinputfreeze AFTERpublication+EXPLICITseparateREADONLYSource/native/privateCDCtargettransfer. Thisisindependentreviewcycle2ofSOURCEcandidate3: C2hadRootintakeonly. ReviewWHOLEoriginal11owner/currentREADME scope andALL15/currentfullconsumersFRESH, original32firstfive/failedprefix/historypreserved, no Sourcefix/cleanup/install/Gitmutation/MAIN. SuccessrequiresactualCDCverification/mandatoryretro/boundeddatedparentreconcilebeforeRootSourceintegration. Currentassignment02/2of5unchanged, noSource12commit/acceptance/13orhigherclosure.
+
+## Independent current acceptance —2026-12-10 UTC
+
+Current closed assignment cc-prompt-iteration02.md; candidate3 independently accepted in review cycle2 at167-input8d1f4800/overlayba31137a/unchangedbdlock. Full current cdc-verification.md appends without altering failed19211-byte C1 prefix; mandatory cdc-retrospective.md, exact nine-row ledger and bounded dated parent updates complete. All15 fresh native commands, actual96.61LINE, both127-case full consumers, real verifier supplements and16 standalone README/getter/two intendedE0616 controls pass. C2 was Root intake only; two formal refinements used of5, no reset.
+
+Source not committed/integrated by reviewer. Root receives exact final guard/inventory and explicit stopped Source/target handback. Higher13/14/A10/Arc03/both0.7/main/tag/GitHub release/final Operator PROJECT acceptance remain open; no new release approval gate. Existing author-close/inventory/UTC/fence-index qualifications stay explicit in the independent record.

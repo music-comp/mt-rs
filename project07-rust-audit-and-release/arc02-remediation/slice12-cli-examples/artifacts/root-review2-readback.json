@@ -1,0 +1,323 @@
+{
+  "actor": "Root",
+  "utc": "2026-12-10T16:23:46.121101+00:00",
+  "verdict": "Accept distinct CDC whole-original-scope12 candidate3 verdict; exact source integration next",
+  "source_tree": "8d1f4800db844aa3a87fa96dd1141e0f02d0989e944da04c478c72ed3962f00f",
+  "review_sha256": "9d5f7a2eb57dcc05e5ba6318204ea5a144cd2baf0fe7d2e540b475480e265a36",
+  "retro_sha256": "db2edd33671e8709835a89cfc910697f8f4b82d5f1621d3f5a9edb79fcca606b",
+  "review_inventory_sha256": "6151ccdbd512c3b6bd7d183561c64a0079d37a170c56aa107d19b84333a6ae8b",
+  "inventory_files": 233,
+  "inventory_bytes": 5986018,
+  "frozen_exact": 633,
+  "authorized_evolved": [
+    "arc02-remediation/arc-plan.md",
+    "arc02-remediation/ledger.md",
+    "arc02-remediation/slice12-cli-examples/cdc-verification.md",
+    "arc02-remediation/slice12-cli-examples/ledger.md",
+    "arc02-remediation/slice12-cli-examples/slice-plan.md",
+    "ledger.md",
+    "project-plan.md"
+  ],
+  "all32firstfive_exact": true,
+  "all9_done": true,
+  "all167_source_and_lock_exact": true,
+  "source_git_head_index_scope_checked": true,
+  "native_and_consumer_command_metadata": [
+    {
+      "label": "tool1",
+      "argv": [
+        "rustc",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "tool2",
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate01",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate02",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate03",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate04",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "serde",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate05",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi serde",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate06",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate07",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--release",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate08",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate09",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--release",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate10",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate11",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--release",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate12",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate13",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate14",
+      "argv": [
+        "make",
+        "docs"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "gate15",
+      "argv": [
+        "cargo",
+        "llvm-cov",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--summary-only",
+        "--fail-under-lines",
+        "90"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "cli-build-debug",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "music-comp-mt-cli",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "cli-build-release",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "music-comp-mt-cli",
+        "--release",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "process-debug",
+      "argv": [
+        "python3",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/cdc-review-iteration-2/process-debug/process_proof.py",
+        "debug"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "process-release",
+      "argv": [
+        "python3",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/cdc-review-iteration-2/process-release/process_proof.py",
+        "release"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    },
+    {
+      "label": "readme",
+      "argv": [
+        "python3",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/cdc-review-iteration-2/readme/readme_programs.py"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-cdc12-target",
+      "exit": 0
+    }
+  ],
+  "full_query_tuples": 292,
+  "inspection": "Root read complete current appended verification/retro/all bounded parent deltas and full leaf ledger; actual22 command metadata/all evidence hashes and native summaries/coverage columns checked. Own current Source identity/firstfive/freeze/input/scope independently checked. Separate actual both-profile verify and entire consumer method deltas inspected over previously genuinely read full915/189 author methods. Root did not run a third native suite.",
+  "limits": "Historical inventory snapshot distinctions, missing early streams/cache attribution, UTC heading/privacy index labels retained; no Source13 or higher/publication acceptance.",
+  "root_checker_qualification": "Initial Root helper assumed classification JSON was list; actual envelope has rows array. It failed after successful source/inventory/native guards, before writing any canonical readback. Corrected rows projection passes full292 Counter equality. No Source or evidence drift."
+}

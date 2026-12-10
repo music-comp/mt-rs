@@ -1,0 +1,51 @@
+--- 
++++ 
+@@ -5,26 +5,29 @@
+ import os
+ import re
+ import subprocess
++from datetime import datetime, timezone
+ from pathlib import Path
+ 
+ ROOT = Path(__file__).parent
+ SOURCE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x')
+ README = SOURCE / 'README.md'
+-TARGET = Path('/private/tmp/mt-rs-cc12-target')
+-PROJECT = ROOT / 'readme-programs'
++TARGET = Path('/private/tmp/mt-rs-cdc12-target')
++PROJECT = Path('/private/tmp/mt-rs-cdc12-readme-candidate3')
+ FEATURES = ['midi', 'serde']
+-SOURCE_FREEZE = ROOT.parents[1] / 'iteration02/source-freeze.json'
++SOURCE_FREEZE = Path('/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice12-cli-examples/artifacts/iteration02/source-freeze.json')
+ SOURCE_FREEZE_SHA256 = hashlib.sha256(SOURCE_FREEZE.read_bytes()).hexdigest()
+ 
+ 
+ def record(command, cwd, name, *, expected=0):
++    started_utc = datetime.now(timezone.utc).isoformat()
++    command = [command[0], command[1], '--manifest-path', str(Path(cwd) / 'Cargo.toml'), *command[2:]]
+     env = dict(os.environ)
+     env['CARGO_TARGET_DIR'] = str(TARGET)
+     result = subprocess.run(command, cwd=cwd, env=env, stdout=subprocess.PIPE,
+                             stderr=subprocess.PIPE, timeout=300)
+     (ROOT / f'{name}.stdout').write_bytes(result.stdout)
+     (ROOT / f'{name}.stderr').write_bytes(result.stderr)
+-    row = {'name': name, 'argv': command, 'cwd': str(cwd),
++    row = {'start_utc': started_utc, 'end_utc': datetime.now(timezone.utc).isoformat(), 'name': name, 'argv': command, 'cwd': str(cwd),
+            'CARGO_TARGET_DIR': str(TARGET), 'exit': result.returncode,
+            'expected_exit': expected,
+            'stdout_sha256': hashlib.sha256(result.stdout).hexdigest(),
+@@ -142,12 +145,13 @@
+     executions = []
+     for name in bins:
+         binary = binary_root / name
++        started_utc = datetime.now(timezone.utc).isoformat()
+         result = subprocess.run([str(binary)], cwd=PROJECT, env=dict(os.environ, CARGO_TARGET_DIR=str(TARGET)),
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE, timeout=120)
+         (ROOT / f'{name}.stdout').write_bytes(result.stdout)
+         (ROOT / f'{name}.stderr').write_bytes(result.stderr)
+         assert result.returncode == 0, (name, result.returncode, result.stderr.decode('utf-8', 'replace'))
+-        executions.append({'bin': name, 'argv': [str(binary)], 'cwd': str(PROJECT),
++        executions.append({'start_utc': started_utc, 'end_utc': datetime.now(timezone.utc).isoformat(), 'bin': name, 'argv': [str(binary)], 'cwd': str(PROJECT),
+                            'CARGO_TARGET_DIR': str(TARGET), 'exit': result.returncode,
+                            'binary_sha256': hashlib.sha256(binary.read_bytes()).hexdigest(),
+                            'stdout_sha256': hashlib.sha256(result.stdout).hexdigest(),

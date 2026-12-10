@@ -1,0 +1,243 @@
+--- C1/crates/mt/examples/orbit_progression.rs
++++ C3/crates/mt/examples/orbit_progression.rs
+@@ -179,6 +179,13 @@
+         })
+ }
+ 
++/// Read exact named orbits from a UTF-8 text file, skipping blanks and comments.
++///
++/// # Errors
++///
++/// Returns `ExampleError::FileIo` with the original path and I/O source when
++/// reading fails, or `ExampleError::Arguments(InvalidValue)` with the line
++/// number and original orbit text for malformed or empty input.
+ fn parse_input_file(path: &str) -> Result<Vec<(Orbit, usize)>, ExampleError> {
+     let content = fs::read_to_string(path).map_err(|source| ExampleError::FileIo {
+         operation: "read orbit input",
+@@ -318,6 +325,12 @@
+     Err(unplayable_error(orbit, root_pc, root_pitch, detail))
+ }
+ 
++/// Add a finite per-edge movement to the accumulated total.
++///
++/// # Errors
++///
++/// Returns `ExampleError::MovementOverflow` if the widened `u32` edge cannot
++/// be added to the current `u64` total.
+ fn checked_total(total: u64, edge: u32) -> Result<u64, ExampleError> {
+     total
+         .checked_add(u64::from(edge))
+@@ -461,6 +474,20 @@
+     encode_smf(&smf)
+ }
+ 
++/// Execute the requested orbit progression and prepare its complete output text.
++///
++/// # Errors
++///
++/// Returns `ExampleError::Arguments` for malformed or empty input and when no
++/// permitted finite chord placement exists. Input and requested MIDI file
++/// failures are returned as `ExampleError::FileIo` with their path, operation,
++/// and original I/O source. Checked root, cycle, translation, or requested
++/// inversion failures retain their source in `ExampleError::Domain`; checked
++/// aggregate movement overflow returns `ExampleError::MovementOverflow`.
++/// When export is requested, finite-domain failures propagate as
++/// `MidiValidation` and midly serialization failures as `MidiEncoding` before
++/// the destination is opened for writing. This function returns the completed
++/// text and does not write stdout. A later file write is not transactional.
+ fn run(args: Args) -> Result<String, ExampleError> {
+     let orbit_sequence = parse_input_file(&args.input)?;
+     let space = BaseSpace::new();
+@@ -590,6 +617,36 @@
+                 .pitches(),
+             [106, 113, 120, 127]
+         );
++        assert_eq!(
++            pick_next_chord(&high_previous, Orbit::Q777, &space)
++                .unwrap()
++                .to_pc_chord()
++                .unwrap()
++                .pcs(),
++            [0, 5, 7, 10]
++        );
++    }
++
++    #[test]
++    fn finite_selection_uses_bottom_pitch_after_cost_for_q878() {
++        let space = BaseSpace::new();
++        let previous = VoicedChord::new([52, 60, 66, 73]).unwrap();
++        let selected = pick_next_chord(&previous, Orbit::Q878, &space).unwrap();
++        let lexically_earlier_tie = VoicedChord::new([52, 60, 67, 75]).unwrap();
++        assert_eq!(selected.pitches(), [51, 59, 66, 74]);
++        assert_eq!(selected.to_pc_chord().unwrap().pcs(), [2, 3, 6, 11]);
++        assert_eq!(min_voiced_chord_l1(&previous, &selected), 3);
++        assert_eq!(min_voiced_chord_l1(&previous, &lexically_earlier_tie), 3);
++        assert!(selected.pitches()[0] < lexically_earlier_tie.pitches()[0]);
++    }
++
++    #[test]
++    fn fixed_q686_selection_matches_the_independent_cost_two_witness() {
++        let previous = VoicedChord::new([48, 55, 62, 69]).unwrap();
++        let selected = pick_next_chord(&previous, Orbit::Q686, &BaseSpace::new()).unwrap();
++        assert_eq!(selected.pitches(), [48, 54, 62, 68]);
++        assert_eq!(selected.to_pc_chord().unwrap().pcs(), [0, 2, 6, 8]);
++        assert_eq!(min_voiced_chord_l1(&previous, &selected), 2);
+     }
+ 
+     #[test]
+@@ -612,11 +669,72 @@
+                 matches!(parsed, Err(ArgumentError::MissingValue { .. })),
+                 "{flag}"
+             );
+-        }
+-        assert!(matches!(
+-            Args::parse(["--input", "file", "--input", "again"].map(str::to_owned)),
+-            Err(ArgumentError::DuplicateFlag { .. })
+-        ));
++            let before_next = if flag == "--input" {
++                vec![flag.to_owned(), "--root-pitch".to_owned(), "C3".to_owned()]
++            } else {
++                vec![
++                    "--input".into(),
++                    "file".into(),
++                    flag.into(),
++                    "--inversion".into(),
++                    "0".into(),
++                ]
++            };
++            assert!(matches!(
++                Args::parse(before_next),
++                Err(ArgumentError::MissingValue { flag: missing }) if missing == flag
++            ));
++        }
++        let duplicate_cases = [
++            ("--input", vec!["--input", "file", "--input", "again"]),
++            (
++                "--root-pitch",
++                vec![
++                    "--input",
++                    "file",
++                    "--root-pitch",
++                    "C3",
++                    "--root-pitch",
++                    "D3",
++                ],
++            ),
++            (
++                "--export-midi",
++                vec![
++                    "--input",
++                    "file",
++                    "--export-midi",
++                    "a.mid",
++                    "--export-midi",
++                    "b.mid",
++                ],
++            ),
++            (
++                "--duration",
++                vec![
++                    "--input",
++                    "file",
++                    "--duration",
++                    "whole",
++                    "--duration",
++                    "half",
++                ],
++            ),
++            (
++                "--bpm",
++                vec!["--input", "file", "--bpm", "120", "--bpm", "121"],
++            ),
++            (
++                "--inversion",
++                vec!["--input", "file", "--inversion", "0", "--inversion", "1"],
++            ),
++        ];
++        for (flag, values) in duplicate_cases {
++            assert!(matches!(
++                Args::parse(values.into_iter().map(str::to_owned)),
++                Err(ArgumentError::DuplicateFlag { flag: duplicate }) if duplicate == flag
++            ));
++        }
+         assert!(matches!(
+             Args::parse(["--input", "file", "--wat"].map(str::to_owned)),
+             Err(ArgumentError::UnknownFlag { .. })
+@@ -628,6 +746,26 @@
+             ("--duration", "eighth"),
+         ] {
+             assert!(Args::parse(["--input", "file", flag, value].map(str::to_owned)).is_err());
++        }
++        for bpm in [0, 1, 2, 3] {
++            assert!(
++                Args::parse(["--input", "file", "--bpm", &bpm.to_string()].map(str::to_owned))
++                    .is_err()
++            );
++        }
++        for bpm in [4, 120, 60_000_000] {
++            assert_eq!(
++                Args::parse(["--input", "file", "--bpm", &bpm.to_string()].map(str::to_owned))
++                    .unwrap()
++                    .bpm,
++                bpm
++            );
++        }
++        for bpm in [60_000_001_u32, u32::MAX] {
++            assert!(
++                Args::parse(["--input", "file", "--bpm", &bpm.to_string()].map(str::to_owned))
++                    .is_err()
++            );
+         }
+     }
+ 
+@@ -713,9 +851,47 @@
+                 output.to_str().unwrap(),
+             ],
+         ));
+-        assert!(result.is_err());
++        let error = result.unwrap_err();
++        let mut source = std::error::Error::source(&error);
++        let mut midi_error = false;
++        while let Some(current) = source {
++            if current
++                .downcast_ref::<QuintalError>()
++                .is_some_and(|source| {
++                    matches!(
++                        source,
++                        QuintalError::MidiPitchOutOfRange {
++                            voice: 3,
++                            pitch: 129
++                        }
++                    )
++                })
++            {
++                midi_error = true;
++                break;
++            }
++            source = current.source();
++        }
++        assert!(midi_error, "lost nested voice-3 pitch-129 source: {error}");
+         assert_eq!(fs::read(&output).unwrap(), b"sentinel");
++        let absent =
++            env::temp_dir().join(format!("mt-orbit-inv-absent-{}.mid", std::process::id()));
++        let _ = fs::remove_file(&absent);
++        assert!(run(args(
++            input.display().to_string(),
++            &[
++                "--root-pitch",
++                "A7",
++                "--inversion",
++                "1",
++                "--export-midi",
++                absent.to_str().unwrap()
++            ],
++        ))
++        .is_err());
++        assert!(!absent.exists());
+         let _ = fs::remove_file(input);
+         let _ = fs::remove_file(output);
+-    }
+-}
++        let _ = fs::remove_file(absent);
++    }
++}

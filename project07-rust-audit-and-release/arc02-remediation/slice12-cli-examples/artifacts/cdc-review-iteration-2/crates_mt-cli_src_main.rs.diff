@@ -1,0 +1,119 @@
+--- C1/crates/mt-cli/src/main.rs
++++ C3/crates/mt-cli/src/main.rs
+@@ -21,12 +21,40 @@
+     let _ = stderr.flush();
+ }
+ 
++fn output_exit_code(error: &CliError) -> ExitCode {
++    match error {
++        CliError::Output(error) if error.kind() == io::ErrorKind::BrokenPipe => ExitCode::SUCCESS,
++        _ => ExitCode::from(1),
++    }
++}
++
++fn finish_output(result: Result<(), CliError>) -> ExitCode {
++    match result {
++        Ok(()) => ExitCode::SUCCESS,
++        Err(error) => {
++            let code = output_exit_code(&error);
++            if code != ExitCode::SUCCESS {
++                report_error(&error);
++            }
++            code
++        }
++    }
++}
++
+ fn main() -> ExitCode {
+     let cli = match Cli::try_parse() {
+         Ok(cli) => cli,
+         Err(error) => {
+             let code = error.exit_code().clamp(0, u8::MAX as i32) as u8;
+-            let _ = error.print();
++            if error.use_stderr() {
++                // Structural Clap errors keep Clap's status and best-effort diagnostic.
++                let _ = error.print();
++                let _ = io::stderr().flush();
++            } else {
++                let printed = error.print().map_err(CliError::Output);
++                let flushed = io::stdout().flush().map_err(CliError::Output);
++                return finish_output(printed.and(flushed));
++            }
+             return ExitCode::from(code);
+         }
+     };
+@@ -39,16 +67,7 @@
+         }
+     };
+ 
+-    match write_output(io::stdout().lock(), &output) {
+-        Ok(()) => ExitCode::SUCCESS,
+-        Err(CliError::Output(error)) if error.kind() == io::ErrorKind::BrokenPipe => {
+-            ExitCode::SUCCESS
+-        }
+-        Err(error) => {
+-            report_error(&error);
+-            ExitCode::from(1)
+-        }
+-    }
++    finish_output(write_output(io::stdout().lock(), &output))
+ }
+ 
+ #[cfg(test)]
+@@ -68,7 +87,7 @@
+         }
+     }
+ 
+-    struct FlushFailWriter;
++    struct FlushFailWriter(io::ErrorKind);
+ 
+     impl Write for FlushFailWriter {
+         fn write(&mut self, buf: &[u8]) -> io::Result<usize> {
+@@ -76,7 +95,7 @@
+         }
+ 
+         fn flush(&mut self) -> io::Result<()> {
+-            Err(io::Error::new(io::ErrorKind::BrokenPipe, "flush failure"))
++            Err(io::Error::new(self.0, "flush failure"))
+         }
+     }
+ 
+@@ -101,12 +120,33 @@
+     }
+ 
+     #[test]
+-    fn writer_preserves_flush_failure() {
+-        let error = write_output(FlushFailWriter, "x").unwrap_err();
+-        let source = std::error::Error::source(&error).unwrap();
++    fn writer_preserves_and_classifies_flush_failure_kind() {
++        for (kind, expected_exit) in [
++            (io::ErrorKind::BrokenPipe, ExitCode::SUCCESS),
++            (io::ErrorKind::PermissionDenied, ExitCode::from(1)),
++        ] {
++            let error = write_output(FlushFailWriter(kind), "x").unwrap_err();
++            let source = std::error::Error::source(&error).unwrap();
++            assert_eq!(source.downcast_ref::<io::Error>().unwrap().kind(), kind);
++            assert_eq!(output_exit_code(&error), expected_exit);
++        }
++    }
++
++    #[test]
++    fn only_direct_output_broken_pipe_is_quiet() {
+         assert_eq!(
+-            source.downcast_ref::<io::Error>().unwrap().kind(),
+-            io::ErrorKind::BrokenPipe
++            output_exit_code(&CliError::Output(io::Error::new(
++                io::ErrorKind::BrokenPipe,
++                "closed stdout",
++            ))),
++            ExitCode::SUCCESS
++        );
++        assert_eq!(
++            output_exit_code(&CliError::Output(io::Error::new(
++                io::ErrorKind::FileTooLarge,
++                "stdout limit",
++            ))),
++            ExitCode::from(1)
+         );
+     }
+ }

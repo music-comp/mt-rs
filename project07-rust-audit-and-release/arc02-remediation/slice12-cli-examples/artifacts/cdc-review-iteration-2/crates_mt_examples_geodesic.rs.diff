@@ -1,0 +1,154 @@
+--- C1/crates/mt/examples/geodesic.rs
++++ C3/crates/mt/examples/geodesic.rs
+@@ -330,6 +330,12 @@
+     )))
+ }
+ 
++/// Add one graph edge to the accumulated path movement.
++///
++/// # Errors
++///
++/// Returns `ExampleError::MovementOverflow` if widening the edge to `u64` and
++/// adding it would exceed the representable total.
+ fn checked_total(total: u64, edge: u32) -> Result<u64, ExampleError> {
+     total
+         .checked_add(u64::from(edge))
+@@ -662,12 +668,19 @@
+             "C3",
+         ];
+         for missing in required {
+-            let result = Args::parse(
+-                base.map(str::to_owned)
+-                    .into_iter()
+-                    .filter(|token| token != missing),
++            let mut args = Vec::new();
++            for pair in base.chunks_exact(2) {
++                if pair[0] != missing {
++                    args.extend(pair.iter().map(|value| (*value).to_owned()));
++                }
++            }
++            assert!(
++                matches!(
++                    Args::parse(args),
++                    Err(ArgumentError::MissingValue { flag }) if flag == missing
++                ),
++                "{missing}"
+             );
+-            assert!(result.is_err(), "{missing}");
+         }
+         for flag in ["--export-midi", "--duration", "--bpm"] {
+             let mut values = base.map(str::to_owned).to_vec();
+@@ -675,6 +688,31 @@
+             assert!(matches!(
+                 Args::parse(values),
+                 Err(ArgumentError::MissingValue { flag: actual }) if actual == flag
++            ));
++            let mut before_next = base.map(str::to_owned).to_vec();
++            before_next.extend([flag.to_owned(), "--allow-inversions".to_owned()]);
++            assert!(matches!(
++                Args::parse(before_next),
++                Err(ArgumentError::MissingValue { flag: actual }) if actual == flag
++            ));
++        }
++        for (flag, value) in [
++            ("--start-orbit", "Q787"),
++            ("--start-pitch", "D3"),
++            ("--end-orbit", "Q777"),
++            ("--end-pitch", "D3"),
++            ("--export-midi", "again.mid"),
++            ("--duration", "half"),
++            ("--bpm", "121"),
++        ] {
++            let mut args = base.map(str::to_owned).to_vec();
++            args.extend([flag.to_owned(), value.to_owned()]);
++            if !base.contains(&flag) {
++                args.extend([flag.to_owned(), value.to_owned()]);
++            }
++            assert!(matches!(
++                Args::parse(args),
++                Err(ArgumentError::DuplicateFlag { flag: duplicate }) if duplicate == flag
+             ));
+         }
+         let mut adjacent = base.map(str::to_owned).to_vec();
+@@ -702,12 +740,39 @@
+         .is_err());
+         assert!(Args::parse(base.into_iter().chain(["--wat"]).map(str::to_owned)).is_err());
+         assert!(Args::parse(base.into_iter().chain(["--bpm", "-1"]).map(str::to_owned)).is_err());
+-        assert!(Args::parse(
++        for bpm in [0, 1, 2, 3] {
++            assert!(Args::parse(
++                base.into_iter()
++                    .chain(["--bpm", &bpm.to_string()])
++                    .map(str::to_owned)
++            )
++            .is_err());
++        }
++        for bpm in [4, 120, 60_000_000] {
++            assert_eq!(
++                Args::parse(
++                    base.into_iter()
++                        .chain(["--bpm", &bpm.to_string()])
++                        .map(str::to_owned)
++                )
++                .unwrap()
++                .bpm,
++                bpm
++            );
++        }
++        for bpm in [60_000_001_u32, u32::MAX] {
++            assert!(Args::parse(
++                base.into_iter()
++                    .chain(["--bpm", &bpm.to_string()])
++                    .map(str::to_owned)
++            )
++            .is_err());
++        }
++        assert!(matches!(Args::parse(
+             base.into_iter()
+                 .chain(["--list-all", "--list-all"])
+                 .map(str::to_owned)
+-        )
+-        .is_err());
++        ), Err(ArgumentError::DuplicateFlag { flag }) if flag == "--list-all"));
+     }
+ 
+     #[test]
+@@ -726,8 +791,11 @@
+             let (low_set, low) = resolve_endpoint(Orbit::Q777, 0, allow, &space).unwrap();
+             assert_eq!(low.pitches()[0], 0);
+             assert_eq!(low.to_pc_chord().unwrap(), low_set);
++            assert_eq!(classify_orbit(&low_set), Some(Orbit::Q777));
+             assert!(resolve_endpoint(Orbit::Q777, 127, allow, &space).is_err());
+         }
++        let (_, false_inversion_c4) = resolve_endpoint(Orbit::Q777, 60, false, &space).unwrap();
++        assert_eq!(false_inversion_c4.pitches(), [60, 67, 74, 81]);
+     }
+ 
+     #[test]
+@@ -795,10 +863,26 @@
+             vec![[0, 7, 14, 21], [0, 6, 14, 21], [0, 6, 14, 20]]
+         );
+         assert_eq!(total, 2);
++        for (voiced, projected) in voicings.iter().zip(fixed_path.iter()) {
++            assert_eq!(voiced.to_pc_chord().unwrap(), *projected);
++        }
+         assert!(matches!(
+             checked_total(u64::MAX, 1),
+             Err(ExampleError::MovementOverflow)
+         ));
++    }
++
++    #[test]
++    fn graph_selected_path_preserves_each_physical_projection() {
++        let space = BaseSpace::new();
++        let (start, start_vc) = resolve_endpoint(Orbit::Q777, 0, false, &space).unwrap();
++        let (end, end_vc) = resolve_endpoint(Orbit::Q686, 0, false, &space).unwrap();
++        let path = geodesics(&space, &start, &end).remove(0);
++        let (voicings, _) = render_geodesic(&path, &start_vc, &end_vc, false).unwrap();
++        assert_eq!(voicings.len(), path.len());
++        for (voicing, expected_set) in voicings.iter().zip(path) {
++            assert_eq!(voicing.to_pc_chord().unwrap(), expected_set);
++        }
+     }
+ 
+     #[test]

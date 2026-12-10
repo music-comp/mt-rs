@@ -1,0 +1,302 @@
+{
+  "tool_versions": [
+    "rustc 1.95.0 (59807616e 2026-04-14)\n",
+    "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n"
+  ],
+  "gates": [
+    {
+      "gate": "gate01",
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "passed_populations": [
+        106,
+        86,
+        752,
+        46,
+        14,
+        53
+      ],
+      "total_passed": 1057,
+      "exit": 0
+    },
+    {
+      "gate": "gate02",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--locked"
+      ],
+      "passed_populations": [
+        98,
+        86,
+        733,
+        53
+      ],
+      "total_passed": 970,
+      "exit": 0
+    },
+    {
+      "gate": "gate03",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi",
+        "--locked"
+      ],
+      "passed_populations": [
+        103,
+        86,
+        734,
+        53
+      ],
+      "total_passed": 976,
+      "exit": 0
+    },
+    {
+      "gate": "gate04",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "serde",
+        "--locked"
+      ],
+      "passed_populations": [
+        101,
+        86,
+        751,
+        53
+      ],
+      "total_passed": 991,
+      "exit": 0
+    },
+    {
+      "gate": "gate05",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi serde",
+        "--locked"
+      ],
+      "passed_populations": [
+        106,
+        86,
+        752,
+        53
+      ],
+      "total_passed": 997,
+      "exit": 0
+    },
+    {
+      "gate": "gate06",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--locked"
+      ],
+      "passed_populations": [
+        46,
+        14
+      ],
+      "total_passed": 60,
+      "exit": 0
+    },
+    {
+      "gate": "gate07",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--release",
+        "--locked"
+      ],
+      "passed_populations": [
+        46,
+        14
+      ],
+      "total_passed": 60,
+      "exit": 0
+    },
+    {
+      "gate": "gate08",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--locked"
+      ],
+      "passed_populations": [
+        0,
+        0,
+        11,
+        9,
+        13,
+        1
+      ],
+      "total_passed": 34,
+      "exit": 0
+    },
+    {
+      "gate": "gate09",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--release",
+        "--locked"
+      ],
+      "passed_populations": [
+        0,
+        0,
+        11,
+        9,
+        13,
+        1
+      ],
+      "total_passed": 34,
+      "exit": 0
+    },
+    {
+      "gate": "gate10",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--locked"
+      ],
+      "passed_populations": [],
+      "total_passed": 0,
+      "exit": 0
+    },
+    {
+      "gate": "gate11",
+      "argv": [
+        "cargo",
+        "build",
+        "-p",
+        "music-comp-mt",
+        "--examples",
+        "--all-features",
+        "--release",
+        "--locked"
+      ],
+      "passed_populations": [],
+      "total_passed": 0,
+      "exit": 0
+    },
+    {
+      "gate": "gate12",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "passed_populations": [],
+      "total_passed": 0,
+      "exit": 0
+    },
+    {
+      "gate": "gate13",
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "passed_populations": [],
+      "total_passed": 0,
+      "exit": 0
+    },
+    {
+      "gate": "gate14",
+      "argv": [
+        "make",
+        "docs"
+      ],
+      "passed_populations": [],
+      "total_passed": 0,
+      "exit": 0
+    },
+    {
+      "gate": "gate15",
+      "argv": [
+        "cargo",
+        "llvm-cov",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--summary-only",
+        "--fail-under-lines",
+        "90"
+      ],
+      "passed_populations": [
+        106,
+        86,
+        752,
+        46,
+        14
+      ],
+      "total_passed": 1004,
+      "exit": 0
+    }
+  ],
+  "header": "Filename                             Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover",
+  "TOTAL": "TOTAL                                  11319               397    96.49%         765                25    96.73%        7195               244    96.61%           0                 0         -",
+  "metrics": {
+    "regions": {
+      "total": 11319,
+      "missed": 397,
+      "covered": 10922,
+      "printed_percent": 96.49,
+      "calculated_percent": 96.49262302323527
+    },
+    "functions": {
+      "total": 765,
+      "missed": 25,
+      "covered": 740,
+      "printed_percent": 96.73,
+      "calculated_percent": 96.73202614379085
+    },
+    "lines": {
+      "total": 7195,
+      "missed": 244,
+      "covered": 6951,
+      "printed_percent": 96.61,
+      "calculated_percent": 96.60875608061154
+    }
+  },
+  "branch_coverage": "0/unmeasured; no branch guarantee",
+  "all15_fresh": true,
+  "zero_test_demos": "distance_matrix/farthest have no inline tests; both were actually exercised by full real-process consumers."
+}

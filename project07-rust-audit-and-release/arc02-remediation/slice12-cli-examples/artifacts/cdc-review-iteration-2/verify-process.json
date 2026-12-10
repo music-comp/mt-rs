@@ -1,0 +1,33 @@
+{
+  "observations": [
+    {
+      "profile": "debug",
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "oth",
+        "verify"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "start_utc": "2026-12-10T16:13:30.547305+00:00",
+      "end_utc": "2026-12-10T16:13:30.551351+00:00",
+      "exit": 0,
+      "binary_sha256": "cadd22409eb04cb59e75ca028e192b84549ee08f0c7c8c7a6ee46a1339628536",
+      "stdout": "  multiset uniqueness: KNOWN INFORMATIONAL COLLISION \u2014 Q(7,7,7) [major] / Q(8,7,7); [2, 2, 3, 5]. Uniqueness did not pass.\n  fiber-mode connection: PASS\n"
+    },
+    {
+      "profile": "release",
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "oth",
+        "verify"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "start_utc": "2026-12-10T16:13:30.556544+00:00",
+      "end_utc": "2026-12-10T16:13:30.559552+00:00",
+      "exit": 0,
+      "binary_sha256": "67f302929ad065df8b4c2c4b61399b56631a9d94a48f4b29ae9e20d5cfddc037",
+      "stdout": "  multiset uniqueness: KNOWN INFORMATIONAL COLLISION \u2014 Q(7,7,7) [major] / Q(8,7,7); [2, 2, 3, 5]. Uniqueness did not pass.\n  fiber-mode connection: PASS\n"
+    }
+  ],
+  "scope": "Supplemental actual normal verifier processes. Author127-case scripts had no such child invocation; their unit run_oth_verify coverage is distinct. No claim public API discovered all four collisions."
+}
