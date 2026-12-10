@@ -1,0 +1,2814 @@
+{
+  "tracked": 166,
+  "rsmd": 150,
+  "excluded": 16,
+  "queries": {
+    "symbols": {
+      "argv": [
+        "rg",
+        "--no-heading",
+        "--line-number",
+        "--color=never",
+        "--hidden",
+        "--no-ignore",
+        "--regexp",
+        "harmonize_melody|HarmonizeError|Harmonization|MelodyInput|HarmonizeOptions|DualityScope|canonicalize_melody|candidates_for_top|shift_to_top|top_k_viterbi",
+        "--",
+        "CLAUDE.md",
+        "README.md",
+        "assets/ai/CLAUDE-CODE-COVERAGE.md",
+        "crates/mt-cli/src/cli.rs",
+        "crates/mt-cli/src/main.rs",
+        "crates/mt-cli/tests/cli_tests.rs",
+        "crates/mt/examples/distance_matrix.rs",
+        "crates/mt/examples/farthest.rs",
+        "crates/mt/examples/geodesic.rs",
+        "crates/mt/examples/harmonize_melody.rs",
+        "crates/mt/examples/orbit_progression.rs",
+        "crates/mt/examples/oth_ridge_verify.rs",
+        "crates/mt/src/analysis/mod.rs",
+        "crates/mt/src/analysis/roman.rs",
+        "crates/mt/src/analysis/secondary.rs",
+        "crates/mt/src/chord/errors.rs",
+        "crates/mt/src/chord/mod.rs",
+        "crates/mt/src/chord/number.rs",
+        "crates/mt/src/chord/quality.rs",
+        "crates/mt/src/counterpoint/mod.rs",
+        "crates/mt/src/figured_bass/mod.rs",
+        "crates/mt/src/harmonize/candidates.rs",
+        "crates/mt/src/harmonize/canonicalize.rs",
+        "crates/mt/src/harmonize/functional.rs",
+        "crates/mt/src/harmonize/mod.rs",
+        "crates/mt/src/harmonize/viterbi.rs",
+        "crates/mt/src/harmony/common_tones.rs",
+        "crates/mt/src/harmony/compatibility.rs",
+        "crates/mt/src/harmony/diatonic.rs",
+        "crates/mt/src/harmony/mod.rs",
+        "crates/mt/src/harmony/pivot.rs",
+        "crates/mt/src/interval/errors.rs",
+        "crates/mt/src/interval/mod.rs",
+        "crates/mt/src/lib.rs",
+        "crates/mt/src/neo_riemannian/mod.rs",
+        "crates/mt/src/note/errors.rs",
+        "crates/mt/src/note/key_signature.rs",
+        "crates/mt/src/note/mod.rs",
+        "crates/mt/src/note/pitch.rs",
+        "crates/mt/src/note/pitch_symbol.rs",
+        "crates/mt/src/quartal/centrality.rs",
+        "crates/mt/src/quartal/constructors.rs",
+        "crates/mt/src/quartal/conversion.rs",
+        "crates/mt/src/quartal/display.rs",
+        "crates/mt/src/quartal/duality.rs",
+        "crates/mt/src/quartal/error.rs",
+        "crates/mt/src/quartal/functional.rs",
+        "crates/mt/src/quartal/interval.rs",
+        "crates/mt/src/quartal/mod.rs",
+        "crates/mt/src/quartal/modes.rs",
+        "crates/mt/src/quartal/orbit.rs",
+        "crates/mt/src/quartal/types.rs",
+        "crates/mt/src/quartal/verification.rs",
+        "crates/mt/src/quartal/voicing.rs",
+        "crates/mt/src/quintal/base_space.rs",
+        "crates/mt/src/quintal/centrality.rs",
+        "crates/mt/src/quintal/constructors.rs",
+        "crates/mt/src/quintal/display.rs",
+        "crates/mt/src/quintal/distance.rs",
+        "crates/mt/src/quintal/duality.rs",
+        "crates/mt/src/quintal/error.rs",
+        "crates/mt/src/quintal/fiber.rs",
+        "crates/mt/src/quintal/functional.rs",
+        "crates/mt/src/quintal/geodesics.rs",
+        "crates/mt/src/quintal/group.rs",
+        "crates/mt/src/quintal/mod.rs",
+        "crates/mt/src/quintal/modes.rs",
+        "crates/mt/src/quintal/orbit.rs",
+        "crates/mt/src/quintal/stack.rs",
+        "crates/mt/src/quintal/types.rs",
+        "crates/mt/src/quintal/verification.rs",
+        "crates/mt/src/scale/errors.rs",
+        "crates/mt/src/scale/mod.rs",
+        "crates/mt/src/scale/mode.rs",
+        "crates/mt/src/scale/scale_type.rs",
+        "crates/mt/src/set_class/forte.rs",
+        "crates/mt/src/set_class/mod.rs",
+        "crates/mt/src/voice_leading/min_l1.rs",
+        "crates/mt/src/voice_leading/mod.rs",
+        "crates/mt/tests/analysis/mod.rs",
+        "crates/mt/tests/analysis/test_roman.rs",
+        "crates/mt/tests/analysis/test_secondary.rs",
+        "crates/mt/tests/chord/test_chord.rs",
+        "crates/mt/tests/chord/test_enharmonics.rs",
+        "crates/mt/tests/chord/test_identify.rs",
+        "crates/mt/tests/chord/test_number.rs",
+        "crates/mt/tests/chord/test_quality.rs",
+        "crates/mt/tests/chord/test_regex.rs",
+        "crates/mt/tests/counterpoint/mod.rs",
+        "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "crates/mt/tests/coverage.rs",
+        "crates/mt/tests/figured_bass/mod.rs",
+        "crates/mt/tests/figured_bass/test_figured_bass.rs",
+        "crates/mt/tests/harmonize/mod.rs",
+        "crates/mt/tests/harmonize/test_harmonize.rs",
+        "crates/mt/tests/harmony/mod.rs",
+        "crates/mt/tests/harmony/test_common_tones.rs",
+        "crates/mt/tests/harmony/test_compatibility.rs",
+        "crates/mt/tests/harmony/test_diatonic.rs",
+        "crates/mt/tests/harmony/test_pivot.rs",
+        "crates/mt/tests/interval/test_between.rs",
+        "crates/mt/tests/interval/test_compound.rs",
+        "crates/mt/tests/interval/test_interval.rs",
+        "crates/mt/tests/neo_riemannian/mod.rs",
+        "crates/mt/tests/neo_riemannian/test_nr.rs",
+        "crates/mt/tests/note/test_enharmonic.rs",
+        "crates/mt/tests/note/test_key_signature.rs",
+        "crates/mt/tests/note/test_note.rs",
+        "crates/mt/tests/note/test_notes_trait.rs",
+        "crates/mt/tests/note/test_pitch.rs",
+        "crates/mt/tests/note/test_pitch_symbol.rs",
+        "crates/mt/tests/quartal/mod.rs",
+        "crates/mt/tests/quartal/test_centrality.rs",
+        "crates/mt/tests/quartal/test_constructors.rs",
+        "crates/mt/tests/quartal/test_display.rs",
+        "crates/mt/tests/quartal/test_duality.rs",
+        "crates/mt/tests/quartal/test_functional.rs",
+        "crates/mt/tests/quartal/test_modes.rs",
+        "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+        "crates/mt/tests/quartal/test_root_constructors.rs",
+        "crates/mt/tests/quartal/test_types.rs",
+        "crates/mt/tests/quartal/test_verification.rs",
+        "crates/mt/tests/quartal/test_voicing.rs",
+        "crates/mt/tests/quintal/mod.rs",
+        "crates/mt/tests/quintal/test_base_space.rs",
+        "crates/mt/tests/quintal/test_centrality.rs",
+        "crates/mt/tests/quintal/test_constructors.rs",
+        "crates/mt/tests/quintal/test_display.rs",
+        "crates/mt/tests/quintal/test_distance.rs",
+        "crates/mt/tests/quintal/test_distance_matrix.rs",
+        "crates/mt/tests/quintal/test_duality.rs",
+        "crates/mt/tests/quintal/test_fiber.rs",
+        "crates/mt/tests/quintal/test_fiber_orbits.rs",
+        "crates/mt/tests/quintal/test_geodesics.rs",
+        "crates/mt/tests/quintal/test_modes.rs",
+        "crates/mt/tests/quintal/test_orbit.rs",
+        "crates/mt/tests/quintal/test_stack_contract.rs",
+        "crates/mt/tests/quintal/test_types.rs",
+        "crates/mt/tests/quintal/test_verification.rs",
+        "crates/mt/tests/scale/test_additional_scales.rs",
+        "crates/mt/tests/scale/test_exotic_scales.rs",
+        "crates/mt/tests/scale/test_identify.rs",
+        "crates/mt/tests/scale/test_regex.rs",
+        "crates/mt/tests/scale/test_scale.rs",
+        "crates/mt/tests/set_class/mod.rs",
+        "crates/mt/tests/set_class/test_set_class.rs",
+        "crates/mt/tests/tests.rs",
+        "crates/mt/tests/voice_leading/mod.rs",
+        "crates/mt/tests/voice_leading/test_min_l1.rs",
+        "crates/mt/tests/voice_leading/test_voice_leading.rs"
+      ],
+      "exit": 0,
+      "rows": 418,
+      "paths": 8,
+      "raw_sha256": "818e22e7f5f56997ad9465d601e80018913e15a61a9e3e591ea8b39865369576",
+      "row_set_sha256": "4b2ea6a3edf58d62ff4f290e1e134938264e83a17bed5fb8fe14b63fc94bc0c9",
+      "python_exact_row_reconstruction": true,
+      "unique_path_line_rows": true,
+      "classifications": {
+        "candidate construction, finite placement and reference operation tests": 37,
+        "example, functional sorting and MIDI export consumer": 22,
+        "public API, errors, serialization and low-target integration tests": 140,
+        "public README API and harmonization documentation": 7,
+        "public input/options/result/error API, factory, serde, orchestration, docs and factory tests": 119,
+        "raw input validation, target conversion and boundary tests": 72,
+        "top-K dynamic programming, checked cost accumulation and ranking tests": 13,
+        "validated result consumers and functional fixture tests": 8
+      },
+      "classified_rows": [
+        {
+          "path": "README.md",
+          "line": 635,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 639,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 642,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 645,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 646,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 647,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 657,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 1,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 3,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 4,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 5,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 6,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 8,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 10,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 14,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 25,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 34,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 36,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 40,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 50,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 68,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 69,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 75,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 76,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 82,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 83,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 84,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 89,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 90,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 91,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 96,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 100,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 103,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 109,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 113,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 116,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 122,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 126,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 129,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 135,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 140,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 141,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 147,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 148,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 149,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 155,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 158,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 159,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 160,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 165,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 171,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 172,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 173,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 178,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 184,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 185,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 192,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 193,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 194,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 199,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 205,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 206,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 207,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 212,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 218,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 219,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 220,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 230,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 231,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 232,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 237,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 243,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 244,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 245,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 251,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 257,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 258,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 259,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/canonicalize.rs",
+          "line": 265,
+          "class": "raw input validation, target conversion and boundary tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 3,
+          "class": "validated result consumers and functional fixture tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 11,
+          "class": "validated result consumers and functional fixture tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 40,
+          "class": "validated result consumers and functional fixture tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 106,
+          "class": "validated result consumers and functional fixture tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 112,
+          "class": "validated result consumers and functional fixture tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 115,
+          "class": "validated result consumers and functional fixture tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 148,
+          "class": "validated result consumers and functional fixture tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/functional.rs",
+          "line": 149,
+          "class": "validated result consumers and functional fixture tests"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 4,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 5,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 6,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 7,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 19,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 20,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 68,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 124,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 179,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 354,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 363,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 364,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 365,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 382,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 383,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 384,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 386,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 402,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 403,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 404,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 406,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 423,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 4,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 14,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 16,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 19,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 21,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 32,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 43,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 45,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 47,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 50,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 58,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 60,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 62,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 66,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 83,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 87,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 89,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 98,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 113,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 123,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 135,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 147,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 160,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 174,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 183,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 184,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 194,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 210,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 211,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 223,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 231,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 241,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 252,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 262,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 276,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 277,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/candidates.rs",
+          "line": 278,
+          "class": "candidate construction, finite placement and reference operation tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 26,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 29,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 30,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 31,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 42,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 47,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 50,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 51,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 54,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 86,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 88,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 93,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 97,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 112,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 122,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 127,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 129,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 131,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 139,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 143,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 146,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 147,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 153,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 155,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 158,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 172,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 180,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 189,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 190,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 192,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 193,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 195,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 197,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 203,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 205,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 243,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 250,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 257,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 273,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 277,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 311,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 314,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 317,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 321,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 326,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 371,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 373,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 385,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 388,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 389,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 393,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 394,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 396,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 398,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 400,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 402,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 404,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 406,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 412,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 414,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 415,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 416,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 419,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 430,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 434,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 435,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 436,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 448,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 455,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 458,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 466,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 468,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 473,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 475,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 479,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 483,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 484,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 486,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 487,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 488,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 489,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 490,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 491,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 492,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 493,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 494,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 498,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 501,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 502,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 504,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 505,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 506,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 507,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 510,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 511,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 512,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 513,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 514,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 524,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 526,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 534,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 546,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 552,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 562,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 563,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 567,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 568,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 575,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 576,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 580,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 581,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 587,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 588,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 598,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 604,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 606,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 610,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 614,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 621,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 4,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 13,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 16,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 75,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 97,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 113,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 135,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 154,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 163,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 170,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 180,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 210,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 228,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 5,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 6,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 12,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 13,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 14,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 27,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 28,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 29,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 42,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 43,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 44,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 46,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 59,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 60,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 61,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 63,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 75,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 76,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 77,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 90,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 91,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 92,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 105,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 106,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 107,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 119,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 120,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 121,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 123,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 128,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 129,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 130,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 132,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 154,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 155,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 156,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 158,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 163,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 164,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 165,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 167,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 172,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 175,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 181,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 182,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 183,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 188,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 193,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 199,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 200,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 206,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 207,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 210,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 211,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 212,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 218,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 224,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 225,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 226,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 232,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 238,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 239,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 240,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 246,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 251,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 252,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 253,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 262,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 263,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 264,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 270,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 279,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 280,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 281,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 292,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 293,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 294,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 301,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 307,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 308,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 309,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 316,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 322,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 323,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 324,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 327,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 333,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 338,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 339,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 340,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 341,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 357,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 358,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 359,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 361,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 362,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 363,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 370,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 373,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 391,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 396,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 401,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 402,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 405,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 406,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 414,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 415,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 419,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 420,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 426,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 427,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 434,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 437,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 438,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 445,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 461,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 546,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 558,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 563,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 576,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 582,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 583,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 589,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 592,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 594,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 595,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 601,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 602,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 605,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 606,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 610,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 611,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 612,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 616,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 620,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 628,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 635,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 642,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 643,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 644,
+          "class": "public API, errors, serialization and low-target integration tests"
+        }
+      ]
+    },
+    "caches": {
+      "argv": [
+        "rg",
+        "--no-heading",
+        "--line-number",
+        "--color=never",
+        "--hidden",
+        "--no-ignore",
+        "--regexp",
+        "per_step_movements|total_movement",
+        "--",
+        "CLAUDE.md",
+        "README.md",
+        "assets/ai/CLAUDE-CODE-COVERAGE.md",
+        "crates/mt-cli/src/cli.rs",
+        "crates/mt-cli/src/main.rs",
+        "crates/mt-cli/tests/cli_tests.rs",
+        "crates/mt/examples/distance_matrix.rs",
+        "crates/mt/examples/farthest.rs",
+        "crates/mt/examples/geodesic.rs",
+        "crates/mt/examples/harmonize_melody.rs",
+        "crates/mt/examples/orbit_progression.rs",
+        "crates/mt/examples/oth_ridge_verify.rs",
+        "crates/mt/src/analysis/mod.rs",
+        "crates/mt/src/analysis/roman.rs",
+        "crates/mt/src/analysis/secondary.rs",
+        "crates/mt/src/chord/errors.rs",
+        "crates/mt/src/chord/mod.rs",
+        "crates/mt/src/chord/number.rs",
+        "crates/mt/src/chord/quality.rs",
+        "crates/mt/src/counterpoint/mod.rs",
+        "crates/mt/src/figured_bass/mod.rs",
+        "crates/mt/src/harmonize/candidates.rs",
+        "crates/mt/src/harmonize/canonicalize.rs",
+        "crates/mt/src/harmonize/functional.rs",
+        "crates/mt/src/harmonize/mod.rs",
+        "crates/mt/src/harmonize/viterbi.rs",
+        "crates/mt/src/harmony/common_tones.rs",
+        "crates/mt/src/harmony/compatibility.rs",
+        "crates/mt/src/harmony/diatonic.rs",
+        "crates/mt/src/harmony/mod.rs",
+        "crates/mt/src/harmony/pivot.rs",
+        "crates/mt/src/interval/errors.rs",
+        "crates/mt/src/interval/mod.rs",
+        "crates/mt/src/lib.rs",
+        "crates/mt/src/neo_riemannian/mod.rs",
+        "crates/mt/src/note/errors.rs",
+        "crates/mt/src/note/key_signature.rs",
+        "crates/mt/src/note/mod.rs",
+        "crates/mt/src/note/pitch.rs",
+        "crates/mt/src/note/pitch_symbol.rs",
+        "crates/mt/src/quartal/centrality.rs",
+        "crates/mt/src/quartal/constructors.rs",
+        "crates/mt/src/quartal/conversion.rs",
+        "crates/mt/src/quartal/display.rs",
+        "crates/mt/src/quartal/duality.rs",
+        "crates/mt/src/quartal/error.rs",
+        "crates/mt/src/quartal/functional.rs",
+        "crates/mt/src/quartal/interval.rs",
+        "crates/mt/src/quartal/mod.rs",
+        "crates/mt/src/quartal/modes.rs",
+        "crates/mt/src/quartal/orbit.rs",
+        "crates/mt/src/quartal/types.rs",
+        "crates/mt/src/quartal/verification.rs",
+        "crates/mt/src/quartal/voicing.rs",
+        "crates/mt/src/quintal/base_space.rs",
+        "crates/mt/src/quintal/centrality.rs",
+        "crates/mt/src/quintal/constructors.rs",
+        "crates/mt/src/quintal/display.rs",
+        "crates/mt/src/quintal/distance.rs",
+        "crates/mt/src/quintal/duality.rs",
+        "crates/mt/src/quintal/error.rs",
+        "crates/mt/src/quintal/fiber.rs",
+        "crates/mt/src/quintal/functional.rs",
+        "crates/mt/src/quintal/geodesics.rs",
+        "crates/mt/src/quintal/group.rs",
+        "crates/mt/src/quintal/mod.rs",
+        "crates/mt/src/quintal/modes.rs",
+        "crates/mt/src/quintal/orbit.rs",
+        "crates/mt/src/quintal/stack.rs",
+        "crates/mt/src/quintal/types.rs",
+        "crates/mt/src/quintal/verification.rs",
+        "crates/mt/src/scale/errors.rs",
+        "crates/mt/src/scale/mod.rs",
+        "crates/mt/src/scale/mode.rs",
+        "crates/mt/src/scale/scale_type.rs",
+        "crates/mt/src/set_class/forte.rs",
+        "crates/mt/src/set_class/mod.rs",
+        "crates/mt/src/voice_leading/min_l1.rs",
+        "crates/mt/src/voice_leading/mod.rs",
+        "crates/mt/tests/analysis/mod.rs",
+        "crates/mt/tests/analysis/test_roman.rs",
+        "crates/mt/tests/analysis/test_secondary.rs",
+        "crates/mt/tests/chord/test_chord.rs",
+        "crates/mt/tests/chord/test_enharmonics.rs",
+        "crates/mt/tests/chord/test_identify.rs",
+        "crates/mt/tests/chord/test_number.rs",
+        "crates/mt/tests/chord/test_quality.rs",
+        "crates/mt/tests/chord/test_regex.rs",
+        "crates/mt/tests/counterpoint/mod.rs",
+        "crates/mt/tests/counterpoint/test_counterpoint.rs",
+        "crates/mt/tests/coverage.rs",
+        "crates/mt/tests/figured_bass/mod.rs",
+        "crates/mt/tests/figured_bass/test_figured_bass.rs",
+        "crates/mt/tests/harmonize/mod.rs",
+        "crates/mt/tests/harmonize/test_harmonize.rs",
+        "crates/mt/tests/harmony/mod.rs",
+        "crates/mt/tests/harmony/test_common_tones.rs",
+        "crates/mt/tests/harmony/test_compatibility.rs",
+        "crates/mt/tests/harmony/test_diatonic.rs",
+        "crates/mt/tests/harmony/test_pivot.rs",
+        "crates/mt/tests/interval/test_between.rs",
+        "crates/mt/tests/interval/test_compound.rs",
+        "crates/mt/tests/interval/test_interval.rs",
+        "crates/mt/tests/neo_riemannian/mod.rs",
+        "crates/mt/tests/neo_riemannian/test_nr.rs",
+        "crates/mt/tests/note/test_enharmonic.rs",
+        "crates/mt/tests/note/test_key_signature.rs",
+        "crates/mt/tests/note/test_note.rs",
+        "crates/mt/tests/note/test_notes_trait.rs",
+        "crates/mt/tests/note/test_pitch.rs",
+        "crates/mt/tests/note/test_pitch_symbol.rs",
+        "crates/mt/tests/quartal/mod.rs",
+        "crates/mt/tests/quartal/test_centrality.rs",
+        "crates/mt/tests/quartal/test_constructors.rs",
+        "crates/mt/tests/quartal/test_display.rs",
+        "crates/mt/tests/quartal/test_duality.rs",
+        "crates/mt/tests/quartal/test_functional.rs",
+        "crates/mt/tests/quartal/test_modes.rs",
+        "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+        "crates/mt/tests/quartal/test_root_constructors.rs",
+        "crates/mt/tests/quartal/test_types.rs",
+        "crates/mt/tests/quartal/test_verification.rs",
+        "crates/mt/tests/quartal/test_voicing.rs",
+        "crates/mt/tests/quintal/mod.rs",
+        "crates/mt/tests/quintal/test_base_space.rs",
+        "crates/mt/tests/quintal/test_centrality.rs",
+        "crates/mt/tests/quintal/test_constructors.rs",
+        "crates/mt/tests/quintal/test_display.rs",
+        "crates/mt/tests/quintal/test_distance.rs",
+        "crates/mt/tests/quintal/test_distance_matrix.rs",
+        "crates/mt/tests/quintal/test_duality.rs",
+        "crates/mt/tests/quintal/test_fiber.rs",
+        "crates/mt/tests/quintal/test_fiber_orbits.rs",
+        "crates/mt/tests/quintal/test_geodesics.rs",
+        "crates/mt/tests/quintal/test_modes.rs",
+        "crates/mt/tests/quintal/test_orbit.rs",
+        "crates/mt/tests/quintal/test_stack_contract.rs",
+        "crates/mt/tests/quintal/test_types.rs",
+        "crates/mt/tests/quintal/test_verification.rs",
+        "crates/mt/tests/scale/test_additional_scales.rs",
+        "crates/mt/tests/scale/test_exotic_scales.rs",
+        "crates/mt/tests/scale/test_identify.rs",
+        "crates/mt/tests/scale/test_regex.rs",
+        "crates/mt/tests/scale/test_scale.rs",
+        "crates/mt/tests/set_class/mod.rs",
+        "crates/mt/tests/set_class/test_set_class.rs",
+        "crates/mt/tests/tests.rs",
+        "crates/mt/tests/voice_leading/mod.rs",
+        "crates/mt/tests/voice_leading/test_min_l1.rs",
+        "crates/mt/tests/voice_leading/test_voice_leading.rs"
+      ],
+      "exit": 0,
+      "rows": 71,
+      "paths": 6,
+      "raw_sha256": "0e86cef926a7658fade9af3a72bfee3e3170396f3347c9a82642acbd866f7904",
+      "row_set_sha256": "d3407d85a7ba41e64aa6293b8b616ef49bf562879fbf1c9abbd90093846dca87",
+      "python_exact_row_reconstruction": true,
+      "unique_path_line_rows": true,
+      "classifications": {
+        "example, functional sorting and MIDI export consumer": 9,
+        "public API, errors, serialization and low-target integration tests": 19,
+        "public README API and harmonization documentation": 2,
+        "public input/options/result/error API, factory, serde, orchestration, docs and factory tests": 28,
+        "top-K dynamic programming, checked cost accumulation and ranking tests": 11,
+        "unrelated geodesic local movement variables and fixture": 2
+      },
+      "classified_rows": [
+        {
+          "path": "README.md",
+          "line": 639,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 651,
+          "class": "public README API and harmonization documentation"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 36,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 175,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 177,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 209,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 210,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 213,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 214,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 219,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 220,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 230,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 231,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 235,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 236,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 245,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 246,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 259,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 264,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 389,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 443,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 444,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 447,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 460,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 461,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 469,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 548,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 549,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 554,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/mod.rs",
+          "line": 555,
+          "class": "public input/options/result/error API, factory, serde, orchestration, docs and factory tests"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 74,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 87,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 88,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 150,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 169,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 170,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 376,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 396,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/examples/harmonize_melody.rs",
+          "line": 416,
+          "class": "example, functional sorting and MIDI export consumer"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 98,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 117,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 118,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 140,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 145,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 146,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 157,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 185,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 189,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 225,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/src/harmonize/viterbi.rs",
+          "line": 226,
+          "class": "top-K dynamic programming, checked cost accumulation and ranking tests"
+        },
+        {
+          "path": "crates/mt/examples/geodesic.rs",
+          "line": 534,
+          "class": "unrelated geodesic local movement variables and fixture"
+        },
+        {
+          "path": "crates/mt/examples/geodesic.rs",
+          "line": 544,
+          "class": "unrelated geodesic local movement variables and fixture"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 89,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 99,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 113,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 393,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 394,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 398,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 399,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 444,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 446,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 449,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 450,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 451,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 452,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 453,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 454,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 455,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 456,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 457,
+          "class": "public API, errors, serialization and low-target integration tests"
+        },
+        {
+          "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+          "line": 458,
+          "class": "public API, errors, serialization and low-target integration tests"
+        }
+      ]
+    }
+  }
+}
