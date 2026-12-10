@@ -1,0 +1,23 @@
+# Slice10 static reviewer intake — 2026-12-10
+
+Static intake is complete against immutable initial issue `09266703ef33ee2dac23696cc920ba9187d4ab4d` and the accepted09-equivalent archive. No material contract contradiction was found. This is not a candidate review, verdict, permission stage or custody transfer. CC10 retains live Source/native/target ownership; all nine criteria remain for the actual independent review.
+
+The full216-line prompt,105-line plan,15-line initial ledger,100-line original assignment freeze, complete145-line canonical design and all18 semantic fixture records were loaded. The three supplied packet hashes match exactly. All nine original first-five rows match the initial freeze. The final CURRENT INITIAL ISSUE sections govern over retained historical draft-status sentences. B255 replaces the earlier erroneous simultaneous-range explanation; E255 remains accidental-only.
+
+All166 archive file byte/hash tuples match tree `1f0a0f6d6cae5bfddece143d463ef1317cf45745892acb87d27b88fbcfbaff92`, accepted source `99414b62886a6a4f0dcb4482c72cf6cd4ac967b2`. The separate live ignored lock was not inspected. The explicit150-input query yields32 complete rows/7 paths, independently reconstructed with exact full-row equality/no duplicates. All rows and complete existing producer/integration/two coverage bodies were inspected. Eight integration plus two coverage calls need migration; no other production caller is established by this lexical scope. It is not a compiler call graph or a full semantic reading of150 files.
+
+The most important review distinctions are:
+
+- Per-list raw-range pass precedes that list's duplicate pass, then the next list; all lists precede any physical work. Global-all-ranges-first and per-position physical realization both violate the contract.
+- Shorthand matches the complete whole-number set. `53` is one fifty-third; custom/compound lists acquire no generic third/fifth. Explicit deltas remain attached, implied deltas are zero.
+- Use the actual compatible Scale pattern and shared symbolic sound to derive a wide letter map. No physical Scale notes or preferred PC spelling may replace it. Only requested final tones are range-checked.
+- Check final accidental, then written octave, then strict sound-above-bass. B255/keyD/[2 delta127] has accidental128 and target C256, so accidental wins; E255 targets F255 and cannot establish that precedence.
+- Preserve exact written order and distinct upper records when sounds tie or reverse. Passive Figure/Realization wire and public editability remain; semantic validity belongs to actual realize returns. Seven named scalar errors require real typed/boxed propagation and sourceNone, not invented nested sources or an error-serde protocol.
+
+`check_literals.py` independently checked all18 complete fixtures,63 nine-mode Notes,42 shorthand permutations, mixed-phase/register controls and112896 key-default entries. Defaults span−129…128 and final deltas−257…255. These are Python mathematical expectations, never Rust/candidate proof. Expected fixtures retain their original author/provenance and semantic-record caveat.
+
+Actual review/closure/testing/retrospective guides were recovered completely at the extents in `intake.json`; recent own API/error/type/trait/feature/doc and author-guide loads remain attributable. Earlier framework/posture/anti/core loads are historical, not a new whole-corpus reading claim. Any consequential unavailable text must be recovered before dependent final review; this static record cannot substitute for loading or source inspection.
+
+After stopped handback, Root must supply the exact candidate pin/patch/lock/custody, complete current source/delta, close/log/intake/self-review/query/native/consumer/freeze records. All eleven exact native commands, actual focused unit/integration/coverage families in both profiles, every final README fence, source/protected guards, error/wire/public checks and nine-row review/retrospective remain unrun here. Root-relayed17 fences and2+20+2 focused populations are doer attestation, not this intake's observations. Preserve the first selector omission and every actual failed run. Derive coverage from named LINES total−missed and independently rounded percentage, with90% floor; do not inherit prior totals.
+
+Writes were confined to `/tmp/mt-rs-cdc10-intake`. No live Source read, Rust/Cargo/native/target access, canonical planning edit or Git/index/ref/remote mutation occurred. Read-only Git object retrieval was used only for the explicitly assigned immutable issue. This intake and all local processes are now stopped; no Source/native custody is held or returned by this static work.

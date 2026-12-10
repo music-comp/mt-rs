@@ -1,0 +1,21 @@
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+[1;32m✓ Format check passed[0m
+[1;36m• Running clippy (default features)...[0m
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking music-comp-mt-cli v0.6.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt-cli)
+error: you seem to be trying to use `match` for destructuring a single pattern. Consider using `if let`
+    --> crates/mt/tests/figured_bass/test_figured_bass.rs:1014:9
+     |
+1014 | /         match error {
+1015 | |             FiguredBassError::UnsupportedKeyMode(_) => {}
+1016 | |             _ => {}
+1017 | |         }
+     | |_________^ help: try: `if let FiguredBassError::UnsupportedKeyMode(_) = error {}`
+     |
+     = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#single_match
+     = note: `-D clippy::single-match` implied by `-D warnings`
+     = help: to override `-D warnings` add `#[allow(clippy::single_match)]`
+
+error: could not compile `music-comp-mt` (test "tests") due to 1 previous error
+make: *** [lint] Error 101

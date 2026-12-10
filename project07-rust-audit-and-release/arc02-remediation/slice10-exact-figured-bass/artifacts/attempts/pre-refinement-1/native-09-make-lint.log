@@ -1,0 +1,54 @@
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+[1;32m✓ Format check passed[0m
+[1;36m• Running clippy (default features)...[0m
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+    Checking itoa v1.0.19
+    Checking strum v0.28.0
+    Checking either v1.19.0
+    Checking utf8parse v0.2.2
+    Checking anstyle-query v1.1.6
+    Checking is_terminal_polyfill v1.70.2
+    Checking anstyle v1.0.15
+    Checking colorchoice v1.0.6
+    Checking strsim v0.11.1
+    Checking clap_lex v1.1.2
+    Checking serde_core v1.0.229
+    Checking crossbeam-utils v0.8.23
+    Checking zmij v1.0.23
+    Checking thiserror v2.0.21
+    Checking anstyle-parse v1.0.1
+    Checking anstream v1.0.1
+    Checking aho-corasick v1.1.5
+    Checking crossbeam-epoch v0.9.21
+    Checking clap_builder v4.6.10
+    Checking crossbeam-deque v0.8.8
+    Checking rayon-core v1.13.0
+    Checking rayon v1.12.0
+    Checking regex-automata v0.4.19
+    Checking clap v4.6.10
+    Checking serde v1.0.229
+    Checking serde_json v1.0.154
+    Checking midly v0.5.3
+    Checking regex v1.13.2
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+error: the loop variable `degree` is used to index `steps`
+   --> crates/mt/src/figured_bass/mod.rs:297:19
+    |
+297 |     for degree in 0..7 {
+    |                   ^^^^
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.95.0/index.html#needless_range_loop
+    = note: `-D clippy::needless-range-loop` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::needless_range_loop)]`
+help: consider using an iterator and enumerate()
+    |
+297 -     for degree in 0..7 {
+297 +     for (degree, <item>) in steps.iter().enumerate().take(7) {
+    |
+
+error: could not compile `music-comp-mt` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `music-comp-mt` (lib test) due to 1 previous error
+make: *** [lint] Error 101
