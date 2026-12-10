@@ -1,0 +1,37 @@
+{
+  "observed_utc": "2026-12-10T06:52:32.777382+00:00",
+  "actor_inventory_sha256": "742761929e9ead61431c84482a5843be944716d553be5647009bc710c730b667",
+  "actor_files_preserved_exact": true,
+  "root_checks": "All5 inventory hashes/bytes, exact3packet hashes, actual14source extents, complete150path population/full159argv/full50path-line-text rows and all44completeinput/expected/actual reports plus11dyads were independently compared/loaded; no missing-extra-duplicates. Root source-owned query agrees.",
+  "query_argv_prefix": [
+    "rg",
+    "--no-heading",
+    "--line-number",
+    "--color=never",
+    "--hidden",
+    "--no-ignore",
+    "--regexp",
+    "check_first_species|CounterpointResult|CounterpointError|Violation|counterpoint",
+    "--"
+  ],
+  "root_replay": {
+    "command": [
+      "python3",
+      "/tmp/mt-rs-root11-static-checker-replay/check_integer_contract.py"
+    ],
+    "exit": 0,
+    "result_byte_equal": true,
+    "result_sha256": "98b18d1d9812ec01cc775f3651eb2df7fe3a5c578638413e4327fa2cf3873b2b",
+    "meaning": "Replay of reviewed actor independent arithmetic checker, not a second independently authored oracle or Rust result"
+  },
+  "retained_external_input": {
+    "original": "/tmp/mt-rs-slice11-fresh-oracles.json",
+    "archive": "root-retained-expected-input.json",
+    "bytes": 14558,
+    "sha256": "7bbd870e5786adf52135a84622b091517c32e6d1a68f195670826ec1f72a3070",
+    "reason": "Exact actual input of preserved checker was external to actor six-file handback; Root archives it once without changing original script/inventory or claiming it was included earlier. Reproduce by restoring these exact input bytes at script-declared /tmp path, or explicitly rebasing that input in a new scratch copy."
+  },
+  "static_source": "accepted99414b6-equivalent all166 archive only",
+  "native_rust": "none",
+  "remaining": "Actual accepted10/current source/pin/README/query/lock/feature/headroom/custody promotion, formal11 issue, implementation/native/independent review/higher/release gates remain open"
+}

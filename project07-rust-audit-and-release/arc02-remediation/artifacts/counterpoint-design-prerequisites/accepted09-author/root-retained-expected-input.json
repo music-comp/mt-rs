@@ -1,0 +1,993 @@
+{
+  "method": "pure Python independent literal natural-note/staff/sound model; no Rust/production imports or executions",
+  "dyads": [
+    [
+      "C4",
+      "E4",
+      [
+        2,
+        4
+      ],
+      "Third"
+    ],
+    [
+      "C4",
+      "Fb4",
+      [
+        3,
+        4
+      ],
+      "Dissonant"
+    ],
+    [
+      "C4",
+      "F4",
+      [
+        3,
+        5
+      ],
+      "Dissonant"
+    ],
+    [
+      "C4",
+      "E5",
+      [
+        9,
+        16
+      ],
+      "Third"
+    ],
+    [
+      "C4",
+      "E+12@4",
+      [
+        2,
+        16
+      ],
+      "Dissonant"
+    ],
+    [
+      "C4",
+      "E-8@4",
+      [
+        2,
+        -4
+      ],
+      "Dissonant"
+    ],
+    [
+      "C4",
+      "G5",
+      [
+        11,
+        19
+      ],
+      "Fifth"
+    ],
+    [
+      "C4",
+      "C6",
+      [
+        14,
+        24
+      ],
+      "UnisonOctave"
+    ],
+    [
+      "C0",
+      "E255",
+      [
+        1787,
+        3064
+      ],
+      "Third"
+    ],
+    [
+      "B#3",
+      "C4",
+      [
+        1,
+        0
+      ],
+      "Dissonant"
+    ],
+    [
+      "B3",
+      "Cb4",
+      [
+        1,
+        0
+      ],
+      "Dissonant"
+    ]
+  ],
+  "reports": [
+    {
+      "label": "clean",
+      "cf": "C4,D4,E4,D4,C4",
+      "cp": "C5,B4,C5,B4,C5",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "clean swap",
+      "cf": "C5,B4,C5,B4,C5",
+      "cp": "C4,D4,E4,D4,C4",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "original final fifth",
+      "cf": "C4,D4,E4,F4",
+      "cp": "C5,B4,G4,C5",
+      "expected": [
+        [
+          3,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "frame M3",
+      "cf": "C4,C4,D4",
+      "cp": "C5,E4,D5",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "frame dim4",
+      "cf": "C4,C4,D4",
+      "cp": "C5,Fb4,D5",
+      "expected": [
+        [
+          1,
+          "dissonance"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "dissonance"
+        ]
+      ]
+    },
+    {
+      "label": "frame P4",
+      "cf": "C4,C4,D4",
+      "cp": "C5,F4,D5",
+      "expected": [
+        [
+          1,
+          "dissonance"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "dissonance"
+        ]
+      ]
+    },
+    {
+      "label": "frame multiply altered",
+      "cf": "C4,C4,D4",
+      "cp": "C5,E+12@4,D5",
+      "expected": [
+        [
+          1,
+          "dissonance"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "dissonance"
+        ]
+      ]
+    },
+    {
+      "label": "frame signed reverse",
+      "cf": "C4,C4,D4",
+      "cp": "C5,E-8@4,D5",
+      "expected": [
+        [
+          1,
+          "dissonance"
+        ],
+        [
+          1,
+          "voice_crossing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "dissonance"
+        ],
+        [
+          1,
+          "voice_crossing"
+        ]
+      ]
+    },
+    {
+      "label": "wide clean",
+      "cf": "C0,C0,C0",
+      "cp": "C1,E255,C1",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "empty",
+      "cf": "",
+      "cp": "",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "single P1",
+      "cf": "C4",
+      "cp": "C4",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "single upper P8",
+      "cf": "C4",
+      "cp": "C5",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "single lower P8",
+      "cf": "C5",
+      "cp": "C4",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "single upper P5",
+      "cf": "C4",
+      "cp": "G4",
+      "expected": [
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "single lower P5",
+      "cf": "C5",
+      "cp": "F4",
+      "expected": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "single M3",
+      "cf": "C4",
+      "cp": "E4",
+      "expected": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "single m2",
+      "cf": "C4",
+      "cp": "Db4",
+      "expected": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "single P12",
+      "cf": "C4",
+      "cp": "G5",
+      "expected": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "single P15",
+      "cf": "C4",
+      "cp": "C6",
+      "expected": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "upper P5 opening",
+      "cf": "C4,D4",
+      "cp": "G4,D5",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "lower P5 opening",
+      "cf": "C5,D5",
+      "cp": "F4,D4",
+      "expected": [
+        [
+          0,
+          "opening"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "opening"
+        ]
+      ]
+    },
+    {
+      "label": "existing opening",
+      "cf": "C4,D4",
+      "cp": "E4,D5",
+      "expected": [
+        [
+          0,
+          "opening"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "opening"
+        ]
+      ]
+    },
+    {
+      "label": "existing closing",
+      "cf": "C4,D4",
+      "cp": "C5,F4",
+      "expected": [
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "fifths",
+      "cf": "C4,D4",
+      "cp": "G4,A4",
+      "expected": [
+        [
+          1,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ]
+    },
+    {
+      "label": "octaves",
+      "cf": "C4,D4",
+      "cp": "C5,D5",
+      "expected": [
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ]
+    },
+    {
+      "label": "displaced fifth",
+      "cf": "C4,D4",
+      "cp": "G4,A5",
+      "expected": [
+        [
+          1,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ]
+    },
+    {
+      "label": "oblique",
+      "cf": "C4,C4",
+      "cp": "G4,G5",
+      "expected": [
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "stationary",
+      "cf": "C4,C4",
+      "cp": "C5,C5",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "contrary displaced",
+      "cf": "C4,D3",
+      "cp": "G4,A4",
+      "expected": [
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "contrary different",
+      "cf": "C4,D4",
+      "cp": "C5,A4",
+      "expected": [
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "similar different",
+      "cf": "C4,C5",
+      "cp": "C5,G5",
+      "expected": [
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "direct imperfect",
+      "cf": "C4,D4",
+      "cp": "E4,A4",
+      "expected": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "opening"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "altered perfect",
+      "cf": "C4,D4",
+      "cp": "G+12@4,A5",
+      "expected": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "crossing independent",
+      "cf": "C4,G5",
+      "cp": "G4,C5",
+      "expected": [
+        [
+          1,
+          "voice_crossing"
+        ],
+        [
+          1,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "voice_crossing"
+        ],
+        [
+          1,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ]
+    },
+    {
+      "label": "late P8 P15",
+      "cf": "C4,D4",
+      "cp": "C5,D6",
+      "expected": [
+        [
+          1,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ]
+    },
+    {
+      "label": "upper touches",
+      "cf": "C4,C4,C4,C4",
+      "cp": "C4,E4,C4,A3",
+      "expected": [
+        [
+          3,
+          "voice_crossing"
+        ],
+        [
+          3,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "voice_crossing"
+        ],
+        [
+          3,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "lower touches",
+      "cf": "C4,C4,C4,C4",
+      "cp": "C4,A3,C4,E4",
+      "expected": [
+        [
+          3,
+          "voice_crossing"
+        ],
+        [
+          3,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "voice_crossing"
+        ],
+        [
+          3,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "leading unison lower",
+      "cf": "C4,D4",
+      "cp": "C4,B3",
+      "expected": [
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "all unisons",
+      "cf": "C4,C4,C4",
+      "cp": "C4,C4,C4",
+      "expected": [],
+      "actual": []
+    },
+    {
+      "label": "enharmonic touch",
+      "cf": "Cb4,C4",
+      "cp": "B3,G4",
+      "expected": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "category order",
+      "cf": "C4,D4,E4",
+      "cp": "G4,A4,D4",
+      "expected": [
+        [
+          2,
+          "dissonance"
+        ],
+        [
+          2,
+          "voice_crossing"
+        ],
+        [
+          2,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ],
+      "actual": [
+        [
+          2,
+          "dissonance"
+        ],
+        [
+          2,
+          "voice_crossing"
+        ],
+        [
+          2,
+          "closing"
+        ],
+        [
+          1,
+          "parallel_perfect"
+        ]
+      ]
+    },
+    {
+      "label": "late fixed side",
+      "cf": "C4,C4,C4,C4,C4",
+      "cp": "E4,A3,A3,E4,A3",
+      "expected": [
+        [
+          1,
+          "voice_crossing"
+        ],
+        [
+          2,
+          "voice_crossing"
+        ],
+        [
+          4,
+          "voice_crossing"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          4,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "voice_crossing"
+        ],
+        [
+          2,
+          "voice_crossing"
+        ],
+        [
+          4,
+          "voice_crossing"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          4,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "existing genuine crossing",
+      "cf": "E4,E4",
+      "cp": "G4,D4",
+      "expected": [
+        [
+          1,
+          "dissonance"
+        ],
+        [
+          1,
+          "voice_crossing"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          1,
+          "dissonance"
+        ],
+        [
+          1,
+          "voice_crossing"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "existing tritone",
+      "cf": "C4",
+      "cp": "F#4",
+      "expected": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "actual": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ]
+    }
+  ],
+  "domain_count": 458752
+}

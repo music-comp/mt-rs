@@ -1,0 +1,50 @@
+README.md:13:This library covers music-theoretic fundamentals through graduate-level theory: notes, intervals, chords, scales, harmony analysis, voice leading, neo-Riemannian transformations, pitch-class set theory, counterpoint, figured bass, and a complete quintal/quartal voice-leading geometry based on the fiber bundle framework.
+README.md:128:| `counterpoint` | First-species rule checking (parallel 5ths/8ves, consonance, voice crossing) |
+README.md:730:      neo_riemannian/, set_class/, counterpoint/, figured_bass/
+crates/mt/tests/counterpoint/mod.rs:1:mod test_counterpoint;
+crates/mt/tests/counterpoint/test_counterpoint.rs:2:use theory::counterpoint::check_first_species;
+crates/mt/tests/counterpoint/test_counterpoint.rs:6:mod counterpoint_tests {
+crates/mt/tests/counterpoint/test_counterpoint.rs:14:    fn test_valid_counterpoint() {
+crates/mt/tests/counterpoint/test_counterpoint.rs:30:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/counterpoint/test_counterpoint.rs:39:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/counterpoint/test_counterpoint.rs:51:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/counterpoint/test_counterpoint.rs:64:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/counterpoint/test_counterpoint.rs:74:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/counterpoint/test_counterpoint.rs:82:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/counterpoint/test_counterpoint.rs:90:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/counterpoint/test_counterpoint.rs:97:        let counterpoint = [n(NoteLetter::B, 0, 3), n(NoteLetter::G, 0, 4)];
+crates/mt/tests/counterpoint/test_counterpoint.rs:100:        assert_eq!(counterpoint[0].absolute_semitones(), 59);
+crates/mt/tests/counterpoint/test_counterpoint.rs:102:        assert_eq!(counterpoint[1].absolute_semitones(), 67);
+crates/mt/tests/counterpoint/test_counterpoint.rs:104:        let result = check_first_species(&cantus_firmus, &counterpoint);
+crates/mt/tests/counterpoint/test_counterpoint.rs:110:        let genuine_crossing = check_first_species(
+crates/mt/tests/counterpoint/test_counterpoint.rs:122:        let result = check_first_species(&[], &[]);
+crates/mt/tests/counterpoint/test_counterpoint.rs:131:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/counterpoint/test_counterpoint.rs:141:        let result = check_first_species(&cf, &cp);
+crates/mt/src/lib.rs:39:pub mod counterpoint;
+crates/mt/src/counterpoint/mod.rs:3:/// A counterpoint rule violation.
+crates/mt/src/counterpoint/mod.rs:6:pub struct Violation {
+crates/mt/src/counterpoint/mod.rs:15:/// Result of a counterpoint check.
+crates/mt/src/counterpoint/mod.rs:18:pub struct CounterpointResult {
+crates/mt/src/counterpoint/mod.rs:20:    pub violations: Vec<Violation>,
+crates/mt/src/counterpoint/mod.rs:32:/// P4(5) is consonant when the counterpoint is above.
+crates/mt/src/counterpoint/mod.rs:42:/// Check two voices against first-species (note-against-note) counterpoint rules.
+crates/mt/src/counterpoint/mod.rs:49:/// 5. No voice crossing (counterpoint should stay above or below cantus firmus)
+crates/mt/src/counterpoint/mod.rs:50:pub fn check_first_species(cantus_firmus: &[Note], counterpoint: &[Note]) -> CounterpointResult {
+crates/mt/src/counterpoint/mod.rs:51:    let n = cantus_firmus.len().min(counterpoint.len());
+crates/mt/src/counterpoint/mod.rs:53:        return CounterpointResult {
+crates/mt/src/counterpoint/mod.rs:61:    // Determine if counterpoint starts above or below
+crates/mt/src/counterpoint/mod.rs:62:    let cp_above = absolute_pitch(&counterpoint[0]) >= absolute_pitch(&cantus_firmus[0]);
+crates/mt/src/counterpoint/mod.rs:65:        let ic = interval_class(&cantus_firmus[i], &counterpoint[i]);
+crates/mt/src/counterpoint/mod.rs:69:            violations.push(Violation {
+crates/mt/src/counterpoint/mod.rs:77:        let cp_pitch = absolute_pitch(&counterpoint[i]);
+crates/mt/src/counterpoint/mod.rs:81:            violations.push(Violation {
+crates/mt/src/counterpoint/mod.rs:90:    let first_ic = interval_class(&cantus_firmus[0], &counterpoint[0]);
+crates/mt/src/counterpoint/mod.rs:92:        violations.push(Violation {
+crates/mt/src/counterpoint/mod.rs:104:        let last_ic = interval_class(&cantus_firmus[n - 1], &counterpoint[n - 1]);
+crates/mt/src/counterpoint/mod.rs:106:            violations.push(Violation {
+crates/mt/src/counterpoint/mod.rs:119:        let prev_ic = interval_class(&cantus_firmus[i - 1], &counterpoint[i - 1]);
+crates/mt/src/counterpoint/mod.rs:120:        let curr_ic = interval_class(&cantus_firmus[i], &counterpoint[i]);
+crates/mt/src/counterpoint/mod.rs:123:            violations.push(Violation {
+crates/mt/src/counterpoint/mod.rs:136:    CounterpointResult {
+crates/mt/src/counterpoint/mod.rs:161:        let result = check_first_species(&cf, &cp);
+crates/mt/tests/tests.rs:1:mod counterpoint;
