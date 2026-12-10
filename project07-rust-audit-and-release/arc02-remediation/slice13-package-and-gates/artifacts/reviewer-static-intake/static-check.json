@@ -1,0 +1,131 @@
+{
+  "mode": "STATIC ONLY; no native or current Source access",
+  "source_inputs_verified": 167,
+  "baseline_tree": "8d1f4800db844aa3a87fa96dd1141e0f02d0989e944da04c478c72ed3962f00f",
+  "lock": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "queries": [
+    {
+      "query": 1,
+      "population": 151,
+      "rows": 459,
+      "paths": 29,
+      "exact_whole_row_counter": true,
+      "method": "Independent Python regex scan, one whole row per matching line; not regex occurrence counts or a compiler callgraph."
+    },
+    {
+      "query": 2,
+      "population": 151,
+      "rows": 588,
+      "paths": 89,
+      "exact_whole_row_counter": true,
+      "method": "Independent Python regex scan, one whole row per matching line; not regex occurrence counts or a compiler callgraph."
+    },
+    {
+      "query": 3,
+      "population": 12,
+      "rows": 169,
+      "paths": 10,
+      "exact_whole_row_counter": true,
+      "method": "Independent Python regex scan, one whole row per matching line; not regex occurrence counts or a compiler callgraph."
+    }
+  ],
+  "resource_rows": [
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 59,
+      "text": "    version = env!(\"CARGO_PKG_VERSION\"),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 675,
+      "text": "            version: env!(\"CARGO_PKG_VERSION\").to_string(),"
+    },
+    {
+      "path": "crates/mt-cli/tests/cli_tests.rs",
+      "line": 6,
+      "text": "    Command::new(env!(\"CARGO_BIN_EXE_mt\"))"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_centrality.rs",
+      "line": 49,
+      "text": "        serde_json::from_str(include_str!(\"centrality_expected.json\")).unwrap();"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 126,
+      "text": "            serde_json::from_str(include_str!(\"normal_order_expected.json\")).unwrap();"
+    }
+  ],
+  "odm_outside_legacy_file": [],
+  "lock_readback": [
+    {
+      "label": "baseline",
+      "sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+      "packages": 46,
+      "unique_package_names": 45,
+      "versions": {
+        "music-comp-mt": "0.6.1",
+        "music-comp-mt-cli": "0.6.0",
+        "serde_json": "1.0.154",
+        "crossbeam-epoch": "0.9.21",
+        "rayon": "1.12.0",
+        "midly": "0.5.3"
+      },
+      "library_all_lock_edges_epoch_route": [
+        "music-comp-mt",
+        "midly",
+        "rayon",
+        "rayon-core",
+        "crossbeam-deque",
+        "crossbeam-epoch"
+      ],
+      "qualification": "Lock includes dev dependencies; classification of runtime versus dev comes from the manifests, not reachability alone."
+    },
+    {
+      "label": "original-audit",
+      "sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+      "packages": 46,
+      "unique_package_names": 45,
+      "versions": {
+        "music-comp-mt": "0.6.1",
+        "music-comp-mt-cli": "0.6.0",
+        "serde_json": "1.0.154",
+        "crossbeam-epoch": "0.9.21",
+        "rayon": "1.12.0",
+        "midly": "0.5.3"
+      },
+      "library_all_lock_edges_epoch_route": [
+        "music-comp-mt",
+        "midly",
+        "rayon",
+        "rayon-core",
+        "crossbeam-deque",
+        "crossbeam-epoch"
+      ],
+      "qualification": "Lock includes dev dependencies; classification of runtime versus dev comes from the manifests, not reachability alone."
+    },
+    {
+      "label": "original-main",
+      "sha256": "34d575ac0fc494c0feafe387c42843662f9aab72670e102d1d866274bb5f49d3",
+      "packages": 45,
+      "unique_package_names": 45,
+      "versions": {
+        "music-comp-mt": "0.6.1",
+        "music-comp-mt-cli": "0.6.0",
+        "serde_json": "1.0.150",
+        "crossbeam-epoch": "0.9.18",
+        "rayon": "1.12.0",
+        "midly": "0.5.3"
+      },
+      "library_all_lock_edges_epoch_route": [
+        "music-comp-mt",
+        "midly",
+        "rayon",
+        "rayon-core",
+        "crossbeam-deque",
+        "crossbeam-epoch"
+      ],
+      "qualification": "Lock includes dev dependencies; classification of runtime versus dev comes from the manifests, not reachability alone."
+    }
+  ]
+}

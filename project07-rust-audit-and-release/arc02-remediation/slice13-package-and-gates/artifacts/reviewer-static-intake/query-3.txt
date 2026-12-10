@@ -1,0 +1,169 @@
+Cargo.toml:3:resolver = "2"
+crates/mt/Cargo.toml:1:[package]
+crates/mt/Cargo.toml:12:edition = "2021"
+crates/mt/Cargo.toml:13:rust-version = "1.91"
+crates/mt/Cargo.toml:20:serde = ["dep:serde"]
+crates/mt/Cargo.toml:27:serde = { version = "1", features = ["derive"], optional = true }
+crates/mt/Cargo.toml:30:midly = "0.5"
+crates/mt/Cargo.toml:31:serde_json = "1"
+crates/mt-cli/Cargo.toml:1:[package]
+crates/mt-cli/Cargo.toml:12:edition = "2021"
+crates/mt-cli/Cargo.toml:13:rust-version = "1.80"
+crates/mt-cli/Cargo.toml:21:music-comp-mt = { version = "0.6", path = "../mt", features = ["serde"] }
+crates/mt-cli/Cargo.toml:23:serde = { version = "1", features = ["derive"] }
+crates/mt-cli/Cargo.toml:24:serde_json = "1"
+.gitignore:13:Cargo.lock
+Makefile:52:	@echo "  $(YELLOW)make coverage$(RESET)         - Generate test coverage report"
+Makefile:53:	@echo "  $(YELLOW)make coverage-html$(RESET)    - Generate HTML coverage report"
+Makefile:54:	@echo "  $(YELLOW)make coverage-check$(RESET)   - Verify coverage meets 90% threshold"
+Makefile:57:	@echo "  $(YELLOW)make check-all$(RESET)        - Build + lint + coverage + docs"
+Makefile:65:	@echo "  $(YELLOW)make clean-all$(RESET)        - Full clean (cargo clean)"
+Makefile:68:	@echo "  $(YELLOW)make publish$(RESET)          - Publish all crates to crates.io"
+Makefile:69:	@echo "  $(YELLOW)make publish-dry-run$(RESET)  - Verify crates are ready to publish"
+Makefile:70:	@echo "  $(YELLOW)make publish-one CRATE=name$(RESET) - Publish a single crate"
+Makefile:108:	@echo "  Cargo:          $$(cargo --version 2>/dev/null || echo 'not found')"
+Makefile:110:	@echo "  Clippy:         $$(cargo clippy --version 2>/dev/null || echo 'not found')"
+Makefile:127:	@command -v cargo >/dev/null 2>&1 && echo "$(GREEN)✓ cargo found (version: $$(cargo --version))$(RESET)" || echo "$(RED)✗ cargo not found$(RESET)"
+Makefile:129:	@cargo clippy --version >/dev/null 2>&1 && echo "$(GREEN)✓ clippy found$(RESET)" || echo "$(RED)✗ clippy not found (install: rustup component add clippy)$(RESET)"
+Makefile:130:	@cargo llvm-cov --version >/dev/null 2>&1 && echo "$(GREEN)✓ llvm-cov found$(RESET)" || echo "$(RED)✗ llvm-cov not found (install: cargo install cargo-llvm-cov)$(RESET)"
+Makefile:132:	@test -f Cargo.toml && echo "$(GREEN)✓ Cargo.toml found$(RESET)" || echo "$(RED)✗ Cargo.toml not found$(RESET)"
+Makefile:146:		cargo build --release; \
+Makefile:148:		cargo build; \
+Makefile:168:	@cargo build --release --workspace
+Makefile:190:	@echo "$(BLUE)Performing full cargo clean...$(RESET)"
+Makefile:191:	@cargo clean
+Makefile:199:	@cargo test --all-features --workspace
+Makefile:206:	@cargo fmt --all -- --check
+Makefile:209:	@cargo clippy --workspace --all-targets -- -D warnings
+Makefile:212:	@cargo clippy --workspace --all-targets --all-features -- -D warnings
+Makefile:219:	@cargo fmt --all
+Makefile:222:.PHONY: coverage
+Makefile:223:coverage:
+Makefile:224:	@echo "$(BLUE)Generating test coverage report...$(RESET)"
+Makefile:225:	@echo "$(CYAN)• Running tests with coverage (workspace)...$(RESET)"
+Makefile:226:	@cargo llvm-cov --workspace --all-features
+Makefile:228:	@echo "$(YELLOW)→ For detailed HTML report, run: make coverage-html$(RESET)"
+Makefile:230:.PHONY: coverage-html
+Makefile:231:coverage-html:
+Makefile:232:	@echo "$(BLUE)Generating HTML coverage report...$(RESET)"
+Makefile:233:	@echo "$(CYAN)• Running tests with coverage (workspace)...$(RESET)"
+Makefile:234:	@cargo llvm-cov --html --workspace --all-features
+Makefile:235:	@echo "$(GREEN)✓ HTML coverage report generated$(RESET)"
+Makefile:238:.PHONY: coverage-check
+Makefile:239:coverage-check:
+Makefile:240:	@echo "$(BLUE)Checking coverage threshold (90%)...$(RESET)"
+Makefile:241:	@COVERAGE=$$(cargo llvm-cov --workspace --all-features --summary-only 2>&1 | grep 'TOTAL' | awk '{print $$4}' | tr -d '%'); \
+Makefile:262:check-all: common-checks coverage docs
+Makefile:264:	@echo "$(GREEN)✓ Full validation complete (build + lint + coverage + docs)$(RESET)"
+Makefile:267:# Ensure cargo-binstall is available for fast tool installation
+Makefile:270:	@command -v cargo-binstall >/dev/null 2>&1 || { \
+Makefile:271:		echo "$(YELLOW)→ Installing cargo-binstall...$(RESET)"; \
+Makefile:272:		curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash; \
+Makefile:278:	@command -v cargo-outdated >/dev/null 2>&1 || { \
+Makefile:279:		echo "$(YELLOW)→ Installing cargo-outdated...$(RESET)"; \
+Makefile:280:		cargo binstall -y cargo-outdated; \
+Makefile:282:	@OUTPUT=$$(cargo outdated --root-deps-only --ignore-external-rel 2>/dev/null); \
+Makefile:287:		echo "$(YELLOW)→ Run 'make deps' to update and commit the updated Cargo.lock$(RESET)"; \
+Makefile:295:	@command -v cargo-upgrade >/dev/null 2>&1 || { \
+Makefile:296:		echo "$(YELLOW)→ Installing cargo-edit...$(RESET)"; \
+Makefile:297:		cargo binstall -y cargo-edit; \
+Makefile:299:	@cargo upgrade
+Makefile:300:	@echo "$(GREEN)✓ Cargo deps upgraded$(RESET)"
+Makefile:305:	@RUSTDOCFLAGS="-D warnings" cargo doc --workspace --no-deps --all-features
+Makefile:351:.PHONY: publish
+Makefile:352:publish:
+Makefile:358:	@echo "$(YELLOW)⚠ This will publish all crates in dependency order$(RESET)"
+Makefile:374:		output=$$(cargo publish -p $$crate 2>&1); \
+Makefile:377:			echo "  $(GREEN)✓$(RESET) $$crate published successfully"; \
+Makefile:381:			echo "  $(YELLOW)⊙$(RESET) $$crate already published, skipping"; \
+Makefile:389:			echo "  $(YELLOW)→$(RESET) Or wait and run: cd crates/$$crate && cargo publish"; \
+Makefile:392:			echo "  $(RED)✗$(RESET) Failed to publish $$crate"; \
+Makefile:398:	@echo "$(GREEN)✓ All crates published successfully!$(RESET)"
+Makefile:401:.PHONY: publish-dry-run
+Makefile:402:publish-dry-run:
+Makefile:415:	@echo "$(BLUE)Verifying each crate can be packaged...$(RESET)"
+Makefile:419:		if cargo package -p $$crate --allow-dirty --list > /dev/null 2>&1; then \
+Makefile:420:			echo "  $(GREEN)✓$(RESET) $$crate is ready for publishing"; \
+Makefile:423:			cargo package -p $$crate --allow-dirty --list; \
+Makefile:428:	@echo "$(GREEN)✓ All crates ready for publishing!$(RESET)"
+Makefile:429:	@echo "$(CYAN)→ Run 'make publish' to publish to crates.io$(RESET)"
+Makefile:430:	@echo "$(CYAN)→ Or 'make publish-one CRATE=crate-name' to publish a single crate$(RESET)"
+Makefile:433:.PHONY: publish-one
+Makefile:434:publish-one:
+Makefile:437:		echo "Usage: make publish-one CRATE=music-comp-mt"; \
+Makefile:442:	@cargo publish -p $(CRATE)
+.github/workflows/ci.yml:52:        features: ["", "--features midi", "--features serde", "--all-features"]
+.github/workflows/ci.yml:67:        run: cargo test --workspace ${{ matrix.features }}
+.github/workflows/ci.yml:69:  coverage:
+.github/workflows/ci.yml:79:      - name: Install cargo-llvm-cov
+.github/workflows/ci.yml:80:        uses: taiki-e/install-action@cargo-llvm-cov
+.github/workflows/ci.yml:85:          shared-key: "ci-coverage"
+.github/workflows/ci.yml:89:      - name: Check coverage threshold
+.github/workflows/ci.yml:90:        run: make coverage-check
+.github/workflows/ci.yml:93:        run: cargo llvm-cov --workspace --all-features --lcov --output-path lcov.info
+.github/workflows/ci.yml:95:      - name: Upload coverage to Codecov
+LICENSE:8:to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+README.md:4:[![Coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)](https://github.com/music-comp/mt-rs)
+README.md:7:[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+README.md:64:cargo install music-comp-mt-cli
+README.md:184:MIDI-block argument `b`, use scientific octave `b − 1` (convert to a wider
+README.md:225:| `serde` | Derives `Serialize`/`Deserialize` on all public types |
+README.md:228:music-comp-mt = { version = "0.6", features = ["serde", "midi"] }
+README.md:710:assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes
+README.md:718:`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.
+README.md:726:Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.
+README.md:744:Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`
+README.md:763:`cargo run -p music-comp-mt --example harmonize_melody`. It uses the fixed
+README.md:805:the public API end-to-end. They're auto-discovered by Cargo, so the standard
+README.md:806:`cargo run --example` workflow applies:
+README.md:810:cargo run -p music-comp-mt --example
+README.md:815:cargo run -p music-comp-mt --example farthest
+README.md:822:cargo run -p music-comp-mt --example oth_ridge_verify --release
+README.md:825:The `-p music-comp-mt` selector tells Cargo which workspace member owns the
+README.md:826:example; without it Cargo asks you to disambiguate.
+README.md:835:make coverage     # Generate coverage report (96%+)
+README.md:837:make check-all    # Build + lint + coverage + docs
+README.md:843:Cargo.toml              workspace root
+CLAUDE.md:15:3. **`assets/ai/CLAUDE-CODE-COVERAGE.md`** - Comprehensive test coverage guide
+CLAUDE.md:22:cargo build                          # build library + CLI
+CLAUDE.md:23:cargo build --features midi          # build with midi_pitch() support
+CLAUDE.md:24:cargo test                           # run all tests (846+ default, 851+ midi)
+CLAUDE.md:25:cargo test --features midi           # include midi_pitch tests
+CLAUDE.md:26:cargo test chord::test_chord         # run a specific test module
+CLAUDE.md:27:cargo test --test tests              # run only integration tests
+CLAUDE.md:28:cargo clippy --all-targets           # lint (zero warnings expected; gate any new work on "0 new warnings")
+CLAUDE.md:30:cargo run -- scale C Ionian          # CLI: generate scale
+CLAUDE.md:31:cargo run -- chord C# "Dominant Eleventh"  # CLI: generate chord
+CLAUDE.md:32:cargo run -- scale list              # CLI: list available scales
+CLAUDE.md:33:cargo run -- chord list              # CLI: list available chords
+CLAUDE.md:69:MIDI pitch; migrating an old MIDI-block argument `b` to a root factory uses
+CLAUDE.md:80:- **Perspective-specific views** (rendering, centrality narration, functional-grammar narration, etc.) live in their topical submodule and are re-exported via that submodule's `pub use` block in `quartal/mod.rs`. Example: `quartal::display::render_quartal_chord_dashed`, `quartal::centrality::quartal_saddle_chords`.
+CLAUDE.md:81:- **Perspective-invariant infrastructure** (`BaseSpace`, the bare `betweenness_centrality` function, `enumerate_all`, etc.) continues to live in the bottom-of-file `pub use crate::quintal::*` block in `quartal/mod.rs`.
+assets/ai/CLAUDE-CODE-COVERAGE.md:5:Achieve **95%+ test coverage** through systematic, intelligent test development. Do not stop until this threshold is met.
+assets/ai/CLAUDE-CODE-COVERAGE.md:11:- Target: **95%+ line coverage** minimum
+assets/ai/CLAUDE-CODE-COVERAGE.md:80:  1. Run coverage: `cargo llvm-cov --html`
+assets/ai/CLAUDE-CODE-COVERAGE.md:81:  2. Open coverage report
+assets/ai/CLAUDE-CODE-COVERAGE.md:85:  6. Re-run coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:96:  4. Re-run full coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:134:Blockers: [None | Describe any technical blockers]
+assets/ai/CLAUDE-CODE-COVERAGE.md:273:- Verify cargo test includes all test files
+assets/ai/CLAUDE-CODE-COVERAGE.md:281:- Use `cargo test --lib` for fast unit tests
+assets/ai/CLAUDE-CODE-COVERAGE.md:298:When reading `cargo llvm-cov --html`:
+assets/ai/CLAUDE-CODE-COVERAGE.md:334:- [ ] Overall coverage ≥ 95%
+assets/ai/CLAUDE-CODE-COVERAGE.md:335:- [ ] All modules ≥ 90% coverage (no stragglers)
+assets/ai/CLAUDE-CODE-COVERAGE.md:348:WHILE coverage < 95%:
+assets/ai/CLAUDE-CODE-COVERAGE.md:349:    1. Run: cargo llvm-cov --html
+assets/ai/CLAUDE-CODE-COVERAGE.md:354:    6. Run: cargo test
+assets/ai/CLAUDE-CODE-COVERAGE.md:357:    9. Re-run coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:361:        - Analyze why (blockers, complexity, etc.)
+assets/ai/CLAUDE-CODE-COVERAGE.md:364:        - Document the blocker
+assets/ai/CLAUDE-CODE-COVERAGE.md:371:❌ **Don't:** Skip tests because coverage is "high enough"
+assets/ai/CLAUDE-CODE-COVERAGE.md:380:❌ **Don't:** Write tests that don't actually test anything (just for coverage)
+assets/ai/CLAUDE-CODE-COVERAGE.md:386:❌ **Don't:** Give up at 80% coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:396:$ cargo llvm-cov --summary-only
+assets/ai/CLAUDE-CODE-COVERAGE.md:400:$ cargo llvm-cov --html
+assets/ai/CLAUDE-CODE-COVERAGE.md:422:$ cargo test
+assets/ai/CLAUDE-CODE-COVERAGE.md:435:$ cargo test
+assets/ai/CLAUDE-CODE-COVERAGE.md:440:$ cargo llvm-cov --summary-only
+assets/ai/CLAUDE-CODE-COVERAGE.md:469:[ ] No module below 90% coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:478:[ ] CI/CD pipeline includes coverage checks

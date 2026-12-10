@@ -1,0 +1,2942 @@
+[
+  {
+    "path": "README.md",
+    "line": 225,
+    "text": "| `serde` | Derives `Serialize`/`Deserialize` on all public types |"
+  },
+  {
+    "path": "README.md",
+    "line": 228,
+    "text": "music-comp-mt = { version = \"0.6\", features = [\"serde\", \"midi\"] }"
+  },
+  {
+    "path": "README.md",
+    "line": 718,
+    "text": "`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches."
+  },
+  {
+    "path": "README.md",
+    "line": 726,
+    "text": "Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values."
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 149,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 274,
+    "text": "- Check for conditional compilation (#[cfg])"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 526,
+    "text": "    use serde::Serialize;"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 680,
+    "text": "    serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!(\"JSON error: {}\", e)))"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 828,
+    "text": "        GeodesicFormat::Json => serde_json::to_string_pretty(&dist)"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 837,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1127,
+    "text": "        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1143,
+    "text": "        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1178,
+    "text": "        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1193,
+    "text": "                serde_json::json!(representative.to_vec())"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1195,
+    "text": "            assert_eq!(orbit[\"prime_form\"], serde_json::json!(prime.to_vec()));"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1342,
+    "text": "            serde_json::from_str(&run(default_cli).unwrap()).unwrap();"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1344,
+    "text": "            serde_json::from_str(&run(transposed_cli).unwrap()).unwrap();"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1409,
+    "text": "    /// JSON output round-trips through `GeodesicDistribution` via serde."
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1414,
+    "text": "        let parsed: GeodesicDistribution = serde_json::from_str(&output).unwrap();"
+  },
+  {
+    "path": "crates/mt-cli/src/main.rs",
+    "line": 73,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 13,
+    "text": "use midly::num::{u15, u4};"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 14,
+    "text": "use midly::{"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 471,
+    "text": "/// Returns finite MIDI range failures, checked tick errors, or the exact midly encoding leaf."
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 485,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 489,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 493,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 498,
+    "text": "        delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 509,
+    "text": "                delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 524,
+    "text": "                    midly::num::u28::new(0)"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 537,
+    "text": "        delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 648,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 11,
+    "text": "use midly::num::{u15, u4};"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 12,
+    "text": "use midly::{"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 277,
+    "text": "/// Returns raw-key, numerator, tick-duration, or midly encoding failures."
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 286,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 290,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 294,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 299,
+    "text": "        delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 310,
+    "text": "                delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 332,
+    "text": "        delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 336,
+    "text": "        delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 348,
+    "text": "                    delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 363,
+    "text": "                        midly::num::u28::new(0)"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 377,
+    "text": "        delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 484,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 15,
+    "text": "use midly::num::{u15, u4};"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 16,
+    "text": "use midly::{"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 398,
+    "text": "/// Returns finite MIDI validation or the exact midly encoding error."
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 412,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 416,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 420,
+    "text": "            delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 425,
+    "text": "        delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 436,
+    "text": "                delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 451,
+    "text": "                    midly::num::u28::new(0)"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 464,
+    "text": "        delta: midly::num::u28::new(0),"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 488,
+    "text": "/// `MidiValidation` and midly serialization failures as `MidiEncoding` before"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 565,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/examples/oth_ridge_verify.rs",
+    "line": 718,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/examples/support/mod.rs",
+    "line": 3,
+    "text": "use midly::{"
+  },
+  {
+    "path": "crates/mt/examples/support/mod.rs",
+    "line": 196,
+    "text": "/// Validate a raw MIDI key before constructing midly's masking `u7`."
+  },
+  {
+    "path": "crates/mt/examples/support/mod.rs",
+    "line": 281,
+    "text": "/// Returns the exact midly Vec-writer diagnostic as a source-less"
+  },
+  {
+    "path": "crates/mt/examples/support/mod.rs",
+    "line": 343,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/analysis/roman.rs",
+    "line": 8,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/analysis/secondary.rs",
+    "line": 9,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 17,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 425,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 426,
+    "text": "impl<'de> serde::Deserialize<'de> for Chord {"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 429,
+    "text": "        D: serde::Deserializer<'de>,"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 431,
+    "text": "        #[derive(serde::Deserialize)]"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 432,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 442,
+    "text": "        use serde::de::Error as _;"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 464,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 546,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 549,
+    "text": "        let value = serde_json::to_value(Chord::default()).unwrap();"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 550,
+    "text": "        assert!(serde_json::from_value::<Chord>(value.clone()).is_ok());"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 553,
+    "text": "        assert!(serde_json::from_value::<Chord>(missing).is_err());"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 555,
+    "text": "        unknown[\"extra\"] = serde_json::json!(true);"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 556,
+    "text": "        assert!(serde_json::from_value::<Chord>(unknown).is_err());"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 558,
+    "text": "        stale[\"intervals\"][0][\"quality\"] = serde_json::json!(\"Minor\");"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 559,
+    "text": "        assert!(serde_json::from_value::<Chord>(stale).is_err());"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 561,
+    "text": "        inversion[\"inversion\"] = serde_json::json!(255);"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 562,
+    "text": "        assert!(serde_json::from_value::<Chord>(inversion).is_err());"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 564,
+    "text": "        equivalent[\"quality\"] = serde_json::json!(\"Dominant\");"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 565,
+    "text": "        assert!(serde_json::from_value::<Chord>(equivalent).is_ok());"
+  },
+  {
+    "path": "crates/mt/src/chord/number.rs",
+    "line": 21,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/chord/quality.rs",
+    "line": 38,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 10,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 25,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/counterpoint/mod.rs",
+    "line": 307,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 11,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 23,
+    "text": "/// optional serde representation do not certify those properties for an"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 26,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/figured_bass/mod.rs",
+    "line": 325,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/candidates.rs",
+    "line": 116,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/canonicalize.rs",
+    "line": 62,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/functional.rs",
+    "line": 4,
+    "text": "//! [`crate::harmonize::harmonize_melody`], or checked `serde` deserialization,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/functional.rs",
+    "line": 20,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/functional.rs",
+    "line": 79,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/functional.rs",
+    "line": 144,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 111,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 132,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 160,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 195,
+    "text": "/// With the optional `serde` feature, the wire object has exactly these fields"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 204,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 273,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 274,
+    "text": "#[derive(serde::Deserialize)]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 275,
+    "text": "#[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 282,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 283,
+    "text": "impl<'de> serde::Deserialize<'de> for Harmonization {"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 286,
+    "text": "        D: serde::Deserializer<'de>,"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 288,
+    "text": "        use serde::de::Error as _;"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 290,
+    "text": "        let wire = <HarmonizationWire as serde::Deserialize>::deserialize(deserializer)?;"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 309,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 352,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/mod.rs",
+    "line": 584,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/harmonize/viterbi.rs",
+    "line": 105,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/harmony/diatonic.rs",
+    "line": 7,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/harmony/pivot.rs",
+    "line": 10,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 15,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 40,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 84,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 96,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/interval/mod.rs",
+    "line": 455,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/neo_riemannian/mod.rs",
+    "line": 6,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/note/key_signature.rs",
+    "line": 182,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/note/mod.rs",
+    "line": 20,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/note/mod.rs",
+    "line": 51,
+    "text": "    #[cfg(feature = \"midi\")]"
+  },
+  {
+    "path": "crates/mt/src/note/mod.rs",
+    "line": 234,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/note/mod.rs",
+    "line": 288,
+    "text": "    #[cfg(feature = \"midi\")]"
+  },
+  {
+    "path": "crates/mt/src/note/mod.rs",
+    "line": 295,
+    "text": "    #[cfg(feature = \"midi\")]"
+  },
+  {
+    "path": "crates/mt/src/note/mod.rs",
+    "line": 302,
+    "text": "    #[cfg(feature = \"midi\")]"
+  },
+  {
+    "path": "crates/mt/src/note/mod.rs",
+    "line": 312,
+    "text": "    #[cfg(feature = \"midi\")]"
+  },
+  {
+    "path": "crates/mt/src/note/mod.rs",
+    "line": 320,
+    "text": "    #[cfg(feature = \"midi\")]"
+  },
+  {
+    "path": "crates/mt/src/note/pitch.rs",
+    "line": 27,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/note/pitch.rs",
+    "line": 79,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/note/pitch_symbol.rs",
+    "line": 6,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quartal/error.rs",
+    "line": 8,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quartal/orbit.rs",
+    "line": 22,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quartal/types.rs",
+    "line": 11,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quartal/types.rs",
+    "line": 38,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quartal/verification.rs",
+    "line": 122,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/base_space.rs",
+    "line": 1,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/base_space.rs",
+    "line": 2,
+    "text": "use serde::{Deserialize, Deserializer};"
+  },
+  {
+    "path": "crates/mt/src/quintal/base_space.rs",
+    "line": 70,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/base_space.rs",
+    "line": 76,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/base_space.rs",
+    "line": 83,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/base_space.rs",
+    "line": 92,
+    "text": "            return Err(serde::de::Error::custom("
+  },
+  {
+    "path": "crates/mt/src/quintal/centrality.rs",
+    "line": 119,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/duality.rs",
+    "line": 105,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/error.rs",
+    "line": 6,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 18,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 70,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 71,
+    "text": "impl<'de> serde::Deserialize<'de> for ChordScale {"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 72,
+    "text": "    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 73,
+    "text": "        #[derive(serde::Deserialize)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 74,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 79,
+    "text": "        let wire = <Wire as serde::Deserialize>::deserialize(deserializer)?;"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 80,
+    "text": "        let scale = ChordScale::new(wire.pcs).map_err(serde::de::Error::custom)?;"
+  },
+  {
+    "path": "crates/mt/src/quintal/fiber.rs",
+    "line": 82,
+    "text": "            return Err(serde::de::Error::custom("
+  },
+  {
+    "path": "crates/mt/src/quintal/functional.rs",
+    "line": 11,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/functional.rs",
+    "line": 62,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/functional.rs",
+    "line": 104,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/geodesics.rs",
+    "line": 236,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/geodesics.rs",
+    "line": 250,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/geodesics.rs",
+    "line": 269,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/geodesics.rs",
+    "line": 287,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 10,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 11,
+    "text": "use serde::{Deserialize, Deserializer, Serialize, Serializer};"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 90,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 123,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 194,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 201,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 210,
+    "text": "        let mode = Self::new(wire.orbit, wire.rotation).map_err(serde::de::Error::custom)?;"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 212,
+    "text": "            return Err(serde::de::Error::custom("
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 460,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 487,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 494,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 506,
+    "text": "            .map_err(serde::de::Error::custom)?;"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 512,
+    "text": "            return Err(serde::de::Error::custom("
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 526,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 571,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 578,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 593,
+    "text": "            return Err(serde::de::Error::custom("
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 602,
+    "text": "                return Err(serde::de::Error::custom("
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 607,
+    "text": "                return Err(serde::de::Error::custom("
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 817,
+    "text": "/// the normalization of caller-supplied nested parent subsets in [`OrbitModes`] serde."
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 887,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/orbit.rs",
+    "line": 21,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/orbit.rs",
+    "line": 219,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 10,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 11,
+    "text": "#[cfg_attr(feature = \"serde\", serde(rename_all = \"snake_case\"))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 30,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 74,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 214,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 215,
+    "text": "impl<'de> serde::Deserialize<'de> for PcStack {"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 218,
+    "text": "        D: serde::Deserializer<'de>,"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 220,
+    "text": "        #[derive(serde::Deserialize)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 221,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/stack.rs",
+    "line": 228,
+    "text": "        Self::new(value.kind, value.pitch_classes_in_stack_order).map_err(serde::de::Error::custom)"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 11,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 34,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 151,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 157,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 158,
+    "text": "impl<'de> serde::Deserialize<'de> for PcChord {"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 159,
+    "text": "    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 160,
+    "text": "        #[derive(serde::Deserialize)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 161,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 165,
+    "text": "        let wire = <Wire as serde::Deserialize>::deserialize(deserializer)?;"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 166,
+    "text": "        PcChord::new(wire.pcs).map_err(serde::de::Error::custom)"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 275,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 276,
+    "text": "impl<'de> serde::Deserialize<'de> for VoicedChord {"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 277,
+    "text": "    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 278,
+    "text": "        #[derive(serde::Deserialize)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 279,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 283,
+    "text": "        let wire = <Wire as serde::Deserialize>::deserialize(deserializer)?;"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 284,
+    "text": "        VoicedChord::new(wire.pitches).map_err(serde::de::Error::custom)"
+  },
+  {
+    "path": "crates/mt/src/quintal/types.rs",
+    "line": 292,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 18,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 26,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 374,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 377,
+    "text": "    D: serde::Deserializer<'de>,"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 379,
+    "text": "    <Option<Mode> as serde::Deserialize>::deserialize(deserializer)"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 382,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 383,
+    "text": "impl<'de> serde::Deserialize<'de> for Scale {"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 386,
+    "text": "        D: serde::Deserializer<'de>,"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 388,
+    "text": "        #[derive(serde::Deserialize)]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 389,
+    "text": "        #[serde(deny_unknown_fields)]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 394,
+    "text": "            #[serde(deserialize_with = \"deserialize_required_mode\")]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 400,
+    "text": "        use serde::de::Error as _;"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 426,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 543,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 554,
+    "text": "        let value = serde_json::to_value(&scale).unwrap();"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 555,
+    "text": "        assert!(serde_json::from_value::<Scale>(value.clone()).is_ok());"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 558,
+    "text": "        assert!(serde_json::from_value::<Scale>(missing_mode).is_err());"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 560,
+    "text": "        unknown[\"extra\"] = serde_json::json!(true);"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 561,
+    "text": "        assert!(serde_json::from_value::<Scale>(unknown).is_err());"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 563,
+    "text": "        incompatible[\"mode\"] = serde_json::json!(\"PentatonicMajor\");"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 564,
+    "text": "        assert!(serde_json::from_value::<Scale>(incompatible).is_err());"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 566,
+    "text": "        noncanonical[\"intervals\"][0][\"quality\"] = serde_json::json!(\"Minor\");"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 567,
+    "text": "        assert!(serde_json::from_value::<Scale>(noncanonical).is_err());"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 569,
+    "text": "        equivalent[\"mode\"] = serde_json::json!(\"Ionian\");"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 570,
+    "text": "        assert!(serde_json::from_value::<Scale>(equivalent).is_ok());"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 580,
+    "text": "        let mut stale = serde_json::to_value(ascending).unwrap();"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 581,
+    "text": "        stale[\"direction\"] = serde_json::json!(\"Descending\");"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 582,
+    "text": "        assert!(serde_json::from_value::<Scale>(stale).is_err());"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 591,
+    "text": "        let mut equivalent_direction = serde_json::to_value(diatonic).unwrap();"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 592,
+    "text": "        equivalent_direction[\"direction\"] = serde_json::json!(\"Descending\");"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 593,
+    "text": "        assert!(serde_json::from_value::<Scale>(equivalent_direction).is_ok());"
+  },
+  {
+    "path": "crates/mt/src/scale/mode.rs",
+    "line": 52,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/scale/scale_type.rs",
+    "line": 6,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 7,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 131,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 132,
+    "text": "impl<'de> serde::Deserialize<'de> for PitchClassSet {"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 135,
+    "text": "        D: serde::Deserializer<'de>,"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 137,
+    "text": "        #[derive(serde::Deserialize)]"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 141,
+    "text": "        use serde::de::Error as _;"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 160,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 172,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 176,
+    "text": "        let value = serde_json::to_value(set).unwrap();"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 178,
+    "text": "        duplicate[\"pcs\"] = serde_json::json!([7, 0, 7, 2]);"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 179,
+    "text": "        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 182,
+    "text": "        unknown[\"ignored\"] = serde_json::json!(true);"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 183,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 185,
+    "text": "        out_of_range[\"pcs\"] = serde_json::json!([255]);"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 186,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 189,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());"
+  },
+  {
+    "path": "crates/mt/src/voice_leading/mod.rs",
+    "line": 14,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/voice_leading/mod.rs",
+    "line": 27,
+    "text": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]"
+  },
+  {
+    "path": "crates/mt/src/voice_leading/mod.rs",
+    "line": 138,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_roman.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/analysis/test_secondary.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 11,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 71,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 558,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 562,
+    "text": "        let wire = serde_json::to_value(&chord).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 565,
+    "text": "        let decoded = serde_json::from_value::<Chord>(wire.clone()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 578,
+    "text": "        invalid[\"inversion\"] = serde_json::json!(3);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 579,
+    "text": "        assert!(serde_json::from_value::<Chord>(invalid).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 582,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 585,
+    "text": "        let value = serde_json::to_value(Chord::default()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 586,
+    "text": "        let decoded = serde_json::from_value::<Chord>(value.clone()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 589,
+    "text": "        let json = serde_json::to_string(&value).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 601,
+    "text": "                serde_json::from_value::<Chord>(missing).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 606,
+    "text": "                serde_json::from_str::<Chord>(&duplicate).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 612,
+    "text": "        unknown[\"extra\"] = serde_json::json!(true);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 613,
+    "text": "        assert!(serde_json::from_value::<Chord>(unknown).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 616,
+    "text": "        stale_kind[\"quality\"] = serde_json::json!(\"Minor\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 617,
+    "text": "        assert!(serde_json::from_value::<Chord>(stale_kind).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 620,
+    "text": "        stale_interval_metadata[\"intervals\"][0][\"quality\"] = serde_json::json!(\"Minor\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 621,
+    "text": "        assert!(serde_json::from_value::<Chord>(stale_interval_metadata).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 624,
+    "text": "        inversion[\"inversion\"] = serde_json::json!(255);"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 625,
+    "text": "        assert!(serde_json::from_value::<Chord>(inversion).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 628,
+    "text": "        equivalent[\"quality\"] = serde_json::json!(\"Dominant\");"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 629,
+    "text": "        let equivalent = serde_json::from_value::<Chord>(equivalent).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 642,
+    "text": "        let high_wire = serde_json::to_value(&high).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 643,
+    "text": "        let high_decoded = serde_json::from_value::<Chord>(high_wire).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_enharmonics.rs",
+    "line": 30,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_identify.rs",
+    "line": 5,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_number.rs",
+    "line": 4,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_quality.rs",
+    "line": 4,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_regex.rs",
+    "line": 14,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 2,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 487,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 489,
+    "text": "    fn counterpoint_contract_serde_is_passive_and_keeps_exact_fields() {"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 495,
+    "text": "        let value = serde_json::to_value(&violation).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 498,
+    "text": "            serde_json::json!({\"position\": 2, \"rule\": \"closing\", \"description\": \"example\"})"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 505,
+    "text": "            serde_json::to_value(&report).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 506,
+    "text": "            serde_json::json!({\"valid\": false, \"violations\": [{\"position\": 2, \"rule\": \"closing\", \"description\": \"example\"}]})"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 508,
+    "text": "        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({\"valid\": true, \"violations\": [{\"position\": 999, \"rule\": \"future-rule\", \"description\": \"external passive data\"}]})).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 513,
+    "text": "            serde_json::from_value(serde_json::json!({\"valid\": false, \"violations\": []})).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 519,
+    "text": "            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 527,
+    "text": "            serde_json::from_str::<CounterpointResult>("
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 528,
+    "text": "                &serde_json::to_string(&generated_with_violation).unwrap()"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1075,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1079,
+    "text": "            serde_json::from_value(serde_json::json!({\"interval\": 3, \"accidental\": 1})).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1082,
+    "text": "        let figure_wire = serde_json::json!({\"interval\": 3, \"accidental\": 1});"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1083,
+    "text": "        assert_eq!(serde_json::to_value(&figure).unwrap(), figure_wire);"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1085,
+    "text": "            serde_json::from_value::<Figure>(figure_wire).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1089,
+    "text": "            serde_json::from_value(serde_json::json!({\"interval\": 0, \"accidental\": 0})).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1103,
+    "text": "        let duplicate: Vec<Figure> = serde_json::from_value(serde_json::json!(["
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1121,
+    "text": "        assert!(serde_json::from_value::<Figure>("
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1122,
+    "text": "            serde_json::json!({\"interval\": 256, \"accidental\": 0})"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1125,
+    "text": "        assert!(serde_json::from_value::<Figure>("
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1126,
+    "text": "            serde_json::json!({\"interval\": 3, \"accidental\": 128})"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1130,
+    "text": "        let value = serde_json::json!({"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1134,
+    "text": "        let mut report: Realization = serde_json::from_value(value.clone()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1135,
+    "text": "        assert_eq!(serde_json::to_value(&report).unwrap(), value);"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1140,
+    "text": "        let below_bass = serde_json::json!({"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1144,
+    "text": "        let decoded: Realization = serde_json::from_value(below_bass).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 441,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 445,
+    "text": "    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 451,
+    "text": "    assert_eq!(serde_json::to_string(&decoded_a_b_a).unwrap(), valid_a_b_a);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 454,
+    "text": "    let value: Harmonization = serde_json::from_str(valid).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 456,
+    "text": "    assert_eq!(serde_json::to_string(&value).unwrap(), valid);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 482,
+    "text": "            serde_json::from_str::<Harmonization>(invalid).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 488,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 490,
+    "text": "fn harmonization_contract_test_diagnostic_errors_serde_round_trip() {"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 498,
+    "text": "            let json = serde_json::to_string(&value).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 500,
+    "text": "                serde_json::from_str::<$type>(&json).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 574,
+    "text": "    let q_json = serde_json::to_string(&q_operation).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 579,
+    "text": "    let q_decoded = serde_json::from_str::<HarmonizeError>(&q_json).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 580,
+    "text": "    assert_eq!(serde_json::to_string(&q_decoded).unwrap(), q_json);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 600,
+    "text": "    let q4_json = serde_json::to_string(&q4_operation).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 605,
+    "text": "    let q4_decoded = serde_json::from_str::<HarmonizeError>(&q4_json).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 606,
+    "text": "    assert_eq!(serde_json::to_string(&q4_decoded).unwrap(), q4_json);"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 634,
+    "text": "    let projection_json = serde_json::to_string(&projection).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 635,
+    "text": "    let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 637,
+    "text": "        serde_json::to_string(&projection_decoded).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 708,
+    "text": "        let json = serde_json::to_string(&value).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 709,
+    "text": "        let decoded = serde_json::from_str::<HarmonizeError>(&json).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 710,
+    "text": "        assert_eq!(serde_json::to_string(&decoded).unwrap(), json);"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_common_tones.rs",
+    "line": 5,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_compatibility.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_diatonic.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/harmony/test_pivot.rs",
+    "line": 6,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_between.rs",
+    "line": 5,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_compound.rs",
+    "line": 4,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/interval/test_interval.rs",
+    "line": 5,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "line": 18,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/note/test_enharmonic.rs",
+    "line": 5,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/note/test_key_signature.rs",
+    "line": 6,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/note/test_note.rs",
+    "line": 4,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/note/test_note.rs",
+    "line": 45,
+    "text": "    #[cfg(feature = \"midi\")]"
+  },
+  {
+    "path": "crates/mt/tests/note/test_notes_trait.rs",
+    "line": 14,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 393,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 394,
+    "text": "    fn test_pitch_serde_round_trip() {"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 396,
+    "text": "        let json = serde_json::to_string(&pitch).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 397,
+    "text": "        let deserialized: Pitch = serde_json::from_str(&json).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 405,
+    "text": "        let json = serde_json::to_string(&chord).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 406,
+    "text": "        let deserialized: theory::chord::Chord = serde_json::from_str(&json).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch_symbol.rs",
+    "line": 4,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 3,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 234,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 236,
+    "text": "    fn metadata_base_space_serde_accepts_only_canonical_indexed_graph() {"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 237,
+    "text": "        use serde_json::json;"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 239,
+    "text": "        let mut value = serde_json::to_value(&original).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 240,
+    "text": "        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 280,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 283,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 286,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 289,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 292,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 295,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 301,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 311,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 323,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 326,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 330,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 340,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 343,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 346,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 362,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 365,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 368,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 370,
+    "text": "            serde_json::from_str::<BaseSpace>(r#\"{\"chords\":[],\"chords\":[],\"adjacency\":[]}\"#)"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 377,
+    "text": "        let normalized: BaseSpace = serde_json::from_value(value).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 385,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 387,
+    "text": "    fn metadata_base_space_serde_rejects_independent_shape_and_duplicate_cases() {"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 388,
+    "text": "        use serde_json::json;"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 391,
+    "text": "        let canonical = serde_json::to_value(&original).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 397,
+    "text": "        bad[\"chords\"][0] = serde_json::to_value(valid_but_illegal).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 398,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 402,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(missing_row).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 409,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(extra_row).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 414,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(both_empty).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 417,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(only_chords_empty).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 420,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(only_adjacency_empty).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 422,
+    "text": "        let chords = serde_json::to_string(&canonical[\"chords\"]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 423,
+    "text": "        let adjacency = serde_json::to_string(&canonical[\"adjacency\"]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 426,
+    "text": "        assert!(serde_json::from_str::<BaseSpace>(&duplicate_key).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_centrality.rs",
+    "line": 48,
+    "text": "    let fixture: serde_json::Value ="
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_centrality.rs",
+    "line": 49,
+    "text": "        serde_json::from_str(include_str!(\"centrality_expected.json\")).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_centrality.rs",
+    "line": 76,
+    "text": "        let pcs: [u8; 4] = serde_json::from_value(row[\"pcs\"].clone())"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_distance.rs",
+    "line": 7,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_geodesics.rs",
+    "line": 8,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 711,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 713,
+    "text": "fn metadata_serde_checks_mode_parent_and_orbit_snapshots() {"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 714,
+    "text": "    use serde_json::json;"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 716,
+    "text": "    let mode_json = serde_json::to_value(mode).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 718,
+    "text": "        serde_json::from_value::<OthMode>(mode_json.clone()).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 728,
+    "text": "        assert!(serde_json::from_value::<OthMode>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 732,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 735,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 738,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 741,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 744,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 745,
+    "text": "    assert!(serde_json::from_str::<OthMode>("
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 749,
+    "text": "    assert!(serde_json::from_str::<OthMode>("
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 754,
+    "text": "    let q686_wire = serde_json::to_value(q686_r2).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 756,
+    "text": "        serde_json::from_value::<OthMode>(q686_wire).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 761,
+    "text": "    let parent_json = serde_json::to_value(&parent).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 763,
+    "text": "        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 768,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 784,
+    "text": "            serde_json::from_value::<ParentScale>(invalid).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 790,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 793,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 794,
+    "text": "    assert!(serde_json::from_str::<ParentScale>("
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 800,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 803,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 806,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 818,
+    "text": "        let wire = serde_json::to_value(&scale).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 819,
+    "text": "        assert_eq!(serde_json::from_value::<ParentScale>(wire).unwrap(), scale);"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 824,
+    "text": "        let wire = serde_json::to_value(&snapshot).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 826,
+    "text": "            serde_json::from_value::<theory::quintal::OrbitModes>(wire).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 833,
+    "text": "    let value = serde_json::to_value(&om).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 835,
+    "text": "        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 840,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 844,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 847,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 850,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 853,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 854,
+    "text": "    assert!(serde_json::from_str::<theory::quintal::OrbitModes>("
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 860,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 863,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 869,
+    "text": "    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 873,
+    "text": "    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 875,
+    "text": "        serde_json::to_value(&q777_parents[4]).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 876,
+    "text": "        serde_json::to_value(&q777_parents[2]).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 877,
+    "text": "        serde_json::to_value(&q777_parents[0]).unwrap()"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 879,
+    "text": "    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 896,
+    "text": "    let mut duplicate_contained = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 897,
+    "text": "    let valid_parent = serde_json::to_value(&q777_parents[0]).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 899,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(duplicate_contained).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 902,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 905,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 906,
+    "text": "    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 908,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 911,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 913,
+    "text": "fn metadata_serde_rejects_wrong_lengths_and_equivalent_parent_fractions() {"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 914,
+    "text": "    use serde_json::json;"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 916,
+    "text": "    let canonical_mode = serde_json::to_value(OthMode::new(Orbit::Q777, 0).unwrap()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 921,
+    "text": "            serde_json::from_value::<OthMode>(short).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 928,
+    "text": "            serde_json::from_value::<OthMode>(long).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 948,
+    "text": "        let mut wire = serde_json::to_value(scale).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 952,
+    "text": "            serde_json::from_value::<ParentScale>(wire).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 960,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 962,
+    "text": "fn metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection() {"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 978,
+    "text": "        let mut outer = serde_json::to_value(orbit_modes(&left)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 979,
+    "text": "        let other = serde_json::to_value(orbit_modes(&right)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 982,
+    "text": "            serde_json::from_value::<theory::quintal::OrbitModes>(outer).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 989,
+    "text": "    let canonical = serde_json::to_string(&orbit_modes(&Orbit::Q777)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 994,
+    "text": "    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(&duplicate).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 997,
+    "text": "    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(legacy_composite_invalid).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1000,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1002,
+    "text": "fn metadata_serde_parent_factory_and_containment_have_separate_boundaries() {"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1003,
+    "text": "    use serde_json::json;"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1009,
+    "text": "    let mut q777 = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1010,
+    "text": "    q777[\"parent_scales\"] = json!([serde_json::to_value(valid_uncontained).unwrap()]);"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1011,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(q777).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1015,
+    "text": "    let mut summit = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1017,
+    "text": "        serde_json::to_value(summit_f).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1018,
+    "text": "        serde_json::to_value(summit_c).unwrap()"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1020,
+    "text": "    let summit: theory::quintal::OrbitModes = serde_json::from_value(summit).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1032,
+    "text": "    let mut saddle = serde_json::to_value(orbit_modes(&Orbit::Q686)).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1034,
+    "text": "        serde_json::to_value(saddle_root_2).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1035,
+    "text": "        serde_json::to_value(saddle_root_0).unwrap()"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1037,
+    "text": "    let saddle: theory::quintal::OrbitModes = serde_json::from_value(saddle).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 520,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 522,
+    "text": "fn semantic_serde_keeps_shapes_and_checks_derived_facts() {"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 523,
+    "text": "    let pc: PcChord = serde_json::from_str(r#\"{\"pcs\":[9,0,7,2]}\"#).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 526,
+    "text": "        serde_json::to_value(pc).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 527,
+    "text": "        serde_json::json!({\"pcs\":[0,2,7,9]})"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 529,
+    "text": "    assert!(serde_json::from_str::<PcChord>(r#\"{\"pcs\":[0,0,7,9]}\"#).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 530,
+    "text": "    assert!(serde_json::from_str::<PcChord>(r#\"{\"pcs\":[0,2,7,9],\"extra\":1}\"#).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 532,
+    "text": "    let voice: VoicedChord = serde_json::from_str(r#\"{\"pitches\":[0,12,24,36]}\"#).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 534,
+    "text": "    assert!(serde_json::from_str::<VoicedChord>(r#\"{\"pitches\":[0,2,1,3]}\"#).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 535,
+    "text": "    assert!(serde_json::from_str::<VoicedChord>(r#\"{\"pitches\":[0,1,2,128]}\"#).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 538,
+    "text": "    let scale_json = serde_json::to_value(scale).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 540,
+    "text": "        serde_json::from_value::<theory::quintal::ChordScale>(scale_json.clone()).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 543,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::ChordScale>("
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 544,
+    "text": "        serde_json::json!({\"pcs\":[0,2,7,9],\"steps\":[2,5,2,2]})"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 548,
+    "text": "        serde_json::from_value::<QuartalVoicedChord>(serde_json::json!({\"pitches\":[0,2,1,3]}))"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 553,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 555,
+    "text": "fn serde_preserves_stack_order_and_validates_payloads() {"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 557,
+    "text": "    let json = serde_json::to_string(&value).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 562,
+    "text": "    assert_eq!(serde_json::from_str::<PcStack>(&json).unwrap(), value);"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 566,
+    "text": "    let quintal_json = serde_json::to_value(quintal).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 569,
+    "text": "        serde_json::json!({"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 575,
+    "text": "        serde_json::from_value::<PcStack>(quintal_json).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 581,
+    "text": "    let quartal_json = serde_json::to_value(quartal).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 584,
+    "text": "        serde_json::json!({"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 590,
+    "text": "        serde_json::from_value::<PcStack>(quartal_json).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 603,
+    "text": "            serde_json::from_str::<PcStack>(invalid).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_types.rs",
+    "line": 4,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_types.rs",
+    "line": 93,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_types.rs",
+    "line": 154,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_types.rs",
+    "line": 217,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_additional_scales.rs",
+    "line": 20,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_exotic_scales.rs",
+    "line": 30,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_identify.rs",
+    "line": 5,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_regex.rs",
+    "line": 5,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 14,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 74,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 603,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 614,
+    "text": "        let value = serde_json::to_value(&scale).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 618,
+    "text": "            serde_json::from_value::<Scale>(value.clone()).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 622,
+    "text": "        let json = serde_json::to_string(&value).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 634,
+    "text": "                serde_json::from_value::<Scale>(missing).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 639,
+    "text": "                serde_json::from_str::<Scale>(&duplicate).is_err(),"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 645,
+    "text": "        unknown[\"extra\"] = serde_json::json!(true);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 646,
+    "text": "        assert!(serde_json::from_value::<Scale>(unknown).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 648,
+    "text": "        let mut incompatible = serde_json::to_value(Scale::default()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 649,
+    "text": "        incompatible[\"mode\"] = serde_json::json!(\"HarmonicMinor\");"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 650,
+    "text": "        assert!(serde_json::from_value::<Scale>(incompatible).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 653,
+    "text": "        stale_melodic_direction[\"direction\"] = serde_json::json!(\"Descending\");"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 654,
+    "text": "        assert!(serde_json::from_value::<Scale>(stale_melodic_direction).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 656,
+    "text": "        let mut stale_recipe = serde_json::to_value(Scale::default()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 657,
+    "text": "        stale_recipe[\"intervals\"][0][\"semitone_count\"] = serde_json::json!(3);"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 658,
+    "text": "        assert!(serde_json::from_value::<Scale>(stale_recipe).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 660,
+    "text": "        let mut equivalent_direction = serde_json::to_value(Scale::default()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 661,
+    "text": "        equivalent_direction[\"direction\"] = serde_json::json!(\"Descending\");"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 662,
+    "text": "        let decoded = serde_json::from_value::<Scale>(equivalent_direction).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 674,
+    "text": "        let high_wire = serde_json::to_value(&high).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 675,
+    "text": "        assert_eq!(serde_json::from_value::<Scale>(high_wire).unwrap(), high);"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 5,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 10,
+    "text": "    fn json_u8_array(value: &serde_json::Value) -> Vec<u8> {"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 125,
+    "text": "        let fixture: serde_json::Value ="
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 126,
+    "text": "            serde_json::from_str(include_str!(\"normal_order_expected.json\")).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 434,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 438,
+    "text": "        let value = serde_json::to_value(&set).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 441,
+    "text": "            serde_json::from_value::<PitchClassSet>(value.clone()).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 445,
+    "text": "        let unsorted_repeated = serde_json::json!({ \"pcs\": [7, 0, 7, 2] });"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 447,
+    "text": "            serde_json::from_value::<PitchClassSet>(unsorted_repeated).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 451,
+    "text": "        let with_unknown = serde_json::json!({ \"pcs\": [0, 2, 7], \"ignored\": true });"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 453,
+    "text": "            serde_json::from_value::<PitchClassSet>(with_unknown).unwrap(),"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 457,
+    "text": "        let out_of_range = serde_json::json!({ \"pcs\": [255] });"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 458,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 459,
+    "text": "        let missing = serde_json::json!({});"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 460,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 462,
+    "text": "        let json = serde_json::to_string(&value).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 464,
+    "text": "        assert!(serde_json::from_str::<PitchClassSet>(&duplicate).is_err());"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "line": 22,
+    "text": "        #[cfg(feature = \"midi\")]"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 4,
+    "text": "#[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 8,
+    "text": "#[cfg(test)]"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 602,
+    "text": "    #[cfg(feature = \"serde\")]"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 604,
+    "text": "    fn assignment_contract_passive_serde_widths_and_unknown_fields() {"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 637,
+    "text": "            let value = serde_json::to_value(result).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 653,
+    "text": "            let decoded: VoiceLeading = serde_json::from_value(value.clone()).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 659,
+    "text": "                .insert(\"future\".into(), serde_json::json!(true));"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 663,
+    "text": "                .insert(\"future_movement\".into(), serde_json::json!(1));"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 664,
+    "text": "            let with_unknown = serde_json::from_value::<VoiceLeading>(with_unknown).unwrap();"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 671,
+    "text": "        let wrong_positive: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 674,
+    "text": "        let wrong_negative: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 677,
+    "text": "        let negative_total: Result<VoiceLeading, _> = serde_json::from_value(serde_json::json!({"
+  }
+]
