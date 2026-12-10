@@ -1,0 +1,176 @@
+query	path	line	classification	complete_source_line
+assignment_calls	crates/mt/examples/geodesic.rs	29	protected-fixed-matcher-examples	use music_comp_mt::voice_leading::min_voiced_chord_l1;
+assignment_calls	crates/mt/examples/geodesic.rs	164	protected-fixed-matcher-examples	        let cost = min_voiced_chord_l1(start_vc, end_vc);
+assignment_calls	crates/mt/examples/geodesic.rs	203	protected-fixed-matcher-examples	                let cost = min_voiced_chord_l1(prev, &candidate);
+assignment_calls	crates/mt/examples/geodesic.rs	232	protected-fixed-matcher-examples	        .map(|w| min_voiced_chord_l1(&w[0], &w[1]))
+assignment_calls	crates/mt/examples/geodesic.rs	250	protected-fixed-matcher-examples	            let c = min_voiced_chord_l1(&voicings[i - 1], chord);
+assignment_calls	README.md	320	user-documentation	In 0.7, `voice_leading::minimal_movement` returns a `Result` and requires
+assignment_calls	README.md	322	user-documentation	`VoiceLeadingError::LengthMismatch`; two empty slices succeed with an empty
+assignment_calls	README.md	328	user-documentation	`VoiceLeadingError::DistanceOverflow`. These result and width changes, and
+assignment_calls	README.md	334	user-documentation	use music_comp_mt::voice_leading::{minimal_movement, VoiceLeadingError};
+assignment_calls	README.md	339	user-documentation	    let result = minimal_movement(&from, &to)?;
+assignment_calls	README.md	346	user-documentation	    assert!(matches!(minimal_movement(&from, &to[..1]),
+assignment_calls	README.md	347	user-documentation	        Err(VoiceLeadingError::LengthMismatch { from: 2, to: 1 })));
+assignment_calls	README.md	352	user-documentation	The bounded `min_voiced_chord_l1` helper remains a separate four-voice API for
+assignment_calls	crates/mt/examples/orbit_progression.rs	27	protected-fixed-matcher-examples	use music_comp_mt::voice_leading::min_voiced_chord_l1;
+assignment_calls	crates/mt/examples/orbit_progression.rs	184	protected-fixed-matcher-examples	            let cost = min_voiced_chord_l1(prev, &root);
+assignment_calls	crates/mt/examples/orbit_progression.rs	390	protected-fixed-matcher-examples	            let c = min_voiced_chord_l1(&progression[i - 1], chord);
+assignment_calls	crates/mt/examples/orbit_progression.rs	447	protected-fixed-matcher-examples	        assert_eq!(min_voiced_chord_l1(&previous, &selected), 0);
+assignment_calls	crates/mt/examples/orbit_progression.rs	453	protected-fixed-matcher-examples	        assert_eq!(min_voiced_chord_l1(&high_previous, &high_selected), 0);
+assignment_calls	crates/mt/src/harmonize/viterbi.rs	2	protected-fixed-matcher-runtime-consumer	use crate::voice_leading::min_voiced_chord_l1;
+assignment_calls	crates/mt/src/harmonize/viterbi.rs	40	protected-fixed-matcher-runtime-consumer	                let edge_cost = min_voiced_chord_l1(c_prev, c_new);
+assignment_calls	crates/mt/src/harmonize/viterbi.rs	91	protected-fixed-matcher-runtime-consumer	                .map(|w| min_voiced_chord_l1(&w[0], &w[1]))
+assignment_calls	crates/mt/src/harmonize/viterbi.rs	126	protected-fixed-matcher-runtime-consumer	        // Edge a→c = min_voiced_chord_l1(a, c)
+assignment_calls	crates/mt/src/harmonize/viterbi.rs	127	protected-fixed-matcher-runtime-consumer	        // Edge b→c = min_voiced_chord_l1(b, c)
+assignment_calls	crates/mt/src/harmonize/viterbi.rs	128	protected-fixed-matcher-runtime-consumer	        let ac = min_voiced_chord_l1(&a, &c);
+assignment_calls	crates/mt/src/harmonize/viterbi.rs	129	protected-fixed-matcher-runtime-consumer	        let bc = min_voiced_chord_l1(&b, &c);
+assignment_calls	crates/mt/src/quintal/mod.rs	20	protected-docs-and-reexports	pub use crate::voice_leading::min_voiced_chord_l1;
+assignment_calls	crates/mt/src/harmonize/mod.rs	21	protected-docs-and-reexports	//! distance ([`crate::voice_leading::min_voiced_chord_l1`]).
+assignment_calls	crates/mt/src/harmonize/mod.rs	71	protected-docs-and-reexports	//! - [`crate::voice_leading::min_voiced_chord_l1`] — the edge-weight function.
+assignment_calls	crates/mt/src/voice_leading/mod.rs	3	generic-assignment-owner	pub use min_l1::min_voiced_chord_l1;
+assignment_calls	crates/mt/src/voice_leading/mod.rs	15	generic-assignment-owner	pub struct VoiceMovement {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	28	generic-assignment-owner	pub struct VoiceLeading {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	29	generic-assignment-owner	    pub movements: Vec<VoiceMovement>,
+assignment_calls	crates/mt/src/voice_leading/mod.rs	36	generic-assignment-owner	pub enum VoiceLeadingError {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	43	generic-assignment-owner	impl fmt::Display for VoiceLeadingError {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	54	generic-assignment-owner	impl Error for VoiceLeadingError {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	75	generic-assignment-owner	/// Returns [`VoiceLeadingError::LengthMismatch`] when the slice lengths
+assignment_calls	crates/mt/src/voice_leading/mod.rs	76	generic-assignment-owner	/// differ. Returns [`VoiceLeadingError::DistanceOverflow`] if the checked
+assignment_calls	crates/mt/src/voice_leading/mod.rs	78	generic-assignment-owner	pub fn minimal_movement(from: &[Note], to: &[Note]) -> Result<VoiceLeading, VoiceLeadingError> {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	80	generic-assignment-owner	        return Err(VoiceLeadingError::LengthMismatch {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	87	generic-assignment-owner	        return Ok(VoiceLeading {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	119	generic-assignment-owner	        movements.push(VoiceMovement {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	126	generic-assignment-owner	    Ok(VoiceLeading {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	132	generic-assignment-owner	fn checked_add_distance(total: u64, distance: u16) -> Result<u64, VoiceLeadingError> {
+assignment_calls	crates/mt/src/voice_leading/mod.rs	135	generic-assignment-owner	        .ok_or(VoiceLeadingError::DistanceOverflow)
+assignment_calls	crates/mt/src/voice_leading/mod.rs	140	generic-assignment-owner	    use super::{checked_add_distance, VoiceLeadingError};
+assignment_calls	crates/mt/src/voice_leading/mod.rs	148	generic-assignment-owner	            Err(VoiceLeadingError::DistanceOverflow)
+assignment_calls	crates/mt/src/voice_leading/min_l1.rs	47	protected-fixed-matcher-owner	pub fn min_voiced_chord_l1(a: &VoicedChord, b: &VoicedChord) -> u32 {
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	4	generic-assignment-integration-and-serde-tests	use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	6	generic-assignment-integration-and-serde-tests	use theory::voice_leading::VoiceMovement;
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	23	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&chord, &chord).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	40	generic-assignment-integration-and-serde-tests	            let result = voice_leading::minimal_movement(
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	67	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	85	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	93	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	101	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	107	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&[], &[]).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	124	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	361	generic-assignment-integration-and-serde-tests	            let result = voice_leading::minimal_movement(&case.from, &case.to)
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	405	generic-assignment-integration-and-serde-tests	                VoiceLeadingError::LengthMismatch { from: 0, to: 1 },
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	410	generic-assignment-integration-and-serde-tests	                VoiceLeadingError::LengthMismatch { from: 1, to: 0 },
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	415	generic-assignment-integration-and-serde-tests	                VoiceLeadingError::LengthMismatch { from: 2, to: 1 },
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	418	generic-assignment-integration-and-serde-tests	            assert_eq!(voice_leading::minimal_movement(from, to), Err(expected));
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	421	generic-assignment-integration-and-serde-tests	            voice_leading::minimal_movement(&[], &[]).unwrap(),
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	422	generic-assignment-integration-and-serde-tests	            VoiceLeading {
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	432	generic-assignment-integration-and-serde-tests	    ) -> Result<VoiceLeading, Box<dyn Error + Send + Sync>> {
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	433	generic-assignment-integration-and-serde-tests	        Ok(voice_leading::minimal_movement(from, to)?)
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	439	generic-assignment-integration-and-serde-tests	        assert_error_traits::<VoiceLeadingError>();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	447	generic-assignment-integration-and-serde-tests	            err.downcast_ref::<VoiceLeadingError>(),
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	448	generic-assignment-integration-and-serde-tests	            Some(&VoiceLeadingError::LengthMismatch { from: 1, to: 0 })
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	453	generic-assignment-integration-and-serde-tests	            VoiceLeadingError::DistanceOverflow.to_string(),
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	543	generic-assignment-integration-and-serde-tests	                        voice_leading::minimal_movement(&from, &to)
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	560	generic-assignment-integration-and-serde-tests	                voice_leading::minimal_movement(&case.from, &case.to)
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	584	generic-assignment-integration-and-serde-tests	            voice_leading::minimal_movement(&five_from, &five_to)
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	595	generic-assignment-integration-and-serde-tests	            voice_leading::minimal_movement(&six_from, &six_to)
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	605	generic-assignment-integration-and-serde-tests	        let small = voice_leading::minimal_movement(
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	610	generic-assignment-integration-and-serde-tests	        let total_432 = voice_leading::minimal_movement(
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	625	generic-assignment-integration-and-serde-tests	        let positive_extreme = voice_leading::minimal_movement(
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	630	generic-assignment-integration-and-serde-tests	        let negative_extreme = voice_leading::minimal_movement(
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	653	generic-assignment-integration-and-serde-tests	            let decoded: VoiceLeading = serde_json::from_value(value.clone()).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	664	generic-assignment-integration-and-serde-tests	            let with_unknown = serde_json::from_value::<VoiceLeading>(with_unknown).unwrap();
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	671	generic-assignment-integration-and-serde-tests	        let wrong_positive: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	674	generic-assignment-integration-and-serde-tests	        let wrong_negative: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+assignment_calls	crates/mt/tests/voice_leading/test_voice_leading.rs	677	generic-assignment-integration-and-serde-tests	        let negative_total: Result<VoiceLeading, _> = serde_json::from_value(serde_json::json!({
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	5	fixed-matcher-and-generic-cross-check-tests	use theory::voice_leading::{min_voiced_chord_l1, minimal_movement};
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	30	fixed-matcher-and-generic-cross-check-tests	    assert_eq!(min_voiced_chord_l1(&a, &a), 0);
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	37	fixed-matcher-and-generic-cross-check-tests	    assert_eq!(min_voiced_chord_l1(&a, &b), min_voiced_chord_l1(&b, &a));
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	45	fixed-matcher-and-generic-cross-check-tests	    assert_eq!(min_voiced_chord_l1(&a, &b), 4);
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	59	fixed-matcher-and-generic-cross-check-tests	        assert_eq!(min_voiced_chord_l1(&a, &b), expected);
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	70	fixed-matcher-and-generic-cross-check-tests	"    let result = minimal_movement(&a_notes, &b_notes).expect(""equal voice counts"");"
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	73	fixed-matcher-and-generic-cross-check-tests	        u64::from(min_voiced_chord_l1(&a, &b)),
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	92	fixed-matcher-and-generic-cross-check-tests	        let l1 = min_voiced_chord_l1(&a, &b);
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	95	fixed-matcher-and-generic-cross-check-tests	"        let result = minimal_movement(&a_notes, &b_notes).expect(""equal voice counts"");"
+assignment_calls	crates/mt/tests/voice_leading/test_min_l1.rs	100	fixed-matcher-and-generic-cross-check-tests	"            ""mismatch for {:?} → {:?}: min_l1={}, minimal_movement={}"","
+assignment_calls	crates/mt/src/quartal/mod.rs	67	protected-docs-and-reexports	pub use crate::voice_leading::min_voiced_chord_l1;
+width_and_metric	README.md	120	user-documentation	| `voice_leading` | Optimal voice assignment minimizing total semitone movement |
+width_and_metric	README.md	320	user-documentation	In 0.7, `voice_leading::minimal_movement` returns a `Result` and requires
+width_and_metric	README.md	334	user-documentation	use music_comp_mt::voice_leading::{minimal_movement, VoiceLeadingError};
+width_and_metric	README.md	340	user-documentation	    let total: u64 = result.total_distance;
+width_and_metric	README.md	341	user-documentation	    let first_movement: i16 = result.movements[0].semitones;
+width_and_metric	README.md	354	user-documentation	equals positional `quintal::l1_distance` for every such pair, because rank
+width_and_metric	README.md	725	user-documentation	      harmony/, analysis/, voice_leading/
+width_and_metric	crates/mt/src/quintal/mod.rs	20	protected-docs-and-reexports	pub use crate::voice_leading::min_voiced_chord_l1;
+width_and_metric	crates/mt/examples/orbit_progression.rs	27	protected-fixed-matcher-examples	use music_comp_mt::voice_leading::min_voiced_chord_l1;
+width_and_metric	crates/mt/src/voice_leading/min_l1.rs	5	protected-fixed-matcher-owner	const PERMS: [[usize; 4]; 24] = [
+width_and_metric	crates/mt/src/voice_leading/min_l1.rs	36	protected-fixed-matcher-owner	/// MIDI order, rank pairing is already optimal and this equals the positional
+width_and_metric	crates/mt/src/voice_leading/min_l1.rs	44	protected-fixed-matcher-owner	/// inequality proves that this positional assignment has minimum total
+width_and_metric	crates/mt/src/voice_leading/min_l1.rs	49	protected-fixed-matcher-owner	    for perm in &PERMS {
+width_and_metric	crates/mt/src/harmonize/mod.rs	21	protected-docs-and-reexports	//! distance ([`crate::voice_leading::min_voiced_chord_l1`]).
+width_and_metric	crates/mt/src/harmonize/mod.rs	71	protected-docs-and-reexports	//! - [`crate::voice_leading::min_voiced_chord_l1`] — the edge-weight function.
+width_and_metric	crates/mt/examples/geodesic.rs	29	protected-fixed-matcher-examples	use music_comp_mt::voice_leading::min_voiced_chord_l1;
+width_and_metric	crates/mt/src/harmonize/viterbi.rs	2	protected-fixed-matcher-runtime-consumer	use crate::voice_leading::min_voiced_chord_l1;
+width_and_metric	crates/mt/src/lib.rs	50	module-and-test-wiring	pub mod voice_leading;
+width_and_metric	crates/mt/src/quartal/mod.rs	67	protected-docs-and-reexports	pub use crate::voice_leading::min_voiced_chord_l1;
+width_and_metric	crates/mt/tests/voice_leading/test_min_l1.rs	5	fixed-matcher-and-generic-cross-check-tests	use theory::voice_leading::{min_voiced_chord_l1, minimal_movement};
+width_and_metric	crates/mt/tests/voice_leading/test_min_l1.rs	49	fixed-matcher-and-generic-cross-check-tests	fn assignment_contract_fixed_matcher_equals_positional_literals() {
+width_and_metric	crates/mt/tests/voice_leading/test_min_l1.rs	74	fixed-matcher-and-generic-cross-check-tests	        result.total_distance
+width_and_metric	crates/mt/tests/voice_leading/test_min_l1.rs	76	fixed-matcher-and-generic-cross-check-tests	    assert_eq!(u64::from(l1_distance(&a, &b)), result.total_distance);
+width_and_metric	crates/mt/tests/voice_leading/test_min_l1.rs	99	fixed-matcher-and-generic-cross-check-tests	            result.total_distance,
+width_and_metric	crates/mt/tests/voice_leading/test_min_l1.rs	104	fixed-matcher-and-generic-cross-check-tests	            result.total_distance
+width_and_metric	crates/mt/tests/voice_leading/test_min_l1.rs	106	fixed-matcher-and-generic-cross-check-tests	        assert_eq!(u64::from(l1_distance(&a, &b)), result.total_distance);
+width_and_metric	crates/mt/tests/voice_leading/mod.rs	2	module-and-test-wiring	mod test_voice_leading;
+width_and_metric	crates/mt/src/voice_leading/mod.rs	31	generic-assignment-owner	    pub total_distance: u64,
+width_and_metric	crates/mt/src/voice_leading/mod.rs	89	generic-assignment-owner	            total_distance: 0,
+width_and_metric	crates/mt/src/voice_leading/mod.rs	112	generic-assignment-owner	    let mut total_distance = 0u64;
+width_and_metric	crates/mt/src/voice_leading/mod.rs	118	generic-assignment-owner	        total_distance = checked_add_distance(total_distance, semitones.unsigned_abs())?;
+width_and_metric	crates/mt/src/voice_leading/mod.rs	128	generic-assignment-owner	        total_distance,
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	4	generic-assignment-integration-and-serde-tests	use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	6	generic-assignment-integration-and-serde-tests	use theory::voice_leading::VoiceMovement;
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	9	generic-assignment-integration-and-serde-tests	mod voice_leading_tests {
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	23	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&chord, &chord).unwrap();
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	24	generic-assignment-integration-and-serde-tests	        assert_eq!(vl.total_distance, 0);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	40	generic-assignment-integration-and-serde-tests	            let result = voice_leading::minimal_movement(
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	45	generic-assignment-integration-and-serde-tests	            assert_eq!(result.total_distance, 0);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	47	generic-assignment-integration-and-serde-tests	            assert_eq!(result.movements[0].semitones, 0);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	67	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	68	generic-assignment-integration-and-serde-tests	        assert_eq!(vl.total_distance, 3);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	85	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	86	generic-assignment-integration-and-serde-tests	        assert_eq!(vl.total_distance, 1);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	93	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	94	generic-assignment-integration-and-serde-tests	        assert_eq!(vl.movements[0].semitones, 4); // up
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	101	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	102	generic-assignment-integration-and-serde-tests	        assert_eq!(vl.movements[0].semitones, -4); // down
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	107	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&[], &[]).unwrap();
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	108	generic-assignment-integration-and-serde-tests	        assert_eq!(vl.total_distance, 0);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	124	generic-assignment-integration-and-serde-tests	        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	125	generic-assignment-integration-and-serde-tests	        assert_eq!(vl.total_distance, 0); // optimal swaps the pairing
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	361	generic-assignment-integration-and-serde-tests	            let result = voice_leading::minimal_movement(&case.from, &case.to)
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	369	generic-assignment-integration-and-serde-tests	"            assert_eq!(result.total_distance, case.total, ""{}"", case.label);"
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	383	generic-assignment-integration-and-serde-tests	                    movement.semitones, case.movements[source_index],
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	418	generic-assignment-integration-and-serde-tests	            assert_eq!(voice_leading::minimal_movement(from, to), Err(expected));
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	421	generic-assignment-integration-and-serde-tests	            voice_leading::minimal_movement(&[], &[]).unwrap(),
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	424	generic-assignment-integration-and-serde-tests	                total_distance: 0,
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	433	generic-assignment-integration-and-serde-tests	        Ok(voice_leading::minimal_movement(from, to)?)
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	443	generic-assignment-integration-and-serde-tests	        assert_eq!(public_assignment(&from, &to).unwrap().total_distance, 2);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	543	generic-assignment-integration-and-serde-tests	                        voice_leading::minimal_movement(&from, &to)
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	545	generic-assignment-integration-and-serde-tests	                            .total_distance,
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	560	generic-assignment-integration-and-serde-tests	                voice_leading::minimal_movement(&case.from, &case.to)
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	562	generic-assignment-integration-and-serde-tests	                    .total_distance,
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	584	generic-assignment-integration-and-serde-tests	            voice_leading::minimal_movement(&five_from, &five_to)
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	586	generic-assignment-integration-and-serde-tests	                .total_distance,
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	595	generic-assignment-integration-and-serde-tests	            voice_leading::minimal_movement(&six_from, &six_to)
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	597	generic-assignment-integration-and-serde-tests	                .total_distance,
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	605	generic-assignment-integration-and-serde-tests	        let small = voice_leading::minimal_movement(
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	610	generic-assignment-integration-and-serde-tests	        let total_432 = voice_leading::minimal_movement(
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	625	generic-assignment-integration-and-serde-tests	        let positive_extreme = voice_leading::minimal_movement(
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	630	generic-assignment-integration-and-serde-tests	        let negative_extreme = voice_leading::minimal_movement(
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	639	generic-assignment-integration-and-serde-tests	"            assert!(value.get(""total_distance"").is_some());"
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	641	generic-assignment-integration-and-serde-tests	"                value[""total_distance""].as_u64(),"
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	642	generic-assignment-integration-and-serde-tests	                Some(result.total_distance)
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	650	generic-assignment-integration-and-serde-tests	                    Some(i64::from(result.movements[0].semitones))
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	667	generic-assignment-integration-and-serde-tests	        assert_eq!(total_432.total_distance, 432);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	668	generic-assignment-integration-and-serde-tests	        assert_eq!(positive_extreme.movements[0].semitones, 3326);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	669	generic-assignment-integration-and-serde-tests	        assert_eq!(negative_extreme.movements[0].semitones, -3326);
+width_and_metric	crates/mt/tests/voice_leading/test_voice_leading.rs	678	generic-assignment-integration-and-serde-tests	"            ""movements"": [], ""total_distance"": -1"
+width_and_metric	crates/mt/tests/tests.rs	21	module-and-test-wiring	mod voice_leading;

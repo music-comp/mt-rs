@@ -182,3 +182,96 @@ Complete new `artifacts/iteration01/` inventory (bytes and SHA-256):
 Changed/new Slice07 planning records are only `ledger.md` (last three row fields), appended `closing-report.md`, appended `artifacts/execution.log`, and the six listed new iteration evidence files. The original issued prompts remain unchanged: initial prompt SHA `ef75119e6f444b2a7b04124c38a6fbdf5ecccfee6e63f00fbc9e94ae8ba6809e`; iteration01 SHA `28536930389f88ecbd6f6f56ad68b7969c1087ed957b88182ce38b0767e646b1`. C1 `cdc-verification.md` and `cdc-retrospective.md` remain untouched at their frozen SHA values `9039cdb65de50a337b4ace40a46a961450fe185b43c305c62f68c92891856e91` and `046188fab68b8b06467ddba01e4116eae0cb5eb4858beaee1cef9ff8cad7edf8`. C1 freeze manifest `artifacts/cdc-review-iteration-1/review-freeze.json` remains SHA `7c349e37c5402d4f849197428a5890184179c738487eb1c23e58333fafd777bb`; it identifies the original55 independent evidence files and four frozen slice records. C1 `final-check.json`, `native-results.json`, `readme-inputs.json`, and `public-results.json` remain unchanged (respective SHA `d172889e15532319dc859a2742563210b80c7f1fe7b4a28fa434c5422247c50b`, `d5201af8bc62cdf25e87ffda1cb0d33f9a764e8bc0d474c16ceff769f250598e`, `23067cfe038f57754ccf9742edc2848b46dfba64df30fd77f7bb9de1397f7014`, `c69e4c5a877cad1cf515cd3c3e2efc1370d8a357dd6942d42f17bbd9a764f064`). No C1 raw output/record or any old failure/history file changed.
 
 Final close: this is the first records-only refinement, C1 review remains changes-requested until its assigned reviewer decides the S08 repair and WV05 retention. Ledger has nine rows, first five cells exactly equal the pre-refinement planning HEAD, S01–S07 show independently reproduced C1 evidence with proposed retention, S08 is CC-proposed done only, S09 remains open. The complete current nine-row walk, artifact inventory/stopped handback and three-part bubble-up are at the end of `closing-report.md`. Root receives the final report/log/ledger and read-only Source custody; no independent acceptance or parent A04 closure is claimed.
+
+
+## CC refinement02 execution — 2026-12-10 UTC
+
+### Issued scope and current intake
+
+Executed the issued `cc-prompt-iteration02.md` (SHA-256 `1a8ff889ca7b98c26d78d85ec0899fdc89d76d259d495dda9d99244edc935e8a`) under the explicit original07 Source/target transfer. Candidate Source is `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x`, branch `release/0.7.x`, HEAD `38f2d98039edd5362077fc587abf95a450f6406b`, accepted08 tree `266647d6682717b4680c7fbfefe5f786a58e5727999dd96cd86df019f293c007`; inherited `Cargo.lock` SHA-256 is `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`. Root's issued candidate pin contains 166 tracked tuples; all 165 non-target inputs still equal their baseline lengths/hashes, and the target file equals the exact permitted import transformation. The only Source diff is `crates/mt/tests/voice_leading/test_voice_leading.rs`; the index is empty, no extra Source inputs exist, and no Git mutation was performed. The target was `/private/tmp/mt-rs-cc07-import-target`.
+
+I read the full active prompt, current slice plan and ledger, immutable baseline pin and prior-record hash manifest; the full affected integration test module and its serde-gated `VoiceMovement` consumer; current generic and fixed matcher production/test bodies; package/workspace manifests, feature declarations, rust toolchain and Make lint commands; current Source `CLAUDE.md`; complete accepted08 integration/readback and the Root public-composition author-QA account; original07 C1/C2 verification and retrospective records, including raw C1 gate-02/gate-03 warning streams; and the full relevant methodology, Rust, engineering intake, testing, project-management, work-verification, and retrospective guidance. The original C1/C2 behavioral evidence remains bound to its earlier source identities and dates. Root's five-run public-composition author QA remains author evidence only, not independent A04 acceptance.
+
+The cause is isolated to the pre-existing unconditional test import: `VoiceMovement` is used only by the serde-gated test body, while default and MIDI-only compilation with warning denial sees an unused import. The fixed-matcher API and body, generic production API and algorithm, test functions/assertions, accepted08 product paths, README/fixture, package manifests, feature declarations and lockfile are protected. No test was added and no body/API/product behavior changed.
+
+One attempted read-only `git write-tree` probe was denied when Git tried to create `.git/index.lock` (`Operation not permitted`); it created no lock and changed no index. Recovery used read-only `git status`, `git diff --cached --quiet`, the full 166-input candidate-pin comparison and lock check. No further index-writing probe was attempted.
+
+### Actual commands and outcomes
+
+Tool identities from preserved streams: `rustc 1.95.0 (59807616e 2026-04-14)`, host `aarch64-apple-darwin`, LLVM `22.1.2`; `cargo 1.95.0 (f2d3ce0bd 2026-03-21)`; Clippy `0.1.95 (59807616e1 2026-04-14)`. All Cargo commands below used the issued target and locked dependency graph.
+
+1. Required pre-edit baseline `cargo clippy -p music-comp-mt --no-default-features --all-targets --locked -- -D warnings`: exit **101**, stdout 0 bytes, stderr 1389 bytes. It reports exactly `unused import: VoiceMovement` at the unconditional import and terminates compilation of integration test target `tests`. Complete command metadata and raw streams are `iteration02/baseline-default-clippy.command.json`, `.stdout`, and `.stderr`.
+2. First post-edit `cargo fmt --all -- --check`: exit **1** because rustfmt requires the cfg-gated import before the grouped import. This was a formatting-only import-order correction within the same authorized file. The initial four isolated Clippy commands on that ordering all exited 0; their complete streams remain preserved as `clippy-*.stdout/.stderr` and command metadata.
+3. On the final candidate ordering, `cargo fmt --all -- --check`: exit **0**.
+4. Final isolated library all-target Clippy gates, each with `-D warnings`: no-default-features **0**; MIDI-only **0**; serde-only **0**; all-features **0**. All final streams are preserved whole, including Cargo progress in stderr; no warning was suppressed or waived. Exact argv, working directory, target, UTC times, exits and stream hashes are in the four `final-clippy-*.command.json` records. No Cargo test or unrelated native gate was run.
+
+### Current complete 150-path lexical projections
+
+Re-ran both prescribed `rg -n --no-heading` projections against all **150 currently tracked Rust/Markdown inputs** (166 tracked Source inputs overall; the fixture JSON is not part of this lexical denominator). The exact patterns were `minimal_movement|VoiceLeading|VoiceMovement|min_voiced_chord_l1` and `total_distance|\.semitones|voice_leading|positional|PERMS`.
+
+- Assignment/ownership projection: exit 0, **94 lines / 11 paths**, stdout SHA-256 `711161fd3439ec5a06c587bcc16edef29f7fbf1845ca26ea8a06270210e77f46`.
+- Width/metric projection: exit 0, **81 lines / 14 paths**, stdout SHA-256 `3d5a2bda3672b647ff15cb93e2a46d0452e9fa0331dad8b5d0e9afbedf675e78`.
+
+The cfg import adds one line to each projection compared with the pre-edit 93/11 and 80/14 baselines. All result lines were read in bounded chunks and assigned exactly once to an owner/caller/test/docs/module-wiring class; the exact line-preserving TSV is `iteration02/query-classifications.tsv`. Full stdout, stderr and literal argv/cwd/denominator/timing/exit/hash are in each projection's `.stdout`, `.stderr`, and `.command.json`. These lexical projections are not a call graph.
+
+### Self-review and proposal to the independent reviewer
+
+Exact source reconstruction (`iteration02/source-guard.json`) verifies the complete post-edit test file is precisely the baseline blob with only the one import removed and the two-line cfg import added in rustfmt order. The first five ledger cells for every row still match the immutable baseline record. All existing function bodies/assertions and all other 165 Source input tuples are byte-exact; `Cargo.lock`, HEAD and branch remain pinned. Current report and execution-log prefixes matched the issued full-prefix SHA pins immediately before append; earlier failures and records remain intact.
+
+Nine-row current disposition proposal: S01–S06 remain historically `done` on the evidence and accepted retention recorded by CDC C2 at its original source/date; CC08 does not claim fresh reproduction. S07 remains `open` for independent evaluation of the affected compiler correction and retained prior checks. S08 remains `open` for independent verification of the exact one-file scope, current complete query results, readback, and close packet. S09 remains `open` for distinct CDC review, mandatory retrospective, and Root's exact-candidate pin/integration and parent update. No final status is self-accepted by CC.
+
+The product change is contained in original07's existing owner and does not change the Arc02 capability, boundaries or sequence, so this execution proposes no Arc02 plan change. The separate A04 composition consumer has passed Root author QA on the earlier frozen08 tree, but independent CDC must run it against the later corrected Source and make the A04 decision. No current08 independent proof, final Arc02 closure, release, or higher-scope acceptance is claimed here.
+
+### Stopped handback and complete iteration02 artifact inventory
+
+All CC Cargo/rustfmt subprocesses are synchronous and complete; no Source/native/target process remains active. Source and `/private/tmp/mt-rs-cc07-import-target` are stopped and returned to Root for exact candidate review/pinning. Root retains Git/index/ref/remotes/integration. No Source commit, planning commit, push, or acceptance was performed. The full 50-file supporting-artifact inventory, each byte length and SHA-256, is `iteration02/artifact-inventory.json`; included artifacts are:
+- `iteration02/assignment_calls.command.json` (7083 bytes; SHA-256 `ea7d24a2473e02e16d7ce781c2575ee74e34d3238eec3df523cf6dbdc1818b53`)
+- `iteration02/assignment_calls.stderr` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/assignment_calls.stdout` (9957 bytes; SHA-256 `711161fd3439ec5a06c587bcc16edef29f7fbf1845ca26ea8a06270210e77f46`)
+- `iteration02/baseline-default-clippy.command.json` (691 bytes; SHA-256 `17dc3e0b36d37f7c102cf4e49bf8df7470bc0b6c9a60ccefd928ee1add797a4e`)
+- `iteration02/baseline-default-clippy.stderr` (1389 bytes; SHA-256 `df2575a5a350450090d54fffa571d9822cc2b4f3b0f52fb0266aff052c97bcc5`)
+- `iteration02/baseline-default-clippy.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/before-edit-assignment_calls.stdout` (9875 bytes; SHA-256 `8031d2fa6d628675801e3495a3baf298641f8cf538f37302653275aaf1d6a0b9`)
+- `iteration02/before-edit-width_and_metric.stdout` (8243 bytes; SHA-256 `677c0c9844a891dc2f040bccd772a33dd7a54b48f0b6510b90a5a70ee8fb882a`)
+- `iteration02/cargo-identity.stderr` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/cargo-identity.stdout` (36 bytes; SHA-256 `c10ec31b8c6e6e2693cf65fc1971b41edbc3da1ae7db6f9f3f36c4823f8dcab5`)
+- `iteration02/cc-return.json` (26215 bytes; SHA-256 `88a5643a2fd2a57473afad7f2f02c75aaedbd73151131e8bf24aaeefecdc4d2c`)
+- `iteration02/clippy-all-features.command.json` (677 bytes; SHA-256 `76e2775a13307d276a5a6e5dcf423f783a0c11eb9cceb2703530e33b0621f82a`)
+- `iteration02/clippy-all-features.stderr` (180 bytes; SHA-256 `ffdbc9a31fdfdc7250214a6fed303627b0db86c10f2ce771947adc5b234b18d7`)
+- `iteration02/clippy-all-features.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/clippy-default.command.json` (679 bytes; SHA-256 `b19a57efbd18e47a88593c06a792c58d2cd6532f2ca0077ffd0373510086b7cd`)
+- `iteration02/clippy-default.stderr` (180 bytes; SHA-256 `3fcd92c4483f7b713f864627c83d8b435c86253199719d6aa8785bd3a8b839f2`)
+- `iteration02/clippy-default.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/clippy-identity.stderr` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/clippy-identity.stdout` (38 bytes; SHA-256 `35a36a02149eb682cc65a0f29c482942cab20c49fe19f75208155febbcbb78e8`)
+- `iteration02/clippy-midi.command.json` (706 bytes; SHA-256 `322779e0677714449f9a7bc43f6b8c18a3bb709aed25d43d0c7915836f4fc306`)
+- `iteration02/clippy-midi.stderr` (180 bytes; SHA-256 `16dd52e3e190640959cc90c0c777fd3ad75692e1590e5be887f8ffa6f328a4e3`)
+- `iteration02/clippy-midi.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/clippy-serde.command.json` (708 bytes; SHA-256 `6a9ce88219d7e2848cb79981a5141bf7be54dcb2e4c2fe1b06b9582eca10fe50`)
+- `iteration02/clippy-serde.stderr` (309 bytes; SHA-256 `736cb14e7c0e6e8b7a3aeaad234ef65436dfdea715476169dfc99947610a556e`)
+- `iteration02/clippy-serde.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/final-clippy-all-features.command.json` (683 bytes; SHA-256 `bbf93003a78610538e91c3989d5ef1d7cfcc574a8fac3cdd9f892088632c0f41`)
+- `iteration02/final-clippy-all-features.stderr` (180 bytes; SHA-256 `810947de3f178aa7f6e56be46f6c873aa8924b692fedc1d68005eff8ff088faf`)
+- `iteration02/final-clippy-all-features.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/final-clippy-default.command.json` (685 bytes; SHA-256 `5e82ae839a912461dd61642dc18052619041c1c70c55866c91146709f25ad25a`)
+- `iteration02/final-clippy-default.stderr` (180 bytes; SHA-256 `d82ae848e68586bc07f946d937558d6624efc80921a1583163fa4f7245d364f0`)
+- `iteration02/final-clippy-default.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/final-clippy-midi.command.json` (712 bytes; SHA-256 `f7cf51a95340306b4ee9d86ad4951da85fdcc7d0f5056eafd639d062102fce13`)
+- `iteration02/final-clippy-midi.stderr` (180 bytes; SHA-256 `506faeb446080b24f11492ad938ab56b3a8b54f87d15f504f4043ca02379a351`)
+- `iteration02/final-clippy-midi.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/final-clippy-serde.command.json` (714 bytes; SHA-256 `377b1442bf0b3a7d01768a145702244f8f4b2c31cea3e19b77eee674960f3332`)
+- `iteration02/final-clippy-serde.stderr` (180 bytes; SHA-256 `810947de3f178aa7f6e56be46f6c873aa8924b692fedc1d68005eff8ff088faf`)
+- `iteration02/final-clippy-serde.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/final-fmt-check.command.json` (580 bytes; SHA-256 `646301017495266b88e3ac2f8db0df2bb2645f619b75154324c25de709d4e7fb`)
+- `iteration02/final-fmt-check.stderr` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/final-fmt-check.stdout` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/fmt-check.command.json` (576 bytes; SHA-256 `a4ff32dbb2248d631a91d38f504566af7f7327fe00e84f5f0a7ffd1d2514957f`)
+- `iteration02/fmt-check.stderr` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/fmt-check.stdout` (485 bytes; SHA-256 `266d96d073c0e98571db29c4298230497fe6147042749e9ab22de8a0f1c74e61`)
+- `iteration02/query-classifications.tsv` (28070 bytes; SHA-256 `53d1747cf72aa1ddc30d08ca54c81f2c2dff24a032eb4154e76fa0af60768177`)
+- `iteration02/rustc-identity.stderr` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/rustc-identity.stdout` (192 bytes; SHA-256 `e61cba8ded8c60e985f759f74a221c4773649021477d00b44c7af411eb8c218c`)
+- `iteration02/source-guard.json` (1665 bytes; SHA-256 `683e3606e6e955bd06841b90c00dfda883dbd2ef6cd7af19e97d5cf2b31085f8`)
+- `iteration02/width_and_metric.command.json` (7078 bytes; SHA-256 `daaf51c18a18d043b3a3b91eed4937f53227f7bb1c7ff1a4dd6ca23e25a8ecbb`)
+- `iteration02/width_and_metric.stderr` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
+- `iteration02/width_and_metric.stdout` (8325 bytes; SHA-256 `3d5a2bda3672b647ff15cb93e2a46d0452e9fa0331dad8b5d0e9afbedf675e78`)

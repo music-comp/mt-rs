@@ -93,3 +93,50 @@ This iteration's read-only Source custody is returned to Root before the closing
 1. **Did this slice deliver the capability Arc02 assigned?** The exact generic assignment implementation itself remains the same five-path C1 candidate, independently shown to work for its assigned capability by C1's original native/README proof. This refinement delivered the missing current-source projections and corrected S08 account; it did not alter or newly validate runtime behavior. The current revision is uncommitted and unaccepted at `7b265370…` plus the `db64eeb6…` five-path overlay; Root still owns pin/integration and CDC still owns independent disposition of this correction.
 2. **What did this refinement reveal that changes Arc02?** Nothing changes the Arc02 scope, sequence or dependency plan. C1 found no executable defect or new caller; exact current queries distinguish three generic caller paths from protected fixed-metric consumers. No `arc-plan.md` amendment is proposed. S09 and all later gates remain as already assigned.
 3. **Silent-drop diff: specified versus delivered.** The evidence-only refinement's requested current150 searches, complete raw lines, path classifications, source/body readback, coverage-header decoding, focused-argv uncertainty, nine-row account, inventory and handback are now recorded. Original query/coverage/report/argv claims and every C1 success/failure remain identifiable; their superseding status is explicit. No source/runtime scope or first-five ledger criterion changed. S01–S07 are independently reproduced by C1 and proposed for WV05 retention, with CDC deciding applicability; S08 is only CC-proposed after this repair; S09 remains open for independent slice acceptance, retrospective and Root's dated parent bubble-up. Arc02/A04 composition and slices08–14, Arc03 and Operator gates are not closed.
+
+
+# CC refinement02 return — conditional test import (2026-12-10 UTC)
+
+This is the actual return for the issued second refinement (`cc-prompt-iteration02.md`, SHA-256 `1a8ff889ca7b98c26d78d85ec0899fdc89d76d259d495dda9d99244edc935e8a`). The exact dirty candidate is based on accepted08 Source `38f2d98039edd5362077fc587abf95a450f6406b` on `release/0.7.x`, tree `266647d6682717b4680c7fbfefe5f786a58e5727999dd96cd86df019f293c007`. Only `crates/mt/tests/voice_leading/test_voice_leading.rs` changed: the unconditional `VoiceMovement` import was split into a module-level serde-gated import and the remaining group. The test module's functions/assertions and every other pinned Source input remain byte-exact. The candidate file is 24,362 bytes, SHA-256 `ed4d1ecd29c0f21bc944c30d5c99c8c18f5eb986845c8622b91e12c3458dc126`; its exact baseline transformation is proved in `artifacts/iteration02/source-guard.json`. All 166 input paths were checked; all 165 other tracked blobs match. Lock SHA-256 remains `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`. HEAD/index/remotes remain Root-owned; Source is dirty only at that allowed file.
+
+## Nine-row disposition at CC return
+
+| Row | CC proposal | Evidence and boundary |
+| --- | --- | --- |
+| S01 | done, retained historically | CDC C2 retained the independently reproduced C1 contract at its original source/date. CC08 ran no new behavioral test; no new claim is made. |
+| S02 | done, retained historically | CDC C2 retained original-source assignment/tie/input-preservation evidence. No generic algorithm or fixed matcher body changed here. |
+| S03 | done, retained historically | CDC C2 retained original-source symbolic-width and literal evidence. This import-only correction does not re-run it. |
+| S04 | done, retained historically | CDC C2 retained original-source oracle/overflow evidence. No accumulation or matcher code changed here. |
+| S05 | done, retained historically | CDC C2 retained original-source fixed matcher/fixture evidence. Its executable body and consumers remain protected. |
+| S06 | done, retained historically | CDC C2 retained original-source API/serde/docs evidence. The affected serde test import is separately recompiled below. |
+| S07 | open | CC reproduced the required warning-denied pre-edit default failure, then final formatting and four fresh isolated all-target Clippy feature states. Independent review must assess these affected checks and prior-gate applicability. No broad workspace, coverage or README gate was rerun. |
+| S08 | open | The exact one-file guard, full current 150-path query projections, classifications, artifact inventory and this nine-row packet are present; independent review remains pending. |
+| S09 | open | Distinct CDC review/retrospective and Root's pin/integration/parent update have not occurred. |
+
+Historical S01–S06 evidence remains attributed to its prior Source revisions and dates. Root's author QA of the separate A04 public consumer is not independent acceptance; CDC must run that consumer at this corrected Source and decide combined A04 applicability. The original warning and all previous failures/results remain preserved in the old report/log and current iteration artifacts.
+
+## Current checks
+
+The required pre-edit command `cargo clippy -p music-comp-mt --no-default-features --all-targets --locked -- -D warnings` exited 101 on the exact unused-import diagnostic for `VoiceMovement`. After the import repair, the first `cargo fmt --all -- --check` found only the rustfmt-required import order; I reordered the imports and reran the prescribed checks on the final candidate.
+
+- Final `cargo fmt --all -- --check`: exit 0.
+- Final `cargo clippy -p music-comp-mt --no-default-features --all-targets --locked -- -D warnings`: exit 0.
+- Final MIDI-only isolated all-target Clippy: exit 0.
+- Final serde-only isolated all-target Clippy: exit 0.
+- Final `cargo clippy -p music-comp-mt --all-features --all-targets --locked -- -D warnings`: exit 0.
+
+All Cargo runs used rustc/cargo/Clippy 1.95 and `/private/tmp/mt-rs-cc07-import-target`. Complete argv, UTC times, cwd, exit status, and unabridged raw stdout/stderr are preserved in `artifacts/iteration02/`. The four post-edit Clippy streams contain only normal Cargo progress and no lint warning. No test, broad native gate, or composition check was run by CC08.
+
+The final current projections cover all 150 tracked Rust/Markdown paths: assignment/ownership pattern returned 94 lines across 11 paths (SHA-256 `711161fd3439ec5a06c587bcc16edef29f7fbf1845ca26ea8a06270210e77f46`); width/metric pattern returned 81 lines across 14 paths (SHA-256 `3d5a2bda3672b647ff15cb93e2a46d0452e9fa0331dad8b5d0e9afbedf675e78`). Each matching row has one classification in `query-classifications.tsv`; the newly cfg-gated import accounts for the +1 row in each projection relative to pre-edit counts 93/11 and 80/14.
+
+## Current artifact inventory and stopped handback
+
+The 50 raw command, identity, query, guard, classification, and summary artifacts produced for this return are listed with byte sizes and hashes in `artifacts/iteration02/artifact-inventory.json`. This includes the required baseline failure, both initial and final formatting/Clippy attempts, both complete final projections, and whole raw output streams. `artifacts/execution.log` and this report retain their complete prior bytes as prefixes; both matched their issued prefix hashes before append. The first-five fields of all nine ledger rows are unchanged. Only the current state prose and S07–S09 evidence/notes were updated to keep those rows open for review.
+
+CC08 has stopped Source/native/target work and returned the exact dirty candidate plus `/private/tmp/mt-rs-cc07-import-target` to Root. No process is active in that target. No Git/index/ref/remote mutation or acceptance was performed. Root owns the next freeze/pin and independent CDC dispatch.
+
+## Bubble-up to the arc
+
+1. **Did this slice deliver its assigned Arc02 capability?** This refinement fixes the inherited conditional test-import warning in the existing generic assignment test owner and adds fresh compiler proof for all four isolated library feature states. The production capability, generic algorithm, fixed matcher, public API, docs and assignment behavior are unchanged. The candidate is stopped and unaccepted pending CDC review and Root pinning.
+2. **What did this execution reveal that the arc plan did not anticipate?** It confirmed the known07 compiler warning also exists on the actual accepted08 baseline and requires a small return to the original07 test owner after08 integration. It changes no Arc02 capability, scope or sequence; no Arc02 plan edit is proposed.
+3. **Silent-drop diff, specified versus delivered.** The one-file cfg import, formatting check, four isolated Clippy checks, current two full lexical projections, classifications, nine-row disposition, artifact inventory and handback are delivered. Independent acceptance, the current-source A04 combined consumer proof, CDC retrospective, Root integration, full Arc02 closure, remaining slices, Arc03, release and Operator gates remain open and assigned beyond this CC return; none is represented as complete.

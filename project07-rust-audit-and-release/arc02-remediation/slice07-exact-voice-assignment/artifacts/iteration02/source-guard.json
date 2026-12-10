@@ -1,0 +1,21 @@
+{
+  "pin_input_count": 166,
+  "all_non_target_inputs_equal": true,
+  "non_target_mismatches": [],
+  "source_file_exact_expected_transformation": true,
+  "expected_old_import_occurrences": 1,
+  "baseline_source_bytes": 24309,
+  "candidate_source_bytes": 24362,
+  "baseline_source_sha256": "842081e6c64408de7e584d6babc5fff9c7f9b1c05932c44d8f89ace50b0df183",
+  "candidate_source_sha256": "ed4d1ecd29c0f21bc944c30d5c99c8c18f5eb986845c8622b91e12c3458dc126",
+  "lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "expected_lock_sha256": "bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd",
+  "git_head": "38f2d98039edd5362077fc587abf95a450f6406b",
+  "expected_head": "38f2d98039edd5362077fc587abf95a450f6406b",
+  "branch": "release/0.7.x",
+  "expected_branch": "release/0.7.x",
+  "status_porcelain": " M crates/mt/tests/voice_leading/test_voice_leading.rs\n",
+  "diff_cached_exit": 0,
+  "target_diff": "diff --git a/crates/mt/tests/voice_leading/test_voice_leading.rs b/crates/mt/tests/voice_leading/test_voice_leading.rs\nindex b33cd24..5a12f0e 100644\n--- a/crates/mt/tests/voice_leading/test_voice_leading.rs\n+++ b/crates/mt/tests/voice_leading/test_voice_leading.rs\n@@ -1,7 +1,9 @@\n extern crate music_comp_mt as theory;\n use std::error::Error;\n use theory::note::{Note, NoteLetter, Pitch};\n-use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError, VoiceMovement};\n+#[cfg(feature = \"serde\")]\n+use theory::voice_leading::VoiceMovement;\n+use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};\n \n #[cfg(test)]\n mod voice_leading_tests {\n",
+  "first5_original_cells_unchanged": true
+}
