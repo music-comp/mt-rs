@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Eight bounded capabilities integrated/pushed through Source4871c6b; Slice08 is additionally independently accepted at166-input266647d6, awaiting Root integration. A04/original07 warning and combined finding composition remain open. Historical issue/status entries are preserved; the current table/latest bounded bubble-up govern.
+Status: active. Nine bounded capabilities integrated/pushed through Source38f2d98039edd5362077fc587abf95a450f6406b/166-input266647d6. Original07 refinement02 reopens its conditional-import compiler/account gates; A04 actual combined proof and higher finding composition remain open. Historical issue/status entries are preserved; current table/latest bounded bubble-up govern.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -23,8 +23,8 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and caller plumbing — independently accepted/integrated/pushed source1923fcf |
 | 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence and explicit fallback teaching — independently accepted C2/4922d4d5; integrated/pushed sourcecf6d5dd |
 | 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation — independently accepted C2/fd7daa59, integrated/pushed source7b265370; manual/release publication remain later owners |
-| 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy — independently accepted C2/db64eeb6, all9 rows done; integrated/pushed source4871c6b; combined A04 composition remains open |
-| 08 | A13 | Canonical set normal-order packing — independently accepted166-input266647d6 after refinement01, all9 rows done; Root integration pending; other repairs/composition remain open |
+| 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy — historical C2/db64eeb6 integrated4871c6b; current refinement02 on accepted08/38f2d98 reopens S07–S09 for conditional-import cleanup; A04 composition remains open |
+| 08 | A13 | Canonical set normal-order packing — independently accepted166-input266647d6 after refinement01, all9 rows done; integrated/pushed source38f2d98; other repairs/composition remain open |
 | 09 | A05 | Coherent finite harmonization/candidate/result repair |
 | 10 | A06 | Exact numeric figured-bass realization |
 | 11 | A07 | Correct documented counterpoint subset |
@@ -206,3 +206,9 @@ Root promoted the fully adopted08 packet to slice08-canonical-normal-order after
 3. **Silent-drop/remaining owners:** four product paths and all nine immutable criteria delivered with162 protected inputs exact. A04/import/core composition, result003/harmonization09, figured10, counterpoint11, CLI/examples12, package13, comprehensive manual/final README14, A10/Arc03/project/Operator gates remain open. All16 findings/15 capabilities and prior parent/history entries persist.
 
 - 2026-12-10 UTC v1.30 — Slice08 first full independent gate accepts A13 at266647d6 after records-only refinement01. Current table/A13 child status updated because exact finite/native/public proof establishes the assigned normal-order capability; Root integration pending. Original07 warning/composition and higher gates remain separately open. No new scope, slice, API, dependency or convention change.
+
+## Root08 integration and original07 refinement02 issue —2026-12-10 UTC
+
+Root read/guarded all08 independent acceptance records, published1cc7c58 and integrated/pushed exact4pathSource38f2d98039edd5362077fc587abf95a450f6406b;166committed blobs match accepted266647d6/lockbd95283. Nine bounded capabilities are now integrated; A04/fullcomposition remains open. Root opens original07 next iteration02, preserving original9criteria/fullhistory and2/5uponexecution, for sole serde-only VoiceMovement cfgimport at actual38f2d98. Existing prepared CC08 LunaHigh implements this original07 correction after publication/fulltransfer; CDC SolHigh independently decides retention/affectedcompiler/currentqueries/all9/retro and real5run publicA04composition. No concurrent Source/native owner. No09issue until accepted07followthrough/A04; all09–14/Arc03/project/Operator duties persist.
+
+- 2026-12-10 UTC v1.31 — actual08 integration and original07 bounded correction issue; no new finding/capability/criterion/scope waiver or release claim.
