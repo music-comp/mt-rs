@@ -1,0 +1,424 @@
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/tests/cli_tests.rs:6:    Command::new(env!("CARGO_BIN_EXE_mt"))
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:58:    version = env!("CARGO_PKG_VERSION"),
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:447:                "  {} root={} — coverage {}/{} ({:.0}%), PCs {:?}\n",
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:450:                ps.coverage_ratio().0,
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:451:                ps.coverage_ratio().1,
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:452:                ps.coverage() * 100.0,
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:468:                ps.coverage_ratio().0,
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:469:                ps.coverage_ratio().1,
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:522:        coverage_ratio: (u8, u8),
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:582:                    coverage_ratio: ps.coverage_ratio(),
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:628:            version: env!("CARGO_PKG_VERSION").to_string(),
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:633:    serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!("JSON error: {}", e)))
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:695:            // exhaustiveness; exempt from the coverage gate.
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:750:        GeodesicFormat::Json => serde_json::to_string_pretty(&dist)
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:911:        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:927:        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:1086:            serde_json::from_str(&run(default_cli).unwrap()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:1088:            serde_json::from_str(&run(transposed_cli).unwrap()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt-cli/src/cli.rs:1158:        let parsed: GeodesicDistribution = serde_json::from_str(&output).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/oth_ridge_verify.rs:13://! cargo run --release -p music-comp-mt --example oth_ridge_verify
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:5:Achieve **95%+ test coverage** through systematic, intelligent test development. Do not stop until this threshold is met.
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:11:- Target: **95%+ line coverage** minimum
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:80:  1. Run coverage: `cargo llvm-cov --html`
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:81:  2. Open coverage report
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:85:  6. Re-run coverage
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:96:  4. Re-run full coverage
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:273:- Verify cargo test includes all test files
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:281:- Use `cargo test --lib` for fast unit tests
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:298:When reading `cargo llvm-cov --html`:
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:334:- [ ] Overall coverage ≥ 95%
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:335:- [ ] All modules ≥ 90% coverage (no stragglers)
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:348:WHILE coverage < 95%:
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:349:    1. Run: cargo llvm-cov --html
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:350:    2. Open: target/llvm-cov/html/index.html
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:354:    6. Run: cargo test
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:357:    9. Re-run coverage
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:371:❌ **Don't:** Skip tests because coverage is "high enough"
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:380:❌ **Don't:** Write tests that don't actually test anything (just for coverage)
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:386:❌ **Don't:** Give up at 80% coverage
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:396:$ cargo llvm-cov --summary-only
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:400:$ cargo llvm-cov --html
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:401:Opening target/llvm-cov/html/index.html...
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:422:$ cargo test
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:435:$ cargo test
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:440:$ cargo llvm-cov --summary-only
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:469:[ ] No module below 90% coverage
+/tmp/mt-rs-root11-candidate2/assets/ai/CLAUDE-CODE-COVERAGE.md:478:[ ] CI/CD pipeline includes coverage checks
+/tmp/mt-rs-root11-candidate2/README.md:4:[![Coverage](https://img.shields.io/badge/coverage-96%25-brightgreen)](https://github.com/music-comp/mt-rs)
+/tmp/mt-rs-root11-candidate2/README.md:5:[![Crates.io](https://img.shields.io/crates/v/music-comp-mt.svg)](https://crates.io/crates/music-comp-mt)
+/tmp/mt-rs-root11-candidate2/README.md:6:[![Documentation](https://docs.rs/music-comp-mt/badge.svg)](https://docs.rs/music-comp-mt)
+/tmp/mt-rs-root11-candidate2/README.md:7:[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+/tmp/mt-rs-root11-candidate2/README.md:25:music-comp-mt = "0.6"
+/tmp/mt-rs-root11-candidate2/README.md:64:cargo install music-comp-mt-cli
+/tmp/mt-rs-root11-candidate2/README.md:228:music-comp-mt = { version = "0.6", features = ["serde", "midi"] }
+/tmp/mt-rs-root11-candidate2/README.md:710:assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes
+/tmp/mt-rs-root11-candidate2/README.md:718:`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.
+/tmp/mt-rs-root11-candidate2/README.md:744:Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`
+/tmp/mt-rs-root11-candidate2/README.md:770:the public API end-to-end. They're auto-discovered by Cargo, so the standard
+/tmp/mt-rs-root11-candidate2/README.md:771:`cargo run --example` workflow applies:
+/tmp/mt-rs-root11-candidate2/README.md:775:cargo run -p music-comp-mt --example
+/tmp/mt-rs-root11-candidate2/README.md:780:cargo run -p music-comp-mt --example farthest
+/tmp/mt-rs-root11-candidate2/README.md:787:cargo run -p music-comp-mt --example oth_ridge_verify --release
+/tmp/mt-rs-root11-candidate2/README.md:790:The `-p music-comp-mt` selector tells Cargo which workspace member owns the
+/tmp/mt-rs-root11-candidate2/README.md:791:example; without it Cargo asks you to disambiguate.
+/tmp/mt-rs-root11-candidate2/README.md:800:make coverage     # Generate coverage report (96%+)
+/tmp/mt-rs-root11-candidate2/README.md:802:make check-all    # Build + lint + coverage + docs
+/tmp/mt-rs-root11-candidate2/README.md:808:Cargo.toml              workspace root
+/tmp/mt-rs-root11-candidate2/README.md:810:  mt/                   library crate (music-comp-mt)
+/tmp/mt-rs-root11-candidate2/README.md:821:  mt-cli/               binary crate (music-comp-mt-cli)
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:549:        let value = serde_json::to_value(Chord::default()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:550:        assert!(serde_json::from_value::<Chord>(value.clone()).is_ok());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:553:        assert!(serde_json::from_value::<Chord>(missing).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:555:        unknown["extra"] = serde_json::json!(true);
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:556:        assert!(serde_json::from_value::<Chord>(unknown).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:558:        stale["intervals"][0]["quality"] = serde_json::json!("Minor");
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:559:        assert!(serde_json::from_value::<Chord>(stale).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:561:        inversion["inversion"] = serde_json::json!(255);
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:562:        assert!(serde_json::from_value::<Chord>(inversion).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:564:        equivalent["quality"] = serde_json::json!("Dominant");
+/tmp/mt-rs-root11-candidate2/crates/mt/src/chord/mod.rs:565:        assert!(serde_json::from_value::<Chord>(equivalent).is_ok());
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/geodesic.rs:7://!   cargo run -p music-comp-mt --example geodesic -- \
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/geodesic.rs:9://!   cargo run -p music-comp-mt --example geodesic -- \
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/geodesic.rs:12://!   cargo run -p music-comp-mt --example geodesic -- \
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/geodesic.rs:19:use midly::num::{u15, u24, u28, u4, u7};
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/geodesic.rs:20:use midly::{
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/orbit_progression.rs:8://!   cargo run -p music-comp-mt --example orbit_progression -- --input <file>
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/orbit_progression.rs:9://!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --root-pitch C3
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/orbit_progression.rs:10://!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --root-pitch C3 --inversion 2
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/orbit_progression.rs:11://!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --export-midi out.mid
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/orbit_progression.rs:17:use midly::num::{u15, u24, u28, u4, u7};
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/orbit_progression.rs:18:use midly::{
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/harmonize_melody.rs:4://!   cargo run -p music-comp-mt --example harmonize_melody
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/harmonize_melody.rs:5://!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/harmonize_melody.rs:6://!   cargo run -p music-comp-mt --example harmonize_melody -- --export-midi output.mid
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/harmonize_melody.rs:7://!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional --export-midi output.mid
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/harmonize_melody.rs:13:use midly::num::{u15, u24, u28, u4, u7};
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/harmonize_melody.rs:14:use midly::{
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:15:3. **`assets/ai/CLAUDE-CODE-COVERAGE.md`** - Comprehensive test coverage guide
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:22:cargo build                          # build library + CLI
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:23:cargo build --features midi          # build with midi_pitch() support
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:24:cargo test                           # run all tests (846+ default, 851+ midi)
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:25:cargo test --features midi           # include midi_pitch tests
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:26:cargo test chord::test_chord         # run a specific test module
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:27:cargo test --test tests              # run only integration tests
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:28:cargo clippy --all-targets           # lint (zero warnings expected; gate any new work on "0 new warnings")
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:30:cargo run -- scale C Ionian          # CLI: generate scale
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:31:cargo run -- chord C# "Dominant Eleventh"  # CLI: generate chord
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:32:cargo run -- scale list              # CLI: list available scales
+/tmp/mt-rs-root11-candidate2/CLAUDE.md:33:cargo run -- chord list              # CLI: list available chords
+/tmp/mt-rs-root11-candidate2/crates/mt/examples/distance_matrix.rs:23://! cargo run --release -p music-comp-mt --example distance_matrix \
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/display.rs:55:        // match exhaustiveness; exempt from the coverage gate.
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:495:        let value = serde_json::to_value(&violation).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:498:            serde_json::json!({"position": 2, "rule": "closing", "description": "example"})
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:505:            serde_json::to_value(&report).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:506:            serde_json::json!({"valid": false, "violations": [{"position": 2, "rule": "closing", "description": "example"}]})
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:508:        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({"valid": true, "violations": [{"position": 999, "rule": "future-rule", "description": "external passive data"}]})).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:513:            serde_json::from_value(serde_json::json!({"valid": false, "violations": []})).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:519:            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:527:            serde_json::from_str::<CounterpointResult>(
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/counterpoint/test_counterpoint.rs:528:                &serde_json::to_string(&generated_with_violation).unwrap()
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:554:        let value = serde_json::to_value(&scale).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:555:        assert!(serde_json::from_value::<Scale>(value.clone()).is_ok());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:558:        assert!(serde_json::from_value::<Scale>(missing_mode).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:560:        unknown["extra"] = serde_json::json!(true);
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:561:        assert!(serde_json::from_value::<Scale>(unknown).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:563:        incompatible["mode"] = serde_json::json!("PentatonicMajor");
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:564:        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:566:        noncanonical["intervals"][0]["quality"] = serde_json::json!("Minor");
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:567:        assert!(serde_json::from_value::<Scale>(noncanonical).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:569:        equivalent["mode"] = serde_json::json!("Ionian");
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:570:        assert!(serde_json::from_value::<Scale>(equivalent).is_ok());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:580:        let mut stale = serde_json::to_value(ascending).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:581:        stale["direction"] = serde_json::json!("Descending");
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:582:        assert!(serde_json::from_value::<Scale>(stale).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:591:        let mut equivalent_direction = serde_json::to_value(diatonic).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:592:        equivalent_direction["direction"] = serde_json::json!("Descending");
+/tmp/mt-rs-root11-candidate2/crates/mt/src/scale/mod.rs:593:        assert!(serde_json::from_value::<Scale>(equivalent_direction).is_ok());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_centrality.rs:48:    let fixture: serde_json::Value =
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_centrality.rs:49:        serde_json::from_str(include_str!("centrality_expected.json")).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_centrality.rs:76:        let pcs: [u8; 4] = serde_json::from_value(row["pcs"].clone())
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/voice_leading/test_voice_leading.rs:637:            let value = serde_json::to_value(result).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/voice_leading/test_voice_leading.rs:653:            let decoded: VoiceLeading = serde_json::from_value(value.clone()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/voice_leading/test_voice_leading.rs:659:                .insert("future".into(), serde_json::json!(true));
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/voice_leading/test_voice_leading.rs:663:                .insert("future_movement".into(), serde_json::json!(1));
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/voice_leading/test_voice_leading.rs:664:            let with_unknown = serde_json::from_value::<VoiceLeading>(with_unknown).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/voice_leading/test_voice_leading.rs:671:        let wrong_positive: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/voice_leading/test_voice_leading.rs:674:        let wrong_negative: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/voice_leading/test_voice_leading.rs:677:        let negative_total: Result<VoiceLeading, _> = serde_json::from_value(serde_json::json!({
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:237:        use serde_json::json;
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:239:        let mut value = serde_json::to_value(&original).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:240:        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:280:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:283:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:286:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:289:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:292:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:295:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:301:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:311:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:323:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:326:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:330:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:340:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:343:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:346:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:362:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:365:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:368:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:370:            serde_json::from_str::<BaseSpace>(r#"{"chords":[],"chords":[],"adjacency":[]}"#)
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:377:        let normalized: BaseSpace = serde_json::from_value(value).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:388:        use serde_json::json;
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:391:        let canonical = serde_json::to_value(&original).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:397:        bad["chords"][0] = serde_json::to_value(valid_but_illegal).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:398:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:402:        assert!(serde_json::from_value::<BaseSpace>(missing_row).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:409:        assert!(serde_json::from_value::<BaseSpace>(extra_row).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:414:        assert!(serde_json::from_value::<BaseSpace>(both_empty).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:417:        assert!(serde_json::from_value::<BaseSpace>(only_chords_empty).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:420:        assert!(serde_json::from_value::<BaseSpace>(only_adjacency_empty).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:422:        let chords = serde_json::to_string(&canonical["chords"]).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:423:        let adjacency = serde_json::to_string(&canonical["adjacency"]).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_base_space.rs:426:        assert!(serde_json::from_str::<BaseSpace>(&duplicate_key).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:523:    let pc: PcChord = serde_json::from_str(r#"{"pcs":[9,0,7,2]}"#).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:526:        serde_json::to_value(pc).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:527:        serde_json::json!({"pcs":[0,2,7,9]})
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:529:    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,0,7,9]}"#).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:530:    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,2,7,9],"extra":1}"#).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:532:    let voice: VoicedChord = serde_json::from_str(r#"{"pitches":[0,12,24,36]}"#).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:534:    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,2,1,3]}"#).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:535:    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,1,2,128]}"#).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:538:    let scale_json = serde_json::to_value(scale).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:540:        serde_json::from_value::<theory::quintal::ChordScale>(scale_json.clone()).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:543:    assert!(serde_json::from_value::<theory::quintal::ChordScale>(
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:544:        serde_json::json!({"pcs":[0,2,7,9],"steps":[2,5,2,2]})
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:548:        serde_json::from_value::<QuartalVoicedChord>(serde_json::json!({"pitches":[0,2,1,3]}))
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:557:    let json = serde_json::to_string(&value).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:562:    assert_eq!(serde_json::from_str::<PcStack>(&json).unwrap(), value);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:566:    let quintal_json = serde_json::to_value(quintal).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:569:        serde_json::json!({
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:575:        serde_json::from_value::<PcStack>(quintal_json).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:581:    let quartal_json = serde_json::to_value(quartal).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:584:        serde_json::json!({
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:590:        serde_json::from_value::<PcStack>(quartal_json).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_stack_contract.rs:603:            serde_json::from_str::<PcStack>(invalid).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:346:    assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:356:    assert_eq!(wt.unwrap().coverage_ratio(), (4, 6));
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:360:fn test_parent_scales_sorted_by_coverage_desc() {
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:364:            pair[0].coverage() >= pair[1].coverage(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:365:            "parent scales should be sorted by coverage descending"
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:460:            assert_eq!(scale.coverage_ratio(), (4, expected.len() as u8));
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:461:            assert!(scale.coverage().is_finite());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:701:            assert_eq!(parent.coverage_ratio(), (4, pcs.len() as u8));
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:714:    use serde_json::json;
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:716:    let mode_json = serde_json::to_value(mode).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:718:        serde_json::from_value::<OthMode>(mode_json.clone()).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:728:        assert!(serde_json::from_value::<OthMode>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:732:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:735:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:738:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:741:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:744:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:745:    assert!(serde_json::from_str::<OthMode>(
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:749:    assert!(serde_json::from_str::<OthMode>(
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:754:    let q686_wire = serde_json::to_value(q686_r2).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:756:        serde_json::from_value::<OthMode>(q686_wire).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:761:    let parent_json = serde_json::to_value(&parent).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:763:        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:767:    bad["coverage_num"] = json!(8);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:768:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:776:        ("coverage_den", json!(8)),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:777:        ("coverage_num", json!(1)),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:778:        ("coverage_den", json!(2)),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:779:        ("coverage_den", json!(3)),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:784:            serde_json::from_value::<ParentScale>(invalid).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:789:    bad["coverage_den"] = json!(10);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:790:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:793:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:794:    assert!(serde_json::from_str::<ParentScale>(
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:795:        r#"{"scale_type":"PentatonicMajor","root":0,"root":0,"cardinality":5,"pcs":[0,2,4,7,9],"coverage_num":4,"coverage_den":5}"#
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:800:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:803:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:806:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:818:        let wire = serde_json::to_value(&scale).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:819:        assert_eq!(serde_json::from_value::<ParentScale>(wire).unwrap(), scale);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:824:        let wire = serde_json::to_value(&snapshot).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:826:            serde_json::from_value::<theory::quintal::OrbitModes>(wire).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:833:    let value = serde_json::to_value(&om).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:835:        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:840:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:844:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:847:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:850:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:853:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:854:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:860:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:863:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:866:        {"scale_type":"Octatonic","root":2,"cardinality":8,"pcs":[0,2,3,5,6,8,9,11],"coverage_num":4,"coverage_den":8},
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:867:        {"scale_type":"Octatonic","root":0,"cardinality":8,"pcs":[0,2,3,5,6,8,9,11],"coverage_num":4,"coverage_den":8}
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:869:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:873:    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:875:        serde_json::to_value(&q777_parents[4]).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:876:        serde_json::to_value(&q777_parents[2]).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:877:        serde_json::to_value(&q777_parents[0]).unwrap()
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:879:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:896:    let mut duplicate_contained = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:897:    let valid_parent = serde_json::to_value(&q777_parents[0]).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:899:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(duplicate_contained).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:902:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:905:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:906:    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:908:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:914:    use serde_json::json;
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:916:    let canonical_mode = serde_json::to_value(OthMode::new(Orbit::Q777, 0).unwrap()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:921:            serde_json::from_value::<OthMode>(short).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:928:            serde_json::from_value::<OthMode>(long).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:948:        let mut wire = serde_json::to_value(scale).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:949:        wire["coverage_num"] = json!(equivalent_ratio.0);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:950:        wire["coverage_den"] = json!(equivalent_ratio.1);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:952:            serde_json::from_value::<ParentScale>(wire).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:978:        let mut outer = serde_json::to_value(orbit_modes(&left)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:979:        let other = serde_json::to_value(orbit_modes(&right)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:982:            serde_json::from_value::<theory::quintal::OrbitModes>(outer).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:989:    let canonical = serde_json::to_string(&orbit_modes(&Orbit::Q777)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:994:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(&duplicate).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:997:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(legacy_composite_invalid).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1003:    use serde_json::json;
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1007:    assert!(valid_uncontained.coverage().is_finite());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1008:    assert_eq!(valid_uncontained.coverage_ratio(), (4, 5));
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1009:    let mut q777 = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1010:    q777["parent_scales"] = json!([serde_json::to_value(valid_uncontained).unwrap()]);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1011:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(q777).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1015:    let mut summit = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1017:        serde_json::to_value(summit_f).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1018:        serde_json::to_value(summit_c).unwrap()
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1020:    let summit: theory::quintal::OrbitModes = serde_json::from_value(summit).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1032:    let mut saddle = serde_json::to_value(orbit_modes(&Orbit::Q686)).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1034:        serde_json::to_value(saddle_root_2).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1035:        serde_json::to_value(saddle_root_0).unwrap()
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/quintal/test_modes.rs:1037:    let saddle: theory::quintal::OrbitModes = serde_json::from_value(saddle).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:614:        let value = serde_json::to_value(&scale).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:618:            serde_json::from_value::<Scale>(value.clone()).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:622:        let json = serde_json::to_string(&value).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:634:                serde_json::from_value::<Scale>(missing).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:639:                serde_json::from_str::<Scale>(&duplicate).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:645:        unknown["extra"] = serde_json::json!(true);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:646:        assert!(serde_json::from_value::<Scale>(unknown).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:648:        let mut incompatible = serde_json::to_value(Scale::default()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:649:        incompatible["mode"] = serde_json::json!("HarmonicMinor");
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:650:        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:653:        stale_melodic_direction["direction"] = serde_json::json!("Descending");
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:654:        assert!(serde_json::from_value::<Scale>(stale_melodic_direction).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:656:        let mut stale_recipe = serde_json::to_value(Scale::default()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:657:        stale_recipe["intervals"][0]["semitone_count"] = serde_json::json!(3);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:658:        assert!(serde_json::from_value::<Scale>(stale_recipe).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:660:        let mut equivalent_direction = serde_json::to_value(Scale::default()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:661:        equivalent_direction["direction"] = serde_json::json!("Descending");
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:662:        let decoded = serde_json::from_value::<Scale>(equivalent_direction).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:674:        let high_wire = serde_json::to_value(&high).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/scale/test_scale.rs:675:        assert_eq!(serde_json::from_value::<Scale>(high_wire).unwrap(), high);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1079:            serde_json::from_value(serde_json::json!({"interval": 3, "accidental": 1})).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1082:        let figure_wire = serde_json::json!({"interval": 3, "accidental": 1});
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1083:        assert_eq!(serde_json::to_value(&figure).unwrap(), figure_wire);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1085:            serde_json::from_value::<Figure>(figure_wire).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1089:            serde_json::from_value(serde_json::json!({"interval": 0, "accidental": 0})).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1103:        let duplicate: Vec<Figure> = serde_json::from_value(serde_json::json!([
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1121:        assert!(serde_json::from_value::<Figure>(
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1122:            serde_json::json!({"interval": 256, "accidental": 0})
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1125:        assert!(serde_json::from_value::<Figure>(
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1126:            serde_json::json!({"interval": 3, "accidental": 128})
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1130:        let value = serde_json::json!({
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1134:        let mut report: Realization = serde_json::from_value(value.clone()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1135:        assert_eq!(serde_json::to_value(&report).unwrap(), value);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1140:        let below_bass = serde_json::json!({
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/figured_bass/test_figured_bass.rs:1144:        let decoded: Realization = serde_json::from_value(below_bass).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/src/set_class/mod.rs:176:        let value = serde_json::to_value(set).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/src/set_class/mod.rs:178:        duplicate["pcs"] = serde_json::json!([7, 0, 7, 2]);
+/tmp/mt-rs-root11-candidate2/crates/mt/src/set_class/mod.rs:179:        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/src/set_class/mod.rs:182:        unknown["ignored"] = serde_json::json!(true);
+/tmp/mt-rs-root11-candidate2/crates/mt/src/set_class/mod.rs:183:        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/set_class/mod.rs:185:        out_of_range["pcs"] = serde_json::json!([255]);
+/tmp/mt-rs-root11-candidate2/crates/mt/src/set_class/mod.rs:186:        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/src/set_class/mod.rs:189:        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/note/test_pitch.rs:396:        let json = serde_json::to_string(&pitch).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/note/test_pitch.rs:397:        let deserialized: Pitch = serde_json::from_str(&json).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/note/test_pitch.rs:405:        let json = serde_json::to_string(&chord).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/note/test_pitch.rs:406:        let deserialized: theory::chord::Chord = serde_json::from_str(&json).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:306:/// coverage ratio `4 / cardinality` are derived from that set. For
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:449:    /// Returns coverage as a float ratio (for example, 4/5 = 0.8), for display only.
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:450:    pub fn coverage(&self) -> f32 {
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:454:    /// Returns the exact, unreduced integer coverage ratio `(4, cardinality)`.
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:455:    pub fn coverage_ratio(&self) -> (u8, u8) {
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:472:            coverage_num: u8,
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:473:            coverage_den: u8,
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:480:            coverage_num: 4,
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:481:            coverage_den: self.cardinality(),
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:500:            coverage_num: u8,
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:501:            coverage_den: u8,
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:509:            || wire.coverage_num != 4
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:510:            || wire.coverage_den != canonical.cardinality()
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:513:                "parent scale fields and coverage must match the canonical named scale",
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:989:        assert_eq!(ps.coverage_ratio(), (4, 5));
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:990:        assert!((ps.coverage() - 0.8).abs() < f32::EPSILON);
+/tmp/mt-rs-root11-candidate2/crates/mt/src/quintal/modes.rs:1080:        assert_eq!(pent.unwrap().coverage_ratio(), (4, 5));
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:445:    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:451:    assert_eq!(serde_json::to_string(&decoded_a_b_a).unwrap(), valid_a_b_a);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:454:    let value: Harmonization = serde_json::from_str(valid).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:456:    assert_eq!(serde_json::to_string(&value).unwrap(), valid);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:482:            serde_json::from_str::<Harmonization>(invalid).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:498:            let json = serde_json::to_string(&value).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:500:                serde_json::from_str::<$type>(&json).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:574:    let q_json = serde_json::to_string(&q_operation).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:579:    let q_decoded = serde_json::from_str::<HarmonizeError>(&q_json).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:580:    assert_eq!(serde_json::to_string(&q_decoded).unwrap(), q_json);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:600:    let q4_json = serde_json::to_string(&q4_operation).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:605:    let q4_decoded = serde_json::from_str::<HarmonizeError>(&q4_json).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:606:    assert_eq!(serde_json::to_string(&q4_decoded).unwrap(), q4_json);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:634:    let projection_json = serde_json::to_string(&projection).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:635:    let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:637:        serde_json::to_string(&projection_decoded).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:708:        let json = serde_json::to_string(&value).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:709:        let decoded = serde_json::from_str::<HarmonizeError>(&json).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/harmonize/test_harmonize.rs:710:        assert_eq!(serde_json::to_string(&decoded).unwrap(), json);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:10:    fn json_u8_array(value: &serde_json::Value) -> Vec<u8> {
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:125:        let fixture: serde_json::Value =
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:126:            serde_json::from_str(include_str!("normal_order_expected.json")).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:438:        let value = serde_json::to_value(&set).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:441:            serde_json::from_value::<PitchClassSet>(value.clone()).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:445:        let unsorted_repeated = serde_json::json!({ "pcs": [7, 0, 7, 2] });
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:447:            serde_json::from_value::<PitchClassSet>(unsorted_repeated).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:451:        let with_unknown = serde_json::json!({ "pcs": [0, 2, 7], "ignored": true });
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:453:            serde_json::from_value::<PitchClassSet>(with_unknown).unwrap(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:457:        let out_of_range = serde_json::json!({ "pcs": [255] });
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:458:        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:459:        let missing = serde_json::json!({});
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:460:        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:462:        let json = serde_json::to_string(&value).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/set_class/test_set_class.rs:464:        assert!(serde_json::from_str::<PitchClassSet>(&duplicate).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/coverage.rs:141:// Interval Display coverage
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/coverage.rs:188:// Pitch coverage gaps (from_str, try_parse edge cases, Display)
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/coverage.rs:290:// PitchSymbol Display coverage
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/coverage.rs:299:// Chord coverage gaps
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/coverage.rs:502:// Interval invert coverage
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/coverage.rs:549:// print_notes coverage (Notes trait default method)
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:562:        let wire = serde_json::to_value(&chord).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:565:        let decoded = serde_json::from_value::<Chord>(wire.clone()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:578:        invalid["inversion"] = serde_json::json!(3);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:579:        assert!(serde_json::from_value::<Chord>(invalid).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:585:        let value = serde_json::to_value(Chord::default()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:586:        let decoded = serde_json::from_value::<Chord>(value.clone()).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:589:        let json = serde_json::to_string(&value).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:601:                serde_json::from_value::<Chord>(missing).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:606:                serde_json::from_str::<Chord>(&duplicate).is_err(),
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:612:        unknown["extra"] = serde_json::json!(true);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:613:        assert!(serde_json::from_value::<Chord>(unknown).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:616:        stale_kind["quality"] = serde_json::json!("Minor");
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:617:        assert!(serde_json::from_value::<Chord>(stale_kind).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:620:        stale_interval_metadata["intervals"][0]["quality"] = serde_json::json!("Minor");
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:621:        assert!(serde_json::from_value::<Chord>(stale_interval_metadata).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:624:        inversion["inversion"] = serde_json::json!(255);
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:625:        assert!(serde_json::from_value::<Chord>(inversion).is_err());
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:628:        equivalent["quality"] = serde_json::json!("Dominant");
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:629:        let equivalent = serde_json::from_value::<Chord>(equivalent).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:642:        let high_wire = serde_json::to_value(&high).unwrap();
+/tmp/mt-rs-root11-candidate2/crates/mt/tests/chord/test_chord.rs:643:        let high_decoded = serde_json::from_value::<Chord>(high_wire).unwrap();
