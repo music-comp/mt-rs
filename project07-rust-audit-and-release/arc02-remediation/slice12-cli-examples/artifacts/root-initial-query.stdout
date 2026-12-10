@@ -1,0 +1,250 @@
+crates/mt-cli/src/main.rs:9:        Ok(output) => print!("{}", output),
+crates/mt-cli/src/main.rs:11:            eprintln!("error: {}", e);
+crates/mt-cli/src/main.rs:12:            std::process::exit(1);
+crates/mt/examples/farthest.rs:13:    println!("Distance distribution from C-D-G-A {:?}:", from.pcs());
+crates/mt/examples/farthest.rs:16:        println!("  d={}: {} chords", d, set.len());
+crates/mt/examples/farthest.rs:19:    println!("  total: {}", total);
+crates/mt/examples/farthest.rs:22:    println!("\nFarthest chords (d={}):", dmax);
+crates/mt/examples/farthest.rs:26:        println!("  {:?} - {} geodesics", pcs, g);
+crates/mt/examples/farthest.rs:36:        println!("\nMax geodesics at d=6: {}", max_g);
+crates/mt/examples/farthest.rs:42:    println!("\nSaddle chords (n={}):", cr.len());
+crates/mt/examples/farthest.rs:45:        println!("  {:?} bc={:.6}", c.pcs(), v);
+README.md:513:assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);
+README.md:519:assert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);
+README.md:738:println!("Best progression: {} semitones total movement", results[0].total_movement());
+README.md:740:    println!("  {:?}", chord.pitches());
+crates/mt-cli/src/cli.rs:157:pub enum CliError {
+crates/mt-cli/src/cli.rs:164:impl fmt::Display for CliError {
+crates/mt-cli/src/cli.rs:167:            CliError::Scale(msg) => write!(f, "{}", msg),
+crates/mt-cli/src/cli.rs:168:            CliError::Chord(msg) => write!(f, "{}", msg),
+crates/mt-cli/src/cli.rs:169:            CliError::MissingArgs(msg) => write!(f, "{}", msg),
+crates/mt-cli/src/cli.rs:170:            CliError::Oth(msg) => write!(f, "{}", msg),
+crates/mt-cli/src/cli.rs:176:pub fn run(cli: Cli) -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:192:) -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:202:        return Err(CliError::MissingArgs(
+crates/mt-cli/src/cli.rs:217:            .map_err(|e| CliError::Scale(e.to_string())),
+crates/mt-cli/src/cli.rs:218:        Err(e) => Err(CliError::Scale(format!("{}", e))),
+crates/mt-cli/src/cli.rs:222:fn run_chord(action: Option<ChordAction>, args: Vec<String>) -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:232:        return Err(CliError::MissingArgs(
+crates/mt-cli/src/cli.rs:241:            .map_err(|e| CliError::Chord(e.to_string())),
+crates/mt-cli/src/cli.rs:242:        Err(e) => Err(CliError::Chord(format!("{}", e))),
+crates/mt-cli/src/cli.rs:249:fn parse_orbit(s: &str) -> Result<Orbit, CliError> {
+crates/mt-cli/src/cli.rs:255:    Err(CliError::Oth(format!("unknown orbit: {}", s)))
+crates/mt-cli/src/cli.rs:289:fn run_oth(action: OthAction) -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:294:        OthAction::Verify => run_oth_verify(),
+crates/mt-cli/src/cli.rs:295:        OthAction::Export => run_oth_export(),
+crates/mt-cli/src/cli.rs:307:) -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:331:        let orbit = parse_orbit(&orbit_str)?;
+crates/mt-cli/src/cli.rs:417:fn run_oth_orbits() -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:435:fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:439:        let orbit = parse_orbit(&orbit_str)?;
+crates/mt-cli/src/cli.rs:443:            .map_err(|e| CliError::Oth(format!("parent-scale analysis failed: {e}")))?;
+crates/mt-cli/src/cli.rs:479:fn run_oth_export() -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:510:        prime_form: [u8; 4],
+crates/mt-cli/src/cli.rs:574:                .map_err(|e| CliError::Oth(format!("parent-scale analysis failed: {e}")))?;
+crates/mt-cli/src/cli.rs:605:                prime_form: repr_pcs,
+crates/mt-cli/src/cli.rs:633:    serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!("JSON error: {}", e)))
+crates/mt-cli/src/cli.rs:636:fn run_oth_verify() -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:659:fn parse_four<F>(input: &str, parse_token: F, label: &str) -> Result<[u8; 4], CliError>
+crates/mt-cli/src/cli.rs:665:        return Err(CliError::Oth(format!(
+crates/mt-cli/src/cli.rs:674:            parse_token(tok).ok_or_else(|| CliError::Oth(format!("invalid {label} {:?}", tok)))?;
+crates/mt-cli/src/cli.rs:683:) -> Result<PcChord, CliError> {
+crates/mt-cli/src/cli.rs:696:            return Err(CliError::Oth(
+crates/mt-cli/src/cli.rs:702:        .map_err(|e| CliError::Oth(format!("invalid source chord {:?}: {e:?}", pcs)))
+crates/mt-cli/src/cli.rs:743:) -> Result<String, CliError> {
+crates/mt-cli/src/cli.rs:747:        .ok_or_else(|| CliError::Oth("source chord is not in the base space".into()))?;
+crates/mt-cli/src/cli.rs:755:            .map_err(|e| CliError::Oth(format!("json serialization failed: {e}"))),
+crates/mt-cli/src/cli.rs:791:    // ─── parse_orbit ────────────────────────────────────────────────────
+crates/mt-cli/src/cli.rs:795:        let orbit = parse_orbit("Q777").unwrap();
+crates/mt-cli/src/cli.rs:801:        let orbit = parse_orbit("Q686").unwrap();
+crates/mt-cli/src/cli.rs:807:        assert!(parse_orbit("Q999").is_err());
+crates/mt-cli/src/cli.rs:810:    // ─── run_oth_verify ─────────────────────────────────────────────────
+crates/mt-cli/src/cli.rs:814:        let output = run_oth_verify().unwrap();
+crates/mt-cli/src/cli.rs:906:    // ─── run_oth_export ─────────────────────────────────────────────────
+crates/mt-cli/src/cli.rs:910:        let output = run_oth_export().unwrap();
+crates/mt-cli/src/cli.rs:926:        let output = run_oth_export().unwrap();
+crates/mt-cli/src/cli.rs:959:    // ─── CliError display ───────────────────────────────────────────────
+crates/mt-cli/src/cli.rs:963:        let err = CliError::Oth("test error".into());
+crates/mt-cli/src/cli.rs:1111:    /// Invalid note token returns a `CliError::Oth` mentioning the failure.
+crates/mt-cli/src/cli.rs:1135:    /// Invalid pitch-class token via `--from-pcs` returns a `CliError::Oth`
+crates/mt/examples/geodesic.rs:154:fn render_geodesic(
+crates/mt/examples/geodesic.rs:239:    println!("{}", label);
+crates/mt/examples/geodesic.rs:255:        println!(
+crates/mt/examples/geodesic.rs:264:    println!();
+crates/mt/examples/geodesic.rs:267:fn export_midi(
+crates/mt/examples/geodesic.rs:270:    bpm: u32,
+crates/mt/examples/geodesic.rs:278:        delta: u28::new(0),
+crates/mt/examples/geodesic.rs:279:        kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),
+crates/mt/examples/geodesic.rs:281:    let microseconds_per_beat = 60_000_000 / bpm;
+crates/mt/examples/geodesic.rs:283:        delta: u28::new(0),
+crates/mt/examples/geodesic.rs:284:        kind: TrackEventKind::Meta(MetaMessage::Tempo(u24::new(microseconds_per_beat))),
+crates/mt/examples/geodesic.rs:287:        delta: u28::new(0),
+crates/mt/examples/geodesic.rs:293:        delta: u28::new(0),
+crates/mt/examples/geodesic.rs:297:                program: u7::new(0),
+crates/mt/examples/geodesic.rs:305:                delta: u28::new(0),
+crates/mt/examples/geodesic.rs:309:                        key: u7::new(pitch),
+crates/mt/examples/geodesic.rs:310:                        vel: u7::new(80),
+crates/mt/examples/geodesic.rs:318:                delta: u28::new(delta),
+crates/mt/examples/geodesic.rs:322:                        key: u7::new(pitch),
+crates/mt/examples/geodesic.rs:323:                        vel: u7::new(0),
+crates/mt/examples/geodesic.rs:331:        delta: u28::new(0),
+crates/mt/examples/geodesic.rs:346:    println!("Exported {} chords to {:?}", chords.len(), path);
+crates/mt/examples/geodesic.rs:353:    let get_flag = |name: &str| -> Option<&str> {
+crates/mt/examples/geodesic.rs:359:    let start_orbit_str = get_flag("--start-orbit").ok_or("--start-orbit is required")?;
+crates/mt/examples/geodesic.rs:360:    let start_pitch_str = get_flag("--start-pitch").ok_or("--start-pitch is required")?;
+crates/mt/examples/geodesic.rs:361:    let end_orbit_str = get_flag("--end-orbit").ok_or("--end-orbit is required")?;
+crates/mt/examples/geodesic.rs:362:    let end_pitch_str = get_flag("--end-pitch").ok_or("--end-pitch is required")?;
+crates/mt/examples/geodesic.rs:367:    let midi_path = get_flag("--export-midi").map(PathBuf::from);
+crates/mt/examples/geodesic.rs:369:    let duration_str = get_flag("--duration").unwrap_or("whole");
+crates/mt/examples/geodesic.rs:370:    let bpm: u32 = get_flag("--bpm")
+crates/mt/examples/geodesic.rs:371:        .map(|s| s.parse().expect("--bpm must be an integer"))
+crates/mt/examples/geodesic.rs:379:            eprintln!(
+crates/mt/examples/geodesic.rs:380:                "unknown --duration: {:?} (expected: whole, half, quarter)",
+crates/mt/examples/geodesic.rs:383:            std::process::exit(1);
+crates/mt/examples/geodesic.rs:416:    println!(
+crates/mt/examples/geodesic.rs:422:    println!(
+crates/mt/examples/geodesic.rs:428:    println!(
+crates/mt/examples/geodesic.rs:433:    println!("Geodesics found: {}\n", paths.len());
+crates/mt/examples/geodesic.rs:436:        println!("No geodesic found (chords may not be in the base space).");
+crates/mt/examples/geodesic.rs:443:        .map(|path| render_geodesic(path, &start_vc, &end_vc, allow_inversions))
+crates/mt/examples/geodesic.rs:476:        export_midi(&path, best_voicings, bpm, duration_beats)?;
+crates/mt/examples/geodesic.rs:521:        let (voicings, _) = render_geodesic(&path, &start_vc, &end_vc, false).unwrap();
+crates/mt/examples/geodesic.rs:535:            render_geodesic(&fixed_path, &fixed_start, &fixed_end, false).unwrap();
+crates/mt/examples/distance_matrix.rs:41:    println!("source_pcs,source_orbit,target_pcs,target_orbit,distance");
+crates/mt/examples/distance_matrix.rs:59:            println!(
+crates/mt/examples/orbit_progression.rs:205:fn export_midi(
+crates/mt/examples/orbit_progression.rs:208:    bpm: u32,
+crates/mt/examples/orbit_progression.rs:217:        delta: u28::new(0),
+crates/mt/examples/orbit_progression.rs:218:        kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),
+crates/mt/examples/orbit_progression.rs:221:    let microseconds_per_beat = 60_000_000 / bpm;
+crates/mt/examples/orbit_progression.rs:223:        delta: u28::new(0),
+crates/mt/examples/orbit_progression.rs:224:        kind: TrackEventKind::Meta(MetaMessage::Tempo(u24::new(microseconds_per_beat))),
+crates/mt/examples/orbit_progression.rs:227:        delta: u28::new(0),
+crates/mt/examples/orbit_progression.rs:233:        delta: u28::new(0),
+crates/mt/examples/orbit_progression.rs:237:                program: u7::new(0),
+crates/mt/examples/orbit_progression.rs:246:                delta: u28::new(0),
+crates/mt/examples/orbit_progression.rs:250:                        key: u7::new(pitch),
+crates/mt/examples/orbit_progression.rs:251:                        vel: u7::new(80),
+crates/mt/examples/orbit_progression.rs:256:        // Note-off after duration
+crates/mt/examples/orbit_progression.rs:260:                delta: u28::new(delta),
+crates/mt/examples/orbit_progression.rs:264:                        key: u7::new(pitch),
+crates/mt/examples/orbit_progression.rs:265:                        vel: u7::new(0),
+crates/mt/examples/orbit_progression.rs:273:        delta: u28::new(0),
+crates/mt/examples/orbit_progression.rs:288:    println!("Exported {} chords to {:?}", chords.len(), path);
+crates/mt/examples/orbit_progression.rs:314:        .position(|a| a == "--duration")
+crates/mt/examples/orbit_progression.rs:318:    let bpm: u32 = args
+crates/mt/examples/orbit_progression.rs:320:        .position(|a| a == "--bpm")
+crates/mt/examples/orbit_progression.rs:321:        .map(|i| args[i + 1].parse().expect("--bpm must be an integer"))
+crates/mt/examples/orbit_progression.rs:332:                eprintln!("--inversion must be 0, 1, 2, or 3 (got {})", v);
+crates/mt/examples/orbit_progression.rs:333:                std::process::exit(1);
+crates/mt/examples/orbit_progression.rs:344:            eprintln!(
+crates/mt/examples/orbit_progression.rs:345:                "unknown --duration: {:?} (expected: whole, half, quarter)",
+crates/mt/examples/orbit_progression.rs:348:            std::process::exit(1);
+crates/mt/examples/orbit_progression.rs:396:        println!(
+crates/mt/examples/orbit_progression.rs:405:    println!("\nTotal voice-leading cost: {} semitones", total_cost);
+crates/mt/examples/orbit_progression.rs:409:        export_midi(&path, &progression, bpm, duration_beats)?;
+crates/mt/examples/oth_ridge_verify.rs:26:    println!("\n=== {} ===", s);
+crates/mt/examples/oth_ridge_verify.rs:30:    println!("\n--- {} ---", s);
+crates/mt/examples/oth_ridge_verify.rs:35:    println!("  [{mark}] {label}");
+crates/mt/examples/oth_ridge_verify.rs:81:    println!("|B| = {}", space.len());
+crates/mt/examples/oth_ridge_verify.rs:121:        println!(
+crates/mt/examples/oth_ridge_verify.rs:129:    println!("size distribution: {:?}", size_distribution);
+crates/mt/examples/oth_ridge_verify.rs:143:    println!("degree-8 orbits: {:?}", degree8_orbits);
+crates/mt/examples/oth_ridge_verify.rs:153:    println!("|ridge| (sum of degree-8 orbit sizes) = {}", ridge_size);
+crates/mt/examples/oth_ridge_verify.rs:159:    println!("  NOTE: 'Summit' is not the unique max-degree orbit — three orbits tie at degree 8.");
+crates/mt/examples/oth_ridge_verify.rs:160:    println!("        The Summit / Plateau / Saddle distinction must come from another property.");
+crates/mt/examples/oth_ridge_verify.rs:183:        println!("  {:?}  {:.6}", o, mean);
+crates/mt/examples/oth_ridge_verify.rs:187:    println!("orbit of max mean betweenness: {:?}", max_bc_orbit);
+crates/mt/examples/oth_ridge_verify.rs:208:        println!(
+crates/mt/examples/oth_ridge_verify.rs:221:    println!(
+crates/mt/examples/oth_ridge_verify.rs:237:    println!(
+crates/mt/examples/oth_ridge_verify.rs:289:    println!(
+crates/mt/examples/oth_ridge_verify.rs:297:        println!(
+crates/mt/examples/oth_ridge_verify.rs:334:    println!("|ridge_set| = {}", ridge_set.len());
+crates/mt/examples/oth_ridge_verify.rs:386:        println!("  {{{:?}, {:?}}} via {:?}  count = {}", oa, ob, om, count);
+crates/mt/examples/oth_ridge_verify.rs:388:    println!(
+crates/mt/examples/oth_ridge_verify.rs:405:    println!(
+crates/mt/examples/oth_ridge_verify.rs:429:        println!("  R({:?}) = {{{}}}", from, r_str.join(", "));
+crates/mt/examples/oth_ridge_verify.rs:448:    println!(
+crates/mt/examples/oth_ridge_verify.rs:564:    println!(
+crates/mt/examples/oth_ridge_verify.rs:575:            println!(
+crates/mt/examples/oth_ridge_verify.rs:585:    println!("\nDone.");
+crates/mt/examples/harmonize_melody.rs:69:    println!("=== {} ===\n", label);
+crates/mt/examples/harmonize_melody.rs:71:        println!(
+crates/mt/examples/harmonize_melody.rs:79:            println!(
+crates/mt/examples/harmonize_melody.rs:88:            println!("  Step costs: {:?}", h.per_step_movements());
+crates/mt/examples/harmonize_melody.rs:90:        println!();
+crates/mt/examples/harmonize_melody.rs:100:fn parse_sort_mode(args: &[String]) -> Result<SortMode, String> {
+crates/mt/examples/harmonize_melody.rs:125:    println!("=== {} ===\n", label);
+crates/mt/examples/harmonize_melody.rs:147:        println!(
+crates/mt/examples/harmonize_melody.rs:160:            println!(
+crates/mt/examples/harmonize_melody.rs:170:            println!("  Step costs: {:?}", h.per_step_movements());
+crates/mt/examples/harmonize_melody.rs:172:        println!();
+crates/mt/examples/harmonize_melody.rs:176:fn export_midi(
+crates/mt/examples/harmonize_melody.rs:192:        delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:193:        kind: TrackEventKind::Meta(MetaMessage::TimeSignature(
+crates/mt/examples/harmonize_melody.rs:203:        delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:204:        kind: TrackEventKind::Meta(MetaMessage::Tempo(u24::new(500_000))),
+crates/mt/examples/harmonize_melody.rs:209:        delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:218:        delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:222:                program: u7::new(0),
+crates/mt/examples/harmonize_melody.rs:232:                delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:236:                        key: u7::new(pitch),
+crates/mt/examples/harmonize_melody.rs:237:                        vel: u7::new(80),
+crates/mt/examples/harmonize_melody.rs:244:                delta: u28::new(eighth_note),
+crates/mt/examples/harmonize_melody.rs:248:                        key: u7::new(pitch),
+crates/mt/examples/harmonize_melody.rs:249:                        vel: u7::new(0),
+crates/mt/examples/harmonize_melody.rs:257:        delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:266:        delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:270:                program: u7::new(0),
+crates/mt/examples/harmonize_melody.rs:280:                    delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:284:                            key: u7::new(pitch),
+crates/mt/examples/harmonize_melody.rs:285:                            vel: u7::new(70),
+crates/mt/examples/harmonize_melody.rs:296:                    delta: u28::new(delta),
+crates/mt/examples/harmonize_melody.rs:300:                            key: u7::new(pitch),
+crates/mt/examples/harmonize_melody.rs:301:                            vel: u7::new(0),
+crates/mt/examples/harmonize_melody.rs:310:        delta: u28::new(0),
+crates/mt/examples/harmonize_melody.rs:326:    println!(
+crates/mt/examples/harmonize_melody.rs:344:    let sort_mode = match parse_sort_mode(&args) {
+crates/mt/examples/harmonize_melody.rs:347:            eprintln!("Error: {}", msg);
+crates/mt/examples/harmonize_melody.rs:348:            std::process::exit(1);
+crates/mt/examples/harmonize_melody.rs:360:    println!(
+crates/mt/examples/harmonize_melody.rs:427:        export_midi(&path, &melody, &all_results)?;
+crates/mt/src/harmonize/viterbi.rs:114:        eprintln!("single_layer_single: {:?}", results);
+crates/mt/src/harmonize/viterbi.rs:132:        eprintln!("edges: a→c={}, b→c={}", ac, bc);
+crates/mt/src/harmonize/viterbi.rs:136:        eprintln!(
+crates/mt/src/harmonize/viterbi.rs:155:        eprintln!("same_candidate: {:?}", results);
+crates/mt/src/harmonize/viterbi.rs:181:        eprintln!(
+crates/mt/src/harmonize/functional.rs:275:        eprintln!("cadence matches: {:?}", matches);
+crates/mt/src/harmonize/candidates.rs:124:        eprintln!(
+crates/mt/src/harmonize/candidates.rs:136:        eprintln!(
+crates/mt/src/harmonize/candidates.rs:148:        eprintln!(
+crates/mt/src/harmonize/candidates.rs:161:        eprintln!(
+crates/mt/src/harmonize/candidates.rs:195:        eprintln!(
+crates/mt/src/set_class/forte.rs:2:pub fn lookup(prime_form: &[u8]) -> Option<String> {
+crates/mt/src/set_class/forte.rs:3:    let card = prime_form.len();
+crates/mt/src/set_class/forte.rs:10:        if pf == prime_form {
+crates/mt/src/set_class/mod.rs:84:    pub fn prime_form(&self) -> Vec<u8> {
+crates/mt/src/set_class/mod.rs:126:        let pf = self.prime_form();
+crates/mt/tests/quintal/test_modes.rs:189:            eprintln!("{}: {} modes, steps={:?}", o, n, orbit_step_sequence(o));
+crates/mt/tests/set_class/test_set_class.rs:202:            let actual_prime = set.prime_form();
+crates/mt/tests/set_class/test_set_class.rs:287:            assert_eq!(set.prime_form(), prime, "prime form for {prime:?}");
+crates/mt/tests/set_class/test_set_class.rs:318:            let representative_pcs = orbit_modes.modes()[0].pcs_from_c();
+crates/mt/tests/set_class/test_set_class.rs:320:                representative_pcs, representative,
+crates/mt/tests/set_class/test_set_class.rs:324:            let set = PitchClassSet::new(&representative_pcs);
+crates/mt/tests/set_class/test_set_class.rs:325:            assert_eq!(set.prime_form(), expected_prime, "prime for {orbit:?}");
+crates/mt/tests/set_class/test_set_class.rs:338:        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);
+crates/mt/tests/set_class/test_set_class.rs:344:        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);
+crates/mt/tests/set_class/test_set_class.rs:352:        assert_eq!(c.prime_form(), d.prime_form());
+crates/mt/tests/set_class/test_set_class.rs:422:        assert_eq!(pcs.prime_form(), Vec::<u8>::new());
+crates/mt/tests/quintal/test_fiber_orbits.rs:182:    eprintln!("\n=== Fiber-Orbit Verification Results ===");
+crates/mt/tests/quintal/test_fiber_orbits.rs:183:    eprintln!(
+crates/mt/tests/quintal/test_fiber_orbits.rs:187:    eprintln!(
+crates/mt/tests/quintal/test_fiber_orbits.rs:191:    eprintln!(
+crates/mt/tests/quintal/test_fiber_orbits.rs:197:        eprintln!("\nAll 228 PcChords verified:");
+crates/mt/tests/quintal/test_fiber_orbits.rs:198:        eprintln!("  - exactly 1 quintal T1 orbit per chord");
+crates/mt/tests/quintal/test_fiber_orbits.rs:199:        eprintln!("  - exactly 1 quartal T1 orbit per chord");
+crates/mt/tests/quintal/test_fiber_orbits.rs:200:        eprintln!("  - orbits are disjoint");
+crates/mt/tests/quintal/test_fiber_orbits.rs:201:        eprintln!("  - 8 distinct VoicedChords per chord modulo octave");
+crates/mt/tests/quintal/test_fiber_orbits.rs:203:        eprintln!("\n{} failures:", failures.len());
+crates/mt/tests/quintal/test_fiber_orbits.rs:205:            eprintln!("  {}", f);
