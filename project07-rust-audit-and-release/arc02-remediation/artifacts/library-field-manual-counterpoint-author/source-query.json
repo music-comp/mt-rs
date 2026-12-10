@@ -1,0 +1,550 @@
+{
+  "source_pin": "e0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d",
+  "tracked": 166,
+  "rs_md_queried": 150,
+  "excluded_non_rs_md": 16,
+  "read_errors": [],
+  "topics": {
+    "figured_bass": {
+      "pattern": "figured_bass|Realization|Figure\\s*\\{|realize\\(",
+      "rows": [
+        {
+          "path": "README.md",
+          "line": 129,
+          "text": "| `figured_bass` | Realize figured bass symbols into chord voicings |",
+          "classification": "documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 726,
+          "text": "      neo_riemannian/, set_class/, counterpoint/, figured_bass/",
+          "classification": "documentation"
+        },
+        {
+          "path": "crates/mt/src/figured_bass/mod.rs",
+          "line": 7,
+          "text": "pub struct Figure {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/figured_bass/mod.rs",
+          "line": 17,
+          "text": "pub struct Realization {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/figured_bass/mod.rs",
+          "line": 26,
+          "text": "pub fn realize(",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/figured_bass/mod.rs",
+          "line": 31,
+          "text": ") -> Vec<Realization> {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/figured_bass/mod.rs",
+          "line": 61,
+          "text": "        results.push(Realization {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/lib.rs",
+          "line": 40,
+          "text": "pub mod figured_bass;",
+          "classification": "public exposure"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 715,
+          "text": "fn test_figured_bass_64() {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 716,
+          "text": "    use theory::figured_bass::{realize, Figure};",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 720,
+          "text": "        Figure {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 724,
+          "text": "        Figure {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 729,
+          "text": "    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 736,
+          "text": "fn test_figured_bass_flat_accidental() {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 737,
+          "text": "    use theory::figured_bass::{realize, Figure};",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 739,
+          "text": "    let figures = vec![vec![Figure {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/coverage.rs",
+          "line": 743,
+          "text": "    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/mod.rs",
+          "line": 1,
+          "text": "mod test_figured_bass;",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 2,
+          "text": "use theory::figured_bass::{realize, Figure};",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 7,
+          "text": "mod figured_bass_tests {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 19,
+          "text": "        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 36,
+          "text": "        let figures = vec![vec![Figure {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 40,
+          "text": "        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 55,
+          "text": "        let figures = vec![vec![Figure {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 59,
+          "text": "        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 74,
+          "text": "        let figures = vec![vec![Figure {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 78,
+          "text": "        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 92,
+          "text": "        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 98,
+          "text": "        let result = realize(&[], &[], Pitch::from(C), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 107,
+          "text": "        let result = realize(&bass, &figures, Pitch::from(C), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+          "line": 121,
+          "text": "        let result = realize(&bass, &figures, Pitch::from(F), Mode::Ionian);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/tests.rs",
+          "line": 2,
+          "text": "mod figured_bass;",
+          "classification": "test caller/wiring"
+        }
+      ],
+      "matching_rows": 32,
+      "matched_paths": 7,
+      "final_static_replay": {
+        "engine": "Python stdlib re.search over immutable git show contents",
+        "population": 150,
+        "exact_path_line_text_sequence_equal": true,
+        "row_count": 32,
+        "read_errors": []
+      }
+    },
+    "counterpoint": {
+      "pattern": "check_first_species|CounterpointResult|CounterpointError|Violation|counterpoint",
+      "rows": [
+        {
+          "path": "README.md",
+          "line": 13,
+          "text": "This library covers music-theoretic fundamentals through graduate-level theory: notes, intervals, chords, scales, harmony analysis, voice leading, neo-Riemannian transformations, pitch-class set theory, counterpoint, figured bass, and a complete quintal/quartal voice-leading geometry based on the fiber bundle framework.",
+          "classification": "documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 128,
+          "text": "| `counterpoint` | First-species rule checking (parallel 5ths/8ves, consonance, voice crossing) |",
+          "classification": "documentation"
+        },
+        {
+          "path": "README.md",
+          "line": 726,
+          "text": "      neo_riemannian/, set_class/, counterpoint/, figured_bass/",
+          "classification": "documentation"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 3,
+          "text": "/// A counterpoint rule violation.",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 6,
+          "text": "pub struct Violation {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 15,
+          "text": "/// Result of a counterpoint check.",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 18,
+          "text": "pub struct CounterpointResult {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 20,
+          "text": "    pub violations: Vec<Violation>,",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 32,
+          "text": "/// P4(5) is consonant when the counterpoint is above.",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 42,
+          "text": "/// Check two voices against first-species (note-against-note) counterpoint rules.",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 49,
+          "text": "/// 5. No voice crossing (counterpoint should stay above or below cantus firmus)",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 50,
+          "text": "pub fn check_first_species(cantus_firmus: &[Note], counterpoint: &[Note]) -> CounterpointResult {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 51,
+          "text": "    let n = cantus_firmus.len().min(counterpoint.len());",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 53,
+          "text": "        return CounterpointResult {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 61,
+          "text": "    // Determine if counterpoint starts above or below",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 62,
+          "text": "    let cp_above = absolute_pitch(&counterpoint[0]) >= absolute_pitch(&cantus_firmus[0]);",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 65,
+          "text": "        let ic = interval_class(&cantus_firmus[i], &counterpoint[i]);",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 69,
+          "text": "            violations.push(Violation {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 77,
+          "text": "        let cp_pitch = absolute_pitch(&counterpoint[i]);",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 81,
+          "text": "            violations.push(Violation {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 90,
+          "text": "    let first_ic = interval_class(&cantus_firmus[0], &counterpoint[0]);",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 92,
+          "text": "        violations.push(Violation {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 104,
+          "text": "        let last_ic = interval_class(&cantus_firmus[n - 1], &counterpoint[n - 1]);",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 106,
+          "text": "            violations.push(Violation {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 119,
+          "text": "        let prev_ic = interval_class(&cantus_firmus[i - 1], &counterpoint[i - 1]);",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 120,
+          "text": "        let curr_ic = interval_class(&cantus_firmus[i], &counterpoint[i]);",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 123,
+          "text": "            violations.push(Violation {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 136,
+          "text": "    CounterpointResult {",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/counterpoint/mod.rs",
+          "line": 161,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "owner"
+        },
+        {
+          "path": "crates/mt/src/lib.rs",
+          "line": 39,
+          "text": "pub mod counterpoint;",
+          "classification": "public exposure"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/mod.rs",
+          "line": 1,
+          "text": "mod test_counterpoint;",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 2,
+          "text": "use theory::counterpoint::check_first_species;",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 6,
+          "text": "mod counterpoint_tests {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 14,
+          "text": "    fn test_valid_counterpoint() {",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 30,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 39,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 51,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 64,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 74,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 82,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 90,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 97,
+          "text": "        let counterpoint = [n(NoteLetter::B, 0, 3), n(NoteLetter::G, 0, 4)];",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 100,
+          "text": "        assert_eq!(counterpoint[0].absolute_semitones(), 59);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 102,
+          "text": "        assert_eq!(counterpoint[1].absolute_semitones(), 67);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 104,
+          "text": "        let result = check_first_species(&cantus_firmus, &counterpoint);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 110,
+          "text": "        let genuine_crossing = check_first_species(",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 122,
+          "text": "        let result = check_first_species(&[], &[]);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 131,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+          "line": 141,
+          "text": "        let result = check_first_species(&cf, &cp);",
+          "classification": "test caller/wiring"
+        },
+        {
+          "path": "crates/mt/tests/tests.rs",
+          "line": 1,
+          "text": "mod counterpoint;",
+          "classification": "test caller/wiring"
+        }
+      ],
+      "matching_rows": 50,
+      "matched_paths": 6,
+      "final_static_replay": {
+        "engine": "Python stdlib re.search over immutable git show contents",
+        "population": 150,
+        "exact_path_line_text_sequence_equal": true,
+        "row_count": 50,
+        "read_errors": []
+      }
+    }
+  },
+  "metadata_correction": "During final author readback, figured pattern metadata was found double-backslash-escaped. The recorded rows were replayed exactly over all150 immutable Rust/Markdown inputs with the corrected literal regex, then metadata corrected. No Source/native execution or new semantic scope.",
+  "final_static_replay_method": {
+    "workdir": "/Users/oubiwann/lab/music-comp/mt-rs",
+    "population_argv": [
+      "git",
+      "ls-tree",
+      "-r",
+      "--name-only",
+      "e0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d"
+    ],
+    "body_argv_template": [
+      "git",
+      "show",
+      "e0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d:<each exact .rs/.md path>"
+    ],
+    "match_engine": "Python3 stdlib re.search, every line of each input",
+    "exits": "all git read commands0; all population/row-equality assertions passed",
+    "within_rs_md_exclusions": 0,
+    "non_rs_md_exclusions": 16,
+    "limitations": "lexical query, not compiler call graph or full semantic reading of150 bodies"
+  }
+}

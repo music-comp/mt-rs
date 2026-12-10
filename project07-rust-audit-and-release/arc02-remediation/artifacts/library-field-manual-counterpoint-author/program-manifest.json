@@ -1,0 +1,83 @@
+{
+  "schema": "static-author-program-manifest-v1",
+  "source_pin": "e0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d",
+  "guide": "guides/10-figured-bass-and-counterpoint.md",
+  "state": "held until actual accepted10/11/13 reconciliation and future14 promotion",
+  "program_count": 4,
+  "programs": [
+    {
+      "id": "G10-1",
+      "path": "programs/g10-1-figured-spelling.rs",
+      "guide_fence_ordinal": 1,
+      "sha256": "8d8736a2b66d333dc12eae928179280c7a4cae50c2658cf78e377d94366da62c",
+      "lines": 50,
+      "library_package": "music-comp-mt",
+      "library_crate": "music_comp_mt",
+      "library_features": [],
+      "consumer_dependencies": {},
+      "purpose": "Exact plain/altered6/4, D-Ionian relative deltas, reversed/equal upper sounds and compound255 symbolic Notes",
+      "expected_stdout": "",
+      "evidence": "planned contract literals and bounded independent arithmetic; no Rust execution",
+      "compile_status": "UNCOMPILED",
+      "run_status": "UNRUN",
+      "baseline_compatibility": "requires planned10/11 Result/error changes; not an e0d compile claim"
+    },
+    {
+      "id": "G10-2",
+      "path": "programs/g10-2-figured-errors.rs",
+      "guide_fence_ordinal": 2,
+      "sha256": "0e000c14818cf534a87dabb408801157a49ed4a6d39bb75de23d51bb307fca0a",
+      "lines": 69,
+      "library_package": "music-comp-mt",
+      "library_crate": "music_comp_mt",
+      "library_features": [],
+      "consumer_dependencies": {},
+      "purpose": "Seven typed figure families and length/mode/per-list/global-preflight/physical-error ordering with no octave lift",
+      "expected_stdout": "",
+      "evidence": "planned contract literals and bounded independent arithmetic; no Rust execution",
+      "compile_status": "UNCOMPILED",
+      "run_status": "UNRUN",
+      "baseline_compatibility": "requires planned10/11 Result/error changes; not an e0d compile claim"
+    },
+    {
+      "id": "G10-3",
+      "path": "programs/g10-3-counterpoint-reports.rs",
+      "guide_fence_ordinal": 3,
+      "sha256": "a13e3b74872a55aa5735713d6af58d4dc42d127497aff4c199ef00b94747fe4e",
+      "lines": 58,
+      "library_package": "music-comp-mt",
+      "library_crate": "music_comp_mt",
+      "library_features": [],
+      "consumer_dependencies": {},
+      "purpose": "Clean exercise/swap, category-order report, spelling, singleton, touching, crossing and shape error Display",
+      "expected_stdout": "",
+      "evidence": "planned contract literals and bounded independent arithmetic; no Rust execution",
+      "compile_status": "UNCOMPILED",
+      "run_status": "UNRUN",
+      "baseline_compatibility": "requires planned10/11 Result/error changes; not an e0d compile claim"
+    },
+    {
+      "id": "G10-4",
+      "path": "programs/g10-4-passive-wire.rs",
+      "guide_fence_ordinal": 4,
+      "sha256": "0febd238452dce88aed020bebf097095e8bc5753a965b8c44ac39fbcae239994",
+      "lines": 33,
+      "library_package": "music-comp-mt",
+      "library_crate": "music_comp_mt",
+      "library_features": [
+        "serde"
+      ],
+      "consumer_dependencies": {
+        "serde_json": "1"
+      },
+      "purpose": "Literal passive JSON keys, decoded semantic-invalid Figure, below-bass Realization and inconsistent editable CounterpointResult",
+      "expected_stdout": "",
+      "evidence": "planned contract literals and bounded independent arithmetic; no Rust execution",
+      "compile_status": "UNCOMPILED",
+      "run_status": "UNRUN",
+      "baseline_compatibility": "requires planned10/11 Result/error changes; not an e0d compile claim"
+    }
+  ],
+  "future_validation": "External consumer compile/execute with exact final source and declared features, then distinct required review; all are unrun here.",
+  "root_superseding_literal": "Root adopted B255/keyD/figure2 delta127 as simultaneous accidental128/octave256 witness; E255 instead has F255 and remains accidental-only. No API/error-order change."
+}
