@@ -32,16 +32,18 @@ const PERMS: [[usize; 4]; 24] = [
 /// Minimum voice-leading L1 distance between two 4-voice chords.
 ///
 /// Finds the voice assignment (permutation) that minimizes the sum of
-/// absolute semitone movements. This is the *assignment-optimal* distance,
-/// not the positional distance used by [`crate::quintal::l1_distance`].
+/// absolute semitone movements. Because both chords are stored in ascending
+/// MIDI order, rank pairing is already optimal and this equals the positional
+/// distance from [`crate::quintal::l1_distance`].
 ///
-/// # Difference from `quintal::l1_distance`
+/// # Relation to `quintal::l1_distance`
 ///
 /// [`crate::quintal::l1_distance`] matches voices by array position
-/// (voice 0 to voice 0, etc.). This is correct for measuring T1-cycle
-/// distances within a fiber but **not** for general voice-leading between
-/// unrelated chords. `min_voiced_chord_l1` tries all 24 assignments and
-/// picks the cheapest.
+/// (voice 0 to voice 0, etc.). For any two valid `VoicedChord` values, both
+/// arrays are strictly ascending, so the one-dimensional uncrossing
+/// inequality proves that this positional assignment has minimum total
+/// absolute movement. This function retains its existing bounded 24-
+/// permutation implementation.
 pub fn min_voiced_chord_l1(a: &VoicedChord, b: &VoicedChord) -> u32 {
     let mut best = u32::MAX;
     for perm in &PERMS {

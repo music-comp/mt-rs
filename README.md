@@ -315,6 +315,45 @@ let mut scale = Scale::new(
 scale.intervals[0] = scale.intervals[1];
 ```
 
+### Exact voice assignment
+
+In 0.7, `voice_leading::minimal_movement` returns a `Result` and requires
+equal voice counts. Unequal lengths, including one empty slice, return
+`VoiceLeadingError::LengthMismatch`; two empty slices succeed with an empty
+result. The assignment compares full signed `Note::absolute_semitones()`
+sound, preserves each note's spelling, and returns movements in the original
+source order. Ties are deterministic: notes are ranked by sound and then by
+their original index. Signed movements use `i16`, and the checked total uses
+`u64`; an unrepresentable sum returns
+`VoiceLeadingError::DistanceOverflow`. These result and width changes, and
+the explicit tied mapping below, are intentional 0.7 API migration changes.
+
+```rust
+use std::error::Error;
+use music_comp_mt::note::{Note, NoteLetter::{C, D}, Pitch};
+use music_comp_mt::voice_leading::{minimal_movement, VoiceLeadingError};
+
+fn main() -> Result<(), Box<dyn Error>> {
+    let from = [Note::new(Pitch::new(C, 0), 4), Note::new(Pitch::new(C, 1), 4)];
+    let to = [Note::new(Pitch::new(D, 1), 4), Note::new(Pitch::new(D, 0), 4)];
+    let result = minimal_movement(&from, &to)?;
+    let total: u64 = result.total_distance;
+    let first_movement: i16 = result.movements[0].semitones;
+    assert_eq!(total, 4);
+    assert_eq!(first_movement, 2);
+    assert_eq!(result.movements[0].to, to[1]);
+    assert_eq!(result.movements[1].to, to[0]);
+    assert!(matches!(minimal_movement(&from, &to[..1]),
+        Err(VoiceLeadingError::LengthMismatch { from: 2, to: 1 })));
+    Ok(())
+}
+```
+
+The bounded `min_voiced_chord_l1` helper remains a separate four-voice API for
+strictly ascending MIDI `VoicedChord` values. Its minimum assignment cost
+equals positional `quintal::l1_distance` for every such pair, because rank
+pairing minimizes one-dimensional absolute distance.
+
 ## Examples
 
 ### Harmony Analysis
