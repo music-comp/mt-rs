@@ -1,0 +1,93 @@
+README.md:320:In 0.7, `voice_leading::minimal_movement` returns a `Result` and requires
+README.md:322:`VoiceLeadingError::LengthMismatch`; two empty slices succeed with an empty
+README.md:328:`VoiceLeadingError::DistanceOverflow`. These result and width changes, and
+README.md:334:use music_comp_mt::voice_leading::{minimal_movement, VoiceLeadingError};
+README.md:339:    let result = minimal_movement(&from, &to)?;
+README.md:346:    assert!(matches!(minimal_movement(&from, &to[..1]),
+README.md:347:        Err(VoiceLeadingError::LengthMismatch { from: 2, to: 1 })));
+README.md:352:The bounded `min_voiced_chord_l1` helper remains a separate four-voice API for
+crates/mt/examples/geodesic.rs:29:use music_comp_mt::voice_leading::min_voiced_chord_l1;
+crates/mt/examples/geodesic.rs:164:        let cost = min_voiced_chord_l1(start_vc, end_vc);
+crates/mt/examples/geodesic.rs:203:                let cost = min_voiced_chord_l1(prev, &candidate);
+crates/mt/examples/geodesic.rs:232:        .map(|w| min_voiced_chord_l1(&w[0], &w[1]))
+crates/mt/examples/geodesic.rs:250:            let c = min_voiced_chord_l1(&voicings[i - 1], chord);
+crates/mt/examples/orbit_progression.rs:27:use music_comp_mt::voice_leading::min_voiced_chord_l1;
+crates/mt/examples/orbit_progression.rs:184:            let cost = min_voiced_chord_l1(prev, &root);
+crates/mt/examples/orbit_progression.rs:390:            let c = min_voiced_chord_l1(&progression[i - 1], chord);
+crates/mt/examples/orbit_progression.rs:447:        assert_eq!(min_voiced_chord_l1(&previous, &selected), 0);
+crates/mt/examples/orbit_progression.rs:453:        assert_eq!(min_voiced_chord_l1(&high_previous, &high_selected), 0);
+crates/mt/src/voice_leading/mod.rs:3:pub use min_l1::min_voiced_chord_l1;
+crates/mt/src/voice_leading/mod.rs:15:pub struct VoiceMovement {
+crates/mt/src/voice_leading/mod.rs:28:pub struct VoiceLeading {
+crates/mt/src/voice_leading/mod.rs:29:    pub movements: Vec<VoiceMovement>,
+crates/mt/src/voice_leading/mod.rs:36:pub enum VoiceLeadingError {
+crates/mt/src/voice_leading/mod.rs:43:impl fmt::Display for VoiceLeadingError {
+crates/mt/src/voice_leading/mod.rs:54:impl Error for VoiceLeadingError {
+crates/mt/src/voice_leading/mod.rs:75:/// Returns [`VoiceLeadingError::LengthMismatch`] when the slice lengths
+crates/mt/src/voice_leading/mod.rs:76:/// differ. Returns [`VoiceLeadingError::DistanceOverflow`] if the checked
+crates/mt/src/voice_leading/mod.rs:78:pub fn minimal_movement(from: &[Note], to: &[Note]) -> Result<VoiceLeading, VoiceLeadingError> {
+crates/mt/src/voice_leading/mod.rs:80:        return Err(VoiceLeadingError::LengthMismatch {
+crates/mt/src/voice_leading/mod.rs:87:        return Ok(VoiceLeading {
+crates/mt/src/voice_leading/mod.rs:119:        movements.push(VoiceMovement {
+crates/mt/src/voice_leading/mod.rs:126:    Ok(VoiceLeading {
+crates/mt/src/voice_leading/mod.rs:132:fn checked_add_distance(total: u64, distance: u16) -> Result<u64, VoiceLeadingError> {
+crates/mt/src/voice_leading/mod.rs:135:        .ok_or(VoiceLeadingError::DistanceOverflow)
+crates/mt/src/voice_leading/mod.rs:140:    use super::{checked_add_distance, VoiceLeadingError};
+crates/mt/src/voice_leading/mod.rs:148:            Err(VoiceLeadingError::DistanceOverflow)
+crates/mt/tests/voice_leading/test_voice_leading.rs:4:use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError, VoiceMovement};
+crates/mt/tests/voice_leading/test_voice_leading.rs:21:        let vl = voice_leading::minimal_movement(&chord, &chord).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:38:            let result = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:65:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:83:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:91:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:99:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:105:        let vl = voice_leading::minimal_movement(&[], &[]).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:122:        let vl = voice_leading::minimal_movement(&from, &to).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:359:            let result = voice_leading::minimal_movement(&case.from, &case.to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:403:                VoiceLeadingError::LengthMismatch { from: 0, to: 1 },
+crates/mt/tests/voice_leading/test_voice_leading.rs:408:                VoiceLeadingError::LengthMismatch { from: 1, to: 0 },
+crates/mt/tests/voice_leading/test_voice_leading.rs:413:                VoiceLeadingError::LengthMismatch { from: 2, to: 1 },
+crates/mt/tests/voice_leading/test_voice_leading.rs:416:            assert_eq!(voice_leading::minimal_movement(from, to), Err(expected));
+crates/mt/tests/voice_leading/test_voice_leading.rs:419:            voice_leading::minimal_movement(&[], &[]).unwrap(),
+crates/mt/tests/voice_leading/test_voice_leading.rs:420:            VoiceLeading {
+crates/mt/tests/voice_leading/test_voice_leading.rs:430:    ) -> Result<VoiceLeading, Box<dyn Error + Send + Sync>> {
+crates/mt/tests/voice_leading/test_voice_leading.rs:431:        Ok(voice_leading::minimal_movement(from, to)?)
+crates/mt/tests/voice_leading/test_voice_leading.rs:437:        assert_error_traits::<VoiceLeadingError>();
+crates/mt/tests/voice_leading/test_voice_leading.rs:445:            err.downcast_ref::<VoiceLeadingError>(),
+crates/mt/tests/voice_leading/test_voice_leading.rs:446:            Some(&VoiceLeadingError::LengthMismatch { from: 1, to: 0 })
+crates/mt/tests/voice_leading/test_voice_leading.rs:451:            VoiceLeadingError::DistanceOverflow.to_string(),
+crates/mt/tests/voice_leading/test_voice_leading.rs:541:                        voice_leading::minimal_movement(&from, &to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:558:                voice_leading::minimal_movement(&case.from, &case.to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:582:            voice_leading::minimal_movement(&five_from, &five_to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:593:            voice_leading::minimal_movement(&six_from, &six_to)
+crates/mt/tests/voice_leading/test_voice_leading.rs:603:        let small = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:608:        let total_432 = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:623:        let positive_extreme = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:628:        let negative_extreme = voice_leading::minimal_movement(
+crates/mt/tests/voice_leading/test_voice_leading.rs:651:            let decoded: VoiceLeading = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:662:            let with_unknown = serde_json::from_value::<VoiceLeading>(with_unknown).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:669:        let wrong_positive: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+crates/mt/tests/voice_leading/test_voice_leading.rs:672:        let wrong_negative: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+crates/mt/tests/voice_leading/test_voice_leading.rs:675:        let negative_total: Result<VoiceLeading, _> = serde_json::from_value(serde_json::json!({
+crates/mt/src/harmonize/viterbi.rs:2:use crate::voice_leading::min_voiced_chord_l1;
+crates/mt/src/harmonize/viterbi.rs:40:                let edge_cost = min_voiced_chord_l1(c_prev, c_new);
+crates/mt/src/harmonize/viterbi.rs:91:                .map(|w| min_voiced_chord_l1(&w[0], &w[1]))
+crates/mt/src/harmonize/viterbi.rs:126:        // Edge a→c = min_voiced_chord_l1(a, c)
+crates/mt/src/harmonize/viterbi.rs:127:        // Edge b→c = min_voiced_chord_l1(b, c)
+crates/mt/src/harmonize/viterbi.rs:128:        let ac = min_voiced_chord_l1(&a, &c);
+crates/mt/src/harmonize/viterbi.rs:129:        let bc = min_voiced_chord_l1(&b, &c);
+crates/mt/src/harmonize/mod.rs:21://! distance ([`crate::voice_leading::min_voiced_chord_l1`]).
+crates/mt/src/harmonize/mod.rs:71://! - [`crate::voice_leading::min_voiced_chord_l1`] — the edge-weight function.
+crates/mt/src/quintal/mod.rs:20:pub use crate::voice_leading::min_voiced_chord_l1;
+crates/mt/src/voice_leading/min_l1.rs:47:pub fn min_voiced_chord_l1(a: &VoicedChord, b: &VoicedChord) -> u32 {
+crates/mt/tests/voice_leading/test_min_l1.rs:5:use theory::voice_leading::{min_voiced_chord_l1, minimal_movement};
+crates/mt/tests/voice_leading/test_min_l1.rs:30:    assert_eq!(min_voiced_chord_l1(&a, &a), 0);
+crates/mt/tests/voice_leading/test_min_l1.rs:37:    assert_eq!(min_voiced_chord_l1(&a, &b), min_voiced_chord_l1(&b, &a));
+crates/mt/tests/voice_leading/test_min_l1.rs:45:    assert_eq!(min_voiced_chord_l1(&a, &b), 4);
+crates/mt/tests/voice_leading/test_min_l1.rs:59:        assert_eq!(min_voiced_chord_l1(&a, &b), expected);
+crates/mt/tests/voice_leading/test_min_l1.rs:70:    let result = minimal_movement(&a_notes, &b_notes).expect("equal voice counts");
+crates/mt/tests/voice_leading/test_min_l1.rs:73:        u64::from(min_voiced_chord_l1(&a, &b)),
+crates/mt/tests/voice_leading/test_min_l1.rs:92:        let l1 = min_voiced_chord_l1(&a, &b);
+crates/mt/tests/voice_leading/test_min_l1.rs:95:        let result = minimal_movement(&a_notes, &b_notes).expect("equal voice counts");
+crates/mt/tests/voice_leading/test_min_l1.rs:100:            "mismatch for {:?} → {:?}: min_l1={}, minimal_movement={}",
+crates/mt/src/quartal/mod.rs:67:pub use crate::voice_leading::min_voiced_chord_l1;
