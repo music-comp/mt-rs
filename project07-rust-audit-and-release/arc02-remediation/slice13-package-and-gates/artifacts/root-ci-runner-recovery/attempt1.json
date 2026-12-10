@@ -1,0 +1,28 @@
+{
+  "observed_utc": "2026-12-10 19:15:19 UTC",
+  "source": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+  "run_id": 48622331015,
+  "attempt": 1,
+  "job_id": 149424398664,
+  "annotations": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "bf8a0c",
+      "wall_time_seconds": 0.470437167,
+      "exit_code": 0,
+      "original_token_count": 174,
+      "output": "[{\"path\":\".github\",\"blob_href\":\"https://github.com/music-comp/mt-rs/blob/383296ead8aba1260c23f68dc2bfe9bfc11681da/.github\",\"start_line\":1,\"start_column\":null,\"end_line\":1,\"end_column\":null,\"annotation_level\":\"failure\",\"title\":\"\",\"message\":\"The job was not acquired by Runner of type hosted even after multiple attempts\",\"raw_details\":\"\"},{\"path\":\".github\",\"blob_href\":\"https://github.com/music-comp/mt-rs/blob/383296ead8aba1260c23f68dc2bfe9bfc11681da/.github\",\"start_line\":1,\"start_column\":null,\"end_line\":1,\"end_column\":null,\"annotation_level\":\"notice\",\"title\":\"\",\"message\":\"Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.\",\"raw_details\":\"\"}]"
+    }
+  },
+  "run": {
+    "status": "fulfilled",
+    "value": {
+      "chunk_id": "08dd3f",
+      "wall_time_seconds": 0.509825875,
+      "exit_code": 0,
+      "original_token_count": 80,
+      "output": "{\"conclusion\":\"failure\",\"created_at\":\"2026-12-10T18:57:14Z\",\"event\":\"push\",\"head_sha\":\"383296ead8aba1260c23f68dc2bfe9bfc11681da\",\"html_url\":\"https://github.com/music-comp/mt-rs/actions/runs/48622331015\",\"id\":48622331015,\"referenced_workflows\":[],\"run_attempt\":1,\"status\":\"completed\",\"updated_at\":\"2026-12-10T19:13:18Z\"}\n"
+    }
+  },
+  "decision": "Root will retry ONLY the unacquired macOS job once at unchanged reviewed source/workflow; preserve all five completed successful jobs and original failure. No source fix/refinement/criterion change. If the same capacity failure recurs, inspect supported provider recovery rather than an unbounded rerun loop. Full S08/S09/A09 remains open."
+}
