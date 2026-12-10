@@ -160,3 +160,10 @@ Exit still requires nine truthful proposed dispositions, stopped exact candidate
 | Assignment | Date | Predecessor | Reason | Disposition |
 | --- | --- | --- | --- | --- |
 | arc02-remediation/slice11-counterpoint-predicates/cc-prompt.md | 2026-12-10 UTC | none | Initial A07/RUST-010 usable five-predicate repair on accepted2debcad | Issued; execution begins only after explicit Root Source/native transfer |
+
+
+## Stopped initial candidate and independent review handoff —2026-12-10 UTC
+
+CC11 returned exclusive Source/native/target and stopped planning writes. Root preserved the complete author close/log/ledger/raw68native streams/18-body consumer, plus exact166-input C1treecd11a2e24/patch58961ff7, unchangedbdlock and all163protectedinputs. Stopped evidence is published604aa12. All3current bodies match the copied static snapshot; the brief post-stop-edit recollection was contradicted by byte equality and is not an established mutation incident. Root fully read834README/521owner/495integration and all114currentqueryrows, separately reconstructed fulltuples and checked all17oldtag/bodies +newpositive +actual18-body consumer equality. Initial9firstfive/prompt/fullplanprefix remain preserved. No Root Rust/native rerun or acceptance.
+
+Actual current assignment remains initial cc-prompt.md; this is its initial independent gate, not a CC refinement. ExistingSolHighCDC receives the exact reviewed input freeze and artifacts/cdc-review-iteration-1/root-review-assignment.md after publication plus explicit read/nativeSource and /private/tmp/mt-rs-cdc11-target transfer. Root owns Git/integration. Static copied-source diagnosis confirms endpointnegative-sign/no-newallowance/attached-doc questions; author final broad proof is pre-latest-test or uncertain and S08incomplete. Missing intake/command metadata stays unestablished history, not invented reconstruction. Failed C1 may stop at concrete native witness; accepting correction still needs ALL original gates/wholeREADME/full9closure/mandatoryretro/datedparents. Source remains unaccepted/uncommitted; zero of five formal refinements used.
