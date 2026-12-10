@@ -1,0 +1,42 @@
+   Compiling music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.46s
+     Running tests/tests.rs (target/debug/deps/tests-e7084e7db06f9f28)
+
+running 3 tests
+test set_class::test_set_class::set_class_tests::normal_order_contract_literal_four_note ... FAILED
+test set_class::test_set_class::set_class_tests::normal_order_contract_literal_compact ... FAILED
+test set_class::test_set_class::set_class_tests::normal_order_contract_literal_deep_tie ... FAILED
+
+failures:
+
+---- set_class::test_set_class::set_class_tests::normal_order_contract_literal_four_note stdout ----
+
+thread 'set_class::test_set_class::set_class_tests::normal_order_contract_literal_four_note' (377795196) panicked at crates/mt/tests/set_class/test_set_class.rs:86:9:
+assertion `left == right` failed
+  left: [1, 4, 8, 9]
+ right: [8, 9, 1, 4]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- set_class::test_set_class::set_class_tests::normal_order_contract_literal_compact stdout ----
+
+thread 'set_class::test_set_class::set_class_tests::normal_order_contract_literal_compact' (377795194) panicked at crates/mt/tests/set_class/test_set_class.rs:80:9:
+assertion `left == right` failed
+  left: [0, 5, 7]
+ right: [5, 7, 0]
+
+---- set_class::test_set_class::set_class_tests::normal_order_contract_literal_deep_tie stdout ----
+
+thread 'set_class::test_set_class::set_class_tests::normal_order_contract_literal_deep_tie' (377795195) panicked at crates/mt/tests/set_class/test_set_class.rs:92:9:
+assertion `left == right` failed
+  left: [0, 1, 5, 6, 8]
+ right: [5, 6, 8, 0, 1]
+
+
+failures:
+    set_class::test_set_class::set_class_tests::normal_order_contract_literal_compact
+    set_class::test_set_class::set_class_tests::normal_order_contract_literal_deep_tie
+    set_class::test_set_class::set_class_tests::normal_order_contract_literal_four_note
+
+test result: FAILED. 0 passed; 3 failed; 0 ignored; 0 measured; 722 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p music-comp-mt --test tests`

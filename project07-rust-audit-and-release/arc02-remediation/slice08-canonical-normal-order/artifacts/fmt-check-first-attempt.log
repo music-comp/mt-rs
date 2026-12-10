@@ -1,0 +1,9 @@
+Observed stdout from initial `cargo fmt --all -- --check` (exit 1); all diffs were in test_set_class.rs:
+- line149: collapse the 3-line `let pcs: Vec<u8> = (0..12).filter(...).collect();`
+- line158: move `[u8; 6]` assignment break before `json_u8_array(...).try_into().unwrap()`
+- lines164–172: expand cardinality asserts; wrap pair-count sum
+- line179: expand actual-normal cardinality assertion
+- lines179–189: wrap normal wrap-count chain
+- lines189–198: expand interval-vector equality and pair-count sum
+- line293: expand OTH representative assertion
+No other file was listed by rustfmt.

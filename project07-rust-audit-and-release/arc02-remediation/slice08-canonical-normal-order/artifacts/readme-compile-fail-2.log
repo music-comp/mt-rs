@@ -1,0 +1,20 @@
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> compile_fail_2.rs:13:11
+   |
+13 |     scale.intervals[0] = scale.intervals[1];
+   |           ^^^^^^^^^ private field
+
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> compile_fail_2.rs:13:32
+   |
+13 |     scale.intervals[0] = scale.intervals[1];
+   |                                ^^^^^^^^^ private field
+   |
+help: a method `intervals` also exists, call it with parentheses
+   |
+13 |     scale.intervals[0] = scale.intervals()[1];
+   |                                         ++
+
+error: aborting due to 2 previous errors
+
+For more information about this error, try `rustc --explain E0616`.
