@@ -1,0 +1,198 @@
+{
+  "actor": "Root",
+  "kind": "Pure static integer/original independent-method expectation check, no Rust/native/candidate result",
+  "method_source": ".worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/counterpoint-design-prerequisites/accepted09-author/check_integer_contract.py",
+  "method_sha256": "d22dff524fb54567da2585e0224f4a572bba427754f7d11ab1a3877d098d27b7",
+  "method_extent": "Complete87line checker read; executed only exact existing functions plus letters/naturals assignments via AST in own scratch namespace, not its canonical file-writing/module body",
+  "cases": [
+    {
+      "label": "singleton",
+      "cf": "C4",
+      "cp": "C-24@5",
+      "expected": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "independently_recomputed": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "singleton roles swapped",
+      "cf": "C-24@5",
+      "cp": "C4",
+      "expected": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ],
+      "independently_recomputed": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ],
+        [
+          0,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "opening-only",
+      "cf": "C4,C4",
+      "cp": "C-24@5,C3",
+      "expected": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ]
+      ],
+      "independently_recomputed": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ]
+      ]
+    },
+    {
+      "label": "opening-only roles swapped",
+      "cf": "C-24@5,C3",
+      "cp": "C4,C4",
+      "expected": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ]
+      ],
+      "independently_recomputed": [
+        [
+          0,
+          "dissonance"
+        ],
+        [
+          0,
+          "opening"
+        ]
+      ]
+    },
+    {
+      "label": "closing-only",
+      "cf": "C4,C4",
+      "cp": "C3,C-24@5",
+      "expected": [
+        [
+          1,
+          "dissonance"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "independently_recomputed": [
+        [
+          1,
+          "dissonance"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "closing-only roles swapped",
+      "cf": "C3,C-24@5",
+      "cp": "C4,C4",
+      "expected": [
+        [
+          1,
+          "dissonance"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ],
+      "independently_recomputed": [
+        [
+          1,
+          "dissonance"
+        ],
+        [
+          1,
+          "closing"
+        ]
+      ]
+    },
+    {
+      "label": "ordinary lower octave stationary",
+      "cf": "C4,C4",
+      "cp": "C3,C3",
+      "expected": [],
+      "independently_recomputed": []
+    },
+    {
+      "label": "ordinary lower octave stationary roles swapped",
+      "cf": "C3,C3",
+      "cp": "C4,C4",
+      "expected": [],
+      "independently_recomputed": []
+    }
+  ],
+  "case_count": 8,
+  "reversed_written_octave": {
+    "canonical_span": [
+      7,
+      -12
+    ],
+    "quality": "Dissonant"
+  },
+  "scope": "Expected literal contract only; complete original44/11 retained unchanged; no new policy, acceptance or old history rewritten"
+}
