@@ -1,0 +1,1266 @@
+crates/mt/examples/farthest.rs:2:    all_distances_from, betweenness_centrality, count_geodesics, saddle_chords, BaseSpace, PcChord,
+crates/mt/examples/farthest.rs:7:    let from = PcChord::from_unsorted(&[0, 2, 7, 9]).unwrap();
+crates/mt/examples/farthest.rs:9:    let mut by_dist: std::collections::BTreeMap<u8, Vec<PcChord>> = Default::default();
+crates/mt/examples/harmonize_melody.rs:16:    classify_trajectory, harmonize_melody, match_functional_pathways, DualityScope, Harmonization,
+crates/mt/examples/harmonize_melody.rs:19:use music_comp_mt::quartal::{quartal_inversion_cycle, quartal_root};
+crates/mt/examples/harmonize_melody.rs:22:    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, VoicedChord,
+crates/mt/examples/harmonize_melody.rs:117:fn orbit_and_inversion(chord: &VoicedChord) -> Result<(String, String), ExampleError> {
+crates/mt/examples/harmonize_melody.rs:129:    let q_root = quintal_root(&pc_chord, 3)
+crates/mt/examples/harmonize_melody.rs:139:    let quartal_root = quartal_root(&pc_chord, 3)
+crates/mt/examples/harmonize_melody.rs:141:    let quartal_cycle = quartal_inversion_cycle(&quartal_root)
+crates/mt/examples/harmonize_melody.rs:159:fn chord_region(chord: &VoicedChord) -> Result<Option<FunctionalRegion>, ExampleError> {
+crates/mt/examples/harmonize_melody.rs:172:fn print_harmonization(results: &[Harmonization], label: &str) -> Result<String, ExampleError> {
+crates/mt/examples/harmonize_melody.rs:213:    results: &[Harmonization],
+crates/mt/examples/harmonize_melody.rs:278:fn encode_midi(melody: &[u8], results: &[&Harmonization]) -> Result<Vec<u8>, ExampleError> {
+crates/mt/examples/harmonize_melody.rs:459:        let mut all_results: Vec<&Harmonization> = Vec::new();
+crates/mt/examples/harmonize_melody.rs:520:        let quintal = VoicedChord::new([60, 67, 74, 81]).unwrap();
+crates/mt/examples/harmonize_melody.rs:525:        let quartal = VoicedChord::new([69, 74, 79, 84]).unwrap();
+crates/mt/examples/geodesic.rs:17:use music_comp_mt::note::{parse_midi_pitch, NoteError};
+crates/mt/examples/geodesic.rs:19:    classify_orbit, distance, geodesics, inversion_cycle, pc_to_note_name, quintal_root, BaseSpace,
+crates/mt/examples/geodesic.rs:20:    Orbit, PcChord, QuintalError, VoicedChord,
+crates/mt/examples/geodesic.rs:72:                    start_pitch = Some(parse_midi_pitch(&value).map_err(|source: NoteError| {
+crates/mt/examples/geodesic.rs:96:                    end_pitch = Some(parse_midi_pitch(&value).map_err(|source: NoteError| {
+crates/mt/examples/geodesic.rs:201:/// Returns the actual checked `VoicedChord` error if an in-range tuple fails construction.
+crates/mt/examples/geodesic.rs:203:    chord: &VoicedChord,
+crates/mt/examples/geodesic.rs:205:) -> Result<Option<VoicedChord>, ExampleError> {
+crates/mt/examples/geodesic.rs:212:    VoicedChord::new(pitches)
+crates/mt/examples/geodesic.rs:217:fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/examples/geodesic.rs:237:) -> Result<(PcChord, VoicedChord), ExampleError> {
+crates/mt/examples/geodesic.rs:248:            let root = quintal_root(pc_chord, 3)
+crates/mt/examples/geodesic.rs:296:        let root = quintal_root(pc_chord, 3)
+crates/mt/examples/geodesic.rs:353:    path: &[PcChord],
+crates/mt/examples/geodesic.rs:354:    start_vc: &VoicedChord,
+crates/mt/examples/geodesic.rs:355:    end_vc: &VoicedChord,
+crates/mt/examples/geodesic.rs:357:) -> Result<(Vec<VoicedChord>, u64), ExampleError> {
+crates/mt/examples/geodesic.rs:382:        let root = quintal_root(pc_chord, 3)
+crates/mt/examples/geodesic.rs:393:        let mut best: Option<(u32, VoicedChord)> = None;
+crates/mt/examples/geodesic.rs:429:fn render_geodesic_text(voicings: &[VoicedChord], label: &str) -> String {
+crates/mt/examples/geodesic.rs:473:    chords: &[VoicedChord],
+crates/mt/examples/geodesic.rs:803:        let set = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/examples/geodesic.rs:804:        let c3 = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/examples/geodesic.rs:809:        let c4 = VoicedChord::new([60, 67, 74, 81]).unwrap();
+crates/mt/examples/geodesic.rs:823:            PcChord::new([0, 2, 7, 9]).unwrap(),
+crates/mt/examples/geodesic.rs:824:            PcChord::new([0, 1, 2, 3]).unwrap(),
+crates/mt/examples/geodesic.rs:825:            PcChord::new([0, 2, 6, 8]).unwrap(),
+crates/mt/examples/geodesic.rs:827:        let start = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/examples/geodesic.rs:828:        let end = VoicedChord::new([48, 54, 62, 68]).unwrap();
+crates/mt/examples/geodesic.rs:851:            PcChord::new([0, 2, 7, 9]).unwrap(),
+crates/mt/examples/geodesic.rs:852:            PcChord::new([0, 2, 6, 9]).unwrap(),
+crates/mt/examples/geodesic.rs:853:            PcChord::new([0, 2, 6, 8]).unwrap(),
+crates/mt/examples/geodesic.rs:855:        let start = VoicedChord::new([0, 7, 14, 21]).unwrap();
+crates/mt/examples/geodesic.rs:856:        let end = VoicedChord::new([0, 6, 14, 20]).unwrap();
+crates/mt/examples/geodesic.rs:861:                .map(VoicedChord::pitches)
+crates/mt/examples/geodesic.rs:890:        let chord = VoicedChord::new([105, 112, 119, 126]).unwrap();
+crates/mt/examples/distance_matrix.rs:11://! the canonical form held inside [`PcChord`]). The source is excluded from its
+crates/mt/examples/distance_matrix.rs:31:use music_comp_mt::quintal::{all_distances_from, classify_orbit, BaseSpace, PcChord};
+crates/mt/examples/distance_matrix.rs:39:    let chords: Vec<PcChord> = space.chords().to_vec();
+crates/mt/src/figured_bass/mod.rs:210:            let bass_semitones = bass.absolute_semitones();
+crates/mt/src/figured_bass/mod.rs:211:            let upper_semitones = upper.absolute_semitones();
+crates/mt/src/figured_bass/mod.rs:307:    let anchor_sound = i32::from(Note::new(key_tonic, 0).absolute_semitones());
+crates/mt/src/figured_bass/mod.rs:318:            anchor_sound + prefix - i32::from(natural_reference.absolute_semitones());
+crates/mt/src/counterpoint/mod.rs:62:    i32::from(note.absolute_semitones())
+crates/mt/src/quartal/conversion.rs:1:use crate::quintal::PcChord;
+crates/mt/src/quartal/conversion.rs:8:/// This uses [`PcChord::quartal_stack_from_quintal`], preserving that named
+crates/mt/src/quartal/conversion.rs:11:pub fn pc_chord_quartal_intervals(chord: &PcChord) -> Option<QuartalIntervalStructure> {
+crates/mt/src/quartal/conversion.rs:12:    let [a, b, c] = chord.quartal_stack_from_quintal()?.intervals_upward_mod12();
+crates/mt/src/quartal/constructors.rs:6:use crate::quintal::{BaseSpace, PcChord};
+crates/mt/src/quartal/constructors.rs:10:use super::types::{QuartalIntervalStructure, QuartalVoicedChord};
+crates/mt/src/quartal/constructors.rs:12:/// Build a [`PcChord`] by stacking fourths upward from a root pitch class.
+crates/mt/src/quartal/constructors.rs:34:pub fn from_stacked_fourths(root_pc: u8, intervals: &[u8]) -> Result<PcChord, QuartalError> {
+crates/mt/src/quartal/constructors.rs:57:    Ok(PcChord::new(sorted)?)
+crates/mt/src/quartal/constructors.rs:60:/// Build a [`QuartalVoicedChord`] by stacking fourths upward from a root
+crates/mt/src/quartal/constructors.rs:87:) -> Result<QuartalVoicedChord, QuartalError> {
+crates/mt/src/quartal/constructors.rs:108:    let voiced = crate::quintal::VoicedChord::from_signed(pitches)?;
+crates/mt/src/quartal/constructors.rs:109:    Ok(QuartalVoicedChord::from_voiced(voiced))
+crates/mt/src/quartal/constructors.rs:112:/// Build a [`PcChord`] from three stacked perfect fourths (5, 5, 5).
+crates/mt/src/quartal/constructors.rs:120:/// use music_comp_mt::quartal::pure_quartal_stack;
+crates/mt/src/quartal/constructors.rs:123:/// let chord = pure_quartal_stack(0);
+crates/mt/src/quartal/constructors.rs:131:pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
+crates/mt/src/quartal/constructors.rs:133:        .expect("pure_quartal_stack requires root_pc in 0..=11")
+crates/mt/src/quartal/constructors.rs:136:/// Build the quartal-root [`QuartalVoicedChord`] derived from a [`PcChord`]'s
+crates/mt/src/quartal/constructors.rs:147:/// Returns [`QuartalError::NoLegalStacking`] if the PcChord has no legal
+crates/mt/src/quartal/constructors.rs:155:/// use music_comp_mt::quartal::{quartal_root, PcChord};
+crates/mt/src/quartal/constructors.rs:157:/// let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quartal/constructors.rs:158:/// let voiced = quartal_root(&chord, 4).unwrap();
+crates/mt/src/quartal/constructors.rs:160:/// assert_eq!(quartal_root(&chord, -1).unwrap().pitches(), [9, 14, 19, 24]);
+crates/mt/src/quartal/constructors.rs:162:pub fn quartal_root(
+crates/mt/src/quartal/constructors.rs:163:    pc_chord: &PcChord,
+crates/mt/src/quartal/constructors.rs:165:) -> Result<QuartalVoicedChord, QuartalError> {
+crates/mt/src/quartal/constructors.rs:167:        .quartal_stack_from_quintal()
+crates/mt/src/quartal/constructors.rs:185:    Ok(QuartalVoicedChord::from_voiced(
+crates/mt/src/quartal/constructors.rs:186:        crate::quintal::VoicedChord::from_signed(pitches)?,
+crates/mt/src/quartal/constructors.rs:193:/// Each neighbor is returned as `(PcChord, Option<QuartalIntervalStructure>)`.
+crates/mt/src/quartal/constructors.rs:202:/// use music_comp_mt::quartal::{pure_quartal_stack, quartal_neighbors, BaseSpace};
+crates/mt/src/quartal/constructors.rs:205:/// let chord = pure_quartal_stack(0);
+crates/mt/src/quartal/constructors.rs:210:    chord: &PcChord,
+crates/mt/src/quartal/constructors.rs:212:) -> Vec<(PcChord, Option<QuartalIntervalStructure>)> {
+crates/mt/src/interval/mod.rs:348:        let target = i32::from(first_note.absolute_semitones()) + i32::from(self.semitone_count);
+crates/mt/src/interval/mod.rs:362:        let target = i32::from(first_note.absolute_semitones()) - i32::from(self.semitone_count);
+crates/mt/src/interval/mod.rs:468:                .absolute_semitones(),
+crates/mt/src/interval/mod.rs:476:                .absolute_semitones(),
+crates/mt/src/quintal/base_space.rs:5:use super::PcChord;
+crates/mt/src/quintal/base_space.rs:11:pub fn enumerate_all() -> Vec<PcChord> {
+crates/mt/src/quintal/base_space.rs:18:                    let chord = PcChord::new([a, b, c, d]).unwrap();
+crates/mt/src/quintal/base_space.rs:29:/// Two `PcChord`s are adjacent if they share exactly 3 pitch classes
+crates/mt/src/quintal/base_space.rs:33:pub fn is_adjacent(a: &PcChord, b: &PcChord) -> bool {
+crates/mt/src/quintal/base_space.rs:72:    chords: Vec<PcChord>,
+crates/mt/src/quintal/base_space.rs:85:            chords: Vec<PcChord>,
+crates/mt/src/quintal/base_space.rs:131:    pub fn chords(&self) -> &[PcChord] {
+crates/mt/src/quintal/base_space.rs:139:    pub fn chord_index(&self, chord: &PcChord) -> Option<usize> {
+crates/mt/src/quintal/base_space.rs:145:    pub fn neighbors(&self, chord: &PcChord) -> Option<&[usize]> {
+crates/mt/src/quintal/base_space.rs:164:    pub fn degree(&self, chord: &PcChord) -> Option<usize> {
+crates/mt/src/quartal/display.rs:5://! a [`PcChord`]'s pcs by [4,5,6]-legal forward intervals; the quintal
+crates/mt/src/quartal/display.rs:13:use crate::quintal::PcChord;
+crates/mt/src/quartal/display.rs:34:pub fn render_quartal_chord_dashed(chord: &PcChord) -> String {
+crates/mt/src/quartal/display.rs:35:    let Some(stack) = chord.quartal_stack() else {
+crates/mt/src/quartal/duality.rs:8:use super::types::QuartalVoicedChord;
+crates/mt/src/quartal/duality.rs:24:/// use music_comp_mt::quartal::{t_quartal_reversal_equivalence, QuartalVoicedChord};
+crates/mt/src/quartal/duality.rs:26:/// let root = QuartalVoicedChord::new([48, 55, 62, 69])?;
+crates/mt/src/quartal/duality.rs:31:    chord: &QuartalVoicedChord,
+crates/mt/src/quartal/duality.rs:40:/// Re-exported from [`crate::quintal::reverse_interval_structure`].
+crates/mt/src/quartal/duality.rs:41:pub use crate::quintal::reverse_interval_structure;
+crates/mt/src/quartal/voicing.rs:20:use super::types::QuartalVoicedChord;
+crates/mt/src/quartal/voicing.rs:36:/// use music_comp_mt::quartal::{t_quartal, QuartalVoicedChord};
+crates/mt/src/quartal/voicing.rs:38:/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
+crates/mt/src/quartal/voicing.rs:42:pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {
+crates/mt/src/quartal/voicing.rs:43:    Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(
+crates/mt/src/quartal/voicing.rs:62:/// use music_comp_mt::quartal::{t_quartal_reverse, QuartalVoicedChord};
+crates/mt/src/quartal/voicing.rs:64:/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
+crates/mt/src/quartal/voicing.rs:69:    chord: &QuartalVoicedChord,
+crates/mt/src/quartal/voicing.rs:70:) -> Result<QuartalVoicedChord, super::QuartalError> {
+crates/mt/src/quartal/voicing.rs:71:    Ok(QuartalVoicedChord::from_voiced(quintal::t1(
+crates/mt/src/quartal/voicing.rs:83:/// [`quintal_root`](crate::quintal::quintal_root) and
+crates/mt/src/quartal/voicing.rs:84:/// [`quartal_root`](crate::quartal::quartal_root)) are disjoint, but these
+crates/mt/src/quartal/voicing.rs:97:/// use music_comp_mt::quartal::{quartal_inversion_cycle, QuartalVoicedChord};
+crates/mt/src/quartal/voicing.rs:99:/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
+crates/mt/src/quartal/voicing.rs:104:    chord: &QuartalVoicedChord,
+crates/mt/src/quartal/voicing.rs:105:) -> Result<[QuartalVoicedChord; 4], super::QuartalError> {
+crates/mt/src/quartal/voicing.rs:129:/// use music_comp_mt::quartal::{quartal_l1_distances, QuartalVoicedChord};
+crates/mt/src/quartal/voicing.rs:131:/// let root = QuartalVoicedChord::new([57, 62, 67, 72])?;
+crates/mt/src/quartal/voicing.rs:135:pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> Result<[u32; 4], super::QuartalError> {
+crates/mt/src/quintal/centrality.rs:10:use super::PcChord;
+crates/mt/src/quintal/centrality.rs:31:pub fn betweenness_centrality(space: &BaseSpace) -> HashMap<PcChord, f64> {
+crates/mt/src/quintal/centrality.rs:102:pub fn saddle_chords(space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/src/quintal/centrality.rs:104:    let mut sorted: Vec<(PcChord, f64)> = bc.into_iter().collect();
+crates/mt/src/quintal/centrality.rs:115:pub fn crossroads_chords(space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/src/quintal/modes.rs:7:use super::{chord_scale, t1, Orbit, PcChord, QuintalError, VoicedChord};
+crates/mt/src/quintal/modes.rs:222:/// Build the representative `PcChord` for an orbit by stacking its interval
+crates/mt/src/quintal/modes.rs:224:fn representative_pc_chord(orbit: &Orbit) -> PcChord {
+crates/mt/src/quintal/modes.rs:231:    PcChord::new([p0, p1, p2, p3]).expect("orbit representative is always valid")
+crates/mt/src/quintal/modes.rs:234:/// Compute the chord-scale step sequence for any PcChord (4 PCs in ascending order).
+crates/mt/src/quintal/modes.rs:235:pub fn pc_chord_step_sequence(chord: &PcChord) -> [u8; 4] {
+crates/mt/src/quintal/modes.rs:245:/// Compute the chord-scale step sequence for an orbit from its representative PcChord.
+crates/mt/src/quintal/modes.rs:246:/// Works entirely in pitch-class space — no VoicedChord needed.
+crates/mt/src/quintal/modes.rs:718:        let voiced = VoicedChord::new(pitches).expect("orbit representative should be valid");
+crates/mt/src/quintal/modes.rs:833:    let target = PcChord::new(*pcs)?;
+crates/mt/src/quintal/modes.rs:1091:        let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/constructors.rs:1://! Constructors that build voiced chords from abstract PcChord + octave.
+crates/mt/src/quintal/constructors.rs:4:use super::types::{PcChord, VoicedChord};
+crates/mt/src/quintal/constructors.rs:6:/// Build the canonical quintal-root [`VoicedChord`] for a [`PcChord`].
+crates/mt/src/quintal/constructors.rs:16:/// Returns [`QuintalError::NoLegalStacking`] if the PcChord has no legal
+crates/mt/src/quintal/constructors.rs:25:/// use music_comp_mt::quintal::{quintal_root, PcChord};
+crates/mt/src/quintal/constructors.rs:27:/// let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/constructors.rs:28:/// let voiced = quintal_root(&chord, 4).unwrap();
+crates/mt/src/quintal/constructors.rs:30:/// assert_eq!(quintal_root(&chord, -1).unwrap().pitches(), [0, 7, 14, 21]);
+crates/mt/src/quintal/constructors.rs:32:pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, QuintalError> {
+crates/mt/src/quintal/constructors.rs:34:        .legal_quintal_stacking()
+crates/mt/src/quintal/constructors.rs:44:    VoicedChord::from_signed(pitches)
+crates/mt/src/quintal/mod.rs:25:pub use constructors::quintal_root;
+crates/mt/src/quintal/mod.rs:29:    orbit_self_duality, reverse_interval_structure, t1_reversal_equivalence,
+crates/mt/src/quintal/mod.rs:48:pub use stack::{PcStack, StackError, StackKind};
+crates/mt/src/quintal/mod.rs:49:pub use types::{FiberClass, IntervalStructure, PcChord, VoicedChord};
+crates/mt/src/voice_leading/mod.rs:62:/// Notes are compared by their full signed [`Note::absolute_semitones`] sound
+crates/mt/src/voice_leading/mod.rs:96:        .map(|(index, note)| (note.absolute_semitones(), index))
+crates/mt/src/voice_leading/mod.rs:101:        .map(|(index, note)| (note.absolute_semitones(), index))
+crates/mt/src/voice_leading/mod.rs:114:        let source_sound = from[source_index].absolute_semitones();
+crates/mt/src/voice_leading/mod.rs:115:        let target_sound = to[target_index].absolute_semitones();
+crates/mt/src/quintal/orbit.rs:13:use super::{IntervalStructure, PcChord};
+crates/mt/src/quintal/orbit.rs:151:/// Build the representative `PcChord` for an orbit by applying the interval
+crates/mt/src/quintal/orbit.rs:153:fn orbit_representative(orb: Orbit) -> PcChord {
+crates/mt/src/quintal/orbit.rs:161:    PcChord::new(pcs).expect("orbit representative is a distinct in-range pitch-class set")
+crates/mt/src/quintal/orbit.rs:170:pub fn classify_orbit(chord: &PcChord) -> Option<Orbit> {
+crates/mt/src/quintal/orbit.rs:185:pub fn classify_all(chords: &[PcChord]) -> BTreeMap<Orbit, Vec<PcChord>> {
+crates/mt/src/quintal/orbit.rs:186:    let mut map: BTreeMap<Orbit, Vec<PcChord>> = BTreeMap::new();
+README.md:15:Every music theory fact in the library has been verified against 4,315 concept cards from 14 authoritative textbooks.
+README.md:176:The `quintal` and `quartal` modules implement the voice-leading geometry from *"Quintal Harmony as a Fiber Bundle"*. Both use the same pitch-class-set base space. Quintal and quartal stacks are ordered traversals with positive upward modular steps; the quartal dual reverses the selected traversal and complements its steps. `VoicedChord` and `QuartalVoicedChord` instead expose physical gaps between ascending MIDI voices:
+README.md:178:The OTH root factories `quintal_root` and `quartal_root` take signed scientific
+README.md:188:use music_comp_mt::quartal::{from_stacked_fourths_voiced, quartal_root};
+README.md:189:use music_comp_mt::quintal::{quintal_root, PcChord};
+README.md:191:let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+README.md:192:assert_eq!(quintal_root(&cgda, 4).unwrap().pitches(), [60, 67, 74, 81]);
+README.md:193:assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);
+README.md:194:assert_eq!(quintal_root(&cgda, -1).unwrap().pitches(), [0, 7, 14, 21]);
+README.md:197:let c_f_bb_eb = PcChord::new([0, 3, 5, 10]).unwrap();
+README.md:198:assert_eq!(quartal_root(&c_f_bb_eb, 4).unwrap().pitches(), [60, 65, 70, 75]);
+README.md:215:- **Quartal-native API** — interval complement bijection (P5 <-> P4), quartal chord constructors (`from_stacked_fourths`, `pure_quartal_stack`), quartal orbit labels, shared base space re-exports
+README.md:216:- **Chord rendering** — paired helpers for the two natural string forms of a `PcChord`: `render_chord_dashed` returns root chord form ordered by the chord's `[6, 8]` stack walk (`"C–G–D–A"` for C-G-D-A), `render_pcset_dashed` returns ascending-pc form (`"C–D–G–A"` for the same chord) — pick the one that matches the identity you want
+README.md:224:| `midi` | Enables checked `Note::midi_pitch() -> Result<u8, NoteError>` conversion |
+README.md:233:`Note` is a spelled pitch plus its written octave. `absolute_semitones()` gives its signed sound coordinate; MIDI conversion is separate, feature-gated, and checked with a `Result`. The `Notes` trait now has an associated error type, and `notes()`, `format_notes()`, and `print_notes()` are fallible. Handle those results with `?` or a match instead of assuming every symbolic value has a physical note.
+README.md:332:    assert_eq!(result[0].upper_voices.iter().map(Note::absolute_semitones).collect::<Vec<_>>(), [60, 64]);
+README.md:408:result. The assignment compares full signed `Note::absolute_semitones()`
+README.md:438:strictly ascending MIDI `VoicedChord` values. Its minimum assignment cost
+README.md:513:assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);
+README.md:519:assert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);
+README.md:542:    BaseSpace, PcChord, VoicedChord, Orbit, betweenness_centrality,
+README.md:557:let cgda = PcChord::new([0, 2, 7, 9]).unwrap();  // C-G-D-A
+README.md:561:let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
+README.md:592:let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+README.md:610:    QuartalVoicedChord, QuartalOrbit, QuartalIntervalStructure,
+README.md:611:    pure_quartal_stack, from_stacked_fourths,
+README.md:614:    BaseSpace, PcChord,
+README.md:616:use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+README.md:623:let quartal_a = pure_quartal_stack(9);  // {0, 2, 7, 9}
+README.md:635:let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+README.md:636:let qvc = QuartalVoicedChord::from_voiced(root);
+README.md:641:Pitch-class sets, ordered stacks, and voiced MIDI chords have separate APIs. `PcChord::pcs()` is always sorted set data. Stack order is represented explicitly by `PcStack`; physical MIDI direction stays on `VoicedChord` and `QuartalVoicedChord`.
+README.md:644:use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};
+README.md:645:use music_comp_mt::quartal::QuartalVoicedChord;
+README.md:647:let set = PcChord::new([0, 2, 7, 9]).unwrap();
+README.md:648:let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9]).unwrap();
+README.md:652:assert_eq!(set.quartal_stack_from_quintal().unwrap(), stack.dual());
+README.md:662:let voiced = VoicedChord::new([48, 55, 62, 69]).unwrap();
+README.md:664:let quartal_direction = QuartalVoicedChord::from_voiced(voiced);
+README.md:668:Migration: replace removed `quintal_reading` / `quartal_reading` calls with the named `PcChord` stack selector, `PcStack::dual`, or physical MIDI gap accessors according to the meaning required. Replace free `to_quartal` with `QuartalVoicedChord::from_voiced`; extract the physical value with `into_voiced`. The unrelated `QuartalOrbit::to_quintal` mapping remains available.
+README.md:670:In 0.7, read the now-private `PcChord`, `VoicedChord`, and `ChordScale` storage through `pcs()`, `pitches()`, and `steps()`. Handle fallible fiber, cycle, projection, and distance calls with `?` or match their domain errors; a physical `VoicedChord` may still contain repeated pitch classes even when four-PC projection fails.
+README.md:720:### Melody Harmonization
+README.md:726:Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.
+README.md:791:the ordered stack traversal and from physical MIDI voice order. `prime_form`
+README.md:844:`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.0 library already being visible to the registry index; local package validation does not establish that registry condition.
+README.md:846:The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.
+crates/mt/src/chord/mod.rs:116:        let root_sound = i32::from(Note::new(self.root, self.octave).absolute_semitones());
+crates/mt/src/chord/mod.rs:125:        let anchor = i32::from(Note::new(spelled[0].0, self.octave).absolute_semitones());
+crates/mt/src/chord/mod.rs:483:                .map(|note| note.absolute_semitones())
+crates/mt/src/chord/mod.rs:506:                .map(|note| note.absolute_semitones())
+CLAUDE.md:13:1. **`assets/ai/rust/SKILL.md`** - Advanced Rust programming skill (**use this**)
+CLAUDE.md:14:2. **`assets/ai/rust/guides/*`** - Comprehensive Rust guidelines referenced by the skill
+CLAUDE.md:17:**Important:** `assets/ai/rust` may be a symlink; if so, look in `assets/ai/rust/` (note the trailing slash). The actual directory may be at `~/lab/billosys/ai-engineering/knowledge/rust` or similar. If it does not exist on the file system in any form, stop and discuss with the user.
+CLAUDE.md:38:make coverage-check # enforce the native 90% line-coverage floor
+CLAUDE.md:39:make package-check  # extract and build both packages; does not publish
+CLAUDE.md:40:make publish-dry-run # real Cargo publish dry runs; requires registry library visibility
+CLAUDE.md:68:- **`midi`**: Gates `Note::midi_pitch()` for MIDI pitch number conversion (no external deps)
+CLAUDE.md:72:`quintal_root` and `quartal_root` take signed scientific octave labels for the
+crates/mt/src/quintal/stack.rs:6:use super::types::PcChord;
+crates/mt/src/quintal/stack.rs:42:        /// The offending semitones: a computed upward modulo-12 step from `PcStack::new`,
+crates/mt/src/quintal/stack.rs:43:        /// or the supplied raw interval from `PcStack::from_intervals`.
+crates/mt/src/quintal/stack.rs:75:pub struct PcStack {
+crates/mt/src/quintal/stack.rs:80:impl PcStack {
+crates/mt/src/quintal/stack.rs:93:    /// use music_comp_mt::quintal::{PcStack, StackKind};
+crates/mt/src/quintal/stack.rs:95:    /// let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9])?;
+crates/mt/src/quintal/stack.rs:196:    pub fn to_pc_chord(&self) -> PcChord {
+crates/mt/src/quintal/stack.rs:197:        PcChord::new(self.pitch_classes_in_stack_order)
+crates/mt/src/quintal/stack.rs:198:            .expect("a validated PcStack contains four distinct in-range PCs")
+crates/mt/src/quintal/stack.rs:215:impl<'de> serde::Deserialize<'de> for PcStack {
+crates/mt/src/quintal/stack.rs:233:pub(crate) fn select_stack(chord: &PcChord, kind: StackKind) -> Option<PcStack> {
+crates/mt/src/quintal/stack.rs:242:        if let Ok(stack) = PcStack::new(kind, ordered) {
+crates/mt/src/quintal/stack.rs:249:// Lexicographic permutations of index tuples. Since PcChord::pcs is sorted,
+crates/mt/src/voice_leading/min_l1.rs:1://! Optimal-assignment voice-leading distance for VoicedChords.
+crates/mt/src/voice_leading/min_l1.rs:3:use crate::quintal::VoicedChord;
+crates/mt/src/voice_leading/min_l1.rs:42:/// (voice 0 to voice 0, etc.). For any two valid `VoicedChord` values, both
+crates/mt/src/voice_leading/min_l1.rs:47:pub fn min_voiced_chord_l1(a: &VoicedChord, b: &VoicedChord) -> u32 {
+crates/mt/src/harmonize/viterbi.rs:1:use crate::quintal::VoicedChord;
+crates/mt/src/harmonize/viterbi.rs:4:use super::{Harmonization, HarmonizeError};
+crates/mt/src/harmonize/viterbi.rs:14:    layers: &[Vec<VoicedChord>],
+crates/mt/src/harmonize/viterbi.rs:16:) -> Result<Vec<Harmonization>, HarmonizeError> {
+crates/mt/src/harmonize/viterbi.rs:91:                let chords: Vec<VoicedChord> = chord_indices
+crates/mt/src/harmonize/viterbi.rs:97:                let result = Harmonization::new(chords)?;
+crates/mt/src/harmonize/viterbi.rs:111:        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:123:        let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:124:        let b = VoicedChord::new([49, 56, 63, 70]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:125:        let c = VoicedChord::new([60, 67, 74, 81]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:151:        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:169:        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:176:        let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:177:        let b = VoicedChord::new([49, 56, 63, 70]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:178:        let c = VoicedChord::new([50, 57, 64, 71]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:195:        let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:196:        let b = VoicedChord::new([49, 56, 63, 70]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:197:        let c = VoicedChord::new([50, 57, 64, 71]).unwrap();
+crates/mt/src/harmonize/viterbi.rs:198:        let d = VoicedChord::new([51, 58, 65, 72]).unwrap();
+crates/mt/src/harmonize/mod.rs:92://! - [`crate::quintal::quintal_root`] / [`crate::quartal::quartal_root`] —
+crates/mt/src/harmonize/mod.rs:102:use crate::quintal::{QuintalError, VoicedChord};
+crates/mt/src/harmonize/mod.rs:188:/// Each result contains one strictly ascending [`VoicedChord`] per position.
+crates/mt/src/harmonize/mod.rs:205:pub struct Harmonization {
+crates/mt/src/harmonize/mod.rs:206:    chords: Vec<VoicedChord>,
+crates/mt/src/harmonize/mod.rs:213:impl Harmonization {
+crates/mt/src/harmonize/mod.rs:222:    /// Returns [`HarmonizationError::EmptyProgression`] for no chords,
+crates/mt/src/harmonize/mod.rs:223:    /// [`HarmonizationError::Projection`] when a physical chord cannot be
+crates/mt/src/harmonize/mod.rs:225:    /// [`HarmonizationError::NotOthChord`] when a projected set is outside
+crates/mt/src/harmonize/mod.rs:226:    /// the canonical OTH family, or [`HarmonizationError::MovementOverflow`]
+crates/mt/src/harmonize/mod.rs:228:    pub fn new(chords: Vec<VoicedChord>) -> Result<Self, HarmonizationError> {
+crates/mt/src/harmonize/mod.rs:230:            return Err(HarmonizationError::EmptyProgression);
+crates/mt/src/harmonize/mod.rs:236:                .map_err(|source| HarmonizationError::Projection { position, source })?;
+crates/mt/src/harmonize/mod.rs:238:                return Err(HarmonizationError::NotOthChord { position });
+crates/mt/src/harmonize/mod.rs:258:    pub fn chords(&self) -> &[VoicedChord] {
+crates/mt/src/harmonize/mod.rs:276:struct HarmonizationWire {
+crates/mt/src/harmonize/mod.rs:277:    chords: Vec<VoicedChord>,
+crates/mt/src/harmonize/mod.rs:283:impl<'de> serde::Deserialize<'de> for Harmonization {
+crates/mt/src/harmonize/mod.rs:290:        let wire = <HarmonizationWire as serde::Deserialize>::deserialize(deserializer)?;
+crates/mt/src/harmonize/mod.rs:306:/// Errors returned when constructing or validating a [`Harmonization`].
+crates/mt/src/harmonize/mod.rs:310:pub enum HarmonizationError {
+crates/mt/src/harmonize/mod.rs:344:) -> Result<u64, HarmonizationError> {
+crates/mt/src/harmonize/mod.rs:347:        .ok_or(HarmonizationError::MovementOverflow { position })
+crates/mt/src/harmonize/mod.rs:404:    InvalidHarmonization {
+crates/mt/src/harmonize/mod.rs:406:        source: HarmonizationError,
+crates/mt/src/harmonize/mod.rs:418:/// Each returned [`Harmonization`] has, for every melody position,
+crates/mt/src/harmonize/mod.rs:419:/// a [`VoicedChord`] whose top voice
+crates/mt/src/harmonize/mod.rs:422:/// ascending [`Harmonization::total_movement`].
+crates/mt/src/harmonize/mod.rs:450:/// - [`HarmonizeError::InvalidHarmonization`] — checked result construction or
+crates/mt/src/harmonize/mod.rs:501:/// use music_comp_mt::harmonize::Harmonization;
+crates/mt/src/harmonize/mod.rs:502:/// use music_comp_mt::quintal::VoicedChord;
+crates/mt/src/harmonize/mod.rs:503:/// let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/mod.rs:504:/// let _ = Harmonization {
+crates/mt/src/harmonize/mod.rs:512:/// use music_comp_mt::harmonize::Harmonization;
+crates/mt/src/harmonize/mod.rs:513:/// use music_comp_mt::quintal::VoicedChord;
+crates/mt/src/harmonize/mod.rs:514:/// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();
+crates/mt/src/harmonize/mod.rs:519:/// use music_comp_mt::harmonize::Harmonization;
+crates/mt/src/harmonize/mod.rs:520:/// use music_comp_mt::quintal::VoicedChord;
+crates/mt/src/harmonize/mod.rs:521:/// let mut result = Harmonization::new(vec![VoicedChord::new([48, 55, 62, 69]).unwrap()]).unwrap();
+crates/mt/src/harmonize/mod.rs:522:/// let replacement = VoicedChord::new([50, 57, 64, 71]).unwrap();
+crates/mt/src/harmonize/mod.rs:540:///     HarmonizeError::InvalidHarmonization { .. } => {}
+crates/mt/src/harmonize/mod.rs:545:/// `HarmonizationError` is also non-exhaustive:
+crates/mt/src/harmonize/mod.rs:548:/// use music_comp_mt::harmonize::{Harmonization, HarmonizationError};
+crates/mt/src/harmonize/mod.rs:549:/// let error = Harmonization::new(vec![]).unwrap_err();
+crates/mt/src/harmonize/mod.rs:551:///     HarmonizationError::EmptyProgression => {}
+crates/mt/src/harmonize/mod.rs:552:///     HarmonizationError::Projection { .. } => {}
+crates/mt/src/harmonize/mod.rs:553:///     HarmonizationError::NotOthChord { .. } => {}
+crates/mt/src/harmonize/mod.rs:554:///     HarmonizationError::MovementOverflow { .. } => {}
+crates/mt/src/harmonize/mod.rs:560:) -> Result<Vec<Harmonization>, HarmonizeError> {
+crates/mt/src/harmonize/mod.rs:569:    let mut layers: Vec<Vec<VoicedChord>> = Vec::with_capacity(targets.len());
+crates/mt/src/harmonize/mod.rs:587:    use crate::quintal::VoicedChord;
+crates/mt/src/harmonize/mod.rs:591:        let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/mod.rs:592:        let b = VoicedChord::new([50, 57, 64, 71]).unwrap();
+crates/mt/src/harmonize/mod.rs:593:        let result = Harmonization::new(vec![a, b]).unwrap();
+crates/mt/src/harmonize/mod.rs:598:        let broader_spacing = VoicedChord::new([48, 55, 74, 81]).unwrap();
+crates/mt/src/harmonize/mod.rs:599:        let single = Harmonization::new(vec![broader_spacing]).unwrap();
+crates/mt/src/harmonize/mod.rs:609:            Harmonization::new(vec![]),
+crates/mt/src/harmonize/mod.rs:610:            Err(HarmonizationError::EmptyProgression)
+crates/mt/src/harmonize/mod.rs:612:        let duplicate_pc = VoicedChord::new([0, 12, 24, 36]).unwrap();
+crates/mt/src/harmonize/mod.rs:614:            Harmonization::new(vec![duplicate_pc]),
+crates/mt/src/harmonize/mod.rs:615:            Err(HarmonizationError::Projection {
+crates/mt/src/harmonize/mod.rs:620:        let non_oth = VoicedChord::new([60, 61, 62, 63]).unwrap();
+crates/mt/src/harmonize/mod.rs:622:            Harmonization::new(vec![non_oth]),
+crates/mt/src/harmonize/mod.rs:623:            Err(HarmonizationError::NotOthChord { position: 0 })
+crates/mt/src/harmonize/mod.rs:625:        let valid = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/mod.rs:627:            Harmonization::new(vec![valid, duplicate_pc, non_oth]),
+crates/mt/src/harmonize/mod.rs:628:            Err(HarmonizationError::Projection {
+crates/mt/src/harmonize/mod.rs:634:            Harmonization::new(vec![valid, non_oth, duplicate_pc]),
+crates/mt/src/harmonize/mod.rs:635:            Err(HarmonizationError::NotOthChord { position: 1 })
+crates/mt/src/harmonize/mod.rs:645:            Err(HarmonizationError::MovementOverflow { position: 2 })
+crates/mt/src/harmonize/functional.rs:3://! Given a validated [`Harmonization`] built by [`Harmonization::new`],
+crates/mt/src/harmonize/functional.rs:12:use super::Harmonization;
+crates/mt/src/harmonize/functional.rs:41:pub fn match_functional_pathways(harmonization: &Harmonization) -> Vec<MatchedPathway> {
+crates/mt/src/harmonize/functional.rs:107:pub fn classify_trajectory(harmonization: &Harmonization) -> Trajectory {
+crates/mt/src/harmonize/functional.rs:113:                "invariant: checked Harmonization construction or wire deserialization guarantees PcChord projection",
+crates/mt/src/harmonize/functional.rs:116:                "invariant: checked Harmonization construction or wire deserialization guarantees OTH orbit classification",
+crates/mt/src/harmonize/functional.rs:147:    use crate::quintal::VoicedChord;
+crates/mt/src/harmonize/functional.rs:149:    fn make_harmonization(pitches_list: &[[u8; 4]]) -> Harmonization {
+crates/mt/src/harmonize/functional.rs:150:        Harmonization::new(
+crates/mt/src/harmonize/functional.rs:154:                    VoicedChord::new(*p).expect("test fixture pitches are ascending MIDI values")
+crates/mt/src/harmonize/functional.rs:165:        // Need chords from each orbit. Use quintal_root at scientific octave 3.
+crates/mt/src/harmonize/functional.rs:166:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:172:                    let vc = quintal_root(pc, 3).unwrap();
+crates/mt/src/harmonize/functional.rs:190:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:196:                    return quintal_root(pc, 3).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:213:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:219:                degree_6_chords.push(quintal_root(pc, 3).unwrap().pitches());
+crates/mt/src/harmonize/functional.rs:232:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:238:                    return quintal_root(pc, 3).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:255:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:261:                    return quintal_root(pc, 3).unwrap().pitches();
+crates/mt/src/harmonize/functional.rs:284:        use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
+crates/mt/src/harmonize/functional.rs:290:                    return quintal_root(pc, 3).unwrap().pitches();
+crates/mt/examples/orbit_progression.rs:19:use music_comp_mt::note::{parse_midi_pitch, NoteError};
+crates/mt/examples/orbit_progression.rs:21:    classify_orbit, inversion_cycle, pc_to_note_name, quintal_root, t1, BaseSpace, Orbit, PcChord,
+crates/mt/examples/orbit_progression.rs:22:    QuintalError, VoicedChord,
+crates/mt/examples/orbit_progression.rs:72:                    root_pitch = Some(parse_midi_pitch(&value).map_err(|source: NoteError| {
+crates/mt/examples/orbit_progression.rs:163:/// Returns the original checked `VoicedChord` construction error if an
+crates/mt/examples/orbit_progression.rs:166:fn translate_bottom(chord: &VoicedChord, target: u8) -> Result<Option<VoicedChord>, ExampleError> {
+crates/mt/examples/orbit_progression.rs:174:    VoicedChord::new(translated)
+crates/mt/examples/orbit_progression.rs:221:fn chords_in_orbit(orbit: Orbit, space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/examples/orbit_progression.rs:261:) -> Result<VoicedChord, ExampleError> {
+crates/mt/examples/orbit_progression.rs:266:        let root = quintal_root(pc_chord, 3)
+crates/mt/examples/orbit_progression.rs:274:        let root = quintal_root(pc_chord, 3)
+crates/mt/examples/orbit_progression.rs:289:    let mut has_pc: Vec<&PcChord> = orbit_chords
+crates/mt/examples/orbit_progression.rs:309:        let root = quintal_root(pc_chord, 3)
+crates/mt/examples/orbit_progression.rs:347:    prev: &VoicedChord,
+crates/mt/examples/orbit_progression.rs:350:) -> Result<VoicedChord, ExampleError> {
+crates/mt/examples/orbit_progression.rs:354:    let mut best: Option<(u64, VoicedChord, [u8; 4])> = None;
+crates/mt/examples/orbit_progression.rs:357:        let reference = quintal_root(pc_chord, 3)
+crates/mt/examples/orbit_progression.rs:400:    chords: &[VoicedChord],
+crates/mt/examples/orbit_progression.rs:606:        let previous = VoicedChord::new([0, 7, 14, 21]).unwrap();
+crates/mt/examples/orbit_progression.rs:613:        let high_previous = VoicedChord::new([106, 113, 120, 127]).unwrap();
+crates/mt/examples/orbit_progression.rs:633:        let previous = VoicedChord::new([52, 60, 66, 73]).unwrap();
+crates/mt/examples/orbit_progression.rs:635:        let lexically_earlier_tie = VoicedChord::new([52, 60, 67, 75]).unwrap();
+crates/mt/examples/orbit_progression.rs:645:        let previous = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/examples/orbit_progression.rs:802:        let root = quintal_root(&PcChord::new([0, 2, 7, 9]).unwrap(), 3).unwrap();
+crates/mt/examples/orbit_progression.rs:804:        let nonlegal = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/examples/orbit_progression.rs:805:        let error = quintal_root(&nonlegal, 3).unwrap_err();
+crates/mt/examples/orbit_progression.rs:824:            encode_midi(&[VoicedChord::new([105, 112, 119, 126]).unwrap()], 120, 4).unwrap();
+crates/mt/examples/oth_ridge_verify.rs:20:    PcChord, VoicedChord,
+crates/mt/examples/oth_ridge_verify.rs:49:fn pc_to_voicing(chord: &PcChord, base_octave: i8) -> Option<VoicedChord> {
+crates/mt/examples/oth_ridge_verify.rs:50:    let is = chord.interval_structure()?;
+crates/mt/examples/oth_ridge_verify.rs:62:        if let Ok(vc) = VoicedChord::new(pitches.map(|pitch| pitch as u8)) {
+crates/mt/examples/oth_ridge_verify.rs:92:    let mut orbit_chords: BTreeMap<Orbit, Vec<PcChord>> = BTreeMap::new();
+crates/mt/examples/oth_ridge_verify.rs:196:    let bc: HashMap<PcChord, f64> = betweenness_centrality(&space);
+crates/mt/examples/oth_ridge_verify.rs:243:            .filter(|v| v.interval_structure().is_legal())
+crates/mt/examples/oth_ridge_verify.rs:395:    let ridge_set: BTreeSet<PcChord> = RIDGE_ORBITS
+crates/mt/examples/oth_ridge_verify.rs:580:    let mut sample_witnesses: Vec<(PcChord, PcChord, [u8; 4], [u8; 4])> = Vec::new();
+crates/mt/examples/oth_ridge_verify.rs:610:                if let Some(is) = dst.interval_structure() {
+crates/mt/examples/oth_ridge_verify.rs:631:                            if let Ok(vc) = VoicedChord::new(pitches.map(|pitch| pitch as u8)) {
+crates/mt/examples/oth_ridge_verify.rs:724:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/interval/test_interval.rs:18:                absolute_semitones: 11,
+crates/mt/tests/interval/test_interval.rs:27:                absolute_semitones: 0,
+crates/mt/tests/interval/test_interval.rs:38:                absolute_semitones: 3084,
+crates/mt/tests/interval/test_interval.rs:48:        assert_eq!(cb0_up.absolute_semitones(), 12);
+crates/mt/tests/interval/test_interval.rs:57:        assert_eq!(cb4_up.absolute_semitones(), 60);
+crates/mt/tests/interval/test_interval.rs:65:        assert_eq!(b4.absolute_semitones(), 71);
+crates/mt/tests/interval/test_interval.rs:73:        assert_eq!(b3.absolute_semitones(), 59);
+crates/mt/tests/interval/test_interval.rs:79:        assert_eq!(a78.absolute_semitones(), 957);
+crates/mt/tests/interval/test_interval.rs:134:            absolute_semitones: 3084,
+crates/mt/tests/interval/test_interval.rs:152:                absolute_semitones: 11,
+crates/mt/src/quartal/centrality.rs:13:use crate::quintal::{betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, PcChord};
+crates/mt/src/quartal/centrality.rs:21:/// Identical PcChord set to [`crate::quintal::saddle_chords`] (the top six
+crates/mt/src/quartal/centrality.rs:47:pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalIntervalStructure)> {
+crates/mt/src/quartal/centrality.rs:68:/// 2. For each `PcChord` in the result, look up its quintal `Orbit` via
+crates/mt/tests/counterpoint/test_counterpoint.rs:167:        assert_eq!(cantus_firmus[0].absolute_semitones(), 59);
+crates/mt/tests/counterpoint/test_counterpoint.rs:168:        assert_eq!(counterpoint[0].absolute_semitones(), 59);
+crates/mt/tests/counterpoint/test_counterpoint.rs:169:        assert_eq!(cantus_firmus[1].absolute_semitones(), 60);
+crates/mt/tests/counterpoint/test_counterpoint.rs:170:        assert_eq!(counterpoint[1].absolute_semitones(), 67);
+crates/mt/tests/counterpoint/test_counterpoint.rs:183:        assert_eq!(n(NoteLetter::B, 1, 3).absolute_semitones(), 60);
+crates/mt/tests/counterpoint/test_counterpoint.rs:184:        assert_eq!(n(NoteLetter::C, 0, 4).absolute_semitones(), 60);
+crates/mt/tests/counterpoint/test_counterpoint.rs:195:        assert_eq!(n(NoteLetter::B, 1, 4).absolute_semitones(), 72);
+crates/mt/tests/counterpoint/test_counterpoint.rs:196:        assert_eq!(n(NoteLetter::C, 0, 5).absolute_semitones(), 72);
+crates/mt/tests/quartal/test_duality.rs:4:    base_space, orbit_self_duality, reverse_interval_structure, t_quartal_reversal_equivalence,
+crates/mt/tests/quartal/test_duality.rs:5:    verify_all_orbits_self_dual, QuartalVoicedChord,
+crates/mt/tests/quartal/test_duality.rs:7:use theory::quintal::{IntervalStructure, Orbit, VoicedChord};
+crates/mt/tests/quartal/test_duality.rs:11:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_duality.rs:12:    let quartal = QuartalVoicedChord::from_voiced(chord);
+crates/mt/tests/quartal/test_duality.rs:18:    let chord = QuartalVoicedChord::new([48, 54, 61, 69]).unwrap();
+crates/mt/tests/quartal/test_duality.rs:32:        let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new(*pitches).unwrap());
+crates/mt/tests/quartal/test_duality.rs:56:fn test_reverse_interval_structure_re_export() {
+crates/mt/tests/quartal/test_duality.rs:58:    assert_eq!(reverse_interval_structure(&is), IntervalStructure(6, 7, 7));
+crates/mt/tests/figured_bass/test_figured_bass.rs:23:        notes.iter().map(Note::absolute_semitones).collect()
+crates/mt/tests/figured_bass/test_figured_bass.rs:40:        assert_eq!(result[0].bass.absolute_semitones(), expected_bass_sound);
+crates/mt/tests/figured_bass/test_figured_bass.rs:163:        let bass_sound = result[0].bass.absolute_semitones();
+crates/mt/tests/figured_bass/test_figured_bass.rs:167:            .all(|voice| voice.absolute_semitones() > bass_sound));
+crates/mt/tests/figured_bass/test_figured_bass.rs:1145:        assert!(decoded.upper_voices[0].absolute_semitones() < decoded.bass.absolute_semitones());
+crates/mt/tests/quartal/test_display.rs:7:use theory::quintal::{render_chord_dashed as quintal_render_chord_dashed, PcChord};
+crates/mt/tests/quartal/test_display.rs:15:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quartal/test_display.rs:24:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quartal/test_display.rs:39:    let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quartal/test_display.rs:50:    let q554 = PcChord::new([0, 3, 8, 10]).unwrap();
+crates/mt/tests/quartal/test_display.rs:58:    let bogus = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quartal/test_display.rs:71:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quartal/types.rs:1:use crate::quintal::VoicedChord;
+crates/mt/src/quartal/types.rs:7:/// A legal quartal [`crate::quintal::PcStack`] has each component in `{4, 5,
+crates/mt/src/quartal/types.rs:33:/// This is a newtype wrapper around [`VoicedChord`] that marks a quartal
+crates/mt/src/quartal/types.rs:39:pub struct QuartalVoicedChord(VoicedChord);
+crates/mt/src/quartal/types.rs:41:impl QuartalVoicedChord {
+crates/mt/src/quartal/types.rs:54:        let vc = VoicedChord::new(pitches)?;
+crates/mt/src/quartal/types.rs:55:        Ok(QuartalVoicedChord(vc))
+crates/mt/src/quartal/types.rs:63:    pub fn from_voiced(chord: VoicedChord) -> Self {
+crates/mt/src/quartal/types.rs:69:    pub fn into_voiced(self) -> VoicedChord {
+crates/mt/src/quartal/types.rs:92:    pub fn to_pc_chord(&self) -> Result<crate::quintal::PcChord, QuartalError> {
+crates/mt/src/quartal/types.rs:96:    /// Returns a reference to the inner [`VoicedChord`].
+crates/mt/src/quartal/types.rs:97:    pub fn inner(&self) -> &VoicedChord {
+crates/mt/src/quartal/types.rs:101:    /// Returns a reference to the inner [`VoicedChord`].
+crates/mt/src/quartal/types.rs:102:    pub fn as_voiced(&self) -> &VoicedChord {
+crates/mt/src/note/mod.rs:37:    pub fn absolute_semitones(&self) -> i16 {
+crates/mt/src/note/mod.rs:52:    pub fn midi_pitch(&self) -> Result<u8, NoteError> {
+crates/mt/src/note/mod.rs:53:        let absolute_semitones = i32::from(self.absolute_semitones());
+crates/mt/src/note/mod.rs:54:        if (0..=127).contains(&absolute_semitones) {
+crates/mt/src/note/mod.rs:55:            Ok(absolute_semitones as u8)
+crates/mt/src/note/mod.rs:57:            Err(NoteError::MidiPitchOutOfRange { absolute_semitones })
+crates/mt/src/note/mod.rs:81:/// use music_comp_mt::note::parse_midi_pitch;
+crates/mt/src/note/mod.rs:83:/// assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+crates/mt/src/note/mod.rs:84:/// assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+crates/mt/src/note/mod.rs:85:/// assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+crates/mt/src/note/mod.rs:86:/// assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+crates/mt/src/note/mod.rs:88:pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
+crates/mt/src/note/mod.rs:118:            absolute_semitones: midi,
+crates/mt/src/note/mod.rs:221:            absolute_semitones: target,
+crates/mt/src/note/mod.rs:228:            absolute_semitones: target,
+crates/mt/src/note/mod.rs:240:    fn test_parse_midi_pitch_basic() {
+crates/mt/src/note/mod.rs:241:        assert_eq!(parse_midi_pitch("C4").unwrap(), 60);
+crates/mt/src/note/mod.rs:242:        assert_eq!(parse_midi_pitch("A4").unwrap(), 69);
+crates/mt/src/note/mod.rs:243:        assert_eq!(parse_midi_pitch("C0").unwrap(), 12);
+crates/mt/src/note/mod.rs:244:        assert_eq!(parse_midi_pitch("C-1").unwrap(), 0);
+crates/mt/src/note/mod.rs:245:        assert_eq!(parse_midi_pitch("C9").unwrap(), 120);
+crates/mt/src/note/mod.rs:246:        assert_eq!(parse_midi_pitch("G9").unwrap(), 127);
+crates/mt/src/note/mod.rs:250:    fn test_parse_midi_pitch_sharps() {
+crates/mt/src/note/mod.rs:251:        assert_eq!(parse_midi_pitch("C#3").unwrap(), 49);
+crates/mt/src/note/mod.rs:252:        assert_eq!(parse_midi_pitch("F#4").unwrap(), 66);
+crates/mt/src/note/mod.rs:253:        assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
+crates/mt/src/note/mod.rs:257:    fn test_parse_midi_pitch_flats_ascii() {
+crates/mt/src/note/mod.rs:258:        assert_eq!(parse_midi_pitch("Db3").unwrap(), 49);
+crates/mt/src/note/mod.rs:259:        assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
+crates/mt/src/note/mod.rs:263:    fn test_parse_midi_pitch_flats_unicode() {
+crates/mt/src/note/mod.rs:264:        assert_eq!(parse_midi_pitch("B\u{266d}3").unwrap(), 58);
+crates/mt/src/note/mod.rs:265:        assert_eq!(parse_midi_pitch("D\u{266d}3").unwrap(), 49);
+crates/mt/src/note/mod.rs:269:    fn test_parse_midi_pitch_sharps_unicode() {
+crates/mt/src/note/mod.rs:270:        assert_eq!(parse_midi_pitch("C\u{266f}4").unwrap(), 61);
+crates/mt/src/note/mod.rs:274:    fn test_parse_midi_pitch_out_of_range() {
+crates/mt/src/note/mod.rs:275:        assert!(parse_midi_pitch("C10").is_err());
+crates/mt/src/note/mod.rs:276:        assert!(parse_midi_pitch("G#9").is_err());
+crates/mt/src/note/mod.rs:280:    fn test_parse_midi_pitch_malformed() {
+crates/mt/src/note/mod.rs:281:        assert!(parse_midi_pitch("").is_err());
+crates/mt/src/note/mod.rs:282:        assert!(parse_midi_pitch("X3").is_err());
+crates/mt/src/note/mod.rs:283:        assert!(parse_midi_pitch("C").is_err());
+crates/mt/src/note/mod.rs:284:        assert!(parse_midi_pitch("3C").is_err());
+crates/mt/src/note/mod.rs:289:    fn midi_pitch_middle_c() {
+crates/mt/src/note/mod.rs:291:        assert_eq!(note.midi_pitch().unwrap(), 60);
+crates/mt/src/note/mod.rs:296:    fn midi_pitch_a440() {
+crates/mt/src/note/mod.rs:298:        assert_eq!(note.midi_pitch().unwrap(), 69);
+crates/mt/src/note/mod.rs:303:    fn midi_pitch_octaves() {
+crates/mt/src/note/mod.rs:304:        assert_eq!(Note::new(Pitch::from(C), 0).midi_pitch().unwrap(), 12);
+crates/mt/src/note/mod.rs:305:        assert_eq!(Note::new(Pitch::from(C), 1).midi_pitch().unwrap(), 24);
+crates/mt/src/note/mod.rs:306:        assert_eq!(Note::new(Pitch::from(C), 2).midi_pitch().unwrap(), 36);
+crates/mt/src/note/mod.rs:307:        assert_eq!(Note::new(Pitch::from(C), 3).midi_pitch().unwrap(), 48);
+crates/mt/src/note/mod.rs:308:        assert_eq!(Note::new(Pitch::from(C), 5).midi_pitch().unwrap(), 72);
+crates/mt/src/note/mod.rs:313:    fn midi_pitch_accidentals() {
+crates/mt/src/note/mod.rs:314:        assert_eq!(Note::new(Pitch::from(Cs), 4).midi_pitch().unwrap(), 61);
+crates/mt/src/note/mod.rs:315:        assert_eq!(Note::new(Pitch::from(Db), 4).midi_pitch().unwrap(), 61);
+crates/mt/src/note/mod.rs:316:        assert_eq!(Note::new(Pitch::from(Fs), 4).midi_pitch().unwrap(), 66);
+crates/mt/src/note/mod.rs:321:    fn midi_pitch_rejects_out_of_range() {
+crates/mt/src/note/mod.rs:324:            note.midi_pitch(),
+crates/mt/src/note/mod.rs:326:                absolute_semitones: 139
+crates/mt/src/note/mod.rs:335:        assert_eq!(Note::new(low_pitch, 0).absolute_semitones(), -116);
+crates/mt/src/note/mod.rs:336:        assert_eq!(Note::new(high_pitch, u8::MAX).absolute_semitones(), 3210);
+crates/mt/src/note/mod.rs:349:                absolute_semitones: i32::MIN
+crates/mt/src/note/mod.rs:356:                absolute_semitones: i32::MAX
+crates/mt/src/note/mod.rs:364:                absolute_semitones: i32::MAX,
+crates/mt/src/note/mod.rs:372:                absolute_semitones: i32::MIN,
+crates/mt/src/note/mod.rs:390:                absolute_semitones: 0,
+crates/mt/src/note/mod.rs:397:                absolute_semitones: 3073,
+crates/mt/src/note/mod.rs:406:        assert_eq!(parse_midi_pitch("Cb4"), Ok(59));
+crates/mt/src/note/mod.rs:407:        assert_eq!(parse_midi_pitch("B#3"), Ok(60));
+crates/mt/src/note/mod.rs:408:        assert_eq!(parse_midi_pitch("B#4"), Ok(72));
+crates/mt/src/note/mod.rs:410:            parse_midi_pitch("C10"),
+crates/mt/src/note/mod.rs:412:                absolute_semitones: 132
+crates/mt/src/note/mod.rs:416:            parse_midi_pitch("Cb-1"),
+crates/mt/src/note/mod.rs:418:                absolute_semitones: -1
+crates/mt/src/note/mod.rs:422:            parse_midi_pitch("B#9"),
+crates/mt/src/note/mod.rs:424:                absolute_semitones: 132
+crates/mt/src/note/mod.rs:428:            parse_midi_pitch("C32767"),
+crates/mt/src/note/mod.rs:430:                absolute_semitones: 393216
+crates/mt/src/note/mod.rs:434:            parse_midi_pitch("C-32768"),
+crates/mt/src/note/mod.rs:436:                absolute_semitones: -393204
+crates/mt/src/note/mod.rs:439:        assert_eq!(parse_midi_pitch("C32768"), Err(NoteError::InvalidPitch));
+crates/mt/src/note/errors.rs:11:    MidiPitchOutOfRange { absolute_semitones: i32 },
+crates/mt/src/note/errors.rs:15:        absolute_semitones: i32,
+crates/mt/src/note/errors.rs:23:            Self::MidiPitchOutOfRange { absolute_semitones } => {
+crates/mt/src/note/errors.rs:27:                    absolute_semitones
+crates/mt/src/note/errors.rs:32:                absolute_semitones,
+crates/mt/src/note/errors.rs:36:                pitch, absolute_semitones
+crates/mt/src/quartal/verification.rs:12:use super::types::QuartalVoicedChord;
+crates/mt/src/quartal/verification.rs:14:use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord, VoicedChord};
+crates/mt/src/quartal/verification.rs:18:/// For every legal [`QuartalVoicedChord`] derived from the 228 PcChords,
+crates/mt/src/quartal/verification.rs:24:/// Returns `Err` containing the list of [`PcChord`] violators if a checked
+crates/mt/src/quartal/verification.rs:27:/// [`QuartalVoicedChord`].
+crates/mt/src/quartal/verification.rs:31:pub fn verify_quartal_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {
+crates/mt/src/quartal/verification.rs:73:                        .filter(|qinv| qinv.as_voiced().interval_structure().is_legal())
+crates/mt/src/quartal/verification.rs:89:/// Construct a [`QuartalVoicedChord`] from a [`PcChord`] in a default
+crates/mt/src/quartal/verification.rs:99:fn pc_chord_to_quartal_voiced(chord: &PcChord) -> Option<QuartalVoicedChord> {
+crates/mt/src/quartal/verification.rs:100:    let is = chord.interval_structure()?;
+crates/mt/src/quartal/verification.rs:111:        if let Ok(vc) = VoicedChord::new(pitches) {
+crates/mt/src/quartal/verification.rs:114:                    return Some(QuartalVoicedChord::from_voiced(vc));
+crates/mt/src/quartal/verification.rs:129:        let pc = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/harmonize/candidates.rs:1:use crate::quartal::{quartal_inversion_cycle, quartal_root};
+crates/mt/src/harmonize/candidates.rs:2:use crate::quintal::{inversion_cycle, quintal_root, BaseSpace, VoicedChord};
+crates/mt/src/harmonize/candidates.rs:6:/// Enumerate all candidate VoicedChords for a given target top MIDI pitch.
+crates/mt/src/harmonize/candidates.rs:8:/// For each PcChord in the base space that contains `target_top_midi % 12`,
+crates/mt/src/harmonize/candidates.rs:19:) -> Result<Vec<VoicedChord>, HarmonizeError> {
+crates/mt/src/harmonize/candidates.rs:44:            let q_root = quintal_root(pc_chord, BASE_OCTAVE)
+crates/mt/src/harmonize/candidates.rs:59:            let qv_root = quartal_root(pc_chord, BASE_OCTAVE)
+crates/mt/src/harmonize/candidates.rs:79:/// Shift a VoicedChord vertically so `pitches[3] == target_midi`.
+crates/mt/src/harmonize/candidates.rs:84:    chord: &VoicedChord,
+crates/mt/src/harmonize/candidates.rs:87:) -> Result<Option<VoicedChord>, HarmonizeError> {
+crates/mt/src/harmonize/candidates.rs:111:    VoicedChord::from_signed(shifted)
+crates/mt/src/harmonize/candidates.rs:122:        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/candidates.rs:134:        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/candidates.rs:146:        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/candidates.rs:159:        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/candidates.rs:172:        let c = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/harmonize/candidates.rs:181:        let c = VoicedChord::new([48, 55, 62, 68]).unwrap();
+crates/mt/src/harmonize/candidates.rs:193:        let c = VoicedChord::new([36, 43, 50, 57]).unwrap();
+crates/mt/src/harmonize/candidates.rs:208:        let chord = VoicedChord::new([48, 55, 62, 68]).unwrap();
+crates/mt/src/harmonize/candidates.rs:221:        let chord = VoicedChord::new([46, 53, 60, 67]).unwrap();
+crates/mt/src/quartal/mod.rs:3://! A quartal `PcStack` stores positive upward modular steps in `{4,5,6}`.
+crates/mt/src/quartal/mod.rs:4://! `QuartalVoicedChord` marks a fiber direction while preserving ascending
+crates/mt/src/quartal/mod.rs:23:pub use crate::quintal::{PcStack, StackError, StackKind};
+crates/mt/src/quartal/mod.rs:26:    from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, quartal_neighbors,
+crates/mt/src/quartal/mod.rs:27:    quartal_root,
+crates/mt/src/quartal/mod.rs:34:    orbit_self_duality, reverse_interval_structure, t_quartal_reversal_equivalence,
+crates/mt/src/quartal/mod.rs:45:pub use types::{QuartalIntervalStructure, QuartalVoicedChord};
+crates/mt/src/quartal/mod.rs:52:/// `PcChord` sets and adjacency structure are perspective-independent; the
+crates/mt/src/quartal/mod.rs:66:pub use crate::quintal::{BaseSpace, FiberClass, PcChord};
+crates/mt/tests/quintal/test_display.rs:5:    PcChord,
+crates/mt/tests/quintal/test_display.rs:13:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_display.rs:20:    let cgda_t1 = PcChord::new([1, 3, 8, 10]).unwrap();
+crates/mt/tests/quintal/test_display.rs:28:    let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_display.rs:41:    let inverted = PcChord::new([1, 4, 5, 11]).unwrap();
+crates/mt/tests/quintal/test_display.rs:52:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_display.rs:68:    let bogus = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quintal/test_display.rs:105:    let q787 = PcChord::new([0, 2, 5, 9]).unwrap();
+crates/mt/tests/quintal/test_display.rs:131:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_display.rs:137:    let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_display.rs:143:    let q787 = PcChord::new([0, 2, 5, 9]).unwrap();
+crates/mt/tests/quartal/test_constructors.rs:4:    from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, quartal_neighbors,
+crates/mt/tests/quartal/test_constructors.rs:9:fn test_pure_quartal_stack_c() {
+crates/mt/tests/quartal/test_constructors.rs:11:    let chord = pure_quartal_stack(0);
+crates/mt/tests/quartal/test_constructors.rs:16:fn test_pure_quartal_stack_a() {
+crates/mt/tests/quartal/test_constructors.rs:19:    let chord = pure_quartal_stack(9);
+crates/mt/tests/quartal/test_constructors.rs:77:        let chord = pure_quartal_stack(root);
+crates/mt/tests/quartal/test_constructors.rs:80:            "pure_quartal_stack({}) = {:?} not in BaseSpace",
+crates/mt/tests/quartal/test_constructors.rs:90:    let chord = pure_quartal_stack(0);
+crates/mt/tests/quartal/test_constructors.rs:98:    let chord = pure_quartal_stack(0);
+crates/mt/tests/quintal/test_constructors.rs:3:use theory::quintal::{quintal_root, BaseSpace, PcChord};
+crates/mt/tests/quintal/test_constructors.rs:6:fn test_quintal_root_cgda() {
+crates/mt/tests/quintal/test_constructors.rs:7:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:8:    let voiced = quintal_root(&chord, 3).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:14:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:15:    assert_eq!(quintal_root(&chord, 4).unwrap().pitches(), [60, 67, 74, 81]);
+crates/mt/tests/quintal/test_constructors.rs:16:    assert_eq!(quintal_root(&chord, -1).unwrap().pitches(), [0, 7, 14, 21]);
+crates/mt/tests/quintal/test_constructors.rs:20:fn test_quintal_root_interval_structure_matches_all_228() {
+crates/mt/tests/quintal/test_constructors.rs:23:        let voiced = quintal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:24:        let is = voiced.interval_structure();
+crates/mt/tests/quintal/test_constructors.rs:27:            pc_chord.interval_structure(),
+crates/mt/tests/quintal/test_constructors.rs:28:            "PcChord {:?}: interval structure mismatch",
+crates/mt/tests/quintal/test_constructors.rs:35:fn test_quintal_root_octave_shift() {
+crates/mt/tests/quintal/test_constructors.rs:36:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:37:    let v3 = quintal_root(&chord, 2).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:38:    let v5 = quintal_root(&chord, 4).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:45:fn test_quintal_root_round_trip_pc_chord_all_228() {
+crates/mt/tests/quintal/test_constructors.rs:48:        let voiced = quintal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:60:fn test_quintal_root_different_chords() {
+crates/mt/tests/quintal/test_constructors.rs:62:    let chord = PcChord::new([0, 1, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:63:    let voiced = quintal_root(&chord, 2).unwrap();
+crates/mt/tests/quintal/test_constructors.rs:64:    let is = voiced.interval_structure();
+crates/mt/src/quintal/geodesics.rs:13:use super::PcChord;
+crates/mt/src/quintal/geodesics.rs:99:/// Each path is a sequence of `PcChord`s starting at `a` and ending at `b`.
+crates/mt/src/quintal/geodesics.rs:108:/// use music_comp_mt::quintal::{geodesics, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:111:/// let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/geodesics.rs:115:pub fn geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<Vec<PcChord>> {
+crates/mt/src/quintal/geodesics.rs:146:/// use music_comp_mt::quintal::{count_geodesics, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:149:/// let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/geodesics.rs:152:pub fn count_geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> usize {
+crates/mt/src/quintal/geodesics.rs:182:/// use music_comp_mt::quintal::{passing_chords, distance, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:185:/// let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/geodesics.rs:186:/// let b = PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/src/quintal/geodesics.rs:190:pub fn passing_chords(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<PcChord> {
+crates/mt/src/quintal/geodesics.rs:240:    pub distances: HashMap<PcChord, u8>,
+crates/mt/src/quintal/geodesics.rs:244:    pub geodesic_counts: HashMap<PcChord, u64>,
+crates/mt/src/quintal/geodesics.rs:253:    pub chord: PcChord,
+crates/mt/src/quintal/geodesics.rs:281:    pub max_chords: Vec<(PcChord, Orbit)>,
+crates/mt/src/quintal/geodesics.rs:290:    pub source: PcChord,
+crates/mt/src/quintal/geodesics.rs:326:/// use music_comp_mt::quintal::{distances_and_geodesic_counts, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:329:/// let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/geodesics.rs:338:    source: &PcChord,
+crates/mt/src/quintal/geodesics.rs:376:/// use music_comp_mt::quintal::{geodesic_distribution, BaseSpace, PcChord};
+crates/mt/src/quintal/geodesics.rs:379:/// let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/geodesics.rs:385:pub fn geodesic_distribution(space: &BaseSpace, source: &PcChord) -> Option<GeodesicDistribution> {
+crates/mt/src/quintal/geodesics.rs:392:    let mut by_distance: BTreeMap<u8, Vec<PcChord>> = BTreeMap::new();
+crates/mt/src/quintal/geodesics.rs:412:            let mut max_chords: Vec<(PcChord, Orbit)> = members
+crates/mt/src/quintal/distance.rs:10:use super::PcChord;
+crates/mt/src/quintal/distance.rs:46:/// use music_comp_mt::quintal::{distance, BaseSpace, PcChord};
+crates/mt/src/quintal/distance.rs:49:/// let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/distance.rs:52:pub fn distance(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Option<u8> {
+crates/mt/src/quintal/distance.rs:63:pub fn all_distances_from(space: &BaseSpace, a: &PcChord) -> HashMap<PcChord, u8> {
+crates/mt/src/quintal/distance.rs:80:pub fn eccentricity(space: &BaseSpace, a: &PcChord) -> Option<u8> {
+crates/mt/src/quintal/distance.rs:105:pub fn center(space: &BaseSpace) -> Vec<PcChord> {
+crates/mt/src/quintal/group.rs:7:use super::PcChord;
+crates/mt/src/quintal/group.rs:13:pub fn transpose(chord: &PcChord, n: u8) -> PcChord {
+crates/mt/src/quintal/group.rs:20:    PcChord::new(pcs).expect("transposition preserves distinct pitch classes")
+crates/mt/src/quintal/group.rs:27:pub fn invert(chord: &PcChord) -> PcChord {
+crates/mt/src/quintal/group.rs:33:    PcChord::new(pcs).expect("inversion preserves distinct pitch classes")
+crates/mt/src/quintal/group.rs:40:pub fn invert_transpose(chord: &PcChord, n: u8) -> PcChord {
+crates/mt/src/quintal/group.rs:50:pub fn orbit(chord: &PcChord) -> Vec<PcChord> {
+crates/mt/tests/quintal/test_distance.rs:4:    all_distances_from, center, diameter, distance, eccentricity, BaseSpace, PcChord,
+crates/mt/tests/quintal/test_distance.rs:17:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:25:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:26:        let b = PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:75:        let missing = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:76:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:86:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:98:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:106:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:131:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:135:        let ab_eb_bb_f = PcChord::new([3, 5, 8, 10]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:168:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:175:        let missing = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:185:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance.rs:194:        let missing = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/scale/test_additional_scales.rs:322:        assert_eq!(c_sharp_notes[6].absolute_semitones(), 72);
+crates/mt/tests/scale/test_additional_scales.rs:345:        assert_eq!(g_flat_notes[3].absolute_semitones(), 71);
+crates/mt/tests/scale/test_additional_scales.rs:349:                .map(|note| note.absolute_semitones())
+crates/mt/src/quintal/duality.rs:3://! [`crate::quintal::PcStack::dual`] reverses an ordered pitch-class traversal
+crates/mt/src/quintal/duality.rs:5://! [`reverse_interval_structure`] helper only reverses tuple order; it does
+crates/mt/src/quintal/duality.rs:12:use super::types::{IntervalStructure, VoicedChord};
+crates/mt/src/quintal/duality.rs:19:pub fn reverse_interval_structure(is: &IntervalStructure) -> IntervalStructure {
+crates/mt/src/quintal/duality.rs:37:/// use music_comp_mt::quintal::{t1_reversal_equivalence, VoicedChord};
+crates/mt/src/quintal/duality.rs:39:/// let root = VoicedChord::new([48, 55, 62, 69])?;
+crates/mt/src/quintal/duality.rs:43:pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {
+crates/mt/src/quintal/duality.rs:52:fn physical_reversal_matches(up: &[VoicedChord; 4], down: &[VoicedChord; 4]) -> bool {
+crates/mt/src/quintal/duality.rs:74:    let reversed_is = reverse_interval_structure(&rep_is);
+crates/mt/src/quintal/duality.rs:83:        if let Some(is) = chord.interval_structure() {
+crates/mt/src/quintal/duality.rs:108:    use crate::quintal::{inversion_cycle, t_minus1, VoicedChord};
+crates/mt/src/quintal/duality.rs:112:        let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/src/quintal/duality.rs:118:        let wrong = VoicedChord::new([57, 62, 72, 79]).unwrap();
+crates/mt/tests/quintal/test_centrality.rs:7:    PcChord,
+crates/mt/tests/quintal/test_centrality.rs:122:    let actual: BTreeSet<[u8; 4]> = saddle.iter().map(PcChord::pcs).collect();
+crates/mt/tests/quintal/test_centrality.rs:203:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_centrality.rs:252:    let known = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_centrality.rs:289:    let crossroads: BTreeSet<[u8; 4]> = crossroads_vec.iter().map(PcChord::pcs).collect();
+crates/mt/tests/quintal/test_centrality.rs:290:    let saddle: BTreeSet<[u8; 4]> = saddle_vec.iter().map(PcChord::pcs).collect();
+crates/mt/src/quintal/fiber.rs:9:use super::types::{PcChord, VoicedChord};
+crates/mt/src/quintal/fiber.rs:43:        let pcs = PcChord::new(pcs)?.pcs();
+crates/mt/src/quintal/fiber.rs:103:/// use music_comp_mt::quintal::{chord_scale, VoicedChord};
+crates/mt/src/quintal/fiber.rs:105:/// let chord = VoicedChord::new([48, 55, 62, 69])?;
+crates/mt/src/quintal/fiber.rs:109:pub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {
+crates/mt/src/quintal/fiber.rs:113:fn step_for(chord: &VoicedChord, upward: bool) -> Result<[i16; 4], QuintalError> {
+crates/mt/src/quintal/fiber.rs:158:/// use music_comp_mt::quintal::{t1, VoicedChord};
+crates/mt/src/quintal/fiber.rs:160:/// let root = VoicedChord::new([48, 55, 62, 69])?;
+crates/mt/src/quintal/fiber.rs:164:pub fn t1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {
+crates/mt/src/quintal/fiber.rs:165:    VoicedChord::from_signed(step_for(chord, true)?)
+crates/mt/src/quintal/fiber.rs:179:/// use music_comp_mt::quintal::{t_minus1, VoicedChord};
+crates/mt/src/quintal/fiber.rs:181:/// let root = VoicedChord::new([48, 55, 62, 69])?;
+crates/mt/src/quintal/fiber.rs:185:pub fn t_minus1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {
+crates/mt/src/quintal/fiber.rs:186:    VoicedChord::from_signed(step_for(chord, false)?)
+crates/mt/src/quintal/fiber.rs:202:/// use music_comp_mt::quintal::{inversion_cycle, VoicedChord};
+crates/mt/src/quintal/fiber.rs:204:/// let root = VoicedChord::new([48, 55, 62, 69])?;
+crates/mt/src/quintal/fiber.rs:208:pub fn inversion_cycle(chord: &VoicedChord) -> Result<[VoicedChord; 4], QuintalError> {
+crates/mt/src/quintal/fiber.rs:222:pub fn project(chord: &VoicedChord) -> Result<PcChord, QuintalError> {
+crates/mt/src/quintal/fiber.rs:227:pub fn l1_distance(a: &VoicedChord, b: &VoicedChord) -> u32 {
+crates/mt/src/scale/mod.rs:144:        let mut target = i32::from(Note::new(self.tonic, self.octave).absolute_semitones());
+crates/mt/tests/quintal/test_verification.rs:5:    verify_universal_l1_law, BaseSpace, FiberClass, Orbit, PcChord, VoicedChord,
+crates/mt/tests/quintal/test_verification.rs:13:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_verification.rs:20:    let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();
+crates/mt/tests/quintal/test_verification.rs:28:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_verification.rs:34:    let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();
+crates/mt/tests/quintal/test_verification.rs:40:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_verification.rs:58:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_verification.rs:65:    let chord = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_verification.rs:72:    let chord = PcChord::new([0, 1, 6, 7]).unwrap();
+crates/mt/tests/quintal/test_verification.rs:79:    let chord = PcChord::new([0, 2, 6, 10]).unwrap();
+crates/mt/src/set_class/forte.rs:2:pub fn lookup(prime_form: &[u8]) -> Option<String> {
+crates/mt/src/set_class/forte.rs:3:    let card = prime_form.len();
+crates/mt/src/set_class/forte.rs:10:        if pf == prime_form {
+crates/mt/src/quintal/display.rs:1://! Rendering helpers for `PcChord` — note-name strings used by the CLI,
+crates/mt/src/quintal/display.rs:17://! Both renderers accept any `PcChord` whose four pcs admit a `[6, 8]`
+crates/mt/src/quintal/display.rs:21:use super::PcChord;
+crates/mt/src/quintal/display.rs:70:/// use music_comp_mt::quintal::{render_pcset_dashed, PcChord};
+crates/mt/src/quintal/display.rs:72:/// let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/display.rs:76:pub fn render_pcset_dashed(chord: &PcChord) -> String {
+crates/mt/src/quintal/display.rs:91:/// use music_comp_mt::quintal::{render_chord_dashed, PcChord};
+crates/mt/src/quintal/display.rs:92:/// let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/display.rs:102:/// use music_comp_mt::quintal::{render_chord_dashed, PcChord};
+crates/mt/src/quintal/display.rs:104:/// let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/src/quintal/display.rs:107:/// let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/src/quintal/display.rs:113:pub fn render_chord_dashed(chord: &PcChord) -> String {
+crates/mt/src/quintal/display.rs:114:    let Some(stack) = chord.quintal_stack() else {
+crates/mt/src/set_class/mod.rs:84:    pub fn prime_form(&self) -> Vec<u8> {
+crates/mt/src/set_class/mod.rs:126:        let pf = self.prime_form();
+crates/mt/src/quintal/verification.rs:17:use super::types::{FiberClass, PcChord, VoicedChord};
+crates/mt/src/quintal/verification.rs:19:/// Construct a `VoicedChord` from a `PcChord` by finding a legal quintal
+crates/mt/src/quintal/verification.rs:23:fn pc_chord_to_voiced(chord: &PcChord) -> Option<VoicedChord> {
+crates/mt/src/quintal/verification.rs:24:    let is = chord.interval_structure()?;
+crates/mt/src/quintal/verification.rs:36:        if let Ok(vc) = VoicedChord::new(pitches) {
+crates/mt/src/quintal/verification.rs:59:pub fn inversions_in_base(chord: &VoicedChord) -> Result<Vec<usize>, super::QuintalError> {
+crates/mt/src/quintal/verification.rs:64:        .filter(|(_, inv)| inv.interval_structure().is_legal())
+crates/mt/src/quintal/verification.rs:89:///     inversion_cycle, inversion_l1_distances, t1, VoicedChord,
+crates/mt/src/quintal/verification.rs:93:///     let root = VoicedChord::new([48, 55, 62, 69])?;
+crates/mt/src/quintal/verification.rs:130:pub fn inversion_l1_distances(chord: &VoicedChord) -> Result<[u32; 4], super::QuintalError> {
+crates/mt/src/quintal/verification.rs:140:/// Classify a `PcChord`'s fiber as Class A (1 inversion with a legal
+crates/mt/src/quintal/verification.rs:145:pub fn fiber_class(chord: &PcChord) -> Option<FiberClass> {
+crates/mt/src/quintal/verification.rs:163:/// Returns the [`PcChord`] values whose canonical representative cannot be
+crates/mt/src/quintal/verification.rs:165:pub fn verify_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {
+crates/mt/tests/quartal/test_voicing.rs:1:use theory::quartal::QuartalVoicedChord;
+crates/mt/tests/quartal/test_voicing.rs:8:use theory::quintal::{self, inversion_cycle, BaseSpace, Orbit, VoicedChord};
+crates/mt/tests/quartal/test_voicing.rs:14:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:15:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_voicing.rs:23:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:24:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_voicing.rs:32:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:33:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_voicing.rs:41:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:42:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_voicing.rs:57:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:58:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_voicing.rs:84:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:85:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_voicing.rs:105:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:106:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_voicing.rs:115:        if let Some(is) = chord.interval_structure() {
+crates/mt/tests/quartal/test_voicing.rs:125:                if let Ok(vc) = VoicedChord::new(pitches) {
+crates/mt/tests/quartal/test_voicing.rs:128:                            let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_voicing.rs:221:    let a = theory::quartal::PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quartal/test_voicing.rs:222:    let b = theory::quartal::PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_types.rs:2:use theory::quintal::{IntervalStructure, PcChord, QuintalError, VoicedChord};
+crates/mt/tests/quintal/test_types.rs:10:        let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_types.rs:16:        let chord = PcChord::new([9, 7, 2, 0]).unwrap();
+crates/mt/tests/quintal/test_types.rs:22:        let result = PcChord::new([0, 2, 7, 12]);
+crates/mt/tests/quintal/test_types.rs:28:        let result = PcChord::new([0, 2, 7, 255]);
+crates/mt/tests/quintal/test_types.rs:34:        let result = PcChord::new([0, 2, 7, 7]);
+crates/mt/tests/quintal/test_types.rs:40:        let chord = PcChord::from_unsorted(&[9, 0, 7, 2]).unwrap();
+crates/mt/tests/quintal/test_types.rs:46:        let result = PcChord::from_unsorted(&[0, 2, 7]);
+crates/mt/tests/quintal/test_types.rs:52:        let result = PcChord::from_unsorted(&[0, 2, 7, 9, 11]);
+crates/mt/tests/quintal/test_types.rs:58:        let result = PcChord::from_unsorted(&[]);
+crates/mt/tests/quintal/test_types.rs:63:    fn test_interval_structure_0_2_7_9() {
+crates/mt/tests/quintal/test_types.rs:64:        let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_types.rs:65:        assert_eq!(chord.interval_structure(), Some(IntervalStructure(7, 7, 7)));
+crates/mt/tests/quintal/test_types.rs:69:    fn test_interval_structure_0_2_6_8() {
+crates/mt/tests/quintal/test_types.rs:70:        let chord = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_types.rs:71:        assert_eq!(chord.interval_structure(), Some(IntervalStructure(6, 8, 6)));
+crates/mt/tests/quintal/test_types.rs:76:        let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_types.rs:82:        let chord = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quintal/test_types.rs:88:        let chord = PcChord::new([4, 5, 6, 7]).unwrap();
+crates/mt/tests/quintal/test_types.rs:94:mod interval_structure_tests {
+crates/mt/tests/quintal/test_types.rs:160:        let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_types.rs:166:        let result = VoicedChord::new([48, 55, 55, 69]);
+crates/mt/tests/quintal/test_types.rs:172:        let result = VoicedChord::new([48, 55, 62, 50]);
+crates/mt/tests/quintal/test_types.rs:178:        let result = VoicedChord::new([60, 55, 62, 69]);
+crates/mt/tests/quintal/test_types.rs:183:    fn test_interval_structure_all_sevenths() {
+crates/mt/tests/quintal/test_types.rs:184:        let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_types.rs:185:        assert_eq!(vc.interval_structure(), IntervalStructure(7, 7, 7));
+crates/mt/tests/quintal/test_types.rs:189:    fn test_interval_structure_mixed() {
+crates/mt/tests/quintal/test_types.rs:190:        let vc = VoicedChord::new([48, 54, 62, 68]).unwrap();
+crates/mt/tests/quintal/test_types.rs:191:        assert_eq!(vc.interval_structure(), IntervalStructure(6, 8, 6));
+crates/mt/tests/quintal/test_types.rs:196:        let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_types.rs:203:        let vc = VoicedChord::new([50, 57, 64, 71]).unwrap();
+crates/mt/tests/quintal/test_types.rs:211:        let vc = VoicedChord::new([48, 55, 60, 67]).unwrap();
+crates/mt-cli/src/cli.rs:7:    verify_multiset_uniqueness, BaseSpace, GeodesicDistribution, ModeError, Orbit, PcChord,
+crates/mt-cli/src/cli.rs:555:        prime_form: Vec<u8>,
+crates/mt-cli/src/cli.rs:651:                prime_form: PitchClassSet::new(&repr_pcs).prime_form(),
+crates/mt-cli/src/cli.rs:757:/// Resolve `--from` / `--from-pcs` / default into a `PcChord`.
+crates/mt-cli/src/cli.rs:761:) -> Result<PcChord, CliError> {
+crates/mt-cli/src/cli.rs:779:    PcChord::from_unsorted(&pcs)
+crates/mt-cli/src/cli.rs:1160:    fn export_separates_representative_pitch_classes_from_prime_form() {
+crates/mt-cli/src/cli.rs:1195:            assert_eq!(orbit["prime_form"], serde_json::json!(prime.to_vec()));
+crates/mt/tests/quintal/test_base_space.rs:5:use theory::quintal::{enumerate_all, is_adjacent, BaseSpace, PcChord};
+crates/mt/tests/quintal/test_base_space.rs:52:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:61:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:62:        let b = PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:68:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:69:        let b = PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:75:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:81:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:82:        let b = PcChord::new([0, 3, 8, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:92:        let a = PcChord::new([0, 1, 6, 7]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:93:        let b = PcChord::new([2, 3, 8, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:118:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:119:        let b = PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:149:        let illegal = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:156:        let illegal = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:181:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:188:        let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:208:        let illegal = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:274:        let summit = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:275:        let saddle = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:374:        // The existing PcChord wire accepts unordered pitch classes and normalizes them.
+crates/mt/tests/quintal/test_base_space.rs:393:        let valid_but_illegal = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/chord/test_regex.rs:280:                .map(|note| note.absolute_semitones())
+crates/mt/tests/voice_leading/test_voice_leading.rs:37:            assert_eq!(from.absolute_semitones(), expected_sound);
+crates/mt/tests/voice_leading/test_voice_leading.rs:38:            assert_eq!(to.absolute_semitones(), expected_sound);
+crates/mt/tests/voice_leading/test_voice_leading.rs:344:                    .map(Note::absolute_semitones)
+crates/mt/tests/voice_leading/test_voice_leading.rs:353:                    .map(Note::absolute_semitones)
+crates/mt/src/quintal/types.rs:1:use super::stack::{select_stack, PcStack, StackKind};
+crates/mt/src/quintal/types.rs:6:/// For a [`PcChord`], `interval_structure` reports upward modular steps from
+crates/mt/src/quintal/types.rs:7:/// its selected quintal [`super::stack::PcStack`], each in `{6, 7, 8}`. These
+crates/mt/src/quintal/types.rs:8:/// raw steps need not partition one octave. For a [`VoicedChord`], the same
+crates/mt/src/quintal/types.rs:35:pub struct PcChord {
+crates/mt/src/quintal/types.rs:40:impl PcChord {
+crates/mt/src/quintal/types.rs:41:    /// Create a new `PcChord` from four pitch classes.
+crates/mt/src/quintal/types.rs:63:        Ok(PcChord { pcs })
+crates/mt/src/quintal/types.rs:66:    /// Create a `PcChord` from an unsorted slice of pitch classes.
+crates/mt/src/quintal/types.rs:86:    /// [`Self::quintal_stack`].
+crates/mt/src/quintal/types.rs:87:    pub fn interval_structure(&self) -> Option<IntervalStructure> {
+crates/mt/src/quintal/types.rs:88:        self.quintal_stack().map(|stack| {
+crates/mt/src/quintal/types.rs:96:    /// `PcChord::pcs()` remains the sorted set. This method returns a separate
+crates/mt/src/quintal/types.rs:100:    pub fn quintal_stack(&self) -> Option<PcStack> {
+crates/mt/src/quintal/types.rs:107:    /// different root and order from the dual of [`Self::quintal_stack`].
+crates/mt/src/quintal/types.rs:109:    pub fn quartal_stack(&self) -> Option<PcStack> {
+crates/mt/src/quintal/types.rs:115:    /// Unlike [`Self::quartal_stack`], this preserves the explicitly named
+crates/mt/src/quintal/types.rs:119:    pub fn quartal_stack_from_quintal(&self) -> Option<PcStack> {
+crates/mt/src/quintal/types.rs:120:        self.quintal_stack().map(|stack| stack.dual())
+crates/mt/src/quintal/types.rs:126:        self.interval_structure().is_some()
+crates/mt/src/quintal/types.rs:131:    pub(crate) fn legal_quintal_stacking(&self) -> Option<([u8; 4], IntervalStructure)> {
+crates/mt/src/quintal/types.rs:132:        let stack = self.quintal_stack()?;
+crates/mt/src/quintal/types.rs:148:/// The voices may share pitch classes; projection to [`PcChord`] or a
+crates/mt/src/quintal/types.rs:152:pub struct VoicedChord {
+crates/mt/src/quintal/types.rs:158:impl<'de> serde::Deserialize<'de> for PcChord {
+crates/mt/src/quintal/types.rs:166:        PcChord::new(wire.pcs).map_err(serde::de::Error::custom)
+crates/mt/src/quintal/types.rs:170:impl VoicedChord {
+crates/mt/src/quintal/types.rs:180:    /// Create a new `VoicedChord` from four MIDI pitches.
+crates/mt/src/quintal/types.rs:203:        Ok(VoicedChord { pitches })
+crates/mt/src/quintal/types.rs:211:    pub fn interval_structure(&self) -> IntervalStructure {
+crates/mt/src/quintal/types.rs:234:        self.interval_structure().intervals()
+crates/mt/src/quintal/types.rs:255:    /// Convert to a `PcChord` by reducing each pitch mod 12.
+crates/mt/src/quintal/types.rs:264:    pub fn to_pc_chord(&self) -> Result<PcChord, QuintalError> {
+crates/mt/src/quintal/types.rs:271:        PcChord::new(pcs)
+crates/mt/src/quintal/types.rs:276:impl<'de> serde::Deserialize<'de> for VoicedChord {
+crates/mt/src/quintal/types.rs:284:        VoicedChord::new(wire.pitches).map_err(serde::de::Error::custom)
+crates/mt/tests/chord/test_chord.rs:414:                .map(|note| note.absolute_semitones())
+crates/mt/tests/chord/test_chord.rs:423:        assert_eq!(c_sharp_notes[3].absolute_semitones(), 72);
+crates/mt/tests/chord/test_chord.rs:465:                    .map(|note| note.absolute_semitones())
+crates/mt/tests/chord/test_chord.rs:489:                .map(|note| note.absolute_semitones())
+crates/mt/tests/chord/test_chord.rs:506:                    absolute_semitones: 3_087,
+crates/mt/tests/note/test_notes_trait.rs:38:            absolute_semitones: 3_087,
+crates/mt/tests/voice_leading/test_min_l1.rs:4:use theory::quintal::{l1_distance, VoicedChord};
+crates/mt/tests/voice_leading/test_min_l1.rs:21:        assert_eq!(note.absolute_semitones(), i16::from(midi));
+crates/mt/tests/voice_leading/test_min_l1.rs:23:        assert_eq!(note.midi_pitch(), Ok(midi));
+crates/mt/tests/voice_leading/test_min_l1.rs:29:    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:35:    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:36:    let b = VoicedChord::new([50, 56, 63, 70]).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:42:    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:43:    let b = VoicedChord::new([49, 56, 63, 70]).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:57:        let a = VoicedChord::new(source).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:58:        let b = VoicedChord::new(target).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:66:    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:67:    let b = VoicedChord::new([50, 57, 64, 69]).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:90:        let a = VoicedChord::new(*a_p).unwrap();
+crates/mt/tests/voice_leading/test_min_l1.rs:91:        let b = VoicedChord::new(*b_p).unwrap();
+crates/mt/tests/note/test_note.rs:2:use theory::note::{parse_midi_pitch, Note, NoteError, NoteLetter, Pitch};
+crates/mt/tests/note/test_note.rs:19:            assert_eq!(parse_midi_pitch(text), Ok(expected), "{text}");
+crates/mt/tests/note/test_note.rs:22:        for (text, absolute_semitones) in [
+crates/mt/tests/note/test_note.rs:30:                parse_midi_pitch(text),
+crates/mt/tests/note/test_note.rs:31:                Err(NoteError::MidiPitchOutOfRange { absolute_semitones }),
+crates/mt/tests/note/test_note.rs:38:                parse_midi_pitch(malformed),
+crates/mt/tests/note/test_note.rs:49:        assert_eq!(middle_c.midi_pitch(), Ok(60));
+crates/mt/tests/note/test_note.rs:51:        assert_eq!(c_flat_zero.absolute_semitones(), 11);
+crates/mt/tests/note/test_note.rs:52:        assert_eq!(c_flat_zero.midi_pitch(), Ok(11));
+crates/mt/tests/note/test_note.rs:54:        assert_eq!(midi_zero.absolute_semitones(), 0);
+crates/mt/tests/note/test_note.rs:55:        assert_eq!(midi_zero.midi_pitch(), Ok(0));
+crates/mt/tests/note/test_note.rs:57:        assert_eq!(midi_127.absolute_semitones(), 127);
+crates/mt/tests/note/test_note.rs:58:        assert_eq!(midi_127.midi_pitch(), Ok(127));
+crates/mt/tests/note/test_note.rs:61:            below_range.midi_pitch(),
+crates/mt/tests/note/test_note.rs:63:                absolute_semitones: -116
+crates/mt/tests/note/test_note.rs:68:            above_range.midi_pitch(),
+crates/mt/tests/note/test_note.rs:70:                absolute_semitones: 132
+crates/mt/tests/quartal/test_centrality.rs:9:use theory::quintal::{saddle_chords as quintal_saddle_chords, PcChord};
+crates/mt/tests/quartal/test_centrality.rs:29:    // The PcChord set returned by quartal_saddle_chords (drop the IS) must
+crates/mt/tests/quartal/test_centrality.rs:30:    // equal the Vec<PcChord> returned by quintal::saddle_chords.
+crates/mt/tests/quartal/test_centrality.rs:38:    let quintal_pcs: BTreeSet<[u8; 4]> = quintal_saddle.iter().map(PcChord::pcs).collect();
+crates/mt/tests/quintal/test_stack_contract.rs:2:    from_stacked_fourths, from_stacked_fourths_voiced, quartal_root, t_quartal, QuartalError,
+crates/mt/tests/quintal/test_stack_contract.rs:3:    QuartalVoicedChord,
+crates/mt/tests/quintal/test_stack_contract.rs:6:    enumerate_all, inversion_cycle, quintal_root, t1, t_minus1, BaseSpace, PcChord, PcStack,
+crates/mt/tests/quintal/test_stack_contract.rs:7:    QuintalError, StackError, StackKind, VoicedChord,
+crates/mt/tests/quintal/test_stack_contract.rs:61:fn assert_quintal_domain_result(chord: &PcChord, octave: i8, expected: [i32; 4]) {
+crates/mt/tests/quintal/test_stack_contract.rs:63:    match theory::quintal::quintal_root(chord, octave) {
+crates/mt/tests/quintal/test_stack_contract.rs:77:fn assert_quartal_domain_result(chord: &PcChord, octave: i8, expected: [i32; 4]) {
+crates/mt/tests/quintal/test_stack_contract.rs:79:    match quartal_root(chord, octave) {
+crates/mt/tests/quintal/test_stack_contract.rs:123:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:131:    let illegal = PcChord::new([0, 1, 2, 3]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:134:            theory::quintal::quintal_root(&illegal, octave),
+crates/mt/tests/quintal/test_stack_contract.rs:138:            quartal_root(&illegal, octave),
+crates/mt/tests/quintal/test_stack_contract.rs:153:                    let chord = PcChord::new([a, b, c, d]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:158:                            .quintal_stack()
+crates/mt/tests/quintal/test_stack_contract.rs:164:                            .quartal_stack()
+crates/mt/tests/quintal/test_stack_contract.rs:181:                    if let Some(stack) = chord.quintal_stack() {
+crates/mt/tests/quintal/test_stack_contract.rs:185:                        if chord.quartal_stack() != Some(dual) {
+crates/mt/tests/quintal/test_stack_contract.rs:201:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:202:    let stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:213:        PcStack::new(StackKind::Quintal, [0, 6, 1, 9])
+crates/mt/tests/quintal/test_stack_contract.rs:220:        PcStack::from_intervals(StackKind::Quintal, 0, [7, 7, 8])
+crates/mt/tests/quintal/test_stack_contract.rs:231:        PcStack::new(StackKind::Quintal, [12, 12, 0, 0]),
+crates/mt/tests/quintal/test_stack_contract.rs:235:        PcStack::new(StackKind::Quintal, [0, 0, 7, 2]),
+crates/mt/tests/quintal/test_stack_contract.rs:239:        PcStack::new(StackKind::Quintal, [0, 1, 2, 3]),
+crates/mt/tests/quintal/test_stack_contract.rs:247:        PcStack::from_intervals(StackKind::Quintal, 0, [19, 7, 7]),
+crates/mt/tests/quintal/test_stack_contract.rs:292:    let vc = VoicedChord::new([48, 54, 61, 69]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:297:    let modular_dual = PcStack::new(StackKind::Quintal, [0, 6, 1, 9])
+crates/mt/tests/quintal/test_stack_contract.rs:306:    let qvc = QuartalVoicedChord::new([48, 54, 61, 69]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:325:    assert_eq!(PcChord::new([9, 0, 7, 2]).unwrap().pcs(), [0, 2, 7, 9]);
+crates/mt/tests/quintal/test_stack_contract.rs:327:        PcChord::new([0, 0, 7, 9]),
+crates/mt/tests/quintal/test_stack_contract.rs:330:    assert!(VoicedChord::new([0, 1, 126, 127]).is_ok());
+crates/mt/tests/quintal/test_stack_contract.rs:332:        VoicedChord::new([0, 1, 2, 128]),
+crates/mt/tests/quintal/test_stack_contract.rs:339:        VoicedChord::new([128, 0, 2, 3]),
+crates/mt/tests/quintal/test_stack_contract.rs:346:        QuartalVoicedChord::new([128, 0, 2, 3]),
+crates/mt/tests/quintal/test_stack_contract.rs:352:    let physical = VoicedChord::new([0, 12, 24, 36]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:386:    let low = VoicedChord::new([0, 7, 14, 21]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:396:    let high = VoicedChord::new([120, 122, 124, 126]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:407:        t1(&VoicedChord::new([48, 55, 62, 69]).unwrap())
+crates/mt/tests/quintal/test_stack_contract.rs:416:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:465:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:467:        quintal_root(&chord, 21),
+crates/mt/tests/quintal/test_stack_contract.rs:523:    let pc: PcChord = serde_json::from_str(r#"{"pcs":[9,0,7,2]}"#).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:529:    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,0,7,9]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:530:    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,2,7,9],"extra":1}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:532:    let voice: VoicedChord = serde_json::from_str(r#"{"pitches":[0,12,24,36]}"#).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:534:    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,2,1,3]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:535:    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,1,2,128]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:548:        serde_json::from_value::<QuartalVoicedChord>(serde_json::json!({"pitches":[0,2,1,3]}))
+crates/mt/tests/quintal/test_stack_contract.rs:556:    let value = PcStack::new(StackKind::Quintal, [0, 7, 2, 9]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:562:    assert_eq!(serde_json::from_str::<PcStack>(&json).unwrap(), value);
+crates/mt/tests/quintal/test_stack_contract.rs:564:    let quintal = PcStack::from_intervals(StackKind::Quintal, 2, [6, 7, 8]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:575:        serde_json::from_value::<PcStack>(quintal_json).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:579:    let quartal = PcStack::new(StackKind::Quartal, [11, 3, 8, 2]).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:590:        serde_json::from_value::<PcStack>(quartal_json).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:603:            serde_json::from_str::<PcStack>(invalid).is_err(),
+crates/mt/tests/quintal/test_orbit.rs:5:    BaseSpace, Orbit, PcChord,
+crates/mt/tests/quintal/test_orbit.rs:12:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:18:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:24:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:25:    let expected = PcChord::new([1, 3, 8, 10]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:31:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:33:    let expected = PcChord::new([2, 4, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:39:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:57:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:59:    let expected = PcChord::new([0, 3, 5, 10]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:66:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:76:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:117:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:123:    let chord = PcChord::new([0, 1, 6, 7]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:129:    let chord = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:135:    let chord = PcChord::new([0, 2, 7, 8]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:141:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:149:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:155:    let chord = PcChord::new([0, 2, 6, 8]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:161:    let chord = PcChord::new([0, 3, 7, 10]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:167:    let chord = PcChord::new([0, 1, 6, 7]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:173:    let chord = PcChord::new([0, 3, 8, 11]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:179:    let chord = PcChord::new([0, 2, 8, 10]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:274:        // Build the representative PcChord from the IS starting at pc 0
+crates/mt/tests/quintal/test_orbit.rs:279:        let chord = PcChord::new([p0, p1, p2, p3]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:316:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_orbit.rs:330:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/note/test_pitch.rs:304:        assert_eq!(cb4.absolute_semitones(), 59);
+crates/mt/tests/note/test_pitch.rs:305:        assert_eq!(b3.absolute_semitones(), 59);
+crates/mt/tests/note/test_pitch.rs:306:        assert_eq!(b_sharp3.absolute_semitones(), 60);
+crates/mt/tests/note/test_pitch.rs:307:        assert_eq!(c4.absolute_semitones(), 60);
+crates/mt/tests/note/test_pitch.rs:308:        assert_eq!(b_sharp4.absolute_semitones(), 72);
+crates/mt/tests/note/test_pitch.rs:309:        assert_eq!(c5.absolute_semitones(), 72);
+crates/mt/tests/note/test_pitch.rs:313:            i32::from(b4.absolute_semitones()) - i32::from(cb4.absolute_semitones()),
+crates/mt/tests/note/test_pitch.rs:317:            i32::from(b_sharp4.absolute_semitones()) - i32::from(c4.absolute_semitones()),
+crates/mt/tests/harmonize/test_harmonize.rs:5:    harmonize_melody, DualityScope, Harmonization, HarmonizationError, HarmonizeError,
+crates/mt/tests/harmonize/test_harmonize.rs:8:use theory::quintal::VoicedChord;
+crates/mt/tests/harmonize/test_harmonize.rs:389:    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:390:    let b = VoicedChord::new([50, 57, 64, 71]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:391:    let result = Harmonization::new(vec![a, b]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:395:    let broad_spacing = VoicedChord::new([48, 55, 74, 81]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:396:    let broad = Harmonization::new(vec![broad_spacing]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:401:        Harmonization::new(vec![]),
+crates/mt/tests/harmonize/test_harmonize.rs:402:        Err(HarmonizationError::EmptyProgression)
+crates/mt/tests/harmonize/test_harmonize.rs:405:        Harmonization::new(vec![VoicedChord::new([0, 12, 24, 36]).unwrap()]),
+crates/mt/tests/harmonize/test_harmonize.rs:406:        Err(HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:411:    let duplicate_pc = VoicedChord::new([0, 12, 24, 36]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:412:    let non_oth_chord = VoicedChord::new([60, 61, 62, 63]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:414:        Harmonization::new(vec![non_oth_chord]),
+crates/mt/tests/harmonize/test_harmonize.rs:415:        Err(HarmonizationError::NotOthChord { position: 0 })
+crates/mt/tests/harmonize/test_harmonize.rs:417:    let valid = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:419:        Harmonization::new(vec![valid, duplicate_pc, non_oth_chord]),
+crates/mt/tests/harmonize/test_harmonize.rs:420:        Err(HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:426:        Harmonization::new(vec![valid, non_oth_chord, duplicate_pc]),
+crates/mt/tests/harmonize/test_harmonize.rs:427:        Err(HarmonizationError::NotOthChord { position: 1 })
+crates/mt/tests/harmonize/test_harmonize.rs:434:    let error = Harmonization::new(vec![VoicedChord::new([48, 60, 67, 74]).unwrap()]).unwrap_err();
+crates/mt/tests/harmonize/test_harmonize.rs:437:    let harmonize = HarmonizeError::from(HarmonizationError::EmptyProgression);
+crates/mt/tests/harmonize/test_harmonize.rs:438:    assert!(harmonize.source().unwrap().is::<HarmonizationError>());
+crates/mt/tests/harmonize/test_harmonize.rs:445:    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:446:    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:447:    let b = VoicedChord::new([50, 57, 64, 71]).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:454:    let value: Harmonization = serde_json::from_str(valid).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:482:            serde_json::from_str::<Harmonization>(invalid).is_err(),
+crates/mt/tests/harmonize/test_harmonize.rs:628:    let projection = HarmonizeError::InvalidHarmonization {
+crates/mt/tests/harmonize/test_harmonize.rs:629:        source: HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:642:        HarmonizeError::InvalidHarmonization {
+crates/mt/tests/harmonize/test_harmonize.rs:643:            source: HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:651:        .downcast_ref::<HarmonizationError>()
+crates/mt/tests/harmonize/test_harmonize.rs:655:        HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:666:    round_trip!(HarmonizationError, HarmonizationError::EmptyProgression);
+crates/mt/tests/harmonize/test_harmonize.rs:668:        HarmonizationError,
+crates/mt/tests/harmonize/test_harmonize.rs:669:        HarmonizationError::Projection {
+crates/mt/tests/harmonize/test_harmonize.rs:675:        HarmonizationError,
+crates/mt/tests/harmonize/test_harmonize.rs:676:        HarmonizationError::NotOthChord { position: 1 }
+crates/mt/tests/harmonize/test_harmonize.rs:679:        HarmonizationError,
+crates/mt/tests/harmonize/test_harmonize.rs:680:        HarmonizationError::MovementOverflow { position: 2 }
+crates/mt/tests/quintal/test_geodesics.rs:5:    geodesics, is_adjacent, passing_chords, saddle_chords, transpose, BaseSpace, Orbit, PcChord,
+crates/mt/tests/quintal/test_geodesics.rs:17:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:25:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:26:        let b = PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:38:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:62:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:84:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:106:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:114:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:133:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:150:        let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:169:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:170:        let b = PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:178:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:202:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:220:        let a = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:230:        let source = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:242:        let source = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:254:        let source = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:278:        let source = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:306:        let source = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:332:        let summit = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_geodesics.rs:348:    /// §6.6 — source not in BaseSpace returns None. PcChord::new always
+crates/mt/tests/quintal/test_geodesics.rs:354:        let bogus = PcChord::new([0, 1, 2, 3]).expect("range/unique checks pass");
+crates/mt/tests/set_class/test_set_class.rs:89:    fn normal_order_contract_literal_compact() {
+crates/mt/tests/set_class/test_set_class.rs:95:    fn normal_order_contract_literal_four_note() {
+crates/mt/tests/set_class/test_set_class.rs:101:    fn normal_order_contract_literal_deep_tie() {
+crates/mt/tests/set_class/test_set_class.rs:107:    fn normal_order_contract_edges() {
+crates/mt/tests/set_class/test_set_class.rs:124:    fn normal_order_contract_all_4096() {
+crates/mt/tests/set_class/test_set_class.rs:126:            serde_json::from_str(include_str!("normal_order_expected.json")).unwrap();
+crates/mt/tests/set_class/test_set_class.rs:137:        let mut prime_forms = BTreeSet::new();
+crates/mt/tests/set_class/test_set_class.rs:138:        let mut prime_forms_by_cardinality: [BTreeSet<Vec<u8>>; 13] =
+crates/mt/tests/set_class/test_set_class.rs:202:            let actual_prime = set.prime_form();
+crates/mt/tests/set_class/test_set_class.rs:205:            prime_forms.insert(expected_prime.clone());
+crates/mt/tests/set_class/test_set_class.rs:206:            prime_forms_by_cardinality[pcs.len()].insert(expected_prime);
+crates/mt/tests/set_class/test_set_class.rs:229:        assert_eq!(prime_forms.len(), 224);
+crates/mt/tests/set_class/test_set_class.rs:231:            prime_forms_by_cardinality.map(|forms| forms.len()),
+crates/mt/tests/set_class/test_set_class.rs:239:    fn normal_order_contract_forte_labels() {
+crates/mt/tests/set_class/test_set_class.rs:287:            assert_eq!(set.prime_form(), prime, "prime form for {prime:?}");
+crates/mt/tests/set_class/test_set_class.rs:297:    fn normal_order_contract_oth_forte() {
+crates/mt/tests/set_class/test_set_class.rs:325:            assert_eq!(set.prime_form(), expected_prime, "prime for {orbit:?}");
+crates/mt/tests/set_class/test_set_class.rs:335:    fn test_prime_form_major_triad() {
+crates/mt/tests/set_class/test_set_class.rs:338:        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);
+crates/mt/tests/set_class/test_set_class.rs:342:    fn test_prime_form_minor_triad() {
+crates/mt/tests/set_class/test_set_class.rs:344:        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);
+crates/mt/tests/set_class/test_set_class.rs:348:    fn test_prime_form_transposition_invariant() {
+crates/mt/tests/set_class/test_set_class.rs:352:        assert_eq!(c.prime_form(), d.prime_form());
+crates/mt/tests/set_class/test_set_class.rs:422:        assert_eq!(pcs.prime_form(), Vec::<u8>::new());
+crates/mt/tests/quartal/test_verification.rs:1:use theory::quartal::QuartalVoicedChord;
+crates/mt/tests/quartal/test_verification.rs:7:use theory::quintal::{self, FiberClass, Orbit, VoicedChord};
+crates/mt/tests/quartal/test_verification.rs:45:    let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new([51, 58, 65, 72]).unwrap());
+crates/mt/tests/quartal/test_verification.rs:52:    let qvc = QuartalVoicedChord::from_voiced(VoicedChord::new([48, 54, 62, 68]).unwrap());
+crates/mt/tests/quartal/test_types.rs:6:    QuartalIntervalStructure, QuartalVoicedChord,
+crates/mt/tests/quartal/test_types.rs:8:use theory::quintal::{enumerate_all, IntervalStructure, PcChord, VoicedChord};
+crates/mt/tests/quartal/test_types.rs:115:// --- QuartalVoicedChord ---
+crates/mt/tests/quartal/test_types.rs:119:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_types.rs:120:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_types.rs:127:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_types.rs:128:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_types.rs:135:    let qvc = QuartalVoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_types.rs:141:    let result = QuartalVoicedChord::new([55, 48, 62, 69]);
+crates/mt/tests/quartal/test_types.rs:147:    let pc = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quartal/test_types.rs:180:    let vc = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_types.rs:181:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_types.rs:187:    let qvc = QuartalVoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_types.rs:194:    let qvc = QuartalVoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quartal/test_types.rs:195:    assert_eq!(qvc.inner().interval_structure(), IntervalStructure(7, 7, 7));
+crates/mt/tests/quartal/test_root_constructors.rs:3:use theory::quartal::{quartal_root, BaseSpace, PcChord, QuartalIntervalStructure};
+crates/mt/tests/quartal/test_root_constructors.rs:6:fn test_quartal_root_cgda() {
+crates/mt/tests/quartal/test_root_constructors.rs:7:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:8:    let voiced = quartal_root(&chord, 3).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:14:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:15:    assert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);
+crates/mt/tests/quartal/test_root_constructors.rs:16:    assert_eq!(quartal_root(&cgda, -1).unwrap().pitches(), [9, 14, 19, 24]);
+crates/mt/tests/quartal/test_root_constructors.rs:18:    let c_fifthless = PcChord::new([0, 3, 5, 10]).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:20:        quartal_root(&c_fifthless, 4).unwrap().pitches(),
+crates/mt/tests/quartal/test_root_constructors.rs:24:        quartal_root(&c_fifthless, -1).unwrap().pitches(),
+crates/mt/tests/quartal/test_root_constructors.rs:30:fn test_quartal_root_raw_intervals_are_in_quartal_range_all_228() {
+crates/mt/tests/quartal/test_root_constructors.rs:33:        let voiced = quartal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:40:            "PcChord {:?}: raw quartal intervals ({},{},{}) not all in {{4,5,6}}",
+crates/mt/tests/quartal/test_root_constructors.rs:50:fn test_quartal_root_intervals_are_reverse_complement_of_quintal_all_228() {
+crates/mt/tests/quartal/test_root_constructors.rs:53:        let quintal_is = pc_chord.interval_structure().unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:54:        let voiced = quartal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:68:            "PcChord {:?}: quartal raw intervals mismatch",
+crates/mt/tests/quartal/test_root_constructors.rs:75:fn test_quartal_root_round_trip_pc_chord_all_228() {
+crates/mt/tests/quartal/test_root_constructors.rs:78:        let voiced = quartal_root(pc_chord, 2).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:90:fn test_quartal_root_octave_shift() {
+crates/mt/tests/quartal/test_root_constructors.rs:91:    let chord = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:92:    let v3 = quartal_root(&chord, 2).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:93:    let v5 = quartal_root(&chord, 4).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:100:fn test_quartal_root_different_chords() {
+crates/mt/tests/quartal/test_root_constructors.rs:101:    let chord = PcChord::new([0, 1, 6, 9]).unwrap();
+crates/mt/tests/quartal/test_root_constructors.rs:102:    let voiced = quartal_root(&chord, 2).unwrap();
+crates/mt/tests/quintal/test_fiber_orbits.rs:4:use theory::quintal::{inversion_cycle, BaseSpace, VoicedChord};
+crates/mt/tests/quintal/test_fiber_orbits.rs:35:/// Extract voice-order pitch classes from a VoicedChord (octave-invariant).
+crates/mt/tests/quintal/test_fiber_orbits.rs:36:fn voice_order_pcs(vc: &VoicedChord) -> [u8; 4] {
+crates/mt/tests/quintal/test_fiber_orbits.rs:47:fn orbit_fingerprint(voiced: &VoicedChord) -> BTreeSet<[u8; 4]> {
+crates/mt/tests/quintal/test_fiber_orbits.rs:55:/// Build a VoicedChord from a stacking (pitch classes in voicing order) and
+crates/mt/tests/quintal/test_fiber_orbits.rs:57:fn build_voiced(ordered_pcs: &[u8; 4], i1: u16, i2: u16, i3: u16) -> VoicedChord {
+crates/mt/tests/quintal/test_fiber_orbits.rs:65:    VoicedChord::new(pitches).unwrap_or_else(|_| {
+crates/mt/tests/quintal/test_fiber_orbits.rs:67:            "failed to build VoicedChord from pcs {:?}, intervals ({},{},{}), pitches {:?}",
+crates/mt/tests/quintal/test_fiber_orbits.rs:77:    let mut quintal_stacking_distribution: BTreeMap<usize, usize> = BTreeMap::new();
+crates/mt/tests/quintal/test_fiber_orbits.rs:78:    let mut quartal_stacking_distribution: BTreeMap<usize, usize> = BTreeMap::new();
+crates/mt/tests/quintal/test_fiber_orbits.rs:85:        let mut quintal_voiced: Vec<VoicedChord> = Vec::new();
+crates/mt/tests/quintal/test_fiber_orbits.rs:86:        let mut quartal_voiced: Vec<VoicedChord> = Vec::new();
+crates/mt/tests/quintal/test_fiber_orbits.rs:108:        *quintal_stacking_distribution
+crates/mt/tests/quintal/test_fiber_orbits.rs:111:        *quartal_stacking_distribution
+crates/mt/tests/quintal/test_fiber_orbits.rs:116:        let mut quintal_orbits: BTreeMap<BTreeSet<[u8; 4]>, Vec<VoicedChord>> = BTreeMap::new();
+crates/mt/tests/quintal/test_fiber_orbits.rs:123:        let mut quartal_orbits: BTreeMap<BTreeSet<[u8; 4]>, Vec<VoicedChord>> = BTreeMap::new();
+crates/mt/tests/quintal/test_fiber_orbits.rs:132:                "PcChord {:?}: expected 1 quintal orbit, got {} (stackings: {:?})",
+crates/mt/tests/quintal/test_fiber_orbits.rs:142:                "PcChord {:?}: expected 1 quartal orbit, got {} (stackings: {:?})",
+crates/mt/tests/quintal/test_fiber_orbits.rs:156:                    "PcChord {:?}: quintal and quartal orbits share {} voicings: {:?}",
+crates/mt/tests/quintal/test_fiber_orbits.rs:173:                    "PcChord {:?}: expected 8 total voicings modulo octave, got {}",
+crates/mt/tests/quintal/test_fiber_orbits.rs:185:        quintal_stacking_distribution
+crates/mt/tests/quintal/test_fiber_orbits.rs:189:        quartal_stacking_distribution
+crates/mt/tests/quintal/test_fiber_orbits.rs:197:        eprintln!("\nAll 228 PcChords verified:");
+crates/mt/tests/quintal/test_fiber_orbits.rs:201:        eprintln!("  - 8 distinct VoicedChords per chord modulo octave");
+crates/mt/tests/quintal/test_fiber.rs:4:    VoicedChord,
+crates/mt/tests/quintal/test_fiber.rs:11:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:19:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:28:    let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:38:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:45:    let first = VoicedChord::new([50, 57, 67, 72]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:52:    let second = VoicedChord::new([55, 60, 69, 74]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:60:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:74:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:92:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:103:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:113:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:115:    assert_eq!(cycle[0].interval_structure(), IntervalStructure(7, 7, 7));
+crates/mt/tests/quintal/test_fiber.rs:116:    assert_eq!(cycle[1].interval_structure(), IntervalStructure(7, 10, 5));
+crates/mt/tests/quintal/test_fiber.rs:117:    assert_eq!(cycle[2].interval_structure(), IntervalStructure(5, 9, 5));
+crates/mt/tests/quintal/test_fiber.rs:118:    assert_eq!(cycle[3].interval_structure(), IntervalStructure(5, 10, 7));
+crates/mt/tests/quintal/test_fiber.rs:123:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:133:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:135:    assert!(cycle[0].interval_structure().is_legal());
+crates/mt/tests/quintal/test_fiber.rs:136:    assert!(!cycle[1].interval_structure().is_legal());
+crates/mt/tests/quintal/test_fiber.rs:137:    assert!(!cycle[2].interval_structure().is_legal());
+crates/mt/tests/quintal/test_fiber.rs:138:    assert!(!cycle[3].interval_structure().is_legal());
+crates/mt/tests/quintal/test_fiber.rs:143:    let root = VoicedChord::new([48, 54, 62, 68]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:148:        .filter(|(_, inv)| inv.interval_structure().is_legal())
+crates/mt/tests/quintal/test_fiber.rs:156:    let root = VoicedChord::new([48, 54, 62, 68]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:158:    assert_eq!(cycle[0].interval_structure(), IntervalStructure(6, 8, 6));
+crates/mt/tests/quintal/test_fiber.rs:159:    assert_eq!(cycle[1].interval_structure(), IntervalStructure(6, 10, 6));
+crates/mt/tests/quintal/test_fiber.rs:160:    assert_eq!(cycle[2].interval_structure(), IntervalStructure(6, 8, 6));
+crates/mt/tests/quintal/test_fiber.rs:161:    assert_eq!(cycle[3].interval_structure(), IntervalStructure(6, 10, 6));
+crates/mt/tests/quintal/test_fiber.rs:168:    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:169:    let b = VoicedChord::new([50, 57, 67, 72]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:175:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:176:    let first = VoicedChord::new([50, 57, 67, 72]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:182:    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_fiber.rs:208:    let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:4:    inversion_cycle, l1_distance, orbit_self_duality, reverse_interval_structure,
+crates/mt/tests/quintal/test_duality.rs:6:    Orbit, VoicedChord,
+crates/mt/tests/quintal/test_duality.rs:12:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:18:            .quintal_stack()
+crates/mt/tests/quintal/test_duality.rs:27:            .quintal_stack()
+crates/mt/tests/quintal/test_duality.rs:35:// --- reverse_interval_structure ---
+crates/mt/tests/quintal/test_duality.rs:40:    assert_eq!(reverse_interval_structure(&is), is);
+crates/mt/tests/quintal/test_duality.rs:46:    assert_eq!(reverse_interval_structure(&is), IntervalStructure(6, 7, 7));
+crates/mt/tests/quintal/test_duality.rs:53:        reverse_interval_structure(&reverse_interval_structure(&is)),
+crates/mt/tests/quintal/test_duality.rs:62:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:68:    let chord = VoicedChord::new([48, 54, 62, 68]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:82:        let chord = VoicedChord::new(*pitches).unwrap();
+crates/mt/tests/quintal/test_duality.rs:127:        let root = VoicedChord::new(pitches).unwrap();
+crates/mt/tests/quintal/test_duality.rs:138:        let quartal = theory::quartal::QuartalVoicedChord::from_voiced(root);
+crates/mt/tests/quintal/test_duality.rs:148:    let root = VoicedChord::new([0, 7, 14, 21]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:157:    let quartal = theory::quartal::QuartalVoicedChord::from_voiced(root);
+crates/mt/tests/quintal/test_duality.rs:192:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:221:    // The legacy interval_structure accessor and the explicit upward-gap API
+crates/mt/tests/quintal/test_duality.rs:222:    // expose the same physical MIDI values on VoicedChord.
+crates/mt/tests/quintal/test_duality.rs:223:    let chord = VoicedChord::new([48, 55, 62, 69]).unwrap();
+crates/mt/tests/quintal/test_duality.rs:224:    let q5 = chord.interval_structure();
+crates/mt/tests/quintal/test_distance_matrix.rs:3:use theory::quintal::{all_distances_from, classify_orbit, BaseSpace, Orbit, PcChord};
+crates/mt/tests/quintal/test_distance_matrix.rs:316:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance_matrix.rs:317:    let adjacent = PcChord::new([0, 2, 6, 9]).unwrap();
+crates/mt/tests/quintal/test_distance_matrix.rs:327:    let cgda = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quintal/test_distance_matrix.rs:345:                "PcChord pcs should be sorted ascending: {:?}",
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:1:use theory::quartal::QuartalVoicedChord;
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:5:    self, pc_chord_quartal_intervals, pure_quartal_stack, quartal_inversion_cycle, QuartalOrbit,
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:8:    self, classify_orbit, enumerate_all, inversion_cycle, saddle_chords, BaseSpace, Orbit, PcChord,
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:9:    VoicedChord,
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:18:        let q5_is = chord.interval_structure();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:48:    let vc = VoicedChord::new([57, 62, 67, 72]).unwrap();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:49:    let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:69:    let set = PcChord::new([0, 2, 7, 9]).unwrap();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:70:    let q5_root = quintal::quintal_root(&set, 3).unwrap();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:71:    let q4_root = quartal::quartal_root(&set, 3).unwrap();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:98:        let vc = VoicedChord::new(*pitches).unwrap();
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:99:        let qvc = QuartalVoicedChord::from_voiced(vc);
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:146:/// Quartal root vs quintal root: `pure_quartal_stack(0)` has quartal root C,
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:149:fn test_quartal_root_vs_quintal_root() {
+crates/mt/tests/quartal/test_quartal_quintal_identity.rs:150:    let quartal_c = pure_quartal_stack(0); // C-F-Bb-Eb = {0,3,5,10}

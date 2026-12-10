@@ -30,7 +30,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 11 | A07 | Correct documented five-predicate counterpoint subset — C2f3126c00 independently accepted, all9 rows/native/public/README/retrospective; exactSourcec0c8784fbb5de15980475a73842ee1c1017f0e1d integrated/pushed/readback |
 | 12 | A08 | CLI and six runnable/MIDI examples — independently accepted candidate3/tree8d1f4800 after refinement02, all9 rows/fresh15 native/full process/JSON/finite/SMF/README/retrospective; exact Sourceecc80f0 integrated/pushed/readback |
 | 13 | A09 | Package/native gates/MSRV/dependencies/CI/legacyODM independently accepted at pushedf33747e9; full9rows, BOTH clean archives/consumers, actual all6 current CI/retrospective after refinement01 |
-| 14 | A12 | Comprehensive task-routed library field manual, README/CLAUDE discovery and exact held source-doc corrections (including20 DC04 attached blocks/11comments-only paths; revalidate accepted13) |
+| 14 | A12 | INITIAL ISSUED slice14-library-field-manual/cc-prompt.md on acceptedf337/actual6CI; comprehensive manual/finalREADME/CLAUDE and exact30path attached-doc scope; no implementation/acceptance yet |
 
 The Operator-added scientific-octave repair reserves stableSlice15 and executes between06 and07. These IDs remain stable while this table defines dependency order; earlier prose saying14 deliveries is historical. There are now15 required capability deliveries for the16 existing findings plus the explicit octave amendment. No existing owner is dropped or renamed.
 
@@ -415,3 +415,10 @@ Independent acceptance3cfd2663937aa1b7f0418f6b509d7f27084343d1 followed by exact
 3. **Remaining:** fourteen capabilities accepted, all16findings/15owners tracked.14/A12 comprehensive manual/finalREADME/held attached-doc repairs, A10/full003/fullfinding+arc composition, Arc03/finalpost14 BOTH archives/currentCI/registryconsumers/install/library→CLIpub/main/tag/GHrelease/finalOperatorP07 remain OPEN. Pre14package bytes are not final publication artifacts.
 
 - 2026-12-10 UTC v1.63 — Slice13 original9-row local plus actual currentCI gate closes bounded A09 at pushedf337 after refinement01. Currentbody/table/ledger updated from13 to14 acceptedcapabilities because realall6 CI includingIntelMac now completes prior pendingS08; preserved local/failedCI prefixes/firstfive. No arc/project/release acceptance or source change is introduced by these status updates.
+
+
+## Root initial14 promotion —2026-12-10 UTC
+
+After full13/A09 published39d498b and actual6CI success, Root opens slice14-library-field-manual with full9-row initialpacket, selectedLunaHigh author and NEW selectedSolHigh independentforward/review. Exact30productpaths/152protected/20oldblocks/13authorfiles and source169 bound; finalREADME/skill/heldcomments-onlydocs deliver A12. NoSource/nativeauthority until explicitpublicationtransfer; fullnative/externalprogram/eightG11/fourMSRVdoctest/freshneutralforward/actualpublishedroute required. Package/currentworkflow accepted13methods guide teaching; finalpost14archives/BOTHrelease stayArc03. A12/A10/project/release/Operator remainopen; no structural sequence/scope expansion.
+
+- 2026-12-10 UTC v1.64 — Root promotes approved final14 after actual13closure/current6CI, with source-grounded completeinitialprompt/readiness and explicitone-owner/freshforward/localaccept→push→publicroute contract. Historical pendingauthorlabels remainprovenance; no14execution/acceptance implied.

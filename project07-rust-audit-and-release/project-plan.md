@@ -141,3 +141,6 @@ Root integration/publication readback2026-12-08: accepted slice02 tree d6efbf4c.
 
 
 - 2026-12-10 UTC v1.21 — Slice13/A09 full original nine-row Source/native/clean-package/current-CI gate independently accepted at Root-integrated/pushedf33747e9. Actual48633754064 all6 SUCCESS including allocatedIntelMac/allfiveTEST states completes package/gate workflow, after one preserved standard-runner refinement. Fourteen capabilities accepted; current roadmap/P02/P03/P04/P06 evidence reconciled. P01done/P02–P09open, originalfirstfive/history unchanged;14/manual/A10/higher composition/Arc03/finalpost14archives/bothpublications/install/main/tag/GHrelease/Operator remain.
+
+
+- 2026-12-10 UTC v1.22 — Arc02 initial14-library-field-manual opens after full13/A09/current6CI at f337. ExactREADME/manual/attached-doc delivery, selectedroles/current30path scope/completeproof packet issued; P03/P09 and A12 remainopen until actualteaching/native/freshforward/publishedroute acceptance. P01done/P02–P09open/higherA10/Arc03/BOTHrelease/Operator unchanged.
