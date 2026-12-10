@@ -1,0 +1,22 @@
+103: 2026-12-10T19:55:49.8634647Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f33747e9f96e1a4b25f1e85607b45bf239f3483e:refs/remotes/origin/release/0.7.x
+105: 2026-12-10T19:55:50.3555494Z  * [new ref]         f33747e9f96e1a4b25f1e85607b45bf239f3483e -> origin/release/0.7.x
+116: 2026-12-10T19:55:50.3815352Z [command]/usr/bin/git log -1 --format=%H
+117: 2026-12-10T19:55:50.3833975Z f33747e9f96e1a4b25f1e85607b45bf239f3483e
+231: 2026-12-10T19:55:50.8301843Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+251: 2026-12-10T19:55:50.8550593Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+360: 2026-12-10T19:55:51.0155691Z rustc 1.100.1 (20ddd0171 2026-11-25)
+433: 2026-12-10T19:55:51.3062868Z cargo-llvm-cov 0.9.4
+498: 2026-12-10T19:55:55.6816014Z ##[group]Run make coverage-check
+707: 2026-12-10T19:56:14.6556876Z test result: ok. 106 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.12s
+803: 2026-12-10T19:56:14.6726715Z test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+1561: 2026-12-10T19:56:42.1268651Z test result: ok. 752 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.45s
+1613: 2026-12-10T19:56:44.0288386Z test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.90s
+1633: 2026-12-10T19:56:44.3704096Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+1635: 2026-12-10T19:56:44.6020698Z Filename                             Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover
+1703: 2026-12-10T19:56:44.6097405Z TOTAL                                   8920               348    96.10%         778                25    96.79%        7064               252    96.43%           0                 0         -
+1704: 2026-12-10T19:56:44.6564735Z ##[group]Run cargo llvm-cov --workspace --all-features --locked --lcov --output-path lcov.info
+1831: 2026-12-10T19:56:51.1678349Z test result: ok. 106 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.09s
+1927: 2026-12-10T19:56:51.1844395Z test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+2685: 2026-12-10T19:57:18.7653547Z test result: ok. 752 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 27.58s
+2737: 2026-12-10T19:57:20.6839920Z test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.92s
+2757: 2026-12-10T19:57:20.8075858Z test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s

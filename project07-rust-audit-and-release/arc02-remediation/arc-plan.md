@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Thirteen bounded capabilities independently accepted and integrated/pushed through Sourceecc80f04ce99d32e7ec824848234ee6aff620756. Slice12/A08 candidate3/tree8d1f4800 accepted after formal refinement02 with all9 original rows, fresh15 native/full consumers/mandatory retrospective; exact Source12 integration/readback complete as ecc80f04ce99d32e7ec824848234ee6aff620756; initial13 package/gates promoted, custody follows explicit publication transfer. Later13–14/A10/full-finding/Arc03/release/Operator gates remain open; historical states preserved.
+Status: active. Fourteen bounded capabilities independently accepted and integrated/pushed through Sourcef33747e9f96e1a4b25f1e85607b45bf239f3483e. Slice13/A09 full original nine-row native/package/current-CI gate accepted after one runner-label refinement; actual run48633754064 all6 SUCCESS including IntelMac fiveTEST states. Later14/A12,A10/full-finding/arc composition, Arc03/release/Operator remain open; historical states preserved.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -29,7 +29,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 10 | A06 | Exact numeric figured-bass realization — C2 d004275c independently accepted, all9 rows/fresh11 native/both17-body README/retrospective complete; exactSource2debcad integrated/pushed/readback |
 | 11 | A07 | Correct documented five-predicate counterpoint subset — C2f3126c00 independently accepted, all9 rows/native/public/README/retrospective; exactSourcec0c8784fbb5de15980475a73842ee1c1017f0e1d integrated/pushed/readback |
 | 12 | A08 | CLI and six runnable/MIDI examples — independently accepted candidate3/tree8d1f4800 after refinement02, all9 rows/fresh15 native/full process/JSON/finite/SMF/README/retrospective; exact Sourceecc80f0 integrated/pushed/readback |
-| 13 | A09 | Package, native gates, MSRV/dependencies/CI and legacy odm configuration retirement |
+| 13 | A09 | Package/native gates/MSRV/dependencies/CI/legacyODM independently accepted at pushedf33747e9; full9rows, BOTH clean archives/consumers, actual all6 current CI/retrospective after refinement01 |
 | 14 | A12 | Comprehensive task-routed library field manual, README/CLAUDE discovery and exact held source-doc corrections (including20 DC04 attached blocks/11comments-only paths; revalidate accepted13) |
 
 The Operator-added scientific-octave repair reserves stableSlice15 and executes between06 and07. These IDs remain stable while this table defines dependency order; earlier prose saying14 deliveries is historical. There are now15 required capability deliveries for the16 existing findings plus the explicit octave amendment. No existing owner is dropped or renamed.
@@ -406,3 +406,12 @@ Independent acceptance3cfd2663937aa1b7f0418f6b509d7f27084343d1 followed by exact
 
 
 - 2026-12-10 UTC v1.62 — Actual13package/auditmetadataidentifiedyankedSerde229family; Rootverifiedcurrentnonyanked230/MSRV1.71 andauthorizedtargetedexistinglockscopeupdate/rerunaffectedoriginalgates. Existingoptionaloutdatedpolicyretainedwithtool-scopedtruthfulsuccesswording; finalMake/fourcontrolsrebound. All9/0refinements/11paths/90floor/currentCI/independentpackages/higherdutiesunchanged; noSourceRustcodeclaim.
+
+
+## Slice13/A09 independent full acceptance —2026-12-10 UTC
+
+1. **Delivered:** paired0.7.0/Rust1.91 manifests, exact licenses/targeted patched lock, inactiveODM retirement, direct native90LINE/four-real-control Make proof and preserved runtime/README/process behavior are accepted. Whole independent local review at383 plus exact applicability and fresh f337 BOTH clean archives/all334members/VCS/checksum/extractedconsumers precede Root exactpush and actual all6newhead CI48633754064 SUCCESS, including realIntelMac/allfiveTESTstates. Exact Sourcef33747e9f96e1a4b25f1e85607b45bf239f3483e is integrated/pushed; Slice13 all9 rows/retrospective complete.
+2. **Plan impact:** real oldcoverage-tool/yankedSerde/providercapacity observations are preserved; Root prerequisite/targeted graph decisions and one standard Intel label refinement resolved concrete original obligations without changing criteria/OS/nativefloor/feature/API scope. No new finding, capability or structural sequence needed; package-before-manual sequencing is now supported by accepted actual workflows.
+3. **Remaining:** fourteen capabilities accepted, all16findings/15owners tracked.14/A12 comprehensive manual/finalREADME/held attached-doc repairs, A10/full003/fullfinding+arc composition, Arc03/finalpost14 BOTH archives/currentCI/registryconsumers/install/library→CLIpub/main/tag/GHrelease/finalOperatorP07 remain OPEN. Pre14package bytes are not final publication artifacts.
+
+- 2026-12-10 UTC v1.63 — Slice13 original9-row local plus actual currentCI gate closes bounded A09 at pushedf337 after refinement01. Currentbody/table/ledger updated from13 to14 acceptedcapabilities because realall6 CI includingIntelMac now completes prior pendingS08; preserved local/failedCI prefixes/firstfive. No arc/project/release acceptance or source change is introduced by these status updates.
