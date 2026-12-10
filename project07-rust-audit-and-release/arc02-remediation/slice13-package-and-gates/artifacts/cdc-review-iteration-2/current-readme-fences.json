@@ -1,0 +1,128 @@
+[
+  {
+    "tag": "rust",
+    "start": 28,
+    "end": 59,
+    "body": "use music_comp_mt::note::{Notes, Pitch, PitchSymbol::*};\nuse music_comp_mt::chord::{Chord, Quality, Number};\nuse music_comp_mt::scale::{Scale, ScaleType, Mode, Direction};\nuse music_comp_mt::interval::Interval;\n\n// Notes and chords\nlet chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);\nassert_eq!(chord.format_notes().unwrap(), \"Notes:\\n  1: C\\n  2: E\\n  3: G\\n\");\n\n// Correct enharmonic spelling everywhere\nlet gm = Chord::new(Pitch::from(G), Quality::Minor, Number::Triad);\nlet notes = gm.notes().unwrap();  // G, Bb, D \u2014 not G, A#, D\n\n// Identify chords from notes\nlet matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);\n// Finds: C major, first inversion\n\n// Calculate intervals between pitches (letter-aware)\nlet interval = Interval::between(\n    &Pitch::from(F),\n    &Pitch::from(B),\n).unwrap();\n// Augmented 4th (not diminished 5th \u2014 letters matter)\n\n// Find scales containing a set of notes\nlet scales = Scale::identify(&[\n    Pitch::from(C), Pitch::from(D), Pitch::from(E),\n    Pitch::from(Fs), Pitch::from(G), Pitch::from(A), Pitch::from(B),\n]);\n// Matches: C Lydian, G Ionian, ...\n",
+    "sha256": "2e47c534228354d3d818b6221ed8b8ce8a33e772ebbd71f208bf2f52a9a9d964"
+  },
+  {
+    "tag": "rust",
+    "start": 142,
+    "end": 167,
+    "body": "fn main() -> Result<(), Box<dyn std::error::Error>> {\n    use music_comp_mt::counterpoint::check_first_species;\n    use music_comp_mt::note::{Note, NoteLetter, Pitch};\n\n    let note = |letter, octave| Note::new(Pitch::new(letter, 0), octave);\n    let cantus = [\n        note(NoteLetter::C, 4),\n        note(NoteLetter::D, 4),\n        note(NoteLetter::E, 4),\n        note(NoteLetter::D, 4),\n        note(NoteLetter::C, 4),\n    ];\n    let counterpoint = [\n        note(NoteLetter::C, 5),\n        note(NoteLetter::B, 4),\n        note(NoteLetter::C, 5),\n        note(NoteLetter::B, 4),\n        note(NoteLetter::C, 5),\n    ];\n    let result = check_first_species(&cantus, &counterpoint)?;\n    assert!(result.valid);\n    assert!(result.violations.is_empty());\n    Ok(())\n}\n",
+    "sha256": "6c738a7b77ba3a7dfd3d3ff8658ac9f478a3ce875ce0bb199a1b4c62e9a5e1e8"
+  },
+  {
+    "tag": "rust",
+    "start": 187,
+    "end": 205,
+    "body": "use music_comp_mt::quartal::{from_stacked_fourths_voiced, quartal_root};\nuse music_comp_mt::quintal::{quintal_root, PcChord};\n\nlet cgda = PcChord::new([0, 2, 7, 9]).unwrap();\nassert_eq!(quintal_root(&cgda, 4).unwrap().pitches(), [60, 67, 74, 81]);\nassert_eq!(quartal_root(&cgda, 4).unwrap().pitches(), [69, 74, 79, 84]);\nassert_eq!(quintal_root(&cgda, -1).unwrap().pitches(), [0, 7, 14, 21]);\n\n// C\u2013F\u2013Bb\u2013Eb is a different set with a C-rooted selected quartal stack.\nlet c_f_bb_eb = PcChord::new([0, 3, 5, 10]).unwrap();\nassert_eq!(quartal_root(&c_f_bb_eb, 4).unwrap().pitches(), [60, 65, 70, 75]);\n\n// This constructor's root is absolute MIDI and remains unchanged.\nassert_eq!(\n    from_stacked_fourths_voiced(57, &[5, 5, 5]).unwrap().pitches(),\n    [57, 62, 67, 72]\n);\n",
+    "sha256": "0c883f286630d973cf43be42922a2d59ac7057c3a7c650e8858eb3e69596e108"
+  },
+  {
+    "tag": "rust",
+    "start": 237,
+    "end": 266,
+    "body": "use std::error::Error;\nuse music_comp_mt::chord::{Chord, Number, Quality};\nuse music_comp_mt::note::{Notes, Pitch, PitchSymbol::*};\nuse music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};\n\nfn main() -> Result<(), Box<dyn Error>> {\n    let mut chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);\n    let chord_notes = chord.notes()?;\n    assert_eq!(chord_notes.len(), 3);\n    assert_eq!(chord.pitch_classes_in_chord_order(), [0, 4, 7]);\n    chord.set_octave(5);\n    assert_eq!(chord.octave(), 5);\n    assert_eq!(chord.root(), Pitch::from(C));\n\n    let mut scale = Scale::new(\n        ScaleType::Diatonic,\n        Pitch::from(C),\n        4,\n        Some(Mode::Ionian),\n        Direction::Ascending,\n    )?;\n    let scale_notes = scale.notes()?;\n    assert_eq!(scale_notes.len(), 8);\n    assert_eq!(scale.pitch_classes_in_traversal_order(), [0, 2, 4, 5, 7, 9, 11, 0]);\n    scale.set_octave(5);\n    assert_eq!(scale.octave(), 5);\n    Ok(())\n}\n",
+    "sha256": "e4c984f27ea1e6c83629f635631414041249582df22cf8a6127167d4a118905f"
+  },
+  {
+    "tag": "rust",
+    "start": 270,
+    "end": 288,
+    "body": "use music_comp_mt::chord::{Chord, Number, Quality};\nuse music_comp_mt::note::{Pitch, PitchSymbol::*};\nuse music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};\n\nlet chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);\nassert_eq!(chord.root(), Pitch::from(C));\nassert_eq!(chord.intervals().len(), 2);\n\nlet scale = Scale::new(\n    ScaleType::Diatonic,\n    Pitch::from(C),\n    4,\n    Some(Mode::Ionian),\n    Direction::Ascending,\n).unwrap();\nassert_eq!(scale.tonic(), Pitch::from(C));\nassert_eq!(scale.intervals().len(), 7);\n",
+    "sha256": "1d8fc16d0df150e9032447874607b32d7475fae460aad5d115ecec73a14f4006"
+  },
+  {
+    "tag": "rust",
+    "start": 314,
+    "end": 335,
+    "body": "use std::error::Error;\nuse music_comp_mt::figured_bass::{realize, Figure};\nuse music_comp_mt::note::{Note, NoteLetter, Pitch};\nuse music_comp_mt::scale::Mode;\n\nfn main() -> Result<(), Box<dyn Error>> {\n    let bass = [Note::new(Pitch::new(NoteLetter::G, 0), 3)];\n    let figures = vec![vec![\n        Figure { interval: 6, accidental: 0 },\n        Figure { interval: 4, accidental: 0 },\n    ]];\n    let result = realize(&bass, &figures, Pitch::new(NoteLetter::C, 0), Mode::Ionian)?;\n    assert_eq!(result[0].bass, bass[0]);\n    assert_eq!(result[0].upper_voices, [\n        Note::new(Pitch::new(NoteLetter::C, 0), 4),\n        Note::new(Pitch::new(NoteLetter::E, 0), 4),\n    ]);\n    assert_eq!(result[0].upper_voices.iter().map(Note::absolute_semitones).collect::<Vec<_>>(), [60, 64]);\n    Ok(())\n}\n",
+    "sha256": "1ab8fb22c623279ac65b9ea652f258a8788831922400ba4ab34c1d568098a363"
+  },
+  {
+    "tag": "rust",
+    "start": 359,
+    "end": 377,
+    "body": "use music_comp_mt::chord::{Chord, Number, Quality};\nuse music_comp_mt::note::{Notes, Pitch};\nuse std::str::FromStr;\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n    let chord = Chord::from_regex(\"\u2003C\u266f minor major seventh\u2002\")?;\n    assert_eq!(chord.root(), Pitch::from_str(\"C#\")?);\n    assert_eq!(chord.quality(), Quality::Minor);\n    assert_eq!(chord.number(), Number::MajorSeventh);\n    let notes = chord.notes()?;\n    assert_eq!(notes.iter().map(|note| note.pitch.to_string()).collect::<Vec<_>>(), [\"C#\", \"E\", \"G#\", \"B#\"]);\n\n    let major_seventh = Chord::from_regex(\"C Major Seventh\")?;\n    assert_eq!(major_seventh.quality(), Quality::Major);\n    assert_eq!(major_seventh.number(), Number::Seventh);\n    Ok(())\n}\n",
+    "sha256": "d1558a6616d436f4bcba5c4b9ca0b89bf0fb4dc4d185ef5bae651593f31939bf"
+  },
+  {
+    "tag": "compile_fail",
+    "start": 381,
+    "end": 387,
+    "body": "use music_comp_mt::chord::{Chord, Number, Quality};\nuse music_comp_mt::note::{Pitch, PitchSymbol::*};\n\nlet chord = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);\nlet _root = chord.root;\n",
+    "sha256": "a40d2f10fb053b5a33143897a8e5b629caeb1b13afe67975db9ad32a6322b250"
+  },
+  {
+    "tag": "compile_fail",
+    "start": 389,
+    "end": 401,
+    "body": "use music_comp_mt::note::{Pitch, PitchSymbol::*};\nuse music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};\n\nlet mut scale = Scale::new(\n    ScaleType::Diatonic,\n    Pitch::from(C),\n    4,\n    Some(Mode::Ionian),\n    Direction::Ascending,\n).unwrap();\nscale.intervals[0] = scale.intervals[1];\n",
+    "sha256": "6499ab7aaaa0b014911306fd12ba5481704c09968375a732a666981b2812dfa2"
+  },
+  {
+    "tag": "rust",
+    "start": 416,
+    "end": 435,
+    "body": "use std::error::Error;\nuse music_comp_mt::note::{Note, NoteLetter::{C, D}, Pitch};\nuse music_comp_mt::voice_leading::{minimal_movement, VoiceLeadingError};\n\nfn main() -> Result<(), Box<dyn Error>> {\n    let from = [Note::new(Pitch::new(C, 0), 4), Note::new(Pitch::new(C, 1), 4)];\n    let to = [Note::new(Pitch::new(D, 1), 4), Note::new(Pitch::new(D, 0), 4)];\n    let result = minimal_movement(&from, &to)?;\n    let total: u64 = result.total_distance;\n    let first_movement: i16 = result.movements[0].semitones;\n    assert_eq!(total, 4);\n    assert_eq!(first_movement, 2);\n    assert_eq!(result.movements[0].to, to[1]);\n    assert_eq!(result.movements[1].to, to[0]);\n    assert!(matches!(minimal_movement(&from, &to[..1]),\n        Err(VoiceLeadingError::LengthMismatch { from: 2, to: 1 })));\n    Ok(())\n}\n",
+    "sha256": "ca602059b4c6ac51609eba720870cb6725773aac004f886f4ba6e486f87c06f8"
+  },
+  {
+    "tag": "rust",
+    "start": 446,
+    "end": 473,
+    "body": "use music_comp_mt::harmony;\nuse music_comp_mt::analysis;\nuse music_comp_mt::note::{Pitch, PitchSymbol::*};\nuse music_comp_mt::chord::{Chord, Quality, Number};\nuse music_comp_mt::scale::Mode;\n\n// Diatonic chords in C major\nlet chords = harmony::diatonic_triads(Pitch::from(C), Mode::Ionian);\n// I=C maj, ii=D min, iii=E min, IV=F maj, V=G maj, vi=A min, vii\u00b0=B dim\n\n// Roman numeral analysis\nlet g7 = Chord::new(Pitch::from(G), Quality::Dominant, Number::Seventh);\nlet rn = analysis::roman_numeral(Pitch::from(C), Mode::Ionian, &g7).unwrap();\nassert_eq!(rn.label, \"V7\");\n\n// Secondary dominant detection\nlet d_major = Chord::new(Pitch::from(D), Quality::Major, Number::Triad);\nlet sd = analysis::secondary_dominant(Pitch::from(C), Mode::Ionian, &d_major).unwrap();\nassert_eq!(sd.label, \"V/V\");\n\n// Pivot chords between C major and G major\nlet pivots = harmony::pivot_chords(\n    Pitch::from(C), Mode::Ionian,\n    Pitch::from(G), Mode::Ionian,\n);\n// G major is V in C, I in G; C major is I in C, IV in G; etc.\n",
+    "sha256": "37ba396462ff777b4b713bf0df10be749f516fc659c9986951508213039389de"
+  },
+  {
+    "tag": "rust",
+    "start": 477,
+    "end": 492,
+    "body": "use music_comp_mt::neo_riemannian::{transform, transform_chain, NROperation};\nuse music_comp_mt::chord::{Chord, Quality, Number};\nuse music_comp_mt::note::{Pitch, PitchSymbol::*};\n\nlet c_major = Chord::new(Pitch::from(C), Quality::Major, Number::Triad);\n\n// P (Parallel): C major \u2192 C minor\nlet c_minor = transform(&c_major, NROperation::P).unwrap();\n\n// R (Relative): C major \u2192 A minor\nlet a_minor = transform(&c_major, NROperation::R).unwrap();\n\n// Chain operations: C major \u2192 P \u2192 R \u2192 L\nlet path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperation::L]).unwrap();\n",
+    "sha256": "a638e21f80afbe5b51c92866ff89550c1c69f62699e1c3c9b5a80f6d2966894f"
+  },
+  {
+    "tag": "rust",
+    "start": 508,
+    "end": 528,
+    "body": "use music_comp_mt::set_class::PitchClassSet;\n\nlet major_triad = PitchClassSet::new(&[0, 4, 7]);\nassert_eq!(major_triad.normal_form(), vec![0, 4, 7]);\nassert_eq!(major_triad.prime_form(), vec![0, 3, 7]);\nassert_eq!(major_triad.forte_number(), Some(\"3-11\".to_string()));\nassert_eq!(major_triad.interval_vector(), [0, 0, 1, 1, 1, 0]);\n\nlet wrapped = PitchClassSet::new(&[1, 4, 8, 9]);\nassert_eq!(wrapped.normal_form(), vec![8, 9, 1, 4]);\nassert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);\nassert_eq!(wrapped.forte_number(), Some(\"4-20\".to_string()));\n\nlet deeper_tie = PitchClassSet::new(&[0, 1, 5, 6, 8]);\nassert_eq!(deeper_tie.normal_form(), vec![5, 6, 8, 0, 1]);\n\n// Transpose and invert\nlet transposed = major_triad.transpose(5);  // T_5\nlet inverted = major_triad.invert(0);       // I_0\n",
+    "sha256": "3f24fa0709be08899a995a8cb5b9d21ef3ac27b7e4f814b1a5c7ced3d4be3979"
+  },
+  {
+    "tag": "rust",
+    "start": 540,
+    "end": 604,
+    "body": "use music_comp_mt::quintal::{\n    BaseSpace, PcChord, VoicedChord, Orbit, betweenness_centrality,\n    enumerate_all, classify_orbit, distance, diameter, center,\n    saddle_chords, count_geodesics, geodesic_distribution,\n    render_chord_dashed, render_pcset_dashed,\n    chord_scale, inversion_cycle, l1_distance, t1,\n    verify_universal_l1_law, verify_all_orbits_self_dual,\n};\n\n// The 228-chord base space\nlet space = BaseSpace::new();\nassert_eq!(space.len(), 228);\nassert_eq!(diameter(&space), 8);\nassert_eq!(center(&space).len(), 54);\n\n// Orbit classification\nlet cgda = PcChord::new([0, 2, 7, 9]).unwrap();  // C-G-D-A\nassert_eq!(classify_orbit(&cgda), Some(Orbit::Q777));   // \"major analogue\"\n\n// Geodesic distances\nlet saddle = PcChord::new([0, 2, 6, 8]).unwrap();\nassert_eq!(distance(&space, &cgda, &saddle), Some(2));\n\n// 6 saddle chords with highest betweenness centrality\n// (legacy `crossroads_chords` is still available as a deprecated alias)\nassert_eq!(saddle_chords(&space).len(), 6);\n// For each unordered endpoint pair {s, t}, s != t and v != s and v != t,\n// sigma(s,t) counts shortest paths and sigma(s,t;v) those through v.\n// Raw B(v) sums sigma(s,t;v) / sigma(s,t) over those pairs.\n// Two tied shortest paths with only one through v contribute 1/2.\n// Public normalized b(v) = B(v) / C(n-1,2).\n// Brandes accumulates 2B(v), so its divisor is (n-1)(n-2).\n// At n=228, C(n-1,2)=25,651 and (n-1)(n-2)=51,302.\nlet centrality = betweenness_centrality(&space);\nassert!((centrality[&saddle] - 0.045638334234672145).abs() < 1e-12);\n\n// Single-source geodesic-distribution profile (one BFS pass).\n// `per_chord` excludes the source itself \u2014 one row per *other* chord.\n// For the include-source view, use `distances_and_geodesic_counts`.\nlet dist = geodesic_distribution(&space, &cgda).unwrap();\nassert_eq!(dist.reachable_chords, 227);                  // |B| \u2212 1\nassert_eq!(dist.eccentricity, 7);\nassert_eq!(dist.per_chord.len(), 227);                   // source excluded\nlet bucket_counts: Vec<usize> = dist.buckets.iter().map(|b| b.chords_at_d).collect();\nassert_eq!(bucket_counts, vec![8, 18, 36, 45, 66, 44, 10]);  // \u00a76 paper table\n\n// Two paired chord-rendering helpers \u2014 pick by identity you want.\nassert_eq!(render_chord_dashed(&cgda), \"C\u2013G\u2013D\u2013A\");        // root chord (stack) form\nassert_eq!(render_pcset_dashed(&cgda), \"C\u2013D\u2013G\u2013A\");        // pcset (ascending) form\n\n// Tymoczko inversion cycle: C3-G3-D4-A4\nlet root = VoicedChord::new([48, 55, 62, 69]).unwrap();\nlet cs = chord_scale(&root).unwrap();\nassert_eq!(cs.steps(), [2, 5, 2, 3]);  // chord-scale step sizes\n\nlet cycle = inversion_cycle(&root).unwrap();\nassert_eq!(cycle[1].pitches(), [50, 57, 67, 72]);  // 1st inversion\n\n// Universal L1 Law: [12, 12, 12, 36] for every chord\nassert!(verify_universal_l1_law(&space).is_ok());\n\n// All 14 orbits are self-dual under quartal/quintal duality\nassert!(verify_all_orbits_self_dual(&space));\n",
+    "sha256": "67554ca96b32df6601c3bd20c6771cd0000543e502b29d3dbdfd86c15afaa480"
+  },
+  {
+    "tag": "rust",
+    "start": 608,
+    "end": 639,
+    "body": "use music_comp_mt::quartal::{\n    QuartalVoicedChord, QuartalOrbit, QuartalIntervalStructure,\n    pure_quartal_stack, from_stacked_fourths,\n    quartal_inversion_cycle, quartal_l1_distances,\n    quintal_to_quartal_structure, pc_chord_quartal_intervals,\n    BaseSpace, PcChord,\n};\nuse music_comp_mt::quintal::{self, Orbit, VoicedChord};\n\n// Same 228 chords, dual vocabulary\nlet space = BaseSpace::new();  // re-exported from quintal\nassert_eq!(space.len(), 228);\n\n// Build a stack with ordered PCs [9,2,7,0] (sorted set [0,2,7,9])\nlet quartal_a = pure_quartal_stack(9);  // {0, 2, 7, 9}\n// Same pitch-class set as quintal C-G-D-A, with a different root/order.\nassert_eq!(quartal_a.pcs(), [0, 2, 7, 9]);\n\n// Upward modular steps of the selected quintal-stack dual: (5,5,5)\nlet qis = pc_chord_quartal_intervals(&quartal_a).unwrap();\nassert_eq!(qis, QuartalIntervalStructure(5, 5, 5));\n\n// Quartal orbits biject with quintal orbits\nassert_eq!(QuartalOrbit::Q555.to_quintal(), Orbit::Q777);  // major analogue\n\n// Quartal cycle has the reverse pitch-class projections\nlet root = VoicedChord::new([48, 55, 62, 69]).unwrap();\nlet qvc = QuartalVoicedChord::from_voiced(root);\nlet q_dists = quartal_l1_distances(&qvc).unwrap();\nassert_eq!(q_dists, [12, 12, 12, 36]);  // Universal L1 Law, both directions\n",
+    "sha256": "d3e82c266356ffb8acf492602c256196ca25ea7ed4cf598a4f2d0e0d269c358f"
+  },
+  {
+    "tag": "rust",
+    "start": 643,
+    "end": 666,
+    "body": "use music_comp_mt::quintal::{PcChord, PcStack, StackKind, VoicedChord};\nuse music_comp_mt::quartal::QuartalVoicedChord;\n\nlet set = PcChord::new([0, 2, 7, 9]).unwrap();\nlet stack = PcStack::new(StackKind::Quintal, [0, 7, 2, 9]).unwrap();\nassert_eq!(set.pcs(), [0, 2, 7, 9]);\nassert_eq!(stack.pitch_classes_in_stack_order(), [0, 7, 2, 9]);\nassert_eq!(stack.to_pc_chord(), set);\nassert_eq!(set.quartal_stack_from_quintal().unwrap(), stack.dual());\n// An MCP `chord_notes` field that means stack order uses the ordered stack,\n// not `set.pcs()` (which remains ascending set data).\nlet chord_notes: Vec<_> = stack\n    .pitch_classes_in_stack_order()\n    .into_iter()\n    .map(music_comp_mt::quintal::pc_to_note_name)\n    .collect();\nassert_eq!(chord_notes, [\"C\", \"G\", \"D\", \"A\"]);\n\nlet voiced = VoicedChord::new([48, 55, 62, 69]).unwrap();\nassert_eq!(voiced.adjacent_intervals_upward(), [7, 7, 7]);\nlet quartal_direction = QuartalVoicedChord::from_voiced(voiced);\nassert_eq!(quartal_direction.adjacent_intervals_upward(), [7, 7, 7]);\n",
+    "sha256": "6ec1c6880bc5c967fafcd4d3473eb89923bdeec88469b4c45699be42b1f955b0"
+  },
+  {
+    "tag": "rust",
+    "start": 674,
+    "end": 716,
+    "body": "use music_comp_mt::quintal::{\n    orbit_modes, orbit_step_sequence, step_vocabulary_cluster,\n    all_modes, parent_scales, verify_fiber_mode_connection,\n    Orbit, StepVocabularyCluster,\n};\n\nfn main() -> Result<(), Box<dyn std::error::Error>> {\n\n// Step sequence: chromatic intervals between sorted PCs of orbit representative\nlet summit_steps = orbit_step_sequence(&Orbit::Q777);\nassert_eq!(summit_steps, [2, 5, 2, 3]);  // from {C, D, G, A}\n\n// Modes: cyclic rotations of the step sequence\nlet om = orbit_modes(&Orbit::Q777);\nassert_eq!(om.distinct_count(), 4);   // 4 distinct rotations\nassert_eq!(om.modes()[0].steps(), [2, 5, 2, 3]);  // M1\nassert_eq!(om.modes()[1].steps(), [5, 2, 3, 2]);  // M2\n\n// Step-vocabulary clusters (provisional grouping by step-size membership)\nassert_eq!(\n    step_vocabulary_cluster(&Orbit::Q777),\n    StepVocabularyCluster::NoSemitoneNoTritone\n);\n\n// 52 total distinct modes across all 14 orbits\n// (2 T\u2086-symmetric orbits have 2 modes each, rest have 4)\nlet total: usize = all_modes().iter().map(|om| om.modes().len()).sum();\nassert_eq!(total, 52);\n\n// Parent-scale analysis: which traditional scales contain the orbit's PC set?\nlet scales = parent_scales(&[0, 2, 7, 9])?;  // Summit PCs; malformed sets return ParentScaleError\nlet pentatonic = scales.iter().find(|s| {\n    s.scale_type() == music_comp_mt::scale::ScaleType::PentatonicMajor && s.root() == 0\n});\nassert!(pentatonic.is_some());\nassert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes\n\n// Fiber-mode connection: mode rotation = projection of t\u2081 fiber action\nverify_fiber_mode_connection()?;\nOk(())\n}\n",
+    "sha256": "19898f3a71f2d55410cda2be3d1cb850dc160ec44b998a3d6af8809b50caf612"
+  },
+  {
+    "tag": "rust",
+    "start": 728,
+    "end": 742,
+    "body": "use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};\n\n// Harmonize a C\u2013E\u2013G melody with default options (K=10, both dualities).\nlet results = harmonize_melody(\n    MelodyInput::PitchClasses(vec![0, 4, 7]),\n    HarmonizeOptions::default(),\n).unwrap();\n\n// Results sorted by ascending total voice-leading cost.\nprintln!(\"Best progression: {} semitones total movement\", results[0].total_movement());\nfor chord in results[0].chords() {\n    println!(\"  {:?}\", chord.pitches());\n}\n",
+    "sha256": "0d0679bc2b65749530b7b90f63a1208cbe49c0f233b8d2bb6f44be4275445381"
+  }
+]

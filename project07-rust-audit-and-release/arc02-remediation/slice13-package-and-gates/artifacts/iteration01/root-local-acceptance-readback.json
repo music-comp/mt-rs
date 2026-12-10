@@ -1,0 +1,165 @@
+{
+  "observed_utc": "2026-12-10T19:54:13.100300+00:00",
+  "source_commit": "f33747e9f96e1a4b25f1e85607b45bf239f3483e",
+  "source169_committed_and_working_exact": true,
+  "review_inventory_files_exact": 67,
+  "review_inventory_bytes": 1466083,
+  "inventory_sha256": "5dc94d76757a13cdd2657f9edd4fc8bdfef308330c26b29b464e8cadd9676b31",
+  "frozen_inputs": 1512,
+  "authorized_evolving_inputs": [
+    "project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/cdc-verification.md",
+    "project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/ledger.md",
+    "project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/slice-plan.md"
+  ],
+  "original_firstfive": 32,
+  "all10fresh_command_receipts": [
+    {
+      "label": "correction01-rustc-1.91.0",
+      "argv": [
+        "rustc",
+        "+1.91.0",
+        "--version"
+      ],
+      "exit": 0,
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "correction01-cargo-1.91.0",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "--version"
+      ],
+      "exit": 0,
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "correction01-rustc-1.100.1",
+      "argv": [
+        "rustc",
+        "+1.100.1",
+        "--version"
+      ],
+      "exit": 0,
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "correction01-cargo-1.100.1",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "--version"
+      ],
+      "exit": 0,
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "correction01-package-msrv",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "package",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "exit": 0,
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "correction01-package-stable",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "package",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "exit": 0,
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "correction01-package-msrv-extracted-consumer-lock",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc13-correction01-archive-consumers/correction01-package-msrv/Cargo.toml",
+        "--offline"
+      ],
+      "exit": 0,
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "correction01-package-msrv-extracted-consumer",
+      "argv": [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc13-correction01-archive-consumers/correction01-package-msrv/Cargo.toml",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "midi,serde"
+      ],
+      "exit": 0,
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "correction01-package-stable-extracted-consumer-lock",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc13-correction01-archive-consumers/correction01-package-stable/Cargo.toml",
+        "--offline"
+      ],
+      "exit": 0,
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "correction01-package-stable-extracted-consumer",
+      "argv": [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc13-correction01-archive-consumers/correction01-package-stable/Cargo.toml",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "midi,serde"
+      ],
+      "exit": 0,
+      "toolchain": "1.100.1"
+    }
+  ],
+  "archives": [
+    {
+      "toolchain": "1.91.0",
+      "package": "music-comp-mt",
+      "sha256": "f17b11702d7a246e78114c0fd78fed8bcd82317bd138dda3da31779c05a34145",
+      "members": 158
+    },
+    {
+      "toolchain": "1.91.0",
+      "package": "music-comp-mt-cli",
+      "sha256": "c2d24baa9191176c128936b704aff4a314c34f2712f99131a4f863a8e4ac1840",
+      "members": 9
+    },
+    {
+      "toolchain": "1.100.1",
+      "package": "music-comp-mt",
+      "sha256": "37ccf6ccc1093a71ca548344e84951cc5529fa00844ca7ea21a2fd7f109f9cca",
+      "members": 158
+    },
+    {
+      "toolchain": "1.100.1",
+      "package": "music-comp-mt-cli",
+      "sha256": "de46357802bd93e08746d79c2cf3ddae3c995593a34dfc8616bb43764ec70882",
+      "members": 9
+    }
+  ],
+  "status": "Root local whole13 correction acceptance readback; Source push/liveALL6newheadCI/full13/A09 stillpending. No Rootnative rerun claimed.",
+  "reading": "Root fully read correctionverification/retention/preflight/inspection+consumerhelper bodies/fullCI+patch/authorhandback. All169Source and all334archive bytes/source/metadata/lock/VCS/checksum parsed and compared; allrawstream hashes verified, notclaimed fulltextread of every rawstream."
+}
