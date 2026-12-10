@@ -1,0 +1,19 @@
+# UNRUN Root-authored external proof. Copy outside repository ancestry for execution.
+# Source path is the actual future Root-transferred checkout; never a registry claim.
+[package]
+name = "mt-rs-core-composition-proof"
+version = "0.0.0"
+edition = "2021"
+
+[workspace]
+resolver = "2"
+
+[features]
+default = []
+midi = ["music-comp-mt/midi"]
+serde = ["music-comp-mt/serde", "dep:serde_json"]
+
+[dependencies]
+music-comp-mt = { path = "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt", default-features = false }
+# Matches current inherited audit lock for this pre13 proof, not a release floor.
+serde_json = { version = "=1.0.154", optional = true }
