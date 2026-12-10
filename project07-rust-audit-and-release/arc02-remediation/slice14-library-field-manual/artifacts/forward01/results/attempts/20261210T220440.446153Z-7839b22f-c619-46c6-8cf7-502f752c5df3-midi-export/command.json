@@ -1,0 +1,37 @@
+{
+  "label": "midi-export",
+  "argv": [
+    "cargo",
+    "run",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "/private/tmp/mt-rs-slice14-forward-01/repo/Cargo.toml",
+    "-p",
+    "music-comp-mt",
+    "--example",
+    "orbit_progression",
+    "--",
+    "--input",
+    "/private/tmp/mt-rs-slice14-forward-01/results/midi/orbits.txt",
+    "--root-pitch",
+    "A7",
+    "--inversion",
+    "0",
+    "--duration",
+    "quarter",
+    "--bpm",
+    "120",
+    "--export-midi",
+    "/private/tmp/mt-rs-slice14-forward-01/results/midi/orbit-a7.mid"
+  ],
+  "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+  "env_overrides": {
+    "RUSTUP_TOOLCHAIN": "1.100.1",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+    "CARGO_NET_RETRY": "0",
+    "CARGO_HTTP_TIMEOUT": "8",
+    "CARGO_TERM_COLOR": "never"
+  },
+  "started_utc": "2026-12-10T22:04:40.446661+00:00"
+}

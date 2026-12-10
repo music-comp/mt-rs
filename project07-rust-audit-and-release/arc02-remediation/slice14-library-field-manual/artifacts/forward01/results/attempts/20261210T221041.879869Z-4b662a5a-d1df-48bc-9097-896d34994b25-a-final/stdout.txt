@@ -1,0 +1,34 @@
+Cb4 == B3: false; enharmonic pitches: true
+spelling/PC/signed sound: [("Cb4", 11, 59), ("B3", 11, 59), ("B4", 11, 71)]
+F -> B Interval { semitone_count: 6, quality: Augmented, number: Fourth, step: Some(Tritone) }; F -> Cb Interval { semitone_count: 6, quality: Diminished, number: Fifth, step: Some(Tritone) }
+unsupported written interval C -> C##: Err(InvalidInterval)
+first inversion recipe [Interval { semitone_count: 4, quality: Major, number: Third, step: None }, Interval { semitone_count: 3, quality: Minor, number: Third, step: None }]; ordered PCs [4, 7, 0]
+C major first inversion: [("E4", 4, 64), ("G4", 7, 67), ("C5", 0, 72)]
+C# Ionian ordered PCs [1, 3, 5, 6, 8, 10, 0, 1]
+C# Ionian: [("C#4", 1, 61), ("D#4", 3, 63), ("E#4", 5, 65), ("F#4", 6, 66), ("G#4", 8, 68), ("A#4", 10, 70), ("B#4", 0, 72), ("C#5", 1, 73)]
+unrepresentable scale notes: Err(Note(UnrepresentableNote { pitch: Pitch { letter: C, accidental: 1 }, absolute_semitones: 3085 }))
+identify E G C: root=C quality=Major number=Triad inversion=1
+from names: root=C quality=Major inversion=0
+ordered recognizer E G C: Err(UnknownIntervalPattern([3, 5]))
+unseparated commas C,E,G: Err(InvalidNote("CEG"))
+invalid notation H minor: Err(InvalidRegex)
+incompatible scale: Err(IncompatibleMode { scale_type: Diatonic, mode: PentatonicMajor })
+unrepresentable chord notes: Err(Note(UnrepresentableNote { pitch: Pitch { letter: C, accidental: 0 }, absolute_semitones: 3084 }))
+MIDI parser invalid: Err(InvalidPitch); below boundary: Err(MidiPitchOutOfRange { absolute_semitones: -1 })
+diatonic triad: DiatonicChord { degree: 1, root: Pitch { letter: C, accidental: 0 }, quality: Major, number: Triad, chord: Chord { root: Pitch { letter: C, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 4, quality: Major, number: Third, step: None }, Interval { semitone_count: 3, quality: Minor, number: Third, step: None }], quality: Major, number: Triad, inversion: 0 } }
+diatonic triad: DiatonicChord { degree: 2, root: Pitch { letter: D, accidental: 0 }, quality: Minor, number: Triad, chord: Chord { root: Pitch { letter: D, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 3, quality: Minor, number: Third, step: None }, Interval { semitone_count: 4, quality: Major, number: Third, step: None }], quality: Minor, number: Triad, inversion: 0 } }
+diatonic triad: DiatonicChord { degree: 3, root: Pitch { letter: E, accidental: 0 }, quality: Minor, number: Triad, chord: Chord { root: Pitch { letter: E, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 3, quality: Minor, number: Third, step: None }, Interval { semitone_count: 4, quality: Major, number: Third, step: None }], quality: Minor, number: Triad, inversion: 0 } }
+diatonic triad: DiatonicChord { degree: 4, root: Pitch { letter: F, accidental: 0 }, quality: Major, number: Triad, chord: Chord { root: Pitch { letter: F, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 4, quality: Major, number: Third, step: None }, Interval { semitone_count: 3, quality: Minor, number: Third, step: None }], quality: Major, number: Triad, inversion: 0 } }
+diatonic triad: DiatonicChord { degree: 5, root: Pitch { letter: G, accidental: 0 }, quality: Major, number: Triad, chord: Chord { root: Pitch { letter: G, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 4, quality: Major, number: Third, step: None }, Interval { semitone_count: 3, quality: Minor, number: Third, step: None }], quality: Major, number: Triad, inversion: 0 } }
+diatonic triad: DiatonicChord { degree: 6, root: Pitch { letter: A, accidental: 0 }, quality: Minor, number: Triad, chord: Chord { root: Pitch { letter: A, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 3, quality: Minor, number: Third, step: None }, Interval { semitone_count: 4, quality: Major, number: Third, step: None }], quality: Minor, number: Triad, inversion: 0 } }
+diatonic triad: DiatonicChord { degree: 7, root: Pitch { letter: B, accidental: 0 }, quality: Diminished, number: Triad, chord: Chord { root: Pitch { letter: B, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 3, quality: Minor, number: Third, step: None }, Interval { semitone_count: 3, quality: Minor, number: Third, step: None }], quality: Diminished, number: Triad, inversion: 0 } }
+C minor in C Ionian: Some(RomanNumeral { degree: 1, label: "i", quality: Minor, number: Triad }); tones=[0, 3, 7]
+D major in C Ionian: Some(SecondaryDominant { label: "V/V", target_degree: 5, target_chord: DiatonicChord { degree: 5, root: Pitch { letter: G, accidental: 0 }, quality: Major, number: Triad, chord: Chord { root: Pitch { letter: G, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 4, quality: Major, number: Third, step: None }, Interval { semitone_count: 3, quality: Minor, number: Third, step: None }], quality: Major, number: Triad, inversion: 0 } } })
+non-diatonic root Roman: None; minor secondary: None
+P: C Minor [0, 3, 7]
+registered: [("C4", 0, 60), ("Eb4", 3, 63), ("G4", 7, 67)]
+R: A Minor [9, 0, 4]
+registered: [("A4", 9, 69), ("C5", 0, 72), ("E5", 4, 76)]
+L: E Minor [4, 7, 11]
+registered: [("E4", 4, 64), ("G4", 7, 67), ("B4", 11, 71)]
+P on seventh: Err(NRError("Neo-Riemannian operations only apply to major/minor triads"))

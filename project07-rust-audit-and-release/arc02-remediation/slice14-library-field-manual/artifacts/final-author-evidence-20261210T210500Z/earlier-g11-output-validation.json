@@ -1,0 +1,95 @@
+{
+  "g11_shell_exercises": 8,
+  "g11_exit_codes": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "source_copy": "/private/tmp/mt-rs-slice14-cc-target/faithful-source-copy",
+  "source_copy_manifest": "/private/tmp/mt-rs-slice14-cc-target/source-copy-manifest.json",
+  "mode_export": {
+    "path": "/private/tmp/mt-rs-slice14-cc-target/faithful-source-copy/oth-modes.json",
+    "sha256": "1ab543e57f29ed280631348415964d949d6145ab1cdea2db4857d05c2a80f23d",
+    "meta": {
+      "total_modes": 52,
+      "total_orbits": 14,
+      "generated_by": "mt-cli oth export",
+      "version": "0.7.0"
+    },
+    "orbit_records": 14,
+    "mode_rows": 52,
+    "distinct_step_tuples": 52,
+    "parent_rows": 132
+  },
+  "geodesic_profile": {
+    "path": "/private/tmp/mt-rs-slice14-cc-target/faithful-source-copy/cgda-profile.json",
+    "sha256": "0dbe6432b3e31a6ac26a9dfc8ff748a809cf88622e74fb5140e353c0c44dfba4",
+    "source": {
+      "pcs": [
+        0,
+        2,
+        7,
+        9
+      ]
+    },
+    "eccentricity": 7,
+    "reachable_chords": 227,
+    "per_chord": 227,
+    "bucket_distances": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "distance_matrix": {
+    "path": "/private/tmp/mt-rs-slice14-cc-target/faithful-source-copy/chord-distances.csv",
+    "sha256": "ded8072500dd268274bfc9df1b380aaccfe73853f31700e2222e48b85c5ec8d1",
+    "bytes": 1518233,
+    "lines_including_header": 51757,
+    "rows_excluding_header": 51756,
+    "header": "source_pcs,source_orbit,target_pcs,target_orbit,distance"
+  },
+  "midi": {
+    "orbit_progression": {
+      "path": "/private/tmp/mt-rs-slice14-cc-target/tmp/tmp.BPeIk3w155/orbit-a7.mid",
+      "sha256": "5a21c82640c8d45a7959c5af5c2fbe64901ca31fb98acb6c712481cc12ecd461",
+      "decoder_lines": [
+        "FILE /private/tmp/mt-rs-slice14-cc-target/tmp/tmp.BPeIk3w155/orbit-a7.mid bytes=83 format=Parallel timing=Metrical(u15(480)) tracks=2",
+        "TRACK 0 events=3 end_tick=0 note_on=0 note_off=0 tempos=[(0, 500000)] signatures=[(0, 4, 2, 24, 8)] programs=[]",
+        "TRACK 1 events=10 end_tick=480 note_on=4 note_off=4 tempos=[] signatures=[] programs=[(0, 0, 0)]",
+        "  note_on first=(0, 0, 105, 80) last=(0, 0, 126, 80)",
+        "  channels={0} velocities={80} distinct_keys=4 distinct_on_ticks=1 sorted_keys={105, 112, 119, 126}"
+      ]
+    },
+    "harmonize_melody": {
+      "path": "/private/tmp/mt-rs-slice14-cc-target/faithful-source-copy/harmonizations.mid",
+      "sha256": "58b8c57f642b1d5a1b2693ffd040727774f5ea8fa7cf24e6b9b39bff0dceb55c",
+      "bytes": 2843,
+      "decoder_lines": [
+        "FILE /private/tmp/mt-rs-slice14-cc-target/faithful-source-copy/harmonizations.mid bytes=2843 format=Parallel timing=Metrical(u15(480)) tracks=3",
+        "TRACK 0 events=3 end_tick=0 note_on=0 note_off=0 tempos=[(0, 500000)] signatures=[(0, 7, 3, 24, 8)] programs=[]",
+        "TRACK 1 events=156 end_tick=18480 note_on=77 note_off=77 tempos=[] signatures=[] programs=[(0, 0, 0)]",
+        "  note_on first=(0, 0, 60, 80) last=(18240, 0, 72, 80)",
+        "  channels={0} velocities={80} distinct_keys=6 distinct_on_ticks=77 sorted_keys={60, 62, 64, 67, 69, 72}",
+        "TRACK 2 events=618 end_tick=18480 note_on=308 note_off=308 tempos=[] signatures=[] programs=[(0, 1, 0)]",
+        "  note_on first=(0, 1, 35, 70) last=(18240, 1, 60, 70)",
+        "  channels={1} velocities={70} distinct_keys=15 distinct_on_ticks=77 sorted_keys={30, 35, 36, 37, 40, 42, 44, 45, 48, 49, 50, 52, 55, 57, 60}"
+      ]
+    }
+  },
+  "ridge_report": {
+    "expected_intentional_fail_count": 1,
+    "fail_lines": [
+      "  [FAIL] Q686 is the *unique* max-inversion-stability orbit"
+    ]
+  }
+}

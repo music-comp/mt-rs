@@ -1,0 +1,29 @@
+{
+  "name": "g11-6-shell",
+  "attempt_dir": "/private/tmp/mt-rs-slice14-cc-target/raw/g11-6-shell-20261210T210416635575Z-f6aaea65",
+  "started_utc": "2026-12-10T21:04:15.742984+00:00",
+  "finished_utc": "2026-12-10T21:04:16.635559+00:00",
+  "argv": [
+    "/bin/bash",
+    "-euo",
+    "pipefail",
+    "-c",
+    "# G11-6 \u2014 complete exercise\nset -eu\ncargo run --release -p music-comp-mt --locked --example geodesic -- \\\n  --start-orbit Q777 --start-pitch C3 --end-orbit Q777 --end-pitch C3\ncargo run --release -p music-comp-mt --locked --example geodesic -- \\\n  --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 \\\n  --allow-inversions --list-all --duration half --bpm 120"
+  ],
+  "cwd": "/private/tmp/mt-rs-slice14-cc-target/final-product-copy-20261210T210400Z",
+  "effective_toolchain": "1.100.1",
+  "cargo_target_dir": "/private/tmp/mt-rs-slice14-cc-target/cargo-target/g11-final-product-copy-20261210T210400Z",
+  "path_prefix": [
+    "/private/tmp/mt-rs-cargo-llvm-cov-0.9.4/bin",
+    "/private/tmp/mt-rs-slice14-cc-target/cargo-target/g11-final-product-copy-20261210T210400Z/debug"
+  ],
+  "tmpdir": "/private/tmp/mt-rs-slice14-cc-target/tmp/g11-final-product-copy-20261210T210400Z",
+  "selected_llvm_cov": null,
+  "exit_code": 0,
+  "stdout_path": "/private/tmp/mt-rs-slice14-cc-target/raw/g11-6-shell-20261210T210416635575Z-f6aaea65/stdout",
+  "stdout_bytes": 949,
+  "stdout_sha256": "2d076a74e5cbb466c8d7418e60f3cbc235b5d11734738731d571fe3a35e0be9b",
+  "stderr_path": "/private/tmp/mt-rs-slice14-cc-target/raw/g11-6-shell-20261210T210416635575Z-f6aaea65/stderr",
+  "stderr_bytes": 697,
+  "stderr_sha256": "947e4ccd3673b295fc300a5cdf2f8a49186590c4194a504330d9dc1650f7634a"
+}

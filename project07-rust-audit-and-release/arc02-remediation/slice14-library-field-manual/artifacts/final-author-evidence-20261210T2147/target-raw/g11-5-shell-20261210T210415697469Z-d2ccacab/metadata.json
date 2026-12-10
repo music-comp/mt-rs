@@ -1,0 +1,29 @@
+{
+  "name": "g11-5-shell",
+  "attempt_dir": "/private/tmp/mt-rs-slice14-cc-target/raw/g11-5-shell-20261210T210415697469Z-d2ccacab",
+  "started_utc": "2026-12-10T21:04:06.633577+00:00",
+  "finished_utc": "2026-12-10T21:04:15.697454+00:00",
+  "argv": [
+    "/bin/bash",
+    "-euo",
+    "pipefail",
+    "-c",
+    "# G11-5 \u2014 complete exercise\nset -eu\nexample_dir=$(mktemp -d)\nprintf 'Q777\\n' > \"$example_dir/orbits.txt\"\ncargo run --release -p music-comp-mt --locked --example orbit_progression -- \\\n  --input \"$example_dir/orbits.txt\" --root-pitch A7 --inversion 0 \\\n  --duration quarter --bpm 120 --export-midi \"$example_dir/orbit-a7.mid\"\nprintf 'MIDI destination: %s\\n' \"$example_dir/orbit-a7.mid\""
+  ],
+  "cwd": "/private/tmp/mt-rs-slice14-cc-target/final-product-copy-20261210T210400Z",
+  "effective_toolchain": "1.100.1",
+  "cargo_target_dir": "/private/tmp/mt-rs-slice14-cc-target/cargo-target/g11-final-product-copy-20261210T210400Z",
+  "path_prefix": [
+    "/private/tmp/mt-rs-cargo-llvm-cov-0.9.4/bin",
+    "/private/tmp/mt-rs-slice14-cc-target/cargo-target/g11-final-product-copy-20261210T210400Z/debug"
+  ],
+  "tmpdir": "/private/tmp/mt-rs-slice14-cc-target/tmp/g11-final-product-copy-20261210T210400Z",
+  "selected_llvm_cov": null,
+  "exit_code": 0,
+  "stdout_path": "/private/tmp/mt-rs-slice14-cc-target/raw/g11-5-shell-20261210T210415697469Z-d2ccacab/stdout",
+  "stdout_bytes": 356,
+  "stdout_sha256": "ad9634f1c3be82a5c3da3d624836eb76bb620c4dabeddd8875fd757e1c7cac7b",
+  "stderr_path": "/private/tmp/mt-rs-slice14-cc-target/raw/g11-5-shell-20261210T210415697469Z-d2ccacab/stderr",
+  "stderr_bytes": 1416,
+  "stderr_sha256": "c54a8a207af43ded56553b99da00fd3f21a9f017d142fa30d24e291b5708be51"
+}

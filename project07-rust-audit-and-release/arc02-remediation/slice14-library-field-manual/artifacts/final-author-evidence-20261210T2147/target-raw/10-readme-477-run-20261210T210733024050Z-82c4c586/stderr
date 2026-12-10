@@ -1,0 +1,24 @@
+   Compiling manual-example-10-readme-477 v0.0.0 (/private/tmp/mt-rs-slice14-cc-target/consumers-final-rust-fences-20261210T211000Z/10-readme-477)
+warning: unused variable: `c_minor`
+ --> src/main.rs:9:5
+  |
+9 | let c_minor = transform(&c_major, NROperation::P).unwrap();
+  |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_c_minor`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `a_minor`
+  --> src/main.rs:12:5
+   |
+12 | let a_minor = transform(&c_major, NROperation::R).unwrap();
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_a_minor`
+
+warning: unused variable: `path`
+  --> src/main.rs:15:5
+   |
+15 | let path = transform_chain(&c_major, &[NROperation::P, NROperation::R, NROperation::L]).unwrap();
+   |     ^^^^ help: if this is intentional, prefix it with an underscore: `_path`
+
+warning: `manual-example-10-readme-477` (bin "manual-example-10-readme-477") generated 3 warnings (run `cargo fix --bin "manual-example-10-readme-477" -p manual-example-10-readme-477` to apply 3 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running `/private/tmp/mt-rs-slice14-cc-target/cargo-target/final-rust-fences-20261210T211000Z/debug/manual-example-10-readme-477`

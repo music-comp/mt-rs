@@ -1,0 +1,25 @@
+[package]
+name = "mt-forward-lessons"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[workspace]
+[features]
+default = []
+midi = ["music-comp-mt/midi"]
+serde = ["music-comp-mt/serde", "dep:serde_json"]
+[dependencies]
+music-comp-mt = { path = "/private/tmp/mt-rs-slice14-forward-01/repo/crates/mt", default-features = false }
+serde_json = { version = "1", optional = true }
+[[bin]]
+name = "d_features"
+path = "src/bin/d_features.rs"
+required-features = ["midi", "serde"]
+[[bin]]
+name = "d_midi"
+path = "src/bin/d_midi.rs"
+required-features = ["midi"]
+[[bin]]
+name = "d_serde"
+path = "src/bin/d_serde.rs"
+required-features = ["serde"]

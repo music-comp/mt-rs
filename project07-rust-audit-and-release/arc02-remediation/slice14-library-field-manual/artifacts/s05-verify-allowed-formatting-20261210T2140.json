@@ -1,0 +1,90 @@
+{
+  "scope": "current20 binding doc blocks vs exact accepted13 section bodies; allow only stable-rustfmt blank /// indentation",
+  "block_count": 20,
+  "blocks_with_only_allowed_formatting_diff": 4,
+  "blocks": [
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn new(orbit: Orbit, rotation: u8) -> Result<Self, ModeError> {",
+      "raw_diff_count": 1,
+      "differences": [
+        {
+          "line_index": 10,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "only_blank_doc_separator_indent": true,
+      "standard_heading_order": [
+        "Examples",
+        "Errors"
+      ],
+      "order_ok": true,
+      "fences_exact": true,
+      "fence_count": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn new(",
+      "raw_diff_count": 1,
+      "differences": [
+        {
+          "line_index": 20,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "only_blank_doc_separator_indent": true,
+      "standard_heading_order": [
+        "Examples",
+        "Errors"
+      ],
+      "order_ok": true,
+      "fences_exact": true,
+      "fence_count": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn new(pcs: [u8; 4]) -> Result<Self, QuintalError> {",
+      "raw_diff_count": 1,
+      "differences": [
+        {
+          "line_index": 12,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "only_blank_doc_separator_indent": true,
+      "standard_heading_order": [
+        "Examples",
+        "Errors"
+      ],
+      "order_ok": true,
+      "fences_exact": true,
+      "fence_count": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "declaration": "pub fn new(kind: StackKind, pitch_classes_in_stack_order: [u8; 4]) -> Result<Self, StackError> {",
+      "raw_diff_count": 1,
+      "differences": [
+        {
+          "line_index": 12,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "only_blank_doc_separator_indent": true,
+      "standard_heading_order": [
+        "Examples",
+        "Errors"
+      ],
+      "order_ok": true,
+      "fences_exact": true,
+      "fence_count": 1
+    }
+  ],
+  "total_fences": 26,
+  "all_order_and_fences_pass": true,
+  "other_differences": []
+}

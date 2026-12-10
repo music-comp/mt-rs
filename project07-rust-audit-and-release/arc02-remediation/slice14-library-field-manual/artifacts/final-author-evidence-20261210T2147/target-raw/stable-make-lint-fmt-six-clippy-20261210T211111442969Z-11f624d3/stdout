@@ -1,0 +1,38 @@
+[1;34mRunning linter checks...[0m
+[1;36m• Checking code formatting...[0m
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/fiber.rs:34:
+     /// assert_eq!(scale.steps(), [2, 5, 2, 3]);
+     /// # Ok::<(), music_comp_mt::quintal::QuintalError>(())
+     /// ```
+-///
++    ///
+     /// # Errors
+     ///
+     /// Returns [`QuintalError::PitchClassOutOfRange`] for a value above 11 or
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/modes.rs:139:
+     /// assert_eq!(mode.steps(), [2, 5, 2, 3]);
+     /// # Ok::<(), music_comp_mt::quintal::ModeError>(())
+     /// ```
+-///
++    ///
+     /// # Errors
+     ///
+     /// Returns [`ModeError::InvalidRotation`] when `rotation` is outside `0..=3`.
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/modes.rs:387:
+     /// assert_eq!(scale.pcs(), &[0, 2, 4, 7, 9]);
+     /// # Ok::<(), music_comp_mt::quintal::ParentScaleError>(())
+     /// ```
+-///
++    ///
+     /// # Errors
+     ///
+     /// Returns [`ParentScaleError`] for an invalid root, cardinality, pitch class, duplicate,
+Diff in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt/src/quintal/stack.rs:90:
+     /// assert_eq!(stack.to_pc_chord().pcs(), [0, 2, 7, 9]);
+     /// # Ok::<_, music_comp_mt::quintal::StackError>(())
+     /// ```
+-///
++    ///
+     /// # Errors
+     ///
+     /// Returns an error if a pitch class is outside `0..=11`, a pitch class

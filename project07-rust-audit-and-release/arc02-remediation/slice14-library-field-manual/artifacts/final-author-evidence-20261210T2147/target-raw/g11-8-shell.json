@@ -1,0 +1,28 @@
+{
+  "name": "g11-8-shell",
+  "started_utc": "2026-12-10T20:45:15.905168+00:00",
+  "finished_utc": "2026-12-10T20:45:17.802704+00:00",
+  "argv": [
+    "/bin/bash",
+    "-euo",
+    "pipefail",
+    "-c",
+    "# G11-8 \u2014 complete exercise\nset -eu\ncargo run --release -p music-comp-mt --locked --example distance_matrix > chord-distances.csv\ncargo run --release -p music-comp-mt --locked --example farthest\ncargo run --release -p music-comp-mt --locked --example oth_ridge_verify"
+  ],
+  "cwd": "/private/tmp/mt-rs-slice14-cc-target/faithful-source-copy",
+  "effective_toolchain": "1.100.1",
+  "cargo_target_dir": "/private/tmp/mt-rs-slice14-cc-target/cargo-target/g11-source-copy",
+  "path_prefix": [
+    "/private/tmp/mt-rs-cargo-llvm-cov-0.9.4/bin",
+    "/private/tmp/mt-rs-slice14-cc-target/cargo-target/g11-source-copy/debug"
+  ],
+  "tmpdir": "/private/tmp/mt-rs-slice14-cc-target/tmp",
+  "selected_llvm_cov": null,
+  "exit_code": 0,
+  "stdout_path": "/private/tmp/mt-rs-slice14-cc-target/raw/g11-8-shell.stdout",
+  "stdout_bytes": 8342,
+  "stdout_sha256": "c580019839c1383c52fc7eb7d42ad9db4da0c4ecc806f117175240e7604ca2a5",
+  "stderr_path": "/private/tmp/mt-rs-slice14-cc-target/raw/g11-8-shell.stderr",
+  "stderr_bytes": 834,
+  "stderr_sha256": "8405eec84db6f4062bb13755b7fd77eac43e86528971f3977ac778e489d2b59b"
+}

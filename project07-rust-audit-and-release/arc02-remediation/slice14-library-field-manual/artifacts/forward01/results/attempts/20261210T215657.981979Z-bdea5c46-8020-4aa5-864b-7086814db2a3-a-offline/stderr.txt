@@ -1,0 +1,50 @@
+     Locking 22 packages to highest Rust 1.100.1 compatible versions
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling memchr v2.8.3
+   Compiling regex-syntax v0.8.12
+   Compiling thiserror v2.0.21
+   Compiling heck v0.5.0
+   Compiling strum v0.28.0
+   Compiling aho-corasick v1.1.5
+   Compiling syn v3.0.10
+   Compiling syn v2.0.119
+   Compiling regex-automata v0.4.19
+   Compiling strum_macros v0.28.0
+   Compiling thiserror-impl v2.0.21
+   Compiling regex v1.13.2
+   Compiling music-comp-mt v0.7.0 (/private/tmp/mt-rs-slice14-forward-01/repo/crates/mt)
+   Compiling mt-forward-lessons v0.1.0 (/private/tmp/mt-rs-slice14-forward-01/results/consumer)
+error[E0382]: borrow of moved value: `cb4`
+  --> src/bin/a_notebook.rs:16:54
+   |
+14 |     let (cb4,b3,b4) = (Note::new(cb,4),Note::new(b,3),Note::new(b,4));
+   |          --- move occurs because `cb4` has type `music_comp_mt::note::Note`, which does not implement the `Copy` trait
+15 |     show("spelling/PC/signed sound", &[cb4,b3,b4]);
+   |                                        --- value moved here
+16 |     println!("Cb4 == B3: {}; enharmonic pitches: {}",cb4==b3, cb.is_enharmonic_to(&b));
+   |                                                      ^^^ value borrowed here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+15 |     show("spelling/PC/signed sound", &[cb4.clone(),b3,b4]);
+   |                                           ++++++++
+
+error[E0382]: borrow of moved value: `b3`
+  --> src/bin/a_notebook.rs:16:59
+   |
+14 |     let (cb4,b3,b4) = (Note::new(cb,4),Note::new(b,3),Note::new(b,4));
+   |              -- move occurs because `b3` has type `music_comp_mt::note::Note`, which does not implement the `Copy` trait
+15 |     show("spelling/PC/signed sound", &[cb4,b3,b4]);
+   |                                            -- value moved here
+16 |     println!("Cb4 == B3: {}; enharmonic pitches: {}",cb4==b3, cb.is_enharmonic_to(&b));
+   |                                                           ^^ value borrowed here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+15 |     show("spelling/PC/signed sound", &[cb4,b3.clone(),b4]);
+   |                                              ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `mt-forward-lessons` (bin "a_notebook") due to 2 previous errors

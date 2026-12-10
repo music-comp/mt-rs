@@ -1,0 +1,829 @@
+{
+  "markdown_files": 16,
+  "links_checked": 247,
+  "remote_links": [
+    {
+      "source": "README.md",
+      "line": 3,
+      "target": "https://github.com/music-comp/mt-rs/actions/workflows/ci.yml/badge.svg"
+    },
+    {
+      "source": "README.md",
+      "line": 4,
+      "target": "https://img.shields.io/badge/coverage-gate-90%25-minimum-blue"
+    },
+    {
+      "source": "README.md",
+      "line": 5,
+      "target": "https://img.shields.io/crates/v/music-comp-mt.svg"
+    },
+    {
+      "source": "README.md",
+      "line": 6,
+      "target": "https://docs.rs/music-comp-mt/badge.svg"
+    },
+    {
+      "source": "README.md",
+      "line": 7,
+      "target": "https://img.shields.io/badge/license-MIT-blue.svg"
+    },
+    {
+      "source": "README.md",
+      "line": 15,
+      "target": "https://github.com/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/SKILL.md"
+    },
+    {
+      "source": "README.md",
+      "line": 17,
+      "target": "https://github.com/ozankasikci/rust-music-theory"
+    },
+    {
+      "source": "docs/skills/library/guides/12-maintenance-and-release.md",
+      "line": 93,
+      "target": "https://doc.rust-lang.org/cargo/commands/cargo-package.html"
+    }
+  ],
+  "line_refs": [
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 22,
+      "label": "set and voice invariants",
+      "target": "../../../../crates/mt/src/quintal/types.rs#L35",
+      "target_lines": [
+        35,
+        35
+      ],
+      "target_text": "pub struct PcChord {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 22,
+      "label": "legality and graph construction",
+      "target": "../../../../crates/mt/src/quintal/base_space.rs#L7",
+      "target_lines": [
+        7,
+        7
+      ],
+      "target_text": "/// Enumerate all C(12,4) = 495 four-note pitch-class sets and filter",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 22,
+      "label": "positional physical distance",
+      "target": "../../../../crates/mt/src/quintal/fiber.rs#L232",
+      "target_lines": [
+        232,
+        232
+      ],
+      "target_text": "pub fn l1_distance(a: &VoicedChord, b: &VoicedChord) -> u32 {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 22,
+      "label": "test_stack_contract.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_stack_contract.rs#L324",
+      "target_lines": [
+        324,
+        324
+      ],
+      "target_text": "fn checked_storage_keeps_repeated_pitch_classes_physical_only() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "cyclic action",
+      "target": "../../../../crates/mt/src/quintal/fiber.rs#L109",
+      "target_lines": [
+        109,
+        109
+      ],
+      "target_text": "/// same pitch class.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "quartal action",
+      "target": "../../../../crates/mt/src/quartal/voicing.rs#L42",
+      "target_lines": [
+        42,
+        42
+      ],
+      "target_text": "///",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "tuple reversal",
+      "target": "../../../../crates/mt/src/quintal/duality.rs#L43",
+      "target_lines": [
+        43,
+        43
+      ],
+      "target_text": "///",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "class computation",
+      "target": "../../../../crates/mt/src/quintal/verification.rs#L145",
+      "target_lines": [
+        145,
+        145
+      ],
+      "target_text": "pub fn fiber_class(chord: &PcChord) -> Option<FiberClass> {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "physical assignment",
+      "target": "../../../../crates/mt/src/voice_leading/min_l1.rs#L32",
+      "target_lines": [
+        32,
+        32
+      ],
+      "target_text": "/// Minimum voice-leading L1 distance between two 4-voice chords.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "scientific root",
+      "target": "../../../../crates/mt/src/quintal/constructors.rs#L6",
+      "target_lines": [
+        6,
+        6
+      ],
+      "target_text": "/// Build the canonical quintal-root [`VoicedChord`] for a [`PcChord`].",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "test_fiber.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_fiber.rs#L181",
+      "target_lines": [
+        181,
+        181
+      ],
+      "target_text": "fn test_l1_cycle_cost_72() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "test_duality.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_duality.rs#L92",
+      "target_lines": [
+        92,
+        92
+      ],
+      "target_text": "fn reversal_checkers_compare_only_the_required_finite_cycles() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 108,
+      "label": "test_verification.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_verification.rs#L56",
+      "target_lines": [
+        56,
+        56
+      ],
+      "target_text": "fn test_fiber_class_q777() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 167,
+      "label": "T/I operations",
+      "target": "../../../../crates/mt/src/quintal/group.rs#L9",
+      "target_lines": [
+        9,
+        9
+      ],
+      "target_text": "/// Transpose all pitch classes by `n` semitones mod 12.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 167,
+      "label": "classification",
+      "target": "../../../../crates/mt/src/quintal/orbit.rs#L170",
+      "target_lines": [
+        170,
+        170
+      ],
+      "target_text": "pub fn classify_orbit(chord: &PcChord) -> Option<Orbit> {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 167,
+      "label": "selection policies",
+      "target": "../../../../crates/mt/src/quintal/types.rs#L100",
+      "target_lines": [
+        100,
+        100
+      ],
+      "target_text": "pub fn quintal_stack(&self) -> Option<PcStack> {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 167,
+      "label": "dual operation",
+      "target": "../../../../crates/mt/src/quintal/stack.rs#L202",
+      "target_lines": [
+        202,
+        202
+      ],
+      "target_text": "/// Reverse the traversal and switch to its modularly complementary kind.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 167,
+      "label": "quartal helper",
+      "target": "../../../../crates/mt/src/quartal/conversion.rs#L5",
+      "target_lines": [
+        5,
+        5
+      ],
+      "target_text": "/// Return the upward modular intervals of the dual of a chord's selected",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 167,
+      "label": "test_stack_contract.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_stack_contract.rs#L145",
+      "target_lines": [
+        145,
+        145
+      ],
+      "target_text": "fn exhaustive_stack_selection_matches_independent_495_set_oracle() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 241,
+      "label": "BFS metrics",
+      "target": "../../../../crates/mt/src/quintal/distance.rs#L52",
+      "target_lines": [
+        52,
+        52
+      ],
+      "target_text": "pub fn distance(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Option<u8> {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 241,
+      "label": "paths and counts",
+      "target": "../../../../crates/mt/src/quintal/geodesics.rs#L115",
+      "target_lines": [
+        115,
+        115
+      ],
+      "target_text": "pub fn geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<Vec<PcChord>> {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 241,
+      "label": "distribution",
+      "target": "../../../../crates/mt/src/quintal/geodesics.rs#L237",
+      "target_lines": [
+        237,
+        237
+      ],
+      "target_text": "pub struct DistAndGeodesicCounts {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 241,
+      "label": "canonical graph wire",
+      "target": "../../../../crates/mt/src/quintal/base_space.rs#L77",
+      "target_lines": [
+        77,
+        77
+      ],
+      "target_text": "impl<'de> Deserialize<'de> for BaseSpace {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 241,
+      "label": "test_base_space.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_base_space.rs#L236",
+      "target_lines": [
+        236,
+        236
+      ],
+      "target_text": "fn metadata_base_space_serde_accepts_only_canonical_indexed_graph() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 300,
+      "label": "normalization",
+      "target": "../../../../crates/mt/src/quintal/centrality.rs#L12",
+      "target_lines": [
+        12,
+        12
+      ],
+      "target_text": "/// Compute the normalized betweenness centrality for every chord in the",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 300,
+      "label": "quartal ranking",
+      "target": "../../../../crates/mt/src/quartal/centrality.rs#L93",
+      "target_lines": [
+        93,
+        93
+      ],
+      "target_text": "#[must_use]",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 300,
+      "label": "quintal verifiers",
+      "target": "../../../../crates/mt/src/quintal/verification.rs#L165",
+      "target_lines": [
+        165,
+        165
+      ],
+      "target_text": "pub fn verify_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 300,
+      "label": "quartal verifiers",
+      "target": "../../../../crates/mt/src/quartal/verification.rs#L31",
+      "target_lines": [
+        31,
+        31
+      ],
+      "target_text": "pub fn verify_quartal_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 300,
+      "label": "same-kind self-duality",
+      "target": "../../../../crates/mt/src/quintal/duality.rs#L72",
+      "target_lines": [
+        72,
+        72
+      ],
+      "target_text": "/// it does not complement intervals into quartal steps.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 300,
+      "label": "test_centrality.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_centrality.rs#L47",
+      "target_lines": [
+        47,
+        47
+      ],
+      "target_text": "fn centrality_all_scores_match_independent_oracle() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 300,
+      "label": "quartal verifier agreement",
+      "target": "../../../../crates/mt/tests/quartal/test_verification.rs#L57",
+      "target_lines": [
+        57,
+        57
+      ],
+      "target_text": "fn test_quartal_verifiers_agree_with_quintal() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 306,
+      "label": "ridge exploration",
+      "target": "../../../../crates/mt/examples/oth_ridge_verify.rs#L132",
+      "target_lines": [
+        132,
+        132
+      ],
+      "target_text": "actual_degrees.len() == 1 && actual_degrees.contains(&declared_degree),",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+      "line": 306,
+      "label": "fiber-orbit test",
+      "target": "../../../../crates/mt/tests/quintal/test_fiber_orbits.rs#L74",
+      "target_lines": [
+        74,
+        74
+      ],
+      "target_text": "fn test_exactly_two_orbits_per_pc_chord() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 32,
+      "label": "quintal orbit labels and metadata",
+      "target": "../../../../crates/mt/src/quintal/orbit.rs#L15",
+      "target_lines": [
+        15,
+        15
+      ],
+      "target_text": "/// The 14 orbits of legal quintal chords under the T/I group.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 32,
+      "label": "quartal bijection",
+      "target": "../../../../crates/mt/src/quartal/orbit.rs#L131",
+      "target_lines": [
+        131,
+        131
+      ],
+      "target_text": "pub fn from_quintal(orbit: &Orbit) -> QuartalOrbit {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 32,
+      "label": "region mapping",
+      "target": "../../../../crates/mt/src/quintal/functional.rs#L47",
+      "target_lines": [
+        47,
+        47
+      ],
+      "target_text": "pub fn functional_region(&self) -> FunctionalRegion {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 32,
+      "label": "quartal orbit identity",
+      "target": "../../../../crates/mt/tests/quartal/test_quartal_quintal_identity.rs#L34",
+      "target_lines": [
+        34,
+        34
+      ],
+      "target_text": "fn test_all_orbits_same_chords() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 32,
+      "label": "all region mappings",
+      "target": "../../../../crates/mt/tests/quartal/test_functional.rs#L14",
+      "target_lines": [
+        14,
+        14
+      ],
+      "target_text": "fn test_all_14_quartal_orbits_map_to_correct_region() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 101,
+      "label": "OthMode factory",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L124",
+      "target_lines": [
+        124,
+        124
+      ],
+      "target_text": "pub struct OthMode {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 101,
+      "label": "gap construction",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L235",
+      "target_lines": [
+        235,
+        235
+      ],
+      "target_text": "/// Compute the chord-scale step sequence for any PcChord (4 PCs in ascending order).",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 101,
+      "label": "distinct modes and filters",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L631",
+      "target_lines": [
+        631,
+        631
+      ],
+      "target_text": "/// (T\u2086-symmetric orbits produce only 2 distinct modes), and computes",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 101,
+      "label": "quartal delegation",
+      "target": "../../../../crates/mt/src/quartal/modes.rs#L1",
+      "target_lines": [
+        1,
+        1
+      ],
+      "target_text": "//! Quartal-native mode computation.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 101,
+      "label": "normal and prime form",
+      "target": "../../../../crates/mt/src/set_class/mod.rs#L57",
+      "target_lines": [
+        57,
+        57
+      ],
+      "target_text": "pub fn normal_form(&self) -> Vec<u8> {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 101,
+      "label": "Forte lookup",
+      "target": "../../../../crates/mt/src/set_class/forte.rs#L1",
+      "target_lines": [
+        1,
+        1
+      ],
+      "target_text": "/// Look up the Forte number for a given prime form.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 101,
+      "label": "test_modes.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_modes.rs#L380",
+      "target_lines": [
+        380,
+        380
+      ],
+      "target_text": "fn metadata_mode_all_56_rotations_derive_independent_arrays() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 101,
+      "label": "all quartal mapped modes",
+      "target": "../../../../crates/mt/tests/quartal/test_modes.rs#L16",
+      "target_lines": [
+        16,
+        16
+      ],
+      "target_text": "fn test_quartal_modes_match_quintal_for_all_orbits() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 141,
+      "label": "cluster rules",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L271",
+      "target_lines": [
+        271,
+        271
+      ],
+      "target_text": "/// Classify a sorted step multiset into a StepVocabularyCluster.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 141,
+      "label": "two verification functions",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L685",
+      "target_lines": [
+        685,
+        685
+      ],
+      "target_text": "/// Verify that no two distinct orbits share the same step-size multiset.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 141,
+      "label": "test_modes.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_modes.rs#L316",
+      "target_lines": [
+        316,
+        316
+      ],
+      "target_text": "fn test_multiset_collisions_exist() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 194,
+      "label": "ParentScale factory and caches",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L370",
+      "target_lines": [
+        370,
+        370
+      ],
+      "target_text": "/// Constructs a named scale after validating its root, size, pitch classes and pattern.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 194,
+      "label": "template library and parent query",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L771",
+      "target_lines": [
+        771,
+        771
+      ],
+      "target_text": "fn scale_library() -> &'static [(ScaleType, &'static [u8])] {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 194,
+      "label": "OrbitModes getter",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L567",
+      "target_lines": [
+        567,
+        567
+      ],
+      "target_text": "/// Returns the supplied parent subset; canonical generation leaves it empty.",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 194,
+      "label": "test_modes.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_modes.rs#L437",
+      "target_lines": [
+        437,
+        437
+      ],
+      "target_text": "fn metadata_parent_factory_checks_precedence_and_patterns() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 237,
+      "label": "OthMode wire",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L195",
+      "target_lines": [
+        195,
+        195
+      ],
+      "target_text": "#[cfg(feature = \"serde\")]",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 237,
+      "label": "ParentScale wire",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L489",
+      "target_lines": [
+        489,
+        489
+      ],
+      "target_text": "#[cfg(feature = \"serde\")]",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 237,
+      "label": "OrbitModes wire",
+      "target": "../../../../crates/mt/src/quintal/modes.rs#L573",
+      "target_lines": [
+        573,
+        573
+      ],
+      "target_text": "#[cfg(feature = \"serde\")]",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 237,
+      "label": "test_modes.rs",
+      "target": "../../../../crates/mt/tests/quintal/test_modes.rs#L713",
+      "target_lines": [
+        713,
+        713
+      ],
+      "target_text": "fn metadata_serde_checks_mode_parent_and_orbit_snapshots() {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 298,
+      "label": "pathway grammar",
+      "target": "../../../../crates/mt/src/quintal/functional.rs#L64",
+      "target_lines": [
+        64,
+        64
+      ],
+      "target_text": "pub enum Pathway {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 298,
+      "label": "quartal region/stop queries",
+      "target": "../../../../crates/mt/src/quartal/functional.rs#L54",
+      "target_lines": [
+        54,
+        54
+      ],
+      "target_text": "pub fn functional_region(&self) -> FunctionalRegion {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 298,
+      "label": "matcher and trajectory",
+      "target": "../../../../crates/mt/src/harmonize/functional.rs#L31",
+      "target_lines": [
+        31,
+        31
+      ],
+      "target_text": "/// Find all canonical OTH functional pathways that occur as contiguous",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 298,
+      "label": "checked result and getters",
+      "target": "../../../../crates/mt/src/harmonize/mod.rs#L258",
+      "target_lines": [
+        258,
+        258
+      ],
+      "target_text": "pub fn chords(&self) -> &[VoicedChord] {",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+      "line": 298,
+      "label": "harmonize/functional.rs",
+      "target": "../../../../crates/mt/src/harmonize/functional.rs#L144",
+      "target_lines": [
+        144,
+        144
+      ],
+      "target_text": "#[cfg(test)]",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/10-figured-bass-and-counterpoint.md",
+      "line": 338,
+      "label": "figured integration owner",
+      "target": "../../../../crates/mt/tests/figured_bass/test_figured_bass.rs#L1",
+      "target_lines": [
+        1,
+        1
+      ],
+      "target_text": "extern crate music_comp_mt as theory;",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/10-figured-bass-and-counterpoint.md",
+      "line": 338,
+      "label": "counterpoint integration owner",
+      "target": "../../../../crates/mt/tests/counterpoint/test_counterpoint.rs#L1",
+      "target_lines": [
+        1,
+        1
+      ],
+      "target_text": "extern crate music_comp_mt as theory;",
+      "range_valid": true
+    },
+    {
+      "source": "docs/skills/library/guides/10-figured-bass-and-counterpoint.md",
+      "line": 338,
+      "label": "wide/enharmonic inline regression",
+      "target": "../../../../crates/mt/src/counterpoint/mod.rs#L143",
+      "target_lines": [
+        143,
+        143
+      ],
+      "target_text": "/// Check equally sized symbolic voices against exactly five first-species",
+      "range_valid": true
+    }
+  ],
+  "local_errors": []
+}

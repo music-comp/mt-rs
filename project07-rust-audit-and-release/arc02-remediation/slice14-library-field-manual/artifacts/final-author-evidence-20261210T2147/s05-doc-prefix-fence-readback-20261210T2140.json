@@ -1,0 +1,519 @@
+{
+  "baseline_snapshot": "accepted13 Source copied before S05 reorder",
+  "current_source": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+  "doc_comment_prefix_rule": "remove only leading indentation before /// and at most one separating space; preserve every following code/hidden-assertion character and relative indentation",
+  "blocks": 20,
+  "fences": 26,
+  "allowed_blank_separator_differences": 4,
+  "expected_allowlist_count": 4,
+  "all_differences_allowlisted": false,
+  "all_20_blocks_in_section_order": true,
+  "all_26_fences_tags_hidden_lines_and_relative_code_indentation_exact": true,
+  "unexpected_differences": [
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn new(orbit: Orbit, rotation: u8) -> Result<Self, ModeError> {",
+      "diffs": [
+        {
+          "line_index": 10,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "only_allow": false
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn new(",
+      "diffs": [
+        {
+          "line_index": 20,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "only_allow": false
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn new(pcs: [u8; 4]) -> Result<Self, QuintalError> {",
+      "diffs": [
+        {
+          "line_index": 12,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "only_allow": false
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "declaration": "pub fn new(kind: StackKind, pitch_classes_in_stack_order: [u8; 4]) -> Result<Self, StackError> {",
+      "diffs": [
+        {
+          "line_index": 12,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "only_allow": false
+    }
+  ],
+  "block_reports": [
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "declaration": "pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 6,
+          "sha256": "36f7383041402f3e60c7ba7d0d33fc5e2b964ffb321ecb19d50729bb511bfe13"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "declaration": "pub fn harmonize_melody(",
+      "final_headings": [
+        "Examples",
+        "Errors",
+        "OTH framing"
+      ],
+      "ordered": true,
+      "fence_count": 7,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 8,
+          "sha256": "43210bfdea8f34e73c41d5f5e3c335bf6f4a71725c69007d11a211a2732c5032"
+        },
+        {
+          "tag": "",
+          "lines": 20,
+          "sha256": "e594c64d4d5e6ca42605136fcf27dcd1081934d817d25e9829e9ed107ebb6d9e"
+        },
+        {
+          "tag": "compile_fail",
+          "lines": 8,
+          "sha256": "e5100eac87ba4a8dea012d5862ea5119c6d171abe7fba56f0f2322c0c08622e2"
+        },
+        {
+          "tag": "compile_fail",
+          "lines": 4,
+          "sha256": "62bbc1e1bdfb65417daf82b4e5dbf0622ed762a48510321afb6db8b4cde0414c"
+        },
+        {
+          "tag": "compile_fail",
+          "lines": 5,
+          "sha256": "0f5d02639aacdc36374681178ae90143005a22a27034c91e3b0d377659c22423"
+        },
+        {
+          "tag": "compile_fail",
+          "lines": 13,
+          "sha256": "f1293db388b5e0884aabae8f56d5676fe8aee3fe83af038da7807421c5242dd6"
+        },
+        {
+          "tag": "compile_fail",
+          "lines": 8,
+          "sha256": "310061fcf36e9474956041a9e594beb2417a27e30cdbfba67bcc1870bb025d59"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "declaration": "pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "0bdb80f82fefab6dbb45eb5fccdc5fc860a7298add8d3a06a2118e1d2c8c39ac"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "declaration": "pub fn t_quartal_reverse(",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "3d8dd14ba0fe147083fdbe31579c046cdefc3621ae7b972bc9b102de94a70804"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "declaration": "pub fn quartal_inversion_cycle(",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "23312f0c7dc9d7a2c9165c8cfbcb40dbc153368927818197874fd005618fa25b"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "declaration": "pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> Result<[u32; 4], super::QuartalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "655e963dafedbc25dce4ca3244ab15039423dce6f0724f1c0e64a1e002f9c0d1"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quartal/constructors.rs",
+      "declaration": "pub fn quartal_root(",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 6,
+          "sha256": "00d5bdd114701fc1a7157aaecbee5b197a759bef4f31a746c7d2d3fe24d3b416"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quartal/duality.rs",
+      "declaration": "pub fn t_quartal_reversal_equivalence(",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "fbf636f292dcdaa74c6bbbdb96fc68e720ea9fdf091d79efc3e32c5462bb4f95"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quartal/centrality.rs",
+      "declaration": "pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalIntervalStructure)> {",
+      "final_headings": [
+        "Examples",
+        "Panics"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "cef096f1d8a44dd9aed5843efbaa6dac4b8e395c08d03b24c75509b8665a0273"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn new(orbit: Orbit, rotation: u8) -> Result<Self, ModeError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 4,
+          "sha256": "9c8df2e1489dd6cd5b1e5a8ca4cee69cd9ec73044dc8c976ee450d51abd1a74c"
+        }
+      ],
+      "line_differences": [
+        {
+          "line_index": 10,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "differences_only_exact_approved_blank_separator_indents": false
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn new(",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 4,
+          "sha256": "78037556ca2ebf98f103d527a4653604fe47858272ac16104f211da5f4b53b7a"
+        }
+      ],
+      "line_differences": [
+        {
+          "line_index": 20,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "differences_only_exact_approved_blank_separator_indents": false
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn parent_scales(pcs: &[u8; 4]) -> Result<Vec<ParentScale>, ParentScaleError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 4,
+          "sha256": "969fcc711e115fb52df5054417ee6ca2a272cfcdcde6c920d5bf856b8b33d165"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quintal/constructors.rs",
+      "declaration": "pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, QuintalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 6,
+          "sha256": "c88e43312a64e2fe339450a067fc369813c65895c478db8a0b67c4f6f493b53f"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn new(pcs: [u8; 4]) -> Result<Self, QuintalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 6,
+          "sha256": "e32ea577844fbcefd5078e12d3510743cff60649afa2cfdfb2abcf97fff2491b"
+        }
+      ],
+      "line_differences": [
+        {
+          "line_index": 12,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "differences_only_exact_approved_blank_separator_indents": false
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "f6d6f7368ffd46758e33e503f670f6e2bfc2674011e23a0f127fb01f8a3821d5"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn t1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "14186a1614e2b71cd5ea09578e67dcf183c37fe10a1641eb554b7173abacb3f7"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn t_minus1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "2bbc03fe2f22c3648856575dd436d53cdccd4c1ebaf80afa73f78740c1fec379"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn inversion_cycle(chord: &VoicedChord) -> Result<[VoicedChord; 4], QuintalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "3b4f8485dbb6763e84921238c9fb6fdabe510a168c13bbdda492ee1e1a382a80"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quintal/duality.rs",
+      "declaration": "pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 5,
+          "sha256": "b339389b2b2472cd2a876af730c2d4cc067dde9317bf8702fb591876e37f0bbc"
+        }
+      ],
+      "line_differences": [],
+      "differences_only_exact_approved_blank_separator_indents": true
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "declaration": "pub fn new(kind: StackKind, pitch_classes_in_stack_order: [u8; 4]) -> Result<Self, StackError> {",
+      "final_headings": [
+        "Examples",
+        "Errors"
+      ],
+      "ordered": true,
+      "fence_count": 1,
+      "fences_byte_exact_after_only_doc_prefix_removal": true,
+      "fence_hashes": [
+        {
+          "tag": "",
+          "lines": 6,
+          "sha256": "52196b2d204338d0172c99b7771f7b011c69c70bb4039a877cecc423c6f9d8cb"
+        }
+      ],
+      "line_differences": [
+        {
+          "line_index": 12,
+          "expected": "///",
+          "actual": "    ///"
+        }
+      ],
+      "differences_only_exact_approved_blank_separator_indents": false
+    }
+  ]
+}

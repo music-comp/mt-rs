@@ -1,0 +1,22 @@
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+    Checking strum v0.28.0
+    Checking thiserror v2.0.21
+    Checking aho-corasick v1.1.5
+    Checking regex-automata v0.4.19
+    Checking regex v1.13.2
+    Checking music-comp-mt v0.7.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking privacy-e0616-1-readme-line-381 v0.0.0 (/private/tmp/mt-rs-slice14-cc-target/consumers/privacy-e0616-1-readme-line-381)
+error[E0616]: field `root` of struct `Chord` is private
+ --> src/main.rs:6:19
+  |
+6 | let _root = chord.root;
+  |                   ^^^^ private field
+  |
+help: a method `root` also exists, call it with parentheses
+  |
+6 | let _root = chord.root();
+  |                       ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `privacy-e0616-1-readme-line-381` (bin "privacy-e0616-1-readme-line-381") due to 1 previous error

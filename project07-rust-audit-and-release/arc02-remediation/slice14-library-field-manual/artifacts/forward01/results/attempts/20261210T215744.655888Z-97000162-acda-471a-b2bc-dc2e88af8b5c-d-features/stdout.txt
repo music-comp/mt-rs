@@ -1,0 +1,6 @@
+midi C4=Ok(60); C10=Err(MidiPitchOutOfRange { absolute_semitones: 132 })
+set JSON={"pcs":[0,2,7,9]}; decoded=PcChord { pcs: [0, 2, 7, 9] }
+ordered stack JSON={"kind":"quintal","pitch_classes_in_stack_order":[0,7,2,9]}; decoded=PcStack { kind: Quintal, pitch_classes_in_stack_order: [0, 7, 2, 9] }
+bad set wire Err(Error("pitch class out of range: 12 (must be 0..=11)", line: 0, column: 0))
+chord wire={"intervals":[{"number":"Third","quality":"Major","semitone_count":4,"step":null},{"number":"Third","quality":"Minor","semitone_count":3,"step":null}],"inversion":0,"number":"Triad","octave":4,"quality":"Major","root":{"accidental":0,"letter":"C"}}; round trip=Chord { root: Pitch { letter: C, accidental: 0 }, octave: 4, intervals: [Interval { semitone_count: 4, quality: Major, number: Third, step: None }, Interval { semitone_count: 3, quality: Minor, number: Third, step: None }], quality: Major, number: Triad, inversion: 0 }
+invalid chord inversion Err(Error("chord inversion is outside its tone count", line: 0, column: 0))

@@ -1,0 +1,38 @@
+   Compiling manual-example-01-readme-28 v0.0.0 (/private/tmp/mt-rs-slice14-cc-target/consumers/01-readme-28)
+warning: unused imports: `Direction`, `Mode`, and `ScaleType`
+ --> src/main.rs:4:35
+  |
+4 | use music_comp_mt::scale::{Scale, ScaleType, Mode, Direction};
+  |                                   ^^^^^^^^^  ^^^^  ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `notes`
+  --> src/main.rs:13:5
+   |
+13 | let notes = gm.notes().unwrap();  // G, Bb, D — not G, A#, D
+   |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_notes`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `matches`
+  --> src/main.rs:16:5
+   |
+16 | let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_matches`
+
+warning: unused variable: `interval`
+  --> src/main.rs:20:5
+   |
+20 | let interval = Interval::between(
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interval`
+
+warning: unused variable: `scales`
+  --> src/main.rs:27:5
+   |
+27 | let scales = Scale::identify(&[
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_scales`
+
+warning: `manual-example-01-readme-28` (bin "manual-example-01-readme-28") generated 5 warnings (run `cargo fix --bin "manual-example-01-readme-28" -p manual-example-01-readme-28` to apply 5 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
+     Running `/private/tmp/mt-rs-slice14-cc-target/cargo-target/debug/manual-example-01-readme-28`

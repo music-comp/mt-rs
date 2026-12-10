@@ -1,0 +1,812 @@
+[
+  {
+    "attempt": "20261210T215600.063832Z-1b9f2f6d-75ef-49bb-bf72-2b8fab081768-toolchain",
+    "label": "toolchain",
+    "argv": [
+      "rustc",
+      "--version",
+      "--verbose"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T21:56:00.064232+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T21:56:00.211423+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215600.063832Z-1b9f2f6d-75ef-49bb-bf72-2b8fab081768-toolchain/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215600.063832Z-1b9f2f6d-75ef-49bb-bf72-2b8fab081768-toolchain/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215600.063832Z-1b9f2f6d-75ef-49bb-bf72-2b8fab081768-toolchain/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215600.063832Z-1b9f2f6d-75ef-49bb-bf72-2b8fab081768-toolchain/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T215600.428058Z-932af22d-8495-4015-839f-46d6f5bf8672-a-online",
+    "label": "a-online",
+    "argv": [
+      "cargo",
+      "run",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--bin",
+      "a_notebook"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T21:56:00.428485+00:00",
+    "exit": 101,
+    "finished_utc": "2026-12-10T21:56:00.523731+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215600.428058Z-932af22d-8495-4015-839f-46d6f5bf8672-a-online/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215600.428058Z-932af22d-8495-4015-839f-46d6f5bf8672-a-online/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215600.428058Z-932af22d-8495-4015-839f-46d6f5bf8672-a-online/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215600.428058Z-932af22d-8495-4015-839f-46d6f5bf8672-a-online/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T215657.981979Z-bdea5c46-8020-4aa5-864b-7086814db2a3-a-offline",
+    "label": "a-offline",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--bin",
+      "a_notebook"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T21:56:57.982370+00:00",
+    "exit": 101,
+    "finished_utc": "2026-12-10T21:57:01.378223+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215657.981979Z-bdea5c46-8020-4aa5-864b-7086814db2a3-a-offline/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215657.981979Z-bdea5c46-8020-4aa5-864b-7086814db2a3-a-offline/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215657.981979Z-bdea5c46-8020-4aa5-864b-7086814db2a3-a-offline/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215657.981979Z-bdea5c46-8020-4aa5-864b-7086814db2a3-a-offline/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T215717.435681Z-40580976-79e2-4fd3-acaf-727624ab6950-a-offline-fixed",
+    "label": "a-offline-fixed",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--bin",
+      "a_notebook"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T21:57:17.436066+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T21:57:17.807746+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215717.435681Z-40580976-79e2-4fd3-acaf-727624ab6950-a-offline-fixed/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215717.435681Z-40580976-79e2-4fd3-acaf-727624ab6950-a-offline-fixed/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215717.435681Z-40580976-79e2-4fd3-acaf-727624ab6950-a-offline-fixed/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215717.435681Z-40580976-79e2-4fd3-acaf-727624ab6950-a-offline-fixed/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T215724.861752Z-11671894-b2aa-4fba-ba31-355b8564e3b4-b-offline",
+    "label": "b-offline",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--bin",
+      "b_representations"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T21:57:24.862093+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T21:57:25.294527+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215724.861752Z-11671894-b2aa-4fba-ba31-355b8564e3b4-b-offline/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215724.861752Z-11671894-b2aa-4fba-ba31-355b8564e3b4-b-offline/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215724.861752Z-11671894-b2aa-4fba-ba31-355b8564e3b4-b-offline/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215724.861752Z-11671894-b2aa-4fba-ba31-355b8564e3b4-b-offline/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T215725.501325Z-d4c55920-f2f8-49c2-9159-aa1c328c845b-c-offline",
+    "label": "c-offline",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--bin",
+      "c_bounded"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T21:57:25.501694+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T21:57:26.487436+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215725.501325Z-d4c55920-f2f8-49c2-9159-aa1c328c845b-c-offline/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215725.501325Z-d4c55920-f2f8-49c2-9159-aa1c328c845b-c-offline/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215725.501325Z-d4c55920-f2f8-49c2-9159-aa1c328c845b-c-offline/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215725.501325Z-d4c55920-f2f8-49c2-9159-aa1c328c845b-c-offline/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T215744.655888Z-97000162-acda-471a-b2bc-dc2e88af8b5c-d-features",
+    "label": "d-features",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--features",
+      "midi,serde",
+      "--bin",
+      "d_features"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T21:57:44.656298+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T21:57:48.382601+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215744.655888Z-97000162-acda-471a-b2bc-dc2e88af8b5c-d-features/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215744.655888Z-97000162-acda-471a-b2bc-dc2e88af8b5c-d-features/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215744.655888Z-97000162-acda-471a-b2bc-dc2e88af8b5c-d-features/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215744.655888Z-97000162-acda-471a-b2bc-dc2e88af8b5c-d-features/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T215803.701854Z-fbd4c9d8-928e-4ea9-ae3b-de121deba0be-cli-build",
+    "label": "cli-build",
+    "argv": [
+      "cargo",
+      "build",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/repo/Cargo.toml",
+      "-p",
+      "music-comp-mt-cli"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T21:58:03.702209+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T21:58:07.998846+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215803.701854Z-fbd4c9d8-928e-4ea9-ae3b-de121deba0be-cli-build/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215803.701854Z-fbd4c9d8-928e-4ea9-ae3b-de121deba0be-cli-build/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215803.701854Z-fbd4c9d8-928e-4ea9-ae3b-de121deba0be-cli-build/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T215803.701854Z-fbd4c9d8-928e-4ea9-ae3b-de121deba0be-cli-build/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220423.869911Z-4cb821e4-ba21-4de9-8eb3-d7494d7de0a2-cli-version",
+    "label": "cli-version",
+    "argv": [
+      "/private/tmp/mt-rs-slice14-forward-01-target/debug/mt",
+      "--version"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:04:23.870588+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:04:24.102742+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220423.869911Z-4cb821e4-ba21-4de9-8eb3-d7494d7de0a2-cli-version/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220423.869911Z-4cb821e4-ba21-4de9-8eb3-d7494d7de0a2-cli-version/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220423.869911Z-4cb821e4-ba21-4de9-8eb3-d7494d7de0a2-cli-version/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220423.869911Z-4cb821e4-ba21-4de9-8eb3-d7494d7de0a2-cli-version/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220424.319803Z-975a6815-c067-4486-92af-66f67510dfb0-cli-scale",
+    "label": "cli-scale",
+    "argv": [
+      "/private/tmp/mt-rs-slice14-forward-01-target/debug/mt",
+      "scale",
+      "C",
+      "Ionian"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:04:24.320249+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:04:24.333712+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.319803Z-975a6815-c067-4486-92af-66f67510dfb0-cli-scale/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.319803Z-975a6815-c067-4486-92af-66f67510dfb0-cli-scale/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.319803Z-975a6815-c067-4486-92af-66f67510dfb0-cli-scale/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.319803Z-975a6815-c067-4486-92af-66f67510dfb0-cli-scale/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220424.555431Z-da7dc6bd-e0cf-43b2-8add-762e1ffeb09a-cli-chord",
+    "label": "cli-chord",
+    "argv": [
+      "/private/tmp/mt-rs-slice14-forward-01-target/debug/mt",
+      "chord",
+      "C",
+      "Major",
+      "Seventh"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:04:24.555785+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:04:24.566457+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.555431Z-da7dc6bd-e0cf-43b2-8add-762e1ffeb09a-cli-chord/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.555431Z-da7dc6bd-e0cf-43b2-8add-762e1ffeb09a-cli-chord/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.555431Z-da7dc6bd-e0cf-43b2-8add-762e1ffeb09a-cli-chord/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.555431Z-da7dc6bd-e0cf-43b2-8add-762e1ffeb09a-cli-chord/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220424.783038Z-e5b144a0-1ed8-46f0-b922-51df6bcf5632-cli-domain-error",
+    "label": "cli-domain-error",
+    "argv": [
+      "/private/tmp/mt-rs-slice14-forward-01-target/debug/mt",
+      "oth",
+      "modes",
+      "--orbit",
+      "Q777suffix"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:04:24.783397+00:00",
+    "exit": 1,
+    "finished_utc": "2026-12-10T22:04:24.786828+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.783038Z-e5b144a0-1ed8-46f0-b922-51df6bcf5632-cli-domain-error/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.783038Z-e5b144a0-1ed8-46f0-b922-51df6bcf5632-cli-domain-error/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.783038Z-e5b144a0-1ed8-46f0-b922-51df6bcf5632-cli-domain-error/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.783038Z-e5b144a0-1ed8-46f0-b922-51df6bcf5632-cli-domain-error/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220424.995729Z-1faf6202-ab40-4a3b-b051-205908cef00b-cli-usage-error",
+    "label": "cli-usage-error",
+    "argv": [
+      "/private/tmp/mt-rs-slice14-forward-01-target/debug/mt",
+      "harmonize"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:04:24.996104+00:00",
+    "exit": 2,
+    "finished_utc": "2026-12-10T22:04:24.999959+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.995729Z-1faf6202-ab40-4a3b-b051-205908cef00b-cli-usage-error/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.995729Z-1faf6202-ab40-4a3b-b051-205908cef00b-cli-usage-error/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.995729Z-1faf6202-ab40-4a3b-b051-205908cef00b-cli-usage-error/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220424.995729Z-1faf6202-ab40-4a3b-b051-205908cef00b-cli-usage-error/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220425.215385Z-17da3c50-5148-436b-a433-66bce0dc9f54-cli-json-export",
+    "label": "cli-json-export",
+    "argv": [
+      "/private/tmp/mt-rs-slice14-forward-01-target/debug/mt",
+      "oth",
+      "export"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:04:25.215804+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:04:25.224395+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220425.215385Z-17da3c50-5148-436b-a433-66bce0dc9f54-cli-json-export/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220425.215385Z-17da3c50-5148-436b-a433-66bce0dc9f54-cli-json-export/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220425.215385Z-17da3c50-5148-436b-a433-66bce0dc9f54-cli-json-export/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220425.215385Z-17da3c50-5148-436b-a433-66bce0dc9f54-cli-json-export/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220425.438399Z-9185b75e-11f7-4907-9099-28f71fdf171e-cli-verify",
+    "label": "cli-verify",
+    "argv": [
+      "/private/tmp/mt-rs-slice14-forward-01-target/debug/mt",
+      "oth",
+      "verify"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:04:25.438903+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:04:25.442761+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220425.438399Z-9185b75e-11f7-4907-9099-28f71fdf171e-cli-verify/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220425.438399Z-9185b75e-11f7-4907-9099-28f71fdf171e-cli-verify/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220425.438399Z-9185b75e-11f7-4907-9099-28f71fdf171e-cli-verify/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220425.438399Z-9185b75e-11f7-4907-9099-28f71fdf171e-cli-verify/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220440.446153Z-7839b22f-c619-46c6-8cf7-502f752c5df3-midi-export",
+    "label": "midi-export",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/repo/Cargo.toml",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "orbit_progression",
+      "--",
+      "--input",
+      "/private/tmp/mt-rs-slice14-forward-01/results/midi/orbits.txt",
+      "--root-pitch",
+      "A7",
+      "--inversion",
+      "0",
+      "--duration",
+      "quarter",
+      "--bpm",
+      "120",
+      "--export-midi",
+      "/private/tmp/mt-rs-slice14-forward-01/results/midi/orbit-a7.mid"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:04:40.446661+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:04:43.921947+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220440.446153Z-7839b22f-c619-46c6-8cf7-502f752c5df3-midi-export/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220440.446153Z-7839b22f-c619-46c6-8cf7-502f752c5df3-midi-export/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220440.446153Z-7839b22f-c619-46c6-8cf7-502f752c5df3-midi-export/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220440.446153Z-7839b22f-c619-46c6-8cf7-502f752c5df3-midi-export/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220520.664848Z-650f7e8b-2631-4c32-b360-750a76003073-midi-decode",
+    "label": "midi-decode",
+    "argv": [
+      "python3",
+      "/private/tmp/mt-rs-slice14-forward-01/results/decode_midi.py",
+      "/private/tmp/mt-rs-slice14-forward-01/results/midi/orbit-a7.mid"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:05:20.665202+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:05:20.693339+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220520.664848Z-650f7e8b-2631-4c32-b360-750a76003073-midi-decode/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220520.664848Z-650f7e8b-2631-4c32-b360-750a76003073-midi-decode/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220520.664848Z-650f7e8b-2631-4c32-b360-750a76003073-midi-decode/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220520.664848Z-650f7e8b-2631-4c32-b360-750a76003073-midi-decode/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220520.905934Z-6e2835f8-5a3b-4f4d-bdc5-1dbc8c5b540e-midi-finite-error",
+    "label": "midi-finite-error",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/repo/Cargo.toml",
+      "-p",
+      "music-comp-mt",
+      "--example",
+      "orbit_progression",
+      "--",
+      "--input",
+      "/private/tmp/mt-rs-slice14-forward-01/results/midi/orbits.txt",
+      "--root-pitch",
+      "A7",
+      "--inversion",
+      "1",
+      "--duration",
+      "quarter",
+      "--bpm",
+      "120",
+      "--export-midi",
+      "/private/tmp/mt-rs-slice14-forward-01/results/midi/invalid-must-not-exist.mid"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:05:20.906310+00:00",
+    "exit": 1,
+    "finished_utc": "2026-12-10T22:05:21.227583+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220520.905934Z-6e2835f8-5a3b-4f4d-bdc5-1dbc8c5b540e-midi-finite-error/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220520.905934Z-6e2835f8-5a3b-4f4d-bdc5-1dbc8c5b540e-midi-finite-error/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220520.905934Z-6e2835f8-5a3b-4f4d-bdc5-1dbc8c5b540e-midi-finite-error/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220520.905934Z-6e2835f8-5a3b-4f4d-bdc5-1dbc8c5b540e-midi-finite-error/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220546.354760Z-08094cf4-edb0-4bd0-afcd-681372cebd35-consumer-format",
+    "label": "consumer-format",
+    "argv": [
+      "cargo",
+      "fmt",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--all"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:05:46.355213+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:05:46.687605+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220546.354760Z-08094cf4-edb0-4bd0-afcd-681372cebd35-consumer-format/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220546.354760Z-08094cf4-edb0-4bd0-afcd-681372cebd35-consumer-format/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220546.354760Z-08094cf4-edb0-4bd0-afcd-681372cebd35-consumer-format/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220546.354760Z-08094cf4-edb0-4bd0-afcd-681372cebd35-consumer-format/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220546.906475Z-6fb29bfe-6cc4-4628-85f9-d1cedd719084-d-midi-only",
+    "label": "d-midi-only",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--features",
+      "midi",
+      "--bin",
+      "d_midi"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:05:46.906855+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:05:48.278306+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220546.906475Z-6fb29bfe-6cc4-4628-85f9-d1cedd719084-d-midi-only/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220546.906475Z-6fb29bfe-6cc4-4628-85f9-d1cedd719084-d-midi-only/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220546.906475Z-6fb29bfe-6cc4-4628-85f9-d1cedd719084-d-midi-only/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220546.906475Z-6fb29bfe-6cc4-4628-85f9-d1cedd719084-d-midi-only/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220555.426097Z-ae2cd484-3372-4bfe-b972-7aadc7ae5f52-d-serde-only",
+    "label": "d-serde-only",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--features",
+      "serde",
+      "--bin",
+      "d_serde"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:05:55.426474+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:05:57.397747+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220555.426097Z-ae2cd484-3372-4bfe-b972-7aadc7ae5f52-d-serde-only/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220555.426097Z-ae2cd484-3372-4bfe-b972-7aadc7ae5f52-d-serde-only/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220555.426097Z-ae2cd484-3372-4bfe-b972-7aadc7ae5f52-d-serde-only/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220555.426097Z-ae2cd484-3372-4bfe-b972-7aadc7ae5f52-d-serde-only/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220849.034792Z-1e57c46a-abfb-4486-a5dc-191013318410-consumer-check-all",
+    "label": "consumer-check-all",
+    "argv": [
+      "cargo",
+      "check",
+      "--offline",
+      "--locked",
+      "--all-features",
+      "--all-targets",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:08:49.035195+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:08:51.398136+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220849.034792Z-1e57c46a-abfb-4486-a5dc-191013318410-consumer-check-all/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220849.034792Z-1e57c46a-abfb-4486-a5dc-191013318410-consumer-check-all/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220849.034792Z-1e57c46a-abfb-4486-a5dc-191013318410-consumer-check-all/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220849.034792Z-1e57c46a-abfb-4486-a5dc-191013318410-consumer-check-all/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T220913.408917Z-af3af969-e3f7-459e-a72e-d6b133ab769c-final-inspection",
+    "label": "final-inspection",
+    "argv": [
+      "python3",
+      "/private/tmp/mt-rs-slice14-forward-01/results/inspect_results.py"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:09:13.409375+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:09:13.452096+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220913.408917Z-af3af969-e3f7-459e-a72e-d6b133ab769c-final-inspection/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220913.408917Z-af3af969-e3f7-459e-a72e-d6b133ab769c-final-inspection/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220913.408917Z-af3af969-e3f7-459e-a72e-d6b133ab769c-final-inspection/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T220913.408917Z-af3af969-e3f7-459e-a72e-d6b133ab769c-final-inspection/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T221017.759281Z-0d830594-b5af-4da4-bc64-a830e3fc6d67-cargo-version",
+    "label": "cargo-version",
+    "argv": [
+      "cargo",
+      "--version",
+      "--verbose"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:10:17.759673+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:10:17.778913+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221017.759281Z-0d830594-b5af-4da4-bc64-a830e3fc6d67-cargo-version/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221017.759281Z-0d830594-b5af-4da4-bc64-a830e3fc6d67-cargo-version/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221017.759281Z-0d830594-b5af-4da4-bc64-a830e3fc6d67-cargo-version/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221017.759281Z-0d830594-b5af-4da4-bc64-a830e3fc6d67-cargo-version/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T221017.991862Z-73104ae4-1d5b-4175-aa5d-3547b46b8df9-consumer-format-check",
+    "label": "consumer-format-check",
+    "argv": [
+      "cargo",
+      "fmt",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:10:17.992243+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:10:18.286734+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221017.991862Z-73104ae4-1d5b-4175-aa5d-3547b46b8df9-consumer-format-check/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221017.991862Z-73104ae4-1d5b-4175-aa5d-3547b46b8df9-consumer-format-check/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221017.991862Z-73104ae4-1d5b-4175-aa5d-3547b46b8df9-consumer-format-check/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221017.991862Z-73104ae4-1d5b-4175-aa5d-3547b46b8df9-consumer-format-check/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T221041.371929Z-fc12bacd-1f21-4d70-a082-d94f93e36425-consumer-format-final",
+    "label": "consumer-format-final",
+    "argv": [
+      "cargo",
+      "fmt",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--all"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:10:41.372287+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:10:41.663918+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221041.371929Z-fc12bacd-1f21-4d70-a082-d94f93e36425-consumer-format-final/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221041.371929Z-fc12bacd-1f21-4d70-a082-d94f93e36425-consumer-format-final/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221041.371929Z-fc12bacd-1f21-4d70-a082-d94f93e36425-consumer-format-final/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221041.371929Z-fc12bacd-1f21-4d70-a082-d94f93e36425-consumer-format-final/stderr.txt"
+    }
+  },
+  {
+    "attempt": "20261210T221041.879869Z-4b662a5a-d1df-48bc-9097-896d34994b25-a-final",
+    "label": "a-final",
+    "argv": [
+      "cargo",
+      "run",
+      "--offline",
+      "--locked",
+      "--manifest-path",
+      "/private/tmp/mt-rs-slice14-forward-01/results/consumer/Cargo.toml",
+      "--bin",
+      "a_notebook"
+    ],
+    "cwd": "/private/tmp/mt-rs-slice14-forward-01/results/consumer",
+    "env_overrides": {
+      "RUSTUP_TOOLCHAIN": "1.100.1",
+      "CARGO_TARGET_DIR": "/private/tmp/mt-rs-slice14-forward-01-target",
+      "CARGO_NET_RETRY": "0",
+      "CARGO_HTTP_TIMEOUT": "8",
+      "CARGO_TERM_COLOR": "never"
+    },
+    "started_utc": "2026-12-10T22:10:41.880384+00:00",
+    "exit": 0,
+    "finished_utc": "2026-12-10T22:10:42.307050+00:00",
+    "evidence": {
+      "command.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221041.879869Z-4b662a5a-d1df-48bc-9097-896d34994b25-a-final/command.json",
+      "exit.json": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221041.879869Z-4b662a5a-d1df-48bc-9097-896d34994b25-a-final/exit.json",
+      "stdout.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221041.879869Z-4b662a5a-d1df-48bc-9097-896d34994b25-a-final/stdout.txt",
+      "stderr.txt": "/private/tmp/mt-rs-slice14-forward-01/results/attempts/20261210T221041.879869Z-4b662a5a-d1df-48bc-9097-896d34994b25-a-final/stderr.txt"
+    }
+  }
+]
