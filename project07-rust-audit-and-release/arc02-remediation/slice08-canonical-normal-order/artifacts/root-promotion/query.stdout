@@ -1,0 +1,95 @@
+README.md:127:| `set_class` | `PitchClassSet` with normal/prime form, T_n, I_n, interval vector, Forte numbers |
+README.md:412:use music_comp_mt::set_class::PitchClassSet;
+README.md:414:let major_triad = PitchClassSet::new(&[0, 4, 7]);
+README.md:415:assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);
+README.md:416:assert_eq!(major_triad.forte_number(), Some("3-11".to_string()));
+README.md:417:assert_eq!(major_triad.interval_vector(), [0, 0, 1, 1, 1, 0]);
+crates/mt-cli/src/cli.rs:339:        if let Some(forte) = om.forte_number() {
+crates/mt-cli/src/cli.rs:388:            let forte = om.forte_number().unwrap_or_default();
+crates/mt-cli/src/cli.rs:421:        let forte = om.forte_number().unwrap_or_default();
+crates/mt-cli/src/cli.rs:510:        prime_form: [u8; 4],
+crates/mt-cli/src/cli.rs:604:                forte: om.forte_number().unwrap_or_default(),
+crates/mt-cli/src/cli.rs:605:                prime_form: repr_pcs,
+crates/mt/src/quintal/modes.rs:9:use crate::set_class::PitchClassSet;
+crates/mt/src/quintal/modes.rs:541:    pub fn forte_number(&self) -> Option<String> {
+crates/mt/src/quintal/modes.rs:544:        let pcs_set = PitchClassSet::new(&pcs);
+crates/mt/src/quintal/modes.rs:545:        pcs_set.forte_number()
+crates/mt/src/quintal/modes.rs:1005:        assert!(om.forte_number().is_some());
+crates/mt/src/set_class/forte.rs:2:pub fn lookup(prime_form: &[u8]) -> Option<String> {
+crates/mt/src/set_class/forte.rs:3:    let card = prime_form.len();
+crates/mt/src/set_class/forte.rs:10:        if pf == prime_form {
+crates/mt/src/set_class/mod.rs:8:pub struct PitchClassSet {
+crates/mt/src/set_class/mod.rs:12:impl PitchClassSet {
+crates/mt/src/set_class/mod.rs:15:        PitchClassSet {
+crates/mt/src/set_class/mod.rs:35:        PitchClassSet {
+crates/mt/src/set_class/mod.rs:43:        PitchClassSet {
+crates/mt/src/set_class/mod.rs:49:    pub fn normal_form(&self) -> Vec<u8> {
+crates/mt/src/set_class/mod.rs:71:    pub fn prime_form(&self) -> Vec<u8> {
+crates/mt/src/set_class/mod.rs:78:            let nf = self.transpose(n).normal_form();
+crates/mt/src/set_class/mod.rs:85:            let nf = self.invert(n).normal_form();
+crates/mt/src/set_class/mod.rs:96:    pub fn interval_vector(&self) -> [u8; 6] {
+crates/mt/src/set_class/mod.rs:112:    pub fn forte_number(&self) -> Option<String> {
+crates/mt/src/set_class/mod.rs:113:        let pf = self.prime_form();
+crates/mt/src/set_class/mod.rs:119:impl<'de> serde::Deserialize<'de> for PitchClassSet {
+crates/mt/src/set_class/mod.rs:153:        assert_eq!(PitchClassSet::new(&[255]).pcs, [3].into_iter().collect());
+crates/mt/src/set_class/mod.rs:154:        let set = PitchClassSet::new(&[0, 11]);
+crates/mt/src/set_class/mod.rs:162:        let set = PitchClassSet::new(&[0, 2, 7]);
+crates/mt/src/set_class/mod.rs:166:        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();
+crates/mt/src/set_class/mod.rs:167:        assert_eq!(decoded, PitchClassSet::new(&[0, 2, 7]));
+crates/mt/src/set_class/mod.rs:170:        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());
+crates/mt/src/set_class/mod.rs:173:        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+crates/mt/src/set_class/mod.rs:176:        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+crates/mt/tests/quintal/test_modes.rs:202:    assert_eq!(om.forte_number(), Some("4-23".to_string()));
+crates/mt/tests/set_class/test_set_class.rs:2:use theory::set_class::PitchClassSet;
+crates/mt/tests/set_class/test_set_class.rs:10:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:19:        let pcs = PitchClassSet::new(&[13, 16, 19]);
+crates/mt/tests/set_class/test_set_class.rs:28:        let pcs = PitchClassSet::new(&[0, 0, 4, 7, 7]);
+crates/mt/tests/set_class/test_set_class.rs:34:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:43:        let pcs = PitchClassSet::new(&[10, 11]);
+crates/mt/tests/set_class/test_set_class.rs:52:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:61:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:62:        assert_eq!(pcs.normal_form(), vec![0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:67:        let pcs = PitchClassSet::new(&[7, 0, 4]);
+crates/mt/tests/set_class/test_set_class.rs:68:        assert_eq!(pcs.normal_form(), vec![0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:73:        let pcs = PitchClassSet::new(&[11, 0, 1]);
+crates/mt/tests/set_class/test_set_class.rs:74:        assert_eq!(pcs.normal_form(), vec![11, 0, 1]);
+crates/mt/tests/set_class/test_set_class.rs:80:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:81:        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);
+crates/mt/tests/set_class/test_set_class.rs:86:        let pcs = PitchClassSet::new(&[0, 3, 7]);
+crates/mt/tests/set_class/test_set_class.rs:87:        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);
+crates/mt/tests/set_class/test_set_class.rs:93:        let c = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:94:        let d = PitchClassSet::new(&[2, 6, 9]);
+crates/mt/tests/set_class/test_set_class.rs:95:        assert_eq!(c.prime_form(), d.prime_form());
+crates/mt/tests/set_class/test_set_class.rs:103:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:104:        assert_eq!(pcs.interval_vector(), [0, 0, 1, 1, 1, 0]);
+crates/mt/tests/set_class/test_set_class.rs:111:        let pcs = PitchClassSet::new(&[0, 1, 2]);
+crates/mt/tests/set_class/test_set_class.rs:112:        assert_eq!(pcs.interval_vector(), [2, 1, 0, 0, 0, 0]);
+crates/mt/tests/set_class/test_set_class.rs:118:        let pcs = PitchClassSet::new(&[0, 6]);
+crates/mt/tests/set_class/test_set_class.rs:119:        assert_eq!(pcs.interval_vector(), [0, 0, 0, 0, 0, 1]);
+crates/mt/tests/set_class/test_set_class.rs:124:        let pcs = PitchClassSet::new(&[0, 4, 7]);
+crates/mt/tests/set_class/test_set_class.rs:125:        assert_eq!(pcs.forte_number(), Some("3-11".to_string()));
+crates/mt/tests/set_class/test_set_class.rs:130:        let pcs = PitchClassSet::new(&[0, 3, 6]);
+crates/mt/tests/set_class/test_set_class.rs:131:        assert_eq!(pcs.forte_number(), Some("3-10".to_string()));
+crates/mt/tests/set_class/test_set_class.rs:136:        let pcs = PitchClassSet::new(&[0, 4, 8]);
+crates/mt/tests/set_class/test_set_class.rs:137:        assert_eq!(pcs.forte_number(), Some("3-12".to_string()));
+crates/mt/tests/set_class/test_set_class.rs:142:        let pcs = PitchClassSet::new(&[0, 1, 2]);
+crates/mt/tests/set_class/test_set_class.rs:143:        assert_eq!(pcs.forte_number(), Some("3-1".to_string()));
+crates/mt/tests/set_class/test_set_class.rs:149:        let pcs = PitchClassSet::new(&[0, 3, 6, 9]);
+crates/mt/tests/set_class/test_set_class.rs:150:        assert_eq!(pcs.forte_number(), Some("4-28".to_string()));
+crates/mt/tests/set_class/test_set_class.rs:156:        let pcs = PitchClassSet::new(&[2, 6, 9]);
+crates/mt/tests/set_class/test_set_class.rs:157:        assert_eq!(pcs.forte_number(), Some("3-11".to_string()));
+crates/mt/tests/set_class/test_set_class.rs:162:        let pcs = PitchClassSet::new(&[]);
+crates/mt/tests/set_class/test_set_class.rs:164:        assert_eq!(pcs.normal_form(), Vec::<u8>::new());
+crates/mt/tests/set_class/test_set_class.rs:165:        assert_eq!(pcs.prime_form(), Vec::<u8>::new());
+crates/mt/tests/set_class/test_set_class.rs:166:        assert_eq!(pcs.forte_number(), None);
+crates/mt/tests/set_class/test_set_class.rs:171:        assert_eq!(PitchClassSet::new(&[255]), PitchClassSet::new(&[3]));
+crates/mt/tests/set_class/test_set_class.rs:172:        let set = PitchClassSet::new(&[0, 11]);
+crates/mt/tests/set_class/test_set_class.rs:173:        assert_eq!(set.transpose(u8::MAX), PitchClassSet::new(&[2, 3]));
+crates/mt/tests/set_class/test_set_class.rs:174:        assert_eq!(set.invert(u8::MAX), PitchClassSet::new(&[3, 4]));
+crates/mt/tests/set_class/test_set_class.rs:180:        let set = PitchClassSet::new(&[0, 2, 7]);
+crates/mt/tests/set_class/test_set_class.rs:184:            serde_json::from_value::<PitchClassSet>(value.clone()).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:190:            serde_json::from_value::<PitchClassSet>(unsorted_repeated).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:196:            serde_json::from_value::<PitchClassSet>(with_unknown).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:201:        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+crates/mt/tests/set_class/test_set_class.rs:203:        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+crates/mt/tests/set_class/test_set_class.rs:207:        assert!(serde_json::from_str::<PitchClassSet>(&duplicate).is_err());

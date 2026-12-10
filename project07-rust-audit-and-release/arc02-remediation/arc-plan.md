@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Seven bounded capabilities integrated/pushed through source7b265370; Slice07 is additionally independently accepted at C2/db64eeb6, awaiting Root integration. A04 combined composition remains open. Historical source/status entries remain preserved; the current table and latest dated bubble-up govern.
+Status: active. Eight bounded capabilities independently accepted/integrated/pushed; latest Source4871c6b139049f1cfab44511aa5a909f176bfcb1 integrates exact07/db64eeb6. Combined A04/full finding composition remains open. Root opened the next08 canonical-normal-order set after actual07 revalidation; publication and explicit Source/target dispatch govern execution. Earlier source/status entries remain historical.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -23,8 +23,8 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 05 | A04, delivery1 | Coordinated signed sound, checked producers, core caches/serde and caller plumbing — independently accepted/integrated/pushed source1923fcf |
 | 06 | A04, delivery2 | Composed parser grammar/cursors/UTF-8/precedence and explicit fallback teaching — independently accepted C2/4922d4d5; integrated/pushed sourcecf6d5dd |
 | 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation — independently accepted C2/fd7daa59, integrated/pushed source7b265370; manual/release publication remain later owners |
-| 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy — independently accepted C2/db64eeb6, all9 rows done; unchanged Source overlay awaits Root integration; combined A04 composition remains open |
-| 08 | A13 | Canonical set normal-order packing with preserved T/I/prime/Forte and OTH/export behavior |
+| 07 | A04, delivery3 | Exact scalable generic voice assignment and explicit widths/length/tie policy — independently accepted C2/db64eeb6, all9 rows done; integrated/pushed source4871c6b; combined A04 composition remains open |
+| 08 | A13 | Canonical set normal-order packing — initial slice08-canonical-normal-order open set on actual accepted07/4871c6b;9 rows open, Root publication/dispatch required |
 | 09 | A05 | Coherent finite harmonization/candidate/result repair |
 | 10 | A06 | Exact numeric figured-bass realization |
 | 11 | A07 | Correct documented counterpoint subset |
@@ -183,3 +183,11 @@ A04 remains open until parser06 and assignment07 compose with this capability. N
 3. **Silent-drop and remaining owners:** the bounded07 child is accepted; combined A04/full core findings and A10 composition remain open pending actual combined proof. Result003/harmonization09, set08, figured10, counterpoint11, CLI/examples12, package13, manual/final README14, Arc03/project/release/Operator duties remain separate. All16 findings/15 capability owners and original parent first-five criteria remain intact.
 
 - 2026-12-10 UTC v1.25 — Slice07 records-only C2 independently accepted after exact unchanged165 Source/lock/55 C1 evidence and fresh complete current queries. Current table/child evidence updated because its original assigned capability is now verified; Source integration and combined A04/higher acceptance stay open. Complete C1 failed gate and original prompt/criteria remain preserved. No new slice, scope, API or sequencing amendment.
+
+## Root07 integration and Slice08 issue — 2026-12-10 UTC
+
+Root fully read frozen07 C2 verification/retro, validated all7 evidence/6 records, all9 original criteria/done statuses and complete failure prefixes, then published acceptancea339ebb. Exact reviewed five-path Source was committed/pushed as4871c6b139049f1cfab44511aa5a909f176bfcb1; all165 Git blobs equal db64eeb6 and ignoredlockbd95283 is unchanged, source clean/empty index and remote github exact. See slice07-exact-voice-assignment/artifacts/root-source-integration.json. This accepts/integrates the bounded third core child, not combined A04 composition.
+
+Root promoted the fully adopted08 packet to slice08-canonical-normal-order after complete current165/150 source projection95/7,14 unchanged whole-owner guards, full current set/Forte/tests/wiring/consequential OTH/CLI/README source read and exact4096 fixture schema/invariant check. All16 current Rust-class README fences include2 standalone compile_fail. Existing static-prepared /root/cc08 OpenAI gpt-6-luna/high implements; /root/cdc OpenAI gpt-6.1-sol/high independently reviews. Full four-path Source/absolute-target dispatch follows publication; coherent actual intake then executes without an extra approval. No08 source mutation/native result/acceptance exists at issue; all9 original rows and scope/finite/negative/profile/public/native90LINE proof remain.
+
+- 2026-12-10 UTC v1.26 — Root integrated/pushed accepted07 exactSource4871c6b and opened complete08 initial set after actual accepted07 promotion. Same16 findings/15 capabilities/five-refinement caps/first-five fields/higher gates; no theory/API/dependency/sequence change. A04 combined and all later owners remain open.
