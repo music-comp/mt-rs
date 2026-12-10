@@ -1,0 +1,85 @@
+--- accepted11/crates/mt-cli/tests/cli_tests.rs
++++ C1/crates/mt-cli/tests/cli_tests.rs
+@@ -172,3 +172,82 @@
+     assert_eq!(invalid_mode.stdout, b"");
+     assert_eq!(invalid_mode.stderr, b"error: cannot determine mode\n");
+ }
++
++#[test]
++fn oth_orbit_commands_accept_all_exact_names_case_and_outer_whitespace() {
++    let names = [
++        "Q777", "Q767", "Q787", "Q676", "Q686", "Q878", "Q868", "Q776", "Q877", "Q867", "Q876",
++        "Q788", "Q786", "Q688",
++    ];
++    for name in names {
++        for command in ["modes", "parent-scales"] {
++            for input in [
++                name.to_owned(),
++                name.to_ascii_lowercase(),
++                format!("  {name}  "),
++            ] {
++                let output = mt()
++                    .args(["oth", command, "--orbit", input.as_str()])
++                    .output()
++                    .unwrap();
++                assert_eq!(output.status.code(), Some(0), "{command} {input:?}");
++                assert!(output.stderr.is_empty(), "{command} {input:?}");
++                assert!(!output.stdout.is_empty(), "{command} {input:?}");
++            }
++        }
++    }
++}
++
++#[test]
++fn oth_orbit_commands_reject_non_exact_names_before_stdout() {
++    for (command, input) in [
++        ("modes", ""),
++        ("modes", "Q"),
++        ("modes", "Q777suffix"),
++        ("modes", "prefixQ777"),
++        ("modes", "Q(7,7,7)"),
++        ("modes", "Q999"),
++        ("parent-scales", "Q777suffix"),
++        ("parent-scales", "prefixQ777"),
++        ("parent-scales", ""),
++    ] {
++        let output = mt()
++            .args(["oth", command, "--orbit", input])
++            .output()
++            .unwrap();
++        assert_eq!(output.status.code(), Some(1), "{command} {input:?}");
++        assert!(output.stdout.is_empty(), "{command} {input:?}");
++        let stderr = String::from_utf8_lossy(&output.stderr);
++        assert!(stderr.contains("invalid orbit"), "{stderr}");
++        assert!(stderr.contains(input), "{stderr}");
++    }
++}
++
++#[test]
++fn supplied_orbit_is_checked_before_opening_filter_precedence() {
++    let opening = mt()
++        .args(["oth", "modes", "--opening", "1"])
++        .output()
++        .unwrap();
++    assert_eq!(opening.status.code(), Some(0));
++
++    for orbit in ["Q777", "q777", "  Q777  "] {
++        let combined = mt()
++            .args(["oth", "modes", "--orbit", orbit, "--opening", "1"])
++            .output()
++            .unwrap();
++        assert_eq!(combined.status.code(), Some(0), "{orbit:?}");
++        assert_eq!(combined.stdout, opening.stdout, "{orbit:?}");
++        assert!(combined.stderr.is_empty());
++    }
++
++    for orbit in ["prefixQ777", "Q777suffix", ""] {
++        let combined = mt()
++            .args(["oth", "modes", "--orbit", orbit, "--opening", "1"])
++            .output()
++            .unwrap();
++        assert_eq!(combined.status.code(), Some(1), "{orbit:?}");
++        assert!(combined.stdout.is_empty(), "{orbit:?}");
++        assert!(String::from_utf8_lossy(&combined.stderr).contains("invalid orbit"));
++    }
++}

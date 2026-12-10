@@ -1,0 +1,71 @@
+--- accepted11/crates/mt/examples/distance_matrix.rs
++++ C1/crates/mt/examples/distance_matrix.rs
+@@ -34,36 +34,57 @@
+     format!("{}-{}-{}-{}", pcs[0], pcs[1], pcs[2], pcs[3])
+ }
+ 
+-fn main() {
++fn run() -> String {
+     let space = BaseSpace::new();
+     let chords: Vec<PcChord> = space.chords().to_vec();
+-
+-    println!("source_pcs,source_orbit,target_pcs,target_orbit,distance");
+-
++    let mut output = String::from("source_pcs,source_orbit,target_pcs,target_orbit,distance\n");
+     for source in &chords {
+         let source_orbit = classify_orbit(source)
+             .expect("every chord in the base space is classified into an orbit");
+         let distances = all_distances_from(&space, source);
+-
+-        // Iterate over `chords` (not the HashMap) so row ordering is deterministic.
+         for target in &chords {
+             if target == source {
+                 continue;
+             }
+-            let d = distances
++            let distance = distances
+                 .get(target)
+                 .copied()
+                 .expect("base space is connected; every other chord is reachable");
+             let target_orbit = classify_orbit(target)
+                 .expect("every chord in the base space is classified into an orbit");
+-            println!(
+-                "{},{:?},{},{:?},{}",
++            output.push_str(&format!(
++                "{},{:?},{},{:?},{}\n",
+                 pcs_to_str(&source.pcs()),
+                 source_orbit,
+                 pcs_to_str(&target.pcs()),
+                 target_orbit,
+-                d
+-            );
++                distance
++            ));
++        }
++    }
++    output
++}
++
++fn finish(text: String) -> std::process::ExitCode {
++    use std::io::Write as _;
++    let mut stdout = std::io::stdout().lock();
++    match stdout
++        .write_all(text.as_bytes())
++        .and_then(|()| stdout.flush())
++    {
++        Ok(()) => std::process::ExitCode::SUCCESS,
++        Err(error) if error.kind() == std::io::ErrorKind::BrokenPipe => {
++            std::process::ExitCode::SUCCESS
++        }
++        Err(error) => {
++            let mut stderr = std::io::stderr().lock();
++            let _ = writeln!(stderr, "error: stdout write/flush failed: {error}");
++            let _ = stderr.flush();
++            std::process::ExitCode::from(1)
+         }
+     }
+ }
++
++fn main() -> std::process::ExitCode {
++    finish(run())
++}

@@ -1,0 +1,383 @@
+{
+  "method": "Actual CLI binaries; EFBIG uses regular file plus child-only RLIMIT_FSIZE=0 and ignored SIGXFSZ; pipe has read fd closed before spawn. No injected CLI.",
+  "observations": [
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--help"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "normal",
+      "start_utc": "2026-12-10T13:33:13.600477+00:00",
+      "end_utc": "2026-12-10T13:33:13.823405+00:00",
+      "exit": 0,
+      "stdout_bytes": 366,
+      "stderr": "",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--help"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "efbig",
+      "start_utc": "2026-12-10T13:33:13.827975+00:00",
+      "end_utc": "2026-12-10T13:33:13.832234+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--help"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "closed-pipe",
+      "start_utc": "2026-12-10T13:33:13.837314+00:00",
+      "end_utc": "2026-12-10T13:33:13.841167+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "normal",
+      "start_utc": "2026-12-10T13:33:13.846035+00:00",
+      "end_utc": "2026-12-10T13:33:13.849395+00:00",
+      "exit": 0,
+      "stdout_bytes": 9,
+      "stderr": "",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "efbig",
+      "start_utc": "2026-12-10T13:33:13.854322+00:00",
+      "end_utc": "2026-12-10T13:33:13.858178+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "closed-pipe",
+      "start_utc": "2026-12-10T13:33:13.863246+00:00",
+      "end_utc": "2026-12-10T13:33:13.866028+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "oth",
+        "modes",
+        "--opening",
+        "1"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "normal",
+      "start_utc": "2026-12-10T13:33:13.870836+00:00",
+      "end_utc": "2026-12-10T13:33:13.874499+00:00",
+      "exit": 0,
+      "stdout_bytes": 358,
+      "stderr": "",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "oth",
+        "modes",
+        "--opening",
+        "1"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "efbig",
+      "start_utc": "2026-12-10T13:33:13.879141+00:00",
+      "end_utc": "2026-12-10T13:33:13.883091+00:00",
+      "exit": 1,
+      "stdout_bytes": 0,
+      "stderr": "error: output failed: File too large (os error 27)\n",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "oth",
+        "modes",
+        "--opening",
+        "1"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "closed-pipe",
+      "start_utc": "2026-12-10T13:33:13.887947+00:00",
+      "end_utc": "2026-12-10T13:33:13.891092+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--not-an-option"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "normal",
+      "start_utc": "2026-12-10T13:33:13.895795+00:00",
+      "end_utc": "2026-12-10T13:33:13.899022+00:00",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr": "error: unexpected argument '--not-an-option' found\n\nUsage: mt <COMMAND>\n\nFor more information, try '--help'.\n",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--not-an-option"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "efbig",
+      "start_utc": "2026-12-10T13:33:13.903744+00:00",
+      "end_utc": "2026-12-10T13:33:13.907321+00:00",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr": "error: unexpected argument '--not-an-option' found\n\nUsage: mt <COMMAND>\n\nFor more information, try '--help'.\n",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/debug/mt",
+        "--not-an-option"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "debug",
+      "mode": "closed-pipe",
+      "start_utc": "2026-12-10T13:33:13.912064+00:00",
+      "end_utc": "2026-12-10T13:33:13.915050+00:00",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr": "error: unexpected argument '--not-an-option' found\n\nUsage: mt <COMMAND>\n\nFor more information, try '--help'.\n",
+      "binary_sha256": "a41e5f03f07fd9dfab4ff801de3fd79fb79862f86d18ce3da82aa9fc7b1ae3eb"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--help"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "normal",
+      "start_utc": "2026-12-10T13:33:13.919503+00:00",
+      "end_utc": "2026-12-10T13:33:14.053730+00:00",
+      "exit": 0,
+      "stdout_bytes": 366,
+      "stderr": "",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--help"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "efbig",
+      "start_utc": "2026-12-10T13:33:14.055294+00:00",
+      "end_utc": "2026-12-10T13:33:14.058734+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--help"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "closed-pipe",
+      "start_utc": "2026-12-10T13:33:14.060259+00:00",
+      "end_utc": "2026-12-10T13:33:14.063112+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "normal",
+      "start_utc": "2026-12-10T13:33:14.064696+00:00",
+      "end_utc": "2026-12-10T13:33:14.067660+00:00",
+      "exit": 0,
+      "stdout_bytes": 9,
+      "stderr": "",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "efbig",
+      "start_utc": "2026-12-10T13:33:14.069376+00:00",
+      "end_utc": "2026-12-10T13:33:14.072461+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "closed-pipe",
+      "start_utc": "2026-12-10T13:33:14.074181+00:00",
+      "end_utc": "2026-12-10T13:33:14.077285+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "oth",
+        "modes",
+        "--opening",
+        "1"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "normal",
+      "start_utc": "2026-12-10T13:33:14.078939+00:00",
+      "end_utc": "2026-12-10T13:33:14.081593+00:00",
+      "exit": 0,
+      "stdout_bytes": 358,
+      "stderr": "",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "oth",
+        "modes",
+        "--opening",
+        "1"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "efbig",
+      "start_utc": "2026-12-10T13:33:14.083189+00:00",
+      "end_utc": "2026-12-10T13:33:14.086477+00:00",
+      "exit": 1,
+      "stdout_bytes": 0,
+      "stderr": "error: output failed: File too large (os error 27)\n",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "oth",
+        "modes",
+        "--opening",
+        "1"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "closed-pipe",
+      "start_utc": "2026-12-10T13:33:14.088167+00:00",
+      "end_utc": "2026-12-10T13:33:14.091047+00:00",
+      "exit": 0,
+      "stdout_bytes": 0,
+      "stderr": "",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--not-an-option"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "normal",
+      "start_utc": "2026-12-10T13:33:14.092614+00:00",
+      "end_utc": "2026-12-10T13:33:14.095434+00:00",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr": "error: unexpected argument '--not-an-option' found\n\nUsage: mt <COMMAND>\n\nFor more information, try '--help'.\n",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--not-an-option"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "efbig",
+      "start_utc": "2026-12-10T13:33:14.097019+00:00",
+      "end_utc": "2026-12-10T13:33:14.101134+00:00",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr": "error: unexpected argument '--not-an-option' found\n\nUsage: mt <COMMAND>\n\nFor more information, try '--help'.\n",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    },
+    {
+      "argv": [
+        "/private/tmp/mt-rs-cdc12-target/release/mt",
+        "--not-an-option"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "profile": "release",
+      "mode": "closed-pipe",
+      "start_utc": "2026-12-10T13:33:14.102923+00:00",
+      "end_utc": "2026-12-10T13:33:14.106389+00:00",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr": "error: unexpected argument '--not-an-option' found\n\nUsage: mt <COMMAND>\n\nFor more information, try '--help'.\n",
+      "binary_sha256": "b9b5c1ded1275797cb5812ad658058ad77753d749ac1e175a2632d695e512efa"
+    }
+  ]
+}

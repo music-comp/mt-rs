@@ -1,0 +1,31 @@
+--- accepted11/README.md
++++ C1/README.md
+@@ -743,7 +743,10 @@
+ 
+ Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`
+ 
+-The `mt harmonize` CLI subcommand arrives in v0.6.x with the CLI integration bundle.
++For melody harmonization, run the existing `harmonize_melody` example with
++`cargo run -p music-comp-mt --example harmonize_melody`. It uses the fixed
++seven-note melody and prints the three supported scope analyses; there is no
++`mt harmonize` CLI subcommand.
+ 
+ ### Open Tone Harmony CLI Commands
+ 
+@@ -763,6 +766,16 @@
+ mt oth geodesic-distribution --from-pcs "0,2,6,8"           # by pitch classes
+ mt oth geodesic-distribution --from "C,G,D,A" --format json # machine-readable JSON
+ ```
++
++When `oth modes` receives both `--orbit` and `--opening`, it validates the
++Orbit name and then shows the opening-filter result. Orbit names must be one of
++the fourteen exact names such as `Q777`; prefixes, suffixes, and display forms
++such as `Q(7,7,7)` are rejected. The JSON export's `representative_pcs` records
++the chosen orbit recipe, while `prime_form` is the zero-based normal form of
++that pitch-class set. `oth verify` reports the known multiset collisions as
++informational and says explicitly that uniqueness did not pass. A broken pipe
++from direct stdout is a quiet successful exit; argument, verification, file,
++and encoding errors retain their failure status.
+ 
+ ### Runnable Examples
+ 

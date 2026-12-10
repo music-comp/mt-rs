@@ -1,0 +1,1448 @@
+{
+  "pattern": "\\b(CliError|parse_orbit|run_oth_verify|run_oth_export|prime_form|representative_pcs|render_geodesic|export_midi|get_flag|parse_sort_mode|bpm|duration|TimeSignature)\\b|u7::new|u24::new|u28::new|process::exit|println!|print!",
+  "population": [
+    "CLAUDE.md",
+    "README.md",
+    "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "crates/mt-cli/src/cli.rs",
+    "crates/mt-cli/src/main.rs",
+    "crates/mt-cli/tests/cli_tests.rs",
+    "crates/mt/examples/distance_matrix.rs",
+    "crates/mt/examples/farthest.rs",
+    "crates/mt/examples/geodesic.rs",
+    "crates/mt/examples/harmonize_melody.rs",
+    "crates/mt/examples/orbit_progression.rs",
+    "crates/mt/examples/oth_ridge_verify.rs",
+    "crates/mt/examples/support/mod.rs",
+    "crates/mt/src/analysis/mod.rs",
+    "crates/mt/src/analysis/roman.rs",
+    "crates/mt/src/analysis/secondary.rs",
+    "crates/mt/src/chord/errors.rs",
+    "crates/mt/src/chord/mod.rs",
+    "crates/mt/src/chord/number.rs",
+    "crates/mt/src/chord/quality.rs",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/harmonize/candidates.rs",
+    "crates/mt/src/harmonize/canonicalize.rs",
+    "crates/mt/src/harmonize/functional.rs",
+    "crates/mt/src/harmonize/mod.rs",
+    "crates/mt/src/harmonize/viterbi.rs",
+    "crates/mt/src/harmony/common_tones.rs",
+    "crates/mt/src/harmony/compatibility.rs",
+    "crates/mt/src/harmony/diatonic.rs",
+    "crates/mt/src/harmony/mod.rs",
+    "crates/mt/src/harmony/pivot.rs",
+    "crates/mt/src/interval/errors.rs",
+    "crates/mt/src/interval/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/src/neo_riemannian/mod.rs",
+    "crates/mt/src/note/errors.rs",
+    "crates/mt/src/note/key_signature.rs",
+    "crates/mt/src/note/mod.rs",
+    "crates/mt/src/note/pitch.rs",
+    "crates/mt/src/note/pitch_symbol.rs",
+    "crates/mt/src/quartal/centrality.rs",
+    "crates/mt/src/quartal/constructors.rs",
+    "crates/mt/src/quartal/conversion.rs",
+    "crates/mt/src/quartal/display.rs",
+    "crates/mt/src/quartal/duality.rs",
+    "crates/mt/src/quartal/error.rs",
+    "crates/mt/src/quartal/functional.rs",
+    "crates/mt/src/quartal/interval.rs",
+    "crates/mt/src/quartal/mod.rs",
+    "crates/mt/src/quartal/modes.rs",
+    "crates/mt/src/quartal/orbit.rs",
+    "crates/mt/src/quartal/types.rs",
+    "crates/mt/src/quartal/verification.rs",
+    "crates/mt/src/quartal/voicing.rs",
+    "crates/mt/src/quintal/base_space.rs",
+    "crates/mt/src/quintal/centrality.rs",
+    "crates/mt/src/quintal/constructors.rs",
+    "crates/mt/src/quintal/display.rs",
+    "crates/mt/src/quintal/distance.rs",
+    "crates/mt/src/quintal/duality.rs",
+    "crates/mt/src/quintal/error.rs",
+    "crates/mt/src/quintal/fiber.rs",
+    "crates/mt/src/quintal/functional.rs",
+    "crates/mt/src/quintal/geodesics.rs",
+    "crates/mt/src/quintal/group.rs",
+    "crates/mt/src/quintal/mod.rs",
+    "crates/mt/src/quintal/modes.rs",
+    "crates/mt/src/quintal/orbit.rs",
+    "crates/mt/src/quintal/stack.rs",
+    "crates/mt/src/quintal/types.rs",
+    "crates/mt/src/quintal/verification.rs",
+    "crates/mt/src/scale/errors.rs",
+    "crates/mt/src/scale/mod.rs",
+    "crates/mt/src/scale/mode.rs",
+    "crates/mt/src/scale/scale_type.rs",
+    "crates/mt/src/set_class/forte.rs",
+    "crates/mt/src/set_class/mod.rs",
+    "crates/mt/src/voice_leading/min_l1.rs",
+    "crates/mt/src/voice_leading/mod.rs",
+    "crates/mt/tests/analysis/mod.rs",
+    "crates/mt/tests/analysis/test_roman.rs",
+    "crates/mt/tests/analysis/test_secondary.rs",
+    "crates/mt/tests/chord/test_chord.rs",
+    "crates/mt/tests/chord/test_enharmonics.rs",
+    "crates/mt/tests/chord/test_identify.rs",
+    "crates/mt/tests/chord/test_number.rs",
+    "crates/mt/tests/chord/test_quality.rs",
+    "crates/mt/tests/chord/test_regex.rs",
+    "crates/mt/tests/counterpoint/mod.rs",
+    "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "crates/mt/tests/coverage.rs",
+    "crates/mt/tests/figured_bass/mod.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "crates/mt/tests/harmonize/mod.rs",
+    "crates/mt/tests/harmonize/test_harmonize.rs",
+    "crates/mt/tests/harmony/mod.rs",
+    "crates/mt/tests/harmony/test_common_tones.rs",
+    "crates/mt/tests/harmony/test_compatibility.rs",
+    "crates/mt/tests/harmony/test_diatonic.rs",
+    "crates/mt/tests/harmony/test_pivot.rs",
+    "crates/mt/tests/interval/test_between.rs",
+    "crates/mt/tests/interval/test_compound.rs",
+    "crates/mt/tests/interval/test_interval.rs",
+    "crates/mt/tests/neo_riemannian/mod.rs",
+    "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "crates/mt/tests/note/test_enharmonic.rs",
+    "crates/mt/tests/note/test_key_signature.rs",
+    "crates/mt/tests/note/test_note.rs",
+    "crates/mt/tests/note/test_notes_trait.rs",
+    "crates/mt/tests/note/test_pitch.rs",
+    "crates/mt/tests/note/test_pitch_symbol.rs",
+    "crates/mt/tests/quartal/mod.rs",
+    "crates/mt/tests/quartal/test_centrality.rs",
+    "crates/mt/tests/quartal/test_constructors.rs",
+    "crates/mt/tests/quartal/test_display.rs",
+    "crates/mt/tests/quartal/test_duality.rs",
+    "crates/mt/tests/quartal/test_functional.rs",
+    "crates/mt/tests/quartal/test_modes.rs",
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "crates/mt/tests/quartal/test_root_constructors.rs",
+    "crates/mt/tests/quartal/test_types.rs",
+    "crates/mt/tests/quartal/test_verification.rs",
+    "crates/mt/tests/quartal/test_voicing.rs",
+    "crates/mt/tests/quintal/mod.rs",
+    "crates/mt/tests/quintal/test_base_space.rs",
+    "crates/mt/tests/quintal/test_centrality.rs",
+    "crates/mt/tests/quintal/test_constructors.rs",
+    "crates/mt/tests/quintal/test_display.rs",
+    "crates/mt/tests/quintal/test_distance.rs",
+    "crates/mt/tests/quintal/test_distance_matrix.rs",
+    "crates/mt/tests/quintal/test_duality.rs",
+    "crates/mt/tests/quintal/test_fiber.rs",
+    "crates/mt/tests/quintal/test_fiber_orbits.rs",
+    "crates/mt/tests/quintal/test_geodesics.rs",
+    "crates/mt/tests/quintal/test_modes.rs",
+    "crates/mt/tests/quintal/test_orbit.rs",
+    "crates/mt/tests/quintal/test_stack_contract.rs",
+    "crates/mt/tests/quintal/test_types.rs",
+    "crates/mt/tests/quintal/test_verification.rs",
+    "crates/mt/tests/scale/test_additional_scales.rs",
+    "crates/mt/tests/scale/test_exotic_scales.rs",
+    "crates/mt/tests/scale/test_identify.rs",
+    "crates/mt/tests/scale/test_regex.rs",
+    "crates/mt/tests/scale/test_scale.rs",
+    "crates/mt/tests/set_class/mod.rs",
+    "crates/mt/tests/set_class/test_set_class.rs",
+    "crates/mt/tests/tests.rs",
+    "crates/mt/tests/voice_leading/mod.rs",
+    "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "crates/mt/tests/voice_leading/test_voice_leading.rs"
+  ],
+  "rows": [
+    {
+      "path": "README.md",
+      "line": 513,
+      "text": "assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);"
+    },
+    {
+      "path": "README.md",
+      "line": 519,
+      "text": "assert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);"
+    },
+    {
+      "path": "README.md",
+      "line": 738,
+      "text": "println!(\"Best progression: {} semitones total movement\", results[0].total_movement());"
+    },
+    {
+      "path": "README.md",
+      "line": 740,
+      "text": "    println!(\"  {:?}\", chord.pitches());"
+    },
+    {
+      "path": "README.md",
+      "line": 773,
+      "text": "such as `Q(7,7,7)` are rejected. The JSON export's `representative_pcs` records"
+    },
+    {
+      "path": "README.md",
+      "line": 774,
+      "text": "the chosen orbit recipe, while `prime_form` is the zero-based normal form of"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 158,
+      "text": "pub enum CliError {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 168,
+      "text": "impl fmt::Display for CliError {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 171,
+      "text": "            CliError::Scale(msg) => write!(f, \"{}\", msg),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 172,
+      "text": "            CliError::Chord(msg) => write!(f, \"{}\", msg),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 173,
+      "text": "            CliError::MissingArgs(msg) => write!(f, \"{}\", msg),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 174,
+      "text": "            CliError::Oth(msg) => write!(f, \"{}\", msg),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 175,
+      "text": "            CliError::InvalidOrbit { input, reason } => {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 178,
+      "text": "            CliError::Verification(error) => write!(f, \"verification failed: {error}\"),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 179,
+      "text": "            CliError::Output(error) => write!(f, \"output failed: {error}\"),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 184,
+      "text": "impl Error for CliError {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 187,
+      "text": "            CliError::Verification(error) => Some(error),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 188,
+      "text": "            CliError::Output(error) => Some(error),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 189,
+      "text": "            CliError::Scale(_)"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 190,
+      "text": "            | CliError::Chord(_)"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 191,
+      "text": "            | CliError::MissingArgs(_)"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 192,
+      "text": "            | CliError::Oth(_)"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 193,
+      "text": "            | CliError::InvalidOrbit { .. } => None,"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 199,
+      "text": "pub fn run(cli: Cli) -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 215,
+      "text": ") -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 225,
+      "text": "        return Err(CliError::MissingArgs("
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 240,
+      "text": "            .map_err(|e| CliError::Scale(e.to_string())),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 241,
+      "text": "        Err(e) => Err(CliError::Scale(format!(\"{}\", e))),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 245,
+      "text": "fn run_chord(action: Option<ChordAction>, args: Vec<String>) -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 255,
+      "text": "        return Err(CliError::MissingArgs("
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 264,
+      "text": "            .map_err(|e| CliError::Chord(e.to_string())),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 265,
+      "text": "        Err(e) => Err(CliError::Chord(format!(\"{}\", e))),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 275,
+      "text": "/// Returns [`CliError::InvalidOrbit`] with the original input and parser reason"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 277,
+      "text": "fn parse_orbit(s: &str) -> Result<Orbit, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 278,
+      "text": "    s.parse::<Orbit>().map_err(|reason| CliError::InvalidOrbit {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 315,
+      "text": "fn run_oth(action: OthAction) -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 320,
+      "text": "        OthAction::Verify => run_oth_verify(),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 321,
+      "text": "        OthAction::Export => run_oth_export(),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 333,
+      "text": ") -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 335,
+      "text": "    let parsed_orbit = orbit_filter.as_deref().map(parse_orbit).transpose()?;"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 443,
+      "text": "fn run_oth_orbits() -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 461,
+      "text": "fn run_oth_parent_scales(orbit_filter: Option<String>) -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 465,
+      "text": "        let orbit = parse_orbit(&orbit_str)?;"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 469,
+      "text": "            .map_err(|e| CliError::Oth(format!(\"parent-scale analysis failed: {e}\")))?;"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 505,
+      "text": "fn run_oth_export() -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 536,
+      "text": "        prime_form: Vec<u8>,"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 537,
+      "text": "        representative_pcs: [u8; 4],"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 601,
+      "text": "                .map_err(|e| CliError::Oth(format!(\"parent-scale analysis failed: {e}\")))?;"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 632,
+      "text": "                prime_form: PitchClassSet::new(&repr_pcs).prime_form(),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 633,
+      "text": "                representative_pcs: repr_pcs,"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 661,
+      "text": "    serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!(\"JSON error: {}\", e)))"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 667,
+      "text": ") -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 677,
+      "text": "        Err(error) => return Err(CliError::Verification(error)),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 681,
+      "text": "        Err(error) => return Err(CliError::Verification(error)),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 698,
+      "text": "/// Returns [`CliError::Verification`] for every unrecognized collision or"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 701,
+      "text": "fn run_oth_verify() -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 712,
+      "text": "fn parse_four<F>(input: &str, parse_token: F, label: &str) -> Result<[u8; 4], CliError>"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 718,
+      "text": "        return Err(CliError::Oth(format!("
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 727,
+      "text": "            parse_token(tok).ok_or_else(|| CliError::Oth(format!(\"invalid {label} {:?}\", tok)))?;"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 736,
+      "text": ") -> Result<PcChord, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 749,
+      "text": "            return Err(CliError::Oth("
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 755,
+      "text": "        .map_err(|e| CliError::Oth(format!(\"invalid source chord {:?}: {e:?}\", pcs)))"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 796,
+      "text": ") -> Result<String, CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 800,
+      "text": "        .ok_or_else(|| CliError::Oth(\"source chord is not in the base space\".into()))?;"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 808,
+      "text": "            .map_err(|e| CliError::Oth(format!(\"json serialization failed: {e}\"))),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 844,
+      "text": "    // \u2500\u2500\u2500 parse_orbit \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 848,
+      "text": "        let orbit = parse_orbit(\"Q777\").unwrap();"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 854,
+      "text": "        let orbit = parse_orbit(\"Q686\").unwrap();"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 861,
+      "text": "            parse_orbit(\"Q999\"),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 862,
+      "text": "            Err(CliError::InvalidOrbit { input, .. }) if input == \"Q999\""
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 873,
+      "text": "            let orbit = parse_orbit(name).unwrap();"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 874,
+      "text": "            assert_eq!(parse_orbit(&name.to_ascii_lowercase()).unwrap(), orbit);"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 875,
+      "text": "            assert_eq!(parse_orbit(&format!(\"  {name}\\t\")).unwrap(), orbit);"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 884,
+      "text": "                    parse_orbit(input),"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 885,
+      "text": "                    Err(CliError::InvalidOrbit { input: ref actual, .. }) if actual == input"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 894,
+      "text": "        let error = parse_orbit(\"Q777suffix\").unwrap_err();"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 895,
+      "text": "        assert!(matches!(&error, CliError::InvalidOrbit { input, reason }"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 900,
+      "text": "    // \u2500\u2500\u2500 run_oth_verify \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 904,
+      "text": "        let output = run_oth_verify().unwrap();"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 966,
+      "text": "        assert!(matches!(result, Err(CliError::InvalidOrbit { .. })));"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 974,
+      "text": "                Err(CliError::InvalidOrbit { .. })"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1026,
+      "text": "                CliError::Verification(ModeError::MultisetCollision { .. })"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1045,
+      "text": "            assert!(matches!(error, CliError::Verification(_)));"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1092,
+      "text": "    // \u2500\u2500\u2500 run_oth_export \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1096,
+      "text": "        let output = run_oth_export().unwrap();"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1112,
+      "text": "        let output = run_oth_export().unwrap();"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1147,
+      "text": "        let output = run_oth_export().unwrap();"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1162,
+      "text": "                orbit[\"representative_pcs\"],"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1165,
+      "text": "            assert_eq!(orbit[\"prime_form\"], serde_json::json!(prime.to_vec()));"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1185,
+      "text": "    // \u2500\u2500\u2500 CliError display \u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1189,
+      "text": "        let err = CliError::Oth(\"test error\".into());"
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1337,
+      "text": "    /// Invalid note token returns a `CliError::Oth` mentioning the failure."
+    },
+    {
+      "path": "crates/mt-cli/src/cli.rs",
+      "line": 1361,
+      "text": "    /// Invalid pitch-class token via `--from-pcs` returns a `CliError::Oth`"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 4,
+      "text": "use cli::{run, Cli, CliError};"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 12,
+      "text": "/// Returns `CliError::Output` when either writing or flushing fails."
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 13,
+      "text": "fn write_output(mut out: impl Write, text: &str) -> Result<(), CliError> {"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 14,
+      "text": "    out.write_all(text.as_bytes()).map_err(CliError::Output)?;"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 15,
+      "text": "    out.flush().map_err(CliError::Output)"
+    },
+    {
+      "path": "crates/mt-cli/src/main.rs",
+      "line": 44,
+      "text": "        Err(CliError::Output(error)) if error.kind() == io::ErrorKind::BrokenPipe => {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 36,
+      "text": "    export_midi: Option<PathBuf>,"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 38,
+      "text": "    bpm: u32,"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 53,
+      "text": "        let (mut export_midi, mut duration, mut bpm) = (None, None, None);"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 106,
+      "text": "                    if export_midi.is_some() {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 109,
+      "text": "                    export_midi = Some(PathBuf::from(take_value(&mut args, \"--export-midi\")?));"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 111,
+      "text": "                \"--duration\" => {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 112,
+      "text": "                    if duration.is_some() {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 115,
+      "text": "                    duration = Some(take_value(&mut args, \"--duration\")?);"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 117,
+      "text": "                \"--bpm\" => {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 118,
+      "text": "                    if bpm.is_some() {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 121,
+      "text": "                    bpm = Some(parse_value::<u32>("
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 122,
+      "text": "                        \"--bpm\","
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 123,
+      "text": "                        take_value(&mut args, \"--bpm\")?,"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 153,
+      "text": "        let duration_beats = match duration.as_deref().unwrap_or(\"whole\") {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 159,
+      "text": "                    \"--duration\","
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 165,
+      "text": "        let bpm = bpm.unwrap_or(120);"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 166,
+      "text": "        tempo_for_bpm(bpm)"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 167,
+      "text": "            .map_err(|error| invalid_value(\"--bpm\", &bpm.to_string(), error.to_string()))?;"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 173,
+      "text": "            export_midi,"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 175,
+      "text": "            bpm,"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 346,
+      "text": "fn render_geodesic("
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 468,
+      "text": "    bpm: u32,"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 476,
+      "text": "    let tempo = tempo_for_bpm(bpm)?;"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 479,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 480,
+      "text": "            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 483,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 487,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 492,
+      "text": "        delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 503,
+      "text": "                delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 518,
+      "text": "                    midly::num::u28::new(0)"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 531,
+      "text": "        delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 598,
+      "text": "        .map(|one_path| render_geodesic(one_path, &start_vc, &end_vc, args.allow_inversions))"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 622,
+      "text": "    if let Some(destination) = &args.export_midi {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 623,
+      "text": "        let bytes = encode_midi(&rendered[0].0, args.bpm, args.duration_beats)?;"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 672,
+      "text": "        for flag in [\"--export-midi\", \"--duration\", \"--bpm\"] {"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 684,
+      "text": "                \"--bpm\","
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 687,
+      "text": "                \"--duration\","
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 694,
+      "text": "        assert_eq!(parsed.bpm, 120);"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 699,
+      "text": "                .chain([\"--list-all\", \"--bpm\"])"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 704,
+      "text": "        assert!(Args::parse(base.into_iter().chain([\"--bpm\", \"-1\"]).map(str::to_owned)).is_err());"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 738,
+      "text": "            render_geodesic(&[set], &c3, &c3, false).unwrap(),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 743,
+      "text": "            render_geodesic(&[set], &c3, &c4, false),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 747,
+      "text": "            render_geodesic(&[], &c3, &c3, false),"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 761,
+      "text": "        let error = render_geodesic(&path, &start, &end, false).unwrap_err();"
+    },
+    {
+      "path": "crates/mt/examples/geodesic.rs",
+      "line": 789,
+      "text": "        let (voicings, total) = render_geodesic(&fixed_path, &start, &end, false).unwrap();"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 39,
+      "text": "    export_midi: Option<PathBuf>,"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 45,
+      "text": "    let mut export_midi = None;"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 69,
+      "text": "            if export_midi.is_some() {"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 72,
+      "text": "            export_midi = Some(PathBuf::from(support::take_value("
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 82,
+      "text": "        export_midi,"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 246,
+      "text": "/// Returns raw-key, numerator, tick-duration, or midly encoding failures."
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 255,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 256,
+      "text": "            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(numerator, 3, 24, 8)),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 259,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 263,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 268,
+      "text": "        delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 279,
+      "text": "                delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 301,
+      "text": "        delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 305,
+      "text": "        delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 317,
+      "text": "                    delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 332,
+      "text": "                        midly::num::u28::new(0)"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 346,
+      "text": "        delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 427,
+      "text": "    if let Some(path) = &args.export_midi {"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 502,
+      "text": "            export_midi: None,"
+    },
+    {
+      "path": "crates/mt/examples/harmonize_melody.rs",
+      "line": 529,
+      "text": "            TrackEventKind::Meta(MetaMessage::TimeSignature(7, 3, 24, 8))"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 36,
+      "text": "    export_midi: Option<PathBuf>,"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 38,
+      "text": "    bpm: u32,"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 54,
+      "text": "        let mut export_midi = None;"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 55,
+      "text": "        let mut duration = None;"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 56,
+      "text": "        let mut bpm = None;"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 82,
+      "text": "                    if export_midi.is_some() {"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 85,
+      "text": "                    export_midi = Some(PathBuf::from(take_value(&mut args, \"--export-midi\")?));"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 87,
+      "text": "                \"--duration\" => {"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 88,
+      "text": "                    if duration.is_some() {"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 91,
+      "text": "                    duration = Some(take_value(&mut args, \"--duration\")?);"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 93,
+      "text": "                \"--bpm\" => {"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 94,
+      "text": "                    if bpm.is_some() {"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 97,
+      "text": "                    bpm = Some(parse_value::<u32>("
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 98,
+      "text": "                        \"--bpm\","
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 99,
+      "text": "                        take_value(&mut args, \"--bpm\")?,"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 118,
+      "text": "        let duration_beats = match duration.as_deref().unwrap_or(\"whole\") {"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 124,
+      "text": "                    \"--duration\","
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 138,
+      "text": "        let bpm = bpm.unwrap_or(120);"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 139,
+      "text": "        tempo_for_bpm(bpm)"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 140,
+      "text": "            .map_err(|error| invalid_value(\"--bpm\", &bpm.to_string(), error.to_string()))?;"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 145,
+      "text": "            export_midi,"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 147,
+      "text": "            bpm,"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 388,
+      "text": "    bpm: u32,"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 396,
+      "text": "    let tempo = tempo_for_bpm(bpm)?;"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 399,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 400,
+      "text": "            kind: TrackEventKind::Meta(MetaMessage::TimeSignature(4, 2, 24, 8)),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 403,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 407,
+      "text": "            delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 412,
+      "text": "        delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 423,
+      "text": "                delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 438,
+      "text": "                    midly::num::u28::new(0)"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 451,
+      "text": "        delta: midly::num::u28::new(0),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 518,
+      "text": "    if let Some(path) = &args.export_midi {"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 519,
+      "text": "        let bytes = encode_midi(&progression, args.bpm, args.duration_beats)?;"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 601,
+      "text": "            \"--duration\","
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 602,
+      "text": "            \"--bpm\","
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 625,
+      "text": "            (\"--bpm\", \"-1\"),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 626,
+      "text": "            (\"--bpm\", \"999999999999\"),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 628,
+      "text": "            (\"--duration\", \"eighth\"),"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 642,
+      "text": "        for (duration, beats) in [(\"whole\", 4), (\"half\", 2), (\"quarter\", 1)] {"
+    },
+    {
+      "path": "crates/mt/examples/orbit_progression.rs",
+      "line": 644,
+      "text": "                Args::parse([\"--input\", \"f\", \"--duration\", duration].map(str::to_owned))"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 207,
+      "text": "    Ok(u7::new(raw as u8))"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 210,
+      "text": "/// Validate a positive MIDI note duration before constructing `u28`."
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 218,
+      "text": "            field: \"note duration\","
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 223,
+      "text": "    Ok(u28::new(raw as u32))"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 239,
+      "text": "    Ok(u24::new(raw as u32))"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 247,
+      "text": "pub fn tempo_for_bpm(bpm: u32) -> Result<u24, ExampleError> {"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 248,
+      "text": "    if !(4..=60_000_000).contains(&bpm) {"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 251,
+      "text": "            value: u64::from(bpm),"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 255,
+      "text": "    let micros = 60_000_000_u64 / u64::from(bpm);"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 365,
+      "text": "        for bpm in [0, 1, 2, 3, 60_000_001, u32::MAX] {"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 366,
+      "text": "            assert!(tempo_for_bpm(bpm).is_err(), \"accepted bpm {bpm}\");"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 376,
+      "text": "            take_value(&mut args, \"--bpm\"),"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 381,
+      "text": "        let error = parse_value::<u32>(\"--bpm\", \"not-a-number\".to_owned()).unwrap_err();"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 385,
+      "text": "        let error = parse_value::<u32>(\"--bpm\", \"-1\".to_owned()).unwrap_err();"
+    },
+    {
+      "path": "crates/mt/examples/support/mod.rs",
+      "line": 447,
+      "text": "        let invalid = invalid_value(\"--duration\", \"bad\", \"fixture\");"
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 124,
+      "text": "        eprintln!("
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 136,
+      "text": "        eprintln!("
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 148,
+      "text": "        eprintln!("
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 161,
+      "text": "        eprintln!("
+    },
+    {
+      "path": "crates/mt/src/harmonize/candidates.rs",
+      "line": 195,
+      "text": "        eprintln!("
+    },
+    {
+      "path": "crates/mt/src/harmonize/functional.rs",
+      "line": 275,
+      "text": "        eprintln!(\"cadence matches: {:?}\", matches);"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 114,
+      "text": "        eprintln!(\"single_layer_single: {:?}\", results);"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 132,
+      "text": "        eprintln!(\"edges: a\u2192c={}, b\u2192c={}\", ac, bc);"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 136,
+      "text": "        eprintln!("
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 155,
+      "text": "        eprintln!(\"same_candidate: {:?}\", results);"
+    },
+    {
+      "path": "crates/mt/src/harmonize/viterbi.rs",
+      "line": 181,
+      "text": "        eprintln!("
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "line": 2,
+      "text": "pub fn lookup(prime_form: &[u8]) -> Option<String> {"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "line": 3,
+      "text": "    let card = prime_form.len();"
+    },
+    {
+      "path": "crates/mt/src/set_class/forte.rs",
+      "line": 10,
+      "text": "        if pf == prime_form {"
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "line": 84,
+      "text": "    pub fn prime_form(&self) -> Vec<u8> {"
+    },
+    {
+      "path": "crates/mt/src/set_class/mod.rs",
+      "line": 126,
+      "text": "        let pf = self.prime_form();"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 182,
+      "text": "    eprintln!(\"\\n=== Fiber-Orbit Verification Results ===\");"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 183,
+      "text": "    eprintln!("
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 187,
+      "text": "    eprintln!("
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 191,
+      "text": "    eprintln!("
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 197,
+      "text": "        eprintln!(\"\\nAll 228 PcChords verified:\");"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 198,
+      "text": "        eprintln!(\"  - exactly 1 quintal T1 orbit per chord\");"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 199,
+      "text": "        eprintln!(\"  - exactly 1 quartal T1 orbit per chord\");"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 200,
+      "text": "        eprintln!(\"  - orbits are disjoint\");"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 201,
+      "text": "        eprintln!(\"  - 8 distinct VoicedChords per chord modulo octave\");"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 203,
+      "text": "        eprintln!(\"\\n{} failures:\", failures.len());"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_fiber_orbits.rs",
+      "line": 205,
+      "text": "            eprintln!(\"  {}\", f);"
+    },
+    {
+      "path": "crates/mt/tests/quintal/test_modes.rs",
+      "line": 189,
+      "text": "            eprintln!(\"{}: {} modes, steps={:?}\", o, n, orbit_step_sequence(o));"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 202,
+      "text": "            let actual_prime = set.prime_form();"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 287,
+      "text": "            assert_eq!(set.prime_form(), prime, \"prime form for {prime:?}\");"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 318,
+      "text": "            let representative_pcs = orbit_modes.modes()[0].pcs_from_c();"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 320,
+      "text": "                representative_pcs, representative,"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 324,
+      "text": "            let set = PitchClassSet::new(&representative_pcs);"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 325,
+      "text": "            assert_eq!(set.prime_form(), expected_prime, \"prime for {orbit:?}\");"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 338,
+      "text": "        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 344,
+      "text": "        assert_eq!(pcs.prime_form(), vec![0, 3, 7]);"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 352,
+      "text": "        assert_eq!(c.prime_form(), d.prime_form());"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 422,
+      "text": "        assert_eq!(pcs.prime_form(), Vec::<u8>::new());"
+    }
+  ]
+}
