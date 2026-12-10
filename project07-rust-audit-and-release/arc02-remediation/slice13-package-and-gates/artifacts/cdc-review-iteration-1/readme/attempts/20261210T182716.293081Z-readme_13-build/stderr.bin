@@ -1,0 +1,23 @@
+   Compiling readme_13 v0.1.0 (/private/tmp/mt-rs-cdc13-readme/readme_13)
+warning: unused imports: `PcChord`, `from_stacked_fourths`, `quartal_inversion_cycle`, and `quintal_to_quartal_structure`
+ --> src/main.rs:4:25
+  |
+4 |     pure_quartal_stack, from_stacked_fourths,
+  |                         ^^^^^^^^^^^^^^^^^^^^
+5 |     quartal_inversion_cycle, quartal_l1_distances,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^
+6 |     quintal_to_quartal_structure, pc_chord_quartal_intervals,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+7 |     BaseSpace, PcChord,
+  |                ^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused import: `self`
+ --> src/main.rs:9:30
+  |
+9 | use music_comp_mt::quintal::{self, Orbit, VoicedChord};
+  |                              ^^^^
+
+warning: `readme_13` (bin "readme_13") generated 2 warnings (run `cargo fix --bin "readme_13" -p readme_13` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.13s

@@ -1,0 +1,2798 @@
+[
+  {
+    "path": "CLAUDE.md",
+    "line": 15,
+    "text": "3. **`assets/ai/CLAUDE-CODE-COVERAGE.md`** - Comprehensive test coverage guide",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 21,
+    "text": "Both workspace crates are version 0.7.0 and require Rust 1.91.0 or newer. The tracked `Cargo.lock` is used by validation commands.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 24,
+    "text": "cargo build --workspace --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 25,
+    "text": "cargo build -p music-comp-mt --features midi --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 26,
+    "text": "cargo test --workspace --all-features --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 27,
+    "text": "cargo test -p music-comp-mt --no-default-features --features midi,serde --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 28,
+    "text": "cargo test -p music-comp-mt chord::test_chord --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 29,
+    "text": "cargo test -p music-comp-mt --test tests --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 30,
+    "text": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 32,
+    "text": "cargo run -p music-comp-mt-cli --locked -- scale C Ionian",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 33,
+    "text": "cargo run -p music-comp-mt-cli --locked -- chord C# \"Dominant Eleventh\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 34,
+    "text": "cargo run -p music-comp-mt-cli --locked -- scale list",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 35,
+    "text": "cargo run -p music-comp-mt-cli --locked -- chord list",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 38,
+    "text": "make coverage-check # enforce the native 90% line-coverage floor",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 39,
+    "text": "make package-check  # extract and build both packages; does not publish",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 40,
+    "text": "make publish-dry-run # real Cargo publish dry runs; requires registry library visibility",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 4,
+    "text": "[![Coverage](https://img.shields.io/badge/coverage-gate-90%25-minimum-blue)](https://github.com/music-comp/mt-rs)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 5,
+    "text": "[![Crates.io](https://img.shields.io/crates/v/music-comp-mt.svg)](https://crates.io/crates/music-comp-mt)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 6,
+    "text": "[![Documentation](https://docs.rs/music-comp-mt/badge.svg)](https://docs.rs/music-comp-mt)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 7,
+    "text": "[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 25,
+    "text": "music-comp-mt = \"0.7\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 64,
+    "text": "cargo install music-comp-mt-cli --version 0.7.0 --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 228,
+    "text": "music-comp-mt = { version = \"0.7\", features = [\"serde\", \"midi\"] }",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 710,
+    "text": "assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 718,
+    "text": "`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 744,
+    "text": "Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 763,
+    "text": "`cargo run -p music-comp-mt --example harmonize_melody`. It uses the fixed",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 805,
+    "text": "the public API end-to-end. They're auto-discovered by Cargo, so the standard",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 806,
+    "text": "`cargo run --example` workflow applies:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 810,
+    "text": "cargo run -p music-comp-mt --example",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 815,
+    "text": "cargo run -p music-comp-mt --example farthest",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 822,
+    "text": "cargo run -p music-comp-mt --example oth_ridge_verify --release",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 825,
+    "text": "The `-p music-comp-mt` selector tells Cargo which workspace member owns the",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 826,
+    "text": "example; without it Cargo asks you to disambiguate.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 835,
+    "text": "make coverage     # Generate a workspace coverage report",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 837,
+    "text": "make check-all    # Build + lint + coverage + docs",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 842,
+    "text": "Both crates are version 0.7.0 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 844,
+    "text": "`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo\u2019s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.0 library already being visible to the registry index; local package validation does not establish that registry condition.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 846,
+    "text": "The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 851,
+    "text": "Cargo.toml              workspace root",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 853,
+    "text": "  mt/                   library crate (music-comp-mt)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 864,
+    "text": "  mt-cli/               binary crate (music-comp-mt-cli)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 5,
+    "text": "Achieve **95%+ test coverage** through systematic, intelligent test development. Do not stop until this threshold is met.",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 11,
+    "text": "- Target: **95%+ line coverage** minimum",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 80,
+    "text": "  1. Run coverage: `cargo llvm-cov --html`",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 81,
+    "text": "  2. Open coverage report",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 85,
+    "text": "  6. Re-run coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 96,
+    "text": "  4. Re-run full coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 273,
+    "text": "- Verify cargo test includes all test files",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 281,
+    "text": "- Use `cargo test --lib` for fast unit tests",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 298,
+    "text": "When reading `cargo llvm-cov --html`:",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 334,
+    "text": "- [ ] Overall coverage \u2265 95%",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 335,
+    "text": "- [ ] All modules \u2265 90% coverage (no stragglers)",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 348,
+    "text": "WHILE coverage < 95%:",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 349,
+    "text": "    1. Run: cargo llvm-cov --html",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 350,
+    "text": "    2. Open: target/llvm-cov/html/index.html",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 354,
+    "text": "    6. Run: cargo test",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 357,
+    "text": "    9. Re-run coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 371,
+    "text": "\u274c **Don't:** Skip tests because coverage is \"high enough\"",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 380,
+    "text": "\u274c **Don't:** Write tests that don't actually test anything (just for coverage)",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 386,
+    "text": "\u274c **Don't:** Give up at 80% coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 396,
+    "text": "$ cargo llvm-cov --summary-only",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 400,
+    "text": "$ cargo llvm-cov --html",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 401,
+    "text": "Opening target/llvm-cov/html/index.html...",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 422,
+    "text": "$ cargo test",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 435,
+    "text": "$ cargo test",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 440,
+    "text": "$ cargo llvm-cov --summary-only",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 469,
+    "text": "[ ] No module below 90% coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 478,
+    "text": "[ ] CI/CD pipeline includes coverage checks",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 59,
+    "text": "    version = env!(\"CARGO_PKG_VERSION\"),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 486,
+    "text": "                \"  {} root={} \u2014 coverage {}/{} ({:.0}%), PCs {:?}\\n\",",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 489,
+    "text": "                ps.coverage_ratio().0,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 490,
+    "text": "                ps.coverage_ratio().1,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 491,
+    "text": "                ps.coverage() * 100.0,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 507,
+    "text": "                ps.coverage_ratio().0,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 508,
+    "text": "                ps.coverage_ratio().1,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 568,
+    "text": "        coverage_ratio: (u8, u8),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 628,
+    "text": "                    coverage_ratio: ps.coverage_ratio(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 675,
+    "text": "            version: env!(\"CARGO_PKG_VERSION\").to_string(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 680,
+    "text": "    serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!(\"JSON error: {}\", e)))",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 773,
+    "text": "            // exhaustiveness; exempt from the coverage gate.",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 828,
+    "text": "        GeodesicFormat::Json => serde_json::to_string_pretty(&dist)",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1127,
+    "text": "        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1143,
+    "text": "        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1178,
+    "text": "        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1193,
+    "text": "                serde_json::json!(representative.to_vec())",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1195,
+    "text": "            assert_eq!(orbit[\"prime_form\"], serde_json::json!(prime.to_vec()));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1342,
+    "text": "            serde_json::from_str(&run(default_cli).unwrap()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1344,
+    "text": "            serde_json::from_str(&run(transposed_cli).unwrap()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/src/cli.rs",
+    "line": 1414,
+    "text": "        let parsed: GeodesicDistribution = serde_json::from_str(&output).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt-cli/tests/cli_tests.rs",
+    "line": 6,
+    "text": "    Command::new(env!(\"CARGO_BIN_EXE_mt\"))",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/distance_matrix.rs",
+    "line": 23,
+    "text": "//! cargo run --release -p music-comp-mt --example distance_matrix \\",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 7,
+    "text": "//!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 8,
+    "text": "//!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 --allow-inversions --export-midi out.mid",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 9,
+    "text": "//!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 --list-all",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 13,
+    "text": "use midly::num::{u15, u4};",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 14,
+    "text": "use midly::{",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 471,
+    "text": "/// Returns finite MIDI range failures, checked tick errors, or the exact midly encoding leaf.",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 485,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 489,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 493,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 498,
+    "text": "        delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 509,
+    "text": "                delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 524,
+    "text": "                    midly::num::u28::new(0)",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/geodesic.rs",
+    "line": 537,
+    "text": "        delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 4,
+    "text": "//!   cargo run -p music-comp-mt --example harmonize_melody",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 5,
+    "text": "//!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 6,
+    "text": "//!   cargo run -p music-comp-mt --example harmonize_melody -- --export-midi output.mid",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 7,
+    "text": "//!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional --export-midi output.mid",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 11,
+    "text": "use midly::num::{u15, u4};",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 12,
+    "text": "use midly::{",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 277,
+    "text": "/// Returns raw-key, numerator, tick-duration, or midly encoding failures.",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 286,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 290,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 294,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 299,
+    "text": "        delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 310,
+    "text": "                delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 332,
+    "text": "        delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 336,
+    "text": "        delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 348,
+    "text": "                    delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 363,
+    "text": "                        midly::num::u28::new(0)",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/harmonize_melody.rs",
+    "line": 377,
+    "text": "        delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 8,
+    "text": "//!   cargo run -p music-comp-mt --example orbit_progression -- --input <file>",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 9,
+    "text": "//!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --root-pitch C3",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 10,
+    "text": "//!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --root-pitch C3 --inversion 2",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 11,
+    "text": "//!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --export-midi out.mid",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 15,
+    "text": "use midly::num::{u15, u4};",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 16,
+    "text": "use midly::{",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 398,
+    "text": "/// Returns finite MIDI validation or the exact midly encoding error.",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 412,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 416,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 420,
+    "text": "            delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 425,
+    "text": "        delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 436,
+    "text": "                delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 451,
+    "text": "                    midly::num::u28::new(0)",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 464,
+    "text": "        delta: midly::num::u28::new(0),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/orbit_progression.rs",
+    "line": 488,
+    "text": "/// `MidiValidation` and midly serialization failures as `MidiEncoding` before",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/oth_ridge_verify.rs",
+    "line": 13,
+    "text": "//! cargo run --release -p music-comp-mt --example oth_ridge_verify",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/support/mod.rs",
+    "line": 3,
+    "text": "use midly::{",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/support/mod.rs",
+    "line": 196,
+    "text": "/// Validate a raw MIDI key before constructing midly's masking `u7`.",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/examples/support/mod.rs",
+    "line": 281,
+    "text": "/// Returns the exact midly Vec-writer diagnostic as a source-less",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 549,
+    "text": "        let value = serde_json::to_value(Chord::default()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 550,
+    "text": "        assert!(serde_json::from_value::<Chord>(value.clone()).is_ok());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 553,
+    "text": "        assert!(serde_json::from_value::<Chord>(missing).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 555,
+    "text": "        unknown[\"extra\"] = serde_json::json!(true);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 556,
+    "text": "        assert!(serde_json::from_value::<Chord>(unknown).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 558,
+    "text": "        stale[\"intervals\"][0][\"quality\"] = serde_json::json!(\"Minor\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 559,
+    "text": "        assert!(serde_json::from_value::<Chord>(stale).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 561,
+    "text": "        inversion[\"inversion\"] = serde_json::json!(255);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 562,
+    "text": "        assert!(serde_json::from_value::<Chord>(inversion).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 564,
+    "text": "        equivalent[\"quality\"] = serde_json::json!(\"Dominant\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/chord/mod.rs",
+    "line": 565,
+    "text": "        assert!(serde_json::from_value::<Chord>(equivalent).is_ok());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/display.rs",
+    "line": 55,
+    "text": "        // match exhaustiveness; exempt from the coverage gate.",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 306,
+    "text": "/// coverage ratio `4 / cardinality` are derived from that set. For",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 449,
+    "text": "    /// Returns coverage as a float ratio (for example, 4/5 = 0.8), for display only.",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 450,
+    "text": "    pub fn coverage(&self) -> f32 {",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 454,
+    "text": "    /// Returns the exact, unreduced integer coverage ratio `(4, cardinality)`.",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 455,
+    "text": "    pub fn coverage_ratio(&self) -> (u8, u8) {",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 472,
+    "text": "            coverage_num: u8,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 473,
+    "text": "            coverage_den: u8,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 480,
+    "text": "            coverage_num: 4,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 481,
+    "text": "            coverage_den: self.cardinality(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 500,
+    "text": "            coverage_num: u8,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 501,
+    "text": "            coverage_den: u8,",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 509,
+    "text": "            || wire.coverage_num != 4",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 510,
+    "text": "            || wire.coverage_den != canonical.cardinality()",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 513,
+    "text": "                \"parent scale fields and coverage must match the canonical named scale\",",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 989,
+    "text": "        assert_eq!(ps.coverage_ratio(), (4, 5));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 990,
+    "text": "        assert!((ps.coverage() - 0.8).abs() < f32::EPSILON);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/quintal/modes.rs",
+    "line": 1080,
+    "text": "        assert_eq!(pent.unwrap().coverage_ratio(), (4, 5));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 554,
+    "text": "        let value = serde_json::to_value(&scale).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 555,
+    "text": "        assert!(serde_json::from_value::<Scale>(value.clone()).is_ok());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 558,
+    "text": "        assert!(serde_json::from_value::<Scale>(missing_mode).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 560,
+    "text": "        unknown[\"extra\"] = serde_json::json!(true);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 561,
+    "text": "        assert!(serde_json::from_value::<Scale>(unknown).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 563,
+    "text": "        incompatible[\"mode\"] = serde_json::json!(\"PentatonicMajor\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 564,
+    "text": "        assert!(serde_json::from_value::<Scale>(incompatible).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 566,
+    "text": "        noncanonical[\"intervals\"][0][\"quality\"] = serde_json::json!(\"Minor\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 567,
+    "text": "        assert!(serde_json::from_value::<Scale>(noncanonical).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 569,
+    "text": "        equivalent[\"mode\"] = serde_json::json!(\"Ionian\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 570,
+    "text": "        assert!(serde_json::from_value::<Scale>(equivalent).is_ok());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 580,
+    "text": "        let mut stale = serde_json::to_value(ascending).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 581,
+    "text": "        stale[\"direction\"] = serde_json::json!(\"Descending\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 582,
+    "text": "        assert!(serde_json::from_value::<Scale>(stale).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 591,
+    "text": "        let mut equivalent_direction = serde_json::to_value(diatonic).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 592,
+    "text": "        equivalent_direction[\"direction\"] = serde_json::json!(\"Descending\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/scale/mod.rs",
+    "line": 593,
+    "text": "        assert!(serde_json::from_value::<Scale>(equivalent_direction).is_ok());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 176,
+    "text": "        let value = serde_json::to_value(set).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 178,
+    "text": "        duplicate[\"pcs\"] = serde_json::json!([7, 0, 7, 2]);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 179,
+    "text": "        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 182,
+    "text": "        unknown[\"ignored\"] = serde_json::json!(true);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 183,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 185,
+    "text": "        out_of_range[\"pcs\"] = serde_json::json!([255]);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 186,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/src/set_class/mod.rs",
+    "line": 189,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 562,
+    "text": "        let wire = serde_json::to_value(&chord).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 565,
+    "text": "        let decoded = serde_json::from_value::<Chord>(wire.clone()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 578,
+    "text": "        invalid[\"inversion\"] = serde_json::json!(3);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 579,
+    "text": "        assert!(serde_json::from_value::<Chord>(invalid).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 585,
+    "text": "        let value = serde_json::to_value(Chord::default()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 586,
+    "text": "        let decoded = serde_json::from_value::<Chord>(value.clone()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 589,
+    "text": "        let json = serde_json::to_string(&value).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 601,
+    "text": "                serde_json::from_value::<Chord>(missing).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 606,
+    "text": "                serde_json::from_str::<Chord>(&duplicate).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 612,
+    "text": "        unknown[\"extra\"] = serde_json::json!(true);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 613,
+    "text": "        assert!(serde_json::from_value::<Chord>(unknown).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 616,
+    "text": "        stale_kind[\"quality\"] = serde_json::json!(\"Minor\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 617,
+    "text": "        assert!(serde_json::from_value::<Chord>(stale_kind).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 620,
+    "text": "        stale_interval_metadata[\"intervals\"][0][\"quality\"] = serde_json::json!(\"Minor\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 621,
+    "text": "        assert!(serde_json::from_value::<Chord>(stale_interval_metadata).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 624,
+    "text": "        inversion[\"inversion\"] = serde_json::json!(255);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 625,
+    "text": "        assert!(serde_json::from_value::<Chord>(inversion).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 628,
+    "text": "        equivalent[\"quality\"] = serde_json::json!(\"Dominant\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 629,
+    "text": "        let equivalent = serde_json::from_value::<Chord>(equivalent).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 642,
+    "text": "        let high_wire = serde_json::to_value(&high).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/chord/test_chord.rs",
+    "line": 643,
+    "text": "        let high_decoded = serde_json::from_value::<Chord>(high_wire).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 495,
+    "text": "        let value = serde_json::to_value(&violation).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 498,
+    "text": "            serde_json::json!({\"position\": 2, \"rule\": \"closing\", \"description\": \"example\"})",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 505,
+    "text": "            serde_json::to_value(&report).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 506,
+    "text": "            serde_json::json!({\"valid\": false, \"violations\": [{\"position\": 2, \"rule\": \"closing\", \"description\": \"example\"}]})",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 508,
+    "text": "        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({\"valid\": true, \"violations\": [{\"position\": 999, \"rule\": \"future-rule\", \"description\": \"external passive data\"}]})).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 513,
+    "text": "            serde_json::from_value(serde_json::json!({\"valid\": false, \"violations\": []})).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 519,
+    "text": "            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 527,
+    "text": "            serde_json::from_str::<CounterpointResult>(",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "line": 528,
+    "text": "                &serde_json::to_string(&generated_with_violation).unwrap()",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 141,
+    "text": "// Interval Display coverage",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 188,
+    "text": "// Pitch coverage gaps (from_str, try_parse edge cases, Display)",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 290,
+    "text": "// PitchSymbol Display coverage",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 299,
+    "text": "// Chord coverage gaps",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 502,
+    "text": "// Interval invert coverage",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/coverage.rs",
+    "line": 549,
+    "text": "// print_notes coverage (Notes trait default method)",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1079,
+    "text": "            serde_json::from_value(serde_json::json!({\"interval\": 3, \"accidental\": 1})).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1082,
+    "text": "        let figure_wire = serde_json::json!({\"interval\": 3, \"accidental\": 1});",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1083,
+    "text": "        assert_eq!(serde_json::to_value(&figure).unwrap(), figure_wire);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1085,
+    "text": "            serde_json::from_value::<Figure>(figure_wire).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1089,
+    "text": "            serde_json::from_value(serde_json::json!({\"interval\": 0, \"accidental\": 0})).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1103,
+    "text": "        let duplicate: Vec<Figure> = serde_json::from_value(serde_json::json!([",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1121,
+    "text": "        assert!(serde_json::from_value::<Figure>(",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1122,
+    "text": "            serde_json::json!({\"interval\": 256, \"accidental\": 0})",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1125,
+    "text": "        assert!(serde_json::from_value::<Figure>(",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1126,
+    "text": "            serde_json::json!({\"interval\": 3, \"accidental\": 128})",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1130,
+    "text": "        let value = serde_json::json!({",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1134,
+    "text": "        let mut report: Realization = serde_json::from_value(value.clone()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1135,
+    "text": "        assert_eq!(serde_json::to_value(&report).unwrap(), value);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1140,
+    "text": "        let below_bass = serde_json::json!({",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "line": 1144,
+    "text": "        let decoded: Realization = serde_json::from_value(below_bass).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 445,
+    "text": "    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 451,
+    "text": "    assert_eq!(serde_json::to_string(&decoded_a_b_a).unwrap(), valid_a_b_a);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 454,
+    "text": "    let value: Harmonization = serde_json::from_str(valid).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 456,
+    "text": "    assert_eq!(serde_json::to_string(&value).unwrap(), valid);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 482,
+    "text": "            serde_json::from_str::<Harmonization>(invalid).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 498,
+    "text": "            let json = serde_json::to_string(&value).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 500,
+    "text": "                serde_json::from_str::<$type>(&json).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 574,
+    "text": "    let q_json = serde_json::to_string(&q_operation).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 579,
+    "text": "    let q_decoded = serde_json::from_str::<HarmonizeError>(&q_json).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 580,
+    "text": "    assert_eq!(serde_json::to_string(&q_decoded).unwrap(), q_json);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 600,
+    "text": "    let q4_json = serde_json::to_string(&q4_operation).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 605,
+    "text": "    let q4_decoded = serde_json::from_str::<HarmonizeError>(&q4_json).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 606,
+    "text": "    assert_eq!(serde_json::to_string(&q4_decoded).unwrap(), q4_json);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 634,
+    "text": "    let projection_json = serde_json::to_string(&projection).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 635,
+    "text": "    let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 637,
+    "text": "        serde_json::to_string(&projection_decoded).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 708,
+    "text": "        let json = serde_json::to_string(&value).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 709,
+    "text": "        let decoded = serde_json::from_str::<HarmonizeError>(&json).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/harmonize/test_harmonize.rs",
+    "line": 710,
+    "text": "        assert_eq!(serde_json::to_string(&decoded).unwrap(), json);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 396,
+    "text": "        let json = serde_json::to_string(&pitch).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 397,
+    "text": "        let deserialized: Pitch = serde_json::from_str(&json).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 405,
+    "text": "        let json = serde_json::to_string(&chord).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/note/test_pitch.rs",
+    "line": 406,
+    "text": "        let deserialized: theory::chord::Chord = serde_json::from_str(&json).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 237,
+    "text": "        use serde_json::json;",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 239,
+    "text": "        let mut value = serde_json::to_value(&original).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 240,
+    "text": "        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 280,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 283,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 286,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 289,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 292,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 295,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 301,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 311,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 323,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 326,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 330,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 340,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 343,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 346,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 362,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 365,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 368,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 370,
+    "text": "            serde_json::from_str::<BaseSpace>(r#\"{\"chords\":[],\"chords\":[],\"adjacency\":[]}\"#)",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 377,
+    "text": "        let normalized: BaseSpace = serde_json::from_value(value).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 388,
+    "text": "        use serde_json::json;",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 391,
+    "text": "        let canonical = serde_json::to_value(&original).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 397,
+    "text": "        bad[\"chords\"][0] = serde_json::to_value(valid_but_illegal).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 398,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 402,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(missing_row).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 409,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(extra_row).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 414,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(both_empty).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 417,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(only_chords_empty).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 420,
+    "text": "        assert!(serde_json::from_value::<BaseSpace>(only_adjacency_empty).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 422,
+    "text": "        let chords = serde_json::to_string(&canonical[\"chords\"]).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 423,
+    "text": "        let adjacency = serde_json::to_string(&canonical[\"adjacency\"]).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_base_space.rs",
+    "line": 426,
+    "text": "        assert!(serde_json::from_str::<BaseSpace>(&duplicate_key).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_centrality.rs",
+    "line": 48,
+    "text": "    let fixture: serde_json::Value =",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_centrality.rs",
+    "line": 49,
+    "text": "        serde_json::from_str(include_str!(\"centrality_expected.json\")).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_centrality.rs",
+    "line": 76,
+    "text": "        let pcs: [u8; 4] = serde_json::from_value(row[\"pcs\"].clone())",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 346,
+    "text": "    assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 356,
+    "text": "    assert_eq!(wt.unwrap().coverage_ratio(), (4, 6));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 360,
+    "text": "fn test_parent_scales_sorted_by_coverage_desc() {",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 364,
+    "text": "            pair[0].coverage() >= pair[1].coverage(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 365,
+    "text": "            \"parent scales should be sorted by coverage descending\"",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 460,
+    "text": "            assert_eq!(scale.coverage_ratio(), (4, expected.len() as u8));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 461,
+    "text": "            assert!(scale.coverage().is_finite());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 701,
+    "text": "            assert_eq!(parent.coverage_ratio(), (4, pcs.len() as u8));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 714,
+    "text": "    use serde_json::json;",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 716,
+    "text": "    let mode_json = serde_json::to_value(mode).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 718,
+    "text": "        serde_json::from_value::<OthMode>(mode_json.clone()).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 728,
+    "text": "        assert!(serde_json::from_value::<OthMode>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 732,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 735,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 738,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 741,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 744,
+    "text": "    assert!(serde_json::from_value::<OthMode>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 745,
+    "text": "    assert!(serde_json::from_str::<OthMode>(",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 749,
+    "text": "    assert!(serde_json::from_str::<OthMode>(",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 754,
+    "text": "    let q686_wire = serde_json::to_value(q686_r2).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 756,
+    "text": "        serde_json::from_value::<OthMode>(q686_wire).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 761,
+    "text": "    let parent_json = serde_json::to_value(&parent).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 763,
+    "text": "        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 767,
+    "text": "    bad[\"coverage_num\"] = json!(8);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 768,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 776,
+    "text": "        (\"coverage_den\", json!(8)),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 777,
+    "text": "        (\"coverage_num\", json!(1)),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 778,
+    "text": "        (\"coverage_den\", json!(2)),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 779,
+    "text": "        (\"coverage_den\", json!(3)),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 784,
+    "text": "            serde_json::from_value::<ParentScale>(invalid).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 789,
+    "text": "    bad[\"coverage_den\"] = json!(10);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 790,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 793,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 794,
+    "text": "    assert!(serde_json::from_str::<ParentScale>(",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 795,
+    "text": "        r#\"{\"scale_type\":\"PentatonicMajor\",\"root\":0,\"root\":0,\"cardinality\":5,\"pcs\":[0,2,4,7,9],\"coverage_num\":4,\"coverage_den\":5}\"#",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 800,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 803,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 806,
+    "text": "    assert!(serde_json::from_value::<ParentScale>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 818,
+    "text": "        let wire = serde_json::to_value(&scale).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 819,
+    "text": "        assert_eq!(serde_json::from_value::<ParentScale>(wire).unwrap(), scale);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 824,
+    "text": "        let wire = serde_json::to_value(&snapshot).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 826,
+    "text": "            serde_json::from_value::<theory::quintal::OrbitModes>(wire).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 833,
+    "text": "    let value = serde_json::to_value(&om).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 835,
+    "text": "        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 840,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 844,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 847,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 850,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 853,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 854,
+    "text": "    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 860,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 863,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 866,
+    "text": "        {\"scale_type\":\"Octatonic\",\"root\":2,\"cardinality\":8,\"pcs\":[0,2,3,5,6,8,9,11],\"coverage_num\":4,\"coverage_den\":8},",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 867,
+    "text": "        {\"scale_type\":\"Octatonic\",\"root\":0,\"cardinality\":8,\"pcs\":[0,2,3,5,6,8,9,11],\"coverage_num\":4,\"coverage_den\":8}",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 869,
+    "text": "    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 873,
+    "text": "    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 875,
+    "text": "        serde_json::to_value(&q777_parents[4]).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 876,
+    "text": "        serde_json::to_value(&q777_parents[2]).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 877,
+    "text": "        serde_json::to_value(&q777_parents[0]).unwrap()",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 879,
+    "text": "    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 896,
+    "text": "    let mut duplicate_contained = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 897,
+    "text": "    let valid_parent = serde_json::to_value(&q777_parents[0]).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 899,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(duplicate_contained).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 902,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 905,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 906,
+    "text": "    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 908,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 914,
+    "text": "    use serde_json::json;",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 916,
+    "text": "    let canonical_mode = serde_json::to_value(OthMode::new(Orbit::Q777, 0).unwrap()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 921,
+    "text": "            serde_json::from_value::<OthMode>(short).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 928,
+    "text": "            serde_json::from_value::<OthMode>(long).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 948,
+    "text": "        let mut wire = serde_json::to_value(scale).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 949,
+    "text": "        wire[\"coverage_num\"] = json!(equivalent_ratio.0);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 950,
+    "text": "        wire[\"coverage_den\"] = json!(equivalent_ratio.1);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 952,
+    "text": "            serde_json::from_value::<ParentScale>(wire).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 978,
+    "text": "        let mut outer = serde_json::to_value(orbit_modes(&left)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 979,
+    "text": "        let other = serde_json::to_value(orbit_modes(&right)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 982,
+    "text": "            serde_json::from_value::<theory::quintal::OrbitModes>(outer).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 989,
+    "text": "    let canonical = serde_json::to_string(&orbit_modes(&Orbit::Q777)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 994,
+    "text": "    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(&duplicate).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 997,
+    "text": "    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(legacy_composite_invalid).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1003,
+    "text": "    use serde_json::json;",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1007,
+    "text": "    assert!(valid_uncontained.coverage().is_finite());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1008,
+    "text": "    assert_eq!(valid_uncontained.coverage_ratio(), (4, 5));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1009,
+    "text": "    let mut q777 = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1010,
+    "text": "    q777[\"parent_scales\"] = json!([serde_json::to_value(valid_uncontained).unwrap()]);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1011,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(q777).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1015,
+    "text": "    let mut summit = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1017,
+    "text": "        serde_json::to_value(summit_f).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1018,
+    "text": "        serde_json::to_value(summit_c).unwrap()",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1020,
+    "text": "    let summit: theory::quintal::OrbitModes = serde_json::from_value(summit).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1032,
+    "text": "    let mut saddle = serde_json::to_value(orbit_modes(&Orbit::Q686)).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1034,
+    "text": "        serde_json::to_value(saddle_root_2).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1035,
+    "text": "        serde_json::to_value(saddle_root_0).unwrap()",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_modes.rs",
+    "line": 1037,
+    "text": "    let saddle: theory::quintal::OrbitModes = serde_json::from_value(saddle).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 523,
+    "text": "    let pc: PcChord = serde_json::from_str(r#\"{\"pcs\":[9,0,7,2]}\"#).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 526,
+    "text": "        serde_json::to_value(pc).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 527,
+    "text": "        serde_json::json!({\"pcs\":[0,2,7,9]})",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 529,
+    "text": "    assert!(serde_json::from_str::<PcChord>(r#\"{\"pcs\":[0,0,7,9]}\"#).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 530,
+    "text": "    assert!(serde_json::from_str::<PcChord>(r#\"{\"pcs\":[0,2,7,9],\"extra\":1}\"#).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 532,
+    "text": "    let voice: VoicedChord = serde_json::from_str(r#\"{\"pitches\":[0,12,24,36]}\"#).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 534,
+    "text": "    assert!(serde_json::from_str::<VoicedChord>(r#\"{\"pitches\":[0,2,1,3]}\"#).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 535,
+    "text": "    assert!(serde_json::from_str::<VoicedChord>(r#\"{\"pitches\":[0,1,2,128]}\"#).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 538,
+    "text": "    let scale_json = serde_json::to_value(scale).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 540,
+    "text": "        serde_json::from_value::<theory::quintal::ChordScale>(scale_json.clone()).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 543,
+    "text": "    assert!(serde_json::from_value::<theory::quintal::ChordScale>(",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 544,
+    "text": "        serde_json::json!({\"pcs\":[0,2,7,9],\"steps\":[2,5,2,2]})",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 548,
+    "text": "        serde_json::from_value::<QuartalVoicedChord>(serde_json::json!({\"pitches\":[0,2,1,3]}))",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 557,
+    "text": "    let json = serde_json::to_string(&value).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 562,
+    "text": "    assert_eq!(serde_json::from_str::<PcStack>(&json).unwrap(), value);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 566,
+    "text": "    let quintal_json = serde_json::to_value(quintal).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 569,
+    "text": "        serde_json::json!({",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 575,
+    "text": "        serde_json::from_value::<PcStack>(quintal_json).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 581,
+    "text": "    let quartal_json = serde_json::to_value(quartal).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 584,
+    "text": "        serde_json::json!({",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 590,
+    "text": "        serde_json::from_value::<PcStack>(quartal_json).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/quintal/test_stack_contract.rs",
+    "line": 603,
+    "text": "            serde_json::from_str::<PcStack>(invalid).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 614,
+    "text": "        let value = serde_json::to_value(&scale).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 618,
+    "text": "            serde_json::from_value::<Scale>(value.clone()).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 622,
+    "text": "        let json = serde_json::to_string(&value).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 634,
+    "text": "                serde_json::from_value::<Scale>(missing).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 639,
+    "text": "                serde_json::from_str::<Scale>(&duplicate).is_err(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 645,
+    "text": "        unknown[\"extra\"] = serde_json::json!(true);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 646,
+    "text": "        assert!(serde_json::from_value::<Scale>(unknown).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 648,
+    "text": "        let mut incompatible = serde_json::to_value(Scale::default()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 649,
+    "text": "        incompatible[\"mode\"] = serde_json::json!(\"HarmonicMinor\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 650,
+    "text": "        assert!(serde_json::from_value::<Scale>(incompatible).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 653,
+    "text": "        stale_melodic_direction[\"direction\"] = serde_json::json!(\"Descending\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 654,
+    "text": "        assert!(serde_json::from_value::<Scale>(stale_melodic_direction).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 656,
+    "text": "        let mut stale_recipe = serde_json::to_value(Scale::default()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 657,
+    "text": "        stale_recipe[\"intervals\"][0][\"semitone_count\"] = serde_json::json!(3);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 658,
+    "text": "        assert!(serde_json::from_value::<Scale>(stale_recipe).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 660,
+    "text": "        let mut equivalent_direction = serde_json::to_value(Scale::default()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 661,
+    "text": "        equivalent_direction[\"direction\"] = serde_json::json!(\"Descending\");",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 662,
+    "text": "        let decoded = serde_json::from_value::<Scale>(equivalent_direction).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 674,
+    "text": "        let high_wire = serde_json::to_value(&high).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/scale/test_scale.rs",
+    "line": 675,
+    "text": "        assert_eq!(serde_json::from_value::<Scale>(high_wire).unwrap(), high);",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 10,
+    "text": "    fn json_u8_array(value: &serde_json::Value) -> Vec<u8> {",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 125,
+    "text": "        let fixture: serde_json::Value =",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 126,
+    "text": "            serde_json::from_str(include_str!(\"normal_order_expected.json\")).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 438,
+    "text": "        let value = serde_json::to_value(&set).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 441,
+    "text": "            serde_json::from_value::<PitchClassSet>(value.clone()).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 445,
+    "text": "        let unsorted_repeated = serde_json::json!({ \"pcs\": [7, 0, 7, 2] });",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 447,
+    "text": "            serde_json::from_value::<PitchClassSet>(unsorted_repeated).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 451,
+    "text": "        let with_unknown = serde_json::json!({ \"pcs\": [0, 2, 7], \"ignored\": true });",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 453,
+    "text": "            serde_json::from_value::<PitchClassSet>(with_unknown).unwrap(),",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 457,
+    "text": "        let out_of_range = serde_json::json!({ \"pcs\": [255] });",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 458,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 459,
+    "text": "        let missing = serde_json::json!({});",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 460,
+    "text": "        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 462,
+    "text": "        let json = serde_json::to_string(&value).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/set_class/test_set_class.rs",
+    "line": 464,
+    "text": "        assert!(serde_json::from_str::<PitchClassSet>(&duplicate).is_err());",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 637,
+    "text": "            let value = serde_json::to_value(result).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 653,
+    "text": "            let decoded: VoiceLeading = serde_json::from_value(value.clone()).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 659,
+    "text": "                .insert(\"future\".into(), serde_json::json!(true));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 663,
+    "text": "                .insert(\"future_movement\".into(), serde_json::json!(1));",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 664,
+    "text": "            let with_unknown = serde_json::from_value::<VoiceLeading>(with_unknown).unwrap();",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 671,
+    "text": "        let wrong_positive: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 674,
+    "text": "        let wrong_negative: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "line": 677,
+    "text": "        let negative_total: Result<VoiceLeading, _> = serde_json::from_value(serde_json::json!({",
+    "classification": "protected source/test/example/feature evidence"
+  }
+]

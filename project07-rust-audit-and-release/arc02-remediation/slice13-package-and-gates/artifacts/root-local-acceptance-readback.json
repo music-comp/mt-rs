@@ -1,0 +1,780 @@
+{
+  "utc": "2026-12-10T18:56:00.740923+00:00",
+  "source_commit": "383296ead8aba1260c23f68dc2bfe9bfc11681da",
+  "all_committed_and_working_source_blobs_exact": 169,
+  "review_inventory_files_exact": 502,
+  "review_inventory_bytes": 8337308,
+  "frozen_inputs_exact": 930,
+  "authorized_evolving_inputs": [
+    "project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/ledger.md",
+    "project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/slice-plan.md"
+  ],
+  "original_first_five_exact": 32,
+  "command_receipts": [
+    {
+      "label": "rustc-stable",
+      "exit": 0,
+      "argv": [
+        "rustc",
+        "-vV"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "cargo-stable",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "rustc-msrv",
+      "exit": 0,
+      "argv": [
+        "rustc",
+        "+1.91.0",
+        "-vV"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "cargo-msrv",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "llvm-version",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "llvm-cov",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "audit-version",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "audit",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "1.100.1-workspace",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "1.100.1-workspace-release",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--release"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "1.100.1-library-default",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "1.100.1-library-midi",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "1.100.1-library-serde",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "serde",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "1.100.1-library-both",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi,serde",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "1.91.0-workspace",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "test",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "1.91.0-library-default",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "1.91.0-library-midi",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "1.91.0-library-serde",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "serde",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "1.91.0-library-both",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--features",
+        "midi,serde",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "fmt",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "lint",
+      "exit": 0,
+      "argv": [
+        "make",
+        "lint"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "docs",
+      "exit": 0,
+      "argv": [
+        "make",
+        "docs"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "build-debug",
+      "exit": 0,
+      "argv": [
+        "make",
+        "build"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "build-release",
+      "exit": 0,
+      "argv": [
+        "make",
+        "build-release"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "coverage",
+      "exit": 0,
+      "argv": [
+        "make",
+        "coverage-check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "control-compile-error-lock",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/compile-error",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "control-compile-error",
+      "exit": 2,
+      "argv": [
+        "make",
+        "coverage-check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/compile-error",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "control-misleading-failure-lock",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/misleading-failure",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "control-misleading-failure",
+      "exit": 2,
+      "argv": [
+        "make",
+        "coverage-check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/misleading-failure",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "control-low-lock",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/low",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "control-low",
+      "exit": 2,
+      "argv": [
+        "make",
+        "coverage-check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/low",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "control-high-lock",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/high",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "control-high",
+      "exit": 0,
+      "argv": [
+        "make",
+        "coverage-check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/high",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "make-dry-check",
+      "exit": 0,
+      "argv": [
+        "make",
+        "-n",
+        "check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "make-dry-check-all",
+      "exit": 0,
+      "argv": [
+        "make",
+        "-n",
+        "check-all"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "make-dry-package-check",
+      "exit": 0,
+      "argv": [
+        "make",
+        "-n",
+        "package-check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "make-dry-check-deps",
+      "exit": 0,
+      "argv": [
+        "make",
+        "-n",
+        "check-deps"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "public-build-debug",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--all-features",
+        "--all-targets",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "process-debug",
+      "exit": 0,
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/process-debug/process_proof.py",
+        "debug"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "debug-normal-verify",
+      "exit": 0,
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cdc-target/debug/mt",
+        "oth",
+        "verify"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "debug-version",
+      "exit": 0,
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cdc-target/debug/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "debug-scale",
+      "exit": 0,
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cdc-target/debug/mt",
+        "scale",
+        "C",
+        "Ionian"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "debug-chord",
+      "exit": 0,
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cdc-target/debug/mt",
+        "chord",
+        "G",
+        "dominant seventh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "cli-tests-debug",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "public-build-release",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "build",
+        "--workspace",
+        "--all-features",
+        "--all-targets",
+        "--locked",
+        "--release"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "process-release",
+      "exit": 0,
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/process-release/process_proof.py",
+        "release"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "release-normal-verify",
+      "exit": 0,
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cdc-target/release/mt",
+        "oth",
+        "verify"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "release-version",
+      "exit": 0,
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cdc-target/release/mt",
+        "--version"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "release-scale",
+      "exit": 0,
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cdc-target/release/mt",
+        "scale",
+        "C",
+        "Ionian"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "release-chord",
+      "exit": 0,
+      "argv": [
+        "/private/tmp/mt-rs-slice13-cdc-target/release/mt",
+        "chord",
+        "G",
+        "dominant seventh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "cli-tests-release",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt-cli",
+        "--all-features",
+        "--locked",
+        "--release"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "readme-standalone",
+      "exit": 0,
+      "argv": [
+        "/opt/homebrew/opt/python@3.15/bin/python3.15",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/readme/readme_programs.py"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "audit-current",
+      "exit": 1,
+      "argv": [
+        "cargo",
+        "audit",
+        "--file",
+        "Cargo.lock"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "audit-current",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "audit",
+        "--file",
+        "Cargo.lock"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "package-msrv",
+      "exit": null,
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "package",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "package-msrv",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "package",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "package-stable",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "package",
+        "--workspace",
+        "--all-features",
+        "--locked"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "package-msrv-extracted-consumer-lock",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc13-archive-consumers/package-msrv/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc13-archive-consumers/package-msrv",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "package-msrv-extracted-consumer",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc13-archive-consumers/package-msrv/Cargo.toml",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "midi,serde"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc13-archive-consumers/package-msrv",
+      "toolchain": "1.91.0"
+    },
+    {
+      "label": "package-stable-extracted-consumer-lock",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc13-archive-consumers/package-stable/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc13-archive-consumers/package-stable",
+      "toolchain": "1.100.1"
+    },
+    {
+      "label": "package-stable-extracted-consumer",
+      "exit": 0,
+      "argv": [
+        "cargo",
+        "run",
+        "--manifest-path",
+        "/private/tmp/mt-rs-cdc13-archive-consumers/package-stable/Cargo.toml",
+        "--locked",
+        "--no-default-features",
+        "--features",
+        "midi,serde"
+      ],
+      "cwd": "/private/tmp/mt-rs-cdc13-archive-consumers/package-stable",
+      "toolchain": "1.100.1"
+    }
+  ],
+  "archives": [
+    {
+      "toolchain": "1.91.0",
+      "package": "music-comp-mt",
+      "sha256": "4a288ff089018a95f5cdd906d3931d073df0f9e8fb98b47f7e6173654b8bec32",
+      "members": 158,
+      "source_members_exact": 155
+    },
+    {
+      "toolchain": "1.91.0",
+      "package": "music-comp-mt-cli",
+      "sha256": "d2cd8cac661863f5562461fa26b3edc4077ee8c29dd2404d0979eb292cbc95b8",
+      "members": 9,
+      "source_members_exact": 6
+    },
+    {
+      "toolchain": "1.100.1",
+      "package": "music-comp-mt",
+      "sha256": "3742c8e1e2b8f3451683729d6a2fa4c8946c67cc76e6c39913439a2317434ef8",
+      "members": 158,
+      "source_members_exact": 155
+    },
+    {
+      "toolchain": "1.100.1",
+      "package": "music-comp-mt-cli",
+      "sha256": "480e8993719af5b6fac7955d0645a035f83c2641642ce8ae4f0b40567df9e443",
+      "members": 9,
+      "source_members_exact": 6
+    }
+  ],
+  "coverage_lines": {
+    "total": 7064,
+    "missed": 252,
+    "covered": 6812,
+    "printed_percent": 96.43,
+    "calculated_percent": 96.4326160815402
+  },
+  "status": "Root full local independent-verification readback accepted. Source push/actual current CI/full13/A09/retro/parents still pending. No Root independent native rerun claimed.",
+  "reading_limits": "Root fully read canonical16575B verification, local handback and final guards/control/metric records; lossless inventories/169source/receiptstream hashes/archive334member bytes and exact normalized graph/VCS parsed and checked programmatically. Initial broad metadata print clipped duplicatedSource tuples/consumer graph; no full textual read of those aggregate JSONs claimed. Actual full author and independent raw streams were read by assigned reviewer; Root did not reread every raw native stream."
+}

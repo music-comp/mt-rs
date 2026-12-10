@@ -1,0 +1,466 @@
+CLAUDE.md:15:3. **`assets/ai/CLAUDE-CODE-COVERAGE.md`** - Comprehensive test coverage guide
+CLAUDE.md:21:Both workspace crates are version 0.7.0 and require Rust 1.91.0 or newer. The tracked `Cargo.lock` is used by validation commands.
+CLAUDE.md:24:cargo build --workspace --locked
+CLAUDE.md:25:cargo build -p music-comp-mt --features midi --locked
+CLAUDE.md:26:cargo test --workspace --all-features --locked
+CLAUDE.md:27:cargo test -p music-comp-mt --no-default-features --features midi,serde --locked
+CLAUDE.md:28:cargo test -p music-comp-mt chord::test_chord --locked
+CLAUDE.md:29:cargo test -p music-comp-mt --test tests --locked
+CLAUDE.md:30:cargo clippy --workspace --all-targets --locked -- -D warnings
+CLAUDE.md:32:cargo run -p music-comp-mt-cli --locked -- scale C Ionian
+CLAUDE.md:33:cargo run -p music-comp-mt-cli --locked -- chord C# "Dominant Eleventh"
+CLAUDE.md:34:cargo run -p music-comp-mt-cli --locked -- scale list
+CLAUDE.md:35:cargo run -p music-comp-mt-cli --locked -- chord list
+CLAUDE.md:38:make coverage-check # enforce the native 90% line-coverage floor
+CLAUDE.md:39:make package-check  # extract and build both packages; does not publish
+CLAUDE.md:40:make publish-dry-run # real Cargo publish dry runs; requires registry library visibility
+README.md:4:[![Coverage](https://img.shields.io/badge/coverage-gate-90%25-minimum-blue)](https://github.com/music-comp/mt-rs)
+README.md:5:[![Crates.io](https://img.shields.io/crates/v/music-comp-mt.svg)](https://crates.io/crates/music-comp-mt)
+README.md:6:[![Documentation](https://docs.rs/music-comp-mt/badge.svg)](https://docs.rs/music-comp-mt)
+README.md:7:[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+README.md:25:music-comp-mt = "0.7"
+README.md:64:cargo install music-comp-mt-cli --version 0.7.0 --locked
+README.md:228:music-comp-mt = { version = "0.7", features = ["serde", "midi"] }
+README.md:710:assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes
+README.md:718:`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.
+README.md:744:Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`
+README.md:763:`cargo run -p music-comp-mt --example harmonize_melody`. It uses the fixed
+README.md:805:the public API end-to-end. They're auto-discovered by Cargo, so the standard
+README.md:806:`cargo run --example` workflow applies:
+README.md:810:cargo run -p music-comp-mt --example
+README.md:815:cargo run -p music-comp-mt --example farthest
+README.md:822:cargo run -p music-comp-mt --example oth_ridge_verify --release
+README.md:825:The `-p music-comp-mt` selector tells Cargo which workspace member owns the
+README.md:826:example; without it Cargo asks you to disambiguate.
+README.md:835:make coverage     # Generate a workspace coverage report
+README.md:837:make check-all    # Build + lint + coverage + docs
+README.md:842:Both crates are version 0.7.0 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
+README.md:844:`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.0 library already being visible to the registry index; local package validation does not establish that registry condition.
+README.md:846:The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.
+README.md:851:Cargo.toml              workspace root
+README.md:853:  mt/                   library crate (music-comp-mt)
+README.md:864:  mt-cli/               binary crate (music-comp-mt-cli)
+assets/ai/CLAUDE-CODE-COVERAGE.md:5:Achieve **95%+ test coverage** through systematic, intelligent test development. Do not stop until this threshold is met.
+assets/ai/CLAUDE-CODE-COVERAGE.md:11:- Target: **95%+ line coverage** minimum
+assets/ai/CLAUDE-CODE-COVERAGE.md:80:  1. Run coverage: `cargo llvm-cov --html`
+assets/ai/CLAUDE-CODE-COVERAGE.md:81:  2. Open coverage report
+assets/ai/CLAUDE-CODE-COVERAGE.md:85:  6. Re-run coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:96:  4. Re-run full coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:273:- Verify cargo test includes all test files
+assets/ai/CLAUDE-CODE-COVERAGE.md:281:- Use `cargo test --lib` for fast unit tests
+assets/ai/CLAUDE-CODE-COVERAGE.md:298:When reading `cargo llvm-cov --html`:
+assets/ai/CLAUDE-CODE-COVERAGE.md:334:- [ ] Overall coverage ≥ 95%
+assets/ai/CLAUDE-CODE-COVERAGE.md:335:- [ ] All modules ≥ 90% coverage (no stragglers)
+assets/ai/CLAUDE-CODE-COVERAGE.md:348:WHILE coverage < 95%:
+assets/ai/CLAUDE-CODE-COVERAGE.md:349:    1. Run: cargo llvm-cov --html
+assets/ai/CLAUDE-CODE-COVERAGE.md:350:    2. Open: target/llvm-cov/html/index.html
+assets/ai/CLAUDE-CODE-COVERAGE.md:354:    6. Run: cargo test
+assets/ai/CLAUDE-CODE-COVERAGE.md:357:    9. Re-run coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:371:❌ **Don't:** Skip tests because coverage is "high enough"
+assets/ai/CLAUDE-CODE-COVERAGE.md:380:❌ **Don't:** Write tests that don't actually test anything (just for coverage)
+assets/ai/CLAUDE-CODE-COVERAGE.md:386:❌ **Don't:** Give up at 80% coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:396:$ cargo llvm-cov --summary-only
+assets/ai/CLAUDE-CODE-COVERAGE.md:400:$ cargo llvm-cov --html
+assets/ai/CLAUDE-CODE-COVERAGE.md:401:Opening target/llvm-cov/html/index.html...
+assets/ai/CLAUDE-CODE-COVERAGE.md:422:$ cargo test
+assets/ai/CLAUDE-CODE-COVERAGE.md:435:$ cargo test
+assets/ai/CLAUDE-CODE-COVERAGE.md:440:$ cargo llvm-cov --summary-only
+assets/ai/CLAUDE-CODE-COVERAGE.md:469:[ ] No module below 90% coverage
+assets/ai/CLAUDE-CODE-COVERAGE.md:478:[ ] CI/CD pipeline includes coverage checks
+crates/mt-cli/src/cli.rs:59:    version = env!("CARGO_PKG_VERSION"),
+crates/mt-cli/src/cli.rs:486:                "  {} root={} — coverage {}/{} ({:.0}%), PCs {:?}\n",
+crates/mt-cli/src/cli.rs:489:                ps.coverage_ratio().0,
+crates/mt-cli/src/cli.rs:490:                ps.coverage_ratio().1,
+crates/mt-cli/src/cli.rs:491:                ps.coverage() * 100.0,
+crates/mt-cli/src/cli.rs:507:                ps.coverage_ratio().0,
+crates/mt-cli/src/cli.rs:508:                ps.coverage_ratio().1,
+crates/mt-cli/src/cli.rs:568:        coverage_ratio: (u8, u8),
+crates/mt-cli/src/cli.rs:628:                    coverage_ratio: ps.coverage_ratio(),
+crates/mt-cli/src/cli.rs:675:            version: env!("CARGO_PKG_VERSION").to_string(),
+crates/mt-cli/src/cli.rs:680:    serde_json::to_string_pretty(&root).map_err(|e| CliError::Oth(format!("JSON error: {}", e)))
+crates/mt-cli/src/cli.rs:773:            // exhaustiveness; exempt from the coverage gate.
+crates/mt-cli/src/cli.rs:828:        GeodesicFormat::Json => serde_json::to_string_pretty(&dist)
+crates/mt-cli/src/cli.rs:1127:        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+crates/mt-cli/src/cli.rs:1143:        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+crates/mt-cli/src/cli.rs:1178:        let parsed: serde_json::Value = serde_json::from_str(&output).unwrap();
+crates/mt-cli/src/cli.rs:1193:                serde_json::json!(representative.to_vec())
+crates/mt-cli/src/cli.rs:1195:            assert_eq!(orbit["prime_form"], serde_json::json!(prime.to_vec()));
+crates/mt-cli/src/cli.rs:1342:            serde_json::from_str(&run(default_cli).unwrap()).unwrap();
+crates/mt-cli/src/cli.rs:1344:            serde_json::from_str(&run(transposed_cli).unwrap()).unwrap();
+crates/mt-cli/src/cli.rs:1414:        let parsed: GeodesicDistribution = serde_json::from_str(&output).unwrap();
+crates/mt-cli/tests/cli_tests.rs:6:    Command::new(env!("CARGO_BIN_EXE_mt"))
+crates/mt/examples/distance_matrix.rs:23://! cargo run --release -p music-comp-mt --example distance_matrix \
+crates/mt/examples/geodesic.rs:7://!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3
+crates/mt/examples/geodesic.rs:8://!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 --allow-inversions --export-midi out.mid
+crates/mt/examples/geodesic.rs:9://!   cargo run -p music-comp-mt --example geodesic -- --start-orbit Q777 --start-pitch C3 --end-orbit Q686 --end-pitch C3 --list-all
+crates/mt/examples/geodesic.rs:13:use midly::num::{u15, u4};
+crates/mt/examples/geodesic.rs:14:use midly::{
+crates/mt/examples/geodesic.rs:471:/// Returns finite MIDI range failures, checked tick errors, or the exact midly encoding leaf.
+crates/mt/examples/geodesic.rs:485:            delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:489:            delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:493:            delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:498:        delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:509:                delta: midly::num::u28::new(0),
+crates/mt/examples/geodesic.rs:524:                    midly::num::u28::new(0)
+crates/mt/examples/geodesic.rs:537:        delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:4://!   cargo run -p music-comp-mt --example harmonize_melody
+crates/mt/examples/harmonize_melody.rs:5://!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional
+crates/mt/examples/harmonize_melody.rs:6://!   cargo run -p music-comp-mt --example harmonize_melody -- --export-midi output.mid
+crates/mt/examples/harmonize_melody.rs:7://!   cargo run -p music-comp-mt --example harmonize_melody -- --sort=functional --export-midi output.mid
+crates/mt/examples/harmonize_melody.rs:11:use midly::num::{u15, u4};
+crates/mt/examples/harmonize_melody.rs:12:use midly::{
+crates/mt/examples/harmonize_melody.rs:277:/// Returns raw-key, numerator, tick-duration, or midly encoding failures.
+crates/mt/examples/harmonize_melody.rs:286:            delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:290:            delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:294:            delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:299:        delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:310:                delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:332:        delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:336:        delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:348:                    delta: midly::num::u28::new(0),
+crates/mt/examples/harmonize_melody.rs:363:                        midly::num::u28::new(0)
+crates/mt/examples/harmonize_melody.rs:377:        delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:8://!   cargo run -p music-comp-mt --example orbit_progression -- --input <file>
+crates/mt/examples/orbit_progression.rs:9://!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --root-pitch C3
+crates/mt/examples/orbit_progression.rs:10://!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --root-pitch C3 --inversion 2
+crates/mt/examples/orbit_progression.rs:11://!   cargo run -p music-comp-mt --example orbit_progression -- --input <file> --export-midi out.mid
+crates/mt/examples/orbit_progression.rs:15:use midly::num::{u15, u4};
+crates/mt/examples/orbit_progression.rs:16:use midly::{
+crates/mt/examples/orbit_progression.rs:398:/// Returns finite MIDI validation or the exact midly encoding error.
+crates/mt/examples/orbit_progression.rs:412:            delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:416:            delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:420:            delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:425:        delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:436:                delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:451:                    midly::num::u28::new(0)
+crates/mt/examples/orbit_progression.rs:464:        delta: midly::num::u28::new(0),
+crates/mt/examples/orbit_progression.rs:488:/// `MidiValidation` and midly serialization failures as `MidiEncoding` before
+crates/mt/examples/oth_ridge_verify.rs:13://! cargo run --release -p music-comp-mt --example oth_ridge_verify
+crates/mt/examples/support/mod.rs:3:use midly::{
+crates/mt/examples/support/mod.rs:196:/// Validate a raw MIDI key before constructing midly's masking `u7`.
+crates/mt/examples/support/mod.rs:281:/// Returns the exact midly Vec-writer diagnostic as a source-less
+crates/mt/src/chord/mod.rs:549:        let value = serde_json::to_value(Chord::default()).unwrap();
+crates/mt/src/chord/mod.rs:550:        assert!(serde_json::from_value::<Chord>(value.clone()).is_ok());
+crates/mt/src/chord/mod.rs:553:        assert!(serde_json::from_value::<Chord>(missing).is_err());
+crates/mt/src/chord/mod.rs:555:        unknown["extra"] = serde_json::json!(true);
+crates/mt/src/chord/mod.rs:556:        assert!(serde_json::from_value::<Chord>(unknown).is_err());
+crates/mt/src/chord/mod.rs:558:        stale["intervals"][0]["quality"] = serde_json::json!("Minor");
+crates/mt/src/chord/mod.rs:559:        assert!(serde_json::from_value::<Chord>(stale).is_err());
+crates/mt/src/chord/mod.rs:561:        inversion["inversion"] = serde_json::json!(255);
+crates/mt/src/chord/mod.rs:562:        assert!(serde_json::from_value::<Chord>(inversion).is_err());
+crates/mt/src/chord/mod.rs:564:        equivalent["quality"] = serde_json::json!("Dominant");
+crates/mt/src/chord/mod.rs:565:        assert!(serde_json::from_value::<Chord>(equivalent).is_ok());
+crates/mt/src/quintal/display.rs:55:        // match exhaustiveness; exempt from the coverage gate.
+crates/mt/src/quintal/modes.rs:306:/// coverage ratio `4 / cardinality` are derived from that set. For
+crates/mt/src/quintal/modes.rs:449:    /// Returns coverage as a float ratio (for example, 4/5 = 0.8), for display only.
+crates/mt/src/quintal/modes.rs:450:    pub fn coverage(&self) -> f32 {
+crates/mt/src/quintal/modes.rs:454:    /// Returns the exact, unreduced integer coverage ratio `(4, cardinality)`.
+crates/mt/src/quintal/modes.rs:455:    pub fn coverage_ratio(&self) -> (u8, u8) {
+crates/mt/src/quintal/modes.rs:472:            coverage_num: u8,
+crates/mt/src/quintal/modes.rs:473:            coverage_den: u8,
+crates/mt/src/quintal/modes.rs:480:            coverage_num: 4,
+crates/mt/src/quintal/modes.rs:481:            coverage_den: self.cardinality(),
+crates/mt/src/quintal/modes.rs:500:            coverage_num: u8,
+crates/mt/src/quintal/modes.rs:501:            coverage_den: u8,
+crates/mt/src/quintal/modes.rs:509:            || wire.coverage_num != 4
+crates/mt/src/quintal/modes.rs:510:            || wire.coverage_den != canonical.cardinality()
+crates/mt/src/quintal/modes.rs:513:                "parent scale fields and coverage must match the canonical named scale",
+crates/mt/src/quintal/modes.rs:989:        assert_eq!(ps.coverage_ratio(), (4, 5));
+crates/mt/src/quintal/modes.rs:990:        assert!((ps.coverage() - 0.8).abs() < f32::EPSILON);
+crates/mt/src/quintal/modes.rs:1080:        assert_eq!(pent.unwrap().coverage_ratio(), (4, 5));
+crates/mt/src/scale/mod.rs:554:        let value = serde_json::to_value(&scale).unwrap();
+crates/mt/src/scale/mod.rs:555:        assert!(serde_json::from_value::<Scale>(value.clone()).is_ok());
+crates/mt/src/scale/mod.rs:558:        assert!(serde_json::from_value::<Scale>(missing_mode).is_err());
+crates/mt/src/scale/mod.rs:560:        unknown["extra"] = serde_json::json!(true);
+crates/mt/src/scale/mod.rs:561:        assert!(serde_json::from_value::<Scale>(unknown).is_err());
+crates/mt/src/scale/mod.rs:563:        incompatible["mode"] = serde_json::json!("PentatonicMajor");
+crates/mt/src/scale/mod.rs:564:        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
+crates/mt/src/scale/mod.rs:566:        noncanonical["intervals"][0]["quality"] = serde_json::json!("Minor");
+crates/mt/src/scale/mod.rs:567:        assert!(serde_json::from_value::<Scale>(noncanonical).is_err());
+crates/mt/src/scale/mod.rs:569:        equivalent["mode"] = serde_json::json!("Ionian");
+crates/mt/src/scale/mod.rs:570:        assert!(serde_json::from_value::<Scale>(equivalent).is_ok());
+crates/mt/src/scale/mod.rs:580:        let mut stale = serde_json::to_value(ascending).unwrap();
+crates/mt/src/scale/mod.rs:581:        stale["direction"] = serde_json::json!("Descending");
+crates/mt/src/scale/mod.rs:582:        assert!(serde_json::from_value::<Scale>(stale).is_err());
+crates/mt/src/scale/mod.rs:591:        let mut equivalent_direction = serde_json::to_value(diatonic).unwrap();
+crates/mt/src/scale/mod.rs:592:        equivalent_direction["direction"] = serde_json::json!("Descending");
+crates/mt/src/scale/mod.rs:593:        assert!(serde_json::from_value::<Scale>(equivalent_direction).is_ok());
+crates/mt/src/set_class/mod.rs:176:        let value = serde_json::to_value(set).unwrap();
+crates/mt/src/set_class/mod.rs:178:        duplicate["pcs"] = serde_json::json!([7, 0, 7, 2]);
+crates/mt/src/set_class/mod.rs:179:        let decoded: PitchClassSet = serde_json::from_value(duplicate).unwrap();
+crates/mt/src/set_class/mod.rs:182:        unknown["ignored"] = serde_json::json!(true);
+crates/mt/src/set_class/mod.rs:183:        assert!(serde_json::from_value::<PitchClassSet>(unknown).is_ok());
+crates/mt/src/set_class/mod.rs:185:        out_of_range["pcs"] = serde_json::json!([255]);
+crates/mt/src/set_class/mod.rs:186:        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+crates/mt/src/set_class/mod.rs:189:        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+crates/mt/tests/chord/test_chord.rs:562:        let wire = serde_json::to_value(&chord).unwrap();
+crates/mt/tests/chord/test_chord.rs:565:        let decoded = serde_json::from_value::<Chord>(wire.clone()).unwrap();
+crates/mt/tests/chord/test_chord.rs:578:        invalid["inversion"] = serde_json::json!(3);
+crates/mt/tests/chord/test_chord.rs:579:        assert!(serde_json::from_value::<Chord>(invalid).is_err());
+crates/mt/tests/chord/test_chord.rs:585:        let value = serde_json::to_value(Chord::default()).unwrap();
+crates/mt/tests/chord/test_chord.rs:586:        let decoded = serde_json::from_value::<Chord>(value.clone()).unwrap();
+crates/mt/tests/chord/test_chord.rs:589:        let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/chord/test_chord.rs:601:                serde_json::from_value::<Chord>(missing).is_err(),
+crates/mt/tests/chord/test_chord.rs:606:                serde_json::from_str::<Chord>(&duplicate).is_err(),
+crates/mt/tests/chord/test_chord.rs:612:        unknown["extra"] = serde_json::json!(true);
+crates/mt/tests/chord/test_chord.rs:613:        assert!(serde_json::from_value::<Chord>(unknown).is_err());
+crates/mt/tests/chord/test_chord.rs:616:        stale_kind["quality"] = serde_json::json!("Minor");
+crates/mt/tests/chord/test_chord.rs:617:        assert!(serde_json::from_value::<Chord>(stale_kind).is_err());
+crates/mt/tests/chord/test_chord.rs:620:        stale_interval_metadata["intervals"][0]["quality"] = serde_json::json!("Minor");
+crates/mt/tests/chord/test_chord.rs:621:        assert!(serde_json::from_value::<Chord>(stale_interval_metadata).is_err());
+crates/mt/tests/chord/test_chord.rs:624:        inversion["inversion"] = serde_json::json!(255);
+crates/mt/tests/chord/test_chord.rs:625:        assert!(serde_json::from_value::<Chord>(inversion).is_err());
+crates/mt/tests/chord/test_chord.rs:628:        equivalent["quality"] = serde_json::json!("Dominant");
+crates/mt/tests/chord/test_chord.rs:629:        let equivalent = serde_json::from_value::<Chord>(equivalent).unwrap();
+crates/mt/tests/chord/test_chord.rs:642:        let high_wire = serde_json::to_value(&high).unwrap();
+crates/mt/tests/chord/test_chord.rs:643:        let high_decoded = serde_json::from_value::<Chord>(high_wire).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:495:        let value = serde_json::to_value(&violation).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:498:            serde_json::json!({"position": 2, "rule": "closing", "description": "example"})
+crates/mt/tests/counterpoint/test_counterpoint.rs:505:            serde_json::to_value(&report).unwrap(),
+crates/mt/tests/counterpoint/test_counterpoint.rs:506:            serde_json::json!({"valid": false, "violations": [{"position": 2, "rule": "closing", "description": "example"}]})
+crates/mt/tests/counterpoint/test_counterpoint.rs:508:        let inconsistent: CounterpointResult = serde_json::from_value(serde_json::json!({"valid": true, "violations": [{"position": 999, "rule": "future-rule", "description": "external passive data"}]})).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:513:            serde_json::from_value(serde_json::json!({"valid": false, "violations": []})).unwrap();
+crates/mt/tests/counterpoint/test_counterpoint.rs:519:            serde_json::from_str::<CounterpointResult>(&serde_json::to_string(&generated).unwrap())
+crates/mt/tests/counterpoint/test_counterpoint.rs:527:            serde_json::from_str::<CounterpointResult>(
+crates/mt/tests/counterpoint/test_counterpoint.rs:528:                &serde_json::to_string(&generated_with_violation).unwrap()
+crates/mt/tests/coverage.rs:141:// Interval Display coverage
+crates/mt/tests/coverage.rs:188:// Pitch coverage gaps (from_str, try_parse edge cases, Display)
+crates/mt/tests/coverage.rs:290:// PitchSymbol Display coverage
+crates/mt/tests/coverage.rs:299:// Chord coverage gaps
+crates/mt/tests/coverage.rs:502:// Interval invert coverage
+crates/mt/tests/coverage.rs:549:// print_notes coverage (Notes trait default method)
+crates/mt/tests/figured_bass/test_figured_bass.rs:1079:            serde_json::from_value(serde_json::json!({"interval": 3, "accidental": 1})).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:1082:        let figure_wire = serde_json::json!({"interval": 3, "accidental": 1});
+crates/mt/tests/figured_bass/test_figured_bass.rs:1083:        assert_eq!(serde_json::to_value(&figure).unwrap(), figure_wire);
+crates/mt/tests/figured_bass/test_figured_bass.rs:1085:            serde_json::from_value::<Figure>(figure_wire).unwrap(),
+crates/mt/tests/figured_bass/test_figured_bass.rs:1089:            serde_json::from_value(serde_json::json!({"interval": 0, "accidental": 0})).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:1103:        let duplicate: Vec<Figure> = serde_json::from_value(serde_json::json!([
+crates/mt/tests/figured_bass/test_figured_bass.rs:1121:        assert!(serde_json::from_value::<Figure>(
+crates/mt/tests/figured_bass/test_figured_bass.rs:1122:            serde_json::json!({"interval": 256, "accidental": 0})
+crates/mt/tests/figured_bass/test_figured_bass.rs:1125:        assert!(serde_json::from_value::<Figure>(
+crates/mt/tests/figured_bass/test_figured_bass.rs:1126:            serde_json::json!({"interval": 3, "accidental": 128})
+crates/mt/tests/figured_bass/test_figured_bass.rs:1130:        let value = serde_json::json!({
+crates/mt/tests/figured_bass/test_figured_bass.rs:1134:        let mut report: Realization = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/figured_bass/test_figured_bass.rs:1135:        assert_eq!(serde_json::to_value(&report).unwrap(), value);
+crates/mt/tests/figured_bass/test_figured_bass.rs:1140:        let below_bass = serde_json::json!({
+crates/mt/tests/figured_bass/test_figured_bass.rs:1144:        let decoded: Realization = serde_json::from_value(below_bass).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:445:    let decoded_a_b_a: Harmonization = serde_json::from_str(valid_a_b_a).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:451:    assert_eq!(serde_json::to_string(&decoded_a_b_a).unwrap(), valid_a_b_a);
+crates/mt/tests/harmonize/test_harmonize.rs:454:    let value: Harmonization = serde_json::from_str(valid).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:456:    assert_eq!(serde_json::to_string(&value).unwrap(), valid);
+crates/mt/tests/harmonize/test_harmonize.rs:482:            serde_json::from_str::<Harmonization>(invalid).is_err(),
+crates/mt/tests/harmonize/test_harmonize.rs:498:            let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:500:                serde_json::from_str::<$type>(&json).unwrap(),
+crates/mt/tests/harmonize/test_harmonize.rs:574:    let q_json = serde_json::to_string(&q_operation).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:579:    let q_decoded = serde_json::from_str::<HarmonizeError>(&q_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:580:    assert_eq!(serde_json::to_string(&q_decoded).unwrap(), q_json);
+crates/mt/tests/harmonize/test_harmonize.rs:600:    let q4_json = serde_json::to_string(&q4_operation).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:605:    let q4_decoded = serde_json::from_str::<HarmonizeError>(&q4_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:606:    assert_eq!(serde_json::to_string(&q4_decoded).unwrap(), q4_json);
+crates/mt/tests/harmonize/test_harmonize.rs:634:    let projection_json = serde_json::to_string(&projection).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:635:    let projection_decoded = serde_json::from_str::<HarmonizeError>(&projection_json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:637:        serde_json::to_string(&projection_decoded).unwrap(),
+crates/mt/tests/harmonize/test_harmonize.rs:708:        let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:709:        let decoded = serde_json::from_str::<HarmonizeError>(&json).unwrap();
+crates/mt/tests/harmonize/test_harmonize.rs:710:        assert_eq!(serde_json::to_string(&decoded).unwrap(), json);
+crates/mt/tests/note/test_pitch.rs:396:        let json = serde_json::to_string(&pitch).unwrap();
+crates/mt/tests/note/test_pitch.rs:397:        let deserialized: Pitch = serde_json::from_str(&json).unwrap();
+crates/mt/tests/note/test_pitch.rs:405:        let json = serde_json::to_string(&chord).unwrap();
+crates/mt/tests/note/test_pitch.rs:406:        let deserialized: theory::chord::Chord = serde_json::from_str(&json).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:237:        use serde_json::json;
+crates/mt/tests/quintal/test_base_space.rs:239:        let mut value = serde_json::to_value(&original).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:240:        let decoded: BaseSpace = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:280:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:283:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:286:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:289:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:292:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:295:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:301:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:311:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:323:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:326:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:330:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:340:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:343:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:346:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:362:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:365:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:368:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:370:            serde_json::from_str::<BaseSpace>(r#"{"chords":[],"chords":[],"adjacency":[]}"#)
+crates/mt/tests/quintal/test_base_space.rs:377:        let normalized: BaseSpace = serde_json::from_value(value).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:388:        use serde_json::json;
+crates/mt/tests/quintal/test_base_space.rs:391:        let canonical = serde_json::to_value(&original).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:397:        bad["chords"][0] = serde_json::to_value(valid_but_illegal).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:398:        assert!(serde_json::from_value::<BaseSpace>(bad).is_err());
+crates/mt/tests/quintal/test_base_space.rs:402:        assert!(serde_json::from_value::<BaseSpace>(missing_row).is_err());
+crates/mt/tests/quintal/test_base_space.rs:409:        assert!(serde_json::from_value::<BaseSpace>(extra_row).is_err());
+crates/mt/tests/quintal/test_base_space.rs:414:        assert!(serde_json::from_value::<BaseSpace>(both_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:417:        assert!(serde_json::from_value::<BaseSpace>(only_chords_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:420:        assert!(serde_json::from_value::<BaseSpace>(only_adjacency_empty).is_err());
+crates/mt/tests/quintal/test_base_space.rs:422:        let chords = serde_json::to_string(&canonical["chords"]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:423:        let adjacency = serde_json::to_string(&canonical["adjacency"]).unwrap();
+crates/mt/tests/quintal/test_base_space.rs:426:        assert!(serde_json::from_str::<BaseSpace>(&duplicate_key).is_err());
+crates/mt/tests/quintal/test_centrality.rs:48:    let fixture: serde_json::Value =
+crates/mt/tests/quintal/test_centrality.rs:49:        serde_json::from_str(include_str!("centrality_expected.json")).unwrap();
+crates/mt/tests/quintal/test_centrality.rs:76:        let pcs: [u8; 4] = serde_json::from_value(row["pcs"].clone())
+crates/mt/tests/quintal/test_modes.rs:346:    assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));
+crates/mt/tests/quintal/test_modes.rs:356:    assert_eq!(wt.unwrap().coverage_ratio(), (4, 6));
+crates/mt/tests/quintal/test_modes.rs:360:fn test_parent_scales_sorted_by_coverage_desc() {
+crates/mt/tests/quintal/test_modes.rs:364:            pair[0].coverage() >= pair[1].coverage(),
+crates/mt/tests/quintal/test_modes.rs:365:            "parent scales should be sorted by coverage descending"
+crates/mt/tests/quintal/test_modes.rs:460:            assert_eq!(scale.coverage_ratio(), (4, expected.len() as u8));
+crates/mt/tests/quintal/test_modes.rs:461:            assert!(scale.coverage().is_finite());
+crates/mt/tests/quintal/test_modes.rs:701:            assert_eq!(parent.coverage_ratio(), (4, pcs.len() as u8));
+crates/mt/tests/quintal/test_modes.rs:714:    use serde_json::json;
+crates/mt/tests/quintal/test_modes.rs:716:    let mode_json = serde_json::to_value(mode).unwrap();
+crates/mt/tests/quintal/test_modes.rs:718:        serde_json::from_value::<OthMode>(mode_json.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:728:        assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:732:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:735:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:738:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:741:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:744:    assert!(serde_json::from_value::<OthMode>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:745:    assert!(serde_json::from_str::<OthMode>(
+crates/mt/tests/quintal/test_modes.rs:749:    assert!(serde_json::from_str::<OthMode>(
+crates/mt/tests/quintal/test_modes.rs:754:    let q686_wire = serde_json::to_value(q686_r2).unwrap();
+crates/mt/tests/quintal/test_modes.rs:756:        serde_json::from_value::<OthMode>(q686_wire).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:761:    let parent_json = serde_json::to_value(&parent).unwrap();
+crates/mt/tests/quintal/test_modes.rs:763:        serde_json::from_value::<ParentScale>(parent_json.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:767:    bad["coverage_num"] = json!(8);
+crates/mt/tests/quintal/test_modes.rs:768:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:776:        ("coverage_den", json!(8)),
+crates/mt/tests/quintal/test_modes.rs:777:        ("coverage_num", json!(1)),
+crates/mt/tests/quintal/test_modes.rs:778:        ("coverage_den", json!(2)),
+crates/mt/tests/quintal/test_modes.rs:779:        ("coverage_den", json!(3)),
+crates/mt/tests/quintal/test_modes.rs:784:            serde_json::from_value::<ParentScale>(invalid).is_err(),
+crates/mt/tests/quintal/test_modes.rs:789:    bad["coverage_den"] = json!(10);
+crates/mt/tests/quintal/test_modes.rs:790:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:793:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:794:    assert!(serde_json::from_str::<ParentScale>(
+crates/mt/tests/quintal/test_modes.rs:795:        r#"{"scale_type":"PentatonicMajor","root":0,"root":0,"cardinality":5,"pcs":[0,2,4,7,9],"coverage_num":4,"coverage_den":5}"#
+crates/mt/tests/quintal/test_modes.rs:800:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:803:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:806:    assert!(serde_json::from_value::<ParentScale>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:818:        let wire = serde_json::to_value(&scale).unwrap();
+crates/mt/tests/quintal/test_modes.rs:819:        assert_eq!(serde_json::from_value::<ParentScale>(wire).unwrap(), scale);
+crates/mt/tests/quintal/test_modes.rs:824:        let wire = serde_json::to_value(&snapshot).unwrap();
+crates/mt/tests/quintal/test_modes.rs:826:            serde_json::from_value::<theory::quintal::OrbitModes>(wire).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:833:    let value = serde_json::to_value(&om).unwrap();
+crates/mt/tests/quintal/test_modes.rs:835:        serde_json::from_value::<theory::quintal::OrbitModes>(value.clone()).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:840:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:844:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:847:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:850:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:853:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:854:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(
+crates/mt/tests/quintal/test_modes.rs:860:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:863:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:866:        {"scale_type":"Octatonic","root":2,"cardinality":8,"pcs":[0,2,3,5,6,8,9,11],"coverage_num":4,"coverage_den":8},
+crates/mt/tests/quintal/test_modes.rs:867:        {"scale_type":"Octatonic","root":0,"cardinality":8,"pcs":[0,2,3,5,6,8,9,11],"coverage_num":4,"coverage_den":8}
+crates/mt/tests/quintal/test_modes.rs:869:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+crates/mt/tests/quintal/test_modes.rs:873:    let mut subset = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:875:        serde_json::to_value(&q777_parents[4]).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:876:        serde_json::to_value(&q777_parents[2]).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:877:        serde_json::to_value(&q777_parents[0]).unwrap()
+crates/mt/tests/quintal/test_modes.rs:879:    let restored: theory::quintal::OrbitModes = serde_json::from_value(subset).unwrap();
+crates/mt/tests/quintal/test_modes.rs:896:    let mut duplicate_contained = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:897:    let valid_parent = serde_json::to_value(&q777_parents[0]).unwrap();
+crates/mt/tests/quintal/test_modes.rs:899:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(duplicate_contained).is_err());
+crates/mt/tests/quintal/test_modes.rs:902:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:905:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:906:    let mut bad = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:908:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(bad).is_err());
+crates/mt/tests/quintal/test_modes.rs:914:    use serde_json::json;
+crates/mt/tests/quintal/test_modes.rs:916:    let canonical_mode = serde_json::to_value(OthMode::new(Orbit::Q777, 0).unwrap()).unwrap();
+crates/mt/tests/quintal/test_modes.rs:921:            serde_json::from_value::<OthMode>(short).is_err(),
+crates/mt/tests/quintal/test_modes.rs:928:            serde_json::from_value::<OthMode>(long).is_err(),
+crates/mt/tests/quintal/test_modes.rs:948:        let mut wire = serde_json::to_value(scale).unwrap();
+crates/mt/tests/quintal/test_modes.rs:949:        wire["coverage_num"] = json!(equivalent_ratio.0);
+crates/mt/tests/quintal/test_modes.rs:950:        wire["coverage_den"] = json!(equivalent_ratio.1);
+crates/mt/tests/quintal/test_modes.rs:952:            serde_json::from_value::<ParentScale>(wire).is_err(),
+crates/mt/tests/quintal/test_modes.rs:978:        let mut outer = serde_json::to_value(orbit_modes(&left)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:979:        let other = serde_json::to_value(orbit_modes(&right)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:982:            serde_json::from_value::<theory::quintal::OrbitModes>(outer).is_err(),
+crates/mt/tests/quintal/test_modes.rs:989:    let canonical = serde_json::to_string(&orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:994:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(&duplicate).is_err());
+crates/mt/tests/quintal/test_modes.rs:997:    assert!(serde_json::from_str::<theory::quintal::OrbitModes>(legacy_composite_invalid).is_err());
+crates/mt/tests/quintal/test_modes.rs:1003:    use serde_json::json;
+crates/mt/tests/quintal/test_modes.rs:1007:    assert!(valid_uncontained.coverage().is_finite());
+crates/mt/tests/quintal/test_modes.rs:1008:    assert_eq!(valid_uncontained.coverage_ratio(), (4, 5));
+crates/mt/tests/quintal/test_modes.rs:1009:    let mut q777 = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1010:    q777["parent_scales"] = json!([serde_json::to_value(valid_uncontained).unwrap()]);
+crates/mt/tests/quintal/test_modes.rs:1011:    assert!(serde_json::from_value::<theory::quintal::OrbitModes>(q777).is_err());
+crates/mt/tests/quintal/test_modes.rs:1015:    let mut summit = serde_json::to_value(orbit_modes(&Orbit::Q777)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1017:        serde_json::to_value(summit_f).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:1018:        serde_json::to_value(summit_c).unwrap()
+crates/mt/tests/quintal/test_modes.rs:1020:    let summit: theory::quintal::OrbitModes = serde_json::from_value(summit).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1032:    let mut saddle = serde_json::to_value(orbit_modes(&Orbit::Q686)).unwrap();
+crates/mt/tests/quintal/test_modes.rs:1034:        serde_json::to_value(saddle_root_2).unwrap(),
+crates/mt/tests/quintal/test_modes.rs:1035:        serde_json::to_value(saddle_root_0).unwrap()
+crates/mt/tests/quintal/test_modes.rs:1037:    let saddle: theory::quintal::OrbitModes = serde_json::from_value(saddle).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:523:    let pc: PcChord = serde_json::from_str(r#"{"pcs":[9,0,7,2]}"#).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:526:        serde_json::to_value(pc).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:527:        serde_json::json!({"pcs":[0,2,7,9]})
+crates/mt/tests/quintal/test_stack_contract.rs:529:    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,0,7,9]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:530:    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,2,7,9],"extra":1}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:532:    let voice: VoicedChord = serde_json::from_str(r#"{"pitches":[0,12,24,36]}"#).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:534:    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,2,1,3]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:535:    assert!(serde_json::from_str::<VoicedChord>(r#"{"pitches":[0,1,2,128]}"#).is_err());
+crates/mt/tests/quintal/test_stack_contract.rs:538:    let scale_json = serde_json::to_value(scale).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:540:        serde_json::from_value::<theory::quintal::ChordScale>(scale_json.clone()).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:543:    assert!(serde_json::from_value::<theory::quintal::ChordScale>(
+crates/mt/tests/quintal/test_stack_contract.rs:544:        serde_json::json!({"pcs":[0,2,7,9],"steps":[2,5,2,2]})
+crates/mt/tests/quintal/test_stack_contract.rs:548:        serde_json::from_value::<QuartalVoicedChord>(serde_json::json!({"pitches":[0,2,1,3]}))
+crates/mt/tests/quintal/test_stack_contract.rs:557:    let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:562:    assert_eq!(serde_json::from_str::<PcStack>(&json).unwrap(), value);
+crates/mt/tests/quintal/test_stack_contract.rs:566:    let quintal_json = serde_json::to_value(quintal).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:569:        serde_json::json!({
+crates/mt/tests/quintal/test_stack_contract.rs:575:        serde_json::from_value::<PcStack>(quintal_json).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:581:    let quartal_json = serde_json::to_value(quartal).unwrap();
+crates/mt/tests/quintal/test_stack_contract.rs:584:        serde_json::json!({
+crates/mt/tests/quintal/test_stack_contract.rs:590:        serde_json::from_value::<PcStack>(quartal_json).unwrap(),
+crates/mt/tests/quintal/test_stack_contract.rs:603:            serde_json::from_str::<PcStack>(invalid).is_err(),
+crates/mt/tests/scale/test_scale.rs:614:        let value = serde_json::to_value(&scale).unwrap();
+crates/mt/tests/scale/test_scale.rs:618:            serde_json::from_value::<Scale>(value.clone()).unwrap(),
+crates/mt/tests/scale/test_scale.rs:622:        let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/scale/test_scale.rs:634:                serde_json::from_value::<Scale>(missing).is_err(),
+crates/mt/tests/scale/test_scale.rs:639:                serde_json::from_str::<Scale>(&duplicate).is_err(),
+crates/mt/tests/scale/test_scale.rs:645:        unknown["extra"] = serde_json::json!(true);
+crates/mt/tests/scale/test_scale.rs:646:        assert!(serde_json::from_value::<Scale>(unknown).is_err());
+crates/mt/tests/scale/test_scale.rs:648:        let mut incompatible = serde_json::to_value(Scale::default()).unwrap();
+crates/mt/tests/scale/test_scale.rs:649:        incompatible["mode"] = serde_json::json!("HarmonicMinor");
+crates/mt/tests/scale/test_scale.rs:650:        assert!(serde_json::from_value::<Scale>(incompatible).is_err());
+crates/mt/tests/scale/test_scale.rs:653:        stale_melodic_direction["direction"] = serde_json::json!("Descending");
+crates/mt/tests/scale/test_scale.rs:654:        assert!(serde_json::from_value::<Scale>(stale_melodic_direction).is_err());
+crates/mt/tests/scale/test_scale.rs:656:        let mut stale_recipe = serde_json::to_value(Scale::default()).unwrap();
+crates/mt/tests/scale/test_scale.rs:657:        stale_recipe["intervals"][0]["semitone_count"] = serde_json::json!(3);
+crates/mt/tests/scale/test_scale.rs:658:        assert!(serde_json::from_value::<Scale>(stale_recipe).is_err());
+crates/mt/tests/scale/test_scale.rs:660:        let mut equivalent_direction = serde_json::to_value(Scale::default()).unwrap();
+crates/mt/tests/scale/test_scale.rs:661:        equivalent_direction["direction"] = serde_json::json!("Descending");
+crates/mt/tests/scale/test_scale.rs:662:        let decoded = serde_json::from_value::<Scale>(equivalent_direction).unwrap();
+crates/mt/tests/scale/test_scale.rs:674:        let high_wire = serde_json::to_value(&high).unwrap();
+crates/mt/tests/scale/test_scale.rs:675:        assert_eq!(serde_json::from_value::<Scale>(high_wire).unwrap(), high);
+crates/mt/tests/set_class/test_set_class.rs:10:    fn json_u8_array(value: &serde_json::Value) -> Vec<u8> {
+crates/mt/tests/set_class/test_set_class.rs:125:        let fixture: serde_json::Value =
+crates/mt/tests/set_class/test_set_class.rs:126:            serde_json::from_str(include_str!("normal_order_expected.json")).unwrap();
+crates/mt/tests/set_class/test_set_class.rs:438:        let value = serde_json::to_value(&set).unwrap();
+crates/mt/tests/set_class/test_set_class.rs:441:            serde_json::from_value::<PitchClassSet>(value.clone()).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:445:        let unsorted_repeated = serde_json::json!({ "pcs": [7, 0, 7, 2] });
+crates/mt/tests/set_class/test_set_class.rs:447:            serde_json::from_value::<PitchClassSet>(unsorted_repeated).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:451:        let with_unknown = serde_json::json!({ "pcs": [0, 2, 7], "ignored": true });
+crates/mt/tests/set_class/test_set_class.rs:453:            serde_json::from_value::<PitchClassSet>(with_unknown).unwrap(),
+crates/mt/tests/set_class/test_set_class.rs:457:        let out_of_range = serde_json::json!({ "pcs": [255] });
+crates/mt/tests/set_class/test_set_class.rs:458:        assert!(serde_json::from_value::<PitchClassSet>(out_of_range).is_err());
+crates/mt/tests/set_class/test_set_class.rs:459:        let missing = serde_json::json!({});
+crates/mt/tests/set_class/test_set_class.rs:460:        assert!(serde_json::from_value::<PitchClassSet>(missing).is_err());
+crates/mt/tests/set_class/test_set_class.rs:462:        let json = serde_json::to_string(&value).unwrap();
+crates/mt/tests/set_class/test_set_class.rs:464:        assert!(serde_json::from_str::<PitchClassSet>(&duplicate).is_err());
+crates/mt/tests/voice_leading/test_voice_leading.rs:637:            let value = serde_json::to_value(result).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:653:            let decoded: VoiceLeading = serde_json::from_value(value.clone()).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:659:                .insert("future".into(), serde_json::json!(true));
+crates/mt/tests/voice_leading/test_voice_leading.rs:663:                .insert("future_movement".into(), serde_json::json!(1));
+crates/mt/tests/voice_leading/test_voice_leading.rs:664:            let with_unknown = serde_json::from_value::<VoiceLeading>(with_unknown).unwrap();
+crates/mt/tests/voice_leading/test_voice_leading.rs:671:        let wrong_positive: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+crates/mt/tests/voice_leading/test_voice_leading.rs:674:        let wrong_negative: Result<VoiceMovement, _> = serde_json::from_value(serde_json::json!({
+crates/mt/tests/voice_leading/test_voice_leading.rs:677:        let negative_total: Result<VoiceLeading, _> = serde_json::from_value(serde_json::json!({

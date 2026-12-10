@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-10T18:38:11.778265+00:00",
+  "unified_exec_exit": 130,
+  "cause": "Reviewer Ctrl-C after repeated sandbox DNS setup failures; KeyboardInterrupt in wait; native Cargo child exit not independently recorded. No package outcome inferred.",
+  "prior_ps_attempt": "Sandbox denied ps before observing/signalling any process.",
+  "remaining_matching_package_or_runner_processes": [
+    [
+      "52742",
+      "32321",
+      "/opt/homebrew/bin/bash -c python3 - <<'PY'\\012import subprocess,json,datetime\\012from pathlib import Path\\012rows=[]\\012for line in subprocess.check_output(['ps','-axo','pid=,ppid=,command='],text=True).splitlines():\\012 parts=line.strip().split(None,2)\\012 if len(parts)==3 and (('cargo' in parts[2] and 'package --workspace' in parts[2]) or (parts[2].startswith('python3 ') and '/network.py ' in parts[2])):rows.append(parts)\\012p=Path('.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/package-interruption-followup.json')\\012p.write_text(json.dumps({'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'unified_exec_exit':130,'cause':'Reviewer Ctrl-C after repeated sandbox DNS setup failures; KeyboardInterrupt in wait; native Cargo child exit not independently recorded. No package outcome inferred.','prior_ps_attempt':'Sandbox denied ps before observing/signalling any process.','remaining_matching_package_or_runner_processes':rows},indent=2)+'\\n');print(rows);assert not rows\\012PY"
+    ]
+  ]
+}

@@ -1,0 +1,70 @@
+
+running 46 tests
+test cli::tests::test_cli_error_display ... ok
+test cli::tests::orbit_parser_rejects_substrings_display_forms_and_empty_input ... ok
+test cli::tests::invalid_orbit_retains_input_reason_without_fabricated_source ... ok
+test cli::tests::test_note_name_to_pc_ascii_accidentals ... ok
+test cli::tests::test_note_name_to_pc_ascii_naturals ... ok
+test cli::tests::test_note_name_to_pc_rejects ... ok
+test cli::tests::test_note_name_to_pc_unicode_accidentals ... ok
+test cli::tests::only_exact_known_verification_collisions_are_informational ... ok
+test cli::tests::test_note_name_to_pc_whitespace_tolerant ... ok
+test cli::tests::test_parse_orbit_q686 ... ok
+test cli::tests::test_note_name_to_pc_wraparound_edges ... ok
+test cli::tests::orbit_parser_accepts_exact_names_case_and_outer_whitespace ... ok
+test cli::tests::test_parse_orbit_q777 ... ok
+test cli::tests::test_parse_orbit_unknown ... ok
+test cli::tests::test_pc_to_note_name_naturals ... ok
+test cli::tests::test_pc_to_note_name_sharps ... ok
+test cli::tests::test_pc_to_note_name_wraps_mod_12 ... ok
+test cli::tests::provided_orbit_is_validated_before_opening_selection ... ok
+test cli::tests::test_run_oth_dispatch_verify ... ok
+test cli::tests::metadata_cli_parent_results_keep_checked_counts_and_context ... ok
+test cli::tests::test_run_oth_geodesic_distribution_invalid_note_error ... ok
+test cli::tests::test_run_oth_geodesic_distribution_invalid_pc_error ... ok
+test cli::tests::test_run_oth_geodesic_distribution_three_tokens_error ... ok
+test cli::tests::test_run_oth_modes_by_opening_interval ... ok
+test cli::tests::test_run_oth_modes_unknown_orbit ... ok
+test cli::tests::test_run_oth_modes_by_orbit ... ok
+test cli::tests::unexpected_verification_errors_remain_typed_failures ... ok
+test cli::tests::test_run_oth_verify_contains_expected_output ... ok
+test tests::only_direct_output_broken_pipe_is_quiet ... ok
+test tests::writer_preserves_and_classifies_flush_failure_kind ... ok
+test cli::tests::test_run_oth_parent_scales_by_orbit ... ok
+test tests::writer_preserves_write_broken_pipe ... ok
+test tests::writer_preserves_non_broken_pipe_error_kind ... ok
+test cli::tests::test_run_oth_dispatch_orbits ... ok
+test cli::tests::test_run_oth_parent_scales_all ... ok
+test cli::tests::test_run_oth_orbits_lists_14 ... ok
+test cli::tests::test_run_oth_modes_all ... ok
+test cli::tests::export_separates_representative_pitch_classes_from_prime_form ... ok
+test cli::tests::test_run_oth_export_produces_valid_json ... ok
+test cli::tests::test_run_oth_export_modes_sum_to_12 ... ok
+test cli::tests::test_run_oth_geodesic_distribution_out_of_space_source_error ... ok
+test cli::tests::test_run_oth_geodesic_distribution_json_roundtrips ... ok
+test cli::tests::test_run_oth_geodesic_distribution_default_source ... ok
+test cli::tests::test_run_oth_geodesic_distribution_from_notes_matches_default ... ok
+test cli::tests::test_run_oth_geodesic_distribution_from_pcs_matches_default ... ok
+test cli::tests::test_run_oth_geodesic_distribution_transposition_isometry ... ok
+
+test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+
+running 14 tests
+test test_chord_list ... ok
+test test_scale_list ... ok
+test test_no_args_shows_help ... ok
+test test_chord_c_major ... ok
+test parser_contract_cli_recognizes_unicode_minor_major_seventh ... ok
+test test_scale_c_major ... ok
+test test_scale_descending ... ok
+test parser_contract_cli_preserves_unicode_scale_direction ... ok
+test parser_contract_cli_reports_recognition_errors_on_stderr ... ok
+test supplied_orbit_is_checked_before_opening_filter_precedence ... ok
+test oth_orbit_commands_reject_non_exact_names_before_stdout ... ok
+test core_sound_contract_cli_reports_physical_scale_failure ... ok
+test parser_contract_cli_preserves_major_seventh_and_slash_boundaries ... ok
+test oth_orbit_commands_accept_all_exact_names_case_and_outer_whitespace ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+

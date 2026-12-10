@@ -1,0 +1,26 @@
+info: cargo-llvm-cov currently setting cfg(coverage); you can opt-out it by passing --no-cfg-coverage
+   Compiling probe v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/misleading-failure/probe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.15s
+     Running unittests src/lib.rs (/private/tmp/mt-rs-slice13-cdc-target/native-controls/llvm-cov-target/debug/build/probe/bb08a370cf98597d/out/probe-bb08a370cf98597d)
+
+running 1 test
+test tests::misleading_summary_control ... FAILED
+
+failures:
+
+---- tests::misleading_summary_control stdout ----
+TOTAL 1 0 100.00% 1 0 100.00% 1 0 100.00%
+
+thread 'tests::misleading_summary_control' (380808443) panicked at probe/src/lib.rs:27:123:
+intentional native gate test failure control
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::misleading_summary_control
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--lib`
+error: process didn't exit successfully: `/Users/oubiwann/.rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/cargo test --tests --manifest-path /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice13-package-and-gates/artifacts/cdc-review-iteration-1/controls/misleading-failure/Cargo.toml --target-dir /private/tmp/mt-rs-slice13-cdc-target/native-controls/llvm-cov-target --workspace --all-features --locked` (exit status: 101)
+make: *** [coverage-check] Error 101

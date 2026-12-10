@@ -1,0 +1,1502 @@
+[
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 64,
+    "text": "          cargo --version",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 74,
+    "text": "        run: cargo test --workspace --all-features --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 77,
+    "text": "        run: cargo test -p music-comp-mt --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 80,
+    "text": "        run: cargo test -p music-comp-mt --no-default-features --features midi --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 82,
+    "text": "      - name: Library serde tests",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 83,
+    "text": "        run: cargo test -p music-comp-mt --no-default-features --features serde --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 85,
+    "text": "      - name: Library midi and serde tests",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 86,
+    "text": "        run: cargo test -p music-comp-mt --no-default-features --features midi,serde --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 105,
+    "text": "          cargo +1.91.0 --version",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 115,
+    "text": "        run: cargo +1.91.0 test --workspace --all-features --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 118,
+    "text": "        run: cargo +1.91.0 test -p music-comp-mt --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 121,
+    "text": "        run: cargo +1.91.0 test -p music-comp-mt --no-default-features --features midi --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 123,
+    "text": "      - name: Library serde tests",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 124,
+    "text": "        run: cargo +1.91.0 test -p music-comp-mt --no-default-features --features serde --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 126,
+    "text": "      - name: Library midi and serde tests",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 127,
+    "text": "        run: cargo +1.91.0 test -p music-comp-mt --no-default-features --features midi,serde --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 129,
+    "text": "  coverage:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 139,
+    "text": "      - name: Install cargo-llvm-cov",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 140,
+    "text": "        uses: taiki-e/install-action@cargo-llvm-cov",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 145,
+    "text": "          shared-key: \"ci-coverage\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 149,
+    "text": "      - name: Check coverage threshold",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 150,
+    "text": "        run: make coverage-check",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 153,
+    "text": "        run: cargo llvm-cov --workspace --all-features --locked --lcov --output-path lcov.info",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": ".github/workflows/ci.yml",
+    "line": 155,
+    "text": "      - name: Upload coverage to Codecov",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 15,
+    "text": "3. **`assets/ai/CLAUDE-CODE-COVERAGE.md`** - Comprehensive test coverage guide",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 21,
+    "text": "Both workspace crates are version 0.7.0 and require Rust 1.91.0 or newer. The tracked `Cargo.lock` is used by validation commands.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 24,
+    "text": "cargo build --workspace --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 25,
+    "text": "cargo build -p music-comp-mt --features midi --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 26,
+    "text": "cargo test --workspace --all-features --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 27,
+    "text": "cargo test -p music-comp-mt --no-default-features --features midi,serde --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 28,
+    "text": "cargo test -p music-comp-mt chord::test_chord --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 29,
+    "text": "cargo test -p music-comp-mt --test tests --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 30,
+    "text": "cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 32,
+    "text": "cargo run -p music-comp-mt-cli --locked -- scale C Ionian",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 33,
+    "text": "cargo run -p music-comp-mt-cli --locked -- chord C# \"Dominant Eleventh\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 34,
+    "text": "cargo run -p music-comp-mt-cli --locked -- scale list",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 35,
+    "text": "cargo run -p music-comp-mt-cli --locked -- chord list",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 38,
+    "text": "make coverage-check # enforce the native 90% line-coverage floor",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 39,
+    "text": "make package-check  # extract and build both packages; does not publish",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 40,
+    "text": "make publish-dry-run # real Cargo publish dry runs; requires registry library visibility",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 76,
+    "text": "MIDI pitch; migrating an old MIDI-block argument `b` to a root factory uses",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 87,
+    "text": "- **Perspective-specific views** (rendering, centrality narration, functional-grammar narration, etc.) live in their topical submodule and are re-exported via that submodule's `pub use` block in `quartal/mod.rs`. Example: `quartal::display::render_quartal_chord_dashed`, `quartal::centrality::quartal_saddle_chords`.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "CLAUDE.md",
+    "line": 88,
+    "text": "- **Perspective-invariant infrastructure** (`BaseSpace`, the bare `betweenness_centrality` function, `enumerate_all`, etc.) continues to live in the bottom-of-file `pub use crate::quintal::*` block in `quartal/mod.rs`.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 1,
+    "text": "# This file is automatically @generated by Cargo.",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 5,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 14,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 29,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 35,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 44,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 53,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 64,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 74,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 86,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 98,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 104,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 110,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 120,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 129,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 135,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 141,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 147,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 153,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 159,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 165,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 166,
+    "text": "name = \"midly\"",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 174,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 178,
+    "text": " \"midly\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 180,
+    "text": " \"serde\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 181,
+    "text": " \"serde_json\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 187,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 193,
+    "text": " \"serde\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 194,
+    "text": " \"serde_json\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 197,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 203,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 212,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 221,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 231,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 241,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 253,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 264,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 270,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 271,
+    "text": "name = \"serde\"",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 276,
+    "text": " \"serde_core\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 277,
+    "text": " \"serde_derive\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 280,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 281,
+    "text": "name = \"serde_core\"",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 286,
+    "text": " \"serde_derive\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 289,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 290,
+    "text": "name = \"serde_derive\"",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 300,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 301,
+    "text": "name = \"serde_json\"",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 308,
+    "text": " \"serde\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 309,
+    "text": " \"serde_core\",",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 313,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 319,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 325,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 337,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 348,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 359,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 368,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 379,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 385,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 391,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 397,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.lock",
+    "line": 406,
+    "text": "[[package]]",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "Cargo.toml",
+    "line": 3,
+    "text": "resolver = \"2\"",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "LICENSE",
+    "line": 8,
+    "text": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+    "classification": "protected source/test/example/feature evidence"
+  },
+  {
+    "path": "Makefile",
+    "line": 54,
+    "text": "\t@echo \"  $(YELLOW)make coverage$(RESET)         - Generate test coverage report\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 55,
+    "text": "\t@echo \"  $(YELLOW)make coverage-html$(RESET)    - Generate HTML coverage report\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 56,
+    "text": "\t@echo \"  $(YELLOW)make coverage-check$(RESET)   - Verify coverage meets 90% threshold\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 59,
+    "text": "\t@echo \"  $(YELLOW)make check-all$(RESET)        - Build + lint + tests + coverage + docs\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 67,
+    "text": "\t@echo \"  $(YELLOW)make clean-all$(RESET)        - Full clean (cargo clean)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 70,
+    "text": "\t@echo \"  $(YELLOW)make publish$(RESET)          - Publish all crates to crates.io\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 71,
+    "text": "\t@echo \"  $(YELLOW)make publish-dry-run$(RESET)  - Verify crates are ready to publish\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 72,
+    "text": "\t@echo \"  $(YELLOW)make publish-one CRATE=name$(RESET) - Publish a single crate\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 110,
+    "text": "\t@echo \"  Cargo:          $$(cargo --version 2>/dev/null || echo 'not found')\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 112,
+    "text": "\t@echo \"  Clippy:         $$(cargo clippy --version 2>/dev/null || echo 'not found')\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 129,
+    "text": "\t@command -v cargo >/dev/null 2>&1 && echo \"$(GREEN)\u2713 cargo found (version: $$(cargo --version))$(RESET)\" || echo \"$(RED)\u2717 cargo not found$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 131,
+    "text": "\t@cargo clippy --version >/dev/null 2>&1 && echo \"$(GREEN)\u2713 clippy found$(RESET)\" || echo \"$(RED)\u2717 clippy not found (install: rustup component add clippy)$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 132,
+    "text": "\t@cargo llvm-cov --version >/dev/null 2>&1 && echo \"$(GREEN)\u2713 llvm-cov found$(RESET)\" || echo \"$(RED)\u2717 llvm-cov not found (install: cargo install cargo-llvm-cov)$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 134,
+    "text": "\t@test -f Cargo.toml && echo \"$(GREEN)\u2713 Cargo.toml found$(RESET)\" || echo \"$(RED)\u2717 Cargo.toml not found$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 148,
+    "text": "\t\tcargo build --release --locked; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 150,
+    "text": "\t\tcargo build --locked; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 170,
+    "text": "\t@cargo build --release --workspace --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 192,
+    "text": "\t@echo \"$(BLUE)Performing full cargo clean...$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 193,
+    "text": "\t@cargo clean",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 201,
+    "text": "\t@cargo test --all-features --workspace --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 208,
+    "text": "\t@cargo fmt --all -- --check",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 211,
+    "text": "\t@cargo clippy --workspace --all-targets --locked -- -D warnings",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 214,
+    "text": "\t@cargo clippy --workspace --all-targets --all-features --locked -- -D warnings",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 216,
+    "text": "\t@cargo clippy -p music-comp-mt --no-default-features --all-targets --locked -- -D warnings",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 217,
+    "text": "\t@cargo clippy -p music-comp-mt --all-targets --no-default-features --features midi --locked -- -D warnings",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 218,
+    "text": "\t@cargo clippy -p music-comp-mt --all-targets --no-default-features --features serde --locked -- -D warnings",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 219,
+    "text": "\t@cargo clippy -p music-comp-mt --all-features --all-targets --locked -- -D warnings",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 226,
+    "text": "\t@cargo fmt --all",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 229,
+    "text": ".PHONY: coverage",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 230,
+    "text": "coverage:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 231,
+    "text": "\t@echo \"$(BLUE)Generating test coverage report...$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 232,
+    "text": "\t@echo \"$(CYAN)\u2022 Running tests with coverage (workspace)...$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 233,
+    "text": "\t@cargo llvm-cov --workspace --all-features --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 235,
+    "text": "\t@echo \"$(YELLOW)\u2192 For detailed HTML report, run: make coverage-html$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 237,
+    "text": ".PHONY: coverage-html",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 238,
+    "text": "coverage-html:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 239,
+    "text": "\t@echo \"$(BLUE)Generating HTML coverage report...$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 240,
+    "text": "\t@echo \"$(CYAN)\u2022 Running tests with coverage (workspace)...$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 241,
+    "text": "\t@cargo llvm-cov --html --workspace --all-features --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 242,
+    "text": "\t@echo \"$(GREEN)\u2713 HTML coverage report generated$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 245,
+    "text": ".PHONY: coverage-check",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 246,
+    "text": "coverage-check:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 247,
+    "text": "\t@echo \"$(BLUE)Checking coverage threshold (90%)...$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 248,
+    "text": "\t@cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 262,
+    "text": "check-all: common-checks test coverage-check docs",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 264,
+    "text": "\t@echo \"$(GREEN)\u2713 Full validation complete (build + lint + coverage + docs)$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 267,
+    "text": "# Routine dependency inspection never installs tools or updates the lockfile.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 271,
+    "text": "\t@command -v cargo-outdated >/dev/null 2>&1 || { echo \"$(RED)\u2717 cargo-outdated is required; install it explicitly before make check-deps$(RESET)\"; exit 2; }",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 272,
+    "text": "\t@outdated_output=$$(cargo outdated --root-deps-only --ignore-external-rel 2>&1); outdated_status=$$?; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 275,
+    "text": "\t\techo \"$(RED)\u2717 cargo outdated failed with exit $$outdated_status$(RESET)\"; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 283,
+    "text": "\t\techo \"$(GREEN)\u2713 No compatible updates reported by cargo outdated$(RESET)\"; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 288,
+    "text": "\t@command -v cargo-upgrade >/dev/null 2>&1 || { echo \"$(RED)\u2717 cargo-upgrade is required; install cargo-edit explicitly before make deps$(RESET)\"; exit 2; }",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 289,
+    "text": "\t@cargo upgrade",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 291,
+    "text": ".PHONY: package-check",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 292,
+    "text": "package-check:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 293,
+    "text": "\t@echo \"$(BLUE)Extracting and validating both workspace packages...$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 294,
+    "text": "\t@cargo package --workspace --all-features --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 300,
+    "text": "\t@RUSTDOCFLAGS=\"-D warnings\" cargo doc --workspace --no-deps --all-features --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 346,
+    "text": ".PHONY: publish",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 347,
+    "text": "publish:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 353,
+    "text": "\t@echo \"$(YELLOW)\u26a0 This will publish all crates in dependency order$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 369,
+    "text": "\t\toutput=$$(cargo publish -p $$crate 2>&1); \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 372,
+    "text": "\t\t\techo \"  $(GREEN)\u2713$(RESET) $$crate published successfully\"; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 376,
+    "text": "\t\t\techo \"  $(YELLOW)\u2299$(RESET) $$crate already published, skipping\"; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 384,
+    "text": "\t\t\techo \"  $(YELLOW)\u2192$(RESET) Or wait and run: cd crates/$$crate && cargo publish\"; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 387,
+    "text": "\t\t\techo \"  $(RED)\u2717$(RESET) Failed to publish $$crate\"; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 393,
+    "text": "\t@echo \"$(GREEN)\u2713 All crates published successfully!$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 396,
+    "text": ".PHONY: publish-dry-run",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 397,
+    "text": "publish-dry-run:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 398,
+    "text": "\t@echo \"$(YELLOW)Cargo publish dry-run requires music-comp-mt 0.7.0 to be visible in the registry index.$(RESET)\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 399,
+    "text": "\t@cargo publish -p music-comp-mt --all-features --locked --dry-run",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 400,
+    "text": "\t@cargo publish -p music-comp-mt-cli --all-features --locked --dry-run",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 402,
+    "text": ".PHONY: publish-one",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 403,
+    "text": "publish-one:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 406,
+    "text": "\t\techo \"Usage: make publish-one CRATE=music-comp-mt\"; \\",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "Makefile",
+    "line": 411,
+    "text": "\t@cargo publish -p $(CRATE)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 4,
+    "text": "[![Coverage](https://img.shields.io/badge/coverage-gate-90%25-minimum-blue)](https://github.com/music-comp/mt-rs)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 7,
+    "text": "[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 64,
+    "text": "cargo install music-comp-mt-cli --version 0.7.0 --locked",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 184,
+    "text": "MIDI-block argument `b`, use scientific octave `b \u2212 1` (convert to a wider",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 225,
+    "text": "| `serde` | Derives `Serialize`/`Deserialize` on all public types |",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 228,
+    "text": "music-comp-mt = { version = \"0.7\", features = [\"serde\", \"midi\"] }",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 710,
+    "text": "assert_eq!(pentatonic.unwrap().coverage_ratio(), (4, 5));  // 4 of 5 notes",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 718,
+    "text": "`OthMode::new` derives its steps and normalized-C pitch classes from a checked orbit rotation. Parent-scale query results retain the legacy template/root tie order after cardinality ordering; nested `OrbitModes` parent snapshots may be non-exhaustive contained subsets and have their own canonical ordering. Metadata serde validates dependent arrays, scale caches, nested containment, and the exact indexed `BaseSpace` topology before returning values. `ParentScale::new` accepts an unordered pitch-class set and sorts it; its serialized wire form requires sorted pitch classes and exact `4/cardinality` coverage caches.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 726,
+    "text": "Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 744,
+    "text": "Run the full example: `cargo run -p music-comp-mt --example harmonize_melody`",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 763,
+    "text": "`cargo run -p music-comp-mt --example harmonize_melody`. It uses the fixed",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 805,
+    "text": "the public API end-to-end. They're auto-discovered by Cargo, so the standard",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 806,
+    "text": "`cargo run --example` workflow applies:",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 810,
+    "text": "cargo run -p music-comp-mt --example",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 815,
+    "text": "cargo run -p music-comp-mt --example farthest",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 822,
+    "text": "cargo run -p music-comp-mt --example oth_ridge_verify --release",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 825,
+    "text": "The `-p music-comp-mt` selector tells Cargo which workspace member owns the",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 826,
+    "text": "example; without it Cargo asks you to disambiguate.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 835,
+    "text": "make coverage     # Generate a workspace coverage report",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 837,
+    "text": "make check-all    # Build + lint + coverage + docs",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 842,
+    "text": "Both crates are version 0.7.0 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 844,
+    "text": "`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo\u2019s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.0 library already being visible to the registry index; local package validation does not establish that registry condition.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 846,
+    "text": "The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "README.md",
+    "line": 851,
+    "text": "Cargo.toml              workspace root",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 5,
+    "text": "Achieve **95%+ test coverage** through systematic, intelligent test development. Do not stop until this threshold is met.",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 11,
+    "text": "- Target: **95%+ line coverage** minimum",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 80,
+    "text": "  1. Run coverage: `cargo llvm-cov --html`",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 81,
+    "text": "  2. Open coverage report",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 85,
+    "text": "  6. Re-run coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 96,
+    "text": "  4. Re-run full coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 134,
+    "text": "Blockers: [None | Describe any technical blockers]",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 273,
+    "text": "- Verify cargo test includes all test files",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 281,
+    "text": "- Use `cargo test --lib` for fast unit tests",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 298,
+    "text": "When reading `cargo llvm-cov --html`:",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 334,
+    "text": "- [ ] Overall coverage \u2265 95%",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 335,
+    "text": "- [ ] All modules \u2265 90% coverage (no stragglers)",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 348,
+    "text": "WHILE coverage < 95%:",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 349,
+    "text": "    1. Run: cargo llvm-cov --html",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 354,
+    "text": "    6. Run: cargo test",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 357,
+    "text": "    9. Re-run coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 361,
+    "text": "        - Analyze why (blockers, complexity, etc.)",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 364,
+    "text": "        - Document the blocker",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 371,
+    "text": "\u274c **Don't:** Skip tests because coverage is \"high enough\"",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 380,
+    "text": "\u274c **Don't:** Write tests that don't actually test anything (just for coverage)",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 386,
+    "text": "\u274c **Don't:** Give up at 80% coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 396,
+    "text": "$ cargo llvm-cov --summary-only",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 400,
+    "text": "$ cargo llvm-cov --html",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 422,
+    "text": "$ cargo test",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 435,
+    "text": "$ cargo test",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 440,
+    "text": "$ cargo llvm-cov --summary-only",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 469,
+    "text": "[ ] No module below 90% coverage",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "line": 478,
+    "text": "[ ] CI/CD pipeline includes coverage checks",
+    "classification": "preserved instruction; project native90 floor/no-ignore resolution governs"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 1,
+    "text": "[package]",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 12,
+    "text": "edition = \"2021\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 13,
+    "text": "rust-version = \"1.91.0\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 21,
+    "text": "music-comp-mt = { version = \"0.7.0\", path = \"../mt\", features = [\"serde\"] }",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 23,
+    "text": "serde = { version = \"1\", features = [\"derive\"] }",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt-cli/Cargo.toml",
+    "line": 24,
+    "text": "serde_json = \"1.0.157\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt-cli/LICENSE",
+    "line": 8,
+    "text": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+    "classification": "new tracked lock/license package input"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 1,
+    "text": "[package]",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 12,
+    "text": "edition = \"2021\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 13,
+    "text": "rust-version = \"1.91.0\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 20,
+    "text": "serde = [\"dep:serde\"]",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 27,
+    "text": "serde = { version = \"1\", features = [\"derive\"], optional = true }",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 30,
+    "text": "midly = \"0.5\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt/Cargo.toml",
+    "line": 31,
+    "text": "serde_json = \"1.0.157\"",
+    "classification": "current package/gate/immediate documentation owner"
+  },
+  {
+    "path": "crates/mt/LICENSE",
+    "line": 8,
+    "text": "to use, copy, modify, merge, publish, distribute, sublicense, and/or sell",
+    "classification": "new tracked lock/license package input"
+  }
+]
