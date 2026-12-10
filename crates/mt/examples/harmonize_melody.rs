@@ -71,9 +71,9 @@ fn print_harmonization(results: &[Harmonization], label: &str) {
         println!(
             "Progression {} (total movement: {} semitones)",
             i + 1,
-            h.total_movement
+            h.total_movement()
         );
-        for (pos, chord) in h.chords.iter().enumerate() {
+        for (pos, chord) in h.chords().iter().enumerate() {
             let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
             let (orbit, inv) = orbit_and_inversion(chord);
             println!(
@@ -84,8 +84,8 @@ fn print_harmonization(results: &[Harmonization], label: &str) {
                 inv
             );
         }
-        if !h.per_step_movements.is_empty() {
-            println!("  Step costs: {:?}", h.per_step_movements);
+        if !h.per_step_movements().is_empty() {
+            println!("  Step costs: {:?}", h.per_step_movements());
         }
         println!();
     }
@@ -147,11 +147,11 @@ fn print_harmonization_functional(results: &[Harmonization], label: &str) {
         println!(
             "Progression {} (total movement: {} semitones | {}, {})",
             i + 1,
-            h.total_movement,
+            h.total_movement(),
             pathway_summary,
             trajectory
         );
-        for (pos, chord) in h.chords.iter().enumerate() {
+        for (pos, chord) in h.chords().iter().enumerate() {
             let names: Vec<String> = chord.pitches().iter().map(|&p| midi_to_name(p)).collect();
             let (orbit, inv) = orbit_and_inversion(chord);
             let region = chord_region(chord)
@@ -166,8 +166,8 @@ fn print_harmonization_functional(results: &[Harmonization], label: &str) {
                 inv
             );
         }
-        if !h.per_step_movements.is_empty() {
-            println!("  Step costs: {:?}", h.per_step_movements);
+        if !h.per_step_movements().is_empty() {
+            println!("  Step costs: {:?}", h.per_step_movements());
         }
         println!();
     }
@@ -273,7 +273,7 @@ fn export_midi(
     });
 
     for result in results {
-        for chord in result.chords.iter() {
+        for chord in result.chords().iter() {
             // All 4 chord notes on simultaneously (delta=0 for all)
             for &pitch in chord.pitches().iter() {
                 bass.push(TrackEvent {
@@ -373,7 +373,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let b_matches = match_functional_pathways(b).len();
             b_matches
                 .cmp(&a_matches)
-                .then(a.total_movement.cmp(&b.total_movement))
+                .then(a.total_movement().cmp(&b.total_movement()))
         });
     }
     print_fn(&results, "Both dualities (quintal + quartal), K=5");
@@ -393,7 +393,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let b_matches = match_functional_pathways(b).len();
             b_matches
                 .cmp(&a_matches)
-                .then(a.total_movement.cmp(&b.total_movement))
+                .then(a.total_movement().cmp(&b.total_movement()))
         });
     }
     print_fn(&quintal_results, "Quintal only, K=3");
@@ -413,7 +413,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             let b_matches = match_functional_pathways(b).len();
             b_matches
                 .cmp(&a_matches)
-                .then(a.total_movement.cmp(&b.total_movement))
+                .then(a.total_movement().cmp(&b.total_movement()))
         });
     }
     print_fn(&quartal_results, "Quartal only, K=3");

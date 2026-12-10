@@ -1,6 +1,7 @@
 //! Functional pathway matching and trajectory classification for harmonizations.
 //!
-//! Given a [`Harmonization`] produced by [`crate::harmonize::harmonize_melody`],
+//! Given a validated [`Harmonization`] built by [`Harmonization::new`],
+//! [`crate::harmonize::harmonize_melody`], or checked `serde` deserialization,
 //! these helpers detect canonical OTH pathways (Cadence, Departure) and
 //! classify the progression's degree trajectory (Ascent / Descent / Traverse
 //! / Mixed). Useful for re-ranking results by functional interest rather
@@ -39,7 +40,7 @@ pub struct MatchedPathway {
 /// of the same pathway are returned independently.
 pub fn match_functional_pathways(harmonization: &Harmonization) -> Vec<MatchedPathway> {
     let regions: Vec<Option<FunctionalRegion>> = harmonization
-        .chords
+        .chords()
         .iter()
         .map(|vc| {
             vc.to_pc_chord()
@@ -105,14 +106,14 @@ impl std::fmt::Display for Trajectory {
 /// then categorizes the sequence per the [`Trajectory`] variants.
 pub fn classify_trajectory(harmonization: &Harmonization) -> Trajectory {
     let degrees: Vec<usize> = harmonization
-        .chords
+        .chords()
         .iter()
         .map(|vc| {
             let pc = vc.to_pc_chord().expect(
-                "invariant: harmonize_melody output is in BaseSpace (PcChord projection cannot fail)",
+                "invariant: checked Harmonization construction or wire deserialization guarantees PcChord projection",
             );
             let orb = classify_orbit(&pc).expect(
-                "invariant: harmonize_melody output is in BaseSpace (orbit classification cannot fail)",
+                "invariant: checked Harmonization construction or wire deserialization guarantees OTH orbit classification",
             );
             orb.degree()
         })
@@ -146,20 +147,19 @@ mod tests {
     use crate::quintal::VoicedChord;
 
     fn make_harmonization(pitches_list: &[[u8; 4]]) -> Harmonization {
-        Harmonization {
-            chords: pitches_list
+        Harmonization::new(
+            pitches_list
                 .iter()
                 .map(|p| {
                     VoicedChord::new(*p).expect("test fixture pitches are ascending MIDI values")
                 })
                 .collect(),
-            per_step_movements: vec![0; pitches_list.len().saturating_sub(1)],
-            total_movement: 0,
-        }
+        )
+        .expect("test fixture chords are legal OTH chords")
     }
 
     #[test]
-    fn test_trajectory_ascent() {
+    fn harmonization_contract_test_trajectory_ascent() {
         // Degrees: 4, 5, 6, 8
         // Q867=4, Q776=5, Q877=6, Q777=8
         // Need chords from each orbit. Use quintal_root at scientific octave 3.
@@ -186,7 +186,7 @@ mod tests {
     }
 
     #[test]
-    fn test_trajectory_descent() {
+    fn harmonization_contract_test_trajectory_descent() {
         use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
         let space = BaseSpace::new();
 
@@ -209,7 +209,7 @@ mod tests {
     }
 
     #[test]
-    fn test_trajectory_traverse() {
+    fn harmonization_contract_test_trajectory_traverse() {
         use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
         let space = BaseSpace::new();
 
@@ -228,7 +228,7 @@ mod tests {
     }
 
     #[test]
-    fn test_trajectory_mixed() {
+    fn harmonization_contract_test_trajectory_mixed() {
         use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
         let space = BaseSpace::new();
 
@@ -251,7 +251,7 @@ mod tests {
     }
 
     #[test]
-    fn test_match_cadence() {
+    fn harmonization_contract_test_match_cadence() {
         use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
         let space = BaseSpace::new();
 
@@ -280,7 +280,7 @@ mod tests {
     }
 
     #[test]
-    fn test_match_no_pathway() {
+    fn harmonization_contract_test_match_no_pathway() {
         use crate::quintal::{classify_orbit, quintal_root, BaseSpace, Orbit};
         let space = BaseSpace::new();
 

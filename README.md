@@ -634,7 +634,11 @@ Ok(())
 
 ### Melody Harmonization
 
-The `harmonize` module finds optimal voice-led chord progressions for a given melody, drawing candidates from the full 228-chord OTH base space in both quintal and quartal voicings. Progressions are ranked by total semitone movement across all four voices.
+The `harmonize` module requires a nonempty melody. It checks every raw value in input order before computing any targets: `PitchClasses` must be in `0..=11`, and absolute MIDI `Pitches` in `0..=127`. Only after the complete raw pass does it compute signed `i16` targets in input order (`12 * (melody_octave + 1) + pitch_class + top_voice_offset`, or `pitch + top_voice_offset`). Thus a later invalid raw value is reported before an earlier target-range failure. Once all targets are valid, `k = 0` returns an empty list without enumerating candidates; for `k > 0`, the first target with no playable finite placement returns an error.
+
+Candidates come from the 228-chord OTH base space's selected quintal and quartal cycles. Their `{6, 7, 8}` and `{4, 5, 6}` values are modular root steps, not limits on adjacent physical MIDI intervals. A position has at most 76 candidates per perspective (152 together), before finite MIDI placement. Progressions are ranked by total semitone movement across all four voices. For equal-cost paths, colexicographic order compares candidate-index sequences from the last melody position backward, using canonical surviving candidate order (legal sets, quintal before paired quartal, with only unplayable placements omitted).
+
+Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.
 
 ```rust
 use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
@@ -646,8 +650,8 @@ let results = harmonize_melody(
 ).unwrap();
 
 // Results sorted by ascending total voice-leading cost.
-println!("Best progression: {} semitones total movement", results[0].total_movement);
-for chord in &results[0].chords {
+println!("Best progression: {} semitones total movement", results[0].total_movement());
+for chord in results[0].chords() {
     println!("  {:?}", chord.pitches());
 }
 ```

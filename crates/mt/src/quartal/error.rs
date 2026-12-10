@@ -5,6 +5,7 @@ use crate::quintal::{QuintalError, StackError};
 
 /// An error arising from quartal chord construction or validation.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum QuartalError {
     /// An interval value was outside the legal quartal range {4, 5, 6}.
     IllegalInterval(u8),

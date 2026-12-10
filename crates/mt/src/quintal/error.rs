@@ -3,6 +3,7 @@ use std::fmt;
 
 /// An error arising from quintal chord construction or validation.
 #[derive(Debug, Clone, PartialEq, Eq)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum QuintalError {
     /// A pitch class value was outside the valid range 0..=11.
     PitchClassOutOfRange(u8),

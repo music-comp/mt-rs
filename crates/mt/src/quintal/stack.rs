@@ -27,6 +27,7 @@ impl StackKind {
 
 /// A recoverable validation error for an ordered pitch-class stack.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum StackError {
     /// A pitch class was outside `0..=11`.
     PitchClassOutOfRange(u8),
