@@ -1,0 +1,16 @@
+[package]
+name="mt-rs-manual-author-proof"
+version="0.0.0"
+edition="2021"
+
+[workspace]
+resolver="2"
+
+[features]
+default=[]
+midi=["music-comp-mt/midi"]
+serde=["music-comp-mt/serde","dep:serde_json"]
+
+[dependencies]
+music-comp-mt={path="/var/folders/_j/0spgkqmj781_drg31_1tzgtr0000gn/T/mt-rs-manual-root-author-eyy03l0l/source/crates/mt",default-features=false}
+serde_json={version="=1.0.154",optional=true}
