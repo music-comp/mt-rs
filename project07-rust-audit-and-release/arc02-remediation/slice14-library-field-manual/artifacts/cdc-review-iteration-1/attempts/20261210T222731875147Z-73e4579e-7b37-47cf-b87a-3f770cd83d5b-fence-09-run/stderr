@@ -1,0 +1,18 @@
+   Compiling review-example-9 v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/09-README-446)
+warning: unused variable: `chords`
+ --> src/main.rs:9:5
+  |
+9 | let chords = harmony::diatonic_triads(Pitch::from(C), Mode::Ionian);
+  |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_chords`
+  |
+  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `pivots`
+  --> src/main.rs:23:5
+   |
+23 | let pivots = harmony::pivot_chords(
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_pivots`
+
+warning: `review-example-9` (bin "review-example-9") generated 2 warnings (run `cargo fix --bin "review-example-9" -p review-example-9` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running `/private/tmp/mt-rs-slice14-cdc-target/debug/review-example-9`

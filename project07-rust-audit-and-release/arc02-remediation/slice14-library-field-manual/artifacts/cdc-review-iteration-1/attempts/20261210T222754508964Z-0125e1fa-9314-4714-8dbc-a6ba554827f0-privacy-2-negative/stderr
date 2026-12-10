@@ -1,0 +1,20 @@
+    Checking review-privacy-2 v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/privacy/2)
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/main.rs:12:7
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |       ^^^^^^^^^ private field
+
+error[E0616]: field `intervals` of struct `Scale` is private
+  --> src/main.rs:12:28
+   |
+12 | scale.intervals[0] = scale.intervals[1];
+   |                            ^^^^^^^^^ private field
+   |
+help: a method `intervals` also exists, call it with parentheses
+   |
+12 | scale.intervals[0] = scale.intervals()[1];
+   |                                     ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `review-privacy-2` (bin "review-privacy-2") due to 2 previous errors

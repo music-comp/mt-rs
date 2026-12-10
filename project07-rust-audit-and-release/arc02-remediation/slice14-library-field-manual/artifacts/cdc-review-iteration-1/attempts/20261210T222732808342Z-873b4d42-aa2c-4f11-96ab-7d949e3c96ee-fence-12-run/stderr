@@ -1,0 +1,17 @@
+   Compiling review-example-12 v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/12-README-540)
+warning: unused imports: `count_geodesics`, `enumerate_all`, `l1_distance`, and `t1`
+ --> src/main.rs:4:5
+  |
+4 |     enumerate_all, classify_orbit, distance, diameter, center,
+  |     ^^^^^^^^^^^^^
+5 |     saddle_chords, count_geodesics, geodesic_distribution,
+  |                    ^^^^^^^^^^^^^^^
+6 |     render_chord_dashed, render_pcset_dashed,
+7 |     chord_scale, inversion_cycle, l1_distance, t1,
+  |                                   ^^^^^^^^^^^  ^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `review-example-12` (bin "review-example-12") generated 1 warning (run `cargo fix --bin "review-example-12" -p review-example-12` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.17s
+     Running `/private/tmp/mt-rs-slice14-cdc-target/debug/review-example-12`

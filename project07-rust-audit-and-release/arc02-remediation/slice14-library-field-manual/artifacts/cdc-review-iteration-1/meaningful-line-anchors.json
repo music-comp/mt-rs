@@ -1,0 +1,457 @@
+[
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 22,
+    "target": "../../../../crates/mt/src/quintal/types.rs#L35",
+    "exists_and_anchor": true,
+    "actual_context": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]\npub struct PcChord {\n    /// The four pitch classes in sorted ascending order.\n    pcs: [u8; 4],\n}"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 22,
+    "target": "../../../../crates/mt/src/quintal/base_space.rs#L7",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Enumerate all C(12,4) = 495 four-note pitch-class sets and filter\n/// by the \\[6,8\\] legality constraint. Produces exactly 228 chords.\n///\n/// Chords are returned in lexicographic order of their pitch-class arrays."
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 22,
+    "target": "../../../../crates/mt/src/quintal/fiber.rs#L232",
+    "exists_and_anchor": true,
+    "actual_context": "/// Measure the total absolute MIDI movement between corresponding voices.\npub fn l1_distance(a: &VoicedChord, b: &VoicedChord) -> u32 {\n    let a = a.pitches();\n    let b = b.pitches();\n    a.iter()"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 22,
+    "target": "../../../../crates/mt/tests/quintal/test_stack_contract.rs#L324",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn checked_storage_keeps_repeated_pitch_classes_physical_only() {\n    assert_eq!(PcChord::new([9, 0, 7, 2]).unwrap().pcs(), [0, 2, 7, 9]);\n    assert_eq!(\n        PcChord::new([0, 0, 7, 9]),"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/src/quintal/fiber.rs#L109",
+    "exists_and_anchor": true,
+    "actual_context": "/// Returns [`QuintalError::DuplicatePitchClasses`] when two voices have the\n/// same pitch class.\n///\npub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {\n    ChordScale::new(chord.pitch_classes_in_voice_order())"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/src/quartal/voicing.rs#L42",
+    "exists_and_anchor": true,
+    "actual_context": "/// for the first computed voice outside MIDI 0..=127.\n///\npub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {\n    Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(\n        chord.as_voiced(),"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/src/quintal/duality.rs#L43",
+    "exists_and_anchor": true,
+    "actual_context": "/// member of either four-element cycle.\n///\npub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {\n    let up = inversion_cycle(chord)?;\n    let mut down = [*chord; 4];"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/src/quintal/verification.rs#L145",
+    "exists_and_anchor": true,
+    "actual_context": "/// count of legal inversions is unexpected.\npub fn fiber_class(chord: &PcChord) -> Option<FiberClass> {\n    let vc = pc_chord_to_voiced(chord)?;\n    let count = inversions_in_base(&vc).ok()?.len();\n    match count {"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/src/voice_leading/min_l1.rs#L32",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Minimum voice-leading L1 distance between two 4-voice chords.\n///\n/// Finds the voice assignment (permutation) that minimizes the sum of\n/// absolute semitone movements. Because both chords are stored in ascending"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/src/quintal/constructors.rs#L6",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Build the canonical quintal-root [`VoicedChord`] for a [`PcChord`].\n///\n/// The bottom voice is placed at scientific MIDI pitch\n/// `12 * (base_octave + 1) + bottom_pc`, where `bottom_pc` is the first pitch"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/tests/quintal/test_fiber.rs#L181",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn test_l1_cycle_cost_72() {\n    let root = VoicedChord::new([48, 55, 62, 69]).unwrap();\n    let cycle = inversion_cycle(&root).unwrap();\n    // Each consecutive t1 step costs L1 = 12 (sum of chord-scale steps)."
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/tests/quintal/test_duality.rs#L92",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn reversal_checkers_compare_only_the_required_finite_cycles() {\n    let cases = [\n        (\n            [11, 15, 17, 19],"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 108,
+    "target": "../../../../crates/mt/tests/quintal/test_verification.rs#L56",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn test_fiber_class_q777() {\n    // Q777 is Class A (only 1 inversion in [6,8]).\n    let chord = PcChord::new([0, 2, 7, 9]).unwrap();\n    assert_eq!(fiber_class(&chord), Some(FiberClass::ClassA));"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 167,
+    "target": "../../../../crates/mt/src/quintal/group.rs#L9",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Transpose all pitch classes by `n` semitones mod 12.\n///\n/// The resulting chord is sorted and guaranteed to be valid since\n/// mod-12 arithmetic on valid pitch classes produces valid pitch classes."
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 167,
+    "target": "../../../../crates/mt/src/quintal/orbit.rs#L170",
+    "exists_and_anchor": true,
+    "actual_context": "/// should not happen for legal quintal chords).\npub fn classify_orbit(chord: &PcChord) -> Option<Orbit> {\n    let orbit_chords = group::orbit(chord);\n    for &orb in Orbit::all() {\n        let rep = orbit_representative(orb);"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 167,
+    "target": "../../../../crates/mt/src/quintal/types.rs#L100",
+    "exists_and_anchor": true,
+    "actual_context": "    #[must_use]\n    pub fn quintal_stack(&self) -> Option<PcStack> {\n        select_stack(self, StackKind::Quintal)\n    }\n"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 167,
+    "target": "../../../../crates/mt/src/quintal/stack.rs#L202",
+    "exists_and_anchor": true,
+    "actual_context": "\n    /// Reverse the traversal and switch to its modularly complementary kind.\n    #[must_use]\n    pub fn dual(&self) -> Self {\n        let kind = match self.kind {"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 167,
+    "target": "../../../../crates/mt/src/quartal/conversion.rs#L5",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Return the upward modular intervals of the dual of a chord's selected\n/// canonical quintal stack.\n///\n/// This uses [`PcChord::quartal_stack_from_quintal`], preserving that named"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 167,
+    "target": "../../../../crates/mt/tests/quintal/test_stack_contract.rs#L145",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn exhaustive_stack_selection_matches_independent_495_set_oracle() {\n    let mut q5 = 0;\n    let mut q4 = 0;\n    let mut distinct_dual_roots = 0;"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 241,
+    "target": "../../../../crates/mt/src/quintal/distance.rs#L52",
+    "exists_and_anchor": true,
+    "actual_context": "/// ```\npub fn distance(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Option<u8> {\n    let ai = space.chord_index(a)?;\n    let bi = space.chord_index(b)?;\n    let dists = bfs_distances(space, ai);"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 241,
+    "target": "../../../../crates/mt/src/quintal/geodesics.rs#L115",
+    "exists_and_anchor": true,
+    "actual_context": "/// ```\npub fn geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<Vec<PcChord>> {\n    let ai = match space.chord_index(a) {\n        Some(i) => i,\n        None => return vec![],"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 241,
+    "target": "../../../../crates/mt/src/quintal/geodesics.rs#L237",
+    "exists_and_anchor": true,
+    "actual_context": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize, serde::Deserialize))]\npub struct DistAndGeodesicCounts {\n    /// Shortest-path distance from the source to each reachable chord.\n    /// **Includes the source** at distance 0.\n    pub distances: HashMap<PcChord, u8>,"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 241,
+    "target": "../../../../crates/mt/src/quintal/base_space.rs#L77",
+    "exists_and_anchor": true,
+    "actual_context": "#[cfg(feature = \"serde\")]\nimpl<'de> Deserialize<'de> for BaseSpace {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where\n        D: Deserializer<'de>,"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 241,
+    "target": "../../../../crates/mt/tests/quintal/test_base_space.rs#L236",
+    "exists_and_anchor": true,
+    "actual_context": "    #[test]\n    fn metadata_base_space_serde_accepts_only_canonical_indexed_graph() {\n        use serde_json::json;\n        let original = BaseSpace::new();\n        let mut value = serde_json::to_value(&original).unwrap();"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 300,
+    "target": "../../../../crates/mt/src/quintal/centrality.rs#L12",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Compute the normalized betweenness centrality for every chord in the\n/// base space using Brandes' algorithm.\n///\n/// Betweenness centrality measures how often a chord lies on shortest paths"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 300,
+    "target": "../../../../crates/mt/src/quartal/centrality.rs#L93",
+    "exists_and_anchor": true,
+    "actual_context": "/// ```\n#[must_use]\npub fn quartal_orbits_by_betweenness(space: &BaseSpace) -> Vec<(QuartalOrbit, f64)> {\n    let bc = betweenness_centrality(space);\n"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 300,
+    "target": "../../../../crates/mt/src/quintal/verification.rs#L165",
+    "exists_and_anchor": true,
+    "actual_context": "/// built or whose checked finite cycle does not satisfy the stated pattern.\npub fn verify_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {\n    let mut failures = Vec::new();\n    for &chord in space.chords() {\n        if let Some(vc) = pc_chord_to_voiced(&chord) {"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 300,
+    "target": "../../../../crates/mt/src/quartal/verification.rs#L31",
+    "exists_and_anchor": true,
+    "actual_context": "/// See plan note D-T0-001 for the rationale on this richer signature.\npub fn verify_quartal_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {\n    let mut failures = Vec::new();\n    for &chord in space.chords() {\n        match pc_chord_to_quartal_voiced(&chord) {"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 300,
+    "target": "../../../../crates/mt/src/quintal/duality.rs#L72",
+    "exists_and_anchor": true,
+    "actual_context": "/// tuple has a member in the same T/I orbit. It is a same-kind orbit property;\n/// it does not complement intervals into quartal steps.\npub fn orbit_self_duality(orb: &Orbit, space: &BaseSpace) -> bool {\n    let rep_is = orb.representative();\n    let reversed_is = reverse_interval_structure(&rep_is);"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 300,
+    "target": "../../../../crates/mt/tests/quintal/test_centrality.rs#L47",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn centrality_all_scores_match_independent_oracle() {\n    let fixture: serde_json::Value =\n        serde_json::from_str(include_str!(\"centrality_expected.json\")).unwrap();\n    let provenance = &fixture[\"provenance\"];"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 300,
+    "target": "../../../../crates/mt/tests/quartal/test_verification.rs#L57",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn test_quartal_verifiers_agree_with_quintal() {\n    let space = base_space();\n\n    // Universal L1 law: both directions must succeed (and we want the"
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 306,
+    "target": "../../../../crates/mt/examples/oth_ridge_verify.rs#L132",
+    "exists_and_anchor": true,
+    "actual_context": "            ),\n            actual_degrees.len() == 1 && actual_degrees.contains(&declared_degree),\n        );\n        *size_distribution.entry(declared_size).or_insert(0) += 1;\n        emit_line!("
+  },
+  {
+    "source": "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "line": 306,
+    "target": "../../../../crates/mt/tests/quintal/test_fiber_orbits.rs#L74",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn test_exactly_two_orbits_per_pc_chord() {\n    let space = BaseSpace::new();\n\n    let mut quintal_stacking_distribution: BTreeMap<usize, usize> = BTreeMap::new();"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 32,
+    "target": "../../../../crates/mt/src/quintal/orbit.rs#L15",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// The 14 orbits of legal quintal chords under the T/I group.\n///\n/// Each variant is named `Q` followed by the three interval values of its\n/// representative interval structure. For example, `Q777` represents the"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 32,
+    "target": "../../../../crates/mt/src/quartal/orbit.rs#L131",
+    "exists_and_anchor": true,
+    "actual_context": "    /// Convert a quintal [`Orbit`] to its quartal counterpart.\n    pub fn from_quintal(orbit: &Orbit) -> QuartalOrbit {\n        match orbit {\n            Orbit::Q777 => QuartalOrbit::Q555,\n            Orbit::Q767 => QuartalOrbit::Q565,"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 32,
+    "target": "../../../../crates/mt/src/quintal/functional.rs#L47",
+    "exists_and_anchor": true,
+    "actual_context": "    /// Return the functional region this orbit belongs to.\n    pub fn functional_region(&self) -> FunctionalRegion {\n        match self {\n            Orbit::Q777 => FunctionalRegion::Summit,\n            Orbit::Q787 | Orbit::Q877 => FunctionalRegion::Plateau,"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 32,
+    "target": "../../../../crates/mt/tests/quartal/test_quartal_quintal_identity.rs#L34",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn test_all_orbits_same_chords() {\n    for &q5_orbit in Orbit::all() {\n        let q4_orbit = QuartalOrbit::from_quintal(&q5_orbit);\n        // Both should have the same size"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 32,
+    "target": "../../../../crates/mt/tests/quartal/test_functional.rs#L14",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn test_all_14_quartal_orbits_map_to_correct_region() {\n    use FunctionalRegion::*;\n    let expected: [(QuartalOrbit, FunctionalRegion); 14] = [\n        (QuartalOrbit::Q555, Summit),"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 101,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L124",
+    "exists_and_anchor": true,
+    "actual_context": "#[cfg_attr(feature = \"serde\", derive(serde::Serialize))]\npub struct OthMode {\n    orbit: Orbit,\n    rotation: u8,\n    steps: [u8; 4],"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 101,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L235",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Compute the chord-scale step sequence for any PcChord (4 PCs in ascending order).\npub fn pc_chord_step_sequence(chord: &PcChord) -> [u8; 4] {\n    let pcs = chord.pcs();\n    let mut steps = [0u8; 4];"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 101,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L631",
+    "exists_and_anchor": true,
+    "actual_context": "/// Generates all 4 cyclic rotations of the step sequence, deduplicates\n/// (T\u2086-symmetric orbits produce only 2 distinct modes), and computes\n/// pitch classes transposed to start on C (pc 0).\npub fn orbit_modes(orbit: &Orbit) -> OrbitModes {\n    let base_steps = orbit_step_sequence(orbit);"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 101,
+    "target": "../../../../crates/mt/src/quartal/modes.rs#L1",
+    "exists_and_anchor": true,
+    "actual_context": "//! Quartal-native mode computation.\n//!\n//! Modes use the orbit representative's sorted pitch-class set to derive cyclic\n//! scale-step rotations normalized to C. They do not represent quartal stack"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 101,
+    "target": "../../../../crates/mt/src/set_class/mod.rs#L57",
+    "exists_and_anchor": true,
+    "actual_context": "    /// and singleton sets return their sole pitch class.\n    pub fn normal_form(&self) -> Vec<u8> {\n        if self.pcs.is_empty() {\n            return vec![];\n        }"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 101,
+    "target": "../../../../crates/mt/src/set_class/forte.rs#L1",
+    "exists_and_anchor": true,
+    "actual_context": "/// Look up the Forte number for a given prime form.\npub fn lookup(prime_form: &[u8]) -> Option<String> {\n    let card = prime_form.len();\n    let table: &[(&[u8], &str)] = match card {"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 101,
+    "target": "../../../../crates/mt/tests/quintal/test_modes.rs#L380",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn metadata_mode_all_56_rotations_derive_independent_arrays() {\n    let mut distinct = 0;\n    for orbit in Orbit::all() {\n        let intervals = orbit.representative().intervals();"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 101,
+    "target": "../../../../crates/mt/tests/quartal/test_modes.rs#L16",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn test_quartal_modes_match_quintal_for_all_orbits() {\n    for q_orbit in QuartalOrbit::all() {\n        let quintal = orbit_modes(&q_orbit.to_quintal());\n        let quartal = quartal_orbit_modes(q_orbit);"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 141,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L271",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Classify a sorted step multiset into a StepVocabularyCluster.\nfn step_vocabulary_cluster_from_multiset(multiset: &[u8; 4]) -> StepVocabularyCluster {\n    let has_tritone_step = multiset.contains(&6);\n    let has_semitone = multiset.contains(&1);"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 141,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L685",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Verify that no two distinct orbits share the same step-size multiset.\npub fn verify_multiset_uniqueness() -> Result<(), ModeError> {\n    let orbits = Orbit::all();\n    for i in 0..orbits.len() {"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 141,
+    "target": "../../../../crates/mt/tests/quintal/test_modes.rs#L316",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn test_multiset_collisions_exist() {\n    // Some orbits share step-size multisets. This is a mathematical fact.\n    // Q777 and Q877 both have multiset [2,2,3,5].\n    let q777_ms = step_size_multiset(&orbit_step_sequence(&Orbit::Q777));"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 194,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L370",
+    "exists_and_anchor": true,
+    "actual_context": "impl ParentScale {\n    /// Constructs a named scale after validating its root, size, pitch classes and pattern.\n    ///\n    /// The input pitch classes may be unordered; the stored set is sorted. Coverage is the\n    /// unreduced ratio `4 / cardinality`. Values are raw pitch classes, never modulo-normalized."
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 194,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L771",
+    "exists_and_anchor": true,
+    "actual_context": "/// Scale patterns as offsets from their root, in the legacy search order.\nfn scale_library() -> &'static [(ScaleType, &'static [u8])] {\n    use ScaleType::*;\n    const PATTERNS: &[(ScaleType, &[u8])] = &[\n        (PentatonicMajor, &[0, 2, 4, 7, 9]),"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 194,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L567",
+    "exists_and_anchor": true,
+    "actual_context": "\n    /// Returns the supplied parent subset; canonical generation leaves it empty.\n    pub fn parent_scales(&self) -> &[ParentScale] {\n        &self.parent_scales\n    }"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 194,
+    "target": "../../../../crates/mt/tests/quintal/test_modes.rs#L437",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn metadata_parent_factory_checks_precedence_and_patterns() {\n    fn assert_public_error<E: std::error::Error + Send + Sync + 'static>() {}\n    assert_public_error::<ParentScaleError>();\n    let patterns: &[(ScaleType, &[u8])] = &["
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 237,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L195",
+    "exists_and_anchor": true,
+    "actual_context": "\n#[cfg(feature = \"serde\")]\nimpl<'de> Deserialize<'de> for OthMode {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 237,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L489",
+    "exists_and_anchor": true,
+    "actual_context": "\n#[cfg(feature = \"serde\")]\nimpl<'de> Deserialize<'de> for ParentScale {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 237,
+    "target": "../../../../crates/mt/src/quintal/modes.rs#L573",
+    "exists_and_anchor": true,
+    "actual_context": "\n#[cfg(feature = \"serde\")]\nimpl<'de> Deserialize<'de> for OrbitModes {\n    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>\n    where"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 237,
+    "target": "../../../../crates/mt/tests/quintal/test_modes.rs#L713",
+    "exists_and_anchor": true,
+    "actual_context": "#[test]\nfn metadata_serde_checks_mode_parent_and_orbit_snapshots() {\n    use serde_json::json;\n    let mode = OthMode::new(Orbit::Q777, 0).unwrap();\n    let mode_json = serde_json::to_value(mode).unwrap();"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 298,
+    "target": "../../../../crates/mt/src/quintal/functional.rs#L64",
+    "exists_and_anchor": true,
+    "actual_context": "#[non_exhaustive]\npub enum Pathway {\n    /// Saddle \u2192 Slope \u2192 Summit.\n    Cadence,\n    /// Summit \u2192 Plateau \u2192 Slope \u2192 Saddle."
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 298,
+    "target": "../../../../crates/mt/src/quartal/functional.rs#L54",
+    "exists_and_anchor": true,
+    "actual_context": "    #[must_use]\n    pub fn functional_region(&self) -> FunctionalRegion {\n        self.to_quintal().functional_region()\n    }\n}"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 298,
+    "target": "../../../../crates/mt/src/harmonize/functional.rs#L31",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Find all canonical OTH functional pathways that occur as contiguous\n/// subsequences in a harmonization's functional-region sequence.\n///\n/// Each chord in the input is projected to its [`FunctionalRegion`] (via"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 298,
+    "target": "../../../../crates/mt/src/harmonize/mod.rs#L258",
+    "exists_and_anchor": true,
+    "actual_context": "    /// Borrow the validated progression in melody-position order.\n    pub fn chords(&self) -> &[VoicedChord] {\n        &self.chords\n    }\n"
+  },
+  {
+    "source": "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "line": 298,
+    "target": "../../../../crates/mt/src/harmonize/functional.rs#L144",
+    "exists_and_anchor": true,
+    "actual_context": "\n#[cfg(test)]\nmod tests {\n    use super::*;\n    use crate::quintal::VoicedChord;"
+  },
+  {
+    "source": "docs/skills/library/guides/10-figured-bass-and-counterpoint.md",
+    "line": 338,
+    "target": "../../../../crates/mt/tests/figured_bass/test_figured_bass.rs#L1",
+    "exists_and_anchor": true,
+    "actual_context": "extern crate music_comp_mt as theory;\n\nuse theory::figured_bass::{realize, Figure, FiguredBassError, Realization};\nuse theory::note::{Note, NoteLetter, Pitch, PitchSymbol::*};"
+  },
+  {
+    "source": "docs/skills/library/guides/10-figured-bass-and-counterpoint.md",
+    "line": 338,
+    "target": "../../../../crates/mt/tests/counterpoint/test_counterpoint.rs#L1",
+    "exists_and_anchor": true,
+    "actual_context": "extern crate music_comp_mt as theory;\n#[cfg(feature = \"serde\")]\nuse theory::counterpoint::Violation;\nuse theory::counterpoint::{check_first_species, CounterpointError, CounterpointResult};"
+  },
+  {
+    "source": "docs/skills/library/guides/10-figured-bass-and-counterpoint.md",
+    "line": 338,
+    "target": "../../../../crates/mt/src/counterpoint/mod.rs#L143",
+    "exists_and_anchor": true,
+    "actual_context": "\n/// Check equally sized symbolic voices against exactly five first-species\n/// predicates: vertical consonance, opening, closing, parallel perfect\n/// intervals, and voice crossing. This is a bounded rule check, not a full\n/// species-counterpoint style validator."
+  }
+]

@@ -1,0 +1,14 @@
+   Compiling review-privacy-2 v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/privacy/2)
+warning: variable does not need to be mutable
+ --> src/main.rs:5:5
+  |
+5 | let mut scale = Scale::new(
+  |     ----^^^^^
+  |     |
+  |     help: remove this `mut`
+  |
+  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `review-privacy-2` (bin "review-privacy-2") generated 1 warning (run `cargo fix --bin "review-privacy-2" -p review-privacy-2` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running `/private/tmp/mt-rs-slice14-cdc-target/debug/review-privacy-2`

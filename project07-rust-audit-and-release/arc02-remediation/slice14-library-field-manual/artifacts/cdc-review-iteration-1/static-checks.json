@@ -1,0 +1,314 @@
+{
+  "rust_non_doc": [
+    {
+      "path": "crates/mt/src/chord/mod.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "26c576ecadd622207743bfbb2ded3c875a869130762ac08e08acb76bfa7e9716"
+    },
+    {
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "dde345eda1922e98baaa5c32a07c3be1597aa5f89abbfca6860c0f1ab0816384"
+    },
+    {
+      "path": "crates/mt/src/interval/mod.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "cf7216f43d6c2078a1263a932576239d7243914059539ce2a0af25e58f521e54"
+    },
+    {
+      "path": "crates/mt/src/neo_riemannian/mod.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "b3865c539bf52ccb36e28151a2abbdbe3b5868c4ad236c826efc23832654e535"
+    },
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "2b5ec8c8dc6098541a9f4e2b0ae2579a2b10d5f50f4124619c410329709c73ab"
+    },
+    {
+      "path": "crates/mt/src/quartal/centrality.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "6ee360c8df4b25451256dffe924f98b37f42e03591679fdabf2823f70fd05a8e"
+    },
+    {
+      "path": "crates/mt/src/quartal/constructors.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "3fbb136ef4bcdab35ec8e7139da65beead4590b60ec971297052cfb10c8a1e6c"
+    },
+    {
+      "path": "crates/mt/src/quartal/duality.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "7c90a5a0aea06a343be9d07101b3d605bf821731cafcb1385d423150ee3da4ff"
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "ac53623dbbe1552b60a7c0763fe437a0f5fb947b6e0ff8f212c2e7e9dd2bea90"
+    },
+    {
+      "path": "crates/mt/src/quintal/constructors.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "e5c9881481fdeb009054ee9796bcdea35ba2fa9817686c9d5e53fd87bda3b035"
+    },
+    {
+      "path": "crates/mt/src/quintal/duality.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "c750f3adae941503d0bd4282544bb212930b6a0a896cae0341287698a237e851"
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "ba5bcbd84109eef6ca8307a0f2ca9bbac055ce990f0beff36b9beae53916e6b5"
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "10578f6d0d476ff4839e2de7ccef84df4e595a824b1a63efbb5af81374f34cf2"
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "01add87b829909f927df0d4843e5999a0816f7101a171c19426a36a6679185e9"
+    },
+    {
+      "path": "crates/mt/src/quintal/types.rs",
+      "non_doc_exact": true,
+      "baseline_sha256": "d26a5603d399b5510b89db23c5a3e7c686d840d4a95508292d007c4d22e06b5e"
+    }
+  ],
+  "attached_sections": [
+    {
+      "path": "crates/mt/src/note/mod.rs",
+      "declaration": "pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {",
+      "current_start": 68,
+      "headings": [
+        "Examples",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/harmonize/mod.rs",
+      "declaration": "pub fn harmonize_melody(",
+      "current_start": 416,
+      "headings": [
+        "Examples",
+        "Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())",
+        "Errors",
+        "OTH framing",
+        "Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())"
+      ],
+      "examples": 7
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "declaration": "pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {",
+      "current_start": 22,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "declaration": "pub fn t_quartal_reverse(",
+      "current_start": 49,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "declaration": "pub fn quartal_inversion_cycle(",
+      "current_start": 78,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quartal/voicing.rs",
+      "declaration": "pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> Result<[u32; 4], super::QuartalError> {",
+      "current_start": 116,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quartal/constructors.rs",
+      "declaration": "pub fn quartal_root(",
+      "current_start": 136,
+      "headings": [
+        "Examples",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quartal/duality.rs",
+      "declaration": "pub fn t_quartal_reversal_equivalence(",
+      "current_start": 11,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quartal/centrality.rs",
+      "declaration": "pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalIntervalStructure)> {",
+      "current_start": 19,
+      "headings": [
+        "Examples",
+        "Panics"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn new(orbit: Orbit, rotation: u8) -> Result<Self, ModeError> {",
+      "current_start": 132,
+      "headings": [
+        "Examples",
+        "use music_comp_mt::quintal::{Orbit, OthMode};",
+        "Ok::<(), music_comp_mt::quintal::ModeError>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn new(",
+      "current_start": 370,
+      "headings": [
+        "Examples",
+        "use music_comp_mt::{quintal::ParentScale, scale::ScaleType};",
+        "Ok::<(), music_comp_mt::quintal::ParentScaleError>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/modes.rs",
+      "declaration": "pub fn parent_scales(pcs: &[u8; 4]) -> Result<Vec<ParentScale>, ParentScaleError> {",
+      "current_start": 813,
+      "headings": [
+        "Examples",
+        "use music_comp_mt::quintal::parent_scales;",
+        "Ok::<(), music_comp_mt::quintal::ParentScaleError>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/constructors.rs",
+      "declaration": "pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, QuintalError> {",
+      "current_start": 6,
+      "headings": [
+        "Examples",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn new(pcs: [u8; 4]) -> Result<Self, QuintalError> {",
+      "current_start": 25,
+      "headings": [
+        "Examples",
+        "Ok::<(), music_comp_mt::quintal::QuintalError>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {",
+      "current_start": 91,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn t1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {",
+      "current_start": 149,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn t_minus1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {",
+      "current_start": 171,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/fiber.rs",
+      "declaration": "pub fn inversion_cycle(chord: &VoicedChord) -> Result<[VoicedChord; 4], QuintalError> {",
+      "current_start": 193,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/duality.rs",
+      "declaration": "pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {",
+      "current_start": 23,
+      "headings": [
+        "Examples",
+        "Ok::<(), Box<dyn std::error::Error>>(())",
+        "Errors"
+      ],
+      "examples": 1
+    },
+    {
+      "path": "crates/mt/src/quintal/stack.rs",
+      "declaration": "pub fn new(kind: StackKind, pitch_classes_in_stack_order: [u8; 4]) -> Result<Self, StackError> {",
+      "current_start": 81,
+      "headings": [
+        "Examples",
+        "Ok::<_, music_comp_mt::quintal::StackError>(())",
+        "Errors"
+      ],
+      "examples": 1
+    }
+  ],
+  "exact_original_fences": 26,
+  "current_query_population": 164,
+  "current_query_rows": 1418,
+  "query_counter_equal": true,
+  "classification_counts": {
+    "example_implementation_witness": 95,
+    "manual_router_and_route": 1,
+    "manual_topic_guidance_or_teaching": 152,
+    "public_or_internal_implementation_owner": 556,
+    "repository_documentation_and_workflow": 53,
+    "test_or_oracle_witness": 561
+  }
+}

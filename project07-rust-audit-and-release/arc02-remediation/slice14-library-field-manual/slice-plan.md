@@ -1,3 +1,5 @@
+Current CC assignment: cc-prompt-iteration03.md, third actual refinement of5. LOCAL review1 rejected for R1–R4; original9criteria/31compositeallowance unchanged. Source/native remain Root until explicit transfer. Earlier issue/current paragraphs below are preserved history.
+
 Current assignment: cc-prompt-iteration02.md (refinement02of5), 2026-12-10 UTC. Canonical author closing-report completion only; all source/native custody stays Root, original nine criteria/firstfive preserved. Earlier issue/status paragraphs below are history.
 
 # Slice14 — comprehensive library field manual
@@ -30,3 +32,14 @@ ExistingS05requiredFiberClassprose, but Root initial30-path whitelist omitted it
 ## Root independent review1 issue —2026-12-10 UTC
 
 Refinement02 completed canonical authorclose only; all182 source bytes remain pinned at tree96e271bafd74172fa5f5a3aaed9397501c5a8dd7fdae3969153a011f75aefb74 onHEADf337. NEW selectedSolHigh forkNONE /root/manual_forward14 completed neutral fourtask run and FULLSTOP22:11:16Z; artifacts/forward01 preserves132results/27attempts/exacttaskinput and Root proposed3/3/3/3 assessment, not whole14acceptance. Only after that freeze does artifacts/root-independent-review-assignment.md issue full originalscope review1 to that genuinely independent actor. Assigned canonicalrecord cdc-verification.md, mandatory cdc-retrospective.md; own artifacts/cdc-review-iteration-1 and private/tmp/mt-rs-slice14-cdc-target. Root owns allSource/Git until explicit postpublication native/read-only custodytransfer; noSourcefixes byreviewer. Coherent LOCALacceptance precedes Root exactcommit/push, then separateactualpublishedroute observation gatesS07/full14/A12. All9 rows remainopen; actual2refinements of5, originalfirstfive preserved. No newsourcecapability/criterion/gate/approvalquestion. A10/finalpackages/currentCI/Arc03/BOTHpub/main/tag/GHrelease/Operator remainseparate.
+
+## Assignment history — current refinement03
+
+| Assignment | Date | Predecessor | Reason | Disposition |
+| --- | --- | --- | --- | --- |
+| cc-prompt.md | 2026-12-10UTC | none | Initial full field manual | Returned, preserved |
+| cc-prompt-iteration01.md | 2026-12-10UTC | cc-prompt.md | Exact existing FiberClass3docline scope correction | Executed, returned under review1 |
+| cc-prompt-iteration02.md | 2026-12-10UTC | iteration01 | Missing canonical author close only | Executed; review1 changes required |
+| cc-prompt-iteration03.md | 2026-12-10UTC | iteration02 | Consolidated README physical/spelling/DC09 plus guide03 policy and guide12 procedure | ACTIVE; publication/explicit custody transfer next |
+
+Root adopted all four independent review1 findings after full records/actual-owner/core-design/DC09 readback and all887payload/153native306stream/source182/frozen3123 checks. artifacts/iteration03/root-review-disposition.md records precise policy and readiness; source-entry.json binds179currentprotectedinputs/threeallowedMarkdownchanges. Root actual5attempt nested-workspace procedure proof precedes issue. All32firstfive unchanged. No new capability/criterion/design/feature or arc sequencing; A12/A10/Arc03 remainopen. Source publication only after later independent LOCALacceptance, then actual publicroutefull14 gate. Oldforward01frozenpassesremainfiniteoldcandidateproof; genuinelyfresh affected-context use follows correction. Native/unchangedguides36/G11 retention is proposed claim-specifically under WV05, reviewer decides; affectedREADME/program/procedure/query/routes require currentproof. No Source/runtime/Rustdoc26 edits or newSourceAPI/registry/Main/Git authority.
