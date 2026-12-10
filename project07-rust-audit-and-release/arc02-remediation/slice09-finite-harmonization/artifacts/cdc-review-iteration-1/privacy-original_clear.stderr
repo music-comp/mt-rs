@@ -1,0 +1,9 @@
+    Checking mt-rs-cdc09-consumer v0.0.0 (/private/tmp/mt-rs-cdc09-consumer)
+error[E0599]: no method named `clear` found for reference `&[VoicedChord]` in the current scope
+ --> examples/original_clear.rs:3:12
+  |
+3 | r.chords().clear();}
+  |            ^^^^^ method not found in `&[VoicedChord]`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `mt-rs-cdc09-consumer` (example "original_clear") due to 1 previous error

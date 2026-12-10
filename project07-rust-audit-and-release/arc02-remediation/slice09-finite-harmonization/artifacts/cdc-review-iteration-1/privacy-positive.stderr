@@ -1,0 +1,26 @@
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+    Checking itoa v1.0.19
+    Checking strum v0.28.0
+    Checking serde_core v1.0.229
+    Checking zmij v1.0.23
+    Checking thiserror v2.0.21
+    Checking aho-corasick v1.1.5
+    Checking regex-automata v0.4.19
+    Checking serde v1.0.229
+    Checking serde_json v1.0.154
+    Checking regex v1.13.2
+    Checking music-comp-mt v0.6.1 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking mt-rs-cdc09-consumer v0.0.0 (/private/tmp/mt-rs-cdc09-consumer)
+warning: variable does not need to be mutable
+ --> examples/positive.rs:2:15
+  |
+2 | fn main(){let mut r=Harmonization::new(vec![VoicedChord::new([48,55,62,69]).unwrap()]).unwrap();
+  |               ----^
+  |               |
+  |               help: remove this `mut`
+  |
+  = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `mt-rs-cdc09-consumer` (example "positive") generated 1 warning (run `cargo fix --example "positive" -p mt-rs-cdc09-consumer` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.27s

@@ -1,0 +1,9 @@
+    Checking mt-rs-cdc09-consumer v0.0.0 (/private/tmp/mt-rs-cdc09-consumer)
+error[E0616]: field `total_movement` of struct `Harmonization` is private
+ --> examples/direct_field.rs:3:3
+  |
+3 | r.total_movement=1;}
+  |   ^^^^^^^^^^^^^^ private field
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `mt-rs-cdc09-consumer` (example "direct_field") due to 1 previous error
