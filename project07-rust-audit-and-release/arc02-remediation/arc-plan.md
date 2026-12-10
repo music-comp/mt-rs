@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Nine capabilities integrated/pushed through Sourcee0d50766ee8ab73ee9eb4afc6329c4f6ee227b4d; bounded tenth delivery09 independently accepted at C2/1f0a0f6d, Source integration pending Root. Original07/A04 and08/A13 remain accepted. Later10–14/A10/full-finding/Arc03/release/Operator gates stay open; historical issue/failure states preserved.
+Status: active. Ten capabilities independently accepted and integrated/pushed through Source99414b62886a6a4f0dcb4482c72cf6cd4ac967b2; initial10 exact figured-bass assignment now issued against that exact accepted source. Original07/A04 and08/A13 remain accepted. Later10–14/A10/full-finding/Arc03/release/Operator gates stay open; historical issue/failure states preserved.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -25,8 +25,8 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 15 | A14, Operator amendment | Unify public OTH octave inputs with scientific pitch notation — independently accepted C2/fd7daa59, integrated/pushed source7b265370; manual/release publication remain later owners |
 | 07 | A04, delivery3 | Exact generic assignment plus original07 import follow-through independently accepted at1fb3b87e after02/03; all9 rows done, fresh isolated compiler/five-run public core composition; integrated/pushed exact one-file correction sourcee0d5076, bounded A04 accepted |
 | 08 | A13 | Canonical set normal-order packing — independently accepted166-input266647d6 after refinement01, all9 rows done; integrated/pushed source38f2d98; other repairs/composition remain open |
-| 09 | A05 | Finite harmonization/private result/checked colex repair — independently accepted C2/1f0a0f6d after refinement01; all9 original rows, full current independent native/public/README/SMF proof; Source integration pending Root |
-| 10 | A06 | Exact numeric figured-bass realization |
+| 09 | A05 | Finite harmonization/private result/checked colex repair — independently accepted C2/1f0a0f6d after refinement01; all9 original rows, full current independent native/public/README/SMF proof; exact Source99414b6 integrated/pushed |
+| 10 | A06 | Exact numeric figured-bass realization — initial open set issued against accepted Source99414b6; implementation/review pending |
 | 11 | A07 | Correct documented counterpoint subset |
 | 12 | A08 | CLI and runnable/MIDI examples |
 | 13 | A09 | Package, native gates, MSRV/dependencies/CI and legacy odm configuration retirement |
@@ -255,3 +255,5 @@ Root selects fresh /root/cc10 OpenAI gpt-6-luna/high for STATIC preparation of t
 3. **Remaining scope:** bounded003 implementation families01–03/05/09 have child acceptance; A10 still owns complete16-finding/arc composition and fresh higher-scale proof. Figured10/counterpoint11/CLI-examples12/package13/comprehensive manual-finalREADME14, Arc03 clean final archives/currentCI/both registry publications/tag/GitHub release and explicit OperatorP07 stay open. All16 findings/15 capabilities and all original first-five criteria/history remain.
 
 - 2026-12-10 UTC v1.36 — bounded A05/09 accepted at C2 after full independent source/native/public gate and retrospective. Nine prior capabilities are integrated; accepted09 awaits Root integration. Current stale parent statuses corrected only in current bodies/last3 cells, preserving v1.35 and all historical records/criteria; no higher acceptance.
+
+- 2026-12-10 UTC v1.37 — Root integrated/pushed exact independently accepted09 C2 as99414b62886a6a4f0dcb4482c72cf6cd4ac967b2, all166 blobs/ignoredlock matched. Ten capabilities now integrated. Initial10 current-source promotion/open set issued; current whole query32rows/7paths and749-line16-fence README reconciled, seven errors/four paths/nine original criteria unchanged. CC10 Source/native transfer occurs only by explicit post-publication message. All later11–14/A10/Arc03/final README/manual/packages/currentCI/publication/Operator gates remain open.
