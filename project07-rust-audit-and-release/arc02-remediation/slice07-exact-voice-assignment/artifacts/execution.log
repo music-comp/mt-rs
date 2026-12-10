@@ -275,3 +275,50 @@ All CC Cargo/rustfmt subprocesses are synchronous and complete; no Source/native
 - `iteration02/width_and_metric.command.json` (7078 bytes; SHA-256 `daaf51c18a18d043b3a3b91eed4937f53227f7bb1c7ff1a4dd6ca23e25a8ecbb`)
 - `iteration02/width_and_metric.stderr` (0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`)
 - `iteration02/width_and_metric.stdout` (8325 bytes; SHA-256 `3d5a2bda3672b647ff15cb93e2a46d0452e9fa0331dad8b5d0e9afbedf675e78`)
+
+
+## CC refinement03 execution — final query records after rustfmt (2026-12-10 UTC)
+
+### Assignment, reading and custody
+
+Executed the published third refinement (3/5), `cc-prompt-iteration03.md`, SHA-256 `aeafad3099470b3d702468eb833bff70be65c95de4864ae518ebad1bb05fef7e`, as records-only work. I read the full active prompt, current 94-line slice plan and ledger, Root's complete `iteration02-root-transfer.md`, the current02 appended closing-report and execution-log sections, the complete return-freeze JSON, the complete old raw query outputs and classified TSV, and the actual Source header through test-module boundary. The full pin population was consumed programmatically; all166 paths, lengths and hashes were compared to the live read-only Source before and after. Existing complete Source/guidance reads from the same CC context were retained where reliable; no new product or native work was assigned or performed.
+
+The current candidate is HEAD `38f2d98039edd5362077fc587abf95a450f6406b`, branch `release/0.7.x`, tree `1fb3b87eae6901aa34096cae3774bb91d413d78d14352152a8ad584b2486ff9d`, patch `e78df0a229bdaa2e7cd49674f757d5a40bd0e1f792fac4bc709178fe405cb0e5`, inherited lock SHA-256 `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`, empty index, with only the pre-existing authorized import file delta. The distinct tree `266647d6682717b4680c7fbfefe5f786a58e5727999dd96cd86df019f293c007` is the accepted08 baseline. Root keeps all Git/index/ref/remote/integration authority.
+
+All 57 entries in `iteration02-return-freeze.json` matched before the refinement; old02 report/log prefix hashes and complete prior raw outputs/metadata remain intact. The same 57 frozen entries are checked in `iteration03/query-state.json`. The C1 verification/retrospective digests are carried forward unchanged. Current prompt SHA, actual candidate, data extents and readback are captured in the aggregate record.
+
+### Cause and corrected current query proof
+
+The earlier02 projections were captured before rustfmt reordered the two new import lines. Their counts happened to stay94/11 and81/14, but the two test-import rows remained at obsolete coordinates. New inspection confirms the final Source lines4–6 and directly compares the old outputs to current ones: for each query only the two old import rows are replaced by the current line5/line6 rows; every other complete output row matches.
+
+I executed fresh `rg -n --no-heading --color never` calls for patterns `minimal_movement|VoiceLeading|VoiceMovement|min_voiced_chord_l1` and `total_distance|\.semitones|voice_leading|positional|PERMS`, with all150 currently tracked `.rs`/`.md` paths explicitly expanded from pin3. Both exited0 with empty stderr. The first returned94 rows/11 paths, SHA-256 `07a4e01210d1880b55e8564a111dcee3398b7d0e3d92f60ab7eecadc24832968`; the second returned81 rows/14 paths, SHA-256 `344069e9ef1510b1e62a3f5f1f5e10639e25a32af39b06f54c141d77ee0cf7c0`. Exact expanded argv/cwd/UTC/exit/stream sizes and hashes are preserved in one aggregate state file; full stdout is preserved separately.
+
+A separate Python standard-library process read the same explicit150 paths and emitted175 JSONL path/line/complete-source-text rows. I compared unique full tuples, independent of traversal order, against each `rg` output. For both queries, every path/line/source tuple matched, both sets were unique, and there were zero missing or extra rows. I separately asserted each query contains `test_voice_leading.rs:5` cfg `VoiceMovement` and line6 grouped import, while the stale line4 grouped and line6 VoiceMovement rows are absent. The exact current TSV includes one class for each of the175 rows, and a full TSV readback equals the current projected rows and classes exactly. All raw outputs and TSV lines were read in bounded, non-clipped chunks.
+
+The first checker attempt compared ordered sequences and stopped at row9 because ripgrep sorts returned paths while the Python loop followed explicit Source path order; this did not show a tuple-set difference. A subsequent metadata-write attempt failed with `NameError` for the local `branch` after the row equality/header/TSV assertions had passed. I reran the entire query and scan capture using the pin3 branch/HEAD and unique tuple-set comparisons; the final aggregate check passed. These local checker-recording failures are preserved and distinguished from Source or native failures.
+
+### Self-review and retained gates
+
+Refinement03 is records-only; no Cargo, Clippy, rustfmt, test, coverage, target, README consumer or public/native gate was run. Refinement02's genuine default warning-denied baseline exit101 and final fmt/four isolated all-target Clippy exit0 remain CC-attested at their actual time/source. Distinct CDC must run the current affected compiler checks and the five actual public A04 composition states after this stopped return; Root author QA and current CC metadata do not replace them.
+
+S01–S06 remain historical done proposals at their accepted source identities/dates, subject to CDC's correction applicability. S07 and S08 remain open for independent current review. S09 remains open for CDC, retrospective, actual A04 consumer proof, Root pin/integration and dated parent resolution. No acceptance or new behavioral evidence is claimed by this records pass. No Arc02 capability, scope or sequence changed, so no plan amendment is proposed.
+
+The old report/log used “read-only” for `git write-tree`. Current account corrects this: it was an attempted write, Git's `.git/index.lock` creation was denied by the sandbox, and no Source/index/ref change was observed. No repeat occurred. The actual pre/post checks used pin3 tuples, `git status`, cached-diff state and lock hashes.
+
+### Full current artifact inventory and stopped handback
+
+New evidence is confined to `artifacts/iteration03/`: complete assignment/width-metric stdout and stderr; `query-classifications.tsv`; the compact `independent_scan.py`; and aggregate `query-state.json` ({state_bytes} bytes, SHA-256 `{state_hash}`). The aggregate inventories the six sibling files with hashes, stores both complete argv/time/results, independent scan output digest/equality, header assertions, classification totals, old02 comparisons, pin3 guards, report/log prefix hashes, frozen02 evidence and first-five ledger fingerprint. No per-command JSON, duplicate Source manifest or native output was added. Full file inventory with sizes and hashes:
+- `artifacts/iteration03/assignment_calls.stderr` — 0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- `artifacts/iteration03/assignment_calls.stdout` — 9957 bytes; SHA-256 `07a4e01210d1880b55e8564a111dcee3398b7d0e3d92f60ab7eecadc24832968`
+- `artifacts/iteration03/independent_scan.py` — 504 bytes; SHA-256 `e258566b28311828cf7439265b0e379176a4759c6b858e2ae0dfd0fafc41c315`
+- `artifacts/iteration03/query-classifications.tsv` — 28040 bytes; SHA-256 `12bc02adf6c191e5ece5396e437f31fc281a81c4fe3d087c1905f2fd8987c380`
+- `artifacts/iteration03/width_and_metric.stderr` — 0 bytes; SHA-256 `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855`
+- `artifacts/iteration03/width_and_metric.stdout` — 8325 bytes; SHA-256 `344069e9ef1510b1e62a3f5f1f5e10639e25a32af39b06f54c141d77ee0cf7c0`
+
+Source stayed read-only before, during and after these commands. No CC process/session remains active; no native work was started. The exact stopped candidate pin3 and original07 ownership are returned to Root; no integration/push/acceptance occurred.
+
+## Bubble-up to the arc
+
+1. **Did this slice deliver its assigned Arc02 capability?** Refinement03 delivered the S08 current-query correction: both full projections match a separate scan of all150 paths at every line and source row, including the actual formatted import header. The Source one-file candidate remains unchanged and awaits independent acceptance.
+2. **What did this refinement reveal about the plan?** The previous2/5 record showed that equal counts can mask stale coordinates after formatting. Current instructions now receive full-row equality/header assertions. No Arc02 capability, scope or sequence change was found, so no plan amendment is proposed.
+3. **Silent-drop diff, specified versus delivered.** The two fresh searches, full Python equality check, complete once-classified TSV, all166/lock/prefix/first-five guards, nine-row account, artifact inventory and stopped handback are delivered. The assigned distinct CDC compiler/A04 review, retrospective and Root integration/parent update remain open; later slices, Arc03, release and Operator gates remain with their owners.

@@ -140,3 +140,58 @@ CC08 has stopped Source/native/target work and returned the exact dirty candidat
 1. **Did this slice deliver its assigned Arc02 capability?** This refinement fixes the inherited conditional test-import warning in the existing generic assignment test owner and adds fresh compiler proof for all four isolated library feature states. The production capability, generic algorithm, fixed matcher, public API, docs and assignment behavior are unchanged. The candidate is stopped and unaccepted pending CDC review and Root pinning.
 2. **What did this execution reveal that the arc plan did not anticipate?** It confirmed the known07 compiler warning also exists on the actual accepted08 baseline and requires a small return to the original07 test owner after08 integration. It changes no Arc02 capability, scope or sequence; no Arc02 plan edit is proposed.
 3. **Silent-drop diff, specified versus delivered.** The one-file cfg import, formatting check, four isolated Clippy checks, current two full lexical projections, classifications, nine-row disposition, artifact inventory and handback are delivered. Independent acceptance, the current-source A04 combined consumer proof, CDC retrospective, Root integration, full Arc02 closure, remaining slices, Arc03, release and Operator gates remain open and assigned beyond this CC return; none is represented as complete.
+
+
+# CC refinement03 return — final query records after rustfmt (2026-12-10 UTC)
+
+This is the records-only return for the issued third refinement of five, `cc-prompt-iteration03.md` (SHA-256 `aeafad3099470b3d702468eb833bff70be65c95de4864ae518ebad1bb05fef7e`). Root's refinement03 transfer report and freeze are preserved; all 57 listed prior files matched their frozen bytes before this append. The report and execution-log prefixes immediately before append were respectively 26,600 bytes/SHA-256 `be34c147ebc150224422553f52a6db1b4caa63948ac75ce1f41b00d3ff0efba2` and 50,430 bytes/SHA-256 `fdf557efcd7c191ae3b72eea3c4966da615ad707e05342410739ee6cec68edd4`. The full previously issued refinement02 report/log and all refinement02 raw files remain unchanged as prefixes/history.
+
+## Source identity and current 150-path evidence
+
+Source was read-only throughout this refinement. Before and after the query/equality/classification work, all 166 Source file paths, byte lengths and SHA-256 values matched `artifacts/root-candidate/root-candidate-iteration-3.json`; `Cargo.lock` SHA-256 remained `bd95283d10270f39e6711b8757e9b982cfcc0b4626337aa0d661ecac6693bedd`; HEAD remained `38f2d98039edd5362077fc587abf95a450f6406b` on `release/0.7.x`; the index stayed empty and status stayed at the single existing authorized import delta. The actual current candidate tree/patch identities are `1fb3b87eae6901aa34096cae3774bb91d413d78d14352152a8ad584b2486ff9d` / `e78df0a229bdaa2e7cd49674f757d5a40bd0e1f792fac4bc709178fe405cb0e5`. Tree `266647d6682717b4680c7fbfefe5f786a58e5727999dd96cd86df019f293c007` names the accepted08 baseline, not this current candidate.
+
+The actual final header is:
+
+- line 4: `#[cfg(feature = "serde")]`
+- line 5: `use theory::voice_leading::VoiceMovement;`
+- line 6: `use theory::voice_leading::{self, VoiceLeading, VoiceLeadingError};`
+
+Both exact `rg -n --no-heading` patterns were run afresh against the same explicit 150 tracked `.rs`/`.md` paths from pin3. The assignment/ownership projection returned 94 lines across 11 paths; the width/metric projection returned 81 lines across 14 paths. The raw complete output SHA-256 values are `07a4e01210d1880b55e8564a111dcee3398b7d0e3d92f60ab7eecadc24832968` and `344069e9ef1510b1e62a3f5f1f5e10639e25a32af39b06f54c141d77ee0cf7c0` respectively.
+
+A separate Python standard-library process scanned every one of those same 150 files and emitted 175 full query/path/line/source rows. For each query, `rg` and Python row sets matched exactly, including complete source text; both sides had unique path/line keys with zero missing or extra tuples. Each projection explicitly contains current import rows at lines5 and6 and contains neither stale row from the pre-rustfmt ordering. All 175 fresh rows have exactly one classification in `query-classifications.tsv`; its full-row readback equals the projection tuples. The full results, explicit expanded argv/cwd/UTC/exits/stream hashes, Python scanner command/result, header assertions, classification totals and before/after Source guards are aggregated in `artifacts/iteration03/query-state.json`. The small executable reader is `artifacts/iteration03/independent_scan.py`.
+
+The prior refinement02 files had correct counts but stale import coordinates. Direct comparison with the fresh outputs shows exactly two old-only import rows and two current rows replacing them in each query; all other rows match. The earlier checker attempt that compared sequence order stopped when ripgrep ordering differed from the Python path traversal, though the sets had zero missing/extra rows. A following metadata construction attempt raised `NameError` for an uninitialized local branch value after the row-set/header/classification assertions had passed. The complete query/scan/classification capture was rerun with branch/HEAD read from pin3, and all final assertions passed. These checker attempts caused no Source or native activity.
+
+## Nine-row disposition at this return
+
+| Row | Current disposition | Evidence and remaining boundary |
+| --- | --- | --- |
+| S01 | done, retained historically | CDC C2 retained C1's independently reproduced behavior at its recorded source/date; this records refinement adds no behavioral claim. CDC retains its correction-review applicability decision. |
+| S02 | done, retained historically | Original rank/tie/source-order evidence remains attached to its accepted candidate/date. No Source behavior changed in refinement03. |
+| S03 | done, retained historically | Original full-symbolic-width literals remain attached to their accepted candidate/date. No runtime evidence was rerun here. |
+| S04 | done, retained historically | Original independent cost/overflow controls remain attached to their accepted candidate/date. No runtime evidence was rerun here. |
+| S05 | done, retained historically | Original fixed matcher, positional metric and fixture evidence remain attached to their accepted candidate/date. |
+| S06 | done, retained historically | Original error/serde/docs evidence remains attached to its accepted candidate/date. Root's separately authored manual QA is not independent acceptance. |
+| S07 | open | The refinement02 required warning-denied baseline and final fmt/four isolated Clippy passes remain actual CC-attested evidence at their actual candidate. Refinement03 ran no compiler, test, coverage, README consumer or native gate; CDC must execute the assigned affected compiler/A04 checks and decide retained-proof applicability. |
+| S08 | open | This return supplies the fresh exact150-path queries, independent full-row equality, exact-one-class TSV, Source/prefix guards and current close account. Independent verification of this candidate and record set remains pending. |
+| S09 | open | Distinct CDC review, mandatory retrospective, actual five-run A04 public consumer, Root pin/integration and dated parent disposition remain outstanding. |
+
+C1/C2 behavioral records remain bound to their original Source identities and dates. Root author QA does not replace the later independent CDC proof. No new native evidence or final status is claimed by CC08.
+
+## Current query commands and checker history
+
+The aggregate `query-state.json` records each `rg` invocation with its full explicit 150-path argv, cwd, UTC start/end, exit 0, stream byte lengths/hashes and matching paths/lines. Both stderr files are empty. The independent Python scanner has its own exact argv/cwd/times/exits and captured-output hash in the same aggregate record. It verifies unique row keys, complete tuple-set equality, zero missing/extra rows, both header coordinates and one classification per row. The complete stdout rows and classification lines were read in bounded, non-clipped chunks; no count-only or clipped-output check is substituted.
+
+The original refinement02 file inventory was checked against all 57 frozen entries before work; none was changed. The former report's phrasing of `git write-tree` as a read-only probe is corrected here: it was an attempted write operation; Git tried to create `.git/index.lock` and the sandbox denied it. No Source/index/ref change was observed, and no repeat was made. Current identity and empty-index proof use the actual pin, status and hash comparisons.
+
+## Artifact inventory and stopped handback
+
+The new `artifacts/iteration03/` evidence is limited to two complete raw query stdout/stderr pairs, the exact current TSV, the small independent scan script and one aggregate query/state record. `query-state.json` is {state_bytes} bytes (SHA-256 `{state_hash}`); it inventories the other six new evidence files with sizes and hashes. It also records all 57 frozen02 matches, both exact old-to-current projection deltas, the preserved checker-attempt history, and the pre-edit ledger first-five-cell fingerprint. No command-level JSON layer, duplicate Source inventory, manual fixture or native/target output was added.
+
+I updated only the current-state prose and S07–S09 evidence/notes in `ledger.md`; S01–S06 and all first-five cells of all nine rows remain unchanged. `cdc-verification.md` and `cdc-retrospective.md` remain byte-exact. The complete current ledger/report/log account has nine rows and the prior append/history is intact. Source remained read-only; no native process or session was started by this refinement. Root is the only Git/index/ref/remote/integration owner and receives the unchanged stopped candidate pin3. Independent correction/A04 acceptance has not run.
+
+## Bubble-up to the arc
+
+1. **Did this slice deliver its assigned Arc02 capability?** This refinement delivered the required final-source lexical evidence and classification repair for the original07 S08 close account. The current two projections match a separate whole-population Python scan on every path, line and source row, with explicit current header coordinates. The one-file Source candidate is unchanged and remains unaccepted pending independent review.
+2. **What did this refinement reveal about the plan?** It demonstrated why matching totals alone did not establish correct final rows: rustfmt moved the two import rows after the earlier projection run. The issued correction now records complete-row equality and exact header checks. This adds no Arc02 capability, scope or sequence change; no Arc02 plan amendment is proposed.
+3. **Silent-drop diff, specified versus delivered.** Both fresh queries, the separate 150-file scan, 175-row exact classification/readback, Source and record-prefix guards, nine-row walk, artifact inventory and stopped handback are delivered. Current independent compiler review, five-run A04 proof, CDC retrospective, Root integration/parent update and all later slice, arc, release and Operator gates remain open with their assigned owners.
