@@ -397,3 +397,6 @@ Independent acceptance3cfd2663937aa1b7f0418f6b509d7f27084343d1 followed by exact
 
 
 - 2026-12-10 UTC v1.59 — Static13review preparation surfaced historical rustdoc-only recipe ambiguity; Rootclarification01 in slice13plan preserves governingP03/S05 standaloneexternalREADMEprogram/getter/intendedE0616 duty. CC13 ACKbeforedependentproof; issuedprompt/all9firstfive/11paths/0refinements unchanged. Source/native solelyCC13, no implementation or acceptanceclaim.
+
+
+- 2026-12-10 UTC v1.60 — Source13realnativecontrols surfaced Cargo1.100/oldcoverage-toolcompatibility. AfterCCfullSTOP RootprovisionedprivateREAL0.9.4, preservingglobal0.6.21 andall169productbytes/lock/HEAD/index. LeafRootprerequisite02 preservestest-omissionmisreadcorrection/actualall1004tests/newtoolproofpending andexplicitbacktransfer. NoSource/criterion/scope/refinement/floorchange; all9/acceptance/packages/currentCIremainopen.

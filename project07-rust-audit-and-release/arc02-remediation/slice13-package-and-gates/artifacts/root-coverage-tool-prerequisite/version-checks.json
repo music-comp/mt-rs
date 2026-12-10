@@ -1,0 +1,29 @@
+{
+  "utc": "2026-12-10T17:13:52.196056+00:00",
+  "checks": [
+    {
+      "label": "direct-version",
+      "argv": [
+        "/private/tmp/mt-rs-cargo-llvm-cov-0.9.4/bin/cargo-llvm-cov",
+        "--version"
+      ],
+      "exit": 1,
+      "stdout": "",
+      "stderr": "error: expected subcommand 'llvm-cov', found argument '--version'\n"
+    },
+    {
+      "label": "cargo-version",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "llvm-cov",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "cargo-llvm-cov 0.9.4\n",
+      "stderr": ""
+    }
+  ],
+  "real_binary_sha256": "dcf12e7b48829e0e803582429599681efe0d875f0525fca820da0caa346ab191",
+  "qualification": "Installcommandcompleted0; first postinstall wrapper had an overstrict direct-version assertion and overallscript1, with prior failed assertion rawnotcaptured. These are fresh currentactualobservations, not reconstructed oldresult."
+}
