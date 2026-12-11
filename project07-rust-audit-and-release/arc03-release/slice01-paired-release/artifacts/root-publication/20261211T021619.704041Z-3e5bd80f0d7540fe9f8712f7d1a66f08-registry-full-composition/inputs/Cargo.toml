@@ -1,0 +1,34 @@
+# Prepared before actual publication; run only after actual verified registry visibility.
+[package]
+name = "mt-rs-registry-release-proof"
+version = "0.0.0"
+edition = "2021"
+rust-version = "1.91.0"
+publish = false
+
+[workspace]
+resolver = "2"
+
+[features]
+default = []
+midi = ["music-comp-mt/midi"]
+serde = ["music-comp-mt/serde", "dep:serde", "dep:serde_json"]
+
+[dependencies]
+music-comp-mt = { version = "=0.7.0", default-features = false, registry = "crates-io" }
+serde = { version = "1", optional = true }
+serde_json = { version = "=1.0.157", optional = true }
+
+[[bin]]
+name = "registry-core"
+path = "src/bin/registry-core.rs"
+
+[[bin]]
+name = "full-composition"
+path = "src/bin/full-composition.rs"
+required-features = ["midi", "serde"]
+
+[[bin]]
+name = "model-boundaries"
+path = "src/bin/model-boundaries.rs"
+required-features = ["midi", "serde"]
