@@ -1,0 +1,10 @@
+[package]
+name="cdc-published-controls"
+version="0.0.0"
+edition="2021"
+publish=false
+[workspace]
+[dependencies]
+music-comp-mt={version="=0.7.0",default-features=false,features=["midi", "serde"]}
+serde="1"
+serde_json="=1.0.157"
