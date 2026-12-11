@@ -1,0 +1,2477 @@
+{
+  "source_unchanged_paths": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "CLAUDE.md",
+    "Cargo.lock",
+    "Cargo.toml",
+    "LICENSE",
+    "Makefile",
+    "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "crates/mt-cli/Cargo.toml",
+    "crates/mt-cli/LICENSE",
+    "crates/mt-cli/src/cli.rs",
+    "crates/mt-cli/src/main.rs",
+    "crates/mt-cli/tests/cli_tests.rs",
+    "crates/mt/Cargo.toml",
+    "crates/mt/LICENSE",
+    "crates/mt/examples/data/orbit_progressions/cadence.txt",
+    "crates/mt/examples/data/orbit_progressions/d5_tour_closed.txt",
+    "crates/mt/examples/data/orbit_progressions/d5_tour_descending.txt",
+    "crates/mt/examples/data/orbit_progressions/departure.txt",
+    "crates/mt/examples/data/orbit_progressions/saddle_pivot.txt",
+    "crates/mt/examples/distance_matrix.rs",
+    "crates/mt/examples/farthest.rs",
+    "crates/mt/examples/geodesic.rs",
+    "crates/mt/examples/harmonize_melody.rs",
+    "crates/mt/examples/orbit_progression.rs",
+    "crates/mt/examples/oth_ridge_verify.rs",
+    "crates/mt/examples/support/mod.rs",
+    "crates/mt/src/analysis/mod.rs",
+    "crates/mt/src/analysis/roman.rs",
+    "crates/mt/src/analysis/secondary.rs",
+    "crates/mt/src/chord/errors.rs",
+    "crates/mt/src/chord/mod.rs",
+    "crates/mt/src/chord/number.rs",
+    "crates/mt/src/chord/quality.rs",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/harmonize/candidates.rs",
+    "crates/mt/src/harmonize/canonicalize.rs",
+    "crates/mt/src/harmonize/functional.rs",
+    "crates/mt/src/harmonize/mod.rs",
+    "crates/mt/src/harmonize/viterbi.rs",
+    "crates/mt/src/harmony/common_tones.rs",
+    "crates/mt/src/harmony/compatibility.rs",
+    "crates/mt/src/harmony/diatonic.rs",
+    "crates/mt/src/harmony/mod.rs",
+    "crates/mt/src/harmony/pivot.rs",
+    "crates/mt/src/interval/errors.rs",
+    "crates/mt/src/interval/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/src/neo_riemannian/mod.rs",
+    "crates/mt/src/note/errors.rs",
+    "crates/mt/src/note/key_signature.rs",
+    "crates/mt/src/note/mod.rs",
+    "crates/mt/src/note/pitch.rs",
+    "crates/mt/src/note/pitch_symbol.rs",
+    "crates/mt/src/quartal/centrality.rs",
+    "crates/mt/src/quartal/constructors.rs",
+    "crates/mt/src/quartal/conversion.rs",
+    "crates/mt/src/quartal/display.rs",
+    "crates/mt/src/quartal/duality.rs",
+    "crates/mt/src/quartal/error.rs",
+    "crates/mt/src/quartal/functional.rs",
+    "crates/mt/src/quartal/interval.rs",
+    "crates/mt/src/quartal/mod.rs",
+    "crates/mt/src/quartal/modes.rs",
+    "crates/mt/src/quartal/orbit.rs",
+    "crates/mt/src/quartal/types.rs",
+    "crates/mt/src/quartal/verification.rs",
+    "crates/mt/src/quartal/voicing.rs",
+    "crates/mt/src/quintal/base_space.rs",
+    "crates/mt/src/quintal/centrality.rs",
+    "crates/mt/src/quintal/constructors.rs",
+    "crates/mt/src/quintal/display.rs",
+    "crates/mt/src/quintal/distance.rs",
+    "crates/mt/src/quintal/duality.rs",
+    "crates/mt/src/quintal/error.rs",
+    "crates/mt/src/quintal/fiber.rs",
+    "crates/mt/src/quintal/functional.rs",
+    "crates/mt/src/quintal/geodesics.rs",
+    "crates/mt/src/quintal/group.rs",
+    "crates/mt/src/quintal/mod.rs",
+    "crates/mt/src/quintal/modes.rs",
+    "crates/mt/src/quintal/orbit.rs",
+    "crates/mt/src/quintal/stack.rs",
+    "crates/mt/src/quintal/types.rs",
+    "crates/mt/src/quintal/verification.rs",
+    "crates/mt/src/scale/errors.rs",
+    "crates/mt/src/scale/mod.rs",
+    "crates/mt/src/scale/mode.rs",
+    "crates/mt/src/scale/scale_type.rs",
+    "crates/mt/src/set_class/forte.rs",
+    "crates/mt/src/set_class/mod.rs",
+    "crates/mt/src/voice_leading/min_l1.rs",
+    "crates/mt/src/voice_leading/mod.rs",
+    "crates/mt/tests/analysis/mod.rs",
+    "crates/mt/tests/analysis/test_roman.rs",
+    "crates/mt/tests/analysis/test_secondary.rs",
+    "crates/mt/tests/chord/test_chord.rs",
+    "crates/mt/tests/chord/test_enharmonics.rs",
+    "crates/mt/tests/chord/test_identify.rs",
+    "crates/mt/tests/chord/test_number.rs",
+    "crates/mt/tests/chord/test_quality.rs",
+    "crates/mt/tests/chord/test_regex.rs",
+    "crates/mt/tests/counterpoint/mod.rs",
+    "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "crates/mt/tests/coverage.rs",
+    "crates/mt/tests/figured_bass/mod.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "crates/mt/tests/harmonize/mod.rs",
+    "crates/mt/tests/harmonize/test_harmonize.rs",
+    "crates/mt/tests/harmony/mod.rs",
+    "crates/mt/tests/harmony/test_common_tones.rs",
+    "crates/mt/tests/harmony/test_compatibility.rs",
+    "crates/mt/tests/harmony/test_diatonic.rs",
+    "crates/mt/tests/harmony/test_pivot.rs",
+    "crates/mt/tests/interval/test_between.rs",
+    "crates/mt/tests/interval/test_compound.rs",
+    "crates/mt/tests/interval/test_interval.rs",
+    "crates/mt/tests/neo_riemannian/mod.rs",
+    "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "crates/mt/tests/note/test_enharmonic.rs",
+    "crates/mt/tests/note/test_key_signature.rs",
+    "crates/mt/tests/note/test_note.rs",
+    "crates/mt/tests/note/test_notes_trait.rs",
+    "crates/mt/tests/note/test_pitch.rs",
+    "crates/mt/tests/note/test_pitch_symbol.rs",
+    "crates/mt/tests/quartal/mod.rs",
+    "crates/mt/tests/quartal/test_centrality.rs",
+    "crates/mt/tests/quartal/test_constructors.rs",
+    "crates/mt/tests/quartal/test_display.rs",
+    "crates/mt/tests/quartal/test_duality.rs",
+    "crates/mt/tests/quartal/test_functional.rs",
+    "crates/mt/tests/quartal/test_modes.rs",
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "crates/mt/tests/quartal/test_root_constructors.rs",
+    "crates/mt/tests/quartal/test_types.rs",
+    "crates/mt/tests/quartal/test_verification.rs",
+    "crates/mt/tests/quartal/test_voicing.rs",
+    "crates/mt/tests/quintal/centrality_expected.json",
+    "crates/mt/tests/quintal/mod.rs",
+    "crates/mt/tests/quintal/test_base_space.rs",
+    "crates/mt/tests/quintal/test_centrality.rs",
+    "crates/mt/tests/quintal/test_constructors.rs",
+    "crates/mt/tests/quintal/test_display.rs",
+    "crates/mt/tests/quintal/test_distance.rs",
+    "crates/mt/tests/quintal/test_distance_matrix.rs",
+    "crates/mt/tests/quintal/test_duality.rs",
+    "crates/mt/tests/quintal/test_fiber.rs",
+    "crates/mt/tests/quintal/test_fiber_orbits.rs",
+    "crates/mt/tests/quintal/test_geodesics.rs",
+    "crates/mt/tests/quintal/test_modes.rs",
+    "crates/mt/tests/quintal/test_orbit.rs",
+    "crates/mt/tests/quintal/test_stack_contract.rs",
+    "crates/mt/tests/quintal/test_types.rs",
+    "crates/mt/tests/quintal/test_verification.rs",
+    "crates/mt/tests/scale/test_additional_scales.rs",
+    "crates/mt/tests/scale/test_exotic_scales.rs",
+    "crates/mt/tests/scale/test_identify.rs",
+    "crates/mt/tests/scale/test_regex.rs",
+    "crates/mt/tests/scale/test_scale.rs",
+    "crates/mt/tests/set_class/mod.rs",
+    "crates/mt/tests/set_class/normal_order_expected.json",
+    "crates/mt/tests/set_class/test_set_class.rs",
+    "crates/mt/tests/tests.rs",
+    "crates/mt/tests/voice_leading/mod.rs",
+    "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "docs/skills/library/SKILL.md",
+    "docs/skills/library/guides/01-orientation.md",
+    "docs/skills/library/guides/02-representations.md",
+    "docs/skills/library/guides/04-harmony-and-analysis.md",
+    "docs/skills/library/guides/05-oth-sets-and-stacks.md",
+    "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "docs/skills/library/guides/08-set-class.md",
+    "docs/skills/library/guides/09-assignment-and-harmonization.md",
+    "docs/skills/library/guides/10-figured-bass-and-counterpoint.md",
+    "docs/skills/library/guides/11-cli-and-midi-examples.md",
+    "rust-toolchain.toml"
+  ],
+  "all_rust_test_example_data_manifest_lock_make_ci_unchanged": true,
+  "actual_rust_include_references": [
+    {
+      "path": "crates/mt/tests/quintal/test_centrality.rs",
+      "line": 49,
+      "text": "        serde_json::from_str(include_str!(\"centrality_expected.json\")).unwrap();"
+    },
+    {
+      "path": "crates/mt/tests/set_class/test_set_class.rs",
+      "line": 126,
+      "text": "            serde_json::from_str(include_str!(\"normal_order_expected.json\")).unwrap();"
+    }
+  ],
+  "retained_accessible_receipts": [
+    {
+      "label": "fence-01-lock",
+      "exit": 101,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222725676506Z-645f23eb-72c9-4e95-b726-83f062f74fe5-fence-01-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/01-README-28/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/01-README-28",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": [
+        "error: failed to get `regex` as a dependency of package `music-comp-mt v0.7.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)`"
+      ]
+    },
+    {
+      "label": "fence-01-lock-offline",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222725706855Z-5799c8f8-fcb1-4a10-ad52-c3f4edd6ace3-fence-01-lock-offline/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/01-README-28/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/01-README-28",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-01-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222725760975Z-6285fd7c-4037-4fe1-9a87-5605dca137c7-fence-01-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/01-README-28/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/01-README-28",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-02-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222729564522Z-9812e02c-e407-4e68-88d0-dc4590ca759c-fence-02-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/02-README-142/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/02-README-142",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-02-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222729602069Z-51cf2a8e-2b3a-4e31-83fb-5142039d82ef-fence-02-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/02-README-142/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/02-README-142",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-03-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222729867365Z-e70bda00-7fee-4834-9e7d-7a33bfa75236-fence-03-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/03-README-187/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/03-README-187",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-03-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222729906304Z-838ccecf-d659-4c19-9574-bdaff8ec840d-fence-03-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/03-README-187/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/03-README-187",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-04-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222730181939Z-11b2da1d-6260-42b1-8909-5a823b4222c8-fence-04-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/04-README-237/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/04-README-237",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-04-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222730220513Z-4709d18f-d860-4612-8996-8bd3fe5ef111-fence-04-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/04-README-237/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/04-README-237",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-05-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222730506296Z-1da704d4-a6a8-4dfa-8747-9ea68fb0218e-fence-05-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/05-README-270/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/05-README-270",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-05-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222730543686Z-513c1b91-460b-4665-97bf-58af83dff28c-fence-05-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/05-README-270/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/05-README-270",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-06-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222730805795Z-00c88dea-f60c-414c-bd5b-40da6b128e72-fence-06-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/06-README-314/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/06-README-314",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-06-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222730843679Z-c7539b2d-b0f8-4000-a5b8-483af6f14899-fence-06-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/06-README-314/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/06-README-314",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-07-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222731137428Z-3d14569a-d945-48c0-8fc2-9345b6c795ca-fence-07-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/07-README-359/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/07-README-359",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-07-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222731177622Z-ad5566a3-0f2c-4c26-8b5f-bf8b8e6aebeb-fence-07-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/07-README-359/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/07-README-359",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-08-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222731521521Z-d0e09bc4-6abf-4d11-a712-795d14299398-fence-08-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/08-README-416/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/08-README-416",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-08-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222731560154Z-cedd167f-9af4-4ebd-9deb-1ad0b4853a79-fence-08-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/08-README-416/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/08-README-416",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-09-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222731835274Z-77339e35-55ae-40ea-89d8-2a3de65acad6-fence-09-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/09-README-446/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/09-README-446",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-09-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222731875147Z-73e4579e-7b37-47cf-b87a-3f770cd83d5b-fence-09-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/09-README-446/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/09-README-446",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-10-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222732151494Z-0b6ff4cc-07c8-4f80-8c04-068246199a03-fence-10-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/10-README-477/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/10-README-477",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-10-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222732189751Z-1dbf6e5b-0b3f-4966-b06e-de872203ce19-fence-10-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/10-README-477/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/10-README-477",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-11-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222732452903Z-b9558b6a-b617-4eff-a91c-2335bbd6c894-fence-11-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/11-README-508/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/11-README-508",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-11-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222732490859Z-d55d6b9f-edda-44f3-80bc-a4cadd2bcaa1-fence-11-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/11-README-508/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/11-README-508",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-12-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222732765509Z-b56fa0f7-ce89-4e86-b811-74035cf4e905-fence-12-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/12-README-540/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/12-README-540",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-12-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222732808342Z-873b4d42-aa2c-4f11-96ab-7d949e3c96ee-fence-12-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/12-README-540/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/12-README-540",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-13-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222733312837Z-c1e9f9a7-6062-470f-8eb3-11dbfe595d39-fence-13-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/13-README-608/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/13-README-608",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-13-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222733354867Z-77bfd680-0023-45b9-8a4d-50cc636cae80-fence-13-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/13-README-608/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/13-README-608",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-14-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222733761517Z-c2161c9a-0563-436f-9751-eaed70629432-fence-14-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/14-README-643/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/14-README-643",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-14-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222733801356Z-3696df8e-ef62-4a18-baaa-893cead42909-fence-14-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/14-README-643/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/14-README-643",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-15-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222734098965Z-37b1beed-8b2f-40ab-8de8-0478aecd92ab-fence-15-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/15-README-674/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/15-README-674",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-15-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222734137117Z-783ae283-3dc1-43f0-902a-a37690f3479a-fence-15-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/15-README-674/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/15-README-674",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-16-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222734425954Z-dc9836e8-b9eb-44d3-8b01-3af772197ac8-fence-16-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/16-README-728/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/16-README-728",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-16-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222734465859Z-c23b5520-1899-463b-bc44-de3452d29e2f-fence-16-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/16-README-728/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/16-README-728",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-17-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222735008823Z-a1a10f9c-5e2e-4c4a-9902-6e8f66597266-fence-17-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/17-01-orientation-26/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/17-01-orientation-26",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-17-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222735047455Z-b6415777-3bc9-4aa2-ad77-c0cc9788ca85-fence-17-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/17-01-orientation-26/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/17-01-orientation-26",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-18-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222736326806Z-47e1bd29-1086-4a0a-9b01-d109121c4e8b-fence-18-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/18-02-representations-20/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/18-02-representations-20",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-18-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222736364686Z-320c2981-3b1e-433c-868c-b3f1b605f882-fence-18-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/18-02-representations-20/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/18-02-representations-20",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-19-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222736640283Z-cf5e5324-c3e4-4faf-88c5-a1b143e649cc-fence-19-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/19-02-representations-46/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/19-02-representations-46",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-19-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222736677723Z-f70767be-b45d-49b6-8b2a-ce2e7613154e-fence-19-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/19-02-representations-46/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/19-02-representations-46",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-20-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222736958216Z-49f1a241-1963-4ab4-bdbd-c1b5581f1dc5-fence-20-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/20-02-representations-74/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/20-02-representations-74",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-20-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222736995009Z-45fecbb9-94bb-4dca-96d1-f6057c84b65a-fence-20-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/20-02-representations-74/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/20-02-representations-74",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-21-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222737259533Z-f65791aa-4e26-41f2-bbba-9f7f636a6aff-fence-21-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/21-03-core-and-parsing-11/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/21-03-core-and-parsing-11",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-21-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222737298968Z-31aaf759-a0ab-43a9-813d-2bced597976d-fence-21-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/21-03-core-and-parsing-11/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/21-03-core-and-parsing-11",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-22-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222737597748Z-24c28459-24a8-45ca-a8ca-59515ac21150-fence-22-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/22-03-core-and-parsing-37/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/22-03-core-and-parsing-37",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-22-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222737639027Z-a202b982-2588-4c0b-b3c6-33d76bd8b21f-fence-22-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/22-03-core-and-parsing-37/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/22-03-core-and-parsing-37",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-23-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222737924583Z-a94f2432-a602-4279-a822-f213f73559be-fence-23-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/23-03-core-and-parsing-65/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/23-03-core-and-parsing-65",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-23-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222737965244Z-86e797e8-60e5-44b3-b532-978714eb4ecf-fence-23-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/23-03-core-and-parsing-65/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/23-03-core-and-parsing-65",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-24-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222738253339Z-11c9a9e8-bbdd-4ca9-8af0-64edeb2a8c55-fence-24-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/24-03-core-and-parsing-96/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/24-03-core-and-parsing-96",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-24-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222738290461Z-32c71b2d-ff4e-48ea-b5bc-60895078f574-fence-24-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/24-03-core-and-parsing-96/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/24-03-core-and-parsing-96",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-25-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222738632670Z-914bffc3-9cff-4d21-ac0a-e4a6a3aaa87e-fence-25-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/25-03-core-and-parsing-125/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/25-03-core-and-parsing-125",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-25-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222738691920Z-23b59ff5-4170-41bb-9299-02b51f31d029-fence-25-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/25-03-core-and-parsing-125/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/25-03-core-and-parsing-125",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-26-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222742272389Z-515ad231-5c5a-48b2-8ca1-7381ba578e2c-fence-26-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/26-04-harmony-and-analysis-9/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/26-04-harmony-and-analysis-9",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-26-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222742310881Z-8306bf3f-06ab-4a94-ba24-e34e020bb84a-fence-26-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/26-04-harmony-and-analysis-9/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/26-04-harmony-and-analysis-9",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-27-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222742590188Z-394f107b-a8b6-4d53-96f1-800daf7739cc-fence-27-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/27-04-harmony-and-analysis-36/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/27-04-harmony-and-analysis-36",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-27-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222742628780Z-26780780-8d6a-4f41-9f80-bddd70a38c96-fence-27-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/27-04-harmony-and-analysis-36/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/27-04-harmony-and-analysis-36",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-28-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222742922783Z-4c18a44d-34e5-4b50-a136-fcb5d2de80dd-fence-28-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/28-04-harmony-and-analysis-52/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/28-04-harmony-and-analysis-52",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-28-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222742960899Z-a502e98d-a7b7-470c-954b-131e55a66305-fence-28-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/28-04-harmony-and-analysis-52/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/28-04-harmony-and-analysis-52",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-29-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222743249181Z-28f3300e-c51c-47f4-90a3-26eadcbbe4b0-fence-29-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/29-05-oth-sets-and-stacks-7/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/29-05-oth-sets-and-stacks-7",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-29-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222743287182Z-c845ed84-0aab-4d54-9011-e3f0bc99da82-fence-29-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/29-05-oth-sets-and-stacks-7/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/29-05-oth-sets-and-stacks-7",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-30-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222743569703Z-d2076b84-af0d-452e-bb40-19e3a396046a-fence-30-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/30-05-oth-sets-and-stacks-48/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/30-05-oth-sets-and-stacks-48",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-30-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222743607032Z-099cc7e0-efcf-458b-bfcf-c3650c1d4d3c-fence-30-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/30-05-oth-sets-and-stacks-48/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/30-05-oth-sets-and-stacks-48",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-31-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222743890836Z-1229daf7-d3b2-42cb-b4b0-608cd3272d03-fence-31-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/31-05-oth-sets-and-stacks-76/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/31-05-oth-sets-and-stacks-76",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-31-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222743928807Z-17406b57-f3a6-4f76-a573-c8404b8e898e-fence-31-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/31-05-oth-sets-and-stacks-76/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/31-05-oth-sets-and-stacks-76",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-32-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222744233400Z-730881f8-16ad-428e-81ee-c07b34f07b94-fence-32-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/32-06-oth-fibers-and-geometry-32/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/32-06-oth-fibers-and-geometry-32",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-32-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222744272173Z-1874d25c-6f49-434a-a153-3dd058201593-fence-32-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/32-06-oth-fibers-and-geometry-32/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/32-06-oth-fibers-and-geometry-32",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-33-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222744610678Z-f9099548-1b14-456a-9147-f2974977d0f9-fence-33-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/33-06-oth-fibers-and-geometry-118/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/33-06-oth-fibers-and-geometry-118",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-33-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222744652308Z-94db8a1d-5ef9-429e-b4e1-ddc2812d2cee-fence-33-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/33-06-oth-fibers-and-geometry-118/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/33-06-oth-fibers-and-geometry-118",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-34-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222745088201Z-55201385-839d-417d-ba39-543687b53963-fence-34-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/34-06-oth-fibers-and-geometry-175/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/34-06-oth-fibers-and-geometry-175",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-34-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222745127424Z-65281790-2a98-4c0a-846e-9f91465f7344-fence-34-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/34-06-oth-fibers-and-geometry-175/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/34-06-oth-fibers-and-geometry-175",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-35-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222745626132Z-579a9af4-ece5-4313-accf-143a5aa77c7e-fence-35-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/35-06-oth-fibers-and-geometry-253/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/35-06-oth-fibers-and-geometry-253",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-35-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222745665403Z-63cd8111-afdc-427c-b846-445e28b11524-fence-35-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/35-06-oth-fibers-and-geometry-253/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/35-06-oth-fibers-and-geometry-253",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-36-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222746189237Z-828951ae-a5df-48d9-b7a1-20b28be8f2fc-fence-36-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/36-07-oth-modes-and-functional-views-47/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/36-07-oth-modes-and-functional-views-47",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-36-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222746228548Z-2ab31fca-6b5b-484b-a81f-d06f743f1d28-fence-36-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/36-07-oth-modes-and-functional-views-47/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/36-07-oth-modes-and-functional-views-47",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-37-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222746532340Z-37370375-60ba-4845-a63f-bd6179a6bd34-fence-37-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/37-07-oth-modes-and-functional-views-113/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/37-07-oth-modes-and-functional-views-113",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-37-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222746571914Z-c8a2a6fd-6a1a-4182-be64-4a938e653e77-fence-37-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/37-07-oth-modes-and-functional-views-113/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/37-07-oth-modes-and-functional-views-113",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-38-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222746864931Z-4bac51aa-addd-40d9-a095-cfe53e79b08c-fence-38-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/38-07-oth-modes-and-functional-views-151/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/38-07-oth-modes-and-functional-views-151",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-38-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222746902892Z-fcf798f1-53a9-4396-a00b-6492047039c1-fence-38-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/38-07-oth-modes-and-functional-views-151/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/38-07-oth-modes-and-functional-views-151",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-39-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222747201672Z-fafdc67f-1f29-48de-8222-01464e26020f-fence-39-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/39-07-oth-modes-and-functional-views-204/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/39-07-oth-modes-and-functional-views-204",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-39-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222747247564Z-ed183286-fea6-4410-873a-841636148cdd-fence-39-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/39-07-oth-modes-and-functional-views-204/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/39-07-oth-modes-and-functional-views-204",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-40-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222747670651Z-e11bf036-dcb5-4e31-b2c5-615625b2478e-fence-40-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/40-07-oth-modes-and-functional-views-247/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/40-07-oth-modes-and-functional-views-247",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-40-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222747709495Z-674faa51-729a-44ed-8da7-51a00ba157c2-fence-40-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/40-07-oth-modes-and-functional-views-247/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/40-07-oth-modes-and-functional-views-247",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-41-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222748037931Z-073c68a7-314d-4ee0-bbe7-fa2e95d1c838-fence-41-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/41-08-set-class-21/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/41-08-set-class-21",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-41-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222748076887Z-3b62938f-383e-4a00-8ca5-d95ecb2ccd35-fence-41-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/41-08-set-class-21/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/41-08-set-class-21",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-42-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222748357433Z-29f6a194-c838-463e-a817-8fa5b20aec0e-fence-42-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/42-08-set-class-63/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/42-08-set-class-63",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-42-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222748395450Z-e435750d-4e80-49b2-87d6-e0b5336c5ca8-fence-42-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/42-08-set-class-63/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/42-08-set-class-63",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-43-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222748674815Z-a9b1b6e6-1f78-43ed-96f1-725f83bbbfd7-fence-43-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/43-08-set-class-98/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/43-08-set-class-98",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-43-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222748715220Z-74902eea-8703-4a06-9b37-f5c3fd1fbdd5-fence-43-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/43-08-set-class-98/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/43-08-set-class-98",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-44-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222749002820Z-fa62c715-20da-49e9-ab34-e9fb14e72ba8-fence-44-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/44-08-set-class-129/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/44-08-set-class-129",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-44-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222749047948Z-c9c9b495-f874-45e3-974d-aedfa2ca42cf-fence-44-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/44-08-set-class-129/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/44-08-set-class-129",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-45-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222749373427Z-e4f487b3-2c85-47e3-bd1b-d257751a4c73-fence-45-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/45-09-assignment-and-harmonization-22/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/45-09-assignment-and-harmonization-22",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-45-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222749411893Z-4e4166f0-70e4-49ba-bb1b-9ae79d7b5ed6-fence-45-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/45-09-assignment-and-harmonization-22/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/45-09-assignment-and-harmonization-22",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-46-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222749701464Z-f887d6db-8922-46f0-b67a-216de6aa657d-fence-46-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/46-09-assignment-and-harmonization-63/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/46-09-assignment-and-harmonization-63",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-46-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222749739285Z-4c454880-b689-4d49-973f-05487e4c3fa5-fence-46-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/46-09-assignment-and-harmonization-63/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/46-09-assignment-and-harmonization-63",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-47-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222750038645Z-fbecbded-7f76-4f66-912e-5a342f23207c-fence-47-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/47-09-assignment-and-harmonization-99/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/47-09-assignment-and-harmonization-99",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-47-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222750083501Z-a0ddecd5-159b-4645-a8f3-977e809ccb5a-fence-47-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/47-09-assignment-and-harmonization-99/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/47-09-assignment-and-harmonization-99",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-48-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222750751232Z-c1cc0cd5-d300-4690-b1e9-764147fc1fec-fence-48-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/48-09-assignment-and-harmonization-140/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/48-09-assignment-and-harmonization-140",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-48-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222750799086Z-440fa525-f9a7-4317-a672-f97b8ea3dd52-fence-48-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/48-09-assignment-and-harmonization-140/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/48-09-assignment-and-harmonization-140",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-49-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222751209384Z-08863156-d82c-4f1a-b9d0-92e9da3169bc-fence-49-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/49-10-figured-bass-and-counterpoint-41/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/49-10-figured-bass-and-counterpoint-41",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-49-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222751247836Z-16cb46ca-9629-461c-9198-b310e6ab0c1a-fence-49-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/49-10-figured-bass-and-counterpoint-41/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/49-10-figured-bass-and-counterpoint-41",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-50-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222751562402Z-1534fe6d-7b51-4eee-a71c-877d6586403f-fence-50-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/50-10-figured-bass-and-counterpoint-119/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/50-10-figured-bass-and-counterpoint-119",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-50-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222751603306Z-4d8d5582-31af-473e-8ecd-9196609a84b1-fence-50-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/50-10-figured-bass-and-counterpoint-119/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/50-10-figured-bass-and-counterpoint-119",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-51-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222751883454Z-e8015337-5666-4a73-ab92-0b5750cb2a7c-fence-51-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/51-10-figured-bass-and-counterpoint-223/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/51-10-figured-bass-and-counterpoint-223",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-51-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222751921346Z-9e173e79-3764-47ba-8103-4e92f5cda7c1-fence-51-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/51-10-figured-bass-and-counterpoint-223/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/51-10-figured-bass-and-counterpoint-223",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-52-lock",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222752230304Z-3a39b99b-5c01-4851-859c-9724b46b81a7-fence-52-lock/metadata.json",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/52-10-figured-bass-and-counterpoint-294/Cargo.toml",
+        "--offline"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/52-10-figured-bass-and-counterpoint-294",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "fence-52-run",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222752274566Z-d12682f1-7484-4323-996c-f7b053a8c6b0-fence-52-run/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/52-10-figured-bass-and-counterpoint-294/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/consumers/52-10-figured-bass-and-counterpoint-294",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "stable-make-test",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222817261296Z-4d8adf2c-e832-48e4-9a32-f95025280148-stable-make-test/metadata.json",
+      "argv": [
+        "make",
+        "GIT_COMMIT=review-pin",
+        "GIT_BRANCH=release/0.7.x",
+        "test"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [
+        "test result: ok. 106 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 752 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.31s",
+        "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s",
+        "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s",
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.45s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "stable-library-empty",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222834907401Z-b317decb-cf06-4ea7-9468-6f07a684c2d5-stable-library-empty/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [
+        "test result: ok. 98 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 733 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.19s",
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.38s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "stable-library-midi",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222848136508Z-8d07e369-8d06-41ea-9f77-3852fc792a0e-stable-library-midi/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml",
+        "--features",
+        "midi"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [
+        "test result: ok. 103 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 734 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.15s",
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.44s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "stable-library-serde",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222900906782Z-0ee8b7d6-47d7-4b6e-9f73-3a3a42c5bee2-stable-library-serde/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml",
+        "--features",
+        "serde"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [
+        "test result: ok. 101 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 751 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.26s",
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.42s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "stable-library-midi-serde",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222914892343Z-d2df2c36-585a-4034-b0c6-db17c101ac01-stable-library-midi-serde/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--no-default-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml",
+        "--features",
+        "midi,serde"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [
+        "test result: ok. 106 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s",
+        "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 752 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.30s",
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.40s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "stable-lint",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222928943650Z-93b3cb61-58ea-40a4-bb3c-eadfcfff9493-stable-lint/metadata.json",
+      "argv": [
+        "make",
+        "GIT_COMMIT=review-pin",
+        "GIT_BRANCH=release/0.7.x",
+        "lint"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "stable-docs",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222942940876Z-1fbfa647-4874-4595-8988-83e5535f8b91-stable-docs/metadata.json",
+      "argv": [
+        "make",
+        "GIT_COMMIT=review-pin",
+        "GIT_BRANCH=release/0.7.x",
+        "docs"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "stable-coverage",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T222944084059Z-63325651-57a9-453d-9aa7-1a253deccbdd-stable-coverage/metadata.json",
+      "argv": [
+        "make",
+        "GIT_COMMIT=review-pin",
+        "GIT_BRANCH=release/0.7.x",
+        "coverage-check"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [
+        "test result: ok. 106 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 25.13s",
+        "test result: ok. 86 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s",
+        "test result: ok. 752 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 391.30s",
+        "test result: ok. 46 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.02s",
+        "test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "msrv-doc-empty",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223701048469Z-791541fc-35c8-44a1-8546-5dbcee37b3dc-msrv-doc-empty/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--doc",
+        "--no-default-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0",
+      "test_results": [
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.39s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "msrv-doc-midi",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223711112432Z-6a3bf032-5d56-42bd-8013-b2e10646ba43-msrv-doc-midi/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--doc",
+        "--no-default-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml",
+        "--features",
+        "midi"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0",
+      "test_results": [
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.41s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "msrv-doc-serde",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223717685525Z-25ce1825-b626-44f6-bf64-659cc2fb5002-msrv-doc-serde/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--doc",
+        "--no-default-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml",
+        "--features",
+        "serde"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0",
+      "test_results": [
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.35s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "msrv-doc-midi-serde",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223726338552Z-0655ec75-78b4-49ee-ab22-282c2b3268f6-msrv-doc-midi-serde/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--doc",
+        "--no-default-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml",
+        "--features",
+        "midi,serde"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.91.0",
+      "test_results": [
+        "test result: ok. 53 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.41s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "g12-focused",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223733593217Z-5d715f75-f140-4c25-a196-fd1f3455a970-g12-focused/metadata.json",
+      "argv": [
+        "cargo",
+        "test",
+        "-p",
+        "music-comp-mt",
+        "--all-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml",
+        "--test",
+        "tests",
+        "harmonization_contract"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [
+        "test result: ok. 23 passed; 0 failed; 0 ignored; 0 measured; 729 filtered out; finished in 0.42s"
+      ],
+      "errors": []
+    },
+    {
+      "label": "g11-1",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223750740489Z-001c7fa1-ad38-454e-aa80-5f22b56682d5-g11-1/metadata.json",
+      "argv": [
+        "/bin/bash",
+        "-euo",
+        "pipefail",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/shells/g11-1.sh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g11-2",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223750954887Z-fef5e8f5-76cd-4a92-a7a4-e9d527d1614b-g11-2/metadata.json",
+      "argv": [
+        "/bin/bash",
+        "-euo",
+        "pipefail",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/shells/g11-2.sh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g11-3",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223750966996Z-011c88ca-de5a-4586-a892-ca1d03d45b17-g11-3/metadata.json",
+      "argv": [
+        "/bin/bash",
+        "-euo",
+        "pipefail",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/shells/g11-3.sh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g11-4",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223750977243Z-59bef37c-684e-46f5-ba36-9029a843fc61-g11-4/metadata.json",
+      "argv": [
+        "/bin/bash",
+        "-euo",
+        "pipefail",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/shells/g11-4.sh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g11-5",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223751385735Z-8741dd62-b439-4b8c-b00a-663a9eaef6a0-g11-5/metadata.json",
+      "argv": [
+        "/bin/bash",
+        "-euo",
+        "pipefail",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/shells/g11-5.sh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g11-6",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223759520581Z-b27806d4-073b-4805-8bee-8db3b6185f6b-g11-6/metadata.json",
+      "argv": [
+        "/bin/bash",
+        "-euo",
+        "pipefail",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/shells/g11-6.sh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g11-7",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223800340709Z-ec1c8097-9377-4fbb-8626-6232a3c99e81-g11-7/metadata.json",
+      "argv": [
+        "/bin/bash",
+        "-euo",
+        "pipefail",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/shells/g11-7.sh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g11-8",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223800954189Z-45d57fca-fb05-4990-8e81-72c1e1bbdb1f-g11-8/metadata.json",
+      "argv": [
+        "/bin/bash",
+        "-euo",
+        "pipefail",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/shells/g11-8.sh"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g01-scale",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223802766898Z-d884f436-7a20-4e6c-81c2-51ace8379884-g01-scale/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "-p",
+        "music-comp-mt-cli",
+        "--locked",
+        "--",
+        "scale",
+        "C",
+        "Ionian"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g01-orbits",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223803009137Z-59ddd890-b8af-4602-a699-a20ae1dbff78-g01-orbits/metadata.json",
+      "argv": [
+        "cargo",
+        "run",
+        "-p",
+        "music-comp-mt-cli",
+        "--locked",
+        "--",
+        "oth",
+        "orbits"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/faithful-source-copy",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g12-refs",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223803240102Z-3f9775f3-5969-4e6b-8777-3decc2a079c3-g12-refs/metadata.json",
+      "argv": [
+        "git",
+        "for-each-ref",
+        "--format=%(refname)",
+        "refs/heads",
+        "refs/remotes"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g12-worktrees",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223803250107Z-7e33ced7-34ea-45c7-98f9-d8f669a393eb-g12-worktrees/metadata.json",
+      "argv": [
+        "git",
+        "worktree",
+        "list"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g12-history",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223803258317Z-c716cdf4-ab0b-4106-8fec-2b8e67642974-g12-history/metadata.json",
+      "argv": [
+        "git",
+        "log",
+        "--oneline",
+        "--all",
+        "--",
+        "docs/skills/library",
+        "README.md"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g12-planning-tree",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223803268219Z-3015f170-9758-4bfc-97f0-ae5b0e89c46c-g12-planning-tree/metadata.json",
+      "argv": [
+        "git",
+        "ls-tree",
+        "--name-only",
+        "refs/heads/planning"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g12-planning-agents",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223803274417Z-7294c05a-0e8e-4d6f-b212-a9a0f0971b89-g12-planning-agents/metadata.json",
+      "argv": [
+        "git",
+        "show",
+        "refs/heads/planning:AGENTS.md"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    },
+    {
+      "label": "g12-planning-project",
+      "exit": 0,
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-1/attempts/20261210T223803280547Z-8779fa83-3138-4e38-9a6f-0603c65f1e8b-g12-planning-project/metadata.json",
+      "argv": [
+        "git",
+        "show",
+        "refs/heads/planning:project07-rust-audit-and-release/project-plan.md"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "toolchain": "1.100.1",
+      "test_results": [],
+      "errors": []
+    }
+  ],
+  "retained_tree": "96e271bafd74172fa5f5a3aaed9397501c5a8dd7fdae3969153a011f75aefb74",
+  "current_tree": "09fb627257a73381d3af3ce7321da4b36cd8b0ab4c860c4462fab7edc4e6eabf",
+  "fresh_label_for_old_execution": false
+}

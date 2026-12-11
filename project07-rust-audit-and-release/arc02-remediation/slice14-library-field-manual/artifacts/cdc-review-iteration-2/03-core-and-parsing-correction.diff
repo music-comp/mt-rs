@@ -1,0 +1,11 @@
+--- review1/docs/skills/library/guides/03-core-and-parsing.md
++++ current/docs/skills/library/guides/03-core-and-parsing.md
+@@ -3,6 +3,8 @@
+ Construct a known kind with typed constructors. Use recognition when the program has notation or pitches whose interpretation is genuinely unknown. A recognizer's returned candidate is bounded by its table/grammar; it does not prove unique naming or reconstruct information absent from the input.
+ 
+ Chord and Scale keep dependent caches private. Read state through getters, and use setters which rebuild related state. Their `Notes` implementation produces `Result<Vec<Note>, Error>`; `format_notes` propagates generation failure, and `print_notes` separately exposes production or I/O error. Generation is symbolic and may exceed MIDI; a later MIDI conversion is a separate check.
++
++Chord spelling follows a bounded core policy: the supplied root spelling is retained. For each generated non-root tone, the intended note letter is retained when its needed accidental is natural, a single sharp, or a single flat; otherwise the pitch class uses its canonical spelling. D-sharp major therefore produces D-sharp/G/A-sharp rather than the theoretical F-double-sharp. The sound is preserved, but every theoretical letter spelling is not promised. Raw `Pitch` and `Note` still store wider accidentals.
+ 
+ ## Chord recipe, inversion and physical result
+ 

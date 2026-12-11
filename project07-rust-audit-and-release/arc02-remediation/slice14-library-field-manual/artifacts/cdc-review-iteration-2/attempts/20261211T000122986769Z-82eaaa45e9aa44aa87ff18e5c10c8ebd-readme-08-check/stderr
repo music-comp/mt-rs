@@ -1,0 +1,22 @@
+    Checking memchr v2.8.3
+    Checking regex-syntax v0.8.12
+    Checking strum v0.28.0
+    Checking thiserror v2.0.21
+    Checking aho-corasick v1.1.5
+    Checking regex-automata v0.4.19
+    Checking regex v1.13.2
+    Checking music-comp-mt v0.7.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+    Checking review02-readme-8 v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/readme-consumers/08-401)
+error[E0616]: field `root` of struct `Chord` is private
+ --> src/main.rs:6:19
+  |
+6 | let _root = chord.root;
+  |                   ^^^^ private field
+  |
+help: a method `root` also exists, call it with parentheses
+  |
+6 | let _root = chord.root();
+  |                       ++
+
+For more information about this error, try `rustc --explain E0616`.
+error: could not compile `review02-readme-8` (bin "review02-readme-8") due to 1 previous error

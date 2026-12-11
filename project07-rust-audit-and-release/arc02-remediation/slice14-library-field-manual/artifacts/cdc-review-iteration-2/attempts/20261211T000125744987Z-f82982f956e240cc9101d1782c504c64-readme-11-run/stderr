@@ -1,0 +1,18 @@
+   Compiling review02-readme-11 v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/readme-consumers/11-469)
+warning: unused variable: `chords`
+  --> src/main.rs:10:5
+   |
+10 | let chords = harmony::diatonic_triads(Pitch::from(C), Mode::Ionian);
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_chords`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `pivots`
+  --> src/main.rs:26:5
+   |
+26 | let pivots = harmony::pivot_chords(
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_pivots`
+
+warning: `review02-readme-11` (bin "review02-readme-11") generated 2 warnings (run `cargo fix --bin "review02-readme-11" -p review02-readme-11` to apply 2 suggestions)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+     Running `/private/tmp/mt-rs-slice14-cdc02-target/debug/review02-readme-11`

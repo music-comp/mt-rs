@@ -1,0 +1,20 @@
+    Checking mt-rs-maintenance-check v0.0.0 (/private/tmp/mt-rs-slice14-cdc02-target/g12-owned-parent/scratch/consumer)
+error[E0308]: mismatched types
+ --> src/main.rs:1:30
+  |
+1 | fn main() { let _value: u8 = "reviewer deliberate type error"; }
+  |                         --   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `u8`, found `&str`
+  |                         |
+  |                         expected due to this
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `mt-rs-maintenance-check` (bin "mt-rs-maintenance-check") due to 1 previous error
+warning: unused dependency `music-comp-mt`
+  --> Cargo.toml:10:1
+   |
+10 | music-comp-mt = { path = "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt", default-features = false }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `music-comp-mt`
+warning: `mt-rs-maintenance-check` (manifest) generated 1 warning

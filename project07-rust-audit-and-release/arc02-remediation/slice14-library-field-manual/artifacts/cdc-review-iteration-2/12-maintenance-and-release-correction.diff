@@ -1,0 +1,56 @@
+--- review1/docs/skills/library/guides/12-maintenance-and-release.md
++++ current/docs/skills/library/guides/12-maintenance-and-release.md
+@@ -54,6 +54,53 @@
+ 
+ Public README examples are another consumer surface. Enumerate every complete current Rust-class fence, including directives and required features; compile and execute externally rather than assuming rustdoc tests cover README. Verify the manual's complete programs, feature needs, expected values and source links after API changes. A field manual can still have valid YAML while teaching the wrong operation, so also try real use/learn/teach/maintain tasks with only the skill and ordinary repository context.
+ 
++### Check an external consumer separately from the source workspace
++
++Source-native checks belong at the actual source checkout's workspace root and use its reviewed lock with `--locked`. For a path-dependency consumer, use a scratch package with its own lock and target. Set `source_root` to the absolute path of the actual source checkout being tested; do not infer it from the current planning, main, or tool directory. An explicit empty `[workspace]` makes the consumer its own workspace even when it is nested under another workspace. Run Cargo with the consumer as its actual current directory and pass its absolute manifest path as well: `CARGO_TARGET_DIR` selects build output, not the manifest or workspace.
++
++This small program checks the public note-producing API:
++
++```sh
++set -e
++source_root=/absolute/path/to/mt-rs-release-checkout
++consumer=/absolute/path/to/scratch-parent/scratch/consumer
++manifest="$consumer/Cargo.toml"
++target="$consumer/target"
++mkdir -p "$consumer/src"
++cat > "$manifest" <<EOF
++[package]
++name = "mt-rs-maintenance-check"
++version = "0.0.0"
++edition = "2021"
++publish = false
++
++[workspace]
++
++[dependencies]
++music-comp-mt = { path = "$source_root/crates/mt", default-features = false }
++EOF
++cat > "$consumer/src/main.rs" <<'EOF'
++use std::error::Error;
++use music_comp_mt::chord::{Chord, Number, Quality};
++use music_comp_mt::note::{Notes, Pitch, PitchSymbol::*};
++
++fn main() -> Result<(), Box<dyn Error>> {
++    let chord = Chord::new(Pitch::from(G), Quality::Minor, Number::Triad);
++    let notes = chord.notes()?;
++    assert_eq!(notes.iter().map(|note| note.pitch.to_string()).collect::<Vec<_>>(),
++        ["G", "Bb", "D"]);
++    Ok(())
++}
++EOF
++cd "$consumer"
++cargo +1.100.1 generate-lockfile --offline --manifest-path "$manifest"
++CARGO_TARGET_DIR="$target" cargo +1.100.1 run --offline --locked --manifest-path "$manifest"
++```
++
++Cargo writes the consumer's `Cargo.lock`; keep the source checkout's lock and the ancestor workspace's manifest/lock untouched. If a dependency is not cached, offline resolution stops; it neither promises the same graph as an online resolution nor authorizes an unreviewed source-lock change, tool install, or update.
++
++The library's optional `midi` and `serde` features are explicit consumer choices: add `features = ["midi"]` or `features = ["serde"]` on `music-comp-mt` when that API is needed. `--no-default-features` applies to the selected consumer package; it does not turn off a feature that the consumer explicitly enabled on a dependency. For serde JSON use, the consumer also declares its own `serde_json` dependency. Keep each check attempt separate. Before a diagnostic or retry, copy the exact manifest, consumer source and lock into a new attempt directory; write stdout and stderr to distinct files and record the command and exit status. When a failure is expected, capture it with an `if command; then status=0; else status=$?; fi` branch before writing the status file, so `set -e` cannot skip that record. Restore or correct the input only for a separate retry.
++
+ ## Debugging and extending a concept
+ 
+ If a conversion fails, first record the original spelling/order/register/request and exact typed error/source chain. Inspect the construction and the consumer separately. A finite-MIDI overflow should not be repaired by clamping, masking, silently changing an octave or selecting a different stack unless that API explicitly promises the policy. A mathematical graph error and a finite physical placement failure are different events.

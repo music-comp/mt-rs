@@ -1,0 +1,863 @@
+{
+  "utc": "2026-12-11T00:12:03.773575+00:00",
+  "source_files": 182,
+  "source_tree": "09fb627257a73381d3af3ce7321da4b36cd8b0ab4c860c4462fab7edc4e6eabf",
+  "frozen_packet_files": 10008,
+  "first_five_rows": {
+    "project07-rust-audit-and-release/ledger.md": 9,
+    "project07-rust-audit-and-release/arc02-remediation/ledger.md": 14,
+    "project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/ledger.md": 9
+  },
+  "forward_payload_files": 5512,
+  "forward_payload_bytes": 54316682,
+  "forward_attempts": [
+    {
+      "attempt": "20261210T234149.338903Z-rustc-version-d1097d91-ec96-4711-b0e8-a84441827f52",
+      "exit": 0,
+      "stdout_sha256": "560a443562bbd60f8588d0bb45d84b3285d5220af16662132598475837c88c1d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": "20261210T234149.754425Z-online-lock-1b01815a-b7e6-407d-9190-4b8a33a29537",
+      "exit": 101,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7a53b5d544d0659d34f674ae564892c4d2f10fc7d04d85f4d364f0feaa34bdf3"
+    },
+    {
+      "attempt": "20261210T234158.493297Z-offline-lock-e0b321c5-570b-41fc-abb5-eaf174b9ed0f",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "20261210T234158.865621Z-task-a-57158b0d-a2b0-44ba-b23e-3023d50fda16",
+      "exit": 101,
+      "stdout_sha256": "f10d6bf927e09378b7e2e87e155c08277a15943519767fae1da140e180fadc22",
+      "stderr_sha256": "b042ef868ee9c5b3c8e807730e66c27f020fc1cbad9ceb2c092a2068898b44da"
+    },
+    {
+      "attempt": "20261210T234234.636173Z-task-a-retry-e0a460b2-95ab-465b-8cc3-ab4c606eab41",
+      "exit": 0,
+      "stdout_sha256": "24f2dedcb584fa8e6325cc79cd14410ec49cb3cad31e2234c50b9cdd4ca502e4",
+      "stderr_sha256": "524f518d216b6b56abe9830aad218751b0f4aa2a9cf90fda07b95e29d13e51ad"
+    },
+    {
+      "attempt": "20261210T234235.265263Z-task-b-204a9e3c-ae31-464a-90af-b876f726b77c",
+      "exit": 101,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "127e2086a698d63d207726ffc23c64b020e16f20955500000964aebe098e77fb"
+    },
+    {
+      "attempt": "20261210T234235.608378Z-task-c-ec9ad6c0-423f-49c8-bb8d-4071747c4916",
+      "exit": 0,
+      "stdout_sha256": "1f62991f6aba8bd4655905f1cda88d89d475d31348e9ad4e33c60c6db21f41e2",
+      "stderr_sha256": "ef7e670e7a2c63843bd804a92beb33c56fe967ebf1455d7233999adcabf7bb20"
+    },
+    {
+      "attempt": "20261210T234252.503731Z-task-b-retry-d9a2e553-08c2-45ab-bca5-edbc64920b90",
+      "exit": 101,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e897b92f3b49a4f884cd8ccd5e56deba7b94dc74b9ecceef19471ae6815180cc"
+    },
+    {
+      "attempt": "20261210T234252.846167Z-d-offline-lock-af61e830-d0b6-49c1-8a5f-12fe74b509e2",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2502dfc4a577f8d2a1d936bdbf5c2acc303848541044b2fb2fa8c5afbc4074c3"
+    },
+    {
+      "attempt": "20261210T234253.154289Z-task-d-consumer-dd9237dd-7bbb-4e39-9998-3b332a0ebc7f",
+      "exit": 0,
+      "stdout_sha256": "b043e0ba2b60747f544a197da6affec0ce03bedb5058f90058c61b9c02cbe263",
+      "stderr_sha256": "f985fa21793a7d24b1d0b58eb0863e3605cc0e7aa8a9f99519372c49f87c68da"
+    },
+    {
+      "attempt": "20261210T234306.523776Z-task-b-retry2-b4a87a2d-41f3-4556-b7e6-53e1f41cf184",
+      "exit": 0,
+      "stdout_sha256": "ef5cb183aa72ba50507d7f43b600fa6ada689778b161a8b0da2e3517eb7f0f53",
+      "stderr_sha256": "c302fb6c53d13dcc7ff3ea2a868fc46bf17369b4baab6f6803491f5236950e84"
+    },
+    {
+      "attempt": "20261210T234324.592453Z-d-consumer-semantic-wire-ddc320fe-644c-483b-8415-218d7a163e23",
+      "exit": 0,
+      "stdout_sha256": "8622b0ce6955ca29b804c8e223d7470ca532d87660fff4d6981feacfc3502310",
+      "stderr_sha256": "a51003c27ac97797d901994553db6fb1ba8e782fadbbe32fe863d692dad92b73"
+    },
+    {
+      "attempt": "20261210T234325.252816Z-cli-scale-ab28fd7b-8574-4d55-8fce-b59c79f006a4",
+      "exit": 0,
+      "stdout_sha256": "5761f664f516a644f808477ef83c575398a6fe3c111f9ad11567e5da252ed094",
+      "stderr_sha256": "08d3713dc1a9229db9d4ae8d37016c763a8aced0b31229af01184d2146899781"
+    },
+    {
+      "attempt": "20261210T234340.878627Z-cli-error-614aa1ac-2fe9-46e4-bbce-0b42b4af493a",
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "16e1addd9e8c2ee39ae852cd8b58699cabfbd38e4735b4b4831ad43235010482"
+    },
+    {
+      "attempt": "20261210T234341.393937Z-cli-json-ffc5ba99-fff7-4ecb-afc6-b20221bd859e",
+      "exit": 0,
+      "stdout_sha256": "1ab543e57f29ed280631348415964d949d6145ab1cdea2db4857d05c2a80f23d",
+      "stderr_sha256": "36181445e4e2f6963f697cf74a60f9dc89879ef394b317cc889caf55061f0279"
+    },
+    {
+      "attempt": "20261210T234341.904622Z-midi-export-490b82d4-8d40-448b-bfe5-73c6f1beb4d8",
+      "exit": 0,
+      "stdout_sha256": "8664a92f51b0e87aea98eda430400ed478c72a59857c458fc2f0e7241f890625",
+      "stderr_sha256": "fc40a4d4647889c6c115e36681c11cefed0b76bc12c9838ea2134a45f4f80df8"
+    },
+    {
+      "attempt": "20261210T234420.436734Z-midi-decode-fc431fec-cdd1-4328-963f-ef0bca0b0595",
+      "exit": 0,
+      "stdout_sha256": "2b8428edddd7355f713ef5b87d3f9a12bf5d7d5aa3074e08f9141a75e1134d25",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": "20261210T234420.722384Z-midi-finite-error-80ff5f2f-7978-443d-ba0c-b6c032c9c56b",
+      "exit": 1,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e91c4cee64b473239f3570122226c55b00e05479d281d7d3f23752a4b726c2d7"
+    },
+    {
+      "attempt": "20261210T234446.350018Z-notebook-format-338b3b07-61f3-4d04-b2d1-8f977267980a",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": "20261210T234446.699092Z-d-format-9d927248-fa95-43ee-bf33-0499526c628d",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": "20261210T234502.413575Z-notebook-clippy-7b596b55-a19a-4ec2-9be6-5ae5ae6642f6",
+      "exit": 101,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "989c5364a478e1dfe8d0b7e0f64541b473621c64fcc8a64059ae5ae0d704451a"
+    },
+    {
+      "attempt": "20261210T234503.571172Z-d-clippy-9fc7b47b-2bee-44a1-9d53-24dac8b97b96",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "7fe3f7bb9e8b010743ac1d2646ee9d3a9b3a2454eef184238aedd5b44c0e375d"
+    },
+    {
+      "attempt": "20261210T234504.731881Z-task-a-final-b2496078-f800-44be-8cdd-bb8b78d5f19e",
+      "exit": 0,
+      "stdout_sha256": "a022e83173af16729a46691d6366bfc42c21f57c7e067ba25a685d82691d0d17",
+      "stderr_sha256": "1a10b712aec7b067ecae91ce8f01efbe971ff90ddf8810d4d4421c41bd195922"
+    },
+    {
+      "attempt": "20261210T234505.900708Z-cli-usage-error-8174957d-78fa-45f9-9223-39898932d338",
+      "exit": 2,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "88d6a2832872b2488ae32a35eaaa71f7828efe393f9a0adb58dcb21899f083e2"
+    },
+    {
+      "attempt": "20261210T234532.656637Z-notebook-clippy-retry-ad1d98e0-eb74-4b71-9391-b246b15cb3b4",
+      "exit": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3107ad65813f30c3b8ba47804bc817609fb1b9ec2413b8d61a40d67c2835d165"
+    },
+    {
+      "attempt": "20261210T234533.072332Z-task-c-final-41a75e10-f65c-4421-b09d-797b3845c013",
+      "exit": 0,
+      "stdout_sha256": "1f62991f6aba8bd4655905f1cda88d89d475d31348e9ad4e33c60c6db21f41e2",
+      "stderr_sha256": "59b1cd9bfba08b450051489b1ecb9d4a4b3d9b84a17be06358a552b69095ff6d"
+    },
+    {
+      "attempt": "20261210T234600.452059Z-inspect-results-e8caa5ed-c963-438d-b14d-3b34754aad5c",
+      "exit": 0,
+      "stdout_sha256": "a2963f86f26bf78be8d3d348355b4e5294d855f912a71b3cd217874d8121e5b3",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": "20261210T235056.274993Z-cargo-version-409285c4-0a74-4cb7-b1bb-5ac433c9a62e",
+      "exit": 0,
+      "stdout_sha256": "99c99478bc2dad7ffae5bd28bb7b76da62878fb8cd8e6b1a308865a186da37c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "forward_exit_counts": {
+    "0": 20,
+    "101": 5,
+    "1": 2,
+    "2": 1
+  },
+  "all_forward_28_product_182_and_parent3_snapshots_exact": true,
+  "midi83_exact_and_events_checked": true,
+  "author_attempts": [
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231603-81886d0e4868-block-01-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231603-d228ca0a5624-block-01-run",
+      "exit": 0,
+      "stderr_sha256": "ccc34253ae0e20014e8595622f9e38eadb52a1967b6bce0cf9035d1ade091d80"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231607-611eec84af08-block-04-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231607-878d7914f088-block-04-run",
+      "exit": 0,
+      "stderr_sha256": "f22b53daee037de6bf67a310d00eee0ae4afb218b4379d715a2722c9c838d3b5"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231607-b1ff8b68a50b-block-02-run",
+      "exit": 0,
+      "stderr_sha256": "19c6625797f5a21dc64ccec1649f616c8417b71758318185fd8759bffd7d7b44"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231607-e5dc5da838fa-block-02-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231607-e664c78c63cf-block-03-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231607-efa41f326721-block-03-run",
+      "exit": 0,
+      "stderr_sha256": "f71e489a13d2b2e201388bf9d5147af047285499669996020180243fe9ae686b"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231608-2030844e1d1b-block-05-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231608-840dc173397f-block-05-run",
+      "exit": 101,
+      "stderr_sha256": "576d18b6e913ffaaaade9c17f62bf7685abc331177bf3b1f0780cfa4060b5fd9"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231656-44aba9026807-block-05-run",
+      "exit": 0,
+      "stderr_sha256": "a6b086a13de601d7de60f44c293294d17f224b45333726873608d9e06b6063fe"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231656-8683ca0b0c79-block-06-run",
+      "exit": 0,
+      "stderr_sha256": "5bbf44e5cbd7dd5a4861c37a84b98a74e7aa086a800cac4e6601133617df3dcb"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231656-ae5685ead563-block-05-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231656-bc00f131e2c4-block-06-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231657-451a520096b3-block-07-run",
+      "exit": 0,
+      "stderr_sha256": "c052ee228e7a792f25445d7979717adfed14221f3d7b87718e3c6704dd2875e6"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231657-486f0d3b9083-block-11-run",
+      "exit": 101,
+      "stderr_sha256": "210f280f561fb5f15400194d65929e8c1665ea7cacc59b13df3f58db0ec30123"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231657-7a5ff75474eb-block-11-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231657-8c5d96b3d463-block-10-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231657-9e179feab968-block-07-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231657-eb92c6f7635c-block-10-run",
+      "exit": 0,
+      "stderr_sha256": "ec56a8044998c5bd51462ab0deced359203532a3c3dedd17f8cf7a158c89065c"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231714-355aaea2a536-block-13-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231714-46dac24a93fb-block-12-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231714-998469e208f1-block-11-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231714-bbbec2d6980c-block-11-run",
+      "exit": 0,
+      "stderr_sha256": "17a72cfe378d2f116c909e5160a493892e837218d50d1d0595b0159b14ea8efe"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231714-f7080e276531-block-13-run",
+      "exit": 0,
+      "stderr_sha256": "dcf67ccdde25e652dbc249dd56f240fc16ae910700b266d524f5d0ceed6f176a"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231714-f86264a4b854-block-12-run",
+      "exit": 0,
+      "stderr_sha256": "c4a27c878031830fa0b27add4dc42c4e4c58af392bd55202dad72d91507ee605"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231715-6a5b37a11c0c-block-14-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231715-6afd1d7d8a8b-block-14-run",
+      "exit": 101,
+      "stderr_sha256": "3a6049729ba0fe1c1751450296e1c90c983a7def60abd7f1ba55424fb32ae0eb"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231734-2fd3f08d0538-block-15-run",
+      "exit": 101,
+      "stderr_sha256": "3de827a60ce356ad77e688ee85fe57d9fd70962beb475f796fbe26f51aabac06"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231734-411854ad7682-block-14-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231734-845c9d0b4454-block-15-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231734-de53158fba0d-block-14-run",
+      "exit": 0,
+      "stderr_sha256": "5349b9f87b3df63390ece562212cb8ebf77f0b4b3ba2948390a7d03cd11afb25"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231750-1a4e992744b9-block-15-run",
+      "exit": 0,
+      "stderr_sha256": "75e0a4fb846b277120a47a33c6c76178a446ac6bd024030940ae4d0a043c3e48"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231750-1e444fc4acb5-block-15-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231751-05de04413fea-block-16-run",
+      "exit": 101,
+      "stderr_sha256": "0bdc92267b6548f84ec566b9e4e4d745b86c9724dcbc16d0a9c6a3f2c2e368cd"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231751-bc36224af863-block-16-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231803-e430c2a825c8-block-16-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231803-fcd4198599e2-block-16-run",
+      "exit": 0,
+      "stderr_sha256": "1cec7c4278667bb7bf7e11cc6a57d9d8544b882cc030b6a079d4b7e25fd3aca8"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231804-14e9870f6f60-block-17-run",
+      "exit": 0,
+      "stderr_sha256": "5d20933bd49a1bc1783242e8b4aa7b361df959c8712317d67035e6b76458156e"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231804-4743954ed20f-block-18-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231804-5a0b2ad2ac92-block-18-run",
+      "exit": 0,
+      "stderr_sha256": "be52409097e68dafed00a81dc02dcb3e30e7175b6eb692534fe5940a1dbd3aa1"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-programs-attempts/20261210T231804-83e21752ca65-block-17-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-privacy-attempts/20261210T231846-31db76d0ef98-negative-08-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-privacy-attempts/20261210T231846-344acde4faa8-negative-08-compile-fail",
+      "exit": 101,
+      "stderr_sha256": "2e9edf3fb79544df9f504714a8dc4e07fba544ec08dfb28dfa50893ed7076db3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-privacy-attempts/20261210T231920-09fe9d3c0250-negative-09-compile-fail",
+      "exit": 101,
+      "stderr_sha256": "39b3f811c466b4574b0be83240e9905a5b0f0c81e94a1ff7c85db71b8a98a294"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-privacy-attempts/20261210T231920-5b90bc08d0e3-negative-08-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-privacy-attempts/20261210T231920-7c13aa86710d-negative-08-compile-fail",
+      "exit": 101,
+      "stderr_sha256": "85e704cea117d49f31b3efe696a93378f5b0418e79c8b8972f4b3bebf7882613"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/readme-privacy-attempts/20261210T231920-b650de8d0c4b-negative-09-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/g12-procedure/attempts/00-complete-procedure",
+      "exit": 0,
+      "stderr_sha256": "a84f3ac178eece3f9f5feeffc5fb3484127806c15a70caf335187d890496c3b3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/g12-procedure/attempts/00-setup",
+      "exit": 0,
+      "stderr_sha256": "2a0b7bd7d0142f897b72529b5253cd4e99ddd328bd58cfc777dbda743de4b97d"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/g12-procedure/attempts/20261210T232240-1bffa3f48f51-documented-lock",
+      "exit": 0,
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/g12-procedure/attempts/20261210T232240-43342fe0c3a7-documented-run",
+      "exit": 0,
+      "stderr_sha256": "93433e9eaf01f0d500f3ba695e906bd6a0a0c7f12c488efb2b74274688ad3c97"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/g12-procedure/attempts/20261210T232240-f53376daf250-intentional-E0308",
+      "exit": 101,
+      "stderr_sha256": "dd8341708d76e8abd754790629096dc5adb7877920a0ee595f852996dbca3cb2"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/g12-procedure/attempts/20261210T232242-193f5025bf1a-dependency-midi-with-consumer-no-defaults",
+      "exit": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "attempt": "artifacts/iteration03/cc-execution/g12-procedure/attempts/20261210T232242-cb038bf72ccd-success-after-failure",
+      "exit": 0,
+      "stderr_sha256": "e5e7e41d8eadbdc664a357463eb0cb2a7c3919fd0e7361aa9ff3782633dc094b"
+    }
+  ],
+  "author_exit_counts": {
+    "0": 46,
+    "101": 9
+  },
+  "current_attempts": [
+    {
+      "label": "readme-01-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000117314877Z-e718fd9a69814de9b4c74d30541ed58e-readme-01-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-01-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000117376733Z-739418aeaab04474be5c849e93bbccbd-readme-01-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c6bff57f35a85c0c4dfd75deb18466dccb666e902bb60b94d8c6ac00eb72d2f6"
+    },
+    {
+      "label": "readme-02-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000120951866Z-ffff55a5e5774ae0a0d03aaa88386dc1-readme-02-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-02-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000120992367Z-aec98f71ce18441a98657eec6ce9dd5e-readme-02-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "18a0c5aa1fb0374e4abb912fccad5eed7706abc4afe13a5ad400c34830812f6a"
+    },
+    {
+      "label": "readme-03-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000121262868Z-325913a219a043f38d364d79fad8c4be-readme-03-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-03-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000121302956Z-76e5b0a71d71464e8371f1923d7d14d3-readme-03-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "2ba99465e5a72e38301dff6ecda7c6fee9dad4219a2db2eff7a2504674d0ab99"
+    },
+    {
+      "label": "readme-04-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000121572766Z-1fccd7d966454d44a29c4d5c719cde8b-readme-04-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-04-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000121612882Z-ad99727a0f6047b3b2757411701f289e-readme-04-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4f5f8508d23ce6df2163799c0c1c3afadce31fb3a2c6ca7d54208aad7121adab"
+    },
+    {
+      "label": "readme-05-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000121895782Z-b25a9772a837446a9ecc968a854c831f-readme-05-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-05-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000121935770Z-b8c6e9bf97114f39929a8df576a74fbe-readme-05-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "dffeaab537b4a3b72b6bd127df93cd23e6c9224d9c16057dbc7e670ea68a75c8"
+    },
+    {
+      "label": "readme-06-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000122210180Z-dd2d9794a6454412bbbef417dcb15f25-readme-06-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-06-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000122250362Z-7308f8311d6d4ee09cf39d9d7fe2509f-readme-06-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "c4ce6cf6151c685a9cba767435a6b05ef2f8ef275b47ec7195b1eca0b3a0019f"
+    },
+    {
+      "label": "readme-07-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000122543798Z-3a065bf3dd644e3da36b4ca5ede48376-readme-07-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-07-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000122583437Z-c0647a5e28484469aec577ab78daa1e7-readme-07-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "5534cebe63615469b7662f60270682b7a3461a9a54ebc9cbe3207865c862d605"
+    },
+    {
+      "label": "readme-08-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000122946638Z-dddf87ad0b41482991f0a9567cb8e7c9-readme-08-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-08-check",
+      "exit": 101,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000122986769Z-82eaaa45e9aa44aa87ff18e5c10c8ebd-readme-08-check/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "37a5dfd24a66559635e6fe57cd3fb348d73b1749581b215c37341b93cf620231"
+    },
+    {
+      "label": "readme-08-positive",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000124707325Z-0f376e4e10974c59aabe9674b3b378d8-readme-08-positive/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b9d66661c35d5b4cd7d70a7da79b2f2f489065d9e2a0add1344cc5e1713d0efa"
+    },
+    {
+      "label": "readme-09-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000124973543Z-d9f61e03eba24183b7a0751e485fd171-readme-09-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-09-check",
+      "exit": 101,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000125013710Z-470db9f2822143638557a5d02f6c38c1-readme-09-check/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ef482d62a935726064556fd5656a63b9ae75e44312023ea17d2e880e260880ac"
+    },
+    {
+      "label": "readme-09-positive",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000125080725Z-5e236a7e694e496d81b3480a3c3e8caf-readme-09-positive/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "af82c8c54945c44872c9259c76c6f54e5651de08f1b736c2762e5fdd34b0fd9c"
+    },
+    {
+      "label": "readme-10-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000125355902Z-2eeff925e6bb462a81780980dfed1d0f-readme-10-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-10-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000125395737Z-50d0a8f3e1e845a5b21d20460cf21996-readme-10-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "64707ddaf39654247b561d8faf3b0d3d146b8a3df964e5ad8b6d6f649f95c14d"
+    },
+    {
+      "label": "readme-11-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000125706268Z-0ffe6c8c96e44574958c3cdcd205d506-readme-11-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-11-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000125744987Z-f82982f956e240cc9101d1782c504c64-readme-11-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "69218d74d0b70fe9d0fe7c86e78c3583c0bab9873be062a5e72afde3d8ce6ca7"
+    },
+    {
+      "label": "readme-12-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000126011521Z-cfd7633dc5164471a9a1835c2a60fc52-readme-12-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-12-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000126049656Z-025a0eebc22147dfb0ef6fa5db8cde74-readme-12-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "89736f1c3a41ade1327d6d9895d870ff6f7cea8bc8e41eba383778fc37431bf2"
+    },
+    {
+      "label": "readme-13-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000126321745Z-b9fe7065bda34142b9ca0d5f761e0224-readme-13-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-13-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000126361687Z-abb9b66685014db18ce93c3905be6faf-readme-13-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "ac4d92fd09f7f848271651156e63a00d6d2ee9b7f9d89e0d26346f1e1e8cb914"
+    },
+    {
+      "label": "readme-14-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000126644848Z-9e4dca9b1699404bb68ba78a0da5a331-readme-14-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-14-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000126684309Z-26faa2e4a25a49b59114e926bd92a6e1-readme-14-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "390e7d78fdd9a4c4b27ef951ee1c8a82dab34ed6506060680b668cdb3d2f2a52"
+    },
+    {
+      "label": "readme-15-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000127180220Z-bba1a19d8acc48ddbf815da0697ff4dc-readme-15-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-15-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000127219473Z-041d8b8986cd446d932481b9c72327f5-readme-15-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "09dec52190f6ce093bc0cf6fbd2f04bce1641358f0db42d55fd6fdf6b5b3e54c"
+    },
+    {
+      "label": "readme-16-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000127633442Z-fd017ddbed024b99add810b15fccf6e2-readme-16-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-16-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000127672009Z-f3bc3339aa5643ef9e296da13ecd2eb5-readme-16-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "8a06d1fdd7ae0ce05f22acbdb1d4490777b51484ecb78a425df0e21bb05b9f53"
+    },
+    {
+      "label": "readme-17-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000127980361Z-2b50c373a678444ea71ace0a910d3e4e-readme-17-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-17-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000128019414Z-5fef8ec7d34348a59bdccb0acb0c66ae-readme-17-run/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b3c16822a9e596b5eab592328309a7a7e1a929201fdc70f51a5aa2c8852eeb2a"
+    },
+    {
+      "label": "readme-18-lock",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000128313234Z-6e2d2dab8ae140299a614a191cf7a839-readme-18-lock/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "readme-18-run",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000128351660Z-0c78612ca17247b39b2622c79bade2d7-readme-18-run/metadata.json",
+      "stdout_sha256": "80b5449f17c13afbc2bc67117db0aae021bcb74a92752b80ec49ca392a89453b",
+      "stderr_sha256": "e62771b2ad08cebdc89ae645b4d957c4281d8434d4a79296bcf6226cc883e630"
+    },
+    {
+      "label": "rustc-identity",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000128892080Z-8120b58152c442848332126c4ecf5ff3-rustc-identity/metadata.json",
+      "stdout_sha256": "560a443562bbd60f8588d0bb45d84b3285d5220af16662132598475837c88c1d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "cargo-identity",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000128919050Z-170e7e5f2fea43fda5164b4ee88c5ea0-cargo-identity/metadata.json",
+      "stdout_sha256": "99c99478bc2dad7ffae5bd28bb7b76da62878fb8cd8e6b1a308865a186da37c8",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "g12-complete-procedure",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000254871860Z-d60605ad9aa7447db0056f92f666ecfa-g12-complete-procedure/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4170799cc6e362a2d3d3c83bfe115a0eee8913868e36be75488ef40e96ce6da4"
+    },
+    {
+      "label": "g12-child-cargo",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000255057694Z-4b0b6f5cb8a54ff5b4bf0ff9c63ab275-g12-child-cargo/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "3e3951efe493aa9e64c5fa5283fcafb53af63b365f8a1faa9f07967a37e972d3"
+    },
+    {
+      "label": "g12-child-cargo",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target/g12-owned-parent/scratch/consumer/target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000255132172Z-110640a4ce7942bd91d16b8f0d09cfaf-g12-child-cargo/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "39b3d7a177272958abfbaf4ca63572708caf4e8710c570004a67892c220b7493"
+    },
+    {
+      "label": "g12-intended-E0308",
+      "exit": 101,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000258534729Z-850f71babfdd473bb2bce8e066f341fe-g12-intended-E0308/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "041a2e9f2a2fb328ee63d565e8d8c0ae832c1e32afd0f4818151d08a81d6aadc"
+    },
+    {
+      "label": "g12-separate-successful-retry",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000258615639Z-ea5863ea9a294816b958c1e2937bd83d-g12-separate-successful-retry/metadata.json",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "b7415a2ddd3cc989bee039ac11e80cd2af6dd27865a467b033acb3209ddff7da"
+    },
+    {
+      "label": "g12-explicit-dependency-midi",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000258913873Z-4b74d9e344af4f8d80f663b6566d77ba-g12-explicit-dependency-midi/metadata.json",
+      "stdout_sha256": "41b6c1fed8718728e30e1b69d200841584ab5ce4f06860da387e0085c463e147",
+      "stderr_sha256": "0076d92c0e30bd209b7aaba5dc6c04d43111ff9aee751e4171dd6cbb259baf02"
+    },
+    {
+      "label": "g12-feature-graph",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000300196019Z-b1bb91148b0744879b73800aaf60b3d4-g12-feature-graph/metadata.json",
+      "stdout_sha256": "580fbb8efb3be4e91181f758916fa24307da000dd7ecd299658f9de04845bf4d",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "creator-validator",
+      "exit": 0,
+      "target": "/private/tmp/mt-rs-slice14-cdc02-target",
+      "metadata": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/slice14-library-field-manual/artifacts/cdc-review-iteration-2/attempts/20261211T000540916218Z-62cc12fb7d21477c968a56a41aefb3e9-creator-validator/metadata.json",
+      "stdout_sha256": "db349825903d66adffea3ecf1bd8e1803043e8a71cf1a051235dabc5371f5bb0",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "current_exit_counts": {
+    "0": 45,
+    "101": 3
+  },
+  "all_current_raw_hashes_inputs_statuses_env_checked": true
+}
