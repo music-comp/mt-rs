@@ -1,0 +1,9 @@
+   Compiling mt-independent-a10-composition v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/cdc-final-composition/consumer)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
+     Running `/private/tmp/mt-rs-a10-independent-target/debug/contracts`
+
+thread 'main' (381919680) panicked at contracts.rs:25:112:
+assertion `left == right` failed
+  left: [Note { pitch: Pitch { letter: F, accidental: 1 }, octave: 4 }, Note { pitch: Pitch { letter: A, accidental: 1 }, octave: 4 }]
+ right: [Note { pitch: Pitch { letter: F, accidental: 1 }, octave: 4 }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

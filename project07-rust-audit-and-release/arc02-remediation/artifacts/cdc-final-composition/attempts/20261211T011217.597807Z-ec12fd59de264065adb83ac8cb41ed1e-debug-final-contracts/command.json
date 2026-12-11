@@ -1,0 +1,72 @@
+{
+  "label": "debug-final-contracts",
+  "argv": [
+    "cargo",
+    "run",
+    "--offline",
+    "--locked",
+    "--manifest-path",
+    "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/cdc-final-composition/consumer/Cargo.toml",
+    "--bin",
+    "contracts"
+  ],
+  "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/cdc-final-composition/consumer",
+  "env": {
+    "RUSTUP_TOOLCHAIN": "1.100.1",
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-independent-target",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_TERM_COLOR": "never",
+    "RUSTFLAGS": "-D warnings"
+  },
+  "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+  "before": {
+    "all182_match": true,
+    "lock": "72df4a8d719c5b7018e27cbdce226dd1dcf0a9acf84569e45090222f8c887f23"
+  },
+  "inputs": {
+    "Cargo.lock": {
+      "bytes": 5194,
+      "sha256": "4c3522637a9edcb9ace3a727cd18098abc1728fc7b7d2a34348b3976a06437c2"
+    },
+    "Cargo.toml": {
+      "bytes": 566,
+      "sha256": "8b0bf7650fc69c849184f56bf13ccf4c3dc806f93a6bafd1f1fc4ef266ec4287"
+    },
+    "boundaries.rs": {
+      "bytes": 4945,
+      "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+    },
+    "contracts.rs": {
+      "bytes": 6114,
+      "sha256": "9fd08b1aa3858f2400e19cc2170ef12b9595d340439b838d2d18ebcf5d484336"
+    },
+    "finite.rs": {
+      "bytes": 5564,
+      "sha256": "63fcd0408b29164ad222122116eda880afa75d52a7b1d46df4c6930d7dab66e8"
+    },
+    "harmonization.rs": {
+      "bytes": 2800,
+      "sha256": "0031e8996642b992d4e6875798689d3c50087a6488e411dcc81276f359f9759d"
+    },
+    "main.rs": {
+      "bytes": 6884,
+      "sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d"
+    }
+  },
+  "started_utc": "2026-12-11T01:12:17.603048+00:00",
+  "expected_exit": 0,
+  "exit": 0,
+  "finished_utc": "2026-12-11T01:12:18.110135+00:00",
+  "after": {
+    "all182_match": true,
+    "lock": "72df4a8d719c5b7018e27cbdce226dd1dcf0a9acf84569e45090222f8c887f23"
+  },
+  "stdout": {
+    "bytes": 7157,
+    "sha256": "50eaa6f882eb8689714d521db80f7aae92899c5ed2e76c18a19a548e5d659143"
+  },
+  "stderr": {
+    "bytes": 347,
+    "sha256": "b978cc24e084218455ef04a8e74be7c04a7407c37258d68ffc322d43a1c866ec"
+  }
+}

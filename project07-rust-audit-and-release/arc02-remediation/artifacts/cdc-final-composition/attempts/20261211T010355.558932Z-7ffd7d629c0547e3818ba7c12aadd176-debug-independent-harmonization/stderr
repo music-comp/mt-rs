@@ -1,0 +1,33 @@
+   Compiling mt-independent-a10-composition v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/cdc-final-composition/consumer)
+error[E0382]: use of moved value: `zero`
+  --> harmonization.rs:13:72
+   |
+11 |  let zero=HarmonizeOptions{k:0,top_voice_offset:0,..Default::default()};assert!(harmonize_melody(MelodyInput::Pitches(vec![14]),zero)?....
+   |      ---- move occurs because `zero` has type `HarmonizeOptions`, which does not implement the `Copy` trait                     ---- value moved here
+12 |  assert!(matches!(harmonize_melody(MelodyInput::Pitches(vec![0,128]),HarmonizeOptions{k:0,..Default::default()}),Err(HarmonizeError::In...
+13 |  assert!(matches!(harmonize_melody(MelodyInput::PitchClasses(vec![12]),zero),Err(HarmonizeError::InvalidPitchClass(12))));
+   |                                                                        ^^^^ value used here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+11 |  let zero=HarmonizeOptions{k:0,top_voice_offset:0,..Default::default()};assert!(harmonize_melody(MelodyInput::Pitches(vec![14]),zero.clone())?.is_empty());
+   |                                                                                                                                     ++++++++
+
+error[E0382]: use of moved value: `zero`
+  --> harmonization.rs:14:68
+   |
+11 |  let zero=HarmonizeOptions{k:0,top_voice_offset:0,..Default::default()};assert!(harmonize_melody(MelodyInput::Pitches(vec![14]),zero...
+   |      ---- move occurs because `zero` has type `HarmonizeOptions`, which does not implement the `Copy` trait
+12 |  assert!(matches!(harmonize_melody(MelodyInput::Pitches(vec![0,128]),HarmonizeOptions{k:0,..Default::default()}),Err(HarmonizeError:...
+13 |  assert!(matches!(harmonize_melody(MelodyInput::PitchClasses(vec![12]),zero),Err(HarmonizeError::InvalidPitchClass(12))));
+   |                                                                        ---- value moved here
+14 |  assert!(matches!(harmonize_melody(MelodyInput::Pitches(vec![127]),HarmonizeOptions{top_voice_offset:1,..zero}),Err(HarmonizeError::...
+   |                                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ value used here after move
+   |
+help: consider cloning the value if the performance cost is acceptable
+   |
+13 |  assert!(matches!(harmonize_melody(MelodyInput::PitchClasses(vec![12]),zero.clone()),Err(HarmonizeError::InvalidPitchClass(12))));
+   |                                                                            ++++++++
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `mt-independent-a10-composition` (bin "harmonization") due to 2 previous errors

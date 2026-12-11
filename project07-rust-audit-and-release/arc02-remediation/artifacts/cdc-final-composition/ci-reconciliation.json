@@ -1,0 +1,1406 @@
+{
+  "actor": "Independent A10 CDC; own parser, full primary logs read as structured input; bounded result/tool/command excerpts inspected semantically",
+  "provider_run": "48680440235",
+  "provider_not_local_execution": true,
+  "run_views": [
+    {
+      "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/attempts/20261211T002342.186891Z-28de3247c007477bb9611227d371a4a1-run-view/stdout",
+      "status": "in_progress",
+      "conclusion": "",
+      "headSha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48680440235",
+      "jobs": 6
+    },
+    {
+      "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/attempts/20261211T002415.982787Z-468bc0d86dc746de8f222fd8d0ad28a2-run-view/stdout",
+      "status": "in_progress",
+      "conclusion": "",
+      "headSha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48680440235",
+      "jobs": 6
+    },
+    {
+      "path": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/attempts/20261211T002959.485729Z-1b8fde491a5547cc9905d5e8b32d02c4-run-view/stdout",
+      "status": "completed",
+      "conclusion": "success",
+      "headSha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48680440235",
+      "jobs": 6
+    }
+  ],
+  "jobs": [
+    {
+      "id": 149629569238,
+      "name": "Check & Lint",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T00:18:53Z",
+          "completed_at": "2026-12-11T00:18:54Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T00:18:54Z",
+          "completed_at": "2026-12-11T00:18:55Z"
+        },
+        {
+          "name": "Install Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T00:18:55Z",
+          "completed_at": "2026-12-11T00:18:57Z"
+        },
+        {
+          "name": "Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T00:18:57Z",
+          "completed_at": "2026-12-11T00:19:02Z"
+        },
+        {
+          "name": "Lint (fmt + clippy)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T00:19:02Z",
+          "completed_at": "2026-12-11T00:19:28Z"
+        },
+        {
+          "name": "Build docs (warnings as errors)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T00:19:28Z",
+          "completed_at": "2026-12-11T00:19:30Z"
+        },
+        {
+          "name": "Post Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-11T00:19:30Z",
+          "completed_at": "2026-12-11T00:19:30Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-11T00:19:30Z",
+          "completed_at": "2026-12-11T00:19:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-11T00:19:30Z",
+          "completed_at": "2026-12-11T00:19:30Z"
+        }
+      ],
+      "metadata_sha256": "bba9af695d5cbfbcb4bd423fd378387d2b4645308181b144d607a0d5f2d0d2a2",
+      "log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/jobs/149629569238/log-retry-20261211T003000.784867/stdout",
+      "log_sha256": "b4c3a205b956490700426b82756937165a224e0b43ea1626ce5604d938d75faa",
+      "full_log_bytes": 57891,
+      "commands": [
+        {
+          "step": "Run actions/checkout@v4",
+          "command": "actions/checkout@v4"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "dtolnay/rust-toolchain@stable"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [[ -z $toolchain ]]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "echo CARGO_HOME=${CARGO_HOME:-\"$HOME/.cargo\"} >> $GITHUB_ENV"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if ! command -v rustup &>/dev/null; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "set -f  # split targets and components on commas and whitespace, without glob expansion"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustup default \"$toolchain\" --force-non-host"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "DATE=$(rustc +\"$toolchain\" --version --verbose | sed -ne 's/^commit-date: \\(20[0-9][0-9]\\)-\\([01][0-9]\\)-\\([0-3][0-9]\\)$/\\1\\2\\3/p')"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_INCREMENTAL+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_TERM_COLOR+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# implemented in 1.66, stabilized in 1.68, made default in 1.70"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustc +\"$toolchain\" --version --verbose"
+        },
+        {
+          "step": "Cache dependencies",
+          "command": "Swatinem/rust-cache@v2"
+        },
+        {
+          "step": "Lint (fmt + clippy)",
+          "command": "make lint"
+        },
+        {
+          "step": "Build docs (warnings as errors)",
+          "command": "make docs"
+        }
+      ],
+      "tool_version_lines": [
+        "2026-12-11T00:18:57.0466344Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:18:57.0727587Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:18:57.2582570Z rustc 1.100.1 (20ddd0171 2026-11-25)"
+      ],
+      "actual_test_groups": {},
+      "state_totals": {},
+      "coverage_total": null
+    },
+    {
+      "id": 149629929997,
+      "name": "Coverage",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T00:19:35Z",
+          "completed_at": "2026-12-11T00:19:36Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T00:19:36Z",
+          "completed_at": "2026-12-11T00:19:37Z"
+        },
+        {
+          "name": "Install Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T00:19:37Z",
+          "completed_at": "2026-12-11T00:19:38Z"
+        },
+        {
+          "name": "Install cargo-llvm-cov",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T00:19:38Z",
+          "completed_at": "2026-12-11T00:19:38Z"
+        },
+        {
+          "name": "Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T00:19:38Z",
+          "completed_at": "2026-12-11T00:19:42Z"
+        },
+        {
+          "name": "Check coverage threshold",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T00:19:42Z",
+          "completed_at": "2026-12-11T00:21:21Z"
+        },
+        {
+          "name": "Generate LCOV report",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T00:21:21Z",
+          "completed_at": "2026-12-11T00:22:48Z"
+        },
+        {
+          "name": "Upload coverage to Codecov",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8,
+          "started_at": "2026-12-11T00:22:48Z",
+          "completed_at": "2026-12-11T00:22:48Z"
+        },
+        {
+          "name": "Post Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-11T00:22:48Z",
+          "completed_at": "2026-12-11T00:22:49Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-11T00:22:49Z",
+          "completed_at": "2026-12-11T00:22:49Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-11T00:22:49Z",
+          "completed_at": "2026-12-11T00:22:49Z"
+        }
+      ],
+      "metadata_sha256": "234d468d3654d74d0ef994b2a10240a471d9543945797cf1a7272441a7e6c9dd",
+      "log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/jobs/149629929997/log-retry-20261211T003000.784797/stdout",
+      "log_sha256": "d52969f2794dc38d438a37c30c04c8e5ec3f2d31be3cecbaa0da217f5bfe1c66",
+      "full_log_bytes": 367449,
+      "commands": [
+        {
+          "step": "Run actions/checkout@v4",
+          "command": "actions/checkout@v4"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "dtolnay/rust-toolchain@stable"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [[ -z $toolchain ]]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "echo CARGO_HOME=${CARGO_HOME:-\"$HOME/.cargo\"} >> $GITHUB_ENV"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if ! command -v rustup &>/dev/null; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "set -f  # split targets and components on commas and whitespace, without glob expansion"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustup default \"$toolchain\" --force-non-host"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "DATE=$(rustc +\"$toolchain\" --version --verbose | sed -ne 's/^commit-date: \\(20[0-9][0-9]\\)-\\([01][0-9]\\)-\\([0-3][0-9]\\)$/\\1\\2\\3/p')"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_INCREMENTAL+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_TERM_COLOR+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# implemented in 1.66, stabilized in 1.68, made default in 1.70"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustc +\"$toolchain\" --version --verbose"
+        },
+        {
+          "step": "Install cargo-llvm-cov",
+          "command": "taiki-e/install-action@cargo-llvm-cov"
+        },
+        {
+          "step": "Install cargo-llvm-cov",
+          "command": "bail() {"
+        },
+        {
+          "step": "Cache dependencies",
+          "command": "Swatinem/rust-cache@v2"
+        },
+        {
+          "step": "Check coverage threshold",
+          "command": "make coverage-check"
+        },
+        {
+          "step": "Generate LCOV report",
+          "command": "cargo llvm-cov --workspace --all-features --locked --lcov --output-path lcov.info"
+        }
+      ],
+      "tool_version_lines": [
+        "2026-12-11T00:19:38.0684067Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:38.0999642Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:38.2664555Z rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:38.5283093Z cargo-llvm-cov 0.9.4"
+      ],
+      "actual_test_groups": {
+        "Check coverage threshold": [
+          106,
+          86,
+          752,
+          46,
+          14
+        ],
+        "Generate LCOV report": [
+          106,
+          86,
+          752,
+          46,
+          14
+        ]
+      },
+      "state_totals": {
+        "Check coverage threshold": 1004,
+        "Generate LCOV report": 1004
+      },
+      "coverage_total": "Coverage\tCheck coverage threshold\t2026-12-11T00:21:21.0701664Z TOTAL                                   8920               348    96.10%         778                25    96.79%        7064               252    96.43%           0                 0         -"
+    },
+    {
+      "id": 149629930062,
+      "name": "MSRV 1.91.0 tests (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T00:19:35Z",
+          "completed_at": "2026-12-11T00:19:36Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T00:19:36Z",
+          "completed_at": "2026-12-11T00:19:37Z"
+        },
+        {
+          "name": "Install Rust 1.91.0",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T00:19:37Z",
+          "completed_at": "2026-12-11T00:19:46Z"
+        },
+        {
+          "name": "Show exact MSRV toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T00:19:46Z",
+          "completed_at": "2026-12-11T00:19:46Z"
+        },
+        {
+          "name": "Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T00:19:46Z",
+          "completed_at": "2026-12-11T00:19:51Z"
+        },
+        {
+          "name": "Workspace all-feature tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T00:19:51Z",
+          "completed_at": "2026-12-11T00:20:23Z"
+        },
+        {
+          "name": "Library default tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T00:20:23Z",
+          "completed_at": "2026-12-11T00:20:43Z"
+        },
+        {
+          "name": "Library midi tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T00:20:43Z",
+          "completed_at": "2026-12-11T00:21:01Z"
+        },
+        {
+          "name": "Library serde tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T00:21:01Z",
+          "completed_at": "2026-12-11T00:21:24Z"
+        },
+        {
+          "name": "Library midi and serde tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T00:21:24Z",
+          "completed_at": "2026-12-11T00:21:45Z"
+        },
+        {
+          "name": "Post Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T00:21:45Z",
+          "completed_at": "2026-12-11T00:21:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T00:21:45Z",
+          "completed_at": "2026-12-11T00:21:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T00:21:45Z",
+          "completed_at": "2026-12-11T00:21:45Z"
+        }
+      ],
+      "metadata_sha256": "eec70d5f4c2f252b4bbd7a2b89b8adb7400f3cb993615eb9921084d9ba9b7c27",
+      "log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/jobs/149629930062/log-retry-20261211T003000.784729/stdout",
+      "log_sha256": "9c95b3c72a9597579e4ec30ac744c8bb70b169cf13e059bfeea45ea29b50107e",
+      "full_log_bytes": 922474,
+      "commands": [
+        {
+          "step": "Run actions/checkout@v4",
+          "command": "actions/checkout@v4"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "dtolnay/rust-toolchain@master"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "if [[ -z $toolchain ]]; then"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "echo CARGO_HOME=${CARGO_HOME:-\"$HOME/.cargo\"} >> $GITHUB_ENV"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "if ! command -v rustup &>/dev/null; then"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "set -f  # split targets and components on commas and whitespace, without glob expansion"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "rustup default \"$toolchain\" --force-non-host"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "DATE=$(rustc +\"$toolchain\" --version --verbose | sed -ne 's/^commit-date: \\(20[0-9][0-9]\\)-\\([01][0-9]\\)-\\([0-3][0-9]\\)$/\\1\\2\\3/p')"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "if [ -z \"${CARGO_INCREMENTAL+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "if [ -z \"${CARGO_TERM_COLOR+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "# implemented in 1.66, stabilized in 1.68, made default in 1.70"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation"
+        },
+        {
+          "step": "Install Rust 1.91.0",
+          "command": "rustc +\"$toolchain\" --version --verbose"
+        },
+        {
+          "step": "Show exact MSRV toolchain",
+          "command": "rustc +1.91.0 --version"
+        },
+        {
+          "step": "Cache dependencies",
+          "command": "Swatinem/rust-cache@v2"
+        },
+        {
+          "step": "Workspace all-feature tests",
+          "command": "cargo +1.91.0 test --workspace --all-features --locked"
+        },
+        {
+          "step": "Library default tests",
+          "command": "cargo +1.91.0 test -p music-comp-mt --locked"
+        },
+        {
+          "step": "Library midi tests",
+          "command": "cargo +1.91.0 test -p music-comp-mt --no-default-features --features midi --locked"
+        },
+        {
+          "step": "Library serde tests",
+          "command": "cargo +1.91.0 test -p music-comp-mt --no-default-features --features serde --locked"
+        },
+        {
+          "step": "Library midi and serde tests",
+          "command": "cargo +1.91.0 test -p music-comp-mt --no-default-features --features midi,serde --locked"
+        }
+      ],
+      "tool_version_lines": [
+        "2026-12-11T00:19:46.4578144Z   1.91.0-x86_64-unknown-linux-gnu installed - rustc 1.91.0 (f8297e351 2025-10-28)",
+        "2026-12-11T00:19:46.4934986Z   1.91.0-x86_64-unknown-linux-gnu unchanged - rustc 1.91.0 (f8297e351 2025-10-28)",
+        "2026-12-11T00:19:46.6344098Z rustc 1.91.0 (f8297e351 2025-10-28)",
+        "2026-12-11T00:19:46.6610339Z rustc 1.91.0 (f8297e351 2025-10-28)",
+        "2026-12-11T00:19:46.6695809Z cargo 1.91.0 (ea2d97820 2025-10-10)"
+      ],
+      "actual_test_groups": {
+        "Workspace all-feature tests": [
+          106,
+          86,
+          752,
+          46,
+          14,
+          53
+        ],
+        "Library default tests": [
+          98,
+          86,
+          733,
+          53
+        ],
+        "Library midi tests": [
+          103,
+          86,
+          734,
+          53
+        ],
+        "Library serde tests": [
+          101,
+          86,
+          751,
+          53
+        ],
+        "Library midi and serde tests": [
+          106,
+          86,
+          752,
+          53
+        ]
+      },
+      "state_totals": {
+        "Workspace all-feature tests": 1057,
+        "Library default tests": 970,
+        "Library midi tests": 976,
+        "Library serde tests": 991,
+        "Library midi and serde tests": 997
+      },
+      "coverage_total": null
+    },
+    {
+      "id": 149629930128,
+      "name": "Stable tests (windows-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "windows-latest"
+      ],
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T00:19:35Z",
+          "completed_at": "2026-12-11T00:19:36Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T00:19:36Z",
+          "completed_at": "2026-12-11T00:19:42Z"
+        },
+        {
+          "name": "Install Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T00:19:42Z",
+          "completed_at": "2026-12-11T00:19:51Z"
+        },
+        {
+          "name": "Show selected stable toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T00:19:51Z",
+          "completed_at": "2026-12-11T00:20:00Z"
+        },
+        {
+          "name": "Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T00:20:00Z",
+          "completed_at": "2026-12-11T00:20:01Z"
+        },
+        {
+          "name": "Workspace all-feature tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T00:20:01Z",
+          "completed_at": "2026-12-11T00:21:16Z"
+        },
+        {
+          "name": "Library default tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T00:21:16Z",
+          "completed_at": "2026-12-11T00:21:49Z"
+        },
+        {
+          "name": "Library midi tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T00:21:49Z",
+          "completed_at": "2026-12-11T00:22:18Z"
+        },
+        {
+          "name": "Library serde tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T00:22:18Z",
+          "completed_at": "2026-12-11T00:22:54Z"
+        },
+        {
+          "name": "Library midi and serde tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T00:22:54Z",
+          "completed_at": "2026-12-11T00:23:28Z"
+        },
+        {
+          "name": "Post Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T00:23:28Z",
+          "completed_at": "2026-12-11T00:23:28Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T00:23:28Z",
+          "completed_at": "2026-12-11T00:23:30Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T00:23:30Z",
+          "completed_at": "2026-12-11T00:23:30Z"
+        }
+      ],
+      "metadata_sha256": "08e73f4a7c392e8671e8852e2d452062e3e67857b62c176d307e54f68a0a2057",
+      "log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/jobs/149629930128/log-retry-20261211T003003.990880/stdout",
+      "log_sha256": "e78d3eb22cdc71cbf8e87f32b4c0ca14f60b58bbc9ae4fb7c5bcb46f0335b083",
+      "full_log_bytes": 901827,
+      "commands": [
+        {
+          "step": "Run actions/checkout@v4",
+          "command": "actions/checkout@v4"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "dtolnay/rust-toolchain@stable"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [[ -z $toolchain ]]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "echo CARGO_HOME=${CARGO_HOME:-\"$USERPROFILE\\.cargo\"} >> $GITHUB_ENV"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if ! command -v rustup &>/dev/null; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "set -f  # split targets and components on commas and whitespace, without glob expansion"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustup default \"$toolchain\" --force-non-host"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "DATE=$(rustc +\"$toolchain\" --version --verbose | sed -ne 's/^commit-date: \\(20[0-9][0-9]\\)-\\([01][0-9]\\)-\\([0-3][0-9]\\)$/\\1\\2\\3/p')"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_INCREMENTAL+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_TERM_COLOR+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# implemented in 1.66, stabilized in 1.68, made default in 1.70"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustc +\"$toolchain\" --version --verbose"
+        },
+        {
+          "step": "Show selected stable toolchain",
+          "command": "rustc --version"
+        },
+        {
+          "step": "Cache dependencies",
+          "command": "Swatinem/rust-cache@v2"
+        },
+        {
+          "step": "Workspace all-feature tests",
+          "command": "cargo test --workspace --all-features --locked"
+        },
+        {
+          "step": "Library default tests",
+          "command": "cargo test -p music-comp-mt --locked"
+        },
+        {
+          "step": "Library midi tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features midi --locked"
+        },
+        {
+          "step": "Library serde tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features serde --locked"
+        },
+        {
+          "step": "Library midi and serde tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features midi,serde --locked"
+        }
+      ],
+      "tool_version_lines": [
+        "2026-12-11T00:19:50.0077326Z   stable-x86_64-pc-windows-msvc unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:50.1685196Z   stable-x86_64-pc-windows-msvc unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:51.8760898Z rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:58.0233451Z rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:59.9771651Z cargo 1.100.1 (3acc79c0c 2026-11-05)"
+      ],
+      "actual_test_groups": {
+        "Workspace all-feature tests": [
+          106,
+          86,
+          752,
+          46,
+          14,
+          53
+        ],
+        "Library default tests": [
+          98,
+          86,
+          733,
+          53
+        ],
+        "Library midi tests": [
+          103,
+          86,
+          734,
+          53
+        ],
+        "Library serde tests": [
+          101,
+          86,
+          751,
+          53
+        ],
+        "Library midi and serde tests": [
+          106,
+          86,
+          752,
+          53
+        ]
+      },
+      "state_totals": {
+        "Workspace all-feature tests": 1057,
+        "Library default tests": 970,
+        "Library midi tests": 976,
+        "Library serde tests": 991,
+        "Library midi and serde tests": 997
+      },
+      "coverage_total": null
+    },
+    {
+      "id": 149629930159,
+      "name": "Stable tests (macos-26-intel)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "macos-26-intel"
+      ],
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T00:19:37Z",
+          "completed_at": "2026-12-11T00:19:40Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T00:19:40Z",
+          "completed_at": "2026-12-11T00:19:43Z"
+        },
+        {
+          "name": "Install Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T00:19:43Z",
+          "completed_at": "2026-12-11T00:19:45Z"
+        },
+        {
+          "name": "Show selected stable toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T00:19:45Z",
+          "completed_at": "2026-12-11T00:19:51Z"
+        },
+        {
+          "name": "Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T00:19:51Z",
+          "completed_at": "2026-12-11T00:19:52Z"
+        },
+        {
+          "name": "Workspace all-feature tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T00:19:52Z",
+          "completed_at": "2026-12-11T00:21:36Z"
+        },
+        {
+          "name": "Library default tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T00:21:36Z",
+          "completed_at": "2026-12-11T00:22:27Z"
+        },
+        {
+          "name": "Library midi tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T00:22:27Z",
+          "completed_at": "2026-12-11T00:23:16Z"
+        },
+        {
+          "name": "Library serde tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T00:23:16Z",
+          "completed_at": "2026-12-11T00:24:19Z"
+        },
+        {
+          "name": "Library midi and serde tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T00:24:19Z",
+          "completed_at": "2026-12-11T00:25:14Z"
+        },
+        {
+          "name": "Post Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T00:25:14Z",
+          "completed_at": "2026-12-11T00:25:15Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T00:25:15Z",
+          "completed_at": "2026-12-11T00:25:16Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T00:25:16Z",
+          "completed_at": "2026-12-11T00:25:17Z"
+        }
+      ],
+      "metadata_sha256": "def647b6f91f966c8d3d06d4b50280f2907e103df51b16f71711e8789518de64",
+      "log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/jobs/149629930159/log-retry-20261211T003004.625755/stdout",
+      "log_sha256": "3d6479587b6eec21c09e16dee6ea849e8f1b250a719fe54119446ddb8317e32a",
+      "full_log_bytes": 901832,
+      "commands": [
+        {
+          "step": "Run actions/checkout@v4",
+          "command": "actions/checkout@v4"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "dtolnay/rust-toolchain@stable"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [[ -z $toolchain ]]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "echo CARGO_HOME=${CARGO_HOME:-\"$HOME/.cargo\"} >> $GITHUB_ENV"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if ! command -v rustup &>/dev/null; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "set -f  # split targets and components on commas and whitespace, without glob expansion"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustup default \"$toolchain\" --force-non-host"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "DATE=$(rustc +\"$toolchain\" --version --verbose | sed -ne 's/^commit-date: \\(20[0-9][0-9]\\)-\\([01][0-9]\\)-\\([0-3][0-9]\\)$/\\1\\2\\3/p')"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_INCREMENTAL+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_TERM_COLOR+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# implemented in 1.66, stabilized in 1.68, made default in 1.70"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustc +\"$toolchain\" --version --verbose"
+        },
+        {
+          "step": "Show selected stable toolchain",
+          "command": "rustc --version"
+        },
+        {
+          "step": "Cache dependencies",
+          "command": "Swatinem/rust-cache@v2"
+        },
+        {
+          "step": "Workspace all-feature tests",
+          "command": "cargo test --workspace --all-features --locked"
+        },
+        {
+          "step": "Library default tests",
+          "command": "cargo test -p music-comp-mt --locked"
+        },
+        {
+          "step": "Library midi tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features midi --locked"
+        },
+        {
+          "step": "Library serde tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features serde --locked"
+        },
+        {
+          "step": "Library midi and serde tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features midi,serde --locked"
+        }
+      ],
+      "tool_version_lines": [
+        "2026-12-11T00:19:44.3561940Z   stable-x86_64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:44.5212790Z   stable-x86_64-apple-darwin unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:45.2348510Z rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:51.3282050Z rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:51.5091380Z cargo 1.100.1 (3acc79c0c 2026-11-05)"
+      ],
+      "actual_test_groups": {
+        "Workspace all-feature tests": [
+          106,
+          86,
+          752,
+          46,
+          14,
+          53
+        ],
+        "Library default tests": [
+          98,
+          86,
+          733,
+          53
+        ],
+        "Library midi tests": [
+          103,
+          86,
+          734,
+          53
+        ],
+        "Library serde tests": [
+          101,
+          86,
+          751,
+          53
+        ],
+        "Library midi and serde tests": [
+          106,
+          86,
+          752,
+          53
+        ]
+      },
+      "state_totals": {
+        "Workspace all-feature tests": 1057,
+        "Library default tests": 970,
+        "Library midi tests": 976,
+        "Library serde tests": 991,
+        "Library midi and serde tests": 997
+      },
+      "coverage_total": null
+    },
+    {
+      "id": 149629930243,
+      "name": "Stable tests (ubuntu-latest)",
+      "status": "completed",
+      "conclusion": "success",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-11T00:19:36Z",
+          "completed_at": "2026-12-11T00:19:39Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-11T00:19:39Z",
+          "completed_at": "2026-12-11T00:19:45Z"
+        },
+        {
+          "name": "Install Rust toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-11T00:19:45Z",
+          "completed_at": "2026-12-11T00:19:50Z"
+        },
+        {
+          "name": "Show selected stable toolchain",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-11T00:19:50Z",
+          "completed_at": "2026-12-11T00:19:54Z"
+        },
+        {
+          "name": "Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-11T00:19:54Z",
+          "completed_at": "2026-12-11T00:19:56Z"
+        },
+        {
+          "name": "Workspace all-feature tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-11T00:19:56Z",
+          "completed_at": "2026-12-11T00:20:28Z"
+        },
+        {
+          "name": "Library default tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-11T00:20:28Z",
+          "completed_at": "2026-12-11T00:20:43Z"
+        },
+        {
+          "name": "Library midi tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-11T00:20:43Z",
+          "completed_at": "2026-12-11T00:20:56Z"
+        },
+        {
+          "name": "Library serde tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-11T00:20:56Z",
+          "completed_at": "2026-12-11T00:21:13Z"
+        },
+        {
+          "name": "Library midi and serde tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-11T00:21:13Z",
+          "completed_at": "2026-12-11T00:21:28Z"
+        },
+        {
+          "name": "Post Cache dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-11T00:21:28Z",
+          "completed_at": "2026-12-11T00:21:29Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-11T00:21:29Z",
+          "completed_at": "2026-12-11T00:21:29Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-11T00:21:29Z",
+          "completed_at": "2026-12-11T00:21:29Z"
+        }
+      ],
+      "metadata_sha256": "e8857cbe6b25c92701d014fc9b1a8af53fbee545fddba0daf6ed38c58640acc3",
+      "log": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/final-ci-b5fc/jobs/149629930243/log-retry-20261211T003004.010350/stdout",
+      "log_sha256": "96ee97533782d7e4a798814309988d4a30bb891690a5c96a5d76032f7f086b1b",
+      "full_log_bytes": 895222,
+      "commands": [
+        {
+          "step": "Run actions/checkout@v4",
+          "command": "actions/checkout@v4"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "dtolnay/rust-toolchain@stable"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [[ -z $toolchain ]]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "echo CARGO_HOME=${CARGO_HOME:-\"$HOME/.cargo\"} >> $GITHUB_ENV"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if ! command -v rustup &>/dev/null; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "set -f  # split targets and components on commas and whitespace, without glob expansion"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustup default \"$toolchain\" --force-non-host"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "DATE=$(rustc +\"$toolchain\" --version --verbose | sed -ne 's/^commit-date: \\(20[0-9][0-9]\\)-\\([01][0-9]\\)-\\([0-3][0-9]\\)$/\\1\\2\\3/p')"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_INCREMENTAL+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "if [ -z \"${CARGO_TERM_COLOR+set}\" ]; then"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# implemented in 1.66, stabilized in 1.68, made default in 1.70"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation"
+        },
+        {
+          "step": "Install Rust toolchain",
+          "command": "rustc +\"$toolchain\" --version --verbose"
+        },
+        {
+          "step": "Show selected stable toolchain",
+          "command": "rustc --version"
+        },
+        {
+          "step": "Cache dependencies",
+          "command": "Swatinem/rust-cache@v2"
+        },
+        {
+          "step": "Workspace all-feature tests",
+          "command": "cargo test --workspace --all-features --locked"
+        },
+        {
+          "step": "Library default tests",
+          "command": "cargo test -p music-comp-mt --locked"
+        },
+        {
+          "step": "Library midi tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features midi --locked"
+        },
+        {
+          "step": "Library serde tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features serde --locked"
+        },
+        {
+          "step": "Library midi and serde tests",
+          "command": "cargo test -p music-comp-mt --no-default-features --features midi,serde --locked"
+        }
+      ],
+      "tool_version_lines": [
+        "2026-12-11T00:19:50.6202546Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:50.6414512Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:50.7839792Z rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:53.6066180Z rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "2026-12-11T00:19:54.7593414Z cargo 1.100.1 (3acc79c0c 2026-11-05)"
+      ],
+      "actual_test_groups": {
+        "Workspace all-feature tests": [
+          106,
+          86,
+          752,
+          46,
+          14,
+          53
+        ],
+        "Library default tests": [
+          98,
+          86,
+          733,
+          53
+        ],
+        "Library midi tests": [
+          103,
+          86,
+          734,
+          53
+        ],
+        "Library serde tests": [
+          101,
+          86,
+          751,
+          53
+        ],
+        "Library midi and serde tests": [
+          106,
+          86,
+          752,
+          53
+        ]
+      },
+      "state_totals": {
+        "Workspace all-feature tests": 1057,
+        "Library default tests": 970,
+        "Library midi tests": 976,
+        "Library serde tests": 991,
+        "Library midi and serde tests": 997
+      },
+      "coverage_total": null
+    }
+  ],
+  "recipe_binding": "Current exact-source Makefile/workflow read: make lint performs fmt --check and six warnings-denied locked Clippy states; make docs sets RUSTDOCFLAGS=-D warnings; make coverage-check delegates fail-under-lines 90 directly, preserving failure. No long local replay inferred.",
+  "oversized_display": "Initial all-job display was truncated and not counted as semantic reading; recovered with bounded per-job selected raw lines plus complete structured parse."
+}

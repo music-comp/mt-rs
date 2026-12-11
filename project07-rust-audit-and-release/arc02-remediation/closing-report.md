@@ -1,3 +1,5 @@
+Current disposition: ACCEPTED/CLOSED repaired-source Arc02 onSourceb5fc62a, 2026-12-11UTC, by actual independent A10 verificationbb34eae8. Earlier Root proposal language below is preserved history superseded by this actual verdict; finalrelease/Operator gates remain separate.
+
 # Remediation arc closing proposal — Source b5fc62a
 
 Root assembles this proposal on2026-12-11UTC. All15 child deliveries are independently accepted/integrated; A10 and Arc02 are NOT accepted until the separate fresh reviewer records a coherent current-scale verdict. No Source repair, package publication or Operator acceptance is implied by this report.
@@ -68,3 +70,11 @@ The project/arc version histories preserve approved sizing, dated015/016, author
 Bubble-up to project: (1) proposed corrected library/CLI/teaching capability is delivered onb5fc with actual bounded and coupled evidence; independent A10 decision remains required. (2) discoveries were the recorded extra finding016, scientific amendment15, comprehensive manual14 and bounded corrections; all already reflected in the governing roadmap. No new arc/feature is requested. (3) every planned delivery and all16 findings are accounted for; finalpostdoccleanBOTHarchives/currentadvisories/registry-onlyconsumption/install/library-firstBOTHpublication/Main/tag/GitHubrelease remain Arc03 and explicit projectOperatorP07 remains separate. These later gates are not repaired-source source defects or silent drops.
 
 Mandatory current Root coordination/CDC retrospective is cdc-retrospective.md with clear author/limits; independent reviewer records actual own follow-through/arc verdict separately. Original projectP01 is done; P02–P09 remain open at this proposal until their proper higher/release/Operator gates. No publication permission/model/budget question is added.
+
+## Root final independent readback and administrative close — 2026-12-11 UTC
+
+Root read the complete28938-byte independent gate and7572-byte retrospective append, verified original9369-byte Root prefix and all389payload/3918033byte inventory hashes/census, all43actual metadata/input/raw/status records (31zero/5retainedharness101/6expectedapp1/1usage2), all221frozenoperativeinputs/authorizedprefix, and current182Source/lock/cleanHEADb5fc. Fullmethod/harnesshistory and independentfinite/placement/geodesic/publicCLI/SMF/counterpointoracles read. Root additionally checked all77melody/308harmony actual note-on/off keys, channels0/1, velocities80/70, offvelocity0 and240tick durations in decodedSMF. No missing OSprocesscensus or oldrawhistory is invented.
+
+All16findingdispositions,15deliveryoutcomes/134rows and14arcrows are accepted; no new structuralcapability/sourceamendment is indicated. Root closesA10/Arc02, reconciles originalfirstfive/datedproject and actual remaining releaseowners. P02sourcefindings/P03sourcecomposition/P09manual fulfilled; P04/P05/P06/P07 and P08releasewarningpublication remain open. FinalSourceunchanged; no finalarchive/registry/Main/tag/release/Operator acceptance inferred.
+
+One generated __pycache__/native.cpython-315.pyc is included in the reviewer's original389inventory; its exactlocalbytes and originalinventory are preserved. Under the existing no-cache convention, Root leavesitlocal/unversioned with explicit closureJSONdisposition. All388actualsource/raw/resultpayloads plusFROZEN are published; no nativecommand/input/result is omitted. No cleanup, rewritteninventory or extraSourceiteration.

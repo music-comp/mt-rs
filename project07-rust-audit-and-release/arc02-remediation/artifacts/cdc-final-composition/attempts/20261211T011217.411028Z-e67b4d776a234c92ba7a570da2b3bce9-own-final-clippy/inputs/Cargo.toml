@@ -1,0 +1,25 @@
+[package]
+name = "mt-independent-a10-composition"
+version = "0.0.0"
+edition = "2021"
+publish = false
+[workspace]
+[[bin]]
+name = "cross-owner"
+path = "main.rs"
+[[bin]]
+name = "model-boundaries"
+path = "boundaries.rs"
+[dependencies]
+music-comp-mt = { path = "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt", default-features = false, features = ["midi", "serde"] }
+serde = "1"
+serde_json = "1"
+[[bin]]
+name = "finite"
+path = "finite.rs"
+[[bin]]
+name = "contracts"
+path = "contracts.rs"
+[[bin]]
+name = "harmonization"
+path = "harmonization.rs"

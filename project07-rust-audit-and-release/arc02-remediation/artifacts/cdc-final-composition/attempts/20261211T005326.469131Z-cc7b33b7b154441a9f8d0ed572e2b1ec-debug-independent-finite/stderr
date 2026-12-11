@@ -1,0 +1,21 @@
+   Compiling mt-independent-a10-composition v0.0.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/cdc-final-composition/consumer)
+error[E0599]: no method named `semitone` found for struct `Pitch` in the current scope
+  --> finite.rs:10:157
+   |
+10 | ...new(letter,accidental);assert_eq!(i16::from(p.semitone()),(natural+i16::from(accidental)).rem_euclid(12));let rendered=p.to_strin...
+   |                                                  ^^^^^^^^ method not found in `Pitch`
+
+error[E0599]: no method named `to_note_reverse` found for struct `Interval` in the current scope
+  --> finite.rs:11:170
+   |
+11 | ...om_semitone(semitones)?;let got=interval.to_note_reverse(n.clone());let target=n.absolute_semitones()-i16::from(semitones);if let...
+   |                                             ^^^^^^^^^^^^^^^ method not found in `Interval`
+
+error[E0599]: no method named `pcs` found for reference `&usize` in the current scope
+  --> finite.rs:16:74
+   |
+16 |  let adjacent:Vec<_>=space.neighbors(&pc).into_iter().flatten().map(|x|x.pcs()).collect();chords.push(json!({"pcs":pc.pcs(),"legal":...
+   |                                                                          ^^^ method not found in `&usize`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `mt-independent-a10-composition` (bin "finite") due to 3 previous errors
