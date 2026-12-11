@@ -1,0 +1,460 @@
+{
+  "observed_utc": "2026-12-11T00:21:37.410312+00:00",
+  "actor": "Root doer/arc assembler; not independent A10 acceptance",
+  "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+  "source_tree_sha256": "09fb627257a73381d3af3ce7321da4b36cd8b0ab4c860c4462fab7edc4e6eabf",
+  "all182_source_inputs_unchanged": true,
+  "source_git_index_clean": true,
+  "attempts": [
+    {
+      "path": "attempts/20261211T002121.792340Z-d5635049bef74ccbbc09d4570fdf380f-rustc-version",
+      "label": "rustc-version",
+      "argv": [
+        "rustc",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:21.793206+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "main.rs": {
+          "bytes": 6509,
+          "sha256": "1a3bf71a0ecb7d66868903367e81a7b6df4825f9f1be933c500882abb5a10b41"
+        },
+        "boundaries.rs": {
+          "bytes": 4701,
+          "sha256": "b13f2026dd3c5c96a141cd8ab2d1a9a4e570dc88a2ac6d7497565e8bc470c1db"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:21.865293+00:00",
+      "stdout": {
+        "bytes": 194,
+        "sha256": "560a443562bbd60f8588d0bb45d84b3285d5220af16662132598475837c88c1d"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "attempts/20261211T002121.865699Z-4702d308de2947e4a02204f14f2563e1-cargo-version",
+      "label": "cargo-version",
+      "argv": [
+        "cargo",
+        "--version",
+        "--verbose"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:21.866563+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "main.rs": {
+          "bytes": 6509,
+          "sha256": "1a3bf71a0ecb7d66868903367e81a7b6df4825f9f1be933c500882abb5a10b41"
+        },
+        "boundaries.rs": {
+          "bytes": 4701,
+          "sha256": "b13f2026dd3c5c96a141cd8ab2d1a9a4e570dc88a2ac6d7497565e8bc470c1db"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:21.883936+00:00",
+      "stdout": {
+        "bytes": 337,
+        "sha256": "99c99478bc2dad7ffae5bd28bb7b76da62878fb8cd8e6b1a308865a186da37c8"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "attempts/20261211T002121.884263Z-b6c3f16e746f43eeb2814d3cd3fcfd14-format-owned-consumers",
+      "label": "format-owned-consumers",
+      "argv": [
+        "cargo",
+        "fmt",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+        "--all"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:21.885026+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "main.rs": {
+          "bytes": 6509,
+          "sha256": "1a3bf71a0ecb7d66868903367e81a7b6df4825f9f1be933c500882abb5a10b41"
+        },
+        "boundaries.rs": {
+          "bytes": 4701,
+          "sha256": "b13f2026dd3c5c96a141cd8ab2d1a9a4e570dc88a2ac6d7497565e8bc470c1db"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:22.185091+00:00",
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "path": "attempts/20261211T002122.185496Z-dc586dae8b24482daff88c99cf2a3948-own-offline-lock",
+      "label": "own-offline-lock",
+      "argv": [
+        "cargo",
+        "generate-lockfile",
+        "--offline",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:22.186376+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "main.rs": {
+          "bytes": 6884,
+          "sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d"
+        },
+        "boundaries.rs": {
+          "bytes": 4945,
+          "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:22.271988+00:00",
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 56,
+        "sha256": "2502dfc4a577f8d2a1d936bdbf5c2acc303848541044b2fb2fa8c5afbc4074c3"
+      }
+    },
+    {
+      "path": "attempts/20261211T002122.272529Z-b71748d9995f4c37bf32394f5968278e-debug-cross-owner",
+      "label": "debug-cross-owner",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+        "--bin",
+        "cross-owner"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:22.273512+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "Cargo.lock": {
+          "bytes": 5184,
+          "sha256": "2bfd42db9932a819ec77c63a923fadccd2d7acd275cff253e29ee78414801659"
+        },
+        "main.rs": {
+          "bytes": 6884,
+          "sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d"
+        },
+        "boundaries.rs": {
+          "bytes": 4945,
+          "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:27.993638+00:00",
+      "stdout": {
+        "bytes": 112,
+        "sha256": "f0a1e4963fe3630e946742bd0814d80053fe0fa30fee3837673467c3b290b6ce"
+      },
+      "stderr": {
+        "bytes": 1079,
+        "sha256": "92fd3eb31036e2a1641b876cf8d02d1abf04066089fd3799bff403de70dd12d7"
+      }
+    },
+    {
+      "path": "attempts/20261211T002127.994451Z-d9de84dab69f444692bd7c38500eac20-debug-model-boundaries",
+      "label": "debug-model-boundaries",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+        "--bin",
+        "model-boundaries"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:27.995652+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "Cargo.lock": {
+          "bytes": 5184,
+          "sha256": "2bfd42db9932a819ec77c63a923fadccd2d7acd275cff253e29ee78414801659"
+        },
+        "main.rs": {
+          "bytes": 6884,
+          "sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d"
+        },
+        "boundaries.rs": {
+          "bytes": 4945,
+          "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:28.917919+00:00",
+      "stdout": {
+        "bytes": 123,
+        "sha256": "2a24611cdfad7391a9baf7880ee65a2471c10b0413677a0e79d1ce1c45d1895e"
+      },
+      "stderr": {
+        "bytes": 338,
+        "sha256": "41e2eb9e7167c60332197486b0442156a7143bd96c647e5cc44cdc64da87e276"
+      }
+    },
+    {
+      "path": "attempts/20261211T002128.919014Z-36c57dd4b46049439754e5f939ea9a08-release-cross-owner",
+      "label": "release-cross-owner",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+        "--release",
+        "--bin",
+        "cross-owner"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:28.920038+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "Cargo.lock": {
+          "bytes": 5184,
+          "sha256": "2bfd42db9932a819ec77c63a923fadccd2d7acd275cff253e29ee78414801659"
+        },
+        "main.rs": {
+          "bytes": 6884,
+          "sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d"
+        },
+        "boundaries.rs": {
+          "bytes": 4945,
+          "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:34.323650+00:00",
+      "stdout": {
+        "bytes": 112,
+        "sha256": "f0a1e4963fe3630e946742bd0814d80053fe0fa30fee3837673467c3b290b6ce"
+      },
+      "stderr": {
+        "bytes": 1071,
+        "sha256": "be46ea84fab4d9f8576d6ed347b43637ccbfa1aa7839e07e06cb8fe05fea7396"
+      }
+    },
+    {
+      "path": "attempts/20261211T002134.324252Z-59a4947dc2ec40588299b7c5cf6d01ef-release-model-boundaries",
+      "label": "release-model-boundaries",
+      "argv": [
+        "cargo",
+        "run",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+        "--release",
+        "--bin",
+        "model-boundaries"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:34.325466+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "Cargo.lock": {
+          "bytes": 5184,
+          "sha256": "2bfd42db9932a819ec77c63a923fadccd2d7acd275cff253e29ee78414801659"
+        },
+        "main.rs": {
+          "bytes": 6884,
+          "sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d"
+        },
+        "boundaries.rs": {
+          "bytes": 4945,
+          "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:35.073215+00:00",
+      "stdout": {
+        "bytes": 123,
+        "sha256": "2a24611cdfad7391a9baf7880ee65a2471c10b0413677a0e79d1ce1c45d1895e"
+      },
+      "stderr": {
+        "bytes": 330,
+        "sha256": "2bacb3d10a727048257fb436d06a86aa2d5b255f6dab0ed12ec6ac0c35dacb36"
+      }
+    },
+    {
+      "path": "attempts/20261211T002135.073698Z-4480a84efcf9400098b04d30d69b94e2-consumer-clippy",
+      "label": "consumer-clippy",
+      "argv": [
+        "cargo",
+        "clippy",
+        "--offline",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+        "--bins",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer",
+      "manifest": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc02-remediation/artifacts/root-final-composition/consumer/Cargo.toml",
+      "env": {
+        "RUSTUP_TOOLCHAIN": "1.100.1",
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-a10-root-target",
+        "CARGO_NET_OFFLINE": "true",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "started_utc": "2026-12-11T00:21:35.074635+00:00",
+      "inputs": {
+        "Cargo.toml": {
+          "bytes": 407,
+          "sha256": "c3a58b9208683ceeed6a03781f35a5b3a76d39762cb308dd110ac667145af7da"
+        },
+        "Cargo.lock": {
+          "bytes": 5184,
+          "sha256": "2bfd42db9932a819ec77c63a923fadccd2d7acd275cff253e29ee78414801659"
+        },
+        "main.rs": {
+          "bytes": 6884,
+          "sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d"
+        },
+        "boundaries.rs": {
+          "bytes": 4945,
+          "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+        }
+      },
+      "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "exit": 0,
+      "finished_utc": "2026-12-11T00:21:37.396263+00:00",
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "bytes": 734,
+        "sha256": "c9d21e4aa315dcc4ce7b6e593be66314826dd93c1f48192f103d6f31919610a6"
+      }
+    }
+  ],
+  "scope": "Actual cross-owner and12 model-family consumers in both debug/release plus own Clippy; full native/CI/README/guide/SMF/full16 disposition independently required by A10, final clean packages/registry/paired publication remain Arc03"
+}
