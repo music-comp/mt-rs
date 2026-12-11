@@ -1,0 +1,33 @@
+   Compiling music-comp-mt v0.7.0
+   Compiling mt-rs-higher-readme-default v0.0.0 (/private/tmp/mt-rs-release07-higher-target/readme-default)
+error: unused imports: `Direction`, `Mode`, and `ScaleType`
+ --> src/main.rs:5:28
+  |
+5 | use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+  |                            ^^^^^^^^^  ^^^^         ^^^^^^^^^
+  |
+  = note: `-D unused-imports` implied by `-D warnings`
+  = help: to override `-D warnings` add `#[allow(unused_imports)]`
+
+error: unused variable: `matches`
+  --> src/main.rs:24:5
+   |
+24 | let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_matches`
+   |
+   = note: `-D unused-variables` implied by `-D warnings`
+   = help: to override `-D warnings` add `#[allow(unused_variables)]`
+
+error: unused variable: `interval`
+  --> src/main.rs:28:5
+   |
+28 | let interval = Interval::between(
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interval`
+
+error: unused variable: `scales`
+  --> src/main.rs:35:5
+   |
+35 | let scales = Scale::identify(&[
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_scales`
+
+error: could not compile `mt-rs-higher-readme-default` (bin "mt-rs-higher-readme-default") due to 4 previous errors

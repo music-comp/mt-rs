@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/planning/project07-rust-audit-and-release/arc03-release/artifacts/cdc-final-composition/reconcile.py", line 43, in <module>
+    release=json.loads((HERE/'remote-online/release').read_text());lines=release['body'].splitlines();first=next(x for x in lines if x.startswith('- '));assert 'scientific' in first and 'b−1' in first;proof['actual_first_release_bullet']=first
+                                                                                                                                                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

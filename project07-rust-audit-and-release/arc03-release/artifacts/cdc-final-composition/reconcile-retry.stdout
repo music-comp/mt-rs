@@ -1,0 +1,35 @@
+{
+  "both_graph": {
+    "packages_including_owned_root": 23,
+    "registry_dependencies": 22,
+    "library_features": [
+      "midi",
+      "serde"
+    ],
+    "all_registry_sourced": true,
+    "memchr": "2.8.4"
+  },
+  "default_graph": {
+    "packages_including_owned_root": 17,
+    "registry_dependencies": 16,
+    "library_features": [],
+    "all_registry_sourced": true,
+    "memchr": "2.8.4"
+  },
+  "actual_first_release_bullet": "- **OTH octave inputs now use scientific pitch notation.** `quintal_root` and `quartal_root` take signed scientific octaves: C4 is MIDI 60; octave \u22121 covers MIDI 0\u201311. To preserve pitches from an old numeric octave block `b`, use scientific octave `b \u2212 1`, widening before subtraction and checking the signed range. Old block 4 becomes scientific octave 3. Absolute MIDI inputs retain their values.",
+  "own_captured_native_groups": {
+    "count": 19,
+    "statuses": {
+      "0": 15,
+      "101": 2,
+      "1": 1,
+      "2": 1
+    },
+    "unexpected_preserved": [
+      "readme-default",
+      "lock"
+    ],
+    "all_finished": true
+  }
+}
+all167 cache members/all14orbits52modes/227geo/full prior math equality/document routes/API-CLI composition passed

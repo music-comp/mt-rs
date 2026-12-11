@@ -1,6 +1,6 @@
 ---
 project: project07-rust-audit-and-release
-status: active
+status: awaiting-operator-acceptance
 depends-on: []
 blocks: []
 related: [project06-harmonization-and-quartal-analysis, release/0.7.x, https://github.com/music-comp/mt-rs]
@@ -52,7 +52,7 @@ Our implementation sequencing places package/gate repair before the final field 
 | --- | --- | --- | --- |
 | arc01-diagnosis | Complete diagnosis package in planning, source map and finding dispositions ready for remediation | Preservation/cleanup now verified by root; source baseline 30e9aaf is code-equivalent to 12dc43f; root pins the actual audit worktree | Closed; five slices and root independent arc gate accepted |
 | arc02-remediation | Corrected usable library/CLI increments on release/0.7.x, each with focused regression, docs and independent review | Accepted diagnosis findings and CDC-authored concrete repair design | Closed; full independent A10/16finding/15delivery/134leaf/14arc composition accepted onSourceb5fc/current6CI; finalrelease/Operator remain separate |
-| arc03-release | Both actual usable registry packages, reviewed release notes and one Main/release/tag/GitHub identity | Accepted full Arc02 on b5fc; preserved Main integration; actual bothpubs/install/G01/notes/tag/GH delivered | All9slicecriteria independentlyaccepted; Rootactualarc/projectassembliesreadyforfreshhighergate, OperatorP07 separate |
+| arc03-release | Both actual usable registry packages, reviewed release notes and one Main/release/tag/GitHub identity | Accepted full Arc02 on b5fc; actualpairedpubs/install/G01/tag/GH delivery verified | Closed; all9slice/all3arc criteria independentlyaccepted, higherArc03c6e6dbb3 thenProjectreadinessd70c3dd7; OperatorP07/dependentP06remainopen |
 
 Diagnosis is a real dependency: the Operator explicitly requested the full audit before fixes. Arc02 is organized by user-visible repaired capability, not a separate batch of implementation, then tests, then docs. Each slice includes affected tests, docs, feature behavior and integration needed to use the repair. Likely clusters are validated theory/value invariants, geometry/harmonization contracts, and CLI/package quality, but these are planning hypotheses, not authorized unsupported changes. CDC writes detailed repair slices only when source evidence justifies them. A large finding cluster is split to retain one-context implementation and fix-loop headroom. Final release testing checks composition and remaining gaps, not deferred ordinary validation.
 
@@ -152,3 +152,5 @@ Root integration/publication readback2026-12-08: accepted slice02 tree d6efbf4c.
 - 2026-12-11 UTC v1.25 — Open approved Arc03 and full nine-row paired release after independently accepted A10/Arc02 and preserved Main fast-forward/push to sameb5fc. Explicit sequential LunaHighCC/SolHighreview/RootGit-and-publication custody; all finalregistry/CLI/install/tag/GHrelease/highergates/Operator remain original duties.
 
 - 2026-12-11 UTC v1.26 — Arc03actualpaired0.7releasedandSlice01all9independentlyacceptedd6d154d7. Source/Main/release/tag/publicpackagesb5fc/e32/066/bodyde902; actualregistry4features/README/MSRV/installedfullJSON/G01verified. RootactualArc03+Projectassemblies/reflectionswrittenforfreshhighergates(currentpending), P07Operator/P06dependentadminexplicit. RootmissedLIBpreuploadcheckpreservedwithactualidenticalpublicbytesindependentlyconfirmed; actualCLIguardfailedclosed/correctclientpatchaudit/Codecovwatch carried. No criterion/scope/Sourceamendment or newpermissionquestion.
+
+- 2026-12-11 UTC v1.27 — ActualfreshhigherArc03c6e6dbb3acceptedfirst, dependentProjecttechnical/compositionreadinessd70c3dd7accepted. Allthreearcsclosed; sevenoriginalprojectcriteria done, literalP06/explicitP07openonlyforOperatordecisionandfinaladmin. SelectedCDCarc/projectretroappendscompletewithRootprefixespreserved. Rootfullartifact/actualnative/HTTP/criteria/prefix/Source readbackpassed; actual0.7b5fc/e32/066/bodyde902unchanged. No newSource/releasework/approvalquestion beforedelivery. Awaitexplicitfinalprojectacceptanceofactualb5fc/artifacts, thenrecordP07/P06/adminwithoutinventedconsent.

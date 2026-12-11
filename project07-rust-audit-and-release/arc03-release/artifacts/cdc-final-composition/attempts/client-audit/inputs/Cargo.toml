@@ -1,0 +1,9 @@
+[package]
+name="mt-rs-independent-higher-consumer"
+version="0.0.0"
+edition="2021"
+publish=false
+[workspace]
+[dependencies]
+music-comp-mt={version="=0.7.0",default-features=false,features=["midi","serde"]}
+serde_json="1"
