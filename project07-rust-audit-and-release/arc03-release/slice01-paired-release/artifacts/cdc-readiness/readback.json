@@ -1,0 +1,810 @@
+{
+  "payload_count": 224,
+  "command_count": 37,
+  "source_guards": 17,
+  "prechild_inputs": 96,
+  "commands": [
+    {
+      "path": "cc-readiness/audit/command.json",
+      "argv": [
+        "cargo",
+        "audit",
+        "--file",
+        "Cargo.lock"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/stable/audit",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-consumers-final-cross-owner/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "cross-owner",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-consumers-final-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-consumers-final-model-boundaries/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "model-boundaries",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-consumers-guarded-cross-owner/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "cross-owner",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-consumers-guarded-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-consumers-guarded-model-boundaries/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "model-boundaries",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-cross-owner/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "cross-owner",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-cross-model-boundaries/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "model-boundaries",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-readme-first-consumers-final-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-readme-first-consumers-final-mt-release-consumer/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "mt-release-consumer",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-readme-first-consumers-guarded-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/readme-first/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-readme-first-consumers-guarded-mt-release-consumer/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "mt-release-consumer",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/readme-first/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.100.1/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-readme-first-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.100.1-readme-first-mt-release-consumer/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "run",
+        "--bin",
+        "mt-release-consumer",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-consumers-final-cross-owner/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "cross-owner",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-consumers-final-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-consumers-final-model-boundaries/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "model-boundaries",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-consumers-guarded-cross-owner/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "cross-owner",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-consumers-guarded-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-consumers-guarded-model-boundaries/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "model-boundaries",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-cross-owner/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "cross-owner",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-cross-model-boundaries/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "model-boundaries",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/cross/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": "-D warnings"
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-readme-first-consumers-final-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-readme-first-consumers-final-mt-release-consumer/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "mt-release-consumer",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-readme-first-consumers-guarded-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/readme-first/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-readme-first-consumers-guarded-mt-release-consumer/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "mt-release-consumer",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/readme-first/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-guarded/1.91.0/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-readme-first-lock/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "generate-lockfile",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/readme-first/consumer/Cargo.toml"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/consumer-attempts/1.91.0-readme-first-mt-release-consumer/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "run",
+        "--bin",
+        "mt-release-consumer",
+        "--manifest-path",
+        "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/readme-first/consumer/Cargo.toml",
+        "--locked"
+      ],
+      "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/readme-first/consumer",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.91.0/readme-first/target",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never",
+        "RUSTFLAGS": ""
+      },
+      "exit": 0,
+      "source_guarded": false
+    },
+    {
+      "path": "cc-readiness/graph-metadata/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "metadata",
+        "--locked",
+        "--format-version=1",
+        "--all-features",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/stable/metadata",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/graph-tree-cli-all-features/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "tree",
+        "--locked",
+        "--all-features",
+        "-p",
+        "music-comp-mt-cli",
+        "-e",
+        "normal,build,features",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/stable/metadata",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/graph-tree-library-all-features/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "tree",
+        "--locked",
+        "--all-features",
+        "-p",
+        "music-comp-mt",
+        "-e",
+        "normal,build,features",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/stable/metadata",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/graph-tree-library-default/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "tree",
+        "--locked",
+        "-p",
+        "music-comp-mt",
+        "-e",
+        "normal,build,features",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/stable/metadata",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/package-msrv/command.json",
+      "argv": [
+        "cargo",
+        "+1.91.0",
+        "package",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/msrv",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "exit": 0,
+      "source_guarded": true
+    },
+    {
+      "path": "cc-readiness/package-stable/command.json",
+      "argv": [
+        "cargo",
+        "+1.100.1",
+        "package",
+        "--workspace",
+        "--all-features",
+        "--locked",
+        "--manifest-path",
+        "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/Cargo.toml"
+      ],
+      "cwd": "/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x",
+      "env": {
+        "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/stable",
+        "CARGO_NET_OFFLINE": "false",
+        "CARGO_TERM_COLOR": "never"
+      },
+      "exit": 0,
+      "source_guarded": true
+    }
+  ],
+  "archives": [
+    {
+      "label": "stable",
+      "package": "music-comp-mt",
+      "sha256": "e32a6639c68b104f16926da1e9cbd07db4237e46021d902e7b5dfecfe8b59b66",
+      "members": 158
+    },
+    {
+      "label": "stable",
+      "package": "music-comp-mt-cli",
+      "sha256": "0664992f81a0469957ce82ecb705904b587f5c448de465b62c29e42fb21c16f3",
+      "members": 9
+    },
+    {
+      "label": "msrv",
+      "package": "music-comp-mt",
+      "sha256": "2c920e4658e83a7f71aaaa26a7d30cf214326c4dc9e29e8031f0cae1ccb9e7fc",
+      "members": 158
+    },
+    {
+      "label": "msrv",
+      "package": "music-comp-mt-cli",
+      "sha256": "6abb549d8a2f99fb8baecc1460cb5577b0f96118e5991dc3f5fc2e5549a8ba9f",
+      "members": 9
+    }
+  ],
+  "lock_packages": 46
+}

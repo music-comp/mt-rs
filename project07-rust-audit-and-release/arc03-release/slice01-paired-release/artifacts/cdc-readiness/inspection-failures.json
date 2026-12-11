@@ -1,0 +1,38 @@
+[
+  {
+    "attempt": "inspect-attempt01.py",
+    "exit": 1,
+    "observation": "AssertionError at full raw-lock versus normalized summary comparison. Missing optional fields in parsed Cargo.lock differ from null/empty fields in supplied normalized graph summary. Corrected comparison only normalizes absent source/checksum/dependencies; all 46 package records and every dependency are compared.",
+    "evidence": "Original complete inspector preserved; tool traceback transcribed here. This is reviewer data-projection error, not Source/package failure."
+  },
+  {
+    "attempt": "ci-attempt01.py",
+    "exit": 1,
+    "observation": "AssertionError counting six Finished `dev` profile strings: actual raw logs embed literal caret-escaped ANSI sequences between Finished and profile. Corrected independent parser strips both ANSI encodings; exact six compiler completions then pass.",
+    "evidence": "Complete first parser preserved; tool traceback transcribed here. Raw logs unchanged."
+  },
+  {
+    "attempt": "native-attempt01.py",
+    "exit": 101,
+    "observation": "First online lock resolution failed in sandbox DNS for index.crates.io; no consumer ran. Actual stdout/stderr/status/Source guards and prechild inputs retained in attempts/stable-1.100.1-readme-lock/. Authorized escalated online retry succeeds.",
+    "evidence": "Raw native command streams preserved."
+  },
+  {
+    "attempt": "native-attempt02.py",
+    "exit": 1,
+    "observation": "Escalated retry setup stopped before a Cargo child because initial consumer src/bin directory already existed. Full FileExistsError path: /private/tmp/mt-rs-release07-cdc-target/consumers/stable-1.100.1-readme/src/bin. Corrected retry uses fresh consumers-retry02 directories; failed directory retained.",
+    "evidence": "Exact second harness body preserved; tool traceback transcribed here."
+  },
+  {
+    "attempt": "reconcile-attempt01.py",
+    "exit": 0,
+    "observation": "Review of initial dependency reachability projection found that including-development incorrectly traversed dependency package dev edges as though they were inherited by the root. Corrected projection allows dev only at selected root; CLI normal-and-build excludes midly/rayon/crossbeam and does not inherit library development dependencies. No native or Source failure.",
+    "evidence": "Both initial method and initial result preserved as attempt01; only corrected reconciliation.json supports conclusions."
+  },
+  {
+    "attempt": "early required-source test read",
+    "exit": 1,
+    "observation": "Requested nonexistent quintal/test_root_constructors.rs while reading actual quartal scientific tests. Corrected to actual relevant quartal root/mode/duality owners; missing path was not treated as Source defect.",
+    "evidence": "Tool cat error retained in conversation; no native child."
+  }
+]

@@ -1,0 +1,33 @@
+   Compiling music-comp-mt v0.7.0 (/private/tmp/mt-rs-release07-cdc-target/extracted/msrv/music-comp-mt-0.7.0)
+   Compiling cdc07-readme v0.0.0 (/private/tmp/mt-rs-release07-cdc-target/consumers-retry02/msrv-1.91.0-readme)
+warning: unused imports: `Direction`, `Mode`, and `ScaleType`
+ --> src/main.rs:5:28
+  |
+5 | use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+  |                            ^^^^^^^^^  ^^^^         ^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `matches`
+  --> src/main.rs:24:5
+   |
+24 | let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
+   |     ^^^^^^^ help: if this is intentional, prefix it with an underscore: `_matches`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `interval`
+  --> src/main.rs:28:5
+   |
+28 | let interval = Interval::between(
+   |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_interval`
+
+warning: unused variable: `scales`
+  --> src/main.rs:35:5
+   |
+35 | let scales = Scale::identify(&[
+   |     ^^^^^^ help: if this is intentional, prefix it with an underscore: `_scales`
+
+warning: `cdc07-readme` (bin "cdc07-readme") generated 4 warnings (run `cargo fix --bin "cdc07-readme"` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.27s
+     Running `/private/tmp/mt-rs-release07-cdc-target/targets/1.91.0/debug/cdc07-readme`

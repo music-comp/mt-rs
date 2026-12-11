@@ -1,0 +1,520 @@
+{
+  "current_source_paths": 182,
+  "accepted_A10_source_map_equal": true,
+  "current_main_files_equal": 182,
+  "changed_paths": [
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "CLAUDE.md",
+    "Cargo.lock",
+    "Makefile",
+    "README.md",
+    "assets/ai/CLAUDE-CODE-COVERAGE.md",
+    "crates/mt-cli/Cargo.toml",
+    "crates/mt-cli/LICENSE",
+    "crates/mt-cli/src/cli.rs",
+    "crates/mt-cli/src/main.rs",
+    "crates/mt-cli/tests/cli_tests.rs",
+    "crates/mt/Cargo.toml",
+    "crates/mt/LICENSE",
+    "crates/mt/examples/distance_matrix.rs",
+    "crates/mt/examples/farthest.rs",
+    "crates/mt/examples/geodesic.rs",
+    "crates/mt/examples/harmonize_melody.rs",
+    "crates/mt/examples/orbit_progression.rs",
+    "crates/mt/examples/oth_ridge_verify.rs",
+    "crates/mt/examples/support/mod.rs",
+    "crates/mt/src/analysis/roman.rs",
+    "crates/mt/src/analysis/secondary.rs",
+    "crates/mt/src/chord/errors.rs",
+    "crates/mt/src/chord/mod.rs",
+    "crates/mt/src/chord/number.rs",
+    "crates/mt/src/chord/quality.rs",
+    "crates/mt/src/counterpoint/mod.rs",
+    "crates/mt/src/figured_bass/mod.rs",
+    "crates/mt/src/harmonize/candidates.rs",
+    "crates/mt/src/harmonize/canonicalize.rs",
+    "crates/mt/src/harmonize/functional.rs",
+    "crates/mt/src/harmonize/mod.rs",
+    "crates/mt/src/harmonize/viterbi.rs",
+    "crates/mt/src/harmony/compatibility.rs",
+    "crates/mt/src/harmony/diatonic.rs",
+    "crates/mt/src/harmony/pivot.rs",
+    "crates/mt/src/interval/mod.rs",
+    "crates/mt/src/lib.rs",
+    "crates/mt/src/neo_riemannian/mod.rs",
+    "crates/mt/src/note/errors.rs",
+    "crates/mt/src/note/mod.rs",
+    "crates/mt/src/note/pitch.rs",
+    "crates/mt/src/quartal/centrality.rs",
+    "crates/mt/src/quartal/constructors.rs",
+    "crates/mt/src/quartal/conversion.rs",
+    "crates/mt/src/quartal/display.rs",
+    "crates/mt/src/quartal/duality.rs",
+    "crates/mt/src/quartal/error.rs",
+    "crates/mt/src/quartal/interval.rs",
+    "crates/mt/src/quartal/mod.rs",
+    "crates/mt/src/quartal/modes.rs",
+    "crates/mt/src/quartal/types.rs",
+    "crates/mt/src/quartal/verification.rs",
+    "crates/mt/src/quartal/voicing.rs",
+    "crates/mt/src/quintal/base_space.rs",
+    "crates/mt/src/quintal/centrality.rs",
+    "crates/mt/src/quintal/constructors.rs",
+    "crates/mt/src/quintal/display.rs",
+    "crates/mt/src/quintal/distance.rs",
+    "crates/mt/src/quintal/duality.rs",
+    "crates/mt/src/quintal/error.rs",
+    "crates/mt/src/quintal/fiber.rs",
+    "crates/mt/src/quintal/geodesics.rs",
+    "crates/mt/src/quintal/group.rs",
+    "crates/mt/src/quintal/mod.rs",
+    "crates/mt/src/quintal/modes.rs",
+    "crates/mt/src/quintal/orbit.rs",
+    "crates/mt/src/quintal/stack.rs",
+    "crates/mt/src/quintal/types.rs",
+    "crates/mt/src/quintal/verification.rs",
+    "crates/mt/src/scale/errors.rs",
+    "crates/mt/src/scale/mod.rs",
+    "crates/mt/src/scale/mode.rs",
+    "crates/mt/src/set_class/mod.rs",
+    "crates/mt/src/voice_leading/min_l1.rs",
+    "crates/mt/src/voice_leading/mod.rs",
+    "crates/mt/tests/chord/test_chord.rs",
+    "crates/mt/tests/chord/test_enharmonics.rs",
+    "crates/mt/tests/chord/test_identify.rs",
+    "crates/mt/tests/chord/test_number.rs",
+    "crates/mt/tests/chord/test_quality.rs",
+    "crates/mt/tests/chord/test_regex.rs",
+    "crates/mt/tests/counterpoint/test_counterpoint.rs",
+    "crates/mt/tests/coverage.rs",
+    "crates/mt/tests/figured_bass/test_figured_bass.rs",
+    "crates/mt/tests/harmonize/test_harmonize.rs",
+    "crates/mt/tests/interval/test_interval.rs",
+    "crates/mt/tests/neo_riemannian/test_nr.rs",
+    "crates/mt/tests/note/test_note.rs",
+    "crates/mt/tests/note/test_notes_trait.rs",
+    "crates/mt/tests/note/test_pitch.rs",
+    "crates/mt/tests/quartal/test_centrality.rs",
+    "crates/mt/tests/quartal/test_constructors.rs",
+    "crates/mt/tests/quartal/test_duality.rs",
+    "crates/mt/tests/quartal/test_quartal_quintal_identity.rs",
+    "crates/mt/tests/quartal/test_root_constructors.rs",
+    "crates/mt/tests/quartal/test_types.rs",
+    "crates/mt/tests/quartal/test_verification.rs",
+    "crates/mt/tests/quartal/test_voicing.rs",
+    "crates/mt/tests/quintal/centrality_expected.json",
+    "crates/mt/tests/quintal/mod.rs",
+    "crates/mt/tests/quintal/test_base_space.rs",
+    "crates/mt/tests/quintal/test_centrality.rs",
+    "crates/mt/tests/quintal/test_constructors.rs",
+    "crates/mt/tests/quintal/test_distance_matrix.rs",
+    "crates/mt/tests/quintal/test_duality.rs",
+    "crates/mt/tests/quintal/test_fiber.rs",
+    "crates/mt/tests/quintal/test_fiber_orbits.rs",
+    "crates/mt/tests/quintal/test_modes.rs",
+    "crates/mt/tests/quintal/test_orbit.rs",
+    "crates/mt/tests/quintal/test_stack_contract.rs",
+    "crates/mt/tests/quintal/test_types.rs",
+    "crates/mt/tests/quintal/test_verification.rs",
+    "crates/mt/tests/scale/test_additional_scales.rs",
+    "crates/mt/tests/scale/test_exotic_scales.rs",
+    "crates/mt/tests/scale/test_regex.rs",
+    "crates/mt/tests/scale/test_scale.rs",
+    "crates/mt/tests/set_class/normal_order_expected.json",
+    "crates/mt/tests/set_class/test_set_class.rs",
+    "crates/mt/tests/voice_leading/test_min_l1.rs",
+    "crates/mt/tests/voice_leading/test_voice_leading.rs",
+    "docs/skills/library/SKILL.md",
+    "docs/skills/library/guides/01-orientation.md",
+    "docs/skills/library/guides/02-representations.md",
+    "docs/skills/library/guides/03-core-and-parsing.md",
+    "docs/skills/library/guides/04-harmony-and-analysis.md",
+    "docs/skills/library/guides/05-oth-sets-and-stacks.md",
+    "docs/skills/library/guides/06-oth-fibers-and-geometry.md",
+    "docs/skills/library/guides/07-oth-modes-and-functional-views.md",
+    "docs/skills/library/guides/08-set-class.md",
+    "docs/skills/library/guides/09-assignment-and-harmonization.md",
+    "docs/skills/library/guides/10-figured-bass-and-counterpoint.md",
+    "docs/skills/library/guides/11-cli-and-midi-examples.md",
+    "docs/skills/library/guides/12-maintenance-and-release.md",
+    "odm.toml"
+  ],
+  "reviewed_delta_sha256": "344e2e06b30712fad02f4ba67d8f190ffe5d47585ad6caf077cd655ccb70e859",
+  "all15_child_boundaries_unchanged": [
+    {
+      "slice": "slice01-oth-stack-contract",
+      "rows": 8,
+      "all_done": true,
+      "ledger_sha256": "8065f33fa43afdc6f3813c7982d5ba62adddd8b8a381d7e9ec03c7e55d3c34d6",
+      "verification_sha256": "97fb3dd7a5e05be6083475c42374312ce0dd06413eb3a5396f5180df668c76f3",
+      "retrospective_sha256": "2c76981d8f9e2d6688749f67a315baa67f2d4d15be64ab40ccea2e9f968becf9"
+    },
+    {
+      "slice": "slice02-checked-oth-operations",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "0450ffa5b9674ea57f7f6a52cdca16ab63c79cc56d957d8265cf69a5a246cdd3",
+      "verification_sha256": "be8618b789904427489078a0668c5642f51efe8b2c1ea37a2f55436bd94e4631",
+      "retrospective_sha256": "7c5c7f3f3a153e05994fb8fcd61d1769317049ba3e4d0fa58153350da6c960e7"
+    },
+    {
+      "slice": "slice03-metadata-and-graph-ingestion",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "590b1f2f3d8e76d38c8144adbfe34751bcc9a23f14fdc83bcc6190dea9eec6bd",
+      "verification_sha256": "dd00f282fc72a88d758c29dca6b5272ce8ee721ecbee23a9d73662dab58c1fca",
+      "retrospective_sha256": "6c704dd42eb463386eeb8d5fcb6971f9f848eda80274a91522d1fe1716038ca5"
+    },
+    {
+      "slice": "slice04-centrality-normalization",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "e7bb4660cc00404f260ee86fc84766c56cd699d80c96c2f765c2790bbcbf66ae",
+      "verification_sha256": "33a65621b617301c4a8d999ee142834459f82e85333e597788259fe6d06033df",
+      "retrospective_sha256": "c425791ae94bed8b5966bbf192940594620cf30d9db055340516b6b6409d1650"
+    },
+    {
+      "slice": "slice05-core-sound-and-production",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "8f541592a67701dcd0791ad87ff3df2bd4e4e249af365ea8f6a908439346e83d",
+      "verification_sha256": "b095cf1eb1495b5f0ec11b53323a1aa7628e6482f762b29d1acb278db9f8c8a2",
+      "retrospective_sha256": "6433c4684b704ef63046fb18fc06932ae896a42ea5b03f354efca301a4c41417"
+    },
+    {
+      "slice": "slice06-parser-contracts",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "6d236769a0a4560b1e23810e2bc0d982f6b780ae315daf12fb9238caa9ca2827",
+      "verification_sha256": "a2a3e938294057bcc291b10f282c752f2bfae4a5233cecec17d3e5da53d5c534",
+      "retrospective_sha256": "530adad052b71529e9a858aeb3f0cd871bd9d686c56bf8293b893a986620c3f3"
+    },
+    {
+      "slice": "slice07-exact-voice-assignment",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "03a9640a9da68438af83f544f1b9e41b8d281b287a1fb682166d51cecb9d7ce8",
+      "verification_sha256": "b1675b6a66977dd0ea88321a8fddea885515f364f8031d4f3f182571cb59e816",
+      "retrospective_sha256": "85da90359a50b6d81dc212837fbf32caaca6a0ea62b2d65c0eb471a8f5e28539"
+    },
+    {
+      "slice": "slice08-canonical-normal-order",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "51e79ae7a4b02039e5215ed0eef7be2733192fea145096b29afaa1c412d0c690",
+      "verification_sha256": "1f0f22dc472a41e4cff89b3b1e851b996c3cf67c92238b992c85bcd905b6c11f",
+      "retrospective_sha256": "e267888d26fea597a6c47119fbc38da91d3329fb4973511602613e700dd2902b"
+    },
+    {
+      "slice": "slice09-finite-harmonization",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "6871c1f82b300aa4101b38a2214c66774266e512b0c2adc58887d363e042dda4",
+      "verification_sha256": "05923953a0a435a375f4d25b1deade55e000dc76345f59fd5a24d7718141d9b4",
+      "retrospective_sha256": "c96bc7c53768881333cebf7c638475b8f0ab24d7a46e8d067462330a7a8ab014"
+    },
+    {
+      "slice": "slice10-exact-figured-bass",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "b2d573c93e0da08e31444890b040cfd6ac2c030f59786c90955a0e77d54ae81b",
+      "verification_sha256": "6897a6853085b81c57f8d34af3f1a46fedab8ad593933a446e7643f7df49188f",
+      "retrospective_sha256": "3966160e8581afc7b5ae70d29d9bf30b3e5633a3d9a6cbe654b9226133235a40"
+    },
+    {
+      "slice": "slice11-counterpoint-predicates",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "c95f1a893a225dfe9c88c6691768ec35f090cbadd642dec2e97f41337bdec253",
+      "verification_sha256": "eaa97010a4ed462958b310c10bc356b0181ac92b0791679ca5671477bfb9f7c2",
+      "retrospective_sha256": "373a15cff951f04bfc171a0898f8abc5ca67f50a2703ae5efb2f897af6c2bef7"
+    },
+    {
+      "slice": "slice12-cli-examples",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "57792a3cdbdbfc9bf52db2950f569dd9e00945f5a5837c02f9ece22fe8aa0f52",
+      "verification_sha256": "9d5f7a2eb57dcc05e5ba6318204ea5a144cd2baf0fe7d2e540b475480e265a36",
+      "retrospective_sha256": "db2edd33671e8709835a89cfc910697f8f4b82d5f1621d3f5a9edb79fcca606b"
+    },
+    {
+      "slice": "slice13-package-and-gates",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "489eefffe9b3feda146a916907d3ef0e7d7e9033e01103fbe93155295cd8a38f",
+      "verification_sha256": "32482cb3ab5df22f6776f9ef3122b193992f9c0c394a31b6381607f4b2bd4d10",
+      "retrospective_sha256": "9d585669a6275489c0ae207bae4b790cf31dd78f6dcaf813f77ea6da289f8bac"
+    },
+    {
+      "slice": "slice14-library-field-manual",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "33e390b5bfc6fa6f250879557c36dd1cfa094b19b2edc47029347f7243c7e908",
+      "verification_sha256": "7bf0f712dfbe4c9c10e4888784cea6849704fa87f9794d54eef1165418fd391d",
+      "retrospective_sha256": "c2dde49c570b1083b66c53d8393731f7bb9fb831794c00cb26ccef6360350953"
+    },
+    {
+      "slice": "slice15-scientific-oth-octaves",
+      "rows": 9,
+      "all_done": true,
+      "ledger_sha256": "73f5afe4c243045d92deecb7b8581016139291b3c2e6542c1ceb693273048715",
+      "verification_sha256": "317af3c91da11239f7612cc636055a291b68a7a80812ae685e442a620db11ce7",
+      "retrospective_sha256": "0ff0ebb0d90873510c8fd1b494d2b6a992d3ba4cbf7c335618f81de969b81431"
+    }
+  ],
+  "notes_sha256": "de90299adf84de8abf6e453c1c6ca169f10633ab9d0b695d17f33a97b77bace5",
+  "reachability": {
+    "music-comp-mt": {
+      "normal_and_build": [
+        "aho-corasick@1.1.5",
+        "heck@0.5.0",
+        "memchr@2.8.3",
+        "music-comp-mt@0.7.0",
+        "proc-macro2@1.0.107",
+        "quote@1.0.47",
+        "regex-automata@0.4.19",
+        "regex-syntax@0.8.12",
+        "regex@1.13.2",
+        "serde@1.0.230",
+        "serde_core@1.0.230",
+        "serde_derive@1.0.230",
+        "strum@0.28.0",
+        "strum_macros@0.28.0",
+        "syn@2.0.119",
+        "syn@3.0.10",
+        "thiserror-impl@2.0.21",
+        "thiserror@2.0.21",
+        "unicode-ident@1.0.27"
+      ],
+      "including_development": [
+        "aho-corasick@1.1.5",
+        "crossbeam-deque@0.8.8",
+        "crossbeam-epoch@0.9.21",
+        "crossbeam-utils@0.8.23",
+        "either@1.19.0",
+        "heck@0.5.0",
+        "itoa@1.0.19",
+        "memchr@2.8.3",
+        "midly@0.5.3",
+        "music-comp-mt@0.7.0",
+        "proc-macro2@1.0.107",
+        "quote@1.0.47",
+        "rayon-core@1.13.0",
+        "rayon@1.12.0",
+        "regex-automata@0.4.19",
+        "regex-syntax@0.8.12",
+        "regex@1.13.2",
+        "serde@1.0.230",
+        "serde_core@1.0.230",
+        "serde_derive@1.0.230",
+        "serde_json@1.0.157",
+        "strum@0.28.0",
+        "strum_macros@0.28.0",
+        "syn@2.0.119",
+        "syn@3.0.10",
+        "thiserror-impl@2.0.21",
+        "thiserror@2.0.21",
+        "unicode-ident@1.0.27",
+        "zmij@1.0.23"
+      ]
+    },
+    "music-comp-mt-cli": {
+      "normal_and_build": [
+        "aho-corasick@1.1.5",
+        "anstream@1.0.1",
+        "anstyle-parse@1.0.1",
+        "anstyle-query@1.1.6",
+        "anstyle-wincon@3.0.11",
+        "anstyle@1.0.15",
+        "clap@4.6.10",
+        "clap_builder@4.6.10",
+        "clap_derive@4.6.9",
+        "clap_lex@1.1.2",
+        "colorchoice@1.0.6",
+        "heck@0.5.0",
+        "is_terminal_polyfill@1.70.2",
+        "itoa@1.0.19",
+        "memchr@2.8.3",
+        "music-comp-mt-cli@0.7.0",
+        "music-comp-mt@0.7.0",
+        "once_cell_polyfill@1.70.2",
+        "proc-macro2@1.0.107",
+        "quote@1.0.47",
+        "regex-automata@0.4.19",
+        "regex-syntax@0.8.12",
+        "regex@1.13.2",
+        "serde@1.0.230",
+        "serde_core@1.0.230",
+        "serde_derive@1.0.230",
+        "serde_json@1.0.157",
+        "strsim@0.11.1",
+        "strum@0.28.0",
+        "strum_macros@0.28.0",
+        "syn@2.0.119",
+        "syn@3.0.10",
+        "thiserror-impl@2.0.21",
+        "thiserror@2.0.21",
+        "unicode-ident@1.0.27",
+        "utf8parse@0.2.2",
+        "windows-link@0.2.1",
+        "windows-sys@0.61.2",
+        "zmij@1.0.23"
+      ],
+      "including_development": [
+        "aho-corasick@1.1.5",
+        "anstream@1.0.1",
+        "anstyle-parse@1.0.1",
+        "anstyle-query@1.1.6",
+        "anstyle-wincon@3.0.11",
+        "anstyle@1.0.15",
+        "clap@4.6.10",
+        "clap_builder@4.6.10",
+        "clap_derive@4.6.9",
+        "clap_lex@1.1.2",
+        "colorchoice@1.0.6",
+        "heck@0.5.0",
+        "is_terminal_polyfill@1.70.2",
+        "itoa@1.0.19",
+        "memchr@2.8.3",
+        "music-comp-mt-cli@0.7.0",
+        "music-comp-mt@0.7.0",
+        "once_cell_polyfill@1.70.2",
+        "proc-macro2@1.0.107",
+        "quote@1.0.47",
+        "regex-automata@0.4.19",
+        "regex-syntax@0.8.12",
+        "regex@1.13.2",
+        "serde@1.0.230",
+        "serde_core@1.0.230",
+        "serde_derive@1.0.230",
+        "serde_json@1.0.157",
+        "strsim@0.11.1",
+        "strum@0.28.0",
+        "strum_macros@0.28.0",
+        "syn@2.0.119",
+        "syn@3.0.10",
+        "thiserror-impl@2.0.21",
+        "thiserror@2.0.21",
+        "unicode-ident@1.0.27",
+        "utf8parse@0.2.2",
+        "windows-link@0.2.1",
+        "windows-sys@0.61.2",
+        "zmij@1.0.23"
+      ]
+    }
+  },
+  "current_package_advisories": [
+    {
+      "id": "RUSTSEC-2024-0404",
+      "package": "anstream",
+      "locked_version": "1.0.1",
+      "patched_lower_bound": "0.6.8",
+      "ranges": {
+        "patched": [
+          ">= 0.6.8"
+        ]
+      },
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/anstream/RUSTSEC-2024-0404.md"
+    },
+    {
+      "id": "RUSTSEC-2021-0093",
+      "package": "crossbeam-deque",
+      "locked_version": "0.8.8",
+      "patched_lower_bound": "0.8.1",
+      "ranges": {
+        "patched": [
+          ">= 0.7.4, < 0.8.0",
+          ">= 0.8.1"
+        ]
+      },
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/crossbeam-deque/RUSTSEC-2021-0093.md"
+    },
+    {
+      "id": "RUSTSEC-2026-0204",
+      "package": "crossbeam-epoch",
+      "locked_version": "0.9.21",
+      "patched_lower_bound": "0.9.20",
+      "ranges": {
+        "patched": [
+          ">= 0.9.20"
+        ],
+        "unaffected": [
+          "< 0.9.0"
+        ]
+      },
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/crossbeam-epoch/RUSTSEC-2026-0204.md"
+    },
+    {
+      "id": "RUSTSEC-2022-0041",
+      "package": "crossbeam-utils",
+      "locked_version": "0.8.23",
+      "patched_lower_bound": "0.8.7",
+      "ranges": {
+        "patched": [
+          ">= 0.8.7"
+        ]
+      },
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/crossbeam-utils/RUSTSEC-2022-0041.md"
+    },
+    {
+      "id": "RUSTSEC-2022-0013",
+      "package": "regex",
+      "locked_version": "1.13.2",
+      "patched_lower_bound": "1.5.5",
+      "ranges": {
+        "patched": [
+          ">= 1.5.5"
+        ]
+      },
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/regex/RUSTSEC-2022-0013.md"
+    },
+    {
+      "id": "RUSTSEC-2026-0649",
+      "package": "serde_json",
+      "locked_version": "1.0.157",
+      "patched_lower_bound": "1.0.157",
+      "ranges": {
+        "patched": [
+          ">= 1.0.157"
+        ],
+        "unaffected": [
+          "< 1.0.131"
+        ]
+      },
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/serde_json/RUSTSEC-2026-0649.md"
+    },
+    {
+      "id": "RUSTSEC-2026-0650",
+      "package": "serde_json",
+      "locked_version": "1.0.157",
+      "patched_lower_bound": "1.0.157",
+      "ranges": {
+        "patched": [
+          ">= 1.0.157"
+        ],
+        "unaffected": [
+          "< 1.0.29"
+        ]
+      },
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/serde_json/RUSTSEC-2026-0650.md"
+    },
+    {
+      "id": "RUSTSEC-2026-0659",
+      "package": "serde_json",
+      "locked_version": "1.0.157",
+      "patched_lower_bound": "1.0.156",
+      "ranges": {
+        "patched": [
+          ">= 1.0.156"
+        ],
+        "unaffected": [
+          "< 1.0.105"
+        ]
+      },
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/serde_json/RUSTSEC-2026-0659.md"
+    }
+  ],
+  "audit_database": "b6bd079d7ce4e1ea314929f0f34728f9a4bef488",
+  "fresh_audit_exit": 0
+}

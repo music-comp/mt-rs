@@ -1,0 +1,812 @@
+{
+  "run": {
+    "id": 48690359811,
+    "head_branch": "main",
+    "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+    "event": "push",
+    "conclusion": "success"
+  },
+  "jobs": [
+    {
+      "id": 149663882866,
+      "name": "Check & Lint",
+      "metadata_sha256": "488326ffe6b7449d9015a459d6211390552e2452ba6488d08e9764193774803a",
+      "log_sha256": "d4daffac38cd085303809ed7ae5eeb91d8bf9848adc78d69a5b340f699e190f6",
+      "bytes": 61907,
+      "steps": {
+        "Set up job": 35,
+        "Run actions/checkout@v4": 80,
+        "Install Rust toolchain": 254,
+        "Cache dependencies": 65,
+        "Lint (fmt + clippy)": 50,
+        "Build docs (warnings as errors)": 23,
+        "Post Cache dependencies": 42,
+        "Post Run actions/checkout@v4": 14,
+        "Complete job": 2
+      }
+    },
+    {
+      "id": 149664256713,
+      "name": "MSRV 1.91.0 tests (ubuntu-latest)",
+      "metadata_sha256": "b9c4af2f1f8de33cfbb4756740ae2e7654efa53b005e1552fbfce17b9d0f7bb4",
+      "log_sha256": "bd910d7a44a4fdaae4192af986d8e24e9e5c8b9662ebaa6c0993315b4865923a",
+      "bytes": 927654,
+      "steps": {
+        "Set up job": 35,
+        "Run actions/checkout@v4": 81,
+        "Install Rust 1.91.0": 264,
+        "Show exact MSRV toolchain": 16,
+        "Cache dependencies": 63,
+        "Workspace all-feature tests": 1196,
+        "Library default tests": 1019,
+        "Library midi tests": 1020,
+        "Library serde tests": 1037,
+        "Library midi and serde tests": 1041,
+        "Post Cache dependencies": 44,
+        "Post Run actions/checkout@v4": 14,
+        "Complete job": 2
+      },
+      "toolchain": "1.91.0",
+      "populations": {
+        "Workspace all-feature tests": [
+          [
+            106,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            752,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            46,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library default tests": [
+          [
+            98,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            733,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library midi tests": [
+          [
+            103,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            734,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library serde tests": [
+          [
+            101,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            751,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library midi and serde tests": [
+          [
+            106,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            752,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 149664256771,
+      "name": "Stable tests (windows-latest)",
+      "metadata_sha256": "8ff2dd3ddb14fb32dfcbd91b42bdd289610e5c9c430c441708afe1b8a2bcbede",
+      "log_sha256": "0ea673882dc98b11e25ee9f438090dce05517bc5b6a585e25331474bb424c653",
+      "bytes": 906821,
+      "steps": {
+        "Set up job": 35,
+        "Run actions/checkout@v4": 68,
+        "Install Rust toolchain": 263,
+        "Show selected stable toolchain": 21,
+        "Cache dependencies": 62,
+        "Workspace all-feature tests": 1204,
+        "Library default tests": 1019,
+        "Library midi tests": 1020,
+        "Library serde tests": 1037,
+        "Library midi and serde tests": 1041,
+        "Post Cache dependencies": 44,
+        "Post Run actions/checkout@v4": 14,
+        "Complete job": 3
+      },
+      "toolchain": "1.100.1",
+      "populations": {
+        "Workspace all-feature tests": [
+          [
+            106,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            752,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            46,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library default tests": [
+          [
+            98,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            733,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library midi tests": [
+          [
+            103,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            734,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library serde tests": [
+          [
+            101,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            751,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library midi and serde tests": [
+          [
+            106,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            752,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 149664256780,
+      "name": "Coverage",
+      "metadata_sha256": "3e7f55faeb4de8828318b563c773109ad81b7c6d9915733cc8d6ad56fc717af8",
+      "log_sha256": "96b671a08f46999f64bdde079564f359635254567aef325d1b55583a84973bab",
+      "bytes": 380228,
+      "steps": {
+        "Set up job": 37,
+        "Run actions/checkout@v4": 80,
+        "Install Rust toolchain": 250,
+        "Install cargo-llvm-cov": 70,
+        "Cache dependencies": 60,
+        "Check coverage threshold": 1206,
+        "Generate LCOV report": 1057,
+        "Upload coverage to Codecov": 66,
+        "Post Cache dependencies": 42,
+        "Post Run actions/checkout@v4": 15,
+        "Complete job": 2
+      },
+      "coverage_total": "2026-12-11T01:30:01.8807548Z TOTAL                                   8920               348    96.10%         778                25    96.79%        7064               252    96.43%           0                 0         -",
+      "codecov_actual_remote_failure": [
+        "2026-12-11T01:30:46.7933532Z   fail_ci_if_error: false",
+        "2026-12-11T01:30:47.8529457Z error - 2026-12-11 01:30:47,852 -- Commit creating failed: {\"message\":\"Token required - not valid tokenless upload\"}",
+        "2026-12-11T01:30:48.5551809Z error - 2026-12-11 01:30:48,555 -- Report creating failed: {\"message\":\"Token required - not valid tokenless upload\"}",
+        "2026-12-11T01:30:49.2848686Z error - 2026-12-11 01:30:49,284 -- Upload queued for processing failed: {\"message\":\"Token required - not valid tokenless upload\"}"
+      ]
+    },
+    {
+      "id": 149664256857,
+      "name": "Stable tests (ubuntu-latest)",
+      "metadata_sha256": "f1d652e9bdb3db4981353e031e692915580e2ae8a2ab24b84ff1aa6a2735dcff",
+      "log_sha256": "eee79a5d8fdb0dc4f0bd259482506bc5e3279fb35dbd65eb98b206a4bd3f432e",
+      "bytes": 900200,
+      "steps": {
+        "Set up job": 35,
+        "Run actions/checkout@v4": 81,
+        "Install Rust toolchain": 262,
+        "Show selected stable toolchain": 21,
+        "Cache dependencies": 62,
+        "Workspace all-feature tests": 1196,
+        "Library default tests": 1019,
+        "Library midi tests": 1020,
+        "Library serde tests": 1037,
+        "Library midi and serde tests": 1041,
+        "Post Cache dependencies": 44,
+        "Post Run actions/checkout@v4": 14,
+        "Complete job": 2
+      },
+      "toolchain": "1.100.1",
+      "populations": {
+        "Workspace all-feature tests": [
+          [
+            106,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            752,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            46,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library default tests": [
+          [
+            98,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            733,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library midi tests": [
+          [
+            103,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            734,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library serde tests": [
+          [
+            101,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            751,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library midi and serde tests": [
+          [
+            106,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            752,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    },
+    {
+      "id": 149664256884,
+      "name": "Stable tests (macos-26-intel)",
+      "metadata_sha256": "415eec878a85fb1f1c549e9c0ea3482cbe479632bef079a1a3772ba86a6dcabf",
+      "log_sha256": "70886dc8e151cc2a0a9a620a4e1b181658fd510fd43d4c354e5741468061dd8b",
+      "bytes": 906874,
+      "steps": {
+        "Set up job": 35,
+        "Run actions/checkout@v4": 82,
+        "Install Rust toolchain": 264,
+        "Show selected stable toolchain": 21,
+        "Cache dependencies": 62,
+        "Workspace all-feature tests": 1196,
+        "Library default tests": 1019,
+        "Library midi tests": 1020,
+        "Library serde tests": 1037,
+        "Library midi and serde tests": 1041,
+        "Post Cache dependencies": 44,
+        "Post Run actions/checkout@v4": 15,
+        "Complete job": 2
+      },
+      "toolchain": "1.100.1",
+      "populations": {
+        "Workspace all-feature tests": [
+          [
+            106,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            752,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            46,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            14,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library default tests": [
+          [
+            98,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            733,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library midi tests": [
+          [
+            103,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            734,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library serde tests": [
+          [
+            101,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            751,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "Library midi and serde tests": [
+          [
+            106,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            86,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            752,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            53,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      }
+    }
+  ]
+}

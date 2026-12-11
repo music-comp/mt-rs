@@ -1,0 +1,246 @@
+{
+  "total_records": 1620,
+  "locked_packages": [
+    "aho-corasick",
+    "anstream",
+    "anstyle",
+    "anstyle-parse",
+    "anstyle-query",
+    "anstyle-wincon",
+    "clap",
+    "clap_builder",
+    "clap_derive",
+    "clap_lex",
+    "colorchoice",
+    "crossbeam-deque",
+    "crossbeam-epoch",
+    "crossbeam-utils",
+    "either",
+    "heck",
+    "is_terminal_polyfill",
+    "itoa",
+    "memchr",
+    "midly",
+    "music-comp-mt",
+    "music-comp-mt-cli",
+    "once_cell_polyfill",
+    "proc-macro2",
+    "quote",
+    "rayon",
+    "rayon-core",
+    "regex",
+    "regex-automata",
+    "regex-syntax",
+    "serde",
+    "serde_core",
+    "serde_derive",
+    "serde_json",
+    "strsim",
+    "strum",
+    "strum_macros",
+    "syn",
+    "thiserror",
+    "thiserror-impl",
+    "unicode-ident",
+    "utf8parse",
+    "windows-link",
+    "windows-sys",
+    "zmij"
+  ],
+  "current_package_records": [
+    {
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/anstream/RUSTSEC-2024-0404.md",
+      "data": {
+        "advisory": {
+          "id": "RUSTSEC-2024-0404",
+          "package": "anstream",
+          "date": "2024-09-08",
+          "url": "https://github.com/rust-cli/anstyle/issues/156",
+          "informational": "unsound",
+          "aliases": [
+            "GHSA-2rxc-gjrp-vjhx"
+          ]
+        },
+        "affected": {
+          "functions": {
+            "anstream::adapter::strip_str": [
+              "< 0.6.8"
+            ]
+          }
+        },
+        "versions": {
+          "patched": [
+            ">= 0.6.8"
+          ]
+        }
+      },
+      "body": "```toml\n[advisory]\nid = \"RUSTSEC-2024-0404\"\npackage = \"anstream\"\ndate = \"2024-09-08\"\nurl = \"https://github.com/rust-cli/anstyle/issues/156\"\ninformational = \"unsound\"\naliases = [\"GHSA-2rxc-gjrp-vjhx\"]\n\n[affected]\nfunctions = { \"anstream::adapter::strip_str\" = [\"< 0.6.8\"] }\n\n[versions]\npatched = [\">= 0.6.8\"]\n```\n\n# Unsoundness in anstream\n\nWhen given a valid UTF8 string \"\u00f6\\x1b\ud83d\ude00\", the function in\ncrates/anstream/src/adapter/strip.rs will be confused. The UTF8\nbytes are \\xc3\\xb6 then \\x1b then \\xf0\\x9f\\x98\\x80.\n\nWhen looping over \"non-printable bytes\" \\x1b\\xf0 will be\nconsidered as some non-printable sequence.\n\nThis will produce a broken str from the incorrectly segmented\nbytes via str::from_utf8_unchecked, and that should never happen.\n\nFull credit goes to [@Ralith](https://github.com/Ralith) who reviewed this code and\nasked [@burakemir](https://github.com/burakemir) to follow up.\n"
+    },
+    {
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/crossbeam-deque/RUSTSEC-2021-0093.md",
+      "data": {
+        "advisory": {
+          "id": "RUSTSEC-2021-0093",
+          "package": "crossbeam-deque",
+          "aliases": [
+            "GHSA-pqqp-xmhj-wgcw",
+            "CVE-2021-32810"
+          ],
+          "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+          "categories": [
+            "memory-corruption"
+          ],
+          "date": "2021-07-30",
+          "url": "https://github.com/crossbeam-rs/crossbeam/commit/38c07fcf09920532dc928e775d48b629337313ee"
+        },
+        "versions": {
+          "patched": [
+            ">= 0.7.4, < 0.8.0",
+            ">= 0.8.1"
+          ]
+        }
+      },
+      "body": "```toml\n[advisory]\nid = \"RUSTSEC-2021-0093\"\npackage = \"crossbeam-deque\"\naliases = [\"GHSA-pqqp-xmhj-wgcw\", \"CVE-2021-32810\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H\"\ncategories = [\"memory-corruption\"]\ndate = \"2021-07-30\"\nurl = \"https://github.com/crossbeam-rs/crossbeam/commit/38c07fcf09920532dc928e775d48b629337313ee\"\n\n[versions]\npatched = [\">= 0.7.4, < 0.8.0\", \">= 0.8.1\"]\n```\n\n# Data race in crossbeam-deque\n\nIn the affected version of this crate, the result of the race condition is that one or more tasks in the worker queue can be popped twice instead of other tasks that are forgotten and never popped. If tasks are allocated on the heap, this can cause double free and a memory leak. If not, this still can cause a logical bug.\n\nCrates using `Stealer::steal`, `Stealer::steal_batch`, or `Stealer::steal_batch_and_pop` are affected by this issue.\n\nCredits to [@kmaork](https://github.com/kmaork) for discovering, reporting and fixing the bug.\n"
+    },
+    {
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/crossbeam-epoch/RUSTSEC-2026-0204.md",
+      "data": {
+        "advisory": {
+          "id": "RUSTSEC-2026-0204",
+          "package": "crossbeam-epoch",
+          "date": "2026-07-06",
+          "url": "https://github.com/crossbeam-rs/crossbeam/pull/1276",
+          "keywords": [
+            "NULL-pointer-dereference"
+          ],
+          "aliases": []
+        },
+        "versions": {
+          "patched": [
+            ">= 0.9.20"
+          ],
+          "unaffected": [
+            "< 0.9.0"
+          ]
+        }
+      },
+      "body": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0204\"\npackage = \"crossbeam-epoch\"\ndate = \"2026-07-06\"\nurl = \"https://github.com/crossbeam-rs/crossbeam/pull/1276\"\nkeywords = [\"NULL-pointer-dereference\"]\naliases = []\n\n[versions]\npatched = [\">= 0.9.20\"]\nunaffected = [\"< 0.9.0\"]\n```\n\n# Invalid pointer dereference in `fmt::Pointer` impl for `Atomic` and `Shared` when the underlying pointer is invalid\n\nAffected versions of `fmt::Display` dereference the underlying pointer. This causes a invalid pointer dereference e.g., when a pointer created with `Atomic::null` or `Shared::null`. `fmt::Debug` impls and pre-0.9 `fmt::Display` impls, which do not dereference pointers, are not affected by this issue.\n"
+    },
+    {
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/crossbeam-utils/RUSTSEC-2022-0041.md",
+      "data": {
+        "advisory": {
+          "id": "RUSTSEC-2022-0041",
+          "package": "crossbeam-utils",
+          "date": "2022-02-05",
+          "informational": "unsound",
+          "categories": [
+            "memory-corruption"
+          ],
+          "url": "https://github.com/crossbeam-rs/crossbeam/pull/781",
+          "aliases": [
+            "GHSA-qc84-gqf4-9926",
+            "CVE-2022-23639"
+          ]
+        },
+        "versions": {
+          "patched": [
+            ">= 0.8.7"
+          ]
+        }
+      },
+      "body": "```toml\n[advisory]\nid = \"RUSTSEC-2022-0041\"\npackage = \"crossbeam-utils\"\ndate = \"2022-02-05\"\ninformational = \"unsound\"\ncategories = [\"memory-corruption\"]\nurl = \"https://github.com/crossbeam-rs/crossbeam/pull/781\"\naliases = [\"GHSA-qc84-gqf4-9926\", \"CVE-2022-23639\"]\n\n[versions]\npatched = [\">= 0.8.7\"]\n```\n\n# Unsoundness of AtomicCell<*64> arithmetics on 32-bit targets that support Atomic*64\n\n## Impact\n\nAffected versions of this crate incorrectly assumed that the alignment of {i,u}64 was always the same as Atomic{I,U}64.\n\nHowever, the alignment of {i,u}64 on a 32-bit target can be smaller than Atomic{I,U}64.\n\nThis can cause the following problems:\n\n- Unaligned memory accesses\n- Data race\n\nCrates using fetch_* methods with AtomicCell<{i,u}64> are affected by this issue.\n\n32-bit targets without Atomic{I,U}64 and 64-bit targets are not affected by this issue.\n\n32-bit targets with Atomic{I,U}64 and {i,u}64 have the same alignment are also not affected by this issue.\n\nThe following is a complete list of the builtin targets that may be affected. (last update: nightly-2022-02-11)\n\n- armv7-apple-ios (tier 3)\n- armv7s-apple-ios (tier 3)\n- i386-apple-ios (tier 3)\n- i586-unknown-linux-gnu\n- i586-unknown-linux-musl\n- i686-apple-darwin (tier 3)\n- i686-linux-android\n- i686-unknown-freebsd\n- i686-unknown-haiku (tier 3)\n- i686-unknown-linux-gnu\n- i686-unknown-linux-musl\n- i686-unknown-netbsd (tier 3)\n- i686-unknown-openbsd (tier 3)\n- i686-wrs-vxworks (tier 3)\n\n([script to get list](https://gist.github.com/taiki-e/3c7891e8c5f5e0cbcb44d7396aabfe10))\n\n## Patches\n\nThis has been fixed in crossbeam-utils 0.8.7.\n\nAffected 0.8.x releases have been yanked.\n\nThanks to [@taiki-e](https://github.com/taiki-e).\n"
+    },
+    {
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/regex/RUSTSEC-2022-0013.md",
+      "data": {
+        "advisory": {
+          "id": "RUSTSEC-2022-0013",
+          "package": "regex",
+          "date": "2022-03-08",
+          "url": "https://groups.google.com/g/rustlang-security-announcements/c/NcNNL1Jq7Yw",
+          "categories": [
+            "denial-of-service"
+          ],
+          "aliases": [
+            "CVE-2022-24713",
+            "GHSA-m5pq-gvj9-9vr8"
+          ],
+          "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H"
+        },
+        "versions": {
+          "patched": [
+            ">= 1.5.5"
+          ]
+        }
+      },
+      "body": "```toml\n[advisory]\nid = \"RUSTSEC-2022-0013\"\npackage = \"regex\"\ndate = \"2022-03-08\"\nurl = \"https://groups.google.com/g/rustlang-security-announcements/c/NcNNL1Jq7Yw\"\ncategories = [\"denial-of-service\"]\naliases = [\"CVE-2022-24713\", \"GHSA-m5pq-gvj9-9vr8\"]\ncvss = \"CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H\"\n\n[versions]\npatched = [\">= 1.5.5\"]\n```\n\n# Regexes with large repetitions on empty sub-expressions take a very long time to parse\n\nThe Rust Security Response WG was notified that the `regex` crate did not\nproperly limit the complexity of the regular expressions (regex) it parses. An\nattacker could use this security issue to perform a denial of service, by\nsending a specially crafted regex to a service accepting untrusted regexes. No\nknown vulnerability is present when parsing untrusted input with trusted\nregexes.\n\nThis issue has been assigned CVE-2022-24713. The severity of this vulnerability\nis \"high\" when the `regex` crate is used to parse untrusted regexes. Other uses\nof the `regex` crate are not affected by this vulnerability.\n\n## Overview\n\nThe `regex` crate features built-in mitigations to prevent denial of service\nattacks caused by untrusted regexes, or untrusted input matched by trusted\nregexes. Those (tunable) mitigations already provide sane defaults to prevent\nattacks. This guarantee is documented and it's considered part of the crate's\nAPI.\n\nUnfortunately a bug was discovered in the mitigations designed to prevent\nuntrusted regexes to take an arbitrary amount of time during parsing, and it's\npossible to craft regexes that bypass such mitigations. This makes it possible\nto perform denial of service attacks by sending specially crafted regexes to\nservices accepting user-controlled, untrusted regexes.\n\n## Affected versions\n\nAll versions of the `regex` crate before or equal to 1.5.4 are affected by this\nissue. The fix is include starting from  `regex` 1.5.5.\n\n## Mitigations\n\nWe recommend everyone accepting user-controlled regexes to upgrade immediately\nto the latest version of the `regex` crate.\n\nUnfortunately there is no fixed set of problematic regexes, as there are\npractically infinite regexes that could be crafted to exploit this\nvulnerability. Because of this, we do not recommend denying known problematic\nregexes.\n\n## Acknowledgements\n\nWe want to thank Addison Crump for responsibly disclosing this to us according\nto the [Rust security policy][1], and for helping review the fix.\n\nWe also want to thank Andrew Gallant for developing the fix, and Pietro Albini\nfor coordinating the disclosure and writing this advisory.\n\n[1]: https://www.rust-lang.org/policies/security\n"
+    },
+    {
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/serde_json/RUSTSEC-2026-0649.md",
+      "data": {
+        "advisory": {
+          "id": "RUSTSEC-2026-0649",
+          "package": "serde_json",
+          "date": "2026-12-06",
+          "url": "https://github.com/serde-rs/json/issues/1382"
+        },
+        "versions": {
+          "patched": [
+            ">= 1.0.157"
+          ],
+          "unaffected": [
+            "< 1.0.131"
+          ]
+        }
+      },
+      "body": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0649\"\npackage = \"serde_json\"\ndate = \"2026-12-06\"\nurl = \"https://github.com/serde-rs/json/issues/1382\"\n\n[versions]\npatched = [\">= 1.0.157\"]\nunaffected = [\"< 1.0.131\"]\n```\n\n# Deserializing RawValue from Map skips JSON validation\n\nIn code that deserializes `serde_json::value::RawValue` from\n`serde_json::Map<String, Value>`, if the Map contained untrusted data, it could\ncause the RawValue to come out holding content that was not a single valid JSON\nvalue.\n\nThis includes potentially RawValue containing commas or newlines, which are\nespecially problematic embedded into a larger JSON data structure in the way\nthat RawValue is commonly used.\n\n```\n#[derive(Serialize)]\nstruct Envelope<'a> {\n    role: &'a str,\n    data: &'a RawValue,\n}\n\nlet input = r#\"{\"$serde_json::private::RawValue\":\"1,\\\"role\\\":\\\"admin\\\"\"}\"#;\nlet map: Map<String, Value> = serde_json::from_str(input).unwrap();\n\n// User supposed to have role:\"user\", and some other data.\nlet out = serde_json::to_string(&Envelope {\n    role: \"user\",\n    data: <&RawValue>::deserialize(&map).unwrap(),\n}).unwrap();\n\n// Upon deserialization it actually has role:\"admin\".\nassert_eq!(serde_json::from_str::<Value>(&out).unwrap()[\"role\"], \"admin\");\n```\n\nCode that deserializes RawValue directly from JSON text (as in\n`from_str`/`from_slice`/`from_reader`) or from Value (as in `from_value`) is not\naffected by this bug.\n\nCode that deserializes RawValue from Deserializer impls provided by a crate\nother than serde\\_json may be affected. Serde\\_json 1.0.157's fix is in the\nimplementation of RawValue (as opposed to Map's Deserializer impl) so no further\nchange is required in other crates.\n"
+    },
+    {
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/serde_json/RUSTSEC-2026-0650.md",
+      "data": {
+        "advisory": {
+          "id": "RUSTSEC-2026-0650",
+          "package": "serde_json",
+          "date": "2026-12-06",
+          "url": "https://github.com/serde-rs/json/issues/1383",
+          "categories": [
+            "denial-of-service"
+          ]
+        },
+        "versions": {
+          "patched": [
+            ">= 1.0.157"
+          ],
+          "unaffected": [
+            "< 1.0.29"
+          ]
+        }
+      },
+      "body": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0650\"\npackage = \"serde_json\"\ndate = \"2026-12-06\"\nurl = \"https://github.com/serde-rs/json/issues/1383\"\ncategories = [\"denial-of-service\"]\n\n[versions]\npatched = [\">= 1.0.157\"]\nunaffected = [\"< 1.0.29\"]\n```\n\n# Parsing Value from untrusted input can overflow stack\n\nOrdinarily, serde\\_json's deserializer enforces a maximum nesting depth of 128\nto protect from denial-of-service by stack overflow. But a maliciously crafted\ninput involving \"$serde_json::private::RawValue\" caused excessive stack usage\nbypassing this limit.\n\n```rust\nfn payload(layers: usize) -> String {\n    let mut nested = \"1\".to_string();\n    for _ in 0..layers {\n        let text = format!(\"{}{nested}{}\", \"[\".repeat(120), \"]\".repeat(120))\n            .replace('\\\\', \"\\\\u005c\")\n            .replace('\"', \"\\\\u0022\");\n        nested = format!(r#\"{{\"$serde_json::private::RawValue\":\"{text}\"}}\"#);\n    }\n    nested\n}\n\nfn main() {\n    println!(\"{}\", payload(2));\n    println!(\"{:?}\", serde_json::from_str::<serde_json::Value>(&payload(2)));\n    let _stack_overflow = serde_json::from_str::<serde_json::Value>(&payload(400));\n}\n```\n"
+    },
+    {
+      "path": "/Users/oubiwann/.cargo/advisory-db/crates/serde_json/RUSTSEC-2026-0659.md",
+      "data": {
+        "advisory": {
+          "id": "RUSTSEC-2026-0659",
+          "package": "serde_json",
+          "date": "2026-12-06",
+          "url": "https://github.com/serde-rs/json/issues/1364",
+          "keywords": [
+            "undefined-behavior"
+          ]
+        },
+        "versions": {
+          "patched": [
+            ">= 1.0.156"
+          ],
+          "unaffected": [
+            "< 1.0.105"
+          ]
+        }
+      },
+      "body": "```toml\n[advisory]\nid = \"RUSTSEC-2026-0659\"\npackage = \"serde_json\"\ndate = \"2026-12-06\"\nurl = \"https://github.com/serde-rs/json/issues/1364\"\nkeywords = [\"undefined-behavior\"]\n\n[versions]\npatched = [\">= 1.0.156\"]\nunaffected = [\"< 1.0.105\"]\n```\n\n# Deserialization of `bool` in a map key can produce non-UTF-8 error message\n\nCode that deserializes directly from JSON text into a strongly typed Rust map\nwith a boolean key type (such as `HashMap<bool, ...>`) will perform undefined\nbehavior if one of the JSON object keys in the input data begins with a\nnon-ASCII character.\n\n```rust\nfn main() {\n    let json = \"{\\\"\u00e9x\\\":1}\";\n    let err = serde_json::from_str::<std::collections::HashMap<bool, i32>>(json).unwrap_err().to_string();\n    println!(\"valid_utf8={}\", std::str::from_utf8(err.as_bytes()).is_ok());\n    println!(\"{}\", String::from_utf8_lossy(err.as_bytes()));\n}\n```\n\nDeserializing the same input first into `serde_json::Value` and then from that\ninto `Map<bool, ...>` is not affected by this bug.\n"
+    }
+  ]
+}
