@@ -13,3 +13,5 @@ No new runtime/source/dependency/edition/default/CHANGELOG/automation/binary dis
 ## Version History
 
 - 2026-12-11 UTC v1.0 — Open approved paired-release arc after actual A10 acceptance/complete Root readback and preserved Main fast-forward to same b5fc. One nine-row usable slice retains all final publication obligations and separate Operator project gate.
+
+- 2026-12-11 UTC v1.1 — Root captured/reconciled actual Main-push CI48690359811 success onb5fc: all six jobs/four test jobs×five feature states/53docs each, fmt/sixClippy/docs/exact1.91/IntelMac and native0.9.4/96.43LINE. Main API confirms branchmain/eventpush. Optional Codecov action was marked success under fail_ci_if_error:false but actual remote commit/report/upload rejected tokenless requests; no hosted dashboard success claimed. This external configuration limitation does not weaken the passed native90LINE gate or authorize unrelated secret/config work. Finalpackage/readiness review and both actual publications remain open.

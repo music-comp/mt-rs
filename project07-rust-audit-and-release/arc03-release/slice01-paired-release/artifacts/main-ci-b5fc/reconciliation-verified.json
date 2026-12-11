@@ -1,0 +1,829 @@
+{
+  "observed_utc": "2026-12-11T01:33:05.300705+00:00",
+  "actor": "Root parsed actual hosted Main CI/native evidence; independent release review still required",
+  "source_commit": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+  "run_id": 48690359811,
+  "url": "https://github.com/music-comp/mt-rs/actions/runs/48690359811",
+  "conclusion": "success",
+  "all6actual_jobs": [
+    {
+      "id": 149663882866,
+      "name": "Check & Lint",
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "runner_id": 1000002806,
+      "runner_name": "GitHub Actions 1000002806",
+      "runner_group_name": "GitHub Actions",
+      "conclusion": "success",
+      "log": "jobs/149663882866/log-retry-20261211T013201.464988/stdout",
+      "log_bytes": 61907,
+      "log_sha256": "d4daffac38cd085303809ed7ae5eeb91d8bf9848adc78d69a5b340f699e190f6",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48690359811/job/149663882866",
+      "recipe_identity": "Actual make lint/docs invocations and all6 compiler completions; hidden @ recipe argv derives from exact reviewed Makefile, not falsely claimed echoed in logs.",
+      "lint_docs": "actual fmt/six warning-denied Clippy states and warnings-denied workspace allfeature rustdoc"
+    },
+    {
+      "id": 149664256713,
+      "name": "MSRV 1.91.0 tests (ubuntu-latest)",
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "runner_id": 1000002807,
+      "runner_name": "GitHub Actions 1000002807",
+      "runner_group_name": "GitHub Actions",
+      "conclusion": "success",
+      "log": "jobs/149664256713/log-retry-20261211T013201.455679/stdout",
+      "log_bytes": 927654,
+      "log_sha256": "bd910d7a44a4fdaae4192af986d8e24e9e5c8b9662ebaa6c0993315b4865923a",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48690359811/job/149664256713",
+      "populations": {
+        "Workspace all-feature tests": {
+          "passed": 1057,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              752,
+              0,
+              0,
+              0
+            ],
+            [
+              46,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library default tests": {
+          "passed": 970,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              98,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              733,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library midi tests": {
+          "passed": 976,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              103,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              734,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library serde tests": {
+          "passed": 991,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              101,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              751,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library midi and serde tests": {
+          "passed": 997,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              752,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "toolchain": "1.91.0"
+    },
+    {
+      "id": 149664256771,
+      "name": "Stable tests (windows-latest)",
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "runner_id": 1000002809,
+      "runner_name": "GitHub Actions 1000002809",
+      "runner_group_name": "GitHub Actions",
+      "conclusion": "success",
+      "log": "jobs/149664256771/log-retry-20261211T013201.436758/stdout",
+      "log_bytes": 906821,
+      "log_sha256": "0ea673882dc98b11e25ee9f438090dce05517bc5b6a585e25331474bb424c653",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48690359811/job/149664256771",
+      "populations": {
+        "Workspace all-feature tests": {
+          "passed": 1057,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              752,
+              0,
+              0,
+              0
+            ],
+            [
+              46,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library default tests": {
+          "passed": 970,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              98,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              733,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library midi tests": {
+          "passed": 976,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              103,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              734,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library serde tests": {
+          "passed": 991,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              101,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              751,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library midi and serde tests": {
+          "passed": 997,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              752,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "toolchain": "1.100.1"
+    },
+    {
+      "id": 149664256780,
+      "name": "Coverage",
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "runner_id": 1000002811,
+      "runner_name": "GitHub Actions 1000002811",
+      "runner_group_name": "GitHub Actions",
+      "conclusion": "success",
+      "log": "jobs/149664256780/log-retry-20261211T013205.243622/stdout",
+      "log_bytes": 380228,
+      "log_sha256": "96b671a08f46999f64bdde079564f359635254567aef325d1b55583a84973bab",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48690359811/job/149664256780",
+      "coverage": {
+        "tool": "cargo-llvm-cov0.9.4",
+        "header": "Coverage\tCheck coverage threshold\t2026-12-11T01:30:01.8731485Z Filename                             Regions    Missed Regions     Cover   Functions  Missed Functions  Executed       Lines      Missed Lines     Cover    Branches   Missed Branches     Cover",
+        "total": "Coverage\tCheck coverage threshold\t2026-12-11T01:30:01.8807548Z TOTAL                                   8920               348    96.10%         778                25    96.79%        7064               252    96.43%           0                 0         -",
+        "lines_total": 7064,
+        "lines_missed": 252,
+        "lines_covered": 6812,
+        "lines_percent": 96.43,
+        "regions_percent": 96.1,
+        "functions_percent": 96.79,
+        "actual_threshold": 90,
+        "gate_tests": 1004,
+        "lcov_tests": 1004,
+        "codecov": "Action step success under fail_ci_if_error:false; actual remote commit/report/upload rejected Token required - not valid tokenless upload; no dashboard upload success claimed"
+      }
+    },
+    {
+      "id": 149664256857,
+      "name": "Stable tests (ubuntu-latest)",
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "runner_id": 1000002808,
+      "runner_name": "GitHub Actions 1000002808",
+      "runner_group_name": "GitHub Actions",
+      "conclusion": "success",
+      "log": "jobs/149664256857/log-retry-20261211T013206.984678/stdout",
+      "log_bytes": 900200,
+      "log_sha256": "eee79a5d8fdb0dc4f0bd259482506bc5e3279fb35dbd65eb98b206a4bd3f432e",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48690359811/job/149664256857",
+      "populations": {
+        "Workspace all-feature tests": {
+          "passed": 1057,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              752,
+              0,
+              0,
+              0
+            ],
+            [
+              46,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library default tests": {
+          "passed": 970,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              98,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              733,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library midi tests": {
+          "passed": 976,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              103,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              734,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library serde tests": {
+          "passed": 991,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              101,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              751,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library midi and serde tests": {
+          "passed": 997,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              752,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "toolchain": "1.100.1"
+    },
+    {
+      "id": 149664256884,
+      "name": "Stable tests (macos-26-intel)",
+      "head_sha": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+      "runner_id": 1000002810,
+      "runner_name": "GitHub Actions 1000002810",
+      "runner_group_name": "GitHub Actions",
+      "conclusion": "success",
+      "log": "jobs/149664256884/log-retry-20261211T013207.249631/stdout",
+      "log_bytes": 906874,
+      "log_sha256": "70886dc8e151cc2a0a9a620a4e1b181658fd510fd43d4c354e5741468061dd8b",
+      "url": "https://github.com/music-comp/mt-rs/actions/runs/48690359811/job/149664256884",
+      "populations": {
+        "Workspace all-feature tests": {
+          "passed": 1057,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              752,
+              0,
+              0,
+              0
+            ],
+            [
+              46,
+              0,
+              0,
+              0
+            ],
+            [
+              14,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library default tests": {
+          "passed": 970,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              98,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              733,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library midi tests": {
+          "passed": 976,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              103,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              734,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library serde tests": {
+          "passed": 991,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              101,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              751,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        },
+        "Library midi and serde tests": {
+          "passed": 997,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "public_doc_result_53_present": true,
+          "per_binary_results": [
+            [
+              106,
+              0,
+              0,
+              0
+            ],
+            [
+              86,
+              0,
+              0,
+              0
+            ],
+            [
+              752,
+              0,
+              0,
+              0
+            ],
+            [
+              53,
+              0,
+              0,
+              0
+            ]
+          ]
+        }
+      },
+      "toolchain": "1.100.1",
+      "actual_mac_architecture": "x86_64"
+    }
+  ],
+  "all4TESTjobs_have_all5fresh_populations_zero_failed_ignored": true,
+  "scope": "Actual Main-push b5fc native feature/test/MSRV/lint/docs/90LINE proof. Root did not reexecute those suites locally. Optional remote Codecov endpoint rejected tokenless upload despite successful action step; native coverage gate and both actual1004-test runs passed. This external dashboard configuration limitation does not alter accepted Source or registry publication identity.",
+  "collector_history": "First Main status observation was in progress; logs deliberately deferred until actual whole run completed; all six first actual Main log requests succeeded. Previous release-branch collector failures belong to prior run only."
+}

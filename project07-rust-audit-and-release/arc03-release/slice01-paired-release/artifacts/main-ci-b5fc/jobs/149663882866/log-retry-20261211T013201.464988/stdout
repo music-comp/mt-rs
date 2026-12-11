@@ -1,0 +1,565 @@
+Check & Lint	Set up job	﻿2026-12-11T01:28:04.9396102Z Current runner version: '2.338.2'
+Check & Lint	Set up job	2026-12-11T01:28:04.9419025Z ##[group]Runner Image Provisioner
+Check & Lint	Set up job	2026-12-11T01:28:04.9419818Z Hosted Compute Agent
+Check & Lint	Set up job	2026-12-11T01:28:04.9420262Z Version: 20261111.635
+Check & Lint	Set up job	2026-12-11T01:28:04.9420802Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+Check & Lint	Set up job	2026-12-11T01:28:04.9421345Z Build Date: 2026-11-11T01:49:01Z
+Check & Lint	Set up job	2026-12-11T01:28:04.9421859Z Worker ID: {05ff6523-24ec-4280-a326-e3a02d1fd8e5}
+Check & Lint	Set up job	2026-12-11T01:28:04.9422439Z Region: centralus
+Check & Lint	Set up job	2026-12-11T01:28:04.9423059Z Cloud: Azure
+Check & Lint	Set up job	2026-12-11T01:28:04.9423525Z ##[endgroup]
+Check & Lint	Set up job	2026-12-11T01:28:04.9424537Z ##[group]Operating System
+Check & Lint	Set up job	2026-12-11T01:28:04.9424983Z Ubuntu
+Check & Lint	Set up job	2026-12-11T01:28:04.9425416Z 26.04.1
+Check & Lint	Set up job	2026-12-11T01:28:04.9425802Z LTS
+Check & Lint	Set up job	2026-12-11T01:28:04.9426211Z ##[endgroup]
+Check & Lint	Set up job	2026-12-11T01:28:04.9426657Z ##[group]Runner Image
+Check & Lint	Set up job	2026-12-11T01:28:04.9427109Z Image: ubuntu-26.04
+Check & Lint	Set up job	2026-12-11T01:28:04.9427595Z Version: 20261129.15.1
+Check & Lint	Set up job	2026-12-11T01:28:04.9428324Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+Check & Lint	Set up job	2026-12-11T01:28:04.9429610Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+Check & Lint	Set up job	2026-12-11T01:28:04.9430335Z ##[endgroup]
+Check & Lint	Set up job	2026-12-11T01:28:04.9431207Z ##[group]GITHUB_TOKEN Permissions
+Check & Lint	Set up job	2026-12-11T01:28:04.9432998Z Contents: read
+Check & Lint	Set up job	2026-12-11T01:28:04.9433487Z Metadata: read
+Check & Lint	Set up job	2026-12-11T01:28:04.9433903Z Packages: read
+Check & Lint	Set up job	2026-12-11T01:28:04.9434305Z ##[endgroup]
+Check & Lint	Set up job	2026-12-11T01:28:04.9435967Z Secret source: Actions
+Check & Lint	Set up job	2026-12-11T01:28:04.9436662Z Cache mode: write
+Check & Lint	Set up job	2026-12-11T01:28:04.9437472Z Prepare workflow directory
+Check & Lint	Set up job	2026-12-11T01:28:04.9786344Z Prepare all required actions
+Check & Lint	Set up job	2026-12-11T01:28:04.9829923Z Getting action download info
+Check & Lint	Set up job	2026-12-11T01:28:05.3314907Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Check & Lint	Set up job	2026-12-11T01:28:05.4126220Z Download action repository 'dtolnay/rust-toolchain@stable' (SHA:e3de266d830a87de7ef0d2a8fd0427848d6e58f1)
+Check & Lint	Set up job	2026-12-11T01:28:05.5899766Z Download action repository 'Swatinem/rust-cache@v2' (SHA:d1527c8f67ef9af357290475d4af4b0fab8f12e0)
+Check & Lint	Set up job	2026-12-11T01:28:06.0927493Z Complete job name: Check & Lint
+Check & Lint	Run actions/checkout@v4	﻿2026-12-11T01:28:06.1627791Z ##[group]Run actions/checkout@v4
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1628489Z with:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1628853Z   repository: music-comp/mt-rs
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1634622Z   token: ***
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1634976Z   ssh-strict: true
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1635344Z   ssh-user: git
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1635724Z   persist-credentials: true
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1636153Z   clean: true
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1636532Z   sparse-checkout-cone-mode: true
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1637013Z   fetch-depth: 1
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1637376Z   fetch-tags: false
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1637771Z   show-progress: true
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1638160Z   lfs: false
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1638507Z   submodules: false
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1638921Z   set-safe-directory: true
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1639370Z   allow-unsafe-pr-checkout: false
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1639935Z env:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1640299Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1640848Z   CARGO_INCREMENTAL: 0
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1641246Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1641736Z   CARGO_TERM_COLOR: always
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1642153Z   CARGO_NET_RETRY: 10
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1642633Z   RUST_BACKTRACE: 1
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.1642993Z ##[endgroup]
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4081433Z Syncing repository: music-comp/mt-rs
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4084609Z ##[group]Getting Git version info
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4085898Z Working directory is '/home/runner/work/mt-rs/mt-rs'
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4087202Z [command]/usr/bin/git version
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4091760Z git version 2.56.1
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4109393Z ##[endgroup]
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4122942Z Temporarily overriding HOME='/home/runner/work/_temp/7349e181-2de4-419f-9b79-a3dd45114585' before making global git config changes
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4125886Z Adding repository directory to the temporary git global config as a safe directory
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4128249Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mt-rs/mt-rs
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4198846Z Deleting the contents of '/home/runner/work/mt-rs/mt-rs'
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4202262Z ##[group]Initializing the repository
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4204300Z [command]/usr/bin/git init /home/runner/work/mt-rs/mt-rs
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4307634Z hint: Using 'master' as the name for the initial branch. This default branch name
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4309892Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4311412Z hint: to use in all of your new repositories, which will suppress this warning,
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4312882Z hint: call:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4313702Z hint:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4314662Z hint: 	git config --global init.defaultBranch <name>
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4315736Z hint:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4316770Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4318270Z hint: 'development'. The just-created branch can be renamed via this command:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4319586Z hint:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4320402Z hint: 	git branch -m <name>
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4321292Z hint:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4322354Z hint: Disable this message with "git config set advice.defaultBranchName false"
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4337448Z Initialized empty Git repository in /home/runner/work/mt-rs/mt-rs/.git/
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4347553Z [command]/usr/bin/git remote add origin https://github.com/music-comp/mt-rs
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4411420Z ##[endgroup]
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4413158Z ##[group]Disabling automatic garbage collection
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4414491Z [command]/usr/bin/git config --local gc.auto 0
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4452803Z ##[endgroup]
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4454662Z ##[group]Setting up auth
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4461232Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4512110Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.4995958Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.5034782Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.5303553Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.5339373Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.5624500Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.5668079Z ##[endgroup]
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.5669494Z ##[group]Fetching the repository
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.5676413Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b5fc62a80ecf242abe8596e52b31655f44e3589a:refs/remotes/origin/main
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9453087Z From https://github.com/music-comp/mt-rs
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9455230Z  * [new ref]         b5fc62a80ecf242abe8596e52b31655f44e3589a -> origin/main
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9459469Z ##[endgroup]
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9461229Z ##[group]Determining the checkout info
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9463472Z ##[endgroup]
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9466814Z [command]/usr/bin/git sparse-checkout disable
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9520861Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9556258Z ##[group]Checking out the ref
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9558744Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9743948Z Switched to a new branch 'main'
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9748222Z branch 'main' set up to track 'origin/main'.
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9757463Z ##[endgroup]
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9916538Z [command]/usr/bin/git log -1 --format=%H
+Check & Lint	Run actions/checkout@v4	2026-12-11T01:28:06.9918625Z b5fc62a80ecf242abe8596e52b31655f44e3589a
+Check & Lint	Install Rust toolchain	﻿2026-12-11T01:28:07.0363162Z ##[group]Run dtolnay/rust-toolchain@stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0364066Z with:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0364691Z   components: clippy, rustfmt
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0365414Z   toolchain: stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0366050Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0366692Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0367495Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0368167Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0368890Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0369570Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0370224Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0370858Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0437847Z ##[start-action display=Parse toolchain version;id=__dtolnay_rust-toolchain.parse]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0503352Z ##[group]Run if [[ -z $toolchain ]]; then
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0504332Z ^[[36;1mif [[ -z $toolchain ]]; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0505641Z ^[[36;1m  # GitHub does not enforce `required: true` inputs itself. https://github.com/actions/runner/issues/1070^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0507124Z ^[[36;1m  echo "'toolchain' is a required input" >&2^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0507947Z ^[[36;1m  exit 1^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0508848Z ^[[36;1melif [[ $toolchain =~ ^stable' '[0-9]+' '(year|month|week|day)s?' 'ago$ ]]; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0510084Z ^[[36;1m  if [[ Linux == macOS ]]; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0511437Z ^[[36;1m    echo "toolchain=1.$((($(date -v-$(sed 's/stable \([0-9]*\) \(.\).*/\1\2/' <<< $toolchain) +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0512873Z ^[[36;1m  else^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0513944Z ^[[36;1m    echo "toolchain=1.$((($(date --date "${toolchain#stable }" +%s)/60/60/24-16569)/7/6))" >> $GITHUB_OUTPUT^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0515140Z ^[[36;1m  fi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0515966Z ^[[36;1melif [[ $toolchain =~ ^stable' 'minus' '[0-9]+' 'releases?$ ]]; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0517321Z ^[[36;1m  echo "toolchain=1.$((($(date +%s)/60/60/24-16569)/7/6-${toolchain//[^0-9]/}))" >> $GITHUB_OUTPUT^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0518522Z ^[[36;1melif [[ $toolchain =~ ^1\.[0-9]+$ ]]; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0519886Z ^[[36;1m  echo "toolchain=1.$((i=${toolchain#1.}, c=($(date +%s)/60/60/24-16569)/7/6, i+9*i*(10*i<=c)+90*i*(100*i<=c)))" >> $GITHUB_OUTPUT^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0521164Z ^[[36;1melse^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0521771Z ^[[36;1m  delimiter=EOF^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0522712Z ^[[36;1m  while [[ $toolchain == *$delimiter* ]]; do delimiter+=_; done^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0524027Z ^[[36;1m  printf 'toolchain<<%s\n%s\n%s\n' "$delimiter" "$toolchain" "$delimiter" >> $GITHUB_OUTPUT^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0525140Z ^[[36;1mfi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0565799Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0566736Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0567379Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0568181Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0568853Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0569556Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0570230Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0570863Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0571517Z   toolchain: stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0572139Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0694210Z ##[end-action id=__dtolnay_rust-toolchain.parse;outcome=success;conclusion=success;duration_ms=25]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0701620Z ##[start-action display=Set $CARGO_HOME;id=__dtolnay_rust-toolchain.__run]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0749607Z ##[group]Run echo CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0751234Z ^[[36;1mecho CARGO_HOME=${CARGO_HOME:-"$HOME/.cargo"} >> $GITHUB_ENV^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0786498Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0787416Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0788074Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0788899Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0789606Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0790342Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0791219Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0791887Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0792859Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0873684Z ##[end-action id=__dtolnay_rust-toolchain.__run;outcome=success;conclusion=success;duration_ms=17]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0879094Z ##[start-action display=Install rustup if needed;id=__dtolnay_rust-toolchain.__run_2]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0928866Z ##[group]Run if ! command -v rustup &>/dev/null; then
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0929862Z ^[[36;1mif ! command -v rustup &>/dev/null; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0931670Z ^[[36;1m  curl --proto '=https' --tlsv1.2 --retry 10 --retry-connrefused --location --silent --show-error --fail https://sh.rustup.rs | sh -s -- --default-toolchain none -y^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0933634Z ^[[36;1m  echo "$CARGO_HOME/bin" >> $GITHUB_PATH^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0934451Z ^[[36;1mfi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0969965Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0970849Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0971484Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0972298Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0973151Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0973853Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0974527Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0975163Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0975807Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.0976521Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1048795Z ##[end-action id=__dtolnay_rust-toolchain.__run_2;outcome=success;conclusion=success;duration_ms=16]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1054232Z ##[start-action display=Install rustup if needed on windows;id=__dtolnay_rust-toolchain.__run_3]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1066590Z ##[end-action id=__dtolnay_rust-toolchain.__run_3;outcome=skipped;conclusion=skipped;duration_ms=0]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1081752Z ##[start-action display=rustup toolchain install stable;id=__dtolnay_rust-toolchain.__run_4]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1116497Z ##[group]Run set -f  # split targets and components on commas and whitespace, without glob expansion
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1118128Z ^[[36;1mset -f  # split targets and components on commas and whitespace, without glob expansion^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1119277Z ^[[36;1mflags=()^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1120031Z ^[[36;1mfor t in ${targets//,/ }; do flags+=(--target "$t"); done^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1121114Z ^[[36;1mfor c in ${components//,/ }; do flags+=(--component "$c"); done^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1122374Z ^[[36;1mif [[ $toolchain == nightly && -n $components ]]; then flags+=(--allow-downgrade); fi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1123732Z ^[[36;1mlog=$(mktemp)^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1124399Z ^[[36;1mtrap 'rm -f "$log"' EXIT^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1125132Z ^[[36;1mfor attempt in 1 2 3 4 5; do^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1126534Z ^[[36;1m  if rustup toolchain install "$toolchain" "${flags[@]}" --profile minimal --no-self-update --force-non-host 2>&1 | tee "$log"; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1127931Z ^[[36;1m    break^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1128541Z ^[[36;1m  else^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1129144Z ^[[36;1m    status=$?^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1129780Z ^[[36;1m  fi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1130574Z ^[[36;1m  if [[ $attempt == 5 ]] || ! grep -Fq 'checksum failed for ' "$log" \^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1131961Z ^[[36;1m      || ! grep -Fq 'this is likely due to an ongoing update of the official release server' "$log"; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1133303Z ^[[36;1m    exit "$status"^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1134450Z ^[[36;1m  fi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1135401Z ^[[36;1m  echo "Retrying rustup toolchain install in 30 seconds (retry $attempt of 4)" >&2^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1136494Z ^[[36;1m  sleep 30^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1137112Z ^[[36;1mdone^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1171074Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1171951Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1172671Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1173831Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1174842Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1175768Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1176444Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1177256Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1177900Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1178741Z   toolchain: stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1179346Z   targets: 
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1179959Z   components: clippy, rustfmt
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1180675Z   RUSTUP_PERMIT_COPY_RENAME: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.1181358Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.3258790Z info: syncing channel updates for stable-x86_64-unknown-linux-gnu
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.4883822Z info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5068656Z info: component clippy is up to date
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5070111Z info: component rustfmt is up to date
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5077881Z 
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5168446Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5169822Z 
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5243501Z ##[end-action id=__dtolnay_rust-toolchain.__run_4;outcome=success;conclusion=success;duration_ms=415]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5255679Z ##[start-action display=rustup default stable;id=__dtolnay_rust-toolchain.__run_5]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5291443Z ##[group]Run rustup default "$toolchain" --force-non-host
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5292388Z ^[[36;1mrustup default "$toolchain" --force-non-host^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5330428Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5331194Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5331769Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5332456Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5333280Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5333926Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5334531Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5335095Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5335680Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5336314Z   toolchain: stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5336861Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5452162Z info: using existing install for stable-x86_64-unknown-linux-gnu
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5464558Z info: default toolchain set to stable-x86_64-unknown-linux-gnu
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5465466Z 
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5549778Z   stable-x86_64-unknown-linux-gnu unchanged - rustc 1.100.1 (20ddd0171 2026-11-25)
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5550537Z 
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5559377Z info: note that the toolchain 'stable-x86_64-unknown-linux-gnu' is currently in use (overridden by '/home/runner/work/mt-rs/mt-rs/rust-toolchain.toml')
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5582232Z ##[end-action id=__dtolnay_rust-toolchain.__run_5;outcome=success;conclusion=success;duration_ms=32]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5589116Z ##[start-action display=Create cachekey;id=__dtolnay_rust-toolchain.rustc-version]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5624603Z ##[group]Run DATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5626335Z ^[[36;1mDATE=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-date: \(20[0-9][0-9]\)-\([01][0-9]\)-\([0-3][0-9]\)$/\1\2\3/p')^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5627732Z ^[[36;1mHASH=$(rustc +"$toolchain" --version --verbose | sed -ne 's/^commit-hash: //p')^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5628889Z ^[[36;1mecho "cachekey=$(echo $DATE$HASH | head -c12)" >> $GITHUB_OUTPUT^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5667317Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5668088Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5668662Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5669350Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5669946Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5670580Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5671174Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5671745Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5672328Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5673138Z   toolchain: stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.5673680Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6083467Z ##[end-action id=__dtolnay_rust-toolchain.rustc-version;outcome=success;conclusion=success;duration_ms=49]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6088590Z ##[start-action display=Disable incremental compilation;id=__dtolnay_rust-toolchain.__run_6]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6124561Z ##[group]Run if [ -z "${CARGO_INCREMENTAL+set}" ]; then
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6125634Z ^[[36;1mif [ -z "${CARGO_INCREMENTAL+set}" ]; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6126447Z ^[[36;1m  echo CARGO_INCREMENTAL=0 >> $GITHUB_ENV^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6127166Z ^[[36;1mfi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6164188Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6164966Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6165533Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6166215Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6166809Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6167436Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6168016Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6168570Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6169144Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6169769Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6242362Z ##[end-action id=__dtolnay_rust-toolchain.__run_6;outcome=success;conclusion=success;duration_ms=15]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6247250Z ##[start-action display=Enable colors in Cargo output;id=__dtolnay_rust-toolchain.__run_7]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6281333Z ##[group]Run if [ -z "${CARGO_TERM_COLOR+set}" ]; then
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6282227Z ^[[36;1mif [ -z "${CARGO_TERM_COLOR+set}" ]; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6283217Z ^[[36;1m  echo CARGO_TERM_COLOR=always >> $GITHUB_ENV^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6283918Z ^[[36;1mfi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6319388Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6320142Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6320705Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6321389Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6321986Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6322780Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6323372Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6323929Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6324516Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6325128Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6397862Z ##[end-action id=__dtolnay_rust-toolchain.__run_7;outcome=success;conclusion=success;duration_ms=14]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6409006Z ##[start-action display=Enable Cargo sparse registry;id=__dtolnay_rust-toolchain.__run_8]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6444239Z ##[group]Run # implemented in 1.66, stabilized in 1.68, made default in 1.70
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6445324Z ^[[36;1m# implemented in 1.66, stabilized in 1.68, made default in 1.70^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6446707Z ^[[36;1mif [ -z "${CARGO_REGISTRIES_CRATES_IO_PROTOCOL+set}" -o -f "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol ]; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6448164Z ^[[36;1m  if rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[89]\.'; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6449372Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6450516Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse >> $GITHUB_ENV^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6452124Z ^[[36;1m  elif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.6[67]\.'; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6453716Z ^[[36;1m    touch "/home/runner/work/_temp"/.implicit_cargo_registries_crates_io_protocol || true^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6454854Z ^[[36;1m    echo CARGO_REGISTRIES_CRATES_IO_PROTOCOL=git >> $GITHUB_ENV^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6455646Z ^[[36;1m  fi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6456149Z ^[[36;1mfi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6492212Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6493107Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6493653Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6494316Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6494897Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6495489Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6496056Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6496596Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6497152Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6497747Z   toolchain: stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6498268Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6855172Z ##[end-action id=__dtolnay_rust-toolchain.__run_8;outcome=success;conclusion=success;duration_ms=44]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6866898Z ##[start-action display=Work around spurious network errors in curl 8.0;id=__dtolnay_rust-toolchain.__run_9]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6919526Z ##[group]Run # https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6921978Z ^[[36;1m# https://rust-lang.zulipchat.com/#narrow/stream/246057-t-cargo/topic/timeout.20investigation^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6924241Z ^[[36;1mif rustc +"$toolchain" --version --verbose | grep -q '^release: 1\.7[01]\.'; then^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6925860Z ^[[36;1m  echo CARGO_HTTP_MULTIPLEXING=false >> $GITHUB_ENV^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6926976Z ^[[36;1mfi^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6979125Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6980351Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6981194Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6982245Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6983363Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6984299Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6985200Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6986030Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6986902Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6987847Z   toolchain: stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.6988651Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7218393Z ##[end-action id=__dtolnay_rust-toolchain.__run_9;outcome=success;conclusion=success;duration_ms=34]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7226499Z ##[start-action display=rustc +stable --version --verbose;id=__dtolnay_rust-toolchain.__run_10]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7261709Z ##[group]Run rustc +"$toolchain" --version --verbose
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7262743Z ^[[36;1mrustc +"$toolchain" --version --verbose^[[0m
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7299010Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7299743Z env:
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7300285Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7300946Z   CARGO_INCREMENTAL: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7301549Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7302147Z   CARGO_TERM_COLOR: always
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7302887Z   CARGO_NET_RETRY: 10
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7303416Z   RUST_BACKTRACE: 1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7303969Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7304568Z   toolchain: stable
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7305084Z ##[endgroup]
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7484882Z rustc 1.100.1 (20ddd0171 2026-11-25)
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7485962Z binary: rustc
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7486892Z commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7487983Z commit-date: 2026-11-25
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7488866Z host: x86_64-unknown-linux-gnu
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7489736Z release: 1.100.1
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7490595Z LLVM version: 23.1.5
+Check & Lint	Install Rust toolchain	2026-12-11T01:28:07.7514925Z ##[end-action id=__dtolnay_rust-toolchain.__run_10;outcome=success;conclusion=success;duration_ms=28]
+Check & Lint	Cache dependencies	﻿2026-12-11T01:28:07.7693270Z ##[group]Run Swatinem/rust-cache@v2
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7693989Z with:
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7694515Z   shared-key: ci-check
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7695095Z   cache-on-failure: true
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7695666Z   save-if: true
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7696193Z   prefix-key: v0-rust
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7696750Z   add-job-id-key: true
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7697358Z   add-rust-environment-hash-key: true
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7698022Z   cache-targets: true
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7698589Z   cache-all-crates: false
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7699214Z   cache-workspace-crates: false
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7699842Z   cache-provider: github
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7700423Z   cache-bin: true
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7700944Z   lookup-only: false
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7701490Z   cmd-format: {0}
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7701999Z env:
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7702630Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7703298Z   CARGO_INCREMENTAL: 0
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7703871Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7704480Z   CARGO_TERM_COLOR: always
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7705094Z   CARGO_NET_RETRY: 10
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7705637Z   RUST_BACKTRACE: 1
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7706401Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Cache dependencies	2026-12-11T01:28:07.7707015Z ##[endgroup]
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3423226Z ##[group]Cache Configuration
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3423693Z Cache Provider:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3423917Z     github
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3424129Z Workspaces:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3424371Z     /home/runner/work/mt-rs/mt-rs
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3424686Z Cache Paths:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3424915Z     /home/runner/.cargo/bin
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3425188Z     /home/runner/.cargo/.crates.toml
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3425497Z     /home/runner/.cargo/.crates2.json
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3425839Z     /home/runner/.cargo/registry
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3426140Z     /home/runner/.cargo/git
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3426482Z     /home/runner/work/mt-rs/mt-rs/target
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3426788Z Restore Key:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3427069Z     v0-rust-ci-check-Linux-x64-a394b6aa
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3427388Z Cache Key:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3427762Z     v0-rust-ci-check-Linux-x64-a394b6aa-47bbaa9a
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3428115Z .. Prefix:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3428361Z   - v0-rust-ci-check-Linux-x64
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3428657Z .. Environment considered:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3428919Z   - Rust Versions:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3429296Z     - 1.100.1 x86_64-unknown-linux-gnu 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3429749Z   - CARGO_HOME
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3430024Z   - CARGO_INCREMENTAL
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3430295Z   - CARGO_NET_RETRY
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3430557Z   - CARGO_PROFILE_TEST_DEBUG
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3430832Z   - CARGO_TERM_COLOR
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3431080Z   - RUST_BACKTRACE
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3431338Z .. Lockfiles considered:
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3431619Z   - /home/runner/work/mt-rs/mt-rs/Cargo.lock
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3432025Z   - /home/runner/work/mt-rs/mt-rs/crates/mt-cli/Cargo.toml
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3432682Z   - /home/runner/work/mt-rs/mt-rs/crates/mt/Cargo.toml
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3433076Z   - /home/runner/work/mt-rs/mt-rs/rust-toolchain.toml
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3433612Z ##[endgroup]
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3433750Z 
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.3433886Z ... Restoring cache ...
+Check & Lint	Cache dependencies	2026-12-11T01:28:12.4771440Z Cache hit for restore-key: v0-rust-ci-check-Linux-x64-a394b6aa-a5741ce4
+Check & Lint	Cache dependencies	2026-12-11T01:28:13.4024318Z Received 41856220 of 41856220 (100.0%), 51.8 MBs/sec
+Check & Lint	Cache dependencies	2026-12-11T01:28:13.4024861Z Cache Size: ~40 MB (41856220 B)
+Check & Lint	Cache dependencies	2026-12-11T01:28:13.4133284Z [command]/usr/bin/tar -xf /home/runner/work/_temp/0d9e45e2-8cb8-4c51-9f0f-ba0c9d0547b5/cache.tzst -P -C /home/runner/work/mt-rs/mt-rs --use-compress-program unzstd
+Check & Lint	Cache dependencies	2026-12-11T01:28:13.6278464Z Cache restored successfully
+Check & Lint	Cache dependencies	2026-12-11T01:28:13.6304274Z Restored from cache key "v0-rust-ci-check-Linux-x64-a394b6aa-a5741ce4" full match: false.
+Check & Lint	Lint (fmt + clippy)	﻿2026-12-11T01:28:13.6468539Z ##[group]Run make lint
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6468776Z ^[[36;1mmake lint^[[0m
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6501290Z shell: /usr/bin/bash -e {0}
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6501484Z env:
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6501651Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6501852Z   CARGO_INCREMENTAL: 0
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6502042Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6502225Z   CARGO_TERM_COLOR: always
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6502388Z   CARGO_NET_RETRY: 10
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6502682Z   RUST_BACKTRACE: 1
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6502846Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6503030Z   CACHE_ON_FAILURE: true
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6503195Z ##[endgroup]
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6961653Z ^[[1;34mRunning linter checks...^[[0m
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:13.6968941Z ^[[1;36m• Checking code formatting...^[[0m
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:15.0630867Z ^[[1;32m✓ Format check passed^[[0m
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:15.0635683Z ^[[1;36m• Running clippy (default features)...^[[0m
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:15.5999810Z ^[[1m^[[92m    Updating^[[0m crates.io index
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:15.9040719Z ^[[1m^[[92m Downloading^[[0m crates ...
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:16.0415267Z ^[[1m^[[92m  Downloaded^[[0m memchr v2.8.3
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:16.1162373Z ^[[1m^[[92m    Checking^[[0m memchr v2.8.3
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:19.9874387Z ^[[1m^[[92m    Checking^[[0m aho-corasick v1.1.5
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:19.9875652Z ^[[1m^[[92m    Checking^[[0m serde_json v1.0.157
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:20.6896393Z ^[[1m^[[92m    Checking^[[0m regex-automata v0.4.19
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:21.8099309Z ^[[1m^[[92m    Checking^[[0m regex v1.13.2
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:21.9382937Z ^[[1m^[[92m    Checking^[[0m music-comp-mt v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt)
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:24.1844435Z ^[[1m^[[92m    Checking^[[0m music-comp-mt-cli v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt-cli)
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:25.9464124Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 10.79s
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:25.9588082Z ^[[1;32m✓ Clippy (default) passed^[[0m
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:25.9595539Z ^[[1;36m• Running clippy (all features)...^[[0m
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:26.0286598Z ^[[1m^[[92m    Checking^[[0m music-comp-mt v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt)
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:27.2634370Z ^[[1m^[[92m    Checking^[[0m music-comp-mt-cli v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt-cli)
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:28.9899405Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 2.98s
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:28.9988452Z ^[[1;32m✓ Clippy (all features) passed^[[0m
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:29.0617897Z ^[[1m^[[92m   Compiling^[[0m syn v3.0.10
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:29.0618279Z ^[[1m^[[92m   Compiling^[[0m serde_core v1.0.230
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:30.1920219Z ^[[1m^[[92m   Compiling^[[0m thiserror-impl v2.0.21
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:31.4458172Z ^[[1m^[[92m    Checking^[[0m thiserror v2.0.21
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:31.4736291Z ^[[1m^[[92m    Checking^[[0m music-comp-mt v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt)
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:32.4436134Z ^[[1m^[[92m    Checking^[[0m serde_json v1.0.157
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:34.2861264Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 5.24s
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:34.3640378Z ^[[1m^[[92m    Checking^[[0m music-comp-mt v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt)
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:36.3869728Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 2.04s
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:36.4602856Z ^[[1m^[[92m   Compiling^[[0m serde_derive v1.0.230
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:37.6733019Z ^[[1m^[[92m    Checking^[[0m serde v1.0.230
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:37.9025433Z ^[[1m^[[92m    Checking^[[0m music-comp-mt v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt)
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:40.8231018Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 4.38s
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:40.8987416Z ^[[1m^[[92m    Checking^[[0m music-comp-mt v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt)
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:43.8291949Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 2.95s
+Check & Lint	Lint (fmt + clippy)	2026-12-11T01:28:43.8374357Z ^[[1;32mAll six Clippy states passed^[[0m
+Check & Lint	Build docs (warnings as errors)	﻿2026-12-11T01:28:43.8420044Z ##[group]Run make docs
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8420395Z ^[[36;1mmake docs^[[0m
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8454061Z shell: /usr/bin/bash -e {0}
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8454272Z env:
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8454449Z   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8454665Z   CARGO_INCREMENTAL: 0
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8454846Z   CARGO_PROFILE_TEST_DEBUG: 0
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8455043Z   CARGO_TERM_COLOR: always
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8455235Z   CARGO_NET_RETRY: 10
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8455402Z   RUST_BACKTRACE: 1
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8455574Z   CARGO_HOME: /home/runner/.cargo
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8455773Z   CACHE_ON_FAILURE: true
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:43.8455982Z ##[endgroup]
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:44.1865955Z ^[[1m^[[92m    Checking^[[0m music-comp-mt v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt)
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:44.1866760Z ^[[1m^[[92m Documenting^[[0m music-comp-mt v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt)
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:45.3682847Z ^[[1m^[[92m Documenting^[[0m music-comp-mt-cli v0.7.0 (/home/runner/work/mt-rs/mt-rs/crates/mt-cli)
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:46.1440932Z ^[[1m^[[92m    Finished^[[0m `dev` profile [unoptimized + debuginfo] target(s) in 2.22s
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:46.1492449Z ^[[1m^[[92m   Generated^[[0m /home/runner/work/mt-rs/mt-rs/target/doc/music_comp_mt/index.html and 1 other file
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:46.1549314Z 
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:46.1561472Z Docs are available here:
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:46.1568850Z  * /home/runner/work/mt-rs/mt-rs/target/doc/music_comp_mt
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:46.1576086Z  * file:///home/runner/work/mt-rs/mt-rs/target/doc/music_comp_mt/index.html
+Check & Lint	Build docs (warnings as errors)	2026-12-11T01:28:46.1598569Z 
+Check & Lint	Post Cache dependencies	﻿2026-12-11T01:28:46.1696985Z Post job cleanup.
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2745506Z ##[group]Cache Configuration
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2745926Z Cache Provider:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2746261Z     github
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2746492Z Workspaces:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2746730Z     /home/runner/work/mt-rs/mt-rs
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2746926Z Cache Paths:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2747092Z     /home/runner/.cargo/bin
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2747285Z     /home/runner/.cargo/.crates.toml
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2747494Z     /home/runner/.cargo/.crates2.json
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2748500Z     /home/runner/.cargo/registry
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2748803Z     /home/runner/.cargo/git
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2749091Z     /home/runner/work/mt-rs/mt-rs/target
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2749392Z Restore Key:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2749644Z     v0-rust-ci-check-Linux-x64-a394b6aa
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2749946Z Cache Key:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2750270Z     v0-rust-ci-check-Linux-x64-a394b6aa-47bbaa9a
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2750606Z .. Prefix:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2750857Z   - v0-rust-ci-check-Linux-x64
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2751228Z .. Environment considered:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2751492Z   - Rust Versions:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2751863Z     - 1.100.1 x86_64-unknown-linux-gnu 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2752295Z   - CARGO_HOME
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2752679Z   - CARGO_INCREMENTAL
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2752928Z   - CARGO_NET_RETRY
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2753100Z   - CARGO_PROFILE_TEST_DEBUG
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2753285Z   - CARGO_TERM_COLOR
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2753448Z   - RUST_BACKTRACE
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2753610Z .. Lockfiles considered:
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2753809Z   - /home/runner/work/mt-rs/mt-rs/Cargo.lock
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2754069Z   - /home/runner/work/mt-rs/mt-rs/crates/mt-cli/Cargo.toml
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2754328Z   - /home/runner/work/mt-rs/mt-rs/crates/mt/Cargo.toml
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2754588Z   - /home/runner/work/mt-rs/mt-rs/rust-toolchain.toml
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2755083Z ##[endgroup]
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.2755176Z 
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.5991338Z ... Cleaning /home/runner/work/mt-rs/mt-rs/target ...
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.7196719Z ... Cleaning cargo registry (cache-all-crates: false) ...
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.8429889Z ... Cleaning cargo/bin ...
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.8460206Z ... Cleaning cargo git cache ...
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.8463874Z ... Saving cache ...
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:46.8602145Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/mt-rs/mt-rs --files-from manifest.txt --use-compress-program zstdmt
+Check & Lint	Post Cache dependencies	2026-12-11T01:28:48.3241068Z Sent 51665809 of 51665809 (100.0%), 49.3 MBs/sec
+Check & Lint	Post Run actions/checkout@v4	﻿2026-12-11T01:28:48.9054548Z Post job cleanup.
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:48.9743341Z [command]/usr/bin/git version
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:48.9785672Z git version 2.56.1
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:48.9815219Z Temporarily overriding HOME='/home/runner/work/_temp/46cb5d32-047c-45a2-968b-e8c08fe99a9f' before making global git config changes
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:48.9816143Z Adding repository directory to the temporary git global config as a safe directory
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:48.9821057Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/mt-rs/mt-rs
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:48.9873100Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:48.9906379Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:49.0223715Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:49.0257047Z http.https://github.com/.extraheader
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:49.0269765Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:49.0319358Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:49.0640907Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Check & Lint	Post Run actions/checkout@v4	2026-12-11T01:28:49.0677558Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Check & Lint	Complete job	﻿2026-12-11T01:28:49.1164541Z Cleaning up orphan processes
+Check & Lint	Complete job	2026-12-11T01:28:49.1478912Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
