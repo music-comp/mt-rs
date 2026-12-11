@@ -1,0 +1,1234 @@
+[
+  {
+    "toolchain": "1.100.1",
+    "archive_label": "stable",
+    "extracted_library": "/private/tmp/mt-rs-release07-cc-target/stable/extracted/music-comp-mt-0.7.0",
+    "consumer_source_inputs": {
+      "root_cross_owner_sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d",
+      "root_model_boundaries_sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685",
+      "current_readme_first_rust_program_sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed",
+      "current_readme_first_rust_program_bytes": 1621
+    },
+    "main_extension": "C-F-Bb-Eb quartal factory, C4=60, scientific -1 MIDI floor and overflow, C4 versus B#4 checked MIDI, actual prime versus sorted representative",
+    "runs": [
+      {
+        "toolchain": "1.100.1",
+        "consumer": "cross-consumers-final",
+        "label": "lock",
+        "argv": [
+          "cargo",
+          "+1.100.1",
+          "generate-lockfile",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": "-D warnings"
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.toml",
+            "bytes": 449,
+            "sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:42.803631+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:46:43.209151+00:00",
+        "stdout_bytes": 0,
+        "stderr_bytes": 85,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e93b589a9d5ee4cc0c3aa332c938dec1a3d034b600c63251d2e455ca87cd4188",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 449,
+            "sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ]
+      },
+      {
+        "toolchain": "1.100.1",
+        "consumer": "cross-consumers-final",
+        "label": "cross-owner",
+        "argv": [
+          "cargo",
+          "+1.100.1",
+          "run",
+          "--bin",
+          "cross-owner",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml",
+          "--locked"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": "-D warnings"
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 449,
+            "sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:43.210761+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:46:48.738631+00:00",
+        "stdout_bytes": 112,
+        "stderr_bytes": 1051,
+        "stdout_sha256": "f0a1e4963fe3630e946742bd0814d80053fe0fa30fee3837673467c3b290b6ce",
+        "stderr_sha256": "19684cb7959267d02e66ff37a162a08ff65cd17271cca4159869088e91205103",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 449,
+            "sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ]
+      },
+      {
+        "toolchain": "1.100.1",
+        "consumer": "cross-consumers-final",
+        "label": "model-boundaries",
+        "argv": [
+          "cargo",
+          "+1.100.1",
+          "run",
+          "--bin",
+          "model-boundaries",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml",
+          "--locked"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": "-D warnings"
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 449,
+            "sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:48.740433+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:46:49.658061+00:00",
+        "stdout_bytes": 123,
+        "stderr_bytes": 306,
+        "stdout_sha256": "2a24611cdfad7391a9baf7880ee65a2471c10b0413677a0e79d1ce1c45d1895e",
+        "stderr_sha256": "9e1fa112024f7c6351fe6d7d956a0b3754f30f0f3fa09735b81bfff632ff0767",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 449,
+            "sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ]
+      },
+      {
+        "toolchain": "1.100.1",
+        "consumer": "readme-first-consumers-final",
+        "label": "lock",
+        "argv": [
+          "cargo",
+          "+1.100.1",
+          "generate-lockfile",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer/Cargo.toml"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": ""
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.toml",
+            "bytes": 250,
+            "sha256": "094b831863eb6fbea3597f62b7c11dfdf06a64276a06754f6af4e19305b21bca"
+          },
+          {
+            "path": "src/main.rs",
+            "bytes": 1621,
+            "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:49.659462+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:46:49.940216+00:00",
+        "stdout_bytes": 0,
+        "stderr_bytes": 85,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "ae64f7bf52d7fabb39ce7f8720d1c2e04a0e9772550bccb58431649a5ab3b620",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 3769,
+            "sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 250,
+            "sha256": "094b831863eb6fbea3597f62b7c11dfdf06a64276a06754f6af4e19305b21bca"
+          },
+          {
+            "path": "src/main.rs",
+            "bytes": 1621,
+            "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+          }
+        ]
+      },
+      {
+        "toolchain": "1.100.1",
+        "consumer": "readme-first-consumers-final",
+        "label": "mt-release-consumer",
+        "argv": [
+          "cargo",
+          "+1.100.1",
+          "run",
+          "--bin",
+          "mt-release-consumer",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer/Cargo.toml",
+          "--locked"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": ""
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 3769,
+            "sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 250,
+            "sha256": "094b831863eb6fbea3597f62b7c11dfdf06a64276a06754f6af4e19305b21bca"
+          },
+          {
+            "path": "src/main.rs",
+            "bytes": 1621,
+            "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:49.941441+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:46:53.307795+00:00",
+        "stdout_bytes": 0,
+        "stderr_bytes": 2075,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "117de2bcbae2baf21221c74d0ac8e82c789956b948515f78772e807ce38e63d6",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 3769,
+            "sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 250,
+            "sha256": "094b831863eb6fbea3597f62b7c11dfdf06a64276a06754f6af4e19305b21bca"
+          },
+          {
+            "path": "src/main.rs",
+            "bytes": 1621,
+            "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+          }
+        ]
+      }
+    ],
+    "consumers": {
+      "cross": {
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+        "manifest_sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f",
+        "lock_sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4",
+        "lock_packages": [
+          {
+            "name": "aho-corasick",
+            "version": "1.1.5",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
+          },
+          {
+            "name": "heck",
+            "version": "0.5.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+          },
+          {
+            "name": "itoa",
+            "version": "1.0.19",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+          },
+          {
+            "name": "memchr",
+            "version": "2.8.4",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+          },
+          {
+            "name": "mt-release-consumer",
+            "version": "0.0.0",
+            "source": null,
+            "checksum": null
+          },
+          {
+            "name": "music-comp-mt",
+            "version": "0.7.0",
+            "source": null,
+            "checksum": null
+          },
+          {
+            "name": "proc-macro2",
+            "version": "1.0.107",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+          },
+          {
+            "name": "quote",
+            "version": "1.0.47",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+          },
+          {
+            "name": "regex",
+            "version": "1.13.2",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
+          },
+          {
+            "name": "regex-automata",
+            "version": "0.4.19",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+          },
+          {
+            "name": "regex-syntax",
+            "version": "0.8.12",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+          },
+          {
+            "name": "serde",
+            "version": "1.0.230",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+          },
+          {
+            "name": "serde_core",
+            "version": "1.0.230",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+          },
+          {
+            "name": "serde_derive",
+            "version": "1.0.230",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+          },
+          {
+            "name": "serde_json",
+            "version": "1.0.157",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+          },
+          {
+            "name": "strum",
+            "version": "0.28.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd"
+          },
+          {
+            "name": "strum_macros",
+            "version": "0.28.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "ab85eea0270ee17587ed4156089e10b9e6880ee688791d45a905f5b1ca36f664"
+          },
+          {
+            "name": "syn",
+            "version": "2.0.119",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+          },
+          {
+            "name": "syn",
+            "version": "3.0.10",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+          },
+          {
+            "name": "thiserror",
+            "version": "2.0.21",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+          },
+          {
+            "name": "thiserror-impl",
+            "version": "2.0.21",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+          },
+          {
+            "name": "unicode-ident",
+            "version": "1.0.27",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+          },
+          {
+            "name": "zmij",
+            "version": "1.0.23",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+          }
+        ]
+      },
+      "readme-first": {
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/consumer",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/readme-first/target",
+        "manifest_sha256": "094b831863eb6fbea3597f62b7c11dfdf06a64276a06754f6af4e19305b21bca",
+        "lock_sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b",
+        "lock_packages": [
+          {
+            "name": "aho-corasick",
+            "version": "1.1.5",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
+          },
+          {
+            "name": "heck",
+            "version": "0.5.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+          },
+          {
+            "name": "memchr",
+            "version": "2.8.4",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+          },
+          {
+            "name": "mt-release-consumer",
+            "version": "0.0.0",
+            "source": null,
+            "checksum": null
+          },
+          {
+            "name": "music-comp-mt",
+            "version": "0.7.0",
+            "source": null,
+            "checksum": null
+          },
+          {
+            "name": "proc-macro2",
+            "version": "1.0.107",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+          },
+          {
+            "name": "quote",
+            "version": "1.0.47",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+          },
+          {
+            "name": "regex",
+            "version": "1.13.2",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
+          },
+          {
+            "name": "regex-automata",
+            "version": "0.4.19",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+          },
+          {
+            "name": "regex-syntax",
+            "version": "0.8.12",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+          },
+          {
+            "name": "strum",
+            "version": "0.28.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd"
+          },
+          {
+            "name": "strum_macros",
+            "version": "0.28.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "ab85eea0270ee17587ed4156089e10b9e6880ee688791d45a905f5b1ca36f664"
+          },
+          {
+            "name": "syn",
+            "version": "2.0.119",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+          },
+          {
+            "name": "syn",
+            "version": "3.0.10",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+          },
+          {
+            "name": "thiserror",
+            "version": "2.0.21",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+          },
+          {
+            "name": "thiserror-impl",
+            "version": "2.0.21",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+          },
+          {
+            "name": "unicode-ident",
+            "version": "1.0.27",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+          }
+        ]
+      }
+    }
+  },
+  {
+    "toolchain": "1.91.0",
+    "archive_label": "msrv",
+    "extracted_library": "/private/tmp/mt-rs-release07-cc-target/msrv/extracted/music-comp-mt-0.7.0",
+    "consumer_source_inputs": {
+      "root_cross_owner_sha256": "2bbf726bedca6111c606475978d976dffd4922956d36bd2e339c593d21c6856d",
+      "root_model_boundaries_sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685",
+      "current_readme_first_rust_program_sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed",
+      "current_readme_first_rust_program_bytes": 1621
+    },
+    "main_extension": "C-F-Bb-Eb quartal factory, C4=60, scientific -1 MIDI floor and overflow, C4 versus B#4 checked MIDI, actual prime versus sorted representative",
+    "runs": [
+      {
+        "toolchain": "1.91.0",
+        "consumer": "cross-consumers-final",
+        "label": "lock",
+        "argv": [
+          "cargo",
+          "+1.91.0",
+          "generate-lockfile",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": "-D warnings"
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.toml",
+            "bytes": 447,
+            "sha256": "58b5ffa3c5d92de2306f0b4923d6eb488d2f1c92e9eda60c89d886bf0f327a41"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:53.312146+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:46:53.624638+00:00",
+        "stdout_bytes": 0,
+        "stderr_bytes": 84,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "dba09ca31f4ead912ed2b24ac260233472eb754e55ed47927745572386374f3e",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 447,
+            "sha256": "58b5ffa3c5d92de2306f0b4923d6eb488d2f1c92e9eda60c89d886bf0f327a41"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ]
+      },
+      {
+        "toolchain": "1.91.0",
+        "consumer": "cross-consumers-final",
+        "label": "cross-owner",
+        "argv": [
+          "cargo",
+          "+1.91.0",
+          "run",
+          "--bin",
+          "cross-owner",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml",
+          "--locked"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": "-D warnings"
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 447,
+            "sha256": "58b5ffa3c5d92de2306f0b4923d6eb488d2f1c92e9eda60c89d886bf0f327a41"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:53.626218+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:46:58.972783+00:00",
+        "stdout_bytes": 112,
+        "stderr_bytes": 1047,
+        "stdout_sha256": "f0a1e4963fe3630e946742bd0814d80053fe0fa30fee3837673467c3b290b6ce",
+        "stderr_sha256": "424533b6b3b8a8e1e4ffe2a301ff7fe7790a90bf205799477887a5d45d99f6fb",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 447,
+            "sha256": "58b5ffa3c5d92de2306f0b4923d6eb488d2f1c92e9eda60c89d886bf0f327a41"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ]
+      },
+      {
+        "toolchain": "1.91.0",
+        "consumer": "cross-consumers-final",
+        "label": "model-boundaries",
+        "argv": [
+          "cargo",
+          "+1.91.0",
+          "run",
+          "--bin",
+          "model-boundaries",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml",
+          "--locked"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": "-D warnings"
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 447,
+            "sha256": "58b5ffa3c5d92de2306f0b4923d6eb488d2f1c92e9eda60c89d886bf0f327a41"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:58.974733+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:46:59.938387+00:00",
+        "stdout_bytes": 123,
+        "stderr_bytes": 304,
+        "stdout_sha256": "2a24611cdfad7391a9baf7880ee65a2471c10b0413677a0e79d1ce1c45d1895e",
+        "stderr_sha256": "d33084661c2019263b7106e9ac517862fabd78c59e23959a29f25efa6233626b",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 5183,
+            "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 447,
+            "sha256": "58b5ffa3c5d92de2306f0b4923d6eb488d2f1c92e9eda60c89d886bf0f327a41"
+          },
+          {
+            "path": "src/bin/cross-owner.rs",
+            "bytes": 7835,
+            "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+          },
+          {
+            "path": "src/bin/model-boundaries.rs",
+            "bytes": 4945,
+            "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+          }
+        ]
+      },
+      {
+        "toolchain": "1.91.0",
+        "consumer": "readme-first-consumers-final",
+        "label": "lock",
+        "argv": [
+          "cargo",
+          "+1.91.0",
+          "generate-lockfile",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer/Cargo.toml"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": ""
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.toml",
+            "bytes": 248,
+            "sha256": "cacd1cf661b03ce9ce9735a627bc6e3eb2ff672ffa5aec0bce9f9082856ab1ef"
+          },
+          {
+            "path": "src/main.rs",
+            "bytes": 1621,
+            "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+          }
+        ],
+        "started_utc": "2026-12-11T01:46:59.939684+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:47:00.204611+00:00",
+        "stdout_bytes": 0,
+        "stderr_bytes": 84,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "4438ec0d797778168802c9d0451a74c86e13998d2287c9e3a84b822c55cebd11",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 3769,
+            "sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 248,
+            "sha256": "cacd1cf661b03ce9ce9735a627bc6e3eb2ff672ffa5aec0bce9f9082856ab1ef"
+          },
+          {
+            "path": "src/main.rs",
+            "bytes": 1621,
+            "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+          }
+        ]
+      },
+      {
+        "toolchain": "1.91.0",
+        "consumer": "readme-first-consumers-final",
+        "label": "mt-release-consumer",
+        "argv": [
+          "cargo",
+          "+1.91.0",
+          "run",
+          "--bin",
+          "mt-release-consumer",
+          "--manifest-path",
+          "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer/Cargo.toml",
+          "--locked"
+        ],
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer",
+        "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer/Cargo.toml",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/target",
+        "env": {
+          "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/target",
+          "CARGO_NET_OFFLINE": "false",
+          "CARGO_TERM_COLOR": "never",
+          "RUSTFLAGS": ""
+        },
+        "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+        "inputs_before": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 3769,
+            "sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 248,
+            "sha256": "cacd1cf661b03ce9ce9735a627bc6e3eb2ff672ffa5aec0bce9f9082856ab1ef"
+          },
+          {
+            "path": "src/main.rs",
+            "bytes": 1621,
+            "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+          }
+        ],
+        "started_utc": "2026-12-11T01:47:00.205917+00:00",
+        "exit": 0,
+        "finished_utc": "2026-12-11T01:47:03.659772+00:00",
+        "stdout_bytes": 0,
+        "stderr_bytes": 2047,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "f4f833a471249220b4e884173bf88bc7f268b47f7d79e8beaa299c73ed8744e3",
+        "inputs_after": [
+          {
+            "path": "Cargo.lock",
+            "bytes": 3769,
+            "sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b"
+          },
+          {
+            "path": "Cargo.toml",
+            "bytes": 248,
+            "sha256": "cacd1cf661b03ce9ce9735a627bc6e3eb2ff672ffa5aec0bce9f9082856ab1ef"
+          },
+          {
+            "path": "src/main.rs",
+            "bytes": 1621,
+            "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+          }
+        ]
+      }
+    ],
+    "consumers": {
+      "cross": {
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/consumer",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/cross/target",
+        "manifest_sha256": "58b5ffa3c5d92de2306f0b4923d6eb488d2f1c92e9eda60c89d886bf0f327a41",
+        "lock_sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4",
+        "lock_packages": [
+          {
+            "name": "aho-corasick",
+            "version": "1.1.5",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
+          },
+          {
+            "name": "heck",
+            "version": "0.5.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+          },
+          {
+            "name": "itoa",
+            "version": "1.0.19",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
+          },
+          {
+            "name": "memchr",
+            "version": "2.8.4",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+          },
+          {
+            "name": "mt-release-consumer",
+            "version": "0.0.0",
+            "source": null,
+            "checksum": null
+          },
+          {
+            "name": "music-comp-mt",
+            "version": "0.7.0",
+            "source": null,
+            "checksum": null
+          },
+          {
+            "name": "proc-macro2",
+            "version": "1.0.107",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+          },
+          {
+            "name": "quote",
+            "version": "1.0.47",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+          },
+          {
+            "name": "regex",
+            "version": "1.13.2",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
+          },
+          {
+            "name": "regex-automata",
+            "version": "0.4.19",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+          },
+          {
+            "name": "regex-syntax",
+            "version": "0.8.12",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+          },
+          {
+            "name": "serde",
+            "version": "1.0.230",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
+          },
+          {
+            "name": "serde_core",
+            "version": "1.0.230",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
+          },
+          {
+            "name": "serde_derive",
+            "version": "1.0.230",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
+          },
+          {
+            "name": "serde_json",
+            "version": "1.0.157",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc"
+          },
+          {
+            "name": "strum",
+            "version": "0.28.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd"
+          },
+          {
+            "name": "strum_macros",
+            "version": "0.28.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "ab85eea0270ee17587ed4156089e10b9e6880ee688791d45a905f5b1ca36f664"
+          },
+          {
+            "name": "syn",
+            "version": "2.0.119",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+          },
+          {
+            "name": "syn",
+            "version": "3.0.10",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+          },
+          {
+            "name": "thiserror",
+            "version": "2.0.21",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+          },
+          {
+            "name": "thiserror-impl",
+            "version": "2.0.21",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+          },
+          {
+            "name": "unicode-ident",
+            "version": "1.0.27",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+          },
+          {
+            "name": "zmij",
+            "version": "1.0.23",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b"
+          }
+        ]
+      },
+      "readme-first": {
+        "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/consumer",
+        "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.91.0/readme-first/target",
+        "manifest_sha256": "cacd1cf661b03ce9ce9735a627bc6e3eb2ff672ffa5aec0bce9f9082856ab1ef",
+        "lock_sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b",
+        "lock_packages": [
+          {
+            "name": "aho-corasick",
+            "version": "1.1.5",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba"
+          },
+          {
+            "name": "heck",
+            "version": "0.5.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "2304e00983f87ffb38b55b444b5e3b60a884b5d30c0fca7d82fe33449bbe55ea"
+          },
+          {
+            "name": "memchr",
+            "version": "2.8.4",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36"
+          },
+          {
+            "name": "mt-release-consumer",
+            "version": "0.0.0",
+            "source": null,
+            "checksum": null
+          },
+          {
+            "name": "music-comp-mt",
+            "version": "0.7.0",
+            "source": null,
+            "checksum": null
+          },
+          {
+            "name": "proc-macro2",
+            "version": "1.0.107",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9"
+          },
+          {
+            "name": "quote",
+            "version": "1.0.47",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001"
+          },
+          {
+            "name": "regex",
+            "version": "1.13.2",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857"
+          },
+          {
+            "name": "regex-automata",
+            "version": "0.4.19",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158"
+          },
+          {
+            "name": "regex-syntax",
+            "version": "0.8.12",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6"
+          },
+          {
+            "name": "strum",
+            "version": "0.28.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "9628de9b8791db39ceda2b119bbe13134770b56c138ec1d3af810d045c04f9bd"
+          },
+          {
+            "name": "strum_macros",
+            "version": "0.28.0",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "ab85eea0270ee17587ed4156089e10b9e6880ee688791d45a905f5b1ca36f664"
+          },
+          {
+            "name": "syn",
+            "version": "2.0.119",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297"
+          },
+          {
+            "name": "syn",
+            "version": "3.0.10",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79"
+          },
+          {
+            "name": "thiserror",
+            "version": "2.0.21",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e"
+          },
+          {
+            "name": "thiserror-impl",
+            "version": "2.0.21",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524"
+          },
+          {
+            "name": "unicode-ident",
+            "version": "1.0.27",
+            "source": "registry+https://github.com/rust-lang/crates.io-index",
+            "checksum": "a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563"
+          }
+        ]
+      }
+    }
+  }
+]

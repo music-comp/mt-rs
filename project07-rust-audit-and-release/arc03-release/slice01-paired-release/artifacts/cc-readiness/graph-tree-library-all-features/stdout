@@ -1,0 +1,236 @@
+music-comp-mt v0.7.0 (/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/release-0.7.x/crates/mt)
+├── regex feature "default"
+│   ├── regex v1.13.2
+│   │   ├── aho-corasick v1.1.5
+│   │   │   └── memchr v2.8.3
+│   │   ├── memchr v2.8.3
+│   │   ├── regex-syntax v0.8.12
+│   │   ├── regex-automata feature "alloc"
+│   │   │   └── regex-automata v0.4.19
+│   │   │       ├── aho-corasick v1.1.5 (*)
+│   │   │       ├── memchr v2.8.3
+│   │   │       └── regex-syntax v0.8.12
+│   │   ├── regex-automata feature "meta"
+│   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   ├── regex-automata feature "nfa-pikevm"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-automata feature "nfa-thompson"
+│   │   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │   │       └── regex-automata feature "alloc" (*)
+│   │   │   └── regex-automata feature "syntax"
+│   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │       └── regex-automata feature "alloc" (*)
+│   │   ├── regex-automata feature "nfa-pikevm" (*)
+│   │   └── regex-automata feature "syntax" (*)
+│   ├── regex feature "perf"
+│   │   ├── regex v1.13.2 (*)
+│   │   ├── regex feature "perf-backtrack"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   └── regex-automata feature "nfa-backtrack"
+│   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │       └── regex-automata feature "nfa-thompson" (*)
+│   │   ├── regex feature "perf-cache"
+│   │   │   └── regex v1.13.2 (*)
+│   │   ├── regex feature "perf-dfa"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   └── regex-automata feature "hybrid"
+│   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │       ├── regex-automata feature "alloc" (*)
+│   │   │       └── regex-automata feature "nfa-thompson" (*)
+│   │   ├── regex feature "perf-inline"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   └── regex-automata feature "perf-inline"
+│   │   │       └── regex-automata v0.4.19 (*)
+│   │   ├── regex feature "perf-literal"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   └── regex-automata feature "perf-literal"
+│   │   │       ├── regex-automata v0.4.19 (*)
+│   │   │       ├── regex-automata feature "perf-literal-multisubstring"
+│   │   │       │   └── regex-automata v0.4.19 (*)
+│   │   │       └── regex-automata feature "perf-literal-substring"
+│   │   │           ├── regex-automata v0.4.19 (*)
+│   │   │           └── aho-corasick feature "perf-literal"
+│   │   │               └── aho-corasick v1.1.5 (*)
+│   │   └── regex feature "perf-onepass"
+│   │       ├── regex v1.13.2 (*)
+│   │       └── regex-automata feature "dfa-onepass"
+│   │           ├── regex-automata v0.4.19 (*)
+│   │           └── regex-automata feature "nfa-thompson" (*)
+│   ├── regex feature "std"
+│   │   ├── regex v1.13.2 (*)
+│   │   ├── aho-corasick feature "std"
+│   │   │   ├── aho-corasick v1.1.5 (*)
+│   │   │   └── memchr feature "std"
+│   │   │       ├── memchr v2.8.3
+│   │   │       └── memchr feature "alloc"
+│   │   │           └── memchr v2.8.3
+│   │   ├── memchr feature "std" (*)
+│   │   ├── regex-automata feature "std"
+│   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   ├── aho-corasick feature "std" (*)
+│   │   │   ├── memchr feature "std" (*)
+│   │   │   ├── regex-automata feature "alloc" (*)
+│   │   │   └── regex-syntax feature "std"
+│   │   │       └── regex-syntax v0.8.12
+│   │   └── regex-syntax feature "std" (*)
+│   ├── regex feature "unicode"
+│   │   ├── regex v1.13.2 (*)
+│   │   ├── regex feature "unicode-age"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   ├── regex-automata feature "unicode-age"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-syntax feature "unicode-age"
+│   │   │   │       └── regex-syntax v0.8.12
+│   │   │   └── regex-syntax feature "unicode-age" (*)
+│   │   ├── regex feature "unicode-bool"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   ├── regex-automata feature "unicode-bool"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-syntax feature "unicode-bool"
+│   │   │   │       └── regex-syntax v0.8.12
+│   │   │   └── regex-syntax feature "unicode-bool" (*)
+│   │   ├── regex feature "unicode-case"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   ├── regex-automata feature "unicode-case"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-syntax feature "unicode-case"
+│   │   │   │       └── regex-syntax v0.8.12
+│   │   │   └── regex-syntax feature "unicode-case" (*)
+│   │   ├── regex feature "unicode-gencat"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   ├── regex-automata feature "unicode-gencat"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-syntax feature "unicode-gencat"
+│   │   │   │       └── regex-syntax v0.8.12
+│   │   │   └── regex-syntax feature "unicode-gencat" (*)
+│   │   ├── regex feature "unicode-perl"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   ├── regex-automata feature "unicode-perl"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-syntax feature "unicode-perl"
+│   │   │   │       └── regex-syntax v0.8.12
+│   │   │   ├── regex-automata feature "unicode-word-boundary"
+│   │   │   │   └── regex-automata v0.4.19 (*)
+│   │   │   └── regex-syntax feature "unicode-perl" (*)
+│   │   ├── regex feature "unicode-script"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   ├── regex-automata feature "unicode-script"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-syntax feature "unicode-script"
+│   │   │   │       └── regex-syntax v0.8.12
+│   │   │   └── regex-syntax feature "unicode-script" (*)
+│   │   ├── regex feature "unicode-segment"
+│   │   │   ├── regex v1.13.2 (*)
+│   │   │   ├── regex-automata feature "unicode-segment"
+│   │   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   │   └── regex-syntax feature "unicode-segment"
+│   │   │   │       └── regex-syntax v0.8.12
+│   │   │   └── regex-syntax feature "unicode-segment" (*)
+│   │   ├── regex-automata feature "unicode"
+│   │   │   ├── regex-automata v0.4.19 (*)
+│   │   │   ├── regex-automata feature "unicode-age" (*)
+│   │   │   ├── regex-automata feature "unicode-bool" (*)
+│   │   │   ├── regex-automata feature "unicode-case" (*)
+│   │   │   ├── regex-automata feature "unicode-gencat" (*)
+│   │   │   ├── regex-automata feature "unicode-perl" (*)
+│   │   │   ├── regex-automata feature "unicode-script" (*)
+│   │   │   ├── regex-automata feature "unicode-segment" (*)
+│   │   │   ├── regex-automata feature "unicode-word-boundary" (*)
+│   │   │   └── regex-syntax feature "unicode"
+│   │   │       ├── regex-syntax v0.8.12
+│   │   │       ├── regex-syntax feature "unicode-age" (*)
+│   │   │       ├── regex-syntax feature "unicode-bool" (*)
+│   │   │       ├── regex-syntax feature "unicode-case" (*)
+│   │   │       ├── regex-syntax feature "unicode-gencat" (*)
+│   │   │       ├── regex-syntax feature "unicode-perl" (*)
+│   │   │       ├── regex-syntax feature "unicode-script" (*)
+│   │   │       └── regex-syntax feature "unicode-segment" (*)
+│   │   └── regex-syntax feature "unicode" (*)
+│   └── regex-syntax feature "default"
+│       ├── regex-syntax v0.8.12
+│       ├── regex-syntax feature "std" (*)
+│       └── regex-syntax feature "unicode" (*)
+├── serde feature "default"
+│   ├── serde v1.0.230
+│   │   ├── serde_core feature "result"
+│   │   │   └── serde_core v1.0.230
+│   │   └── serde_derive feature "default"
+│   │       └── serde_derive v1.0.230 (proc-macro)
+│   │           ├── proc-macro2 feature "proc-macro"
+│   │           │   └── proc-macro2 v1.0.107
+│   │           │       └── unicode-ident feature "default"
+│   │           │           └── unicode-ident v1.0.27
+│   │           ├── quote feature "proc-macro"
+│   │           │   ├── quote v1.0.47
+│   │           │   │   └── proc-macro2 v1.0.107 (*)
+│   │           │   └── proc-macro2 feature "proc-macro" (*)
+│   │           ├── syn feature "clone-impls"
+│   │           │   └── syn v3.0.10
+│   │           │       ├── proc-macro2 v1.0.107 (*)
+│   │           │       ├── quote v1.0.47 (*)
+│   │           │       └── unicode-ident feature "default" (*)
+│   │           ├── syn feature "derive"
+│   │           │   └── syn v3.0.10 (*)
+│   │           ├── syn feature "parsing"
+│   │           │   └── syn v3.0.10 (*)
+│   │           ├── syn feature "printing"
+│   │           │   └── syn v3.0.10 (*)
+│   │           └── syn feature "proc-macro"
+│   │               ├── syn v3.0.10 (*)
+│   │               ├── proc-macro2 feature "proc-macro" (*)
+│   │               └── quote feature "proc-macro" (*)
+│   └── serde feature "std"
+│       ├── serde v1.0.230 (*)
+│       └── serde_core feature "std"
+│           └── serde_core v1.0.230
+├── serde feature "derive"
+│   ├── serde v1.0.230 (*)
+│   └── serde feature "serde_derive"
+│       └── serde v1.0.230 (*)
+├── strum feature "default"
+│   ├── strum v0.28.0
+│   └── strum feature "std"
+│       └── strum v0.28.0
+├── strum_macros feature "default"
+│   └── strum_macros v0.28.0 (proc-macro)
+│       ├── proc-macro2 feature "default"
+│       │   ├── proc-macro2 v1.0.107 (*)
+│       │   └── proc-macro2 feature "proc-macro" (*)
+│       ├── quote feature "default"
+│       │   ├── quote v1.0.47 (*)
+│       │   └── quote feature "proc-macro" (*)
+│       ├── heck feature "default"
+│       │   └── heck v0.5.0
+│       ├── syn feature "default"
+│       │   ├── syn v2.0.119
+│       │   │   ├── proc-macro2 v1.0.107 (*)
+│       │   │   ├── quote v1.0.47 (*)
+│       │   │   └── unicode-ident feature "default" (*)
+│       │   ├── syn feature "clone-impls"
+│       │   │   └── syn v2.0.119 (*)
+│       │   ├── syn feature "derive"
+│       │   │   └── syn v2.0.119 (*)
+│       │   ├── syn feature "parsing"
+│       │   │   └── syn v2.0.119 (*)
+│       │   ├── syn feature "printing"
+│       │   │   └── syn v2.0.119 (*)
+│       │   └── syn feature "proc-macro"
+│       │       ├── syn v2.0.119 (*)
+│       │       ├── proc-macro2 feature "proc-macro" (*)
+│       │       └── quote feature "proc-macro" (*)
+│       └── syn feature "parsing" (*)
+└── thiserror feature "default"
+    ├── thiserror v2.0.21
+    │   └── thiserror-impl feature "default"
+    │       └── thiserror-impl v2.0.21 (proc-macro)
+    │           ├── proc-macro2 feature "default" (*)
+    │           ├── quote feature "default" (*)
+    │           └── syn feature "default"
+    │               ├── syn v3.0.10 (*)
+    │               ├── syn feature "clone-impls" (*)
+    │               ├── syn feature "derive" (*)
+    │               ├── syn feature "parsing" (*)
+    │               ├── syn feature "printing" (*)
+    │               └── syn feature "proc-macro" (*)
+    └── thiserror feature "std"
+        └── thiserror v2.0.21 (*)

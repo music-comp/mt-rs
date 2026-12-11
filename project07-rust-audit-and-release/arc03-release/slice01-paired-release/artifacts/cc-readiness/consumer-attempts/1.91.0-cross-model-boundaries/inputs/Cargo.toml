@@ -1,0 +1,20 @@
+[package]
+name = "mt-release-consumer"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+music-comp-mt = { path = "/private/tmp/mt-rs-release07-cc-target/msrv/extracted/music-comp-mt-0.7.0", default-features = false, features = ["midi", "serde"] }
+serde = "1"
+serde_json = "1.0.157"
+
+[[bin]]
+name = "cross-owner"
+path = "src/bin/cross-owner.rs"
+
+[[bin]]
+name = "model-boundaries"
+path = "src/bin/model-boundaries.rs"

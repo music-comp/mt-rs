@@ -1,0 +1,39 @@
+0.7.0 hardens the core music-theory APIs and Open Tone Harmony, with explicit distinctions between pitch-class sets, ordered stacks and registered voices. The README and repository library skill provide worked examples and maintenance guidance across the library and CLI.
+
+## Breaking changes
+
+- **OTH octave inputs now use scientific pitch notation.** `quintal_root` and `quartal_root` take signed scientific octaves: C4 is MIDI 60; octave −1 covers MIDI 0–11. To preserve pitches from an old numeric octave block `b`, use scientific octave `b − 1`, widening before subtraction and checking the signed range. Old block 4 becomes scientific octave 3. Absolute MIDI inputs retain their values.
+- Use `PcStack`/`StackKind` and `PcChord::quintal_stack`, `quartal_stack`, or `quartal_stack_from_quintal` for the intended ordered traversal. Removed `quintal_reading`/`quartal_reading` helpers must be replaced according to that meaning. Physical MIDI gaps remain on the voicing types. Replace free `to_quartal` with `QuartalVoicedChord::from_voiced`; use `into_voiced` to recover the carrier.
+- Physical note production and affected constructors/operations return checked `Result` values. Handle failures from `Notes`, MIDI conversion, voice assignment, figured bass and counterpoint input validation. Unsupported spelling, finite MIDI overflow and mismatched voice lengths produce errors.
+- Invariant-bearing chord, scale, OTH and harmonization values use checked construction, mutation and accessors. `Harmonization::new` derives movement costs; use `chords()`, `per_step_movements()` and `total_movement()` rather than editing result fields. Optional serde validates each supported model's own contract; malformed dependent state and forged caches are rejected where that model promises validation.
+- Generic voice movements use signed `i16` values and `u64` totals. OTH movement edges use `u32` and checked aggregate totals use `u64`.
+- CLI JSON `prime_form` now contains the actual transposition/inversion prime form. The added `representative_pcs` field retains the orbit representative previously returned there. For Q777 these are `[0,2,5,7]` and `[0,2,7,9]` respectively.
+- Both packages require Rust 1.91.0. The workspace tracks its reviewed lockfile and uses locked validation. The library keeps empty default features, with optional `midi` and `serde` support.
+- Local `make build` copies the executable into `<CARGO_TARGET_DIR>/bin` (`target/bin` by default). Build and documentation outputs follow the selected target directory.
+
+## Correctness and usability
+
+- Core producers keep chosen spellings, written octaves, signed sound and checked MIDI conversions consistent, including Cb/B# octave carry, descending compound intervals and full accidental ranges. Chord naming retains its documented single-accidental/canonical pitch-class fallback; it does not promise every theoretical letter spelling. Notation parsing preserves documented prefix/default rules and correct UTF-8 match origins.
+- OTH sets, selected fifth/fourth traversals, physical voicings and dual readings have distinct contracts. Independent quartal selection can differ from the dual of a selected quintal stack. Normal-order packing, prime form, interval vectors and the supported Forte subset retain their separate meanings.
+- Normalized undirected betweenness is corrected while topology, graph distances and geodesic counts are preserved. The manual distinguishes graph paths from physical movement.
+- Harmonization validates raw and transformed melody requests before search, filters expected finite placement failures, and ranks its selected playable candidates with deterministic ties and honest cached costs. Figured bass realizes exact numeric figures and key-relative alterations. Counterpoint applies its documented five predicates using written intervals and signed motion.
+- CLI Orbit filters accept exact names with case/outer-whitespace handling. Help/version and application output handle I/O failures consistently. Verification labels the known informational collision explicitly: uniqueness did not pass.
+- All six examples retain their purposes. MIDI exporters check keys, durations and tempos before narrowing or opening the destination. A one-vertex geodesic requires matching physical endpoints. The ridge report preserves its explicitly falsified exploratory claim.
+- Native coverage uses the command's actual failure status and a 90% line threshold. Packaging, licenses, dependency resolution, isolated feature checks and exact-MSRV CI have been reconciled.
+
+## Documentation and validation
+
+The checked-in library skill covers use, learning, teaching and maintenance with complete examples, source/test maps and portable contributor workflows. [Library field manual](https://github.com/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/SKILL.md).
+
+The [Main CI run for the integrated `b5fc62a` commit](https://github.com/music-comp/mt-rs/actions/runs/48690359811) passes all six jobs: stable Linux, macOS and Windows; Rust 1.91.0; lint/docs; and the 90% native line-coverage gate (96.43% observed). The workspace all-feature suite has 1,057 passing tests including doctests; separate library feature states have 970 default, 976 MIDI, 991 serde and 997 MIDI-plus-serde passing tests, each with its 53 doctests. The first complete Rust program in the repository README also compiles and executes as a standalone default-feature consumer against each final extracted library archive.
+
+Both final packages were produced from clean `b5fc62a80ecf242abe8596e52b31655f44e3589a` with online `cargo package --workspace --all-features --locked` under stable 1.100.1 and exact MSRV 1.91.0; both commands extracted and built both packages successfully. Each archive's complete member list was inspected. All Source-backed members match the accepted Git bytes, including tests, fixtures, nested examples, support files, both MIT licenses and the full README. The normalized manifests, original manifests, generated locks and Cargo VCS metadata were parsed separately. Each archive records the reviewed commit and package path; Cargo omits `dirty` for these clean packages. The CLI dependency is registry-shaped `music-comp-mt = 0.7.0` with `serde`, and its generated lock's library checksum matches the library archive produced by the same toolchain.
+
+| Toolchain | Library archive SHA-256 | CLI archive SHA-256 | Members |
+| --- | --- | --- | ---: |
+| Stable 1.100.1 | `e32a6639c68b104f16926da1e9cbd07db4237e46021d902e7b5dfecfe8b59b66` | `0664992f81a0469957ce82ecb705904b587f5c448de465b62c29e42fb21c16f3` | 158 + 9 |
+| MSRV 1.91.0 | `2c920e4658e83a7f71aaaa26a7d30cf214326c4dc9e29e8031f0cae1ccb9e7fc` | `6abb549d8a2f99fb8baecc1460cb5577b0f96118e5991dc3f5fc2e5549a8ba9f` | 158 + 9 |
+
+The archive hashes are toolchain-specific; no cross-toolchain byte identity is assumed. External consumers linked directly to each extracted library and passed under both toolchains. They exercised the accepted cross-owner behavior and twelve checked serde-model families, the OTH quintal C–G–D–A ordered traversal and reversed dual, the distinct C–F–Bb–Eb quartal traversal, scientific octave 4/C4 = MIDI 60 and octave −1 at MIDI 0, checked range errors, B-sharp/C signed sound with checked MIDI, and prime form versus the sorted orbit representative. The first README Rust program ran as its own binary against each archive with the library's empty default feature set. A fresh online `cargo audit --file Cargo.lock` using cargo-audit 0.23.0 scanned all 46 locked dependencies against RustSec database commit `b6bd079d7ce4e1ea314929f0f34728f9a4bef488` and exited successfully without advisory output.
+
+The documented counterpoint subset, finite harmonization candidate policy and supported Forte catalogue remain the scope of those APIs. Their successful results do not certify every musical style or convention.

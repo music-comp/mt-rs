@@ -1,0 +1,58 @@
+{
+  "toolchain": "1.100.1",
+  "consumer": "readme-first",
+  "label": "lock",
+  "argv": [
+    "cargo",
+    "+1.100.1",
+    "generate-lockfile",
+    "--manifest-path",
+    "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/consumer/Cargo.toml"
+  ],
+  "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/consumer",
+  "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/consumer/Cargo.toml",
+  "target": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/target",
+  "env": {
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers/1.100.1/readme-first/target",
+    "CARGO_NET_OFFLINE": "false",
+    "CARGO_TERM_COLOR": "never",
+    "RUSTFLAGS": ""
+  },
+  "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+  "inputs_before": [
+    {
+      "path": "Cargo.toml",
+      "bytes": 250,
+      "sha256": "094b831863eb6fbea3597f62b7c11dfdf06a64276a06754f6af4e19305b21bca"
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 1621,
+      "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+    }
+  ],
+  "started_utc": "2026-12-11T01:41:12.794243+00:00",
+  "exit": 0,
+  "finished_utc": "2026-12-11T01:41:13.104539+00:00",
+  "stdout_bytes": 0,
+  "stderr_bytes": 85,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "ae64f7bf52d7fabb39ce7f8720d1c2e04a0e9772550bccb58431649a5ab3b620",
+  "inputs_after": [
+    {
+      "path": "Cargo.lock",
+      "bytes": 3769,
+      "sha256": "e45a4f482ae6e3eaeac58ad4844f1a3531ba46ea8d93bdf810f16bde3fa6b64b"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 250,
+      "sha256": "094b831863eb6fbea3597f62b7c11dfdf06a64276a06754f6af4e19305b21bca"
+    },
+    {
+      "path": "src/main.rs",
+      "bytes": 1621,
+      "sha256": "500679814a27aa04c2c33f6c9fd28e744e0c783cbe1926802c8fd4518a5d01ed"
+    }
+  ]
+}

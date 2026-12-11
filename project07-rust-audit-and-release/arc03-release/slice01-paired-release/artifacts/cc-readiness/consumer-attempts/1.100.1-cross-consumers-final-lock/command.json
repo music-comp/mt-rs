@@ -1,0 +1,68 @@
+{
+  "toolchain": "1.100.1",
+  "consumer": "cross-consumers-final",
+  "label": "lock",
+  "argv": [
+    "cargo",
+    "+1.100.1",
+    "generate-lockfile",
+    "--manifest-path",
+    "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml"
+  ],
+  "cwd": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer",
+  "manifest": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/consumer/Cargo.toml",
+  "target": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+  "env": {
+    "CARGO_TARGET_DIR": "/private/tmp/mt-rs-release07-cc-target/consumers-final/1.100.1/cross/target",
+    "CARGO_NET_OFFLINE": "false",
+    "CARGO_TERM_COLOR": "never",
+    "RUSTFLAGS": "-D warnings"
+  },
+  "ambient_env_or_credentials": "inherited but not displayed or read; cargo run only resolves/builds this consumer",
+  "inputs_before": [
+    {
+      "path": "Cargo.toml",
+      "bytes": 449,
+      "sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f"
+    },
+    {
+      "path": "src/bin/cross-owner.rs",
+      "bytes": 7835,
+      "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+    },
+    {
+      "path": "src/bin/model-boundaries.rs",
+      "bytes": 4945,
+      "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+    }
+  ],
+  "started_utc": "2026-12-11T01:46:42.803631+00:00",
+  "exit": 0,
+  "finished_utc": "2026-12-11T01:46:43.209151+00:00",
+  "stdout_bytes": 0,
+  "stderr_bytes": 85,
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stderr_sha256": "e93b589a9d5ee4cc0c3aa332c938dec1a3d034b600c63251d2e455ca87cd4188",
+  "inputs_after": [
+    {
+      "path": "Cargo.lock",
+      "bytes": 5183,
+      "sha256": "4052eae75b44686b6ce8fa8c2a23d97699582e6eb72095c5815e03be62fa36c4"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 449,
+      "sha256": "35b63373251331c8a07b4d678e23eced90c81b8c4a417c06e7831a1ec43f783f"
+    },
+    {
+      "path": "src/bin/cross-owner.rs",
+      "bytes": 7835,
+      "sha256": "b7c5df001df5071e818ebfe35e6ee256caba38ae9338c32457a15cfa16d98c47"
+    },
+    {
+      "path": "src/bin/model-boundaries.rs",
+      "bytes": 4945,
+      "sha256": "5d7526fd73c1b8608aeb7ce29621cdcd115abc4de814c53c14558a6fd85db685"
+    }
+  ]
+}

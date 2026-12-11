@@ -1,0 +1,44 @@
+{
+  "observed_utc": "2026-12-11T01:47:28.602698+00:00",
+  "records": [
+    {
+      "argv": [
+        "cargo",
+        "audit",
+        "--version"
+      ],
+      "exit": 0,
+      "stdout": "cargo-audit-audit 0.23.0\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/oubiwann/.cargo/advisory-db",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit": 0,
+      "stdout": "b6bd079d7ce4e1ea314929f0f34728f9a4bef488\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "git",
+        "-C",
+        "/Users/oubiwann/.cargo/advisory-db",
+        "log",
+        "-1",
+        "--format=%H %cI %s"
+      ],
+      "exit": 0,
+      "stdout": "b6bd079d7ce4e1ea314929f0f34728f9a4bef488 2026-12-10T09:44:54+01:00 Assigned RUSTSEC-2026-0663 to gotatun, RUSTSEC-2026-0664 to ark-crypto-primitives, RUSTSEC-2026-0665 to lettre, RUSTSEC-2026-0666 to lettre, RUSTSEC-2026-0667 to lettre, RUSTSEC-2026-0668 to lettre, RUSTSEC-2026-0669 to lettre and 2 more\n",
+      "stderr": ""
+    }
+  ],
+  "database_commit": "b6bd079d7ce4e1ea314929f0f34728f9a4bef488",
+  "database_tip": "b6bd079d7ce4e1ea314929f0f34728f9a4bef488 2026-12-10T09:44:54+01:00 Assigned RUSTSEC-2026-0663 to gotatun, RUSTSEC-2026-0664 to ark-crypto-primitives, RUSTSEC-2026-0665 to lettre, RUSTSEC-2026-0666 to lettre, RUSTSEC-2026-0667 to lettre, RUSTSEC-2026-0668 to lettre, RUSTSEC-2026-0669 to lettre and 2 more",
+  "audit_run": "audit/command.json",
+  "advisory_scan_interpretation": "cargo audit exited 0, scanned all 46 locked dependencies, and emitted no advisory finding text; its complete stderr/stdout are preserved"
+}
