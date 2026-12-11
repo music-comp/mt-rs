@@ -1,0 +1,1159 @@
+{
+  "payload": {
+    "codeViewBlobRoute": {
+      "csv": null,
+      "csvError": null,
+      "headerInfo": {
+        "toc": [
+          {
+            "level": 1,
+            "text": "mt-rs library",
+            "anchor": "mt-rs-library",
+            "htmlText": "mt-rs library"
+          }
+        ]
+      },
+      "issueTemplate": null,
+      "discussionTemplate": null,
+      "richText": "<article class=\"markdown-body entry-content container-lg\" itemprop=\"text\"><markdown-accessiblity-table><table>\n  <tbody>\n  <tr>\n    <th>name</th>\n    <td>mt-rs-library</td>\n  </tr>\n  <tr>\n    <th>description</th>\n    <td>Use, learn, teach and maintain this repository's music-comp-mt Rust library and mt CLI, with source-grounded music theory, Open Tone Harmony and repository workflows.</td>\n  </tr>\n  </tbody>\n</table></markdown-accessiblity-table>\n\n<div class=\"markdown-heading\" dir=\"auto\"><h1 tabindex=\"-1\" class=\"heading-element\" dir=\"auto\">mt-rs library</h1><a id=\"user-content-mt-rs-library\" class=\"anchor\" aria-label=\"Permalink: mt-rs library\" href=\"#mt-rs-library\"><svg data-component=\"Octicon\" class=\"octicon octicon-link\" viewBox=\"0 0 16 16\" version=\"1.1\" width=\"16\" height=\"16\" aria-hidden=\"true\"><path d=\"m7.775 3.275 1.25-1.25a3.5 3.5 0 1 1 4.95 4.95l-2.5 2.5a3.5 3.5 0 0 1-4.95 0 .751.751 0 0 1 .018-1.042.751.751 0 0 1 1.042-.018 1.998 1.998 0 0 0 2.83 0l2.5-2.5a2.002 2.002 0 0 0-2.83-2.83l-1.25 1.25a.751.751 0 0 1-1.042-.018.751.751 0 0 1-.018-1.042Zm-4.69 9.64a1.998 1.998 0 0 0 2.83 0l1.25-1.25a.751.751 0 0 1 1.042.018.751.751 0 0 1 .018 1.042l-1.25 1.25a3.5 3.5 0 1 1-4.95-4.95l2.5-2.5a3.5 3.5 0 0 1 4.95 0 .751.751 0 0 1-.018 1.042.751.751 0 0 1-1.042.018 1.998 1.998 0 0 0-2.83 0l-2.5 2.5a1.998 1.998 0 0 0 0 2.83Z\"></path></svg></a></div>\n<p dir=\"auto\">Use this field manual to choose the right musical representation, follow the actual public API and find the source and tests that own its behavior. Read the guide for the task; follow its dependencies when a representation or failure boundary matters. Ordinary use and teaching work from the checked-in files without a global skill installation.</p>\n<p dir=\"auto\">For first use, start with <a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/01-orientation.md\">orientation</a>. For teaching, start with <a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/02-representations.md\">representations</a> and work through the topic's complete examples. For a change, read the affected topic and <a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/12-maintenance-and-release.md\">maintenance</a>, then inspect current code and tests before deciding the implementation. Rust authoring also uses applicable available Rust guidance or authoritative Rust sources; the manual supplies repository knowledge.</p>\n<markdown-accessiblity-table><table>\n<thead>\n<tr>\n<th>Task</th>\n<th>Guide</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Choose packages, features, library imports or commands</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/01-orientation.md\">Orientation</a></td>\n</tr>\n<tr>\n<td>Preserve spelling, register and sound; cross a MIDI boundary</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/02-representations.md\">Representations</a></td>\n</tr>\n<tr>\n<td>Build, parse, recognize or mutate chords/scales and compute intervals</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/03-core-and-parsing.md\">Core and parsing</a></td>\n</tr>\n<tr>\n<td>Find common tones, label harmony or transform major/minor triads</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/04-harmony-and-analysis.md\">Harmony and analysis</a></td>\n</tr>\n<tr>\n<td>Distinguish OTH pitch-class set, named stack walk and physical voicing</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/05-oth-sets-and-stacks.md\">OTH sets and stacks</a></td>\n</tr>\n<tr>\n<td>Use inversion fibers, graph paths, duality or centrality</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/06-oth-fibers-and-geometry.md\">Fibers and geometry</a></td>\n</tr>\n<tr>\n<td>Interpret cyclic modes, parent collections, regions and pathways</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/07-oth-modes-and-functional-views.md\">Modes and functional views</a></td>\n</tr>\n<tr>\n<td>Compute normal order, prime form, interval vectors or Forte labels</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/08-set-class.md\">Set class</a></td>\n</tr>\n<tr>\n<td>Assign generic voices or find ranked OTH melody harmonizations</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/09-assignment-and-harmonization.md\">Assignment and harmonization</a></td>\n</tr>\n<tr>\n<td>Realize numeric figures or check the documented two-voice subset</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/10-figured-bass-and-counterpoint.md\">Figured bass and counterpoint</a></td>\n</tr>\n<tr>\n<td>Run mt, consume its JSON or export example MIDI</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/11-cli-and-midi-examples.md\">CLI and MIDI examples</a></td>\n</tr>\n<tr>\n<td>Debug, extend, test, package or release this workspace</td>\n<td><a href=\"/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/guides/12-maintenance-and-release.md\">Maintenance and release</a></td>\n</tr>\n</tbody>\n</table></markdown-accessiblity-table>\n<p dir=\"auto\">Keep these distinctions explicit when explaining results or designing an adapter:</p>\n<ul dir=\"auto\">\n<li><code>Pitch</code> stores spelling; <code>Note</code> adds written register. Signed absolute sound can exceed MIDI. <code>Note</code> equality preserves spelling and written octave.</li>\n<li><code>PcChord</code> is a sorted four-PC set. <code>PcStack</code> preserves an ordered, validated quintal or quartal walk. <code>VoicedChord</code> stores ascending finite MIDI voices. Names such as legacy <code>pure_quartal_stack</code> do not establish an ordered return type: inspect the actual type.</li>\n<li>Importing a shared type through <code>quartal</code> does not change that type's method semantics. An independently selected quartal walk can differ from the dual of the selected quintal walk.</li>\n<li>Scientific octave 4 places C at MIDI 60, including public OTH root constructors. Opposite-direction fibers, physical octave alignment, cyclic modes and graph nodes each have their own equivalence relation.</li>\n<li>Constructor-validated models differ from passive requests/reports/error records. Optional serde preserves each owner's contract; a diagnostic's recorded bad value need not itself be valid input.</li>\n</ul>\n<p dir=\"auto\">Choose scope from the request and current repository instructions. Historical planning records supply provenance; archived commands are historical evidence. The guides' source/test anchors identify where to recheck behavior as the repository changes.</p>\n</article>",
+      "richTextTruncated": false,
+      "renderedFileInfo": null,
+      "symbols": {
+        "timed_out": false,
+        "not_analyzed": false,
+        "symbols": [
+          {
+            "name": "mt-rs library",
+            "fully_qualified_name": "mt-rs library",
+            "kind": "section_1",
+            "ident_start": 211,
+            "ident_end": 224,
+            "extent_start": 209,
+            "extent_end": 3942,
+            "ident_utf16": {
+              "start": {
+                "line_number": 5,
+                "utf16_col": 2
+              },
+              "end": {
+                "line_number": 5,
+                "utf16_col": 15
+              }
+            },
+            "extent_utf16": {
+              "start": {
+                "line_number": 5,
+                "utf16_col": 0
+              },
+              "end": {
+                "line_number": 35,
+                "utf16_col": 0
+              }
+            }
+          }
+        ]
+      }
+    },
+    "codeViewLayoutRoute": {
+      "repo": {
+        "id": 1187320587,
+        "defaultBranch": "main",
+        "name": "mt-rs",
+        "ownerLogin": "music-comp",
+        "currentUserCanPush": false,
+        "isFork": true,
+        "isEmpty": false,
+        "createdAt": "2026-03-20T15:36:37.000Z",
+        "ownerAvatar": "https://avatars.githubusercontent.com/u/255628285?v=4",
+        "public": true,
+        "private": false,
+        "isOrgOwned": true,
+        "isArchived": false
+      },
+      "currentUser": null,
+      "uploadToken": "xJnc6gQVhV_0lIl3v0ZekAqvAeg1iXk_5YXpKK3bhHov_GEg6gZTbzp4GXLMmCPyEMddUyG6D_X7lWHaAZwgtw",
+      "allShortcutsEnabled": false,
+      "treeExpanded": true,
+      "path": "docs/skills/library/SKILL.md",
+      "symbolsExpanded": false,
+      "refInfo": {
+        "name": "release/0.7.x",
+        "listCacheKey": "v0:1796768530.0",
+        "canEdit": false,
+        "currentOid": "b5fc62a80ecf242abe8596e52b31655f44e3589a"
+      },
+      "helpUrl": "https://docs.github.com",
+      "githubDevUrl": null
+    },
+    "codeViewFileTreeLayoutRoute": {
+      "fileTree": {
+        "docs/skills/library": {
+          "items": [
+            {
+              "name": "guides",
+              "path": "docs/skills/library/guides",
+              "contentType": "directory"
+            },
+            {
+              "name": "SKILL.md",
+              "path": "docs/skills/library/SKILL.md",
+              "contentType": "file"
+            }
+          ],
+          "totalCount": 2
+        },
+        "docs/skills": {
+          "items": [
+            {
+              "name": "library",
+              "path": "docs/skills/library",
+              "contentType": "directory"
+            }
+          ],
+          "totalCount": 1
+        },
+        "docs": {
+          "items": [
+            {
+              "name": "skills",
+              "path": "docs/skills",
+              "contentType": "directory"
+            }
+          ],
+          "totalCount": 1
+        },
+        "": {
+          "items": [
+            {
+              "name": ".github",
+              "path": ".github",
+              "contentType": "directory"
+            },
+            {
+              "name": "assets",
+              "path": "assets",
+              "contentType": "directory"
+            },
+            {
+              "name": "crates",
+              "path": "crates",
+              "contentType": "directory"
+            },
+            {
+              "name": "docs",
+              "path": "docs",
+              "contentType": "directory"
+            },
+            {
+              "name": ".gitignore",
+              "path": ".gitignore",
+              "contentType": "file"
+            },
+            {
+              "name": "CLAUDE.md",
+              "path": "CLAUDE.md",
+              "contentType": "file"
+            },
+            {
+              "name": "Cargo.lock",
+              "path": "Cargo.lock",
+              "contentType": "file"
+            },
+            {
+              "name": "Cargo.toml",
+              "path": "Cargo.toml",
+              "contentType": "file"
+            },
+            {
+              "name": "LICENSE",
+              "path": "LICENSE",
+              "contentType": "file"
+            },
+            {
+              "name": "Makefile",
+              "path": "Makefile",
+              "contentType": "file"
+            },
+            {
+              "name": "README.md",
+              "path": "README.md",
+              "contentType": "file"
+            },
+            {
+              "name": "rust-toolchain.toml",
+              "path": "rust-toolchain.toml",
+              "contentType": "file"
+            }
+          ],
+          "totalCount": 12
+        }
+      },
+      "fileTreeProcessingTime": 98.322221,
+      "foldersToFetch": [],
+      "refName": "release/0.7.x"
+    },
+    "codeViewBlobLayoutRoute": {
+      "codeLineWrapEnabled": false,
+      "refInfo": {
+        "name": "release/0.7.x",
+        "listCacheKey": "v0:1796768530.0",
+        "canEdit": false,
+        "refType": "branch",
+        "currentOid": "b5fc62a80ecf242abe8596e52b31655f44e3589a",
+        "canEditOnDefaultBranch": false,
+        "fileExistsOnDefault": false
+      },
+      "path": "docs/skills/library/SKILL.md",
+      "blob": {
+        "copilotSWEAgentEnabled": false,
+        "dependabotInfo": {
+          "showConfigurationBanner": false,
+          "configFilePath": null,
+          "networkDependabotPath": "/music-comp/mt-rs/network/updates",
+          "dismissConfigurationNoticePath": "/settings/dismiss-notice/dependabot_configuration_notice",
+          "configurationNoticeDismissed": null
+        },
+        "displayName": "SKILL.md",
+        "displayUrl": "https://github.com/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/SKILL.md?raw=true",
+        "headerInfo": {
+          "blobSize": "3.85 KB",
+          "deleteTooltip": "You must be signed in to make or propose changes",
+          "editTooltip": "You must be signed in to make or propose changes",
+          "ghDesktopPath": "https://desktop.github.com",
+          "isGitLfs": false,
+          "onBranch": true,
+          "shortPath": "a39f746",
+          "siteNavLoginPath": "/login?return_to=https%3A%2F%2Fgithub.com%2Fmusic-comp%2Fmt-rs%2Fblob%2Frelease%2F0.7.x%2Fdocs%2Fskills%2Flibrary%2FSKILL.md",
+          "isCSV": false,
+          "isRichtext": true,
+          "lineInfo": {
+            "truncatedLoc": "35",
+            "truncatedSloc": "28"
+          },
+          "mode": "file"
+        },
+        "image": false,
+        "isCodeownersFile": null,
+        "isPlain": false,
+        "isValidLegacyIssueTemplate": false,
+        "isIssueTemplate": false,
+        "isDiscussionTemplate": false,
+        "language": "Markdown",
+        "languageID": 222,
+        "large": false,
+        "planSupportInfo": {
+          "repoIsFork": null,
+          "repoOwnedByCurrentUser": null,
+          "requestFullPath": "/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/SKILL.md",
+          "showFreeOrgGatedFeatureMessage": null,
+          "showPlanSupportBanner": null,
+          "upgradeDataAttributes": null,
+          "upgradePath": null
+        },
+        "publishBannersInfo": {
+          "dismissActionNoticePath": "/settings/dismiss-notice/publish_action_from_dockerfile",
+          "releasePath": "/music-comp/mt-rs/releases/new?marketplace=true",
+          "showPublishActionBanner": false
+        },
+        "rawBlobUrl": "https://github.com/music-comp/mt-rs/raw/refs/heads/release/0.7.x/docs/skills/library/SKILL.md",
+        "renderImageOrRaw": false,
+        "shortPath": null,
+        "symbolsEnabled": true,
+        "tabSize": 4,
+        "topBannersInfo": {
+          "overridingGlobalFundingFile": false,
+          "globalPreferredFundingPath": null,
+          "showInvalidCitationWarning": false,
+          "citationHelpUrl": "https://docs.github.com/github/creating-cloning-and-archiving-repositories/creating-a-repository-on-github/about-citation-files",
+          "actionsOnboardingTip": null
+        },
+        "truncated": false,
+        "viewable": true,
+        "workflowRedirectUrl": null
+      },
+      "copilotInfo": null,
+      "copilotAccessAllowed": false,
+      "copilotSpacesEnabled": false,
+      "modelsAccessAllowed": false,
+      "modelsRepoIntegrationEnabled": false,
+      "isMarketplaceEnabled": true
+    },
+    "codeViewBlobLayoutRoute.StyledBlob": {
+      "rawLines": [
+        "---",
+        "name: mt-rs-library",
+        "description: Use, learn, teach and maintain this repository's music-comp-mt Rust library and mt CLI, with source-grounded music theory, Open Tone Harmony and repository workflows.",
+        "---",
+        "",
+        "# mt-rs library",
+        "",
+        "Use this field manual to choose the right musical representation, follow the actual public API and find the source and tests that own its behavior. Read the guide for the task; follow its dependencies when a representation or failure boundary matters. Ordinary use and teaching work from the checked-in files without a global skill installation.",
+        "",
+        "For first use, start with [orientation](guides/01-orientation.md). For teaching, start with [representations](guides/02-representations.md) and work through the topic's complete examples. For a change, read the affected topic and [maintenance](guides/12-maintenance-and-release.md), then inspect current code and tests before deciding the implementation. Rust authoring also uses applicable available Rust guidance or authoritative Rust sources; the manual supplies repository knowledge.",
+        "",
+        "| Task | Guide |",
+        "| --- | --- |",
+        "| Choose packages, features, library imports or commands | [Orientation](guides/01-orientation.md) |",
+        "| Preserve spelling, register and sound; cross a MIDI boundary | [Representations](guides/02-representations.md) |",
+        "| Build, parse, recognize or mutate chords/scales and compute intervals | [Core and parsing](guides/03-core-and-parsing.md) |",
+        "| Find common tones, label harmony or transform major/minor triads | [Harmony and analysis](guides/04-harmony-and-analysis.md) |",
+        "| Distinguish OTH pitch-class set, named stack walk and physical voicing | [OTH sets and stacks](guides/05-oth-sets-and-stacks.md) |",
+        "| Use inversion fibers, graph paths, duality or centrality | [Fibers and geometry](guides/06-oth-fibers-and-geometry.md) |",
+        "| Interpret cyclic modes, parent collections, regions and pathways | [Modes and functional views](guides/07-oth-modes-and-functional-views.md) |",
+        "| Compute normal order, prime form, interval vectors or Forte labels | [Set class](guides/08-set-class.md) |",
+        "| Assign generic voices or find ranked OTH melody harmonizations | [Assignment and harmonization](guides/09-assignment-and-harmonization.md) |",
+        "| Realize numeric figures or check the documented two-voice subset | [Figured bass and counterpoint](guides/10-figured-bass-and-counterpoint.md) |",
+        "| Run mt, consume its JSON or export example MIDI | [CLI and MIDI examples](guides/11-cli-and-midi-examples.md) |",
+        "| Debug, extend, test, package or release this workspace | [Maintenance and release](guides/12-maintenance-and-release.md) |",
+        "",
+        "Keep these distinctions explicit when explaining results or designing an adapter:",
+        "",
+        "- `Pitch` stores spelling; `Note` adds written register. Signed absolute sound can exceed MIDI. `Note` equality preserves spelling and written octave.",
+        "- `PcChord` is a sorted four-PC set. `PcStack` preserves an ordered, validated quintal or quartal walk. `VoicedChord` stores ascending finite MIDI voices. Names such as legacy `pure_quartal_stack` do not establish an ordered return type: inspect the actual type.",
+        "- Importing a shared type through `quartal` does not change that type's method semantics. An independently selected quartal walk can differ from the dual of the selected quintal walk.",
+        "- Scientific octave 4 places C at MIDI 60, including public OTH root constructors. Opposite-direction fibers, physical octave alignment, cyclic modes and graph nodes each have their own equivalence relation.",
+        "- Constructor-validated models differ from passive requests/reports/error records. Optional serde preserves each owner's contract; a diagnostic's recorded bad value need not itself be valid input.",
+        "",
+        "Choose scope from the request and current repository instructions. Historical planning records supply provenance; archived commands are historical evidence. The guides' source/test anchors identify where to recheck behavior as the repository changes."
+      ],
+      "stylingDirectives": [
+        [
+          [
+            0,
+            3,
+            "pl-s"
+          ]
+        ],
+        [
+          [
+            0,
+            4,
+            "pl-ent"
+          ],
+          [
+            6,
+            19,
+            "pl-s"
+          ]
+        ],
+        [
+          [
+            0,
+            11,
+            "pl-ent"
+          ],
+          [
+            13,
+            179,
+            "pl-s"
+          ]
+        ],
+        [
+          [
+            0,
+            3,
+            "pl-s"
+          ]
+        ],
+        [],
+        [
+          [
+            0,
+            15,
+            "pl-mh"
+          ],
+          [
+            2,
+            15,
+            "pl-en"
+          ]
+        ],
+        [],
+        [],
+        [],
+        [
+          [
+            26,
+            27,
+            "pl-s"
+          ],
+          [
+            38,
+            39,
+            "pl-s"
+          ],
+          [
+            39,
+            40,
+            "pl-s"
+          ],
+          [
+            40,
+            64,
+            "pl-corl"
+          ],
+          [
+            64,
+            65,
+            "pl-s"
+          ],
+          [
+            92,
+            93,
+            "pl-s"
+          ],
+          [
+            108,
+            109,
+            "pl-s"
+          ],
+          [
+            109,
+            110,
+            "pl-s"
+          ],
+          [
+            110,
+            138,
+            "pl-corl"
+          ],
+          [
+            138,
+            139,
+            "pl-s"
+          ],
+          [
+            230,
+            231,
+            "pl-s"
+          ],
+          [
+            242,
+            243,
+            "pl-s"
+          ],
+          [
+            243,
+            244,
+            "pl-s"
+          ],
+          [
+            244,
+            280,
+            "pl-corl"
+          ],
+          [
+            280,
+            281,
+            "pl-s"
+          ]
+        ],
+        [],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            7,
+            8,
+            "pl-ml"
+          ],
+          [
+            15,
+            16,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            6,
+            7,
+            "pl-ml"
+          ],
+          [
+            12,
+            13,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            57,
+            58,
+            "pl-ml"
+          ],
+          [
+            59,
+            60,
+            "pl-s"
+          ],
+          [
+            71,
+            72,
+            "pl-s"
+          ],
+          [
+            72,
+            73,
+            "pl-s"
+          ],
+          [
+            73,
+            97,
+            "pl-corl"
+          ],
+          [
+            97,
+            98,
+            "pl-s"
+          ],
+          [
+            99,
+            100,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            63,
+            64,
+            "pl-ml"
+          ],
+          [
+            65,
+            66,
+            "pl-s"
+          ],
+          [
+            81,
+            82,
+            "pl-s"
+          ],
+          [
+            82,
+            83,
+            "pl-s"
+          ],
+          [
+            83,
+            111,
+            "pl-corl"
+          ],
+          [
+            111,
+            112,
+            "pl-s"
+          ],
+          [
+            113,
+            114,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            72,
+            73,
+            "pl-ml"
+          ],
+          [
+            74,
+            75,
+            "pl-s"
+          ],
+          [
+            91,
+            92,
+            "pl-s"
+          ],
+          [
+            92,
+            93,
+            "pl-s"
+          ],
+          [
+            93,
+            122,
+            "pl-corl"
+          ],
+          [
+            122,
+            123,
+            "pl-s"
+          ],
+          [
+            124,
+            125,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            67,
+            68,
+            "pl-ml"
+          ],
+          [
+            69,
+            70,
+            "pl-s"
+          ],
+          [
+            90,
+            91,
+            "pl-s"
+          ],
+          [
+            91,
+            92,
+            "pl-s"
+          ],
+          [
+            92,
+            125,
+            "pl-corl"
+          ],
+          [
+            125,
+            126,
+            "pl-s"
+          ],
+          [
+            127,
+            128,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            73,
+            74,
+            "pl-ml"
+          ],
+          [
+            75,
+            76,
+            "pl-s"
+          ],
+          [
+            95,
+            96,
+            "pl-s"
+          ],
+          [
+            96,
+            97,
+            "pl-s"
+          ],
+          [
+            97,
+            129,
+            "pl-corl"
+          ],
+          [
+            129,
+            130,
+            "pl-s"
+          ],
+          [
+            131,
+            132,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            59,
+            60,
+            "pl-ml"
+          ],
+          [
+            61,
+            62,
+            "pl-s"
+          ],
+          [
+            81,
+            82,
+            "pl-s"
+          ],
+          [
+            82,
+            83,
+            "pl-s"
+          ],
+          [
+            83,
+            119,
+            "pl-corl"
+          ],
+          [
+            119,
+            120,
+            "pl-s"
+          ],
+          [
+            121,
+            122,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            67,
+            68,
+            "pl-ml"
+          ],
+          [
+            69,
+            70,
+            "pl-s"
+          ],
+          [
+            96,
+            97,
+            "pl-s"
+          ],
+          [
+            97,
+            98,
+            "pl-s"
+          ],
+          [
+            98,
+            141,
+            "pl-corl"
+          ],
+          [
+            141,
+            142,
+            "pl-s"
+          ],
+          [
+            143,
+            144,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            69,
+            70,
+            "pl-ml"
+          ],
+          [
+            71,
+            72,
+            "pl-s"
+          ],
+          [
+            81,
+            82,
+            "pl-s"
+          ],
+          [
+            82,
+            83,
+            "pl-s"
+          ],
+          [
+            83,
+            105,
+            "pl-corl"
+          ],
+          [
+            105,
+            106,
+            "pl-s"
+          ],
+          [
+            107,
+            108,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            65,
+            66,
+            "pl-ml"
+          ],
+          [
+            67,
+            68,
+            "pl-s"
+          ],
+          [
+            96,
+            97,
+            "pl-s"
+          ],
+          [
+            97,
+            98,
+            "pl-s"
+          ],
+          [
+            98,
+            139,
+            "pl-corl"
+          ],
+          [
+            139,
+            140,
+            "pl-s"
+          ],
+          [
+            141,
+            142,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            67,
+            68,
+            "pl-ml"
+          ],
+          [
+            69,
+            70,
+            "pl-s"
+          ],
+          [
+            99,
+            100,
+            "pl-s"
+          ],
+          [
+            100,
+            101,
+            "pl-s"
+          ],
+          [
+            101,
+            143,
+            "pl-corl"
+          ],
+          [
+            143,
+            144,
+            "pl-s"
+          ],
+          [
+            145,
+            146,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            50,
+            51,
+            "pl-ml"
+          ],
+          [
+            52,
+            53,
+            "pl-s"
+          ],
+          [
+            74,
+            75,
+            "pl-s"
+          ],
+          [
+            75,
+            76,
+            "pl-s"
+          ],
+          [
+            76,
+            110,
+            "pl-corl"
+          ],
+          [
+            110,
+            111,
+            "pl-s"
+          ],
+          [
+            112,
+            113,
+            "pl-ml"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-ml"
+          ],
+          [
+            57,
+            58,
+            "pl-ml"
+          ],
+          [
+            59,
+            60,
+            "pl-s"
+          ],
+          [
+            83,
+            84,
+            "pl-s"
+          ],
+          [
+            84,
+            85,
+            "pl-s"
+          ],
+          [
+            85,
+            121,
+            "pl-corl"
+          ],
+          [
+            121,
+            122,
+            "pl-s"
+          ],
+          [
+            123,
+            124,
+            "pl-ml"
+          ]
+        ],
+        [],
+        [],
+        [],
+        [
+          [
+            0,
+            1,
+            "pl-v"
+          ],
+          [
+            2,
+            3,
+            "pl-s"
+          ],
+          [
+            3,
+            8,
+            "pl-c1"
+          ],
+          [
+            8,
+            9,
+            "pl-s"
+          ],
+          [
+            27,
+            28,
+            "pl-s"
+          ],
+          [
+            28,
+            32,
+            "pl-c1"
+          ],
+          [
+            32,
+            33,
+            "pl-s"
+          ],
+          [
+            96,
+            97,
+            "pl-s"
+          ],
+          [
+            97,
+            101,
+            "pl-c1"
+          ],
+          [
+            101,
+            102,
+            "pl-s"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-v"
+          ],
+          [
+            2,
+            3,
+            "pl-s"
+          ],
+          [
+            3,
+            10,
+            "pl-c1"
+          ],
+          [
+            10,
+            11,
+            "pl-s"
+          ],
+          [
+            37,
+            38,
+            "pl-s"
+          ],
+          [
+            38,
+            45,
+            "pl-c1"
+          ],
+          [
+            45,
+            46,
+            "pl-s"
+          ],
+          [
+            104,
+            105,
+            "pl-s"
+          ],
+          [
+            105,
+            116,
+            "pl-c1"
+          ],
+          [
+            116,
+            117,
+            "pl-s"
+          ],
+          [
+            176,
+            177,
+            "pl-s"
+          ],
+          [
+            177,
+            195,
+            "pl-c1"
+          ],
+          [
+            195,
+            196,
+            "pl-s"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-v"
+          ],
+          [
+            34,
+            35,
+            "pl-s"
+          ],
+          [
+            35,
+            42,
+            "pl-c1"
+          ],
+          [
+            42,
+            43,
+            "pl-s"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-v"
+          ]
+        ],
+        [
+          [
+            0,
+            1,
+            "pl-v"
+          ]
+        ],
+        [],
+        []
+      ],
+      "colorizedLines": null
+    }
+  },
+  "title": "mt-rs/docs/skills/library/SKILL.md at release/0.7.x \u00b7 music-comp/mt-rs",
+  "appPayload": {},
+  "meta": {
+    "title": "mt-rs/docs/skills/library/SKILL.md at release/0.7.x \u00b7 music-comp/mt-rs"
+  }
+}

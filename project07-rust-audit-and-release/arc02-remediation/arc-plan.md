@@ -1,6 +1,6 @@
 # Finding-derived Rust remediation
 
-Status: active. Fourteen bounded capabilities independently accepted and integrated/pushed through Sourcef33747e9f96e1a4b25f1e85607b45bf239f3483e. Slice13/A09 full original nine-row native/package/current-CI gate accepted after one runner-label refinement; actual run48633754064 all6 SUCCESS including IntelMac fiveTEST states. Later14/A12,A10/full-finding/arc composition, Arc03/release/Operator remain open; historical states preserved.
+Status: active. All15 planned remediation deliveries independently accepted and integrated/pushed through Sourceb5fc62a80ecf242abe8596e52b31655f44e3589a. Full14/A12 original9row/source/manual/actualpublicroute acceptance complete after3of5refinements. A10/full16finding/Arc02 composition and Arc03/finalpackages/currentCI/BOTHrelease/Operator remain open; historical states preserved.
 
 Consume the single Arc01 findings report/index/synthesis. The original nine-cluster map was:01 OTH set/stack/voicing contract (001/relevant003);02 checked OTH construction/serde (002/003);03 centrality (004);04 core numeric/parser/value/voice-leading (005–007/core003);05 feasible harmonization (008/result003);06 figured bass (009);07 counterpoint subset (010);08 CLI/examples (011/012);09 package/gates/MSRV/dependencies (013/014). This is a historical cluster map, not current slice numbering or nine pre-issued assignments. The current delivery sequence below governs the approved splits and added documentation. Detail future slices from accepted predecessor source; cross-cutting IDs cannot disappear between increments.
 
@@ -30,7 +30,7 @@ This body supersedes all earlier single-core slice numbering, including the orig
 | 11 | A07 | Correct documented five-predicate counterpoint subset — C2f3126c00 independently accepted, all9 rows/native/public/README/retrospective; exactSourcec0c8784fbb5de15980475a73842ee1c1017f0e1d integrated/pushed/readback |
 | 12 | A08 | CLI and six runnable/MIDI examples — independently accepted candidate3/tree8d1f4800 after refinement02, all9 rows/fresh15 native/full process/JSON/finite/SMF/README/retrospective; exact Sourceecc80f0 integrated/pushed/readback |
 | 13 | A09 | Package/native gates/MSRV/dependencies/CI/legacyODM independently accepted at pushedf33747e9; full9rows, BOTH clean archives/consumers, actual all6 current CI/retrospective after refinement01 |
-| 14 | A12 | CURRENT refinement01 slice14-library-field-manual/cc-prompt-iteration01.md on acceptedf337/actual6CI; initial30-path omission corrected for existingFiberClass duty to31/15comments-only/151protected; authoring/proof active, no independent acceptance |
+| 14 | A12 | Comprehensive field manual/README/attached docs — full original9row independent acceptance; exactSourceb5fc integrated/pushed with actualpublicREADME/all13manual/182blob readback;3of5refinements and all old evidence preserved |
 
 The Operator-added scientific-octave repair reserves stableSlice15 and executes between06 and07. These IDs remain stable while this table defines dependency order; earlier prose saying14 deliveries is historical. There are now15 required capability deliveries for the16 existing findings plus the explicit octave amendment. No existing owner is dropped or renamed.
 
@@ -425,3 +425,5 @@ After full13/A09 published39d498b and actual6CI success, Root opens slice14-libr
 
 
 - 2026-12-10 UTC v1.65 — Slice14 surfaced Root allowlist omission for the already explicitS05FiberClass stub-prose duty in quintal/types.rs. Preserved refinement01 grants ONLY exact3lineDocreplacement withwholefileguard; effective31/15/151 replacesinitial30/14/152for thatpath, originalninecriteria/scope/capability/Sourcebaseline unchanged. This resolves authoring conflict, not a newfinding/runtimefeature/structuralplan or acceptance. Other14workcontinues under sameexclusiveCCcustody; actualmissingfirstDNSraw disclosed and futureattemptpaths madeunique.
+
+- 2026-12-11 UTC v1.66 — Slice14 full9row independent gate and actual public13manual/README/182blob identities accepted on integrated/pushedb5fc. Supersedes prior CURRENTrefinement01 delivery-row status; actualfinal03/threeof5, allprompt/failed/forward histories retained. A12done, all15deliveryowners represented; A10/full16/Arc02 remains open for highercomposition, Arc03 for currentCI/postdoccleanBOTHpackages/BOTHpub/registry/Main/tag/release/Operator. No structuralarc/scope/criterion change.

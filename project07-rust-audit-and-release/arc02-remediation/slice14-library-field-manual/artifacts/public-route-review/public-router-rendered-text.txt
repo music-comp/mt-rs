@@ -1,0 +1,84 @@
+   
+   
+   
+     name 
+     mt-rs-library 
+   
+   
+     description 
+     Use, learn, teach and maintain this repository's music-comp-mt Rust library and mt CLI, with source-grounded music theory, Open Tone Harmony and repository workflows. 
+   
+   
+  
+
+  mt-rs library        
+ Use this field manual to choose the right musical representation, follow the actual public API and find the source and tests that own its behavior. Read the guide for the task; follow its dependencies when a representation or failure boundary matters. Ordinary use and teaching work from the checked-in files without a global skill installation. 
+ For first use, start with  orientation . For teaching, start with  representations  and work through the topic's complete examples. For a change, read the affected topic and  maintenance , then inspect current code and tests before deciding the implementation. Rust authoring also uses applicable available Rust guidance or authoritative Rust sources; the manual supplies repository knowledge. 
+  
+ 
+ 
+ Task 
+ Guide 
+ 
+ 
+ 
+ 
+ Choose packages, features, library imports or commands 
+  Orientation  
+ 
+ 
+ Preserve spelling, register and sound; cross a MIDI boundary 
+  Representations  
+ 
+ 
+ Build, parse, recognize or mutate chords/scales and compute intervals 
+  Core and parsing  
+ 
+ 
+ Find common tones, label harmony or transform major/minor triads 
+  Harmony and analysis  
+ 
+ 
+ Distinguish OTH pitch-class set, named stack walk and physical voicing 
+  OTH sets and stacks  
+ 
+ 
+ Use inversion fibers, graph paths, duality or centrality 
+  Fibers and geometry  
+ 
+ 
+ Interpret cyclic modes, parent collections, regions and pathways 
+  Modes and functional views  
+ 
+ 
+ Compute normal order, prime form, interval vectors or Forte labels 
+  Set class  
+ 
+ 
+ Assign generic voices or find ranked OTH melody harmonizations 
+  Assignment and harmonization  
+ 
+ 
+ Realize numeric figures or check the documented two-voice subset 
+  Figured bass and counterpoint  
+ 
+ 
+ Run mt, consume its JSON or export example MIDI 
+  CLI and MIDI examples  
+ 
+ 
+ Debug, extend, test, package or release this workspace 
+  Maintenance and release  
+ 
+ 
+  
+ Keep these distinctions explicit when explaining results or designing an adapter: 
+ 
+  Pitch  stores spelling;  Note  adds written register. Signed absolute sound can exceed MIDI.  Note  equality preserves spelling and written octave. 
+  PcChord  is a sorted four-PC set.  PcStack  preserves an ordered, validated quintal or quartal walk.  VoicedChord  stores ascending finite MIDI voices. Names such as legacy  pure_quartal_stack  do not establish an ordered return type: inspect the actual type. 
+ Importing a shared type through  quartal  does not change that type's method semantics. An independently selected quartal walk can differ from the dual of the selected quintal walk. 
+ Scientific octave 4 places C at MIDI 60, including public OTH root constructors. Opposite-direction fibers, physical octave alignment, cyclic modes and graph nodes each have their own equivalence relation. 
+ Constructor-validated models differ from passive requests/reports/error records. Optional serde preserves each owner's contract; a diagnostic's recorded bad value need not itself be valid input. 
+ 
+ Choose scope from the request and current repository instructions. Historical planning records supply provenance; archived commands are historical evidence. The guides' source/test anchors identify where to recheck behavior as the repository changes. 
+ 
