@@ -1,5 +1,7 @@
 # Comprehensive Test Coverage Prompt for Claude Code
 
+> **mt-rs project policy:** `make coverage-check` enforces the maintained 90% line-coverage floor for the scoped release workflow. The 95% target below is an optional hardening template when a separately authorized task adopts it; it does not change this repository's gate. See the [maintenance guide](../../docs/skills/library/guides/12-maintenance-and-release.md).
+
 ## Objective
 
 Achieve **95%+ test coverage** through systematic, intelligent test development. Do not stop until this threshold is met.

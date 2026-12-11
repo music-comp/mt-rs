@@ -24,12 +24,6 @@ use super::types::QuartalVoicedChord;
 /// Each stored voice moves down by its predecessor step in the shared cyclic
 /// chord scale; the operation does not move only the highest note.
 ///
-/// # Errors
-///
-/// Returns [`super::QuartalError::DuplicatePitchClasses`] when the physical
-/// carrier has repeated PCs, or [`super::QuartalError::MidiPitchOutOfRange`]
-/// for the first computed voice outside MIDI 0..=127.
-///
 /// # Examples
 ///
 /// ```
@@ -39,6 +33,13 @@ use super::types::QuartalVoicedChord;
 /// assert_eq!(t_quartal(&root)?.pitches(), [55, 60, 62, 69]);
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
+///
+/// # Errors
+///
+/// Returns [`super::QuartalError::DuplicatePitchClasses`] when the physical
+/// carrier has repeated PCs, or [`super::QuartalError::MidiPitchOutOfRange`]
+/// for the first computed voice outside MIDI 0..=127.
+///
 pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super::QuartalError> {
     Ok(QuartalVoicedChord::from_voiced(quintal::t_minus1(
         chord.as_voiced(),
@@ -50,12 +51,6 @@ pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super
 /// Each stored voice moves up by its successor step in the shared cyclic
 /// chord scale; the operation does not move only the lowest note.
 ///
-/// # Errors
-///
-/// Returns [`super::QuartalError::DuplicatePitchClasses`] when the physical
-/// carrier has repeated PCs, or [`super::QuartalError::MidiPitchOutOfRange`]
-/// for the first computed voice outside MIDI 0..=127.
-///
 /// # Examples
 ///
 /// ```
@@ -65,6 +60,13 @@ pub fn t_quartal(chord: &QuartalVoicedChord) -> Result<QuartalVoicedChord, super
 /// assert_eq!(t_quartal_reverse(&root)?.pitches(), [60, 67, 69, 74]);
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
+///
+/// # Errors
+///
+/// Returns [`super::QuartalError::DuplicatePitchClasses`] when the physical
+/// carrier has repeated PCs, or [`super::QuartalError::MidiPitchOutOfRange`]
+/// for the first computed voice outside MIDI 0..=127.
+///
 pub fn t_quartal_reverse(
     chord: &QuartalVoicedChord,
 ) -> Result<QuartalVoicedChord, super::QuartalError> {
@@ -85,12 +87,6 @@ pub fn t_quartal_reverse(
 /// eight representatives do not enumerate every possible voicing of the
 /// set.
 ///
-/// # Errors
-///
-/// Returns the first [`super::QuartalError::DuplicatePitchClasses`] or
-/// [`super::QuartalError::MidiPitchOutOfRange`] encountered by a required
-/// quartal step; no partial cycle is returned.
-///
 /// # Examples
 ///
 /// ```
@@ -100,6 +96,13 @@ pub fn t_quartal_reverse(
 /// assert_eq!(quartal_inversion_cycle(&root)?.len(), 4);
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
+///
+/// # Errors
+///
+/// Returns the first [`super::QuartalError::DuplicatePitchClasses`] or
+/// [`super::QuartalError::MidiPitchOutOfRange`] encountered by a required
+/// quartal step; no partial cycle is returned.
+///
 pub fn quartal_inversion_cycle(
     chord: &QuartalVoicedChord,
 ) -> Result<[QuartalVoicedChord; 4], super::QuartalError> {
@@ -118,11 +121,6 @@ pub fn quartal_inversion_cycle(
 /// legal quartal chord — the same pattern holds in both quintal and quartal
 /// directions.
 ///
-/// # Errors
-///
-/// Returns the first [`super::QuartalError::DuplicatePitchClasses`] or
-/// [`super::QuartalError::MidiPitchOutOfRange`] from the required finite cycle.
-///
 /// # Examples
 ///
 /// ```
@@ -132,6 +130,12 @@ pub fn quartal_inversion_cycle(
 /// assert_eq!(quartal_l1_distances(&root)?, [12, 12, 12, 36]);
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
+///
+/// # Errors
+///
+/// Returns the first [`super::QuartalError::DuplicatePitchClasses`] or
+/// [`super::QuartalError::MidiPitchOutOfRange`] from the required finite cycle.
+///
 pub fn quartal_l1_distances(chord: &QuartalVoicedChord) -> Result<[u32; 4], super::QuartalError> {
     let cycle = quartal_inversion_cycle(chord)?;
     Ok([

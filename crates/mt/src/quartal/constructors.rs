@@ -142,13 +142,6 @@ pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
 /// its selected pitch class. Thus octave `4` places C at MIDI 60, and octave
 /// `-1` covers MIDI pitches 0 through 11.
 ///
-/// # Errors
-///
-/// Returns [`QuartalError::NoLegalStacking`] if the PcChord has no legal
-/// quintal stacking (from which the quartal stacking is derived), or
-/// [`QuartalError::MidiPitchOutOfRange`] for the first computed voice outside
-/// MIDI 0..=127. The selected stack and scientific octave are preserved.
-///
 /// # Examples
 ///
 /// ```
@@ -159,6 +152,14 @@ pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
 /// assert_eq!(voiced.pitches(), [69, 74, 79, 84]);
 /// assert_eq!(quartal_root(&chord, -1).unwrap().pitches(), [9, 14, 19, 24]);
 /// ```
+///
+/// # Errors
+///
+/// Returns [`QuartalError::NoLegalStacking`] if the PcChord has no legal
+/// quintal stacking (from which the quartal stacking is derived), or
+/// [`QuartalError::MidiPitchOutOfRange`] for the first computed voice outside
+/// MIDI 0..=127. The selected stack and scientific octave are preserved.
+///
 pub fn quartal_root(
     pc_chord: &PcChord,
     base_octave: i8,

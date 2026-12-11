@@ -434,6 +434,19 @@ pub enum HarmonizeError {
 /// for `k > 0` are candidate layers enumerated; the first target with no
 /// playable finite placement returns `NoCandidatesForPosition`.
 ///
+/// # Examples
+///
+/// ```
+/// use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
+///
+/// let result = harmonize_melody(
+///     MelodyInput::PitchClasses(vec![0, 4, 7]),
+///     HarmonizeOptions::default(),
+/// )?;
+/// assert!(!result.is_empty());
+/// # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())
+/// ```
+///
 /// # Errors
 ///
 /// - [`HarmonizeError::EmptyMelody`] — the input melody contains no notes.
@@ -451,19 +464,6 @@ pub enum HarmonizeError {
 ///   movement accumulation failed; the typed result error is preserved.
 /// - [`HarmonizeError::NoCandidatesForPosition`] — no selected cycle recipe
 ///   has a playable finite MIDI placement for this target and perspective.
-///
-/// # Examples
-///
-/// ```
-/// use music_comp_mt::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
-///
-/// let result = harmonize_melody(
-///     MelodyInput::PitchClasses(vec![0, 4, 7]),
-///     HarmonizeOptions::default(),
-/// )?;
-/// assert!(!result.is_empty());
-/// # Ok::<(), music_comp_mt::harmonize::HarmonizeError>(())
-/// ```
 ///
 /// # OTH framing
 ///

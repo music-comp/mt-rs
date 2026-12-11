@@ -11,14 +11,6 @@ use super::types::{PcChord, VoicedChord};
 /// MIDI 60, and octave `-1` covers MIDI pitches 0 through 11. Intervals are
 /// stacked upward from the selected bottom pitch class.
 ///
-/// # Errors
-///
-/// Returns [`QuintalError::NoLegalStacking`] if the PcChord has no legal
-/// quintal interval structure, or [`QuintalError::MidiPitchOutOfRange`] if a
-/// computed physical pitch is outside MIDI 0..=127. The reported voice and
-/// pitch identify the first invalid computed value; the signed scientific
-/// octave and selected stacking are not changed to force success.
-///
 /// # Examples
 ///
 /// ```
@@ -29,6 +21,15 @@ use super::types::{PcChord, VoicedChord};
 /// assert_eq!(voiced.pitches(), [60, 67, 74, 81]);
 /// assert_eq!(quintal_root(&chord, -1).unwrap().pitches(), [0, 7, 14, 21]);
 /// ```
+///
+/// # Errors
+///
+/// Returns [`QuintalError::NoLegalStacking`] if the PcChord has no legal
+/// quintal interval structure, or [`QuintalError::MidiPitchOutOfRange`] if a
+/// computed physical pitch is outside MIDI 0..=127. The reported voice and
+/// pitch identify the first invalid computed value; the signed scientific
+/// octave and selected stacking are not changed to force success.
+///
 pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, QuintalError> {
     let (ordered, is) = pc_chord
         .legal_quintal_stacking()

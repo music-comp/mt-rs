@@ -285,9 +285,9 @@ impl<'de> serde::Deserialize<'de> for VoicedChord {
     }
 }
 
-/// A stub classification for quintal fiber bundles.
+/// The number of legal quintal inversions determines a fiber's class.
 ///
-/// This will be expanded in later milestones.
+/// `ClassA` denotes one legal inversion; `ClassB` denotes two.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum FiberClass {

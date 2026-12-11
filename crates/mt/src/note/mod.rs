@@ -70,11 +70,6 @@ impl fmt::Display for Note {
 /// Accepts ASCII accidentals (`#`, `b`) and Unicode (`♯`, `♭`).
 /// Octave convention: C-1 = 0, C0 = 12, C4 = 60 (Middle C).
 ///
-/// # Errors
-///
-/// Returns [`NoteError::InvalidPitch`] for malformed syntax or an octave outside `i16`,
-/// and [`NoteError::MidiPitchOutOfRange`] when a valid coordinate is outside MIDI range 0–127.
-///
 /// # Examples
 ///
 /// ```
@@ -85,6 +80,12 @@ impl fmt::Display for Note {
 /// assert_eq!(parse_midi_pitch("F#3").unwrap(), 54);
 /// assert_eq!(parse_midi_pitch("Bb3").unwrap(), 58);
 /// ```
+///
+/// # Errors
+///
+/// Returns [`NoteError::InvalidPitch`] for malformed syntax or an octave outside `i16`,
+/// and [`NoteError::MidiPitchOutOfRange`] when a valid coordinate is outside MIDI range 0–127.
+///
 pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
     let s = s.trim();
     if s.is_empty() {

@@ -156,6 +156,13 @@ impl Chord {
         }
     }
 
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ChordError::InvalidNote`] when any whitespace-delimited token
+    /// is not a pitch, or when fewer than two pitches remain after commas are
+    /// removed. Returns [`ChordError::UnknownIntervalPattern`] when the
+    /// successive pitch classes do not match a recognized chord pattern.
     pub fn from_string(string: &str) -> Result<Self, ChordError> {
         let notes: Vec<Pitch> = string
             .replace(',', "")
@@ -177,6 +184,11 @@ impl Chord {
         Chord::from_interval(notes[0], &intervals)
     }
 
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ChordError::UnknownIntervalPattern`] when the complete
+    /// interval slice does not match a recognized chord pattern.
     pub fn from_interval(root: Pitch, interval: &[u8]) -> Result<Self, ChordError> {
         use Number::*;
         use Quality::*;

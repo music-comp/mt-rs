@@ -30,6 +30,11 @@ impl std::fmt::Display for NRError {
 /// - **P** (Parallel): Same root, flip quality (C major → C minor)
 /// - **R** (Relative): C major → A minor, A minor → C major
 /// - **L** (Leading-tone): C major → E minor, E minor → C major
+///
+/// # Errors
+///
+/// Returns `NRError` with the message `Neo-Riemannian operations only apply
+/// to major/minor triads` when `chord` is not a major or minor triad.
 pub fn transform(chord: &Chord, op: NROperation) -> Result<Chord, NRError> {
     if chord.number() != Number::Triad
         || !matches!(chord.quality(), Quality::Major | Quality::Minor)
@@ -67,6 +72,12 @@ pub fn transform(chord: &Chord, op: NROperation) -> Result<Chord, NRError> {
 
 /// Apply a chain of neo-Riemannian transformations.
 /// Returns each intermediate chord (first element is the input).
+///
+/// # Errors
+///
+/// Returns the first `NRError` produced by [`transform`]. Earlier intermediate
+/// chords are not returned when an operation in the chain fails. An empty
+/// chain succeeds with a clone of the input and does not validate it.
 pub fn transform_chain(chord: &Chord, ops: &[NROperation]) -> Result<Vec<Chord>, NRError> {
     let mut results = vec![chord.clone()];
     let mut current = chord.clone();

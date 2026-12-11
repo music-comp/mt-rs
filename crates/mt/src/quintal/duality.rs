@@ -26,11 +26,6 @@ pub fn reverse_interval_structure(is: &IntervalStructure) -> IntervalStructure {
 /// voice in `D[k]` with the corresponding voice in `U[4-k]` lowered by twelve
 /// semitones. It does not construct either unused fourth step.
 ///
-/// # Errors
-///
-/// Returns the first range or duplicate-pitch-class error from a required
-/// member of either four-element cycle.
-///
 /// # Examples
 ///
 /// ```
@@ -40,6 +35,12 @@ pub fn reverse_interval_structure(is: &IntervalStructure) -> IntervalStructure {
 /// assert!(t1_reversal_equivalence(&root)?);
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
+///
+/// # Errors
+///
+/// Returns the first range or duplicate-pitch-class error from a required
+/// member of either four-element cycle.
+///
 pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {
     let up = inversion_cycle(chord)?;
     let mut down = [*chord; 4];

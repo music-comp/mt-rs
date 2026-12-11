@@ -80,13 +80,6 @@ pub struct PcStack {
 impl PcStack {
     /// Validate four pitch classes in their supplied traversal order.
     ///
-    /// # Errors
-    ///
-    /// Returns an error if a pitch class is outside `0..=11`, a pitch class
-    /// repeats, or an upward modular step is outside the selected kind's
-    /// interval range. Validation checks all pitch-class ranges first,
-    /// duplicates second, and steps last.
-    ///
     /// # Examples
     ///
     /// ```
@@ -97,6 +90,14 @@ impl PcStack {
     /// assert_eq!(stack.to_pc_chord().pcs(), [0, 2, 7, 9]);
     /// # Ok::<_, music_comp_mt::quintal::StackError>(())
     /// ```
+    ///
+    /// # Errors
+    ///
+    /// Returns an error if a pitch class is outside `0..=11`, a pitch class
+    /// repeats, or an upward modular step is outside the selected kind's
+    /// interval range. Validation checks all pitch-class ranges first,
+    /// duplicates second, and steps last.
+    ///
     pub fn new(kind: StackKind, pitch_classes_in_stack_order: [u8; 4]) -> Result<Self, StackError> {
         for &pc in &pitch_classes_in_stack_order {
             if pc > 11 {

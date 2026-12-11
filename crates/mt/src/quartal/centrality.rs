@@ -26,14 +26,6 @@ use super::types::QuartalIntervalStructure;
 /// All six pairs return `QuartalIntervalStructure(6, 4, 6)` — the canonical
 /// `Q646` quartal IS — because the Saddle orbit is palindromic.
 ///
-/// # Panics
-///
-/// Panics if any saddle chord lacks a legal quintal interval structure (and
-/// therefore no quartal IS). Saddle chords are always members of `Q686`,
-/// which has a legal IS, so this should never happen on the canonical base
-/// space; the `expect` exists to surface a regression elsewhere in the
-/// codebase rather than silently mis-pair the IS.
-///
 /// # Examples
 ///
 /// ```
@@ -43,6 +35,15 @@ use super::types::QuartalIntervalStructure;
 /// let saddle = quartal_saddle_chords(&space);
 /// assert_eq!(saddle.len(), 6);
 /// ```
+///
+/// # Panics
+///
+/// Panics if any saddle chord lacks a legal quintal interval structure (and
+/// therefore no quartal IS). Saddle chords are always members of `Q686`,
+/// which has a legal IS, so this should never happen on the canonical base
+/// space; the `expect` exists to surface a regression elsewhere in the
+/// codebase rather than silently mis-pair the IS.
+///
 #[must_use]
 pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalIntervalStructure)> {
     saddle_chords(space)

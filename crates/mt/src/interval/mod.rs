@@ -256,6 +256,11 @@ impl Interval {
     /// even though both span 6 semitones. Only handles standard qualities
     /// (Perfect, Major, Minor, Augmented, Diminished); returns Err for
     /// doubly-augmented/diminished intervals.
+    ///
+    /// # Errors
+    ///
+    /// Returns [`IntervalError::InvalidInterval`] when the pitch spelling
+    /// requires a quality outside the supported standard set.
     pub fn between(from: &Pitch, to: &Pitch) -> Result<Self, IntervalError> {
         let letter_dist = from.letter.distance_to(to.letter);
         let semitone_dist = (to.as_u8() + 12 - from.as_u8()) % 12;

@@ -6,15 +6,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 Planning artifacts live on the orphan `planning` branch in `.worktrees/planning`, under `projectNN-<slug>/`, with canonical project, arc and slice plans and ledgers. Durable slice artifacts belong in the owning slice's `artifacts/` directory. Projects 01–06 reconstruct historical release lines; Project 07 governs the Rust audit, remediation and 0.7.0 release. Historical documents and instructions are archival evidence. See the planning worktree's `AGENTS.md` and `migration-manifest.json` for conventions and original-file provenance.
 
-## Rust Skill & Guides
+## Library field manual
 
-For Rust code quality, load these resources in priority order:
-
-1. **`assets/ai/rust/SKILL.md`** - Advanced Rust programming skill (**use this**)
-2. **`assets/ai/rust/guides/*`** - Comprehensive Rust guidelines referenced by the skill
-3. **`assets/ai/CLAUDE-CODE-COVERAGE.md`** - Comprehensive test coverage guide
-
-**Important:** `assets/ai/rust` may be a symlink; if so, look in `assets/ai/rust/` (note the trailing slash). The actual directory may be at `~/lab/billosys/ai-engineering/knowledge/rust` or similar. If it does not exist on the file system in any form, stop and discuss with the user.
+Use [`docs/skills/library/SKILL.md`](docs/skills/library/SKILL.md) as the repository guide to the public library and CLI. It routes readers to twelve topic guides with current source and test owners. For Rust authoring, apply the available Rust guidance and repository testing standards; the field manual supplies project-specific API and musical context.
 
 ## Build & Test Commands
 
@@ -64,8 +58,9 @@ Each theory type has a `from_regex()` constructor that recognizes the library's 
 
 ### Feature Flags
 
-- **No default features**: Core library has zero dependencies beyond strum, regex, and clap
-- **`midi`**: Gates `Note::midi_pitch()` for MIDI pitch number conversion (no external deps)
+- **No default features**: The library's core dependencies are `regex`, `strum`, `strum_macros`, and `thiserror`; `clap` belongs to the CLI package.
+- **`midi`**: Gates `Note::midi_pitch()` for checked MIDI pitch-number conversion; it adds no dependency.
+- **`serde`**: Enables serde derives only on the public types annotated for serialization; it does not add a JSON format dependency.
 
 ### OTH Factory Octaves
 

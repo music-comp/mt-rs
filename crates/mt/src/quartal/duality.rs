@@ -13,11 +13,6 @@ use crate::quintal;
 /// This delegates to the quintal physical tuple checker and preserves its
 /// result and error value through the quartal error conversion.
 ///
-/// # Errors
-///
-/// Returns the first range or duplicate-pitch-class error from a required
-/// member of either four-element cycle.
-///
 /// # Examples
 ///
 /// ```
@@ -27,6 +22,12 @@ use crate::quintal;
 /// assert!(t_quartal_reversal_equivalence(&root)?);
 /// # Ok::<(), Box<dyn std::error::Error>>(())
 /// ```
+///
+/// # Errors
+///
+/// Returns the first range or duplicate-pitch-class error from a required
+/// member of either four-element cycle.
+///
 pub fn t_quartal_reversal_equivalence(
     chord: &QuartalVoicedChord,
 ) -> Result<bool, super::QuartalError> {

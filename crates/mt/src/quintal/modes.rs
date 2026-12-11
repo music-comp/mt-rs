@@ -131,10 +131,6 @@ pub struct OthMode {
 impl OthMode {
     /// Creates an OTH mode by deriving its step and normalized-C pitch-class arrays.
     ///
-    /// # Errors
-    ///
-    /// Returns [`ModeError::InvalidRotation`] when `rotation` is outside `0..=3`.
-    ///
     /// # Examples
     ///
     /// ```
@@ -143,6 +139,11 @@ impl OthMode {
     /// assert_eq!(mode.steps(), [2, 5, 2, 3]);
     /// # Ok::<(), music_comp_mt::quintal::ModeError>(())
     /// ```
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ModeError::InvalidRotation`] when `rotation` is outside `0..=3`.
+    ///
     pub fn new(orbit: Orbit, rotation: u8) -> Result<Self, ModeError> {
         if rotation > 3 {
             return Err(ModeError::InvalidRotation(rotation));
@@ -378,11 +379,6 @@ impl ParentScale {
     /// set here, while serialized `ParentScale` records require that sorted set and the exact,
     /// unreduced `(4, cardinality)` cache.
     ///
-    /// # Errors
-    ///
-    /// Returns [`ParentScaleError`] for an invalid root, cardinality, pitch class, duplicate,
-    /// or a set that does not match the named pattern at that root.
-    ///
     /// # Examples
     ///
     /// ```
@@ -391,6 +387,12 @@ impl ParentScale {
     /// assert_eq!(scale.pcs(), &[0, 2, 4, 7, 9]);
     /// # Ok::<(), music_comp_mt::quintal::ParentScaleError>(())
     /// ```
+    ///
+    /// # Errors
+    ///
+    /// Returns [`ParentScaleError`] for an invalid root, cardinality, pitch class, duplicate,
+    /// or a set that does not match the named pattern at that root.
+    ///
     pub fn new(
         scale_type: ScaleType,
         root: u8,
@@ -816,11 +818,6 @@ fn pattern_matches(scale_type: ScaleType, root: u8, pcs: &[u8]) -> bool {
 /// cardinality and [`ScaleType`] declaration order. This query order is distinct from
 /// the normalization of caller-supplied nested parent subsets in [`OrbitModes`] serde.
 ///
-/// # Errors
-///
-/// Returns [`ParentScaleError::InvalidTarget`] when `pcs` is not a valid distinct
-/// four-PC chord. Valid non-OTH pitch-class sets are supported.
-///
 /// # Examples
 ///
 /// ```
@@ -829,6 +826,12 @@ fn pattern_matches(scale_type: ScaleType, root: u8, pcs: &[u8]) -> bool {
 /// assert_eq!(parents.len(), 13);
 /// # Ok::<(), music_comp_mt::quintal::ParentScaleError>(())
 /// ```
+///
+/// # Errors
+///
+/// Returns [`ParentScaleError::InvalidTarget`] when `pcs` is not a valid distinct
+/// four-PC chord. Valid non-OTH pitch-class sets are supported.
+///
 pub fn parent_scales(pcs: &[u8; 4]) -> Result<Vec<ParentScale>, ParentScaleError> {
     let target = PcChord::new(*pcs)?;
     let target = target.pcs();
