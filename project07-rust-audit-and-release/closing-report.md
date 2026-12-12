@@ -1,4 +1,27 @@
-Current disposition: DELIVERED and independentlyreadyforOperatorprojectacceptance,2026-12-11UTC, actualhigherProjectverdictd70c3dd7 afterArc03c6e6dbb3. Allthree arcsaccepted;P01/P02/P03/P04/P05/P08/P09done. P06/P07remainOPEN solelyforactualOperatoracceptanceanddependentfinaladministration; noSource/repair/publicationoperationremains. EarlierRootproposal below remainspreserved.
+# Project07 — closed
+
+Current disposition: **CLOSED**, following explicit Operator acceptance on **2026-12-12 (America/Chicago)**. All nine project ledger criteria P01–P09 are done; all three arcs are independently accepted and closed.
+
+## Final Operator acceptance and administrative close
+
+The Operator's actual decision was: “This is great! Let's close out the project :-D”. This follows delivery of the independently reviewed audit, remediation, README, repository field manual and paired 0.7.0 release, and the subsequent verified README badge fix.
+
+Acceptance identifies the reviewed release source **`b5fc62a80ecf242abe8596e52b31655f44e3589a`**, the annotated `0.7.0` tag, [GitHub release](https://github.com/music-comp/mt-rs/releases/tag/0.7.0), and both published packages:
+
+- [music-comp-mt 0.7.0](https://crates.io/crates/music-comp-mt/0.7.0), SHA256 `e32a6639c68b104f16926da1e9cbd07db4237e46021d902e7b5dfecfe8b59b66`.
+- [music-comp-mt-cli 0.7.0](https://crates.io/crates/music-comp-mt-cli/0.7.0), SHA256 `0664992f81a0469957ce82ecb705904b587f5c448de465b62c29e42fb21c16f3`.
+
+Current Main is **`64794851ef1695c578edf6b299847b4b0da99885`**, one README badge URL commit after released source b5fc. Actual GitHub badge rendering was verified after that push. The release branch, tag and published packages retain b5fc; the later cosmetic maintenance does not change their identity.
+
+Final row walk: P01/P02/P03/P04/P05/P08/P09 retain their accepted evidence and original criteria. **P07 is now done** by the explicit decision above. **P06 is now done** because that last gate and its dependent administrative records are complete: all 25 canonical ledgers were walked (three arcs, 21 slices and this project), with all rows done, retaining the original `done (CDC C3)` qualification where present. Historical ledger copies inside supporting artifacts are snapshots, not active ledgers. The fresh [Project independent verdict](cdc-verification.md) (d70c3dd7), prior [Arc03 independent verdict](arc03-release/cdc-verification.md) (c6e6dbb3), and required selected CDC retrospectives remain unchanged at their actual review cutoffs. Original project criterion/verification/significance/origin fields are unchanged.
+
+This administrative close changes only `project-plan.md`, `ledger.md` and this report on the planning branch. Prior composition/native/registry/publication proof remains applicable to the unchanged released artifacts; no new audit or release operation is required. The final planning commit is the commit containing this section. Prior pending states, preserved work, recorded limitations and the library pre-upload sequencing deviation remain available below and in their original records. Lykn work remains a future project.
+
+## Historical pre-acceptance close records
+
+The following records preserve their original cutoffs; their pending statements are superseded by the final decision above.
+
+Historical disposition: DELIVERED and independentlyreadyforOperatorprojectacceptance,2026-12-11UTC, actualhigherProjectverdictd70c3dd7 afterArc03c6e6dbb3. Allthree arcsaccepted;P01/P02/P03/P04/P05/P08/P09done. P06/P07remainOPEN solelyforactualOperatoracceptanceanddependentfinaladministration; noSource/repair/publicationoperationremains. EarlierRootproposal below remainspreserved.
 
 # Project07 audit/remediation/0.7.0 — Root assembled definition-of-done gate
 

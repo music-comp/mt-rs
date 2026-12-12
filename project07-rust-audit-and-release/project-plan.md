@@ -1,6 +1,7 @@
 ---
 project: project07-rust-audit-and-release
-status: awaiting-operator-acceptance
+status: closed
+version: 1.28
 depends-on: []
 blocks: []
 related: [project06-harmonization-and-quartal-analysis, release/0.7.x, https://github.com/music-comp/mt-rs]
@@ -154,3 +155,5 @@ Root integration/publication readback2026-12-08: accepted slice02 tree d6efbf4c.
 - 2026-12-11 UTC v1.26 — Arc03actualpaired0.7releasedandSlice01all9independentlyacceptedd6d154d7. Source/Main/release/tag/publicpackagesb5fc/e32/066/bodyde902; actualregistry4features/README/MSRV/installedfullJSON/G01verified. RootactualArc03+Projectassemblies/reflectionswrittenforfreshhighergates(currentpending), P07Operator/P06dependentadminexplicit. RootmissedLIBpreuploadcheckpreservedwithactualidenticalpublicbytesindependentlyconfirmed; actualCLIguardfailedclosed/correctclientpatchaudit/Codecovwatch carried. No criterion/scope/Sourceamendment or newpermissionquestion.
 
 - 2026-12-11 UTC v1.27 — ActualfreshhigherArc03c6e6dbb3acceptedfirst, dependentProjecttechnical/compositionreadinessd70c3dd7accepted. Allthreearcsclosed; sevenoriginalprojectcriteria done, literalP06/explicitP07openonlyforOperatordecisionandfinaladmin. SelectedCDCarc/projectretroappendscompletewithRootprefixespreserved. Rootfullartifact/actualnative/HTTP/criteria/prefix/Source readbackpassed; actual0.7b5fc/e32/066/bodyde902unchanged. No newSource/releasework/approvalquestion beforedelivery. Awaitexplicitfinalprojectacceptanceofactualb5fc/artifacts, thenrecordP07/P06/adminwithoutinventedconsent.
+
+- 2026-12-12 America/Chicago v1.28 — Operator explicitly accepted the delivered project: “This is great! Let's close out the project :-D”. After the accepted Arc03 and Project composition gates and selected CDC retrospectives, Root records P07 done and dependent P06 done; all nine project criteria and all three arcs are closed. Final acceptance covers reviewed release source b5fc62a80ecf242abe8596e52b31655f44e3589a and both actual 0.7.0 registry packages/tag/GitHub release. Subsequent Main 64794851ef1695c578edf6b299847b4b0da99885 contains only the independently checked README badge URL maintenance. Prior pending states and procedural deviations remain historical evidence; no released artifact or independent verdict is rewritten, and no new project scope is opened.
