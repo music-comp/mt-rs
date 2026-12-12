@@ -1,7 +1,7 @@
 # Music Theory for Rust
 
 [![CI](https://github.com/music-comp/mt-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/music-comp/mt-rs/actions/workflows/ci.yml)
-[![Coverage](https://img.shields.io/badge/coverage-gate-90%25-minimum-blue)](https://github.com/music-comp/mt-rs)
+[![Coverage](https://img.shields.io/badge/coverage%20gate-90%25%20minimum-blue)](https://github.com/music-comp/mt-rs)
 [![Crates.io](https://img.shields.io/crates/v/music-comp-mt.svg)](https://crates.io/crates/music-comp-mt)
 [![Documentation](https://docs.rs/music-comp-mt/badge.svg)](https://docs.rs/music-comp-mt)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
