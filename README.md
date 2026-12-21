@@ -821,9 +821,51 @@ For melody harmonization, run the existing `harmonize_melody` example with
 seven-note melody and prints the three supported scope analyses; there is no
 `mt harmonize` CLI subcommand.
 
+### Naming Open Tone Harmony chords
+
+Read **C⟨5 ♭3 ♭4⟩/A♭** from left to right. Stack three perfect fifths
+from C, lower members 3 and 4 to D♭ and A♭, then select the inversion
+with A♭ in the bass. The generating intervals are `<7,6,7>` in every
+inversion. Use `4` for stacked fourths. Double alterations use two signs.
+
+```rust
+use music_comp_mt::oth::{JazzStyle, OthSymbol};
+use music_comp_mt::quintal::{PcStack, StackKind};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let stack = PcStack::from_intervals(StackKind::Quintal, 0, [7, 7, 7])?;
+    let name = OthSymbol::from(stack).with_bass(7)?;
+    assert_eq!(name, "C<5>/G".parse()?);
+    assert_eq!(name.to_string(), "C⟨5⟩/G");
+    assert_eq!(name.interval_name(), "<7,7,7>");
+    assert_eq!(name.jazz(), "D7sus4/G");
+    assert_eq!(name.jazz_with(JazzStyle::BassAsRoot), "Gsus4(add9)");
+    assert_eq!(name.jazz_with(JazzStyle::PreserveRoot), "C6/9(no3)/G");
+    let voices = name.voicing(3)?; // bass in scientific octave 3
+    assert_eq!(voices.pitches(), [55, 60, 69, 74]);
+    assert_eq!(OthSymbol::try_from(voices)?, name);
+    Ok(())
+}
+```
+
+The default jazz reading uses `7sus4` for pure stacks. For other sets it
+chooses the shortest exact suffix in the library's vocabulary, breaking ties
+in stack order. The slash gives the sounding bass whenever it differs from
+the jazz root. Jazz symbols preserve pitch content and bass but leave upper
+voices open. For example, both C⟨5⟩/G and A⟨4⟩/G give D7sus4/G.
+
+Keep the explicit stack when its identity matters. MIDI recognition checks
+the exact spacing, preferring a literal open stack, then the library's
+selected quintal stack and its dual. A MIDI tuple cannot retain every
+alternative generating root or written spelling. Parsing a symbol preserves
+its root spelling. Pitch-class inputs default to sharp roots.
+
 ### Open Tone Harmony CLI Commands
 
 ```sh
+mt oth name 'C<5 b3 b4>/Ab'       # Canonical, ASCII, interval and three jazz readings
+mt oth name 'A⟨4⟩/C'              # Unicode input
+mt oth name --midi 48,55,62,69    # Recognize an ascending four-note voicing
 mt oth modes                      # List all 52 distinct modes
 mt oth modes --orbit Q777         # Modes for a specific orbit
 mt oth modes --opening 1          # Modes with semitone opening interval

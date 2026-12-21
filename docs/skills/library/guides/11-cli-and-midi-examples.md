@@ -22,6 +22,8 @@ The OTH command surface is:
 
 | Task | Command / flags |
 | --- | --- |
+| Convert an OTH symbol to canonical, ASCII, interval and jazz names | `mt oth name 'C<5 b3 b4>/Ab'` |
+| Identify an exact formal voicing in ascending MIDI order | `mt oth name --midi 48,55,62,69` |
 | List the 14 orbit identities | `mt oth orbits` |
 | List all 52 distinct modes by provisional cluster | `mt oth modes` |
 | Select one orbit's modes | `mt oth modes --orbit Q777` |
