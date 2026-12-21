@@ -74,7 +74,7 @@ Chord spelling is intentionally bounded. The supplied root spelling is kept; for
 ### As a CLI
 
 ```sh
-cargo install music-comp-mt-cli --version 0.7.0 --locked
+cargo install music-comp-mt-cli --version 0.7.2 --locked
 ```
 
 After building with `make build`, the binary is at `./target/bin/mt` by default:
@@ -185,6 +185,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 |--------|-------------|
 | `quintal` | Complete fiber bundle framework for quintal harmony (fifths perspective) |
 | `quartal` | Dual quartal perspective on the same 228-chord space (fourths perspective) |
+| [`oth`](#naming-open-tone-harmony-chords) | Name stacks and inversions, recognize MIDI voicings and render jazz symbols |
 
 The `quintal` and `quartal` modules implement the voice-leading geometry from *"Quintal Harmony as a Fiber Bundle"*. Both use the same pitch-class-set base space. Quintal and quartal stacks are ordered traversals with positive upward modular steps; the quartal dual reverses the selected traversal and complements its steps. `VoicedChord` and `QuartalVoicedChord` instead expose physical gaps between ascending MIDI voices:
 
@@ -821,9 +822,144 @@ For melody harmonization, run the existing `harmonize_melody` example with
 seven-note melody and prints the three supported scope analyses; there is no
 `mt harmonize` CLI subcommand.
 
+### Naming Open Tone Harmony chords
+
+Play C3–G3–D4–A4. That's **C⟨5⟩**, three perfect fifths stacked on C.
+Lower just the top A by an octave. Now you're playing **A⟨4⟩/C**, an
+inversion of the fourths stack A–D–G–C. Both fit the jazz symbol
+**D7sus4/C**. The OTH names tell you which A to play once you know the
+register of the bass.
+
+#### Eight voicings, four jazz symbols
+
+Each row keeps the bass and the lower dyad fixed. Read left to right to
+hear the top note drop an octave, or down either column to change the bass.
+
+| Fifths | Low to high | Fourths | Low to high | Jazz |
+|---|---|---|---|---|
+| C⟨5⟩ | C3 G3 D4 A4 | A⟨4⟩/C | C3 G3 A3 D4 | D7sus4/C |
+| C⟨5⟩/D | D3 A3 G4 C5 | A⟨4⟩/D | D3 A3 C4 G4 | D7sus4 |
+| C⟨5⟩/G | G3 C4 A4 D5 | A⟨4⟩/G | G3 C4 D4 A4 | D7sus4/G |
+| C⟨5⟩/A | A3 D4 C5 G5 | A⟨4⟩ | A3 D4 G4 C5 | D7sus4/A |
+
+Try the G-bass pair from the command line. The first command takes a
+symbol. The second recognizes the other voicing from ascending MIDI pitches.
+
+```sh
+mt oth name 'C<5>/G'
+mt oth name --midi 55,60,62,69
+```
+
+The second command prints
+
+```text
+OTH: A⟨4⟩/G
+ASCII: A<4>/G
+Intervals: <5,5,5>
+Jazz: D7sus4/G
+Bass as root: Gsus4(add9)
+Stack root: Am7(add11,no5)/G
+```
+
+#### Altering stack members
+
+Count from the bottom of the **generating stack**, starting at 1. In
+**C⟨5 ♭3 ♭4⟩/A♭**, the third member is D and the fourth is A. Lower both
+by a semitone, then select the inversion with A♭ in the bass. The D–A
+fifth survives intact, so only the middle interval changes. Double
+alterations use two signs.
+
+```rust
+use music_comp_mt::oth::OthSymbol;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let chord: OthSymbol = "C<5 b3 b4>/Ab".parse()?;
+    assert_eq!(chord.to_string(), "C⟨5 ♭3 ♭4⟩/A♭");
+    assert_eq!(chord.interval_name(), "<7,6,7>");
+    let open = chord.with_bass(0)?; // C in the bass
+    assert_eq!(open.voicing(3)?.pitches(), [48, 55, 61, 68]); // C3 G3 D♭4 A♭4
+    assert_eq!(open.interval_name(), chord.interval_name());
+    Ok(())
+}
+```
+
+#### From a stack to a lead sheet and back to MIDI
+
+```rust
+use music_comp_mt::oth::{JazzStyle, OthSymbol};
+use music_comp_mt::quintal::{PcStack, StackKind};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let stack = PcStack::from_intervals(StackKind::Quintal, 0, [7, 7, 7])?;
+    let name = OthSymbol::from(stack).with_bass(7)?;
+    assert_eq!(name, "C<5>/G".parse()?);
+    assert_eq!(name.to_string(), "C⟨5⟩/G");
+    assert_eq!(name.interval_name(), "<7,7,7>");
+    assert_eq!(name.jazz(), "D7sus4/G");
+    assert_eq!(name.jazz_with(JazzStyle::BassAsRoot), "Gsus4(add9)");
+    assert_eq!(name.jazz_with(JazzStyle::PreserveRoot), "C6/9(no3)/G");
+    let voices = name.voicing(3)?; // bass in scientific octave 3
+    assert_eq!(voices.pitches(), [55, 60, 69, 74]);
+    assert_eq!(OthSymbol::try_from(voices)?, name);
+    Ok(())
+}
+```
+
+The default jazz reading uses `7sus4` for pure stacks. For other sets it
+chooses the shortest exact suffix in the library's vocabulary, breaking ties
+in stack order. The slash gives the sounding bass whenever it differs from
+the jazz root. Jazz symbols preserve pitch content and bass but leave upper
+voices open. Keep the OTH symbol to reproduce the voicing.
+
+Keep the explicit stack when its identity matters. MIDI recognition checks
+the exact spacing, preferring a literal open stack, then the library's
+selected quintal stack and its dual. A MIDI tuple cannot retain every
+alternative generating root or written spelling. Parsing a symbol preserves
+its root spelling. Pitch-class inputs default to sharp roots.
+
+### Identifying an OTH voicing
+
+Give `mt oth identify` four notes in order from bass to top voice. Try
+these two voicings with the same bass and the same four pitch classes.
+
+```sh
+mt oth identify D3 A3 G4 C5
+mt oth identify D3 A3 C4 G4
+```
+
+| Notes | Symbol | Perspective | Inversion | Natural scale | Parent key | Jazz |
+|---|---|---|---|---|---|---|
+| D3 A3 G4 C5 | C⟨5⟩/D | Quintal | 1 | C Lydian | G major | D7sus4 |
+| D3 A3 C4 G4 | A⟨4⟩/D | Quartal | 2 | A Locrian | B♭ major | D7sus4 |
+
+The command also shows the generating root, open stack, intervals, open dual
+and orbit. Inversion 0 is the open stack. Count forward through the chord
+scale for fifths and backward for fourths. A pure stack extends to seven
+notes by continuing in perfect fifths or fourths. Its parent key is the
+major scale with those seven notes. The key of a whole piece still depends
+on musical context.
+
+```sh
+mt oth identify D A G C              # Same order as the first example
+mt oth identify --midi 50,57,67,72   # Same physical voicing
+mt oth identify C G Db Ab            # Altered stack with two compatible parents
+```
+
+With octaves or MIDI, the command checks the exact spacing. Without octaves
+it checks the supplied order and reports spacing as unverified. For example,
+`D A G C` matches C⟨5⟩/D, while `D3 A3 G5 C6` puts the upper dyad an octave
+too high. Use octaves on all four notes or none.
+
+For **C⟨5 ♭3 ♭4⟩** the compatible parents are A♭ major and F harmonic minor.
+Altered stacks get every matching parent from the OTH scale library, with
+no preferred mode. The search uses the actual notes in their transposition.
+
 ### Open Tone Harmony CLI Commands
 
 ```sh
+mt oth name 'C<5 b3 b4>/Ab'       # Canonical, ASCII, interval and three jazz readings
+mt oth name 'A⟨4⟩/C'              # Unicode input
+mt oth name --midi 48,55,62,69    # Recognize an ascending four-note voicing
 mt oth modes                      # List all 52 distinct modes
 mt oth modes --orbit Q777         # Modes for a specific orbit
 mt oth modes --opening 1          # Modes with semitone opening interval
@@ -896,9 +1032,9 @@ make check-all    # Build + lint + coverage + docs
 
 ### Package and Release Checks
 
-Both crates are version 0.7.0 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
+Both crates are version 0.7.2 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
 
-`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.0 library already being visible to the registry index; local package validation does not establish that registry condition.
+`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.2 library already being visible to the registry index; local package validation does not establish that registry condition.
 
 The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.
 
@@ -913,6 +1049,7 @@ crates/
       note/, interval/, chord/, scale/
       harmony/, analysis/, voice_leading/
       neo_riemannian/, set_class/, counterpoint/, figured_bass/
+      oth/                      stack symbols, voicing recognition and jazz names
       quintal/                  fiber bundle voice-leading geometry (fifths)
         modes.rs                Open Tone Harmony mode analysis (step sequences, clusters, parent scales)
       quartal/                  dual quartal perspective (fourths)

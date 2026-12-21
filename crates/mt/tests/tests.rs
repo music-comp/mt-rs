@@ -37,6 +37,8 @@ mod harmony;
 
 mod neo_riemannian;
 
+mod oth;
+
 mod quartal;
 
 mod quintal;

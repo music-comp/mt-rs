@@ -39,6 +39,33 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 Modular duality reverses one selected PC traversal and complements the reversed steps: `(a,b,c)` becomes `(12-c,12-b,12-a)`. Physically reversing stored MIDI gives descending negative gaps. It does not magically become a new ascending fourth voicing. Choose an octave lift explicitly when constructing physical sound from a modular traversal.
 
+## Naming stacks and inversions
+
+Use [`oth::OthSymbol`](../../../../crates/mt/src/oth/mod.rs) for the stack name.
+Convert an explicit traversal with `OthSymbol::from(stack)` and select a bass
+pitch class with `.with_bass(pc)?`. Parsing `C⟨5 ♭3 ♭4⟩/A♭` or `C<5 b3 b4>/Ab`
+retains the written root and slash spelling. Positions are counted from 1
+in the original stack. Lowering members 3 and 4 together changes only the
+middle generating step. The interval name is `<7,6,7>`.
+
+Use `.voicing(bass_octave)?` to realize the selected inversion. For a physical
+input, `OthSymbol::try_from(voiced)?` validates the exact spacing and prefers
+a literal open stack, then the selected quintal generator and its paired dual.
+This choice cannot recover an ambiguous composer's intent. The [jazz
+readings](../../../../crates/mt/src/oth/jazz.rs) preserve the sounding bass
+and pitch classes. Keep the native name to preserve the upper voices.
+
+For ordered notes without registers, [`OthSymbol::from_pitch_order`](../../../../crates/mt/src/oth/identify.rs)
+checks the four pitch classes in low-to-high order. Use `.check_spacing(voiced)?`
+to verify the bass and physical intervals once the registers are known.
+`.inversion()` counts successor steps for quintal stacks and predecessor steps
+for quartal stacks. `.open_dual()` reverses the generating traversal.
+
+Pure fifths and fourths extend to seven tones with `.natural_scale()`, giving
+Lydian and Locrian respectively. An altered stack returns `None`. Use
+`parent_scales(&symbol.stack().to_pc_chord().pcs())?` to find compatible
+parents of the actual transposition.
+
 ## Independent selection and selected-stack duality
 
 `quintal_stack` selects the lexical smallest legal quintal traversal. `quartal_stack` independently selects the lexical smallest quartal traversal. `quartal_stack_from_quintal` dualizes the selected quintal traversal. Those policies differ for 13 of the 228 legal sets. A caller preserving an explicit input traversal should keep its PcStack rather than project to a set and hope canonical selection recovers it.

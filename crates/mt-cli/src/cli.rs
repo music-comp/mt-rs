@@ -1,6 +1,7 @@
 use clap::{Parser, Subcommand, ValueEnum};
 use music_comp_mt::chord::Chord;
 use music_comp_mt::note::Notes;
+use music_comp_mt::oth::{JazzStyle, OthSymbol};
 use music_comp_mt::quintal::{
     all_modes, geodesic_distribution, modes_by_opening_interval, modes_in_cluster, orbit_modes,
     pc_to_note_name, render_chord_dashed, step_vocabulary_cluster, verify_fiber_mode_connection,
@@ -10,6 +11,8 @@ use music_comp_mt::quintal::{
 use music_comp_mt::scale::{Direction, Scale};
 use music_comp_mt::set_class::PitchClassSet;
 use std::{error::Error, fmt, io};
+
+mod identify;
 
 const AVAILABLE_SCALES: [&str; 14] = [
     "Major|Ionian",
@@ -109,6 +112,24 @@ pub enum ChordAction {
 
 #[derive(Subcommand)]
 pub enum OthAction {
+    /// Identify an OTH voicing, its inversion, dual, scales and jazz symbol
+    Identify {
+        /// Four notes in voice order, e.g. D3 A3 G4 C5 or D A G C
+        #[arg(required = true, num_args = 1..=4, value_delimiter = ',')]
+        notes: Vec<String>,
+        /// Read four ascending MIDI numbers, e.g. --midi 50,57,67,72
+        #[arg(long)]
+        midi: bool,
+    },
+    /// Show canonical, ASCII, interval and jazz names for a stack or voicing
+    Name {
+        /// OTH symbol, e.g. "C<5>/D" or "C⟨5 ♭3 ♭4⟩/A♭"
+        #[arg(required_unless_present = "midi", conflicts_with = "midi")]
+        symbol: Option<OthSymbol>,
+        /// Four ascending MIDI pitches, e.g. 48,55,62,69
+        #[arg(long)]
+        midi: Option<String>,
+    },
     /// List all OTH modes across 14 orbits
     Modes {
         /// Filter by orbit (e.g., Q777)
@@ -320,6 +341,24 @@ fn note_name_to_pc(s: &str) -> Option<u8> {
 
 fn run_oth(action: OthAction) -> Result<String, CliError> {
     match action {
+        OthAction::Identify { notes, midi } => identify::run(&notes, midi),
+        OthAction::Name { symbol, midi } => {
+            let name = match (symbol, midi) {
+                (Some(name), None) => name,
+                (None, Some(input)) => {
+                    let pitches = parse_four(&input, |t| t.parse().ok(), "MIDI pitch")?;
+                    let voiced = music_comp_mt::quintal::VoicedChord::new(pitches)
+                        .map_err(|e| CliError::Oth(e.to_string()))?;
+                    OthSymbol::try_from(voiced).map_err(|e| CliError::Oth(e.to_string()))?
+                }
+                _ => return Err(CliError::Oth("supply one symbol or --midi".into())),
+            };
+            Ok(format!(
+                "OTH: {name}\nASCII: {}\nIntervals: {}\nJazz: {}\nBass as root: {}\nStack root: {}\n",
+                name.ascii(), name.interval_name(), name.jazz(),
+                name.jazz_with(JazzStyle::BassAsRoot), name.jazz_with(JazzStyle::PreserveRoot)
+            ))
+        }
         OthAction::Modes { orbit, opening } => run_oth_modes(orbit, opening),
         OthAction::Orbits => run_oth_orbits(),
         OthAction::ParentScales { orbit } => run_oth_parent_scales(orbit),
@@ -837,6 +876,24 @@ fn run_oth_geodesic_distribution(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn name_accepts_a_symbol_or_an_exact_midi_voicing() {
+        let read = |args: &[&str]| run(Cli::try_parse_from(args).unwrap());
+        let expected = "OTH: C⟨5⟩/A\nASCII: C<5>/A\nIntervals: <7,7,7>\nJazz: D7sus4/A\nBass as root: Am7(add11,no5)\nStack root: C6/9(no3)/A\n";
+        assert_eq!(read(&["mt", "oth", "name", "C<5>/A"]).unwrap(), expected);
+        assert_eq!(
+            read(&["mt", "oth", "name", "--midi", "57,62,72,79"]).unwrap(),
+            expected
+        );
+        assert!(read(&["mt", "oth", "name", "--midi", "48,50,55,57"]).is_err());
+        assert!(read(&["mt", "oth", "name", "--midi", "48,55,62,128"]).is_err());
+        assert!(Cli::try_parse_from(["mt", "oth", "name"]).is_err());
+        assert!(Cli::try_parse_from(["mt", "oth", "name", "C<5>/E"]).is_err());
+        assert!(
+            Cli::try_parse_from(["mt", "oth", "name", "C<5>", "--midi", "48,55,62,69"]).is_err()
+        );
+    }
 
     // ─── pc_to_note_name ────────────────────────────────────────────────
 

@@ -1,0 +1,266 @@
+//! Open Tone Harmony chord symbols. The brackets describe a generating stack.
+//! The optional slash selects one of its four inversions by sounding bass.
+//!
+//! ```
+//! use music_comp_mt::oth::{JazzStyle, OthSymbol};
+//! let chord: OthSymbol = "C<5>/A".parse()?;
+//! assert_eq!(chord.to_string(), "C⟨5⟩/A");
+//! assert_eq!(chord.voicing(3)?.pitches(), [57, 62, 72, 79]);
+//! assert_eq!(chord.interval_name(), "<7,7,7>");
+//! assert_eq!(chord.jazz(), "D7sus4/A");
+//! assert_eq!(chord.jazz_with(JazzStyle::BassAsRoot), "Am7(add11,no5)");
+//! assert_eq!(chord.jazz_with(JazzStyle::PreserveRoot), "C6/9(no3)/A");
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
+
+mod identify;
+mod jazz;
+pub use identify::NaturalScale;
+pub use jazz::JazzStyle;
+
+use crate::note::{NoteLetter, Pitch};
+use crate::quintal::{t1, t_minus1, PcStack, QuintalError, StackError, StackKind, VoicedChord};
+use std::{fmt, str::FromStr};
+
+/// Failure to read, name or realize an OTH chord.
+#[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
+#[non_exhaustive]
+pub enum SymbolError {
+    /// Malformed brackets, root, alteration or bass token.
+    #[error("expected an OTH symbol such as C⟨5 ♭3 ♭4⟩/A♭ or C<5 b3 b4>/Ab")]
+    Syntax,
+    /// The altered members fail stack validation.
+    #[error(transparent)]
+    Stack(#[from] StackError),
+    /// A slash must select an existing chord tone.
+    #[error("bass pitch class {0} is not in this stack")]
+    Bass(u8),
+    /// The input or requested register cannot be represented.
+    #[error(transparent)]
+    Voice(#[from] QuintalError),
+    /// The pitches do not form one of the eight formal OTH voicings.
+    #[error("not an OTH stack or inversion in this spacing")]
+    OutsideCycle,
+}
+
+/// A named stack and a sounding bass, independent of absolute register.
+///
+/// Construct from an explicit [`PcStack`] to retain its identity even if other
+/// traversals of the same set exist. Parsing retains written pitch spellings.
+/// Display normalizes alteration order and omits a redundant root bass.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub struct OthSymbol {
+    stack: PcStack,
+    root: Pitch,
+    bass: Pitch,
+}
+
+impl From<PcStack> for OthSymbol {
+    fn from(stack: PcStack) -> Self {
+        let root = Pitch::from_u8(stack.pitch_classes_in_stack_order()[0]);
+        Self {
+            stack,
+            root,
+            bass: root,
+        }
+    }
+}
+
+impl OthSymbol {
+    /// The generating traversal, before inversion.
+    #[must_use]
+    pub fn stack(self) -> PcStack {
+        self.stack
+    }
+
+    /// The written generating root.
+    #[must_use]
+    pub fn root(self) -> Pitch {
+        self.root
+    }
+
+    /// The sounding bass, equal to the root for an uninverted stack.
+    #[must_use]
+    pub fn bass(self) -> Pitch {
+        self.bass
+    }
+
+    /// Select a stack member by pitch class, spelling it in fourths or fifths.
+    ///
+    /// # Errors
+    /// Returns [`SymbolError::Bass`] for a nonmember (including values above 11).
+    pub fn with_bass(self, pc: u8) -> Result<Self, SymbolError> {
+        let i = self
+            .stack
+            .pitch_classes_in_stack_order()
+            .iter()
+            .position(|&x| x == pc)
+            .ok_or(SymbolError::Bass(pc))?;
+        Ok(Self {
+            bass: self.member(i),
+            ..self
+        })
+    }
+
+    fn member(self, i: usize) -> Pitch {
+        if i == 0 {
+            return self.root;
+        }
+        let stride = match self.stack.kind() {
+            StackKind::Quintal => 4,
+            StackKind::Quartal => 3,
+        };
+        let letter = NoteLetter::from_index(self.root.letter as u8 + i as u8 * stride);
+        let pc = self.stack.pitch_classes_in_stack_order()[i];
+        identify::spell(letter, pc)
+    }
+
+    /// Rootless generating intervals, independent of bass and register.
+    #[must_use]
+    pub fn interval_name(self) -> String {
+        let [a, b, c] = self.stack.intervals_upward_mod12();
+        format!("<{a},{b},{c}>")
+    }
+
+    /// Keyboard-friendly spelling, e.g. `C<5 b3 b4>/Ab`.
+    #[must_use]
+    pub fn ascii(self) -> String {
+        let (family, step) = match self.stack.kind() {
+            StackKind::Quintal => ('5', 7),
+            StackKind::Quartal => ('4', 5),
+        };
+        let mut name = format!("{}<{family}", self.root);
+        // A changed inner member affects two adjacent steps. Integrate the
+        // step deviations to recover the displacements of individual members.
+        let mut delta = 0i8;
+        for (i, gap) in self.stack.intervals_upward_mod12().into_iter().enumerate() {
+            delta += gap as i8 - step;
+            if delta != 0 {
+                name.push(' ');
+                name.push_str(
+                    &if delta < 0 { "b" } else { "#" }.repeat(delta.unsigned_abs().into()),
+                );
+                name.push(['2', '3', '4'][i]);
+            }
+        }
+        name.push('>');
+        if !self.bass.is_enharmonic_to(&self.root) {
+            name.push('/');
+            name.push_str(&self.bass.to_string());
+        }
+        name
+    }
+
+    /// Realize the exact inversion with its **bass** in a scientific octave.
+    ///
+    /// # Errors
+    /// Returns a MIDI range error if the requested voicing would overflow.
+    pub fn voicing(self, bass_octave: i8) -> Result<VoicedChord, SymbolError> {
+        // Run the library's cycle in a safe register, then move all voices
+        // together. An intermediate root may be out of range at the target.
+        let r = 48 + self.root.as_u8();
+        let [a, b, c] = self.stack.intervals_upward_mod12();
+        let mut v = VoicedChord::new([r, r + a, r + a + b, r + a + b + c])?;
+        let advance = match self.stack.kind() {
+            StackKind::Quintal => t1,
+            StackKind::Quartal => t_minus1,
+        };
+        for _ in 0..4 {
+            if v.pitches()[0] % 12 == self.bass.as_u8() {
+                let shift = 12 * (i16::from(bass_octave) + 1) + i16::from(self.bass.as_u8())
+                    - i16::from(v.pitches()[0]);
+                return Ok(VoicedChord::from_signed(
+                    v.pitches().map(|p| i16::from(p) + shift),
+                )?);
+            }
+            v = advance(&v)?;
+        }
+        Err(SymbolError::OutsideCycle)
+    }
+}
+
+/// Recognize the exact spacing up to a common octave shift. When a set admits
+/// multiple generators, prefer a literal open stack, then the library's
+/// selected quintal traversal and its paired dual. Use an explicit stack to
+/// retain a different compositional interpretation.
+impl TryFrom<VoicedChord> for OthSymbol {
+    type Error = SymbolError;
+    fn try_from(v: VoicedChord) -> Result<Self, SymbolError> {
+        let name = Self::from_voice_order(v.pitch_classes_in_voice_order())?;
+        name.check_spacing(v)?;
+        Ok(name)
+    }
+}
+
+impl fmt::Display for OthSymbol {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str(
+            &self
+                .ascii()
+                .replace('<', "⟨")
+                .replace('>', "⟩")
+                .replace('b', "♭")
+                .replace('#', "♯"),
+        )
+    }
+}
+
+impl FromStr for OthSymbol {
+    type Err = SymbolError;
+    fn from_str(input: &str) -> Result<Self, SymbolError> {
+        use SymbolError::Syntax;
+        let input = input.trim();
+        let (root, body, tail) = if let Some((root, rest)) = input.split_once('⟨') {
+            let (body, tail) = rest.split_once('⟩').ok_or(Syntax)?;
+            (root, body, tail)
+        } else {
+            let (root, rest) = input.split_once('<').ok_or(Syntax)?;
+            let (body, tail) = rest.split_once('>').ok_or(Syntax)?;
+            (root, body, tail)
+        };
+        let root = Pitch::try_parse(root).ok_or(Syntax)?;
+        let mut tokens = body.split_whitespace();
+        let (kind, step) = match tokens.next() {
+            Some("5") => (StackKind::Quintal, 7),
+            Some("4") => (StackKind::Quartal, 5),
+            _ => return Err(Syntax),
+        };
+        let mut delta = [0i8; 4];
+        for token in tokens {
+            let mut chars = token.chars();
+            let i = match chars.next_back() {
+                Some('2') => 1,
+                Some('3') => 2,
+                Some('4') => 3,
+                _ => return Err(Syntax),
+            };
+            if delta[i] != 0 {
+                return Err(Syntax);
+            }
+            delta[i] = match chars.as_str() {
+                "b" | "♭" => -1,
+                "bb" | "♭♭" => -2,
+                "#" | "♯" => 1,
+                "##" | "♯♯" => 2,
+                _ => return Err(Syntax),
+            };
+        }
+        let gaps = std::array::from_fn(|i| (step + delta[i + 1] - delta[i]) as u8);
+        let stack = PcStack::from_intervals(kind, root.as_u8(), gaps)?;
+        let mut symbol = Self {
+            stack,
+            root,
+            bass: root,
+        };
+        if !tail.is_empty() {
+            let bass = Pitch::try_parse(tail.strip_prefix('/').ok_or(Syntax)?).ok_or(Syntax)?;
+            if !stack.pitch_classes_in_stack_order().contains(&bass.as_u8()) {
+                return Err(SymbolError::Bass(bass.as_u8()));
+            }
+            if !root.is_enharmonic_to(&bass) {
+                symbol.bass = bass;
+            }
+        }
+        Ok(symbol)
+    }
+}
