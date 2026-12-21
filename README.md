@@ -77,7 +77,12 @@ Chord spelling is intentionally bounded. The supplied root spelling is kept; for
 cargo install music-comp-mt-cli --version 0.7.2 --locked
 ```
 
-After building with `make build`, the binary is at `./target/bin/mt` by default:
+`make build` and `make build-release` copy the binary to `./target/bin/mt`
+and create the shortcut `./bin/mt` → `../target/bin/mt`. Both paths run
+the most recent build. An existing file or unrelated link is left untouched.
+With a custom `CARGO_TARGET_DIR`, the copy stays in its `bin/` directory
+and the checkout shortcut is left alone. `make clean` removes the copy
+and leaves the shortcut ready for the next default build.
 
 ```sh
 $ ./target/bin/mt scale C Ionian

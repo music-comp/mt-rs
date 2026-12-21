@@ -133,15 +133,42 @@ check-tools:
 	@command -v git >/dev/null 2>&1 && echo "$(GREEN)✓ git found$(RESET)" || echo "$(RED)✗ git not found$(RESET)"
 	@test -f Cargo.toml && echo "$(GREEN)✓ Cargo.toml found$(RESET)" || echo "$(RED)✗ Cargo.toml not found$(RESET)"
 
-# Build directory creation
-$(BIN_DIR):
+# Recreate the output directory after clean, including under parallel make.
+.PHONY: prepare-bin
+prepare-bin: clean
 	@echo "$(BLUE)Creating bin directory...$(RESET)"
-	@mkdir -p $(BIN_DIR)
+	@mkdir -p "$(BIN_DIR)"
 	@echo "$(GREEN)✓ Directory created$(RESET)"
+
+# Both profiles update the same copy before exposing the shortcut.
+define copy-binaries
+	@echo "$(CYAN)• Copying binaries to $(BIN_DIR)/$(RESET)"
+	@for bin in $(BINARIES); do \
+		cp "$(TARGET)/$$bin" "$(BIN_DIR)/$$bin" || exit 1; \
+		echo "  $(GREEN)✓$(RESET) $$bin (size: $$(du -h "$(BIN_DIR)/$$bin" | cut -f1))"; \
+	done
+	$(link-mt)
+endef
+
+# Only default builds expose a checkout-local shortcut. Never replace a
+# user's file or link, or follow a symlinked bin directory.
+ifeq ($(abspath $(BIN_DIR)),$(abspath $(CURDIR)/target/bin))
+define link-mt
+	@if [ -L ./bin ] || { [ -e ./bin ] && [ ! -d ./bin ]; }; then \
+		echo "Skipping ./bin/mt: ./bin is a symlink or not a directory" >&2; \
+	elif [ -L ./bin/mt ] && [ "$$(readlink ./bin/mt)" = "../target/bin/mt" ]; then \
+		:; \
+	elif [ -e ./bin/mt ] || [ -L ./bin/mt ]; then \
+		echo "Skipping ./bin/mt: existing entry left untouched" >&2; \
+	else \
+		mkdir -p ./bin && ln -s ../target/bin/mt ./bin/mt; \
+	fi
+endef
+endif
 
 # Build targets
 .PHONY: build
-build: clean $(BIN_DIR)
+build: prepare-bin
 	@echo "$(BLUE)Building $(PROJECT_NAME) in $(MODE) mode...$(RESET)"
 	@echo "$(CYAN)• Compiling workspace...$(RESET)"
 	@if [ "$(MODE)" = "release" ]; then \
@@ -149,34 +176,18 @@ build: clean $(BIN_DIR)
 	else \
 		cargo build --locked; \
 	fi
-	@echo "$(CYAN)• Copying binaries to $(BIN_DIR)/$(RESET)"
-	@for bin in $(BINARIES); do \
-		if [ -f $(TARGET)/$$bin ]; then \
-			cp $(TARGET)/$$bin $(BIN_DIR)/$$bin; \
-			echo "  $(GREEN)✓$(RESET) $$bin"; \
-		else \
-			echo "  $(YELLOW)⚠$(RESET) $$bin not found, skipping"; \
-		fi; \
-	done
+	$(copy-binaries)
 	@echo "$(GREEN)✓ Build complete$(RESET)"
 	@echo "$(CYAN)→ Binaries available in $(BIN_DIR)/$(RESET)"
 
 .PHONY: build-release
 build-release: MODE = release
 build-release: TARGET = $(CARGO_TARGET_DIR)/$(MODE)
-build-release: clean $(BIN_DIR)
+build-release: prepare-bin
 	@echo "$(BLUE)Building $(PROJECT_NAME) in release mode...$(RESET)"
 	@echo "$(CYAN)• Compiling optimized workspace...$(RESET)"
 	@cargo build --release --workspace --locked
-	@echo "$(CYAN)• Copying binaries to $(BIN_DIR)/$(RESET)"
-	@for bin in $(BINARIES); do \
-		if [ -f $(TARGET)/$$bin ]; then \
-			cp $(TARGET)/$$bin $(BIN_DIR)/$$bin; \
-			echo "  $(GREEN)✓$(RESET) $$bin (size: $$(du -h $(BIN_DIR)/$$bin | cut -f1))"; \
-		else \
-			echo "  $(YELLOW)⚠$(RESET) $$bin not found, skipping"; \
-		fi; \
-	done
+	$(copy-binaries)
 	@echo "$(GREEN)✓ Release build complete$(RESET)"
 	@echo "$(CYAN)→ Optimized binaries in $(BIN_DIR)/$(RESET)"
 
@@ -184,7 +195,7 @@ build-release: clean $(BIN_DIR)
 .PHONY: clean
 clean:
 	@echo "$(BLUE)Cleaning bin directory...$(RESET)"
-	@rm -rf $(BIN_DIR)
+	@rm -rf -- "$(BIN_DIR)"
 	@echo "$(GREEN)✓ Clean complete$(RESET)"
 
 .PHONY: clean-all
