@@ -13,7 +13,9 @@
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
+mod identify;
 mod jazz;
+pub use identify::NaturalScale;
 pub use jazz::JazzStyle;
 
 use crate::note::{NoteLetter, Pitch};
@@ -110,14 +112,7 @@ impl OthSymbol {
         };
         let letter = NoteLetter::from_index(self.root.letter as u8 + i as u8 * stride);
         let pc = self.stack.pitch_classes_in_stack_order()[i];
-        let natural = Pitch::new(letter, 0).as_u8();
-        let delta = (pc + 18 - natural) % 12;
-        let accidental = delta as i8 - 6;
-        if accidental.abs() > 2 {
-            Pitch::from_u8(pc)
-        } else {
-            Pitch::new(letter, accidental)
-        }
+        identify::spell(letter, pc)
     }
 
     /// Rootless generating intervals, independent of bass and register.
@@ -191,21 +186,9 @@ impl OthSymbol {
 impl TryFrom<VoicedChord> for OthSymbol {
     type Error = SymbolError;
     fn try_from(v: VoicedChord) -> Result<Self, SymbolError> {
-        let set = v.to_pc_chord()?;
-        let bass = v.pitches()[0] % 12;
-        for kind in [StackKind::Quintal, StackKind::Quartal] {
-            if let Ok(stack) = PcStack::from_intervals(kind, bass, v.adjacent_intervals_upward()) {
-                return Ok(stack.into());
-            }
-        }
-        let selected = set.quintal_stack().ok_or(SymbolError::OutsideCycle)?;
-        for stack in [selected, selected.dual()] {
-            let name = Self::from(stack).with_bass(bass)?;
-            if name.voicing(3)?.adjacent_intervals_upward() == v.adjacent_intervals_upward() {
-                return Ok(name);
-            }
-        }
-        Err(SymbolError::OutsideCycle)
+        let name = Self::from_voice_order(v.pitch_classes_in_voice_order())?;
+        name.check_spacing(v)?;
+        Ok(name)
     }
 }
 

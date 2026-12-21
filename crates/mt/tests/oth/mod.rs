@@ -240,11 +240,22 @@ fn all_stacks_round_trip_with_actual_inversions_and_exact_jazz_tones() {
                     ] {
                         let pcs = stack.to_pc_chord().pcs();
                         sets.insert(pcs);
-                        for v in cycle {
+                        for (index, v) in cycle.into_iter().enumerate() {
                             let low = v.pitches()[0];
                             let bass = low % 12;
                             let octave = (low / 12) as i8 - 1;
                             let s = OthSymbol::from(stack).with_bass(bass).unwrap();
+                            assert_eq!(usize::from(s.inversion()), index);
+                            assert_eq!(s.open_dual().stack(), stack.dual());
+                            assert_eq!(
+                                s.open_pitches().map(|p| p.as_u8()),
+                                stack.pitch_classes_in_stack_order()
+                            );
+                            assert_eq!(s.natural_scale().is_some(), [a, b, c] == [7; 3]);
+                            let order = v.pitch_classes_in_voice_order().map(Pitch::from_u8);
+                            let named = OthSymbol::from_pitch_order(order).unwrap();
+                            assert_eq!(named.stack(), OthSymbol::try_from(v).unwrap().stack());
+                            assert_eq!(named.voicing(octave).unwrap(), v);
                             assert!(names.insert(s.to_string()));
                             assert_eq!(s.to_string().parse::<OthSymbol>().unwrap(), s);
                             assert_eq!(s.ascii().parse::<OthSymbol>().unwrap(), s);
@@ -279,4 +290,95 @@ fn all_stacks_round_trip_with_actual_inversions_and_exact_jazz_tones() {
         }
     }
     assert_eq!((sets.len(), names.len(), rooted.len()), (228, 2016, 76));
+}
+
+#[test]
+fn only_eight_of_the_twenty_four_orders_belong_to_each_oth_set() {
+    use music_comp_mt::quintal::enumerate_all;
+    for set in enumerate_all() {
+        let mut accepted = BTreeSet::new();
+        let mut rejected = 0;
+        let pcs = set.pcs();
+        for a in pcs {
+            for b in pcs {
+                for c in pcs {
+                    for d in pcs {
+                        let order = [a, b, c, d];
+                        let mut sorted = order;
+                        sorted.sort_unstable();
+                        if sorted != pcs {
+                            continue;
+                        }
+                        match OthSymbol::from_pitch_order(order.map(Pitch::from_u8)) {
+                            Ok(s) => {
+                                assert_eq!(
+                                    s.voicing(3).unwrap().pitch_classes_in_voice_order(),
+                                    order
+                                );
+                                accepted.insert(order);
+                            }
+                            Err(SymbolError::OutsideCycle) => rejected += 1,
+                            Err(err) => panic!("unexpected error for {order:?}: {err}"),
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!((accepted.len(), rejected), (8, 16), "{pcs:?}");
+    }
+}
+
+#[test]
+fn natural_extensions_match_diatonic_modes_and_their_ionian_rotations() {
+    use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+    for root in 0..12 {
+        for (kind, step, mode, offset) in [
+            (StackKind::Quintal, 7, Mode::Lydian, 7),
+            (StackKind::Quartal, 5, Mode::Locrian, 1),
+        ] {
+            let stack = PcStack::from_intervals(kind, root, [step; 3]).unwrap();
+            let symbol = OthSymbol::from(stack);
+            let natural = symbol.natural_scale().unwrap();
+            assert_eq!(natural.mode, mode);
+            assert_eq!(natural.parent.as_u8(), (root + offset) % 12);
+            let scale = |tonic, mode| {
+                Scale::new(
+                    ScaleType::Diatonic,
+                    tonic,
+                    4,
+                    Some(mode),
+                    Direction::Ascending,
+                )
+                .unwrap()
+                .pitch_classes_in_traversal_order()
+            };
+            let mut notes = natural.pitches.map(|p| p.as_u8());
+            assert_eq!(notes, scale(symbol.root(), mode)[..7]);
+            notes.sort_unstable();
+            let mut major = scale(natural.parent, Mode::Ionian);
+            major.pop();
+            major.sort_unstable();
+            assert_eq!(notes.as_slice(), major);
+            for bass in stack.pitch_classes_in_stack_order() {
+                assert_eq!(
+                    symbol.with_bass(bass).unwrap().natural_scale(),
+                    Some(natural)
+                );
+            }
+        }
+    }
+}
+
+#[test]
+fn spacing_check_requires_both_the_correct_bass_and_the_formal_gaps() {
+    let s: OthSymbol = "C<5>".parse().unwrap();
+    for pitches in [[48, 55, 62, 69], [0, 7, 14, 21], [96, 103, 110, 117]] {
+        s.check_spacing(VoicedChord::new(pitches).unwrap()).unwrap();
+    }
+    for pitches in [[49, 56, 63, 70], [48, 55, 62, 81], [48, 55, 57, 62]] {
+        assert_eq!(
+            s.check_spacing(VoicedChord::new(pitches).unwrap()),
+            Err(SymbolError::OutsideCycle)
+        );
+    }
 }

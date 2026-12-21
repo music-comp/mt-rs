@@ -74,7 +74,7 @@ Chord spelling is intentionally bounded. The supplied root spelling is kept; for
 ### As a CLI
 
 ```sh
-cargo install music-comp-mt-cli --version 0.7.1 --locked
+cargo install music-comp-mt-cli --version 0.7.2 --locked
 ```
 
 After building with `make build`, the binary is at `./target/bin/mt` by default:
@@ -917,6 +917,43 @@ selected quintal stack and its dual. A MIDI tuple cannot retain every
 alternative generating root or written spelling. Parsing a symbol preserves
 its root spelling. Pitch-class inputs default to sharp roots.
 
+### Identifying an OTH voicing
+
+Give `mt oth identify` four notes in order from bass to top voice. Try
+these two voicings with the same bass and the same four pitch classes.
+
+```sh
+mt oth identify D3 A3 G4 C5
+mt oth identify D3 A3 C4 G4
+```
+
+| Notes | Symbol | Perspective | Inversion | Natural scale | Parent key | Jazz |
+|---|---|---|---|---|---|---|
+| D3 A3 G4 C5 | C⟨5⟩/D | Quintal | 1 | C Lydian | G major | D7sus4 |
+| D3 A3 C4 G4 | A⟨4⟩/D | Quartal | 2 | A Locrian | B♭ major | D7sus4 |
+
+The command also shows the generating root, open stack, intervals, open dual
+and orbit. Inversion 0 is the open stack. Count forward through the chord
+scale for fifths and backward for fourths. A pure stack extends to seven
+notes by continuing in perfect fifths or fourths. Its parent key is the
+major scale with those seven notes. The key of a whole piece still depends
+on musical context.
+
+```sh
+mt oth identify D A G C              # Same order as the first example
+mt oth identify --midi 50,57,67,72   # Same physical voicing
+mt oth identify C G Db Ab            # Altered stack with two compatible parents
+```
+
+With octaves or MIDI, the command checks the exact spacing. Without octaves
+it checks the supplied order and reports spacing as unverified. For example,
+`D A G C` matches C⟨5⟩/D, while `D3 A3 G5 C6` puts the upper dyad an octave
+too high. Use octaves on all four notes or none.
+
+For **C⟨5 ♭3 ♭4⟩** the compatible parents are A♭ major and F harmonic minor.
+Altered stacks get every matching parent from the OTH scale library, with
+no preferred mode. The search uses the actual notes in their transposition.
+
 ### Open Tone Harmony CLI Commands
 
 ```sh
@@ -995,9 +1032,9 @@ make check-all    # Build + lint + coverage + docs
 
 ### Package and Release Checks
 
-Both crates are version 0.7.1 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
+Both crates are version 0.7.2 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
 
-`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.1 library already being visible to the registry index; local package validation does not establish that registry condition.
+`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.2 library already being visible to the registry index; local package validation does not establish that registry condition.
 
 The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.
 

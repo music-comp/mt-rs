@@ -12,6 +12,8 @@ use music_comp_mt::scale::{Direction, Scale};
 use music_comp_mt::set_class::PitchClassSet;
 use std::{error::Error, fmt, io};
 
+mod identify;
+
 const AVAILABLE_SCALES: [&str; 14] = [
     "Major|Ionian",
     "Minor|Aeolian",
@@ -110,6 +112,15 @@ pub enum ChordAction {
 
 #[derive(Subcommand)]
 pub enum OthAction {
+    /// Identify an OTH voicing, its inversion, dual, scales and jazz symbol
+    Identify {
+        /// Four notes in voice order, e.g. D3 A3 G4 C5 or D A G C
+        #[arg(required = true, num_args = 1..=4, value_delimiter = ',')]
+        notes: Vec<String>,
+        /// Read four ascending MIDI numbers, e.g. --midi 50,57,67,72
+        #[arg(long)]
+        midi: bool,
+    },
     /// Show canonical, ASCII, interval and jazz names for a stack or voicing
     Name {
         /// OTH symbol, e.g. "C<5>/D" or "C⟨5 ♭3 ♭4⟩/A♭"
@@ -330,6 +341,7 @@ fn note_name_to_pc(s: &str) -> Option<u8> {
 
 fn run_oth(action: OthAction) -> Result<String, CliError> {
     match action {
+        OthAction::Identify { notes, midi } => identify::run(&notes, midi),
         OthAction::Name { symbol, midi } => {
             let name = match (symbol, midi) {
                 (Some(name), None) => name,

@@ -1,0 +1,146 @@
+//! Recognition in low-to-high voice order and the seven-tone extension of a pure stack.
+
+use super::{OthSymbol, SymbolError};
+use crate::note::{NoteLetter, Pitch};
+use crate::quintal::{PcChord, PcStack, StackKind, VoicedChord};
+use crate::scale::Mode;
+
+/// The diatonic collection obtained by continuing a perfect stack to seven
+/// tones. Its parent major key describes the collection, not the key of a piece.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct NaturalScale {
+    /// Tonic of the Ionian rotation.
+    pub parent: Pitch,
+    /// Lydian for fifths, Locrian for fourths.
+    pub mode: Mode,
+    /// Ascending from the generating root, without repeating the tonic.
+    pub pitches: [Pitch; 7],
+}
+
+pub(super) fn spell(letter: NoteLetter, pc: u8) -> Pitch {
+    let natural = Pitch::new(letter, 0).as_u8();
+    let accidental = ((pc + 18 - natural) % 12) as i8 - 6;
+    if accidental.abs() > 2 {
+        Pitch::from_u8(pc)
+    } else {
+        Pitch::new(letter, accidental)
+    }
+}
+
+impl OthSymbol {
+    /// Identify a low-to-high ordering without inferring octave placement.
+    /// Preserve the supplied spellings of the generating root and bass.
+    /// Prefer a literal stack, then the selected quintal traversal and its dual.
+    ///
+    /// ```
+    /// use music_comp_mt::note::{Pitch, PitchSymbol::*};
+    /// use music_comp_mt::oth::OthSymbol;
+    /// let name = OthSymbol::from_pitch_order([D, A, C, G].map(Pitch::from))?;
+    /// assert_eq!(name.to_string(), "A⟨4⟩/D");
+    /// assert_eq!(name.inversion(), 2);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// # Errors
+    /// Rejects repeated pitch classes and orders outside the two inversion cycles.
+    pub fn from_pitch_order(pitches: [Pitch; 4]) -> Result<Self, SymbolError> {
+        let mut name = Self::from_voice_order(pitches.map(|p| p.as_u8()))?;
+        name.root = pitches
+            .into_iter()
+            .find(|p| p.is_enharmonic_to(&name.root))
+            .ok_or(SymbolError::OutsideCycle)?;
+        name.bass = pitches[0];
+        Ok(name)
+    }
+
+    pub(super) fn from_voice_order(pcs: [u8; 4]) -> Result<Self, SymbolError> {
+        let set = PcChord::new(pcs)?;
+        for kind in [StackKind::Quintal, StackKind::Quartal] {
+            if let Ok(stack) = PcStack::new(kind, pcs) {
+                return Ok(stack.into());
+            }
+        }
+        let selected = set.quintal_stack().ok_or(SymbolError::OutsideCycle)?;
+        for stack in [selected, selected.dual()] {
+            let name = Self::from(stack).with_bass(pcs[0])?;
+            if name.voicing(3)?.pitch_classes_in_voice_order() == pcs {
+                return Ok(name);
+            }
+        }
+        Err(SymbolError::OutsideCycle)
+    }
+
+    /// Verify this interpretation against all four physical pitches up to
+    /// a uniform octave displacement.
+    ///
+    /// # Errors
+    /// Returns [`SymbolError::OutsideCycle`] on a wrong bass or spacing.
+    pub fn check_spacing(self, v: VoicedChord) -> Result<(), SymbolError> {
+        if self.bass.as_u8() != v.pitches()[0] % 12
+            || self.voicing(3)?.adjacent_intervals_upward() != v.adjacent_intervals_upward()
+        {
+            return Err(SymbolError::OutsideCycle);
+        }
+        Ok(())
+    }
+
+    /// Number of successor (fifths) or predecessor (fourths) steps from
+    /// open position. Count chord-scale members passed by the bass.
+    #[must_use]
+    pub fn inversion(self) -> u8 {
+        let root = self.root.as_u8();
+        let distance = |pc: u8| match self.stack.kind() {
+            StackKind::Quintal => (pc + 12 - root) % 12,
+            StackKind::Quartal => (root + 12 - pc) % 12,
+        };
+        let end = distance(self.bass.as_u8());
+        self.stack
+            .pitch_classes_in_stack_order()
+            .into_iter()
+            .filter(|&pc| distance(pc) < end)
+            .count() as u8
+    }
+
+    /// Spell the generating stack from bottom to top, before inversion.
+    #[must_use]
+    pub fn open_pitches(self) -> [Pitch; 4] {
+        std::array::from_fn(|i| self.member(i))
+    }
+
+    /// The complementary open stack obtained by reversing this traversal.
+    #[must_use]
+    pub fn open_dual(self) -> Self {
+        let root = self.member(3);
+        Self {
+            stack: self.stack.dual(),
+            root,
+            bass: root,
+        }
+    }
+
+    /// Continue a pure stack to seven notes, then read in ascending scale order.
+    /// Altered stacks have no prescribed extension. For those, query
+    /// [`crate::quintal::parent_scales`] on the actual four pitch classes.
+    #[must_use]
+    pub fn natural_scale(self) -> Option<NaturalScale> {
+        let (step, mode, parent_index) = match self.stack.intervals_upward_mod12() {
+            [7, 7, 7] => (7, Mode::Lydian, 4),
+            [5, 5, 5] => (5, Mode::Locrian, 1),
+            _ => return None,
+        };
+        let mut offsets: [u8; 7] = std::array::from_fn(|i| (i as u8 * step) % 12);
+        offsets.sort_unstable();
+        let mut pitches = std::array::from_fn(|i| {
+            spell(
+                NoteLetter::from_index(self.root.letter as u8 + i as u8),
+                (self.root.as_u8() + offsets[i]) % 12,
+            )
+        });
+        pitches[0] = self.root;
+        Some(NaturalScale {
+            parent: pitches[parent_index],
+            mode,
+            pitches,
+        })
+    }
+}

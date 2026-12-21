@@ -251,3 +251,132 @@ fn supplied_orbit_is_checked_before_opening_filter_precedence() {
         assert!(String::from_utf8_lossy(&combined.stderr).contains("invalid orbit"));
     }
 }
+
+fn identify(args: &[&str]) -> String {
+    let output = mt().args(["oth", "identify"]).args(args).output().unwrap();
+    assert!(
+        output.status.success(),
+        "{args:?}: {}",
+        String::from_utf8_lossy(&output.stderr)
+    );
+    String::from_utf8(output.stdout).unwrap()
+}
+
+#[test]
+fn identify_distinguishes_two_d_bass_voicings_and_accepts_order_without_octaves() {
+    let fifths = identify(&["D3", "A3", "G4", "C5"]);
+    assert_eq!(fifths, identify(&["--midi", "50,57,67,72"]));
+    assert_eq!(
+        fifths,
+        "Notes:              D3 A3 G4 C5
+Pitch classes:      [0, 2, 7, 9]
+Spacing:            verified
+
+OTH
+  Symbol:           C⟨5⟩/D
+  Generating root:  C
+  Perspective:      Quintal
+  Inversion:        1
+  Intervals:        <7,7,7>
+  Open position:    C G D A
+  Dual:             A⟨4⟩
+  Orbit:            Q777
+
+Natural scale
+  Parent key:       G major
+  Mode:             C Lydian
+  Notes:            C D E F♯ G A B
+
+Jazz
+  Symbol:           D7sus4
+"
+    );
+    let fourths = identify(&["D3", "A3", "C4", "G4"]);
+    assert_eq!(fourths, identify(&["--midi", "50", "57", "60", "67"]));
+    for part in [
+        "A⟨4⟩/D",
+        "Quartal",
+        "Inversion:        2",
+        "<5,5,5>",
+        "A D G C",
+        "Dual:             C⟨5⟩",
+        "B♭ major",
+        "A Locrian",
+        "A B♭ C D E♭ F G",
+        "D7sus4",
+    ] {
+        assert!(fourths.contains(part), "{part}: {fourths}");
+    }
+    for (notes, physical) in [
+        (["D", "A", "C", "G"], fourths),
+        (["D", "A", "G", "C"], fifths),
+    ] {
+        let order = identify(&notes);
+        assert!(order.contains("Spacing:            unverified (octaves omitted)"));
+        assert_eq!(
+            order.split_once("OTH\n").unwrap().1,
+            physical.split_once("OTH\n").unwrap().1
+        );
+    }
+}
+
+#[test]
+fn identify_altered_stacks_uses_the_actual_transposition_and_lists_every_parent() {
+    for (notes, parents) in [
+        (["C", "G", "Db", "Ab"], "  A♭ major\n  F harmonic minor"),
+        (["D", "A", "E♭", "B♭"], "  B♭ major\n  G harmonic minor"),
+    ] {
+        let out = identify(&notes);
+        assert!(out.contains("⟨5 ♭3 ♭4⟩"));
+        assert!(out.contains("Inversion:        0"));
+        assert!(out.contains("Q767"));
+        assert!(!out.contains("Natural scale") && !out.contains("Mode:"));
+        assert_eq!(
+            out.split_once("Compatible parent scales\n")
+                .unwrap()
+                .1
+                .split_once("\n\nJazz")
+                .unwrap()
+                .0,
+            parents
+        );
+    }
+    let octatonic = identify(&["C", "G", "Db", "A"]);
+    assert!(octatonic.contains("C octatonic (half–whole)"));
+    assert!(octatonic.contains("D♭ octatonic (whole–half)"));
+}
+
+#[test]
+fn identify_handles_spelling_and_octave_boundaries() {
+    let flats = identify(&["B♭2", "F3", "C4", "G4"]);
+    assert!(flats.contains("B♭⟨5⟩"));
+    assert!(flats.contains("B♭ Lydian"));
+    assert!(identify(&["C,F,Bb,Eb"]).contains("D♭ major"));
+    assert!(identify(&["C-1", "G-1", "D0", "A0"]).contains("C⟨5⟩"));
+    assert!(identify(&["B#2", "G3", "D4", "A4"]).contains("B♯⟨5⟩"));
+}
+
+#[test]
+fn identify_rejects_partial_or_impossible_input_without_a_report() {
+    for args in [
+        &["C", "G", "D"][..],
+        &["C", "G", "D", "A", "E"],
+        &["C3", "G", "D4", "A4"],
+        &["C", "D", "G", "A"],
+        &["C", "D", "G", "C"],
+        &["C3", "G3", "D4", "A5"],
+        &["C4", "G3", "D4", "A4"],
+        &["C", "C#", "D", "Eb"],
+        &["H", "G", "D", "A"],
+        &["C3?", "G3", "D4", "A4"],
+        &["C10", "G10", "D11", "A11"],
+        &["--midi", "48,55,62,128"],
+        &["--midi", "48,x,62,69"],
+    ] {
+        let result = mt().args(["oth", "identify"]).args(args).output().unwrap();
+        assert!(
+            !result.status.success() && result.stdout.is_empty() && !result.stderr.is_empty(),
+            "{args:?}"
+        );
+    }
+}

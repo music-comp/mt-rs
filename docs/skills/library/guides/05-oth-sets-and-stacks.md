@@ -55,6 +55,17 @@ This choice cannot recover an ambiguous composer's intent. The [jazz
 readings](../../../../crates/mt/src/oth/jazz.rs) preserve the sounding bass
 and pitch classes. Keep the native name to preserve the upper voices.
 
+For ordered notes without registers, [`OthSymbol::from_pitch_order`](../../../../crates/mt/src/oth/identify.rs)
+checks the four pitch classes in low-to-high order. Use `.check_spacing(voiced)?`
+to verify the bass and physical intervals once the registers are known.
+`.inversion()` counts successor steps for quintal stacks and predecessor steps
+for quartal stacks. `.open_dual()` reverses the generating traversal.
+
+Pure fifths and fourths extend to seven tones with `.natural_scale()`, giving
+Lydian and Locrian respectively. An altered stack returns `None`. Use
+`parent_scales(&symbol.stack().to_pc_chord().pcs())?` to find compatible
+parents of the actual transposition.
+
 ## Independent selection and selected-stack duality
 
 `quintal_stack` selects the lexical smallest legal quintal traversal. `quartal_stack` independently selects the lexical smallest quartal traversal. `quartal_stack_from_quintal` dualizes the selected quintal traversal. Those policies differ for 13 of the 228 legal sets. A caller preserving an explicit input traversal should keep its PcStack rather than project to a set and hope canonical selection recovers it.

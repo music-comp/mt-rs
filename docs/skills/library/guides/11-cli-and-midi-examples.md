@@ -24,6 +24,9 @@ The OTH command surface is:
 | --- | --- |
 | Convert an OTH symbol to canonical, ASCII, interval and jazz names | `mt oth name 'C<5 b3 b4>/Ab'` |
 | Identify an exact formal voicing in ascending MIDI order | `mt oth name --midi 48,55,62,69` |
+| Inspect the generating stack, dual, inversion, orbit, scale and jazz name | `mt oth identify D3 A3 G4 C5` or `mt oth identify --midi 50,57,67,72` |
+| Test voice order without verifying spacing | `mt oth identify D A G C` |
+| Find compatible parents of an altered stack at its actual transposition | `mt oth identify C G Db Ab` |
 | List the 14 orbit identities | `mt oth orbits` |
 | List all 52 distinct modes by provisional cluster | `mt oth modes` |
 | Select one orbit's modes | `mt oth modes --orbit Q777` |
