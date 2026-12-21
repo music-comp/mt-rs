@@ -129,7 +129,7 @@ Reconstructed historical plans can preserve exact old notes without establishing
 
 ## Packages, publication and release identity
 
-Both packages are version 0.7.0. The library package is published before the CLI package because the CLI resolves a compatible 0.7 library with serde through the registry. The root workspace lock, each crate's MIT LICENSE, the full current README, source/test data and example support files are part of the package verification surface. Read current Cargo behavior and native output when changing packaging; do not substitute a file listing for extraction/build verification.
+Both packages are version 0.7.1. The library package is published before the CLI package because the CLI resolves a compatible 0.7 library with serde through the registry. The root workspace lock, each crate's MIT LICENSE, the full current README, source/test data and example support files are part of the package verification surface. Read current Cargo behavior and native output when changing packaging; do not substitute a file listing for extraction/build verification.
 
 On clean reviewed source, this target performs real workspace package verification without publishing:
 

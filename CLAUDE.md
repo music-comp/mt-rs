@@ -12,7 +12,7 @@ Use [`docs/skills/library/SKILL.md`](docs/skills/library/SKILL.md) as the reposi
 
 ## Build & Test Commands
 
-Both workspace crates are version 0.7.0 and require Rust 1.91.0 or newer. The tracked `Cargo.lock` is used by validation commands.
+Both workspace crates are version 0.7.1 and require Rust 1.91.0 or newer. The tracked `Cargo.lock` is used by validation commands.
 
 ```bash
 cargo build --workspace --locked
