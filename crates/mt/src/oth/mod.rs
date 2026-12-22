@@ -143,13 +143,17 @@ impl OthSymbol {
         let mut name = format!("{}<{family}", self.root);
         // A changed inner member affects two adjacent steps. Integrate the
         // step deviations to recover the displacements of individual members.
-        let mut delta = 0i8;
-        for (i, gap) in self.stack.intervals_upward_mod12().into_iter().enumerate() {
-            delta += gap as i8 - step;
+        let deviations = self
+            .stack
+            .intervals_upward_mod12()
+            .map(|gap| i64::from(gap) - step);
+        let displacements = music_comp_discrete_maths::traversal::integrate(0, deviations)
+            .expect("validated stack deviations fit");
+        for (i, delta) in displacements.into_iter().enumerate() {
             if delta != 0 {
                 name.push(' ');
                 name.push_str(
-                    &if delta < 0 { "b" } else { "#" }.repeat(delta.unsigned_abs().into()),
+                    &if delta < 0 { "b" } else { "#" }.repeat(delta.unsigned_abs() as usize),
                 );
                 name.push(['2', '3', '4'][i]);
             }
@@ -256,7 +260,10 @@ impl FromStr for OthSymbol {
                 _ => return Err(Syntax),
             };
         }
-        let gaps = std::array::from_fn(|i| (step + delta[i + 1] - delta[i]) as u8);
+        let displacements = [delta[1], delta[2], delta[3]].map(i64::from);
+        let changes = music_comp_discrete_maths::traversal::differences(0, displacements)
+            .expect("bounded member displacements");
+        let gaps = changes.map(|change| u8::try_from(step + change).expect("bounded raw step"));
         let stack = PcStack::from_intervals(kind, root.as_u8(), gaps)?;
         let mut symbol = Self {
             stack,

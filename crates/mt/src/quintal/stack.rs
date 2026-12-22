@@ -159,12 +159,14 @@ impl PcStack {
             }
         }
 
-        let mut pitch_classes_in_stack_order = [root_pc; 4];
-        let mut cumulative = u16::from(root_pc);
-        for (index, semitones) in intervals.into_iter().enumerate() {
-            cumulative += u16::from(semitones);
-            pitch_classes_in_stack_order[index + 1] = (cumulative % 12) as u8;
-        }
+        let [a, b, c] = intervals;
+        let [p1, p2, p3] = music_comp_discrete_maths::traversal::walk(
+            12,
+            u32::from(root_pc),
+            [a, b, c].map(i64::from),
+        )
+        .expect("validated root and positive period");
+        let pitch_classes_in_stack_order = [root_pc, p1 as u8, p2 as u8, p3 as u8];
 
         Self::new(kind, pitch_classes_in_stack_order)
     }
@@ -185,11 +187,7 @@ impl PcStack {
     #[must_use]
     pub fn intervals_upward_mod12(&self) -> [u8; 3] {
         let pcs = self.pitch_classes_in_stack_order;
-        [
-            (i16::from(pcs[1]) - i16::from(pcs[0])).rem_euclid(12) as u8,
-            (i16::from(pcs[2]) - i16::from(pcs[1])).rem_euclid(12) as u8,
-            (i16::from(pcs[3]) - i16::from(pcs[2])).rem_euclid(12) as u8,
-        ]
+        std::array::from_fn(|i| crate::note::pitch_class_distance(pcs[i], pcs[i + 1]))
     }
 
     /// Project this ordered traversal to its canonical unordered pitch-class set.
@@ -206,9 +204,9 @@ impl PcStack {
             StackKind::Quintal => StackKind::Quartal,
             StackKind::Quartal => StackKind::Quintal,
         };
-        let pcs = self.pitch_classes_in_stack_order;
-        Self::new(kind, [pcs[3], pcs[2], pcs[1], pcs[0]])
-            .expect("reversal preserves distinct PCs and complementary legal steps")
+        let mut pcs = self.pitch_classes_in_stack_order;
+        pcs.reverse();
+        Self::new(kind, pcs).expect("reversal preserves distinct PCs and complementary legal steps")
     }
 }
 
@@ -232,46 +230,11 @@ impl<'de> serde::Deserialize<'de> for PcStack {
 
 /// Select the lexicographically smallest valid traversal of this set.
 pub(crate) fn select_stack(chord: &PcChord, kind: StackKind) -> Option<PcStack> {
-    for permutation in &PERMUTATIONS_4 {
-        let pcs = chord.pcs();
-        let ordered = [
-            pcs[permutation[0]],
-            pcs[permutation[1]],
-            pcs[permutation[2]],
-            pcs[permutation[3]],
-        ];
-        if let Ok(stack) = PcStack::new(kind, ordered) {
+    let pcs = chord.pcs();
+    for permutation in music_comp_discrete_maths::traversal::index_permutations::<4>() {
+        if let Ok(stack) = PcStack::new(kind, permutation.map(|index| pcs[index])) {
             return Some(stack);
         }
     }
     None
 }
-
-// Lexicographic permutations of index tuples. Since PcChord::pcs is sorted,
-// this also enumerates candidate pitch-class traversals in lexicographic order.
-const PERMUTATIONS_4: [[usize; 4]; 24] = [
-    [0, 1, 2, 3],
-    [0, 1, 3, 2],
-    [0, 2, 1, 3],
-    [0, 2, 3, 1],
-    [0, 3, 1, 2],
-    [0, 3, 2, 1],
-    [1, 0, 2, 3],
-    [1, 0, 3, 2],
-    [1, 2, 0, 3],
-    [1, 2, 3, 0],
-    [1, 3, 0, 2],
-    [1, 3, 2, 0],
-    [2, 0, 1, 3],
-    [2, 0, 3, 1],
-    [2, 1, 0, 3],
-    [2, 1, 3, 0],
-    [2, 3, 0, 1],
-    [2, 3, 1, 0],
-    [3, 0, 1, 2],
-    [3, 0, 2, 1],
-    [3, 1, 0, 2],
-    [3, 1, 2, 0],
-    [3, 2, 0, 1],
-    [3, 2, 1, 0],
-];

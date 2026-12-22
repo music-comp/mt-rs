@@ -43,18 +43,16 @@ pub fn from_stacked_fourths(root_pc: u8, intervals: &[u8]) -> Result<PcChord, Qu
             return Err(QuartalError::IllegalInterval(step));
         }
     }
-    let pcs = [
-        root_pc,
-        (root_pc + intervals[0]) % 12,
-        (root_pc + intervals[0] + intervals[1]) % 12,
-        (root_pc + intervals[0] + intervals[1] + intervals[2]) % 12,
-    ];
-    let mut sorted = pcs;
-    sorted.sort();
-    if sorted.windows(2).any(|pair| pair[0] == pair[1]) {
-        return Err(QuartalError::DuplicatePitchClasses);
-    }
-    Ok(PcChord::new(sorted)?)
+    let steps: [u8; 3] = intervals.try_into().expect("validated interval count");
+    let stack =
+        crate::quintal::PcStack::from_intervals(crate::quintal::StackKind::Quartal, root_pc, steps)
+            .map_err(|error| match error {
+                crate::quintal::StackError::DuplicatePitchClasses => {
+                    QuartalError::DuplicatePitchClasses
+                }
+                other => QuartalError::StackValidation(other),
+            })?;
+    Ok(stack.to_pc_chord())
 }
 
 /// Build a [`QuartalVoicedChord`] by stacking fourths upward from a root

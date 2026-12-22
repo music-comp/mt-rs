@@ -17,7 +17,10 @@ use super::types::{IntervalStructure, VoicedChord};
 /// It is a raw same-kind tuple operation; stack duality also complements each
 /// upward modular step when changing the stack kind.
 pub fn reverse_interval_structure(is: &IntervalStructure) -> IntervalStructure {
-    IntervalStructure(is.2, is.1, is.0)
+    let mut steps = [is.0, is.1, is.2];
+    steps.reverse();
+    let [a, b, c] = steps;
+    IntervalStructure(a, b, c)
 }
 
 /// Verify the physical tuple relation between the required finite `t1` and `t_minus1` cycles.
