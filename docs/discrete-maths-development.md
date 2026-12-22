@@ -7,62 +7,62 @@ with `git rev-parse HEAD` from the adopter checkout. The checked-in lock
 contains a path-resolved development dependency. A registry release lock and
 unpatched package verification remain release work.
 
-From the clean adopter checkout, with a separate clean provider checkout at
-the exact revision above, run the following in a shell. Adjust the two paths
-to the actual checkouts. The scratch configuration applies only to these
-commands and is never committed or installed globally.
+## Patched source checks
+
+From the clean adopter checkout, adjust the provider path below to the separate
+clean provider checkout. The subshell confines the temporary Cargo home and
+target to these checks. Its configuration reaches nested Cargo invocations
+from Clippy and llvm-cov. Only existing download caches are linked.
 
 ```sh
-set -eu
-provider=/absolute/path/to/discrete-maths
-adopter=$(pwd)
-test "$(git -C "$provider" rev-parse HEAD)" = cf645966426b5dd5fd81d038263c5b50729db2e5
-test -z "$(git -C "$provider" status --porcelain)"
-scratch=$(mktemp -d)
-original_cargo=$(command -v cargo)
-cat > "$scratch/patch.toml" <<EOF_PATCH
+(
+    set -eu
+    provider=/absolute/path/to/discrete-maths
+    test "$(git -C "$provider" rev-parse HEAD)" = cf645966426b5dd5fd81d038263c5b50729db2e5
+    test -z "$(git -C "$provider" status --porcelain)"
+    test -z "$(git status --porcelain)"
+    printf 'Adopter: '
+    git rev-parse HEAD
+    original_home=${CARGO_HOME:-"$HOME/.cargo"}
+    scratch=$(mktemp -d)
+    printf 'Scratch: %s\n' "$scratch"
+    mkdir "$scratch/cargo-home"
+    for cache in registry git; do
+        if [ -d "$original_home/$cache" ]; then
+            ln -s "$original_home/$cache" "$scratch/cargo-home/$cache"
+        fi
+    done
+    cat > "$scratch/cargo-home/config.toml" <<EOF_CONFIG
 [patch.crates-io]
 music-comp-discrete-maths = { path = "$provider" }
-EOF_PATCH
-cargo --config "$scratch/patch.toml" metadata --locked --format-version 1 > "$scratch/metadata.json"
-cargo --config "$scratch/patch.toml" tree --locked -p music-comp-mt --edges normal
-cargo --config "$scratch/patch.toml" test --workspace --all-features --locked
+EOF_CONFIG
+    export CARGO_HOME="$scratch/cargo-home"
+    export CARGO_TARGET_DIR="$scratch/target"
+    cargo metadata --locked --format-version 1 > "$scratch/metadata.json"
+    cargo tree --locked -p music-comp-mt --edges normal
+    cargo fmt --all -- --check
+    cargo test --workspace --all-features --locked
+    make lint
+    make docs
+    make coverage-check
+    cargo +1.91.0 test --workspace --all-features --locked
+)
 ```
 
-Check the provider's `manifest_path` and package ID in the metadata before
-using the result. The dependency tree must contain the intended local
-provider. For native Make targets, use a temporary Cargo wrapper and an isolated
-Cargo home. Nested Cargo processes launched by Clippy and llvm-cov need the
-patch in that home as well. The isolated home shares only the existing
-download caches. This example handles the selected stable toolchain and the
-exact minimum compiler.
+Inspect `metadata.json` in the printed scratch directory. The provider's
+package ID and `manifest_path` must resolve to the selected checkout. These
+checks establish the local source pair and its development lock.
+
+## Unpatched package check
+
+Run the native gate from the adopter checkout in the original shell. The
+subshell has ended, so its Cargo home and target exports no longer apply.
+Any pre-existing user Cargo configuration still applies and must be accounted
+for when interpreting the result.
 
 ```sh
-original_home=${CARGO_HOME:-"$HOME/.cargo"}
-mkdir "$scratch/bin" "$scratch/cargo-home"
-cp "$scratch/patch.toml" "$scratch/cargo-home/config.toml"
-for cache in registry git; do
-    if [ -d "$original_home/$cache" ]; then
-        ln -s "$original_home/$cache" "$scratch/cargo-home/$cache"
-    fi
-done
-cat > "$scratch/bin/cargo" <<EOF_WRAPPER
-#!/bin/sh
-set -eu
-if [ "\${1-}" = "+1.91.0" ]; then
-    shift
-    exec "$original_cargo" +1.91.0 --config "$scratch/patch.toml" "\$@"
-fi
-exec "$original_cargo" --config "$scratch/patch.toml" "\$@"
-EOF_WRAPPER
-chmod +x "$scratch/bin/cargo"
-export CARGO_HOME="$scratch/cargo-home"
-PATH="$scratch/bin:$PATH" CARGO_TARGET_DIR="$scratch/lint" make lint
-PATH="$scratch/bin:$PATH" CARGO_TARGET_DIR="$scratch/docs" make docs
-PATH="$scratch/bin:$PATH" CARGO_TARGET_DIR="$scratch/coverage" make coverage-check
-PATH="$scratch/bin:$PATH" cargo +1.91.0 test --workspace --all-features --locked
+make package-check
 ```
 
-The wrapper and patch are for source development only. Run the unpatched
-`make package-check` separately when verifying release readiness. Registry
-availability and the final staged package proof require their own checks.
+Registry availability, a release lock and the final staged package proof
+require their own checks.
