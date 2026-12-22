@@ -183,11 +183,16 @@ pub fn realize(
         let intervals = resolve_figures(figure_list);
         let mut upper_voices = Vec::with_capacity(intervals.len());
         for (interval, delta) in intervals {
-            let staff = 7 * i32::from(bass.octave)
-                + i32::from(bass.pitch.letter as u8)
-                + (i32::from(interval) - 1);
-            let letter_index = staff.rem_euclid(7) as u8;
-            let octave = staff.div_euclid(7);
+            // Figure intervals are nonzero after validation.
+            let (carry, position) = music_comp_discrete_maths::cyclic::translate_with_carry(
+                7,
+                u32::from(bass.pitch.letter as u8),
+                i64::from(interval) - 1,
+            )
+            .expect("a note letter is canonical");
+            let letter_index = u8::try_from(position).expect("a letter index is below seven");
+            let octave =
+                i32::from(bass.octave) + i32::try_from(carry).expect("a byte figure fits in i32");
             let letter = NoteLetter::from_index(letter_index);
             let accidental = key_defaults[usize::from(letter_index)] + i32::from(delta);
 
@@ -306,17 +311,22 @@ fn key_letter_defaults(key_tonic: Pitch, mode: Mode) -> [i32; 7] {
 
     let anchor_sound = i32::from(Note::new(key_tonic, 0).absolute_semitones());
     let mut defaults = [0; 7];
-    let mut prefix = 0;
+    let prefixes = scale.absolute_intervals();
 
-    for (degree, step) in steps.iter().enumerate() {
-        let staff = i32::from(key_tonic.letter as u8) + degree as i32;
-        let letter_index = staff.rem_euclid(7) as u8;
-        let natural_octave = staff.div_euclid(7) as u8;
+    for (degree, prefix) in prefixes.iter().enumerate() {
+        let (carry, position) = music_comp_discrete_maths::cyclic::translate_with_carry(
+            7,
+            u32::from(key_tonic.letter as u8),
+            degree as i64,
+        )
+        .expect("a note letter is canonical");
+        let letter_index = u8::try_from(position).expect("a letter index is below seven");
+        let natural_octave =
+            u8::try_from(carry).expect("a seven-degree scale spans at most one octave");
         let letter = NoteLetter::from_index(letter_index);
         let natural_reference = Note::new(Pitch::new(letter, 0), natural_octave);
-        defaults[usize::from(letter_index)] =
-            anchor_sound + prefix - i32::from(natural_reference.absolute_semitones());
-        prefix += i32::from(step.semitone_count);
+        defaults[usize::from(letter_index)] = anchor_sound + i32::from(prefix.semitone_count)
+            - i32::from(natural_reference.absolute_semitones());
     }
 
     defaults

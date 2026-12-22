@@ -4,7 +4,7 @@ mod errors;
 
 pub use errors::IntervalError;
 
-use crate::note::note_from_spelling_and_absolute;
+use crate::note::{note_from_spelling_and_absolute, pitch_class_distance, transpose_pitch_class};
 use crate::note::{Note, NoteError, Pitch};
 use std::fmt;
 use std::fmt::Display;
@@ -263,7 +263,7 @@ impl Interval {
     /// requires a quality outside the supported standard set.
     pub fn between(from: &Pitch, to: &Pitch) -> Result<Self, IntervalError> {
         let letter_dist = from.letter.distance_to(to.letter);
-        let semitone_dist = (to.as_u8() + 12 - from.as_u8()) % 12;
+        let semitone_dist = pitch_class_distance(from.as_u8(), to.as_u8());
 
         let number = match letter_dist {
             0 => Number::Unison,
@@ -336,7 +336,7 @@ impl Interval {
         if self.semitone_count == 12 {
             Self::from_semitone(12)
         } else {
-            let adjusted = (12 - self.semitone_count % 12) % 12;
+            let adjusted = pitch_class_distance(self.semitone_count % 12, 0);
             Self::from_semitone(adjusted)
         }
     }
@@ -351,7 +351,10 @@ impl Interval {
             return Ok(first_note);
         }
         let target = i32::from(first_note.absolute_semitones()) + i32::from(self.semitone_count);
-        let pitch = Pitch::from_u8(target.rem_euclid(12) as u8);
+        let pitch = Pitch::from_u8(transpose_pitch_class(
+            first_note.pitch.as_u8(),
+            i64::from(self.semitone_count),
+        ));
         note_from_spelling_and_absolute(pitch, target)
     }
 
@@ -365,7 +368,10 @@ impl Interval {
             return Ok(first_note);
         }
         let target = i32::from(first_note.absolute_semitones()) - i32::from(self.semitone_count);
-        let pitch = Pitch::from_u8(target.rem_euclid(12) as u8);
+        let pitch = Pitch::from_u8(transpose_pitch_class(
+            first_note.pitch.as_u8(),
+            -i64::from(self.semitone_count),
+        ));
         note_from_spelling_and_absolute(pitch, target)
     }
 

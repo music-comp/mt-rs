@@ -256,32 +256,33 @@ impl KeySignature {
             Some(Mode::Aeolian) | Some(Mode::HarmonicMinor) | Some(Mode::MelodicMinor) => {
                 // All minor-family modes share the same key signature as natural minor (Aeolian).
                 // Aeolian is the 6th degree: relative major is 3 semitones up.
-                let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;
+                let relative_major_semitones = super::transpose_pitch_class(self.tonic.as_u8(), 3);
                 self.get_relative_major_key(relative_major_semitones)
             }
             Some(Mode::Dorian) => {
-                let relative_major_semitones = (self.tonic.as_u8() + 12 - 2) % 12;
+                let relative_major_semitones = super::transpose_pitch_class(self.tonic.as_u8(), -2);
                 self.get_relative_major_key(relative_major_semitones)
             }
             Some(Mode::Phrygian) => {
-                let relative_major_semitones = (self.tonic.as_u8() + 12 - 4) % 12;
+                let relative_major_semitones = super::transpose_pitch_class(self.tonic.as_u8(), -4);
                 self.get_relative_major_key(relative_major_semitones)
             }
             Some(Mode::Lydian) => {
-                let relative_major_semitones = (self.tonic.as_u8() + 12 - 5) % 12;
+                let relative_major_semitones = super::transpose_pitch_class(self.tonic.as_u8(), -5);
                 self.get_relative_major_key(relative_major_semitones)
             }
             Some(Mode::Mixolydian) => {
-                let relative_major_semitones = (self.tonic.as_u8() + 12 - 7) % 12;
+                let relative_major_semitones = super::transpose_pitch_class(self.tonic.as_u8(), -7);
                 self.get_relative_major_key(relative_major_semitones)
             }
             Some(Mode::Locrian) => {
-                let relative_major_semitones = (self.tonic.as_u8() + 12 - 11) % 12;
+                let relative_major_semitones =
+                    super::transpose_pitch_class(self.tonic.as_u8(), -11);
                 self.get_relative_major_key(relative_major_semitones)
             }
             Some(Mode::Blues) | Some(Mode::PentatonicMinor) => {
                 // Blues and minor pentatonic use the same key signature as Aeolian
-                let relative_major_semitones = (self.tonic.as_u8() + 3) % 12;
+                let relative_major_semitones = super::transpose_pitch_class(self.tonic.as_u8(), 3);
                 self.get_relative_major_key(relative_major_semitones)
             }
             _ => {

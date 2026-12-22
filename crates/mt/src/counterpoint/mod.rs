@@ -67,8 +67,12 @@ fn staff_coordinate(note: &Note) -> i32 {
 }
 
 fn interval_family(staff_steps: i32, signed_sound: i32) -> IntervalFamily {
-    let q = staff_steps / 7;
-    let r = staff_steps % 7;
+    // vertical_interval orders the written voices before taking the difference.
+    let (carry, position) =
+        music_comp_discrete_maths::cyclic::translate_with_carry(7, 0, i64::from(staff_steps))
+            .expect("zero is canonical for seven letters");
+    let q = i32::try_from(carry).expect("staff coordinates fit in i32");
+    let r = i32::try_from(position).expect("a letter index is below seven");
     match r {
         0 if signed_sound == 12 * q => IntervalFamily::UnisonOctave,
         4 if signed_sound == 12 * q + 7 => IntervalFamily::Fifth,

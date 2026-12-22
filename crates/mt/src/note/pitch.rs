@@ -40,9 +40,13 @@ impl NoteLetter {
     /// Number of letter steps from self to other (ascending, 0-6).
     /// C.distance_to(E) = 2, B.distance_to(D) = 2 (wrapping).
     pub fn distance_to(self, other: NoteLetter) -> u8 {
-        let from = self as u8;
-        let to = other as u8;
-        (to + 7 - from) % 7
+        let distance = music_comp_discrete_maths::cyclic::forward_distance(
+            7,
+            u32::from(self as u8),
+            u32::from(other as u8),
+        )
+        .expect("note letters are canonical");
+        u8::try_from(distance).expect("a seven-letter distance fits in u8")
     }
 
     /// Convert a 0-6 index back to a NoteLetter (0=C, 1=D, ..., 6=B).
@@ -96,13 +100,13 @@ impl Pitch {
     /// Transpose this pitch up by the given interval.
     /// Returns a new pitch using natural note spelling (via from_u8).
     pub fn transpose_up(&self, interval: &crate::interval::Interval) -> Pitch {
-        Pitch::from_u8((self.as_u8() + interval.semitone_count % 12) % 12)
+        Pitch::from_interval(*self, *interval)
     }
 
     /// Transpose this pitch down by the given interval.
     /// Returns a new pitch using natural note spelling (via from_u8).
     pub fn transpose_down(&self, interval: &crate::interval::Interval) -> Pitch {
-        Pitch::from_u8((self.as_u8() + 12 - interval.semitone_count % 12) % 12)
+        Pitch::from_interval_down(*self, *interval)
     }
 
     /// Create a pitch from an integer, where 0 is C and everything climbs up from there,
@@ -206,7 +210,8 @@ impl Pitch {
     /// Create a pitch by moving up the given pitch by an interval.
     pub fn from_interval(pitch: Self, interval: Interval) -> Self {
         let current_pitch = pitch.as_u8();
-        let new_pitch = (current_pitch + interval.semitone_count % 12) % 12;
+        let new_pitch =
+            super::transpose_pitch_class(current_pitch, i64::from(interval.semitone_count));
 
         Self::from_u8(new_pitch)
     }
@@ -214,7 +219,8 @@ impl Pitch {
     /// Create a pitch by moving down the given pitch by an interval.
     pub fn from_interval_down(pitch: Self, interval: Interval) -> Self {
         let current_pitch = pitch.as_u8();
-        let new_pitch = (current_pitch + 12 - interval.semitone_count % 12) % 12;
+        let new_pitch =
+            super::transpose_pitch_class(current_pitch, -i64::from(interval.semitone_count));
 
         Self::from_u8(new_pitch)
     }
@@ -227,7 +233,8 @@ impl Pitch {
         direction: Direction,
     ) -> Self {
         let current_pitch = pitch.as_u8();
-        let new_pitch = (current_pitch + interval.semitone_count % 12) % 12;
+        let new_pitch =
+            super::transpose_pitch_class(current_pitch, i64::from(interval.semitone_count));
         Self::from_u8_with_scale_context(new_pitch, mode, direction)
     }
 
@@ -239,7 +246,8 @@ impl Pitch {
         direction: Direction,
     ) -> Self {
         let current_pitch = pitch.as_u8();
-        let new_pitch = (current_pitch + 12 - interval.semitone_count % 12) % 12;
+        let new_pitch =
+            super::transpose_pitch_class(current_pitch, -i64::from(interval.semitone_count));
         Self::from_u8_with_scale_context(new_pitch, mode, direction)
     }
 

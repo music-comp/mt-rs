@@ -23,6 +23,27 @@ fn translate_semitones(start: u32, displacement: i64) -> (i64, u32) {
         .expect("the twelve-class period and start are canonical")
 }
 
+// All callers supply a canonical pitch class for the fixed twelve-step period.
+pub(crate) fn transpose_pitch_class(start: u8, displacement: i64) -> u8 {
+    let (_, position) = translate_semitones(u32::from(start), displacement);
+    u8::try_from(position).expect("a twelve-class position fits in u8")
+}
+
+pub(crate) fn pitch_class_distance(from: u8, to: u8) -> u8 {
+    let distance =
+        music_comp_discrete_maths::cyclic::forward_distance(12, u32::from(from), u32::from(to))
+            .expect("pitch classes are canonical");
+    u8::try_from(distance).expect("a twelve-class distance fits in u8")
+}
+
+// Scale and chord recipes have bounded numbers of byte-sized steps.
+// Append a zero so the exclusive starts include the final tone's offset.
+pub(crate) fn inclusive_interval_offsets(steps: impl Iterator<Item = u8>) -> Vec<u32> {
+    let steps: Vec<u32> = steps.map(u32::from).chain(std::iter::once(0)).collect();
+    music_comp_discrete_maths::sequence::exclusive_prefix_sums(&steps)
+        .expect("validated musical recipes have bounded prefixes")
+}
+
 // Octaves from the parser are signed i16; written notes use u8. Both domains
 // fit comfortably in i32 after the octave bias and semitone multiplication.
 fn absolute_sound(pitch: Pitch, octave: i16) -> i32 {
@@ -577,3 +598,6 @@ mod tests {
 
 #[cfg(test)]
 mod register_tests;
+
+#[cfg(test)]
+mod directed_tests;

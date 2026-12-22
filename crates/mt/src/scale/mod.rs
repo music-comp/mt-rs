@@ -9,7 +9,9 @@ pub use mode::Mode;
 pub use scale_type::ScaleType;
 
 use crate::interval::Interval;
-use crate::note::{Note, NoteLetter, Notes, Pitch};
+use crate::note::{
+    inclusive_interval_offsets, transpose_pitch_class, Note, NoteLetter, Notes, Pitch,
+};
 use strum_macros::Display;
 use Mode::{Aeolian, Dorian, Ionian, Locrian, Lydian, Mixolydian, Phrygian};
 
@@ -95,28 +97,34 @@ impl Scale {
             .collect()
     }
 
-    pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
-        use crate::note::KeySignature;
-        use Direction::*;
-
-        let mut pcs = vec![self.tonic.as_u8()];
-        let steps: Vec<u8> = match self.direction {
-            Ascending => self.intervals.iter().map(|i| i.semitone_count).collect(),
-            Descending => self
-                .intervals
-                .iter()
-                .rev()
-                .map(|i| i.semitone_count)
-                .collect(),
-        };
-        let mut pc = self.tonic.as_u8();
-        for step in steps {
-            pc = match self.direction {
-                Ascending => (pc + step % 12) % 12,
-                Descending => (pc + 12 - step % 12) % 12,
-            };
-            pcs.push(pc);
+    fn traversal_offsets(&self) -> Vec<u32> {
+        let steps = self
+            .intervals
+            .iter()
+            .map(|interval| interval.semitone_count);
+        match self.direction {
+            Direction::Ascending => inclusive_interval_offsets(steps),
+            Direction::Descending => inclusive_interval_offsets(steps.rev()),
         }
+    }
+
+    fn directed_offset(&self, offset: u32) -> i64 {
+        match self.direction {
+            Direction::Ascending => i64::from(offset),
+            Direction::Descending => -i64::from(offset),
+        }
+    }
+
+    pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
+        self.spelled_tones_at_offsets(&self.traversal_offsets())
+    }
+
+    fn spelled_tones_at_offsets(&self, offsets: &[u32]) -> Vec<Pitch> {
+        use crate::note::KeySignature;
+        let tonic_pc = self.tonic.as_u8();
+        let pcs = offsets
+            .iter()
+            .map(|&offset| transpose_pitch_class(tonic_pc, self.directed_offset(offset)));
         let effective_mode = self.mode.or(match self.scale_type {
             ScaleType::HarmonicMinor => Some(Mode::HarmonicMinor),
             ScaleType::MelodicMinor => Some(Mode::MelodicMinor),
@@ -138,26 +146,18 @@ impl Scale {
     }
 
     fn spelled_targets(&self) -> Vec<(Pitch, i32)> {
-        use Direction::*;
-        let tones = self.spelled_tones();
-        let mut result = Vec::with_capacity(tones.len());
-        let mut target = i32::from(Note::new(self.tonic, self.octave).absolute_semitones());
-        result.push((tones[0], target));
-        match self.direction {
-            Ascending => {
-                for (i, interval) in self.intervals.iter().enumerate() {
-                    target += i32::from(interval.semitone_count);
-                    result.push((tones[i + 1], target));
-                }
-            }
-            Descending => {
-                for (i, interval) in self.intervals.iter().rev().enumerate() {
-                    target -= i32::from(interval.semitone_count);
-                    result.push((tones[i + 1], target));
-                }
-            }
-        }
-        result
+        let offsets = self.traversal_offsets();
+        let tones = self.spelled_tones_at_offsets(&offsets);
+        let root_sound = i32::from(Note::new(self.tonic, self.octave).absolute_semitones());
+        tones
+            .into_iter()
+            .zip(offsets)
+            .map(|(tone, offset)| {
+                let displacement = i32::try_from(self.directed_offset(offset))
+                    .expect("validated scale offsets fit in i32");
+                (tone, root_sound + displacement)
+            })
+            .collect()
     }
 
     /// Create a new scale with a given direction.

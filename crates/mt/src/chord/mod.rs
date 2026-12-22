@@ -9,7 +9,10 @@ pub use number::Number;
 pub use quality::Quality;
 
 use crate::interval::Interval;
-use crate::note::{Note, NoteError, NoteLetter, Notes, Pitch};
+use crate::note::{
+    inclusive_interval_offsets, pitch_class_distance, transpose_pitch_class, Note, NoteError,
+    NoteLetter, Notes, Pitch,
+};
 use music_comp_discrete_maths::cyclic::forward_gap;
 use Number::Triad;
 
@@ -78,7 +81,19 @@ impl Chord {
         tones.into_iter().map(|pitch| pitch.as_u8()).collect()
     }
 
+    fn tone_offsets(&self) -> Vec<u32> {
+        inclusive_interval_offsets(
+            self.intervals
+                .iter()
+                .map(|interval| interval.semitone_count),
+        )
+    }
+
     pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
+        self.spelled_tones_at_offsets(&self.tone_offsets())
+    }
+
+    fn spelled_tones_at_offsets(&self, offsets: &[u32]) -> Vec<Pitch> {
         let mut tones = Vec::with_capacity(self.intervals.len() + 1);
         tones.push(self.root);
         let letter_offsets: &[u8] = match self.quality {
@@ -86,42 +101,40 @@ impl Chord {
             Quality::Suspended4 => &[0, 3, 4, 6, 1, 3, 5],
             _ => &[0, 2, 4, 6, 1, 3, 5],
         };
-        let mut cumulative = 0u16;
-        for (index, interval) in self.intervals.iter().enumerate() {
-            cumulative += u16::from(interval.semitone_count);
-            let pc = (self.root.as_u8() + (cumulative % 12) as u8) % 12;
+        let root_pc = self.root.as_u8();
+        for (index, &cumulative) in offsets.iter().skip(1).enumerate() {
+            let pc = transpose_pitch_class(root_pc, i64::from(cumulative));
             let offset = letter_offsets
                 .get(index + 1)
                 .copied()
                 .unwrap_or(((index + 1) as u8 * 2) % 7);
             let letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);
-            let natural = i16::from(Pitch::new(letter, 0).as_u8());
-            let mut diff = i16::from(pc) - natural;
-            if diff > 6 {
-                diff -= 12;
-            }
-            if diff < -6 {
-                diff += 12;
-            }
-            tones.push(if diff.abs() <= 1 {
-                Pitch::new(letter, diff as i8)
-            } else {
-                Pitch::from_u8(pc)
+            let natural = Pitch::new(letter, 0).as_u8();
+            let difference = pitch_class_distance(natural, pc);
+            tones.push(match difference {
+                0 => Pitch::new(letter, 0),
+                1 => Pitch::new(letter, 1),
+                11 => Pitch::new(letter, -1),
+                _ => Pitch::from_u8(pc),
             });
         }
         tones
     }
 
     fn spelled_targets(&self) -> Vec<(Pitch, i32)> {
-        let tones = self.spelled_tones();
+        let offsets = self.tone_offsets();
+        let tones = self.spelled_tones_at_offsets(&offsets);
         let root_sound = i32::from(Note::new(self.root, self.octave).absolute_semitones());
-        let mut spelled = Vec::with_capacity(tones.len());
-        spelled.push((tones[0], root_sound));
-        let mut cumulative = 0i32;
-        for (index, interval) in self.intervals.iter().enumerate() {
-            cumulative += i32::from(interval.semitone_count);
-            spelled.push((tones[index + 1], root_sound + cumulative));
-        }
+        let mut spelled: Vec<_> = tones
+            .into_iter()
+            .zip(offsets)
+            .map(|(tone, offset)| {
+                (
+                    tone,
+                    root_sound + i32::try_from(offset).expect("chord offsets fit in i32"),
+                )
+            })
+            .collect();
         spelled.rotate_left(self.inversion as usize);
         let anchor = i32::from(Note::new(spelled[0].0, self.octave).absolute_semitones());
         let translation = anchor - spelled[0].1;
@@ -248,7 +261,7 @@ impl Chord {
                 .iter()
                 .enumerate()
                 .filter(|(i, _)| *i != root_idx)
-                .map(|(_, &pc)| (pc + 12 - root_pc) % 12)
+                .map(|(_, &pc)| pitch_class_distance(root_pc, pc))
                 .collect();
             above_root.sort();
 
