@@ -12,38 +12,10 @@
 use std::collections::BTreeMap;
 
 use super::base_space::BaseSpace;
+use super::constructors::pc_chord_to_voiced;
 use super::fiber::{inversion_cycle, l1_distance};
 use super::orbit::{classify_orbit, Orbit};
 use super::types::{FiberClass, PcChord, VoicedChord};
-
-/// Construct a `VoicedChord` from a `PcChord` by finding a legal quintal
-/// ordering and placing it in a default register starting at MIDI 48 (C3).
-///
-/// Returns `None` if the chord has no legal quintal interval structure.
-fn pc_chord_to_voiced(chord: &PcChord) -> Option<VoicedChord> {
-    let is = chord.interval_structure()?;
-
-    // Try each pitch class as the bottom note of the voicing.
-    for &start_pc in &chord.pcs() {
-        let base = 48 + start_pc;
-        let pitches = [
-            base,
-            base + is.0,
-            base + is.0 + is.1,
-            base + is.0 + is.1 + is.2,
-        ];
-
-        if let Ok(vc) = VoicedChord::new(pitches) {
-            // Verify the voicing projects back to the same pitch-class chord.
-            if let Ok(pc) = vc.to_pc_chord() {
-                if pc == *chord {
-                    return Some(vc);
-                }
-            }
-        }
-    }
-    None
-}
 
 /// Which inversions (indices 0..3) of the voiced chord have legal quintal
 /// interval structures (all components in {6, 7, 8})?

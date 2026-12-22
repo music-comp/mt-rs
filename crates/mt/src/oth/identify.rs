@@ -149,8 +149,12 @@ impl OthSymbol {
     /// # Errors
     /// Returns [`SymbolError::OutsideCycle`] on a wrong bass or spacing.
     pub fn check_spacing(self, v: VoicedChord) -> Result<(), SymbolError> {
-        if self.bass.as_u8() != v.pitches()[0] % 12
-            || self.voicing(3)?.adjacent_intervals_upward() != v.adjacent_intervals_upward()
+        if self.bass.as_u8() != v.pitches()[0] % 12 {
+            return Err(SymbolError::OutsideCycle);
+        }
+        let expected = self.voicing(3)?.pitches().map(i64::from);
+        let actual = v.pitches().map(i64::from);
+        if !matches!(music_comp_discrete_maths::traversal::uniform_shift(&expected, &actual), Some(shift) if shift % 12 == 0)
         {
             return Err(SymbolError::OutsideCycle);
         }

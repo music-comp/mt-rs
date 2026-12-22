@@ -23,6 +23,7 @@ pub use base_space::{enumerate_all, is_adjacent, BaseSpace};
 pub use centrality::crossroads_chords;
 pub use centrality::{betweenness_centrality, saddle_chords};
 pub use constructors::quintal_root;
+pub(crate) use constructors::{pc_chord_to_voiced, physical_stack};
 pub use display::{pc_to_note_name, render_chord_dashed, render_pcset_dashed};
 pub use distance::{all_distances_from, center, diameter, distance, eccentricity};
 pub use duality::{

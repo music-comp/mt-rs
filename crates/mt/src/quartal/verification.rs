@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 
 use super::types::QuartalVoicedChord;
 use super::voicing::{quartal_inversion_cycle, quartal_l1_distances};
-use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord, VoicedChord};
+use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord};
 
 /// Verify the Universal L1 Law in the quartal direction.
 ///
@@ -86,37 +86,9 @@ pub fn verify_quartal_fiber_classes(space: &BaseSpace) -> BTreeMap<Orbit, FiberC
     result
 }
 
-/// Construct a [`QuartalVoicedChord`] from a [`PcChord`] in a default
-/// register starting at MIDI 48 (C3), via the chord's legal quintal
-/// stacking.
-///
-/// Returns `None` if the chord has no legal quintal interval structure.
-///
-/// This duplicates ~10 lines of logic from
-/// `crate::quintal::verification::pc_chord_to_voiced` (which is private)
-/// rather than widening quintal's API surface for a single internal use
-/// (decision D-quartal-T0-001 — see plan §2).
+// The quartal perspective wraps the same quintal representative.
 fn pc_chord_to_quartal_voiced(chord: &PcChord) -> Option<QuartalVoicedChord> {
-    let is = chord.interval_structure()?;
-
-    for &start_pc in &chord.pcs() {
-        let base = 48 + start_pc;
-        let pitches = [
-            base,
-            base + is.0,
-            base + is.0 + is.1,
-            base + is.0 + is.1 + is.2,
-        ];
-
-        if let Ok(vc) = VoicedChord::new(pitches) {
-            if let Ok(pc) = vc.to_pc_chord() {
-                if pc == *chord {
-                    return Some(QuartalVoicedChord::from_voiced(vc));
-                }
-            }
-        }
-    }
-    None
+    crate::quintal::pc_chord_to_voiced(chord).map(QuartalVoicedChord::from_voiced)
 }
 
 #[cfg(test)]

@@ -174,8 +174,9 @@ impl OthSymbol {
         // Run the library's cycle in a safe register, then move all voices
         // together. An intermediate root may be out of range at the target.
         let r = 48 + self.root.as_u8();
-        let [a, b, c] = self.stack.intervals_upward_mod12();
-        let mut v = VoicedChord::new([r, r + a, r + a + b, r + a + b + c])?;
+        let pitches =
+            crate::quintal::physical_stack(i16::from(r), self.stack.intervals_upward_mod12());
+        let mut v = VoicedChord::from_signed(pitches)?;
         let advance = match self.stack.kind() {
             StackKind::Quintal => t1,
             StackKind::Quartal => t_minus1,

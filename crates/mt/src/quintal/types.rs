@@ -220,11 +220,11 @@ impl VoicedChord {
     /// [`Self::adjacent_intervals_upward`]. These are absolute-pitch gaps, not
     /// an ordered pitch-class stack's modular intervals.
     pub fn interval_structure(&self) -> IntervalStructure {
-        IntervalStructure(
-            self.pitches[1] - self.pitches[0],
-            self.pitches[2] - self.pitches[1],
-            self.pitches[3] - self.pitches[2],
-        )
+        let [a, b, c, d] = self.pitches.map(i64::from);
+        let gaps = music_comp_discrete_maths::traversal::differences(a, [b, c, d])
+            .expect("MIDI pitch differences fit");
+        let [x, y, z] = gaps.map(|gap| u8::try_from(gap).expect("ascending MIDI pitches"));
+        IntervalStructure(x, y, z)
     }
 
     /// Return the four absolute MIDI pitches in ascending voice order.
@@ -248,19 +248,18 @@ impl VoicedChord {
     /// Return the same four MIDI pitches in descending traversal order.
     #[must_use]
     pub fn pitches_descending(&self) -> [u8; 4] {
-        let [a, b, c, d] = self.pitches;
-        [d, c, b, a]
+        let mut pitches = self.pitches;
+        pitches.reverse();
+        pitches
     }
 
     /// Return signed physical gaps while traversing the stored voices downward.
     #[must_use]
     pub fn signed_intervals_descending(&self) -> [i16; 3] {
-        let pitches = self.pitches_descending();
-        [
-            i16::from(pitches[1]) - i16::from(pitches[0]),
-            i16::from(pitches[2]) - i16::from(pitches[1]),
-            i16::from(pitches[3]) - i16::from(pitches[2]),
-        ]
+        let [a, b, c, d] = self.pitches_descending().map(i64::from);
+        music_comp_discrete_maths::traversal::differences(a, [b, c, d])
+            .expect("MIDI pitch differences fit")
+            .map(|gap| i16::try_from(gap).expect("MIDI pitch difference fits"))
     }
 
     /// Convert to a `PcChord` by reducing each pitch mod 12.
@@ -273,12 +272,7 @@ impl VoicedChord {
     /// Returns [`QuintalError::DuplicatePitchClasses`] if the four physical
     /// voices do not project to four distinct pitch classes.
     pub fn to_pc_chord(&self) -> Result<PcChord, QuintalError> {
-        let pcs = [
-            self.pitches[0] % 12,
-            self.pitches[1] % 12,
-            self.pitches[2] % 12,
-            self.pitches[3] % 12,
-        ];
+        let pcs = self.pitch_classes_in_voice_order();
         PcChord::new(pcs)
     }
 }

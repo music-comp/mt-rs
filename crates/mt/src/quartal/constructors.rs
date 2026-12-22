@@ -92,12 +92,10 @@ pub fn from_stacked_fourths_voiced(
         }
     }
     let root = i16::from(root_pitch);
-    let pitches = [
+    let pitches = crate::quintal::physical_stack(
         root,
-        root + i16::from(intervals[0]),
-        root + i16::from(intervals[0]) + i16::from(intervals[1]),
-        root + i16::from(intervals[0]) + i16::from(intervals[1]) + i16::from(intervals[2]),
-    ];
+        intervals.try_into().expect("validated interval count"),
+    );
     for (voice, pitch) in pitches.iter().copied().enumerate() {
         if !(0..=127).contains(&pitch) {
             return Err(QuartalError::MidiPitchOutOfRange { voice, pitch });
@@ -167,15 +165,9 @@ pub fn quartal_root(
         .ok_or(QuartalError::NoLegalStacking)?;
 
     let quartal_bottom_pc = stack.pitch_classes_in_stack_order()[0];
-    let [qi1, qi2, qi3] = stack.intervals_upward_mod12();
-
+    let steps = stack.intervals_upward_mod12();
     let root_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(quartal_bottom_pc);
-    let pitches = [
-        root_midi,
-        root_midi + i16::from(qi1),
-        root_midi + i16::from(qi1) + i16::from(qi2),
-        root_midi + i16::from(qi1) + i16::from(qi2) + i16::from(qi3),
-    ];
+    let pitches = crate::quintal::physical_stack(root_midi, steps);
     for (voice, pitch) in pitches.iter().copied().enumerate() {
         if !(0..=127).contains(&pitch) {
             return Err(QuartalError::MidiPitchOutOfRange { voice, pitch });

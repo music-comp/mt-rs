@@ -54,13 +54,18 @@ pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::Quint
 }
 
 fn physical_reversal_matches(up: &[VoicedChord; 4], down: &[VoicedChord; 4]) -> bool {
-    if up[0].pitches() != down[0].pitches() {
+    use music_comp_discrete_maths::traversal::uniform_shift;
+    if uniform_shift(
+        &up[0].pitches().map(i64::from),
+        &down[0].pitches().map(i64::from),
+    ) != Some(0)
+    {
         return false;
     }
     for k in 1..4 {
-        let expected = up[4 - k].pitches();
-        let actual = down[k].pitches();
-        if (0..4).any(|voice| i16::from(expected[voice]) - 12 != i16::from(actual[voice])) {
+        let expected = up[4 - k].pitches().map(i64::from);
+        let actual = down[k].pitches().map(i64::from);
+        if uniform_shift(&expected, &actual) != Some(-12) {
             return false;
         }
     }

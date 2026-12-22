@@ -3,6 +3,30 @@
 use super::error::QuintalError;
 use super::types::{PcChord, VoicedChord};
 
+// All callers supply a MIDI root or a signed scientific octave (i8).
+// Even three maximum byte steps fit in i16 for those roots.
+pub(crate) fn physical_stack(root: i16, steps: [u8; 3]) -> [i16; 4] {
+    let points =
+        music_comp_discrete_maths::traversal::integrate(i64::from(root), steps.map(i64::from))
+            .expect("bounded physical stack");
+    let [a, b, c] = points.map(|p| i16::try_from(p).expect("bounded physical pitch"));
+    [root, a, b, c]
+}
+
+// Both perspectives derive their representative from the quintal traversal.
+pub(crate) fn pc_chord_to_voiced(chord: &PcChord) -> Option<VoicedChord> {
+    let steps = chord.interval_structure()?.intervals();
+    for start_pc in chord.pcs() {
+        let pitches = physical_stack(48 + i16::from(start_pc), steps);
+        if let Ok(voiced) = VoicedChord::from_signed(pitches) {
+            if voiced.to_pc_chord().ok() == Some(*chord) {
+                return Some(voiced);
+            }
+        }
+    }
+    None
+}
+
 /// Build the canonical quintal-root [`VoicedChord`] for a [`PcChord`].
 ///
 /// The bottom voice is placed at scientific MIDI pitch
@@ -36,11 +60,6 @@ pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, 
         .ok_or(QuintalError::NoLegalStacking)?;
 
     let bottom_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(ordered[0]);
-    let pitches = [
-        bottom_midi,
-        bottom_midi + i16::from(is.0),
-        bottom_midi + i16::from(is.0) + i16::from(is.1),
-        bottom_midi + i16::from(is.0) + i16::from(is.1) + i16::from(is.2),
-    ];
+    let pitches = physical_stack(bottom_midi, is.intervals());
     VoicedChord::from_signed(pitches)
 }

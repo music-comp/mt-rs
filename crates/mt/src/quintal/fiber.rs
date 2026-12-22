@@ -109,28 +109,24 @@ pub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {
 }
 
 fn step_for(chord: &VoicedChord, upward: bool) -> Result<[i16; 4], QuintalError> {
-    let scale = chord_scale(chord)?;
-    let pcs = scale.pcs();
-    let steps = scale.steps();
     let pitches = chord.pitches();
+    use music_comp_discrete_maths::traversal::{neighbour_displacements, Direction};
+    let direction = if upward {
+        Direction::Forward
+    } else {
+        Direction::Backward
+    };
+    let deltas = neighbour_displacements(
+        12,
+        chord.pitch_classes_in_voice_order().map(u32::from),
+        direction,
+    )
+    // The period is fixed and all projected coordinates are canonical.
+    // Duplicate pitch classes are the only possible validation failure.
+    .map_err(|_| QuintalError::DuplicatePitchClasses)?;
     let mut next = [0i16; 4];
-    for (voice, pitch) in pitches.into_iter().enumerate() {
-        let pc = pitch % 12;
-        let index = pcs
-            .iter()
-            .position(|value| *value == pc)
-            .ok_or(QuintalError::DuplicatePitchClasses)?;
-        let delta = if upward {
-            steps[index]
-        } else {
-            steps[(index + 3) % 4]
-        };
-        next[voice] = i16::from(pitch)
-            + if upward {
-                i16::from(delta)
-            } else {
-                -i16::from(delta)
-            };
+    for (voice, (pitch, delta)) in pitches.into_iter().zip(deltas).enumerate() {
+        next[voice] = i16::try_from(i64::from(pitch) + delta).expect("MIDI neighbour fits i16");
         if !(0..=127).contains(&next[voice]) {
             return Err(QuintalError::MidiPitchOutOfRange {
                 voice,
