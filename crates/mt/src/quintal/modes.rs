@@ -234,13 +234,7 @@ fn representative_pc_chord(orbit: &Orbit) -> PcChord {
 
 /// Compute the chord-scale step sequence for any PcChord (4 PCs in ascending order).
 pub fn pc_chord_step_sequence(chord: &PcChord) -> [u8; 4] {
-    let pcs = chord.pcs();
-    let mut steps = [0u8; 4];
-    for i in 0..3 {
-        steps[i] = pcs[i + 1] - pcs[i];
-    }
-    steps[3] = pcs[0] + 12 - pcs[3];
-    steps
+    chord.cyclic_steps()
 }
 
 /// Compute the chord-scale step sequence for an orbit from its representative PcChord.
@@ -1112,5 +1106,39 @@ mod tests {
             step_vocabulary_cluster(&Orbit::Q686),
             StepVocabularyCluster::EvenStepsOnly
         );
+    }
+}
+
+#[cfg(test)]
+mod cyclic_adapter_tests {
+    use super::{pc_chord_step_sequence, PcChord};
+
+    #[test]
+    fn every_pc_chord_matches_a_clockwise_walk() {
+        let mut count = 0;
+        for a in 0..12 {
+            for b in a + 1..12 {
+                for c in b + 1..12 {
+                    for d in c + 1..12 {
+                        let points = [a, b, c, d];
+                        let chord = PcChord::new(points).unwrap();
+                        let mut expected = [0; 4];
+                        for i in 0..4 {
+                            let mut cursor = points[i];
+                            loop {
+                                cursor = (cursor + 1) % 12;
+                                expected[i] += 1;
+                                if cursor == points[(i + 1) % 4] {
+                                    break;
+                                }
+                            }
+                        }
+                        assert_eq!(pc_chord_step_sequence(&chord), expected, "{points:?}");
+                        count += 1;
+                    }
+                }
+            }
+        }
+        assert_eq!(count, 495);
     }
 }

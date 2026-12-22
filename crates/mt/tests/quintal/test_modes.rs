@@ -1048,3 +1048,17 @@ fn metadata_serde_parent_factory_and_containment_have_separate_boundaries() {
         saddle.parent_scales()[1].pcs()
     );
 }
+
+#[test]
+fn exact_multiset_collision_remains_visible() {
+    use theory::quintal::ModeError;
+
+    assert_eq!(
+        verify_multiset_uniqueness(),
+        Err(ModeError::MultisetCollision {
+            a: Orbit::Q777,
+            b: Orbit::Q877,
+            multiset: [2, 2, 3, 5],
+        })
+    );
+}

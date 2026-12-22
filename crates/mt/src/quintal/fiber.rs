@@ -41,13 +41,9 @@ impl ChordScale {
     /// [`QuintalError::DuplicatePitchClasses`] when two values are equal.
     ///
     pub fn new(pcs: [u8; 4]) -> Result<Self, QuintalError> {
-        let pcs = PcChord::new(pcs)?.pcs();
-        let steps = [
-            pcs[1] - pcs[0],
-            pcs[2] - pcs[1],
-            pcs[3] - pcs[2],
-            pcs[0] + 12 - pcs[3],
-        ];
+        let chord = PcChord::new(pcs)?;
+        let pcs = chord.pcs();
+        let steps = chord.cyclic_steps();
         Ok(Self { pcs, steps })
     }
 

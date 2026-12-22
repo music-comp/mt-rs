@@ -10,6 +10,7 @@ pub use quality::Quality;
 
 use crate::interval::Interval;
 use crate::note::{Note, NoteError, NoteLetter, Notes, Pitch};
+use music_comp_discrete_maths::cyclic::forward_gap;
 use Number::Triad;
 
 /// A chord.
@@ -174,11 +175,15 @@ impl Chord {
             return Err(ChordError::InvalidNote("need at least 2 notes".to_string()));
         }
 
+        // Pitch::as_u8 returns a residue below 12, so the checked gap is
+        // always in 1..=12 and fits in a byte. Preserve the supplied order.
         let intervals: Vec<u8> = notes
-            .iter()
-            .map(|x| x.as_u8() % 12)
-            .zip(notes[1..].iter().map(|x| x.as_u8()))
-            .map(|(x, y)| if x < y { y - x } else { y + 12 - x })
+            .windows(2)
+            .map(|pair| {
+                let gap = forward_gap(12, u32::from(pair[0].as_u8()), u32::from(pair[1].as_u8()))
+                    .expect("pitch residues are within the twelve-class period");
+                u8::try_from(gap).expect("a twelve-class gap fits in u8")
+            })
             .collect();
 
         Chord::from_interval(notes[0], &intervals)

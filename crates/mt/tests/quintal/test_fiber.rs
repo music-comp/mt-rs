@@ -208,3 +208,111 @@ fn test_l1_self_zero() {
     let a = VoicedChord::new([48, 55, 62, 69]).unwrap();
     assert_eq!(l1_distance(&a, &a), 0);
 }
+
+#[test]
+fn every_canonical_set_and_input_permutation_matches_clockwise_walk() {
+    use theory::quintal::{ChordScale, PcChord};
+
+    let mut sets = 0;
+    let mut permutations = 0;
+    for a in 0..12 {
+        for b in a + 1..12 {
+            for c in b + 1..12 {
+                for d in c + 1..12 {
+                    let points = [a, b, c, d];
+                    let mut expected = [0; 4];
+                    for i in 0..4 {
+                        let mut cursor = points[i];
+                        loop {
+                            cursor = (cursor + 1) % 12;
+                            expected[i] += 1;
+                            if cursor == points[(i + 1) % 4] {
+                                break;
+                            }
+                        }
+                    }
+                    let mut this_set = 0;
+                    for i in 0..4 {
+                        for j in 0..4 {
+                            for k in 0..4 {
+                                for l in 0..4 {
+                                    let indices = [i, j, k, l];
+                                    if (0..4).any(|x| indices[x + 1..].contains(&indices[x])) {
+                                        continue;
+                                    }
+                                    let input = indices.map(|index| points[index]);
+                                    let chord = PcChord::new(input).unwrap();
+                                    let scale = ChordScale::new(input).unwrap();
+                                    assert_eq!(chord.pcs(), points);
+                                    assert_eq!(scale.pcs(), points);
+                                    assert_eq!(scale.steps(), expected, "{input:?}");
+                                    this_set += 1;
+                                }
+                            }
+                        }
+                    }
+                    assert_eq!(this_set, 24);
+                    permutations += this_set;
+                    sets += 1;
+                }
+            }
+        }
+    }
+    assert_eq!(sets, 495);
+    assert_eq!(permutations, 11_880);
+}
+
+#[test]
+fn canonical_constructor_and_scale_wire_precedence() {
+    use theory::quintal::{ChordScale, PcChord, QuintalError};
+
+    for input in [[2, 2, 12, 9], [12, 2, 13, 9]] {
+        assert_eq!(
+            PcChord::new(input),
+            Err(QuintalError::PitchClassOutOfRange(12))
+        );
+        assert_eq!(
+            ChordScale::new(input),
+            Err(QuintalError::PitchClassOutOfRange(12))
+        );
+    }
+    assert_eq!(
+        PcChord::new([2, 2, 7, 9]),
+        Err(QuintalError::DuplicatePitchClasses)
+    );
+    assert_eq!(
+        PcChord::from_unsorted(&[0, 2]),
+        Err(QuintalError::WrongCardinality(2))
+    );
+    assert_eq!(ChordScale::new([0, 2, 7, 9]).unwrap().steps(), [2, 5, 2, 3]);
+    assert_eq!(ChordScale::new([0, 2, 6, 8]).unwrap().steps(), [2, 4, 2, 4]);
+    assert_eq!(ChordScale::new([2, 4, 7, 9]).unwrap().steps(), [2, 3, 2, 5]);
+}
+
+#[cfg(feature = "serde")]
+#[test]
+fn canonical_scale_wire_rejects_corruption() {
+    use serde_json::json;
+    use theory::quintal::{ChordScale, PcChord};
+
+    let scale = ChordScale::new([9, 0, 7, 2]).unwrap();
+    let wire = serde_json::to_value(scale).unwrap();
+    assert_eq!(serde_json::from_value::<ChordScale>(wire).unwrap(), scale);
+    for bad in [
+        json!({"pcs":[0,2,7,9],"steps":[2,5,2,2]}),
+        json!({"pcs":[9,0,7,2],"steps":[2,5,2,3]}),
+        json!({"pcs":[0,0,7,9],"steps":[2,5,2,3]}),
+        json!({"pcs":[0,2,7,12],"steps":[2,5,2,3]}),
+        json!({"pcs":[0,2,7,9]}),
+        json!({"pcs":[0,2,7],"steps":[2,5,2,3]}),
+        json!({"pcs":[0,2,7,9],"steps":[2,5,2,3],"extra":1}),
+    ] {
+        assert!(serde_json::from_value::<ChordScale>(bad).is_err());
+    }
+    assert!(serde_json::from_str::<ChordScale>(
+        r#"{"pcs":[0,2,7,9],"steps":[2,5,2,3],"steps":[2,5,2,3]}"#
+    )
+    .is_err());
+    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,2,7,12]}"#).is_err());
+    assert!(serde_json::from_str::<PcChord>(r#"{"pcs":[0,2,7]}"#).is_err());
+}

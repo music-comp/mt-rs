@@ -137,6 +137,17 @@ impl PcChord {
         ))
     }
 
+    /// Compute the indexed gaps of this canonical pitch-class set.
+    pub(crate) fn cyclic_steps(&self) -> [u8; 4] {
+        // The private representation is validated by new(), including on
+        // deserialization. Four distinct sorted residues below 12 meet the
+        // provider's preconditions, and each gap is at most 12.
+        let points = self.pcs.map(u32::from);
+        let gaps = music_comp_discrete_maths::cyclic::cyclic_gaps(12, &points)
+            .expect("PcChord contains four increasing residues below 12");
+        gaps.map(|gap| u8::try_from(gap).expect("a twelve-class gap fits in u8"))
+    }
+
     /// Returns the four pitch classes as an array.
     pub fn pcs(&self) -> [u8; 4] {
         self.pcs

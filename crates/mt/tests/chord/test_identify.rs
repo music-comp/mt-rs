@@ -79,3 +79,32 @@ mod identify_tests {
         assert!(matches.is_empty());
     }
 }
+
+#[test]
+fn ordered_string_gaps_preserve_parser_contract() {
+    use theory::chord::ChordError;
+
+    for input in ["C E G", "C, E, G"] {
+        let chord = Chord::from_string(input).unwrap();
+        assert_eq!(
+            (chord.root().letter, chord.quality(), chord.number()),
+            (NoteLetter::C, Quality::Major, Number::Triad)
+        );
+    }
+    let b_major = Chord::from_string("B D# F#").unwrap();
+    assert_eq!(
+        (b_major.root().letter, b_major.quality(), b_major.number()),
+        (NoteLetter::B, Quality::Major, Number::Triad)
+    );
+
+    for (input, expected) in [
+        ("C C", ChordError::UnknownIntervalPattern(vec![12])),
+        ("C G D A", ChordError::UnknownIntervalPattern(vec![7, 7, 7])),
+        ("C nope E", ChordError::InvalidNote("nope".into())),
+        ("C,E,G", ChordError::InvalidNote("CEG".into())),
+        ("", ChordError::InvalidNote("need at least 2 notes".into())),
+        ("C", ChordError::InvalidNote("need at least 2 notes".into())),
+    ] {
+        assert_eq!(Chord::from_string(input), Err(expected), "{input}");
+    }
+}
