@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
 status: active
-version: 1.3
+version: 1.4
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -12,13 +12,15 @@ related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0
 
 ## Outcome and authority
 
+[Arc03](arc03-finite-sets-and-transformations/arc-plan.md) · Duncan authorised Autonomous Mode for both complete Arc03s on 22 December 2026. Sophie plans both, initiates handoffs, owns every checkout mutation and Git index, and decides integration. CC (/root/cc, GPT-6 Luna High) implements in scratch. CDC (/root/cdc, GPT-6.1 Sol High) independently reproduces each delivery and the assembled results and writes retrospectives. These are Duncan’s selected roles and settings. Use expedited handoffs with at most five numbered corrections per assignment. Preserve prompts. Local commits and scoped remediation are authorised. Stop at the two local arc closes. No external changes, push, tag, publication, merge, version change, project acceptance or Arc04.
+
 Keep the music library, CLI and examples usable while general mathematics moves into the independent library. Duncan chose incremental migration and the `release/0.8.x` line. Sophie plans each arc, opens its first slice and owns the Git indexes, commits and source mutations per the planning branch's [AGENTS.md](../AGENTS.md). Use the same CC implementation and independent CDC review discipline as discrete-maths. CC supplies patches or evidence without writing to the managed checkouts. Sophie applies approved changes and records actual identities before review. CDC reproduces results from those identities. Preserve issued assignments and use numbered correction prompts with a five-refinement limit. Stop on scope, release or compatibility decisions for Duncan.
 
 This kickoff covers the local migration baseline. Later slices need a specific handoff. No permission to publish, push mt-rs, merge to main, tag, bump manifests or change musical behaviour is inferred from the release branch name. Slice01 preserves the original 0.7.2 comparison. Duncan approved integrating the committed 0.7.3 dyads in Slice02 and making that release the new reference. Keep the original planning history, eight pre-existing Project07 untracked build directories and any owner changes on main outside every assignment.
 
 ## Arc02 authority
 
-Locally accepted on 22 December 2026 at discrete-maths `26ec9b1` and mt-rs `b932236` against 0.7.3 (`2439924`). [Arc02 close](arc02-coordinates-and-intervals/closing-report.md) · [Independent review](arc02-coordinates-and-intervals/cdc-verification.md). Keep Arcs 03–06 and the final project review open.
+Locally accepted on 22 December 2026 at discrete-maths `26ec9b1` and mt-rs `b932236` against 0.7.3 (`2439924`). [Arc02 close](arc02-coordinates-and-intervals/closing-report.md) · [Independent review](arc02-coordinates-and-intervals/cdc-verification.md). The paired Arc03 plan follows this baseline.
 
 Duncan authorised Autonomous Mode on 22 December 2026 through both Arc02 closeouts, including local commits and remediation. This supersedes the earlier Slice01 limit. Sophie owns arc design, opening handoffs, application and Git indexes. CC (/root/cc, GPT-6 Luna High) returns implementation patches and evidence from private exports. CDC (/root/cdc, GPT-6.1 Sol High) reviews independently and records retrospectives. These are the selected settings, with no substitution. Keep two contributors and expedited handoffs with at most five refinements. Stop at both local closes. No push, merge, tag, publish, version bump or Arc03 execution.
 
@@ -51,3 +53,4 @@ Each slice returns a report, independent verification and retrospective. At each
 - **v1.1 · 2026-12-22.** Duncan authorised the 0.7.3 baseline and dyad verification. The 0.8.x release decision remains separate.
 - **v1.2 · 2026-12-22.** Opened paired Arc02 after local Arc01 acceptance.
 - **v1.3 · 2026-12-22.** Closed Arc02 locally with independent review of the source and staged archives. Recorded the registry and hosted checks still outstanding.
+- **v1.4 · 2026-12-22.** Opened paired Arc03 after the hosted Arc02 checks.
