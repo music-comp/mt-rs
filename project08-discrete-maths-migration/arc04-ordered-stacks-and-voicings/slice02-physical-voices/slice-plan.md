@@ -17,3 +17,5 @@ One mt-rs patch using the accepted pins. Keep the public API, old wrappers, Serd
 ## Assignment history
 
 - v1.0 · 2026-12-22. Initial assignment cc-prompt.md for the exact source pair above. CC supplies a proposed result and CDC reviews it independently.
+
+- v1.1 · 2026-12-22. [Accepted locally](closing-report.md) at e715c3c and 974b11e after [independent review](cdc-verification.md).
