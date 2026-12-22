@@ -31,11 +31,21 @@ cargo --config "$scratch/patch.toml" test --workspace --all-features --locked
 
 Check the provider's `manifest_path` and package ID in the metadata before
 using the result. The dependency tree must contain the intended local
-provider. For native Make targets, use a temporary Cargo wrapper. This example
-handles the selected stable toolchain and the exact minimum compiler.
+provider. For native Make targets, use a temporary Cargo wrapper and an isolated
+Cargo home. Nested Cargo processes launched by Clippy and llvm-cov need the
+patch in that home as well. The isolated home shares only the existing
+download caches. This example handles the selected stable toolchain and the
+exact minimum compiler.
 
 ```sh
-mkdir "$scratch/bin"
+original_home=${CARGO_HOME:-"$HOME/.cargo"}
+mkdir "$scratch/bin" "$scratch/cargo-home"
+cp "$scratch/patch.toml" "$scratch/cargo-home/config.toml"
+for cache in registry git; do
+    if [ -d "$original_home/$cache" ]; then
+        ln -s "$original_home/$cache" "$scratch/cargo-home/$cache"
+    fi
+done
 cat > "$scratch/bin/cargo" <<EOF_WRAPPER
 #!/bin/sh
 set -eu
@@ -46,6 +56,7 @@ fi
 exec "$original_cargo" --config "$scratch/patch.toml" "\$@"
 EOF_WRAPPER
 chmod +x "$scratch/bin/cargo"
+export CARGO_HOME="$scratch/cargo-home"
 PATH="$scratch/bin:$PATH" CARGO_TARGET_DIR="$scratch/lint" make lint
 PATH="$scratch/bin:$PATH" CARGO_TARGET_DIR="$scratch/docs" make docs
 PATH="$scratch/bin:$PATH" CARGO_TARGET_DIR="$scratch/coverage" make coverage-check
