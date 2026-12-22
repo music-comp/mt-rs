@@ -23,3 +23,4 @@ Use the project proof gates at each affected increment. In addition to the two-t
 ## Version History
 
 - v1.0 · 2026-12-22. Sophie opened the paired arc on the hosted Arc02 baselines.
+- v1.1 · 2026-12-22. [Closed locally](closing-report.md) with independent composition review. Authority ends here.
