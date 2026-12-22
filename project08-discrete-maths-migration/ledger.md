@@ -5,7 +5,7 @@
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
 | P01 | Cyclic baseline preserved | Inspect Arc01 paired review, release tree, carry-forward history, build isolation and CLI. | serious | Arc01 | done | [Arc01](arc01-cyclic-baseline/closing-report.md) · [CDC](arc01-cyclic-baseline/cdc-verification.md) | Accepted locally at eac868e + 03df7dc against 2439924. Registry and CI remain P08. |
-| P02 | Coordinates and intervals adopted | Reproduce signed seams, degrees, octave exception and MIDI failures. | serious | Arc02 | open |  |  |
+| P02 | Coordinates and intervals adopted | Reproduce signed seams, degrees, octave exception and MIDI failures. | serious | Arc02 | done | [Arc02](arc02-coordinates-and-intervals/closing-report.md) · [CDC](arc02-coordinates-and-intervals/cdc-verification.md) | Local 26ec9b1 + b932236 against 2439924. Staged proof only for packaging. |
 | P03 | Finite-set consumers adopted | Compare complete set domain, labels and tied outcomes. | serious | Arc03 | open |  |  |
 | P04 | Stack and voicing consumers adopted | Reproduce inversion, dual, wire and identification populations. Repeat the [dyad comparison](arc01-cyclic-baseline/slice02-dyad-integration/artifacts/compare-dyads.rs) against 0.7.3. | serious | Arc04 | open |  |  |
 | P05 | Graph consumers adopted | Compare all pairs, paths, ties and unreachable cases. | serious | Arc05 | open |  |  |

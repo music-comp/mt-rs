@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
 status: active
-version: 1.2
+version: 1.3
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -17,6 +17,8 @@ Keep the music library, CLI and examples usable while general mathematics moves 
 This kickoff covers the local migration baseline. Later slices need a specific handoff. No permission to publish, push mt-rs, merge to main, tag, bump manifests or change musical behaviour is inferred from the release branch name. Slice01 preserves the original 0.7.2 comparison. Duncan approved integrating the committed 0.7.3 dyads in Slice02 and making that release the new reference. Keep the original planning history, eight pre-existing Project07 untracked build directories and any owner changes on main outside every assignment.
 
 ## Arc02 authority
+
+Locally accepted on 22 December 2026 at discrete-maths `26ec9b1` and mt-rs `b932236` against 0.7.3 (`2439924`). [Arc02 close](arc02-coordinates-and-intervals/closing-report.md) · [Independent review](arc02-coordinates-and-intervals/cdc-verification.md). Keep Arcs 03–06 and the final project review open.
 
 Duncan authorised Autonomous Mode on 22 December 2026 through both Arc02 closeouts, including local commits and remediation. This supersedes the earlier Slice01 limit. Sophie owns arc design, opening handoffs, application and Git indexes. CC (/root/cc, GPT-6 Luna High) returns implementation patches and evidence from private exports. CDC (/root/cdc, GPT-6.1 Sol High) reviews independently and records retrospectives. These are the selected settings, with no substitution. Keep two contributors and expedited handoffs with at most five refinements. Stop at both local closes. No push, merge, tag, publish, version bump or Arc03 execution.
 
@@ -48,3 +50,4 @@ Each slice returns a report, independent verification and retrospective. At each
 - **v1.0 · 2026-12-22.** Sophie opened Project08 for the incremental migration and established release/0.8.x as the adopter line.
 - **v1.1 · 2026-12-22.** Duncan authorised the 0.7.3 baseline and dyad verification. The 0.8.x release decision remains separate.
 - **v1.2 · 2026-12-22.** Opened paired Arc02 after local Arc01 acceptance.
+- **v1.3 · 2026-12-22.** Closed Arc02 locally with independent review of the source and staged archives. Recorded the registry and hosted checks still outstanding.

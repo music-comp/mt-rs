@@ -20,6 +20,11 @@ The matching Project01 plan lives at `/Users/oubiwann/lab/music-comp/discrete-ma
 
 Each slice requires CC attestation, independent CDC verification, retrospective and ledger reconciliation. Use the [project gates](../project-plan.md#proof-and-release-boundary) on each affected increment. Preserve the 25,714-line public transcript, 20,736 dyad words and original musical replay. At close CDC and Sophie separately check the final pair. Keep registry and hosted obligations with P08.
 
+## Current position
+
+Locally accepted on 22 December 2026 at discrete-maths `26ec9b1` and mt-rs `b932236` against 0.7.3 (`2439924`). See the [composition report](closing-report.md), [CDC verification](cdc-verification.md) and [retrospective](cdc-retrospective.md). The Autonomous Mode assignment ends here. No Arc03 dispatch or remote action.
+
 ## Version History
 
 - **v1.0 · 2026-12-22.** Sophie opened both coordinated adoption and review tracks.
+- **v1.1 · 2026-12-22.** Closed Arc02 locally with independent review of the source and staged archives. Recorded the registry and hosted checks still outstanding.
