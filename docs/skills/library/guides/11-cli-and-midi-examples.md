@@ -27,6 +27,9 @@ The OTH command surface is:
 | Inspect the generating stack, dual, inversion, orbit, scale and jazz name | `mt oth identify D3 A3 G4 C5` or `mt oth identify --midi 50,57,67,72` |
 | Test voice order without verifying spacing | `mt oth identify D A G C` |
 | Find compatible parents of an altered stack at its actual transposition | `mt oth identify C G Db Ab` |
+| Identify two fourths and inspect their possible parents | `mt oth identify G C B E` |
+| Show the dyads even when a formal voicing fits | `mt oth identify --dyads C G B 'F#'` |
+| Read a [dyad pair](05-oth-sets-and-stacks.md#ordered-dyads-and-possible-parents) and its jazz name | `mt oth name 'G[4]\|B[4]'` |
 | List the 14 orbit identities | `mt oth orbits` |
 | List all 52 distinct modes by provisional cluster | `mt oth modes` |
 | Select one orbit's modes | `mt oth modes --orbit Q777` |

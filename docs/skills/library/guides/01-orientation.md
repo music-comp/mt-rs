@@ -60,7 +60,7 @@ The CLI's library dependency enables serde. Consequently a workspace all-feature
 For the published CLI:
 
 ```sh
-cargo install music-comp-mt-cli --version 0.7.2 --locked
+cargo install music-comp-mt-cli --version 0.7.3 --locked
 mt --version
 mt scale C Ionian
 mt chord C Major

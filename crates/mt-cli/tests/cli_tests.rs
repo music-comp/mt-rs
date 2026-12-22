@@ -357,6 +357,55 @@ fn identify_handles_spelling_and_octave_boundaries() {
 }
 
 #[test]
+fn identify_recovers_bar_38_and_ranks_the_shared_dyads() {
+    let report = identify(&["G", "C", "B", "E"]);
+    assert!(report.contains("unverified (octaves omitted)"));
+    assert!(report.contains("G[4]|B[4]"));
+    assert!(report.contains("Cmaj7/G"));
+    assert!(report.contains("C⟨5⟩ ↔ A⟨4⟩"));
+    assert!(report.contains("D⟨5⟩ ↔ B⟨4⟩"));
+    let paths: Vec<_> = report
+        .lines()
+        .filter(|s| s.starts_with("  ") && s.contains('→'))
+        .collect();
+    assert_eq!(paths.len(), 7);
+    assert_eq!(paths[0], "  D–A → C⟨5⟩ and D⟨5⟩ (both pure)");
+    let physical = identify(&["G2", "C3", "B3", "E4"]);
+    assert_eq!(physical, identify(&["--midi", "43,48,59,64"]));
+    assert!(physical.contains("Spacing:            verified"));
+    assert_eq!(
+        physical.split_once("Dyads\n").unwrap().1,
+        report.split_once("Dyads\n").unwrap().1
+    );
+    for args in [&["G[4]|B[4]"][..], &["--midi", "43,48,59,64"]] {
+        let output = mt().args(["oth", "name"]).args(args).output().unwrap();
+        assert!(output.status.success());
+        assert_eq!(
+            String::from_utf8(output.stdout).unwrap(),
+            "Dyads: G[4]|B[4]\nASCII: G[4]|B[4]\nNotes: G C B E\nJazz: Cmaj7/G\n"
+        );
+    }
+}
+
+#[test]
+fn identify_offers_the_dyad_reading_of_a_formal_ending_on_request() {
+    let stack = identify(&["C", "G", "B", "F#"]);
+    assert!(stack.contains("G⟨4 ♯3 ♯4⟩/C"));
+    assert!(stack.contains("Cmaj7(#11,no3)"));
+    let pair = identify(&["--dyads", "C", "G", "B", "F#"]);
+    assert!(pair.contains("C[5]|B[5]"));
+    assert!(pair.contains("Cmaj7(#11,no3)"));
+    assert_eq!(pair.matches("(one pure)").count(), 4);
+    assert!(!pair.contains("(both pure)"));
+    assert!(pair.contains("D–A → C⟨5⟩ and B⟨5 ♯3 ♯4⟩"));
+    assert!(pair.contains("E–A → A⟨5 ♯3 ♯4⟩ and A⟨5⟩"));
+    assert_eq!(
+        identify(&["--dyads", "C3", "G3", "B3", "F♯4"]),
+        identify(&["--dyads", "--midi", "48,55,59,66"])
+    );
+}
+
+#[test]
 fn identify_rejects_partial_or_impossible_input_without_a_report() {
     for args in [
         &["C", "G", "D"][..],
@@ -365,6 +414,10 @@ fn identify_rejects_partial_or_impossible_input_without_a_report() {
         &["C", "D", "G", "A"],
         &["C", "D", "G", "C"],
         &["C3", "G3", "D4", "A5"],
+        &["G2", "C3", "B3", "E5"],
+        &["G", "C", "C", "F"],
+        &["--dyads", "C", "D", "G", "A"],
+        &["--midi", "48,55,71,78"],
         &["C4", "G3", "D4", "A4"],
         &["C", "C#", "D", "Eb"],
         &["H", "G", "D", "A"],
