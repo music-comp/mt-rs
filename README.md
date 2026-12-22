@@ -1,6 +1,6 @@
 # mt-rs planning
 
-Projects01–06 reconstruct the six historical minor-release lines. Project07 governs the authorized audit, remediation and0.7.0 release. Read `AGENTS.md` before editing.
+Projects01–06 reconstruct the six historical minor-release lines. Project07 closed the 0.7.0 audit, remediation and release. [Project08](project08-discrete-maths-migration/project-plan.md) owns the incremental discrete-maths migration on `release/0.8.x`. Read `AGENTS.md` before editing.
 
 `migration-manifest.json` records each original path, exact-byte destination, SHA-256, size, mtime and available Git history; six removed MIDI plans are explicitly Git-recovered with unknown filesystem mtime. Original path references are deliberately unchanged inside preserved documents. Superseded copies are preserved as archival evidence, never promoted over higher-precedence design.
 
