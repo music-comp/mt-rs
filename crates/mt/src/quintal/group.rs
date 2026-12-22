@@ -5,54 +5,35 @@
 //! pitch-class sets and preserve set cardinality.
 
 use super::PcChord;
+use crate::set_class::{cyclic_set, pitch_classes};
+
+fn chord(set: music_comp_discrete_maths::finite::CyclicSet) -> PcChord {
+    let points: [u8; 4] = pitch_classes(set.points())
+        .try_into()
+        .expect("four distinct pitch classes");
+    PcChord::new(points).expect("canonical action preserves four distinct pitch classes")
+}
 
 /// Transpose all pitch classes by `n` semitones mod 12.
-///
-/// The resulting chord is sorted and guaranteed to be valid since
-/// mod-12 arithmetic on valid pitch classes produces valid pitch classes.
-pub fn transpose(chord: &PcChord, n: u8) -> PcChord {
-    let n = n % 12;
-    let mut pcs = [0u8; 4];
-    for (i, &pc) in chord.pcs().iter().enumerate() {
-        pcs[i] = (pc + n) % 12;
-    }
-    pcs.sort();
-    PcChord::new(pcs).expect("transposition preserves distinct pitch classes")
+pub fn transpose(source: &PcChord, n: u8) -> PcChord {
+    chord(cyclic_set(source.pcs()).translated(i64::from(n)))
 }
 
-/// Invert each pitch class: x -> (12 - x) mod 12.
-///
-/// This is equivalent to reflection about pitch class 0 in the pitch-class
-/// circle. Inversion is an involution: `invert(invert(chord)) == chord`.
-pub fn invert(chord: &PcChord) -> PcChord {
-    let mut pcs = [0u8; 4];
-    for (i, &pc) in chord.pcs().iter().enumerate() {
-        pcs[i] = (12 - pc) % 12;
-    }
-    pcs.sort();
-    PcChord::new(pcs).expect("inversion preserves distinct pitch classes")
+/// Invert each pitch class about zero.
+pub fn invert(source: &PcChord) -> PcChord {
+    chord(cyclic_set(source.pcs()).reflected(0))
 }
 
-/// Apply inversion followed by transposition by `n`: T_n . I.
-///
-/// This computes `transpose(invert(chord), n)`, which maps each pitch class
-/// `x` to `(12 - x + n) mod 12`.
-pub fn invert_transpose(chord: &PcChord, n: u8) -> PcChord {
-    transpose(&invert(chord), n)
+/// Apply inversion followed by transposition by `n`.
+pub fn invert_transpose(source: &PcChord, n: u8) -> PcChord {
+    chord(cyclic_set(source.pcs()).reflected(i64::from(n)))
 }
 
-/// Compute the full T/I orbit of a chord.
-///
-/// The orbit contains all distinct chords reachable by applying any of the
-/// 24 T/I operations. The result is deduplicated and sorted in ascending
-/// order. Orbit sizes are always 6, 12, or 24 depending on the chord's
-/// stabilizer subgroup.
-pub fn orbit(chord: &PcChord) -> Vec<PcChord> {
-    use std::collections::BTreeSet;
-    let mut set = BTreeSet::new();
-    for n in 0..12u8 {
-        set.insert(transpose(chord, n));
-        set.insert(invert_transpose(chord, n));
-    }
-    set.into_iter().collect()
+/// Compute the sorted distinct T/I images of a chord.
+pub fn orbit(source: &PcChord) -> Vec<PcChord> {
+    cyclic_set(source.pcs())
+        .orbit()
+        .into_iter()
+        .map(chord)
+        .collect()
 }

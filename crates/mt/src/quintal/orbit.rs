@@ -150,15 +150,21 @@ impl fmt::Display for Orbit {
 
 /// Build the representative `PcChord` for an orbit by applying the interval
 /// structure forward from pitch class 0.
-fn orbit_representative(orb: Orbit) -> PcChord {
-    let is = orb.representative();
-    let p0: u8 = 0;
-    let p1 = (p0 + is.0) % 12;
-    let p2 = (p1 + is.1) % 12;
-    let p3 = (p2 + is.2) % 12;
-    let mut pcs = [p0, p1, p2, p3];
-    pcs.sort();
-    PcChord::new(pcs).expect("orbit representative is a distinct in-range pitch-class set")
+pub(super) fn orbit_representative(orb: Orbit) -> PcChord {
+    let [a, b, c] = orb.representative().intervals().map(u32::from);
+    // A representative recipe can span multiple periods before projection.
+    let starts = music_comp_discrete_maths::sequence::exclusive_prefix_sums(&[a, b, c, 0])
+        .expect("representative prefixes fit in u32");
+    let points: Vec<_> = starts
+        .into_iter()
+        .map(|start| {
+            music_comp_discrete_maths::cyclic::translate_with_carry(12, 0, i64::from(start))
+                .expect("positive period and canonical origin")
+                .1 as u8
+        })
+        .collect();
+    PcChord::new(points.try_into().expect("four representative points"))
+        .expect("orbit representative is a distinct in-range pitch-class set")
 }
 
 /// Classify a single chord into its orbit type.

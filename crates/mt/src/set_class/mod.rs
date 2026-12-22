@@ -2,6 +2,19 @@ mod forte;
 
 use std::collections::BTreeSet;
 
+use music_comp_discrete_maths::finite::CyclicSet;
+
+pub(crate) fn cyclic_set(points: impl IntoIterator<Item = u8>) -> CyclicSet {
+    CyclicSet::new(12, points.into_iter().map(u32::from)).expect("positive period")
+}
+
+pub(crate) fn pitch_classes(points: &[u32]) -> Vec<u8> {
+    points
+        .iter()
+        .map(|&point| u8::try_from(point).expect("pitch class below 12"))
+        .collect()
+}
+
 /// An unordered set of pitch classes (integers mod 12).
 #[derive(Debug, Clone, PartialEq, Eq)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
@@ -29,96 +42,46 @@ impl PitchClassSet {
         self.pcs.contains(&(pc % 12))
     }
 
+    fn cyclic_set(&self) -> CyclicSet {
+        cyclic_set(self.pcs.iter().copied())
+    }
+
+    fn from_cyclic(set: CyclicSet) -> Self {
+        Self {
+            pcs: pitch_classes(set.points()).into_iter().collect(),
+        }
+    }
+
     /// T_n: transpose all pitch classes by n.
     pub fn transpose(&self, n: u8) -> Self {
-        let n = n % 12;
-        PitchClassSet {
-            pcs: self.pcs.iter().map(|&pc| (pc + n) % 12).collect(),
-        }
+        Self::from_cyclic(self.cyclic_set().translated(i64::from(n)))
     }
 
     /// I_n: invert then transpose. Each pc becomes (n - pc) mod 12.
     pub fn invert(&self, n: u8) -> Self {
-        let n = n % 12;
-        PitchClassSet {
-            pcs: self.pcs.iter().map(|&pc| (n + 12 - pc) % 12).collect(),
-        }
+        Self::from_cyclic(self.cyclic_set().reflected(i64::from(n)))
     }
 
-    /// Return the canonical normal order as actual pitch classes in cyclic ascending order.
+    /// Return the canonical normal order as actual pitch classes in cyclic order.
     ///
-    /// Among cyclic rotations, this minimizes the outer span, then the complete
-    /// ascending zero-based offsets lexicographically from left to right. If the
-    /// entire offset pattern ties, the rotation with the smallest starting pitch
-    /// class wins. The returned values are the original pitch classes, so the
-    /// sequence may wrap once from 11 to 0; it is not the zero-based prime form,
-    /// an input stack order, or a MIDI voicing. Empty sets return an empty vector,
-    /// and singleton sets return their sole pitch class.
+    /// Minimize the outer span, complete ascending offsets, then starting
+    /// coordinate. The result can wrap from 11 to 0.
     pub fn normal_form(&self) -> Vec<u8> {
-        if self.pcs.is_empty() {
-            return vec![];
-        }
-        let sorted: Vec<u8> = self.pcs.iter().copied().collect();
-        let n = sorted.len();
-
-        let mut best = sorted.clone();
-        let mut best_offsets = zero_based(&best);
-        let mut best_span = best_offsets[n - 1];
-
-        for rotation in 1..n {
-            let rotated: Vec<u8> = (0..n).map(|i| sorted[(rotation + i) % n]).collect();
-            let offsets = zero_based(&rotated);
-            let span = offsets[n - 1];
-            if (span, offsets.as_slice(), rotated[0])
-                < (best_span, best_offsets.as_slice(), best[0])
-            {
-                best = rotated;
-                best_offsets = offsets;
-                best_span = span;
-            }
-        }
-        best
+        pitch_classes(&self.cyclic_set().normal_order())
     }
 
-    /// Lexicographically smallest normal form across all transpositions and inversions.
+    /// Lexicographically smallest zero-based normal pattern across T/I.
     pub fn prime_form(&self) -> Vec<u8> {
-        if self.pcs.is_empty() {
-            return vec![];
-        }
-        let mut best: Option<Vec<u8>> = None;
-
-        for n in 0..12u8 {
-            let nf = self.transpose(n).normal_form();
-            let zeroed = zero_based(&nf);
-            if best.is_none() || zeroed < *best.as_ref().unwrap() {
-                best = Some(zeroed);
-            }
-        }
-        for n in 0..12u8 {
-            let nf = self.invert(n).normal_form();
-            let zeroed = zero_based(&nf);
-            if zeroed < *best.as_ref().unwrap() {
-                best = Some(zeroed);
-            }
-        }
-
-        best.unwrap_or_default()
+        pitch_classes(self.cyclic_set().prime_form().points())
     }
 
     /// Count of each interval class (ic1 through ic6).
     pub fn interval_vector(&self) -> [u8; 6] {
-        let pcs: Vec<u8> = self.pcs.iter().copied().collect();
-        let mut iv = [0u8; 6];
-        for i in 0..pcs.len() {
-            for j in (i + 1)..pcs.len() {
-                let diff = (pcs[j] + 12 - pcs[i]) % 12;
-                let ic = if diff > 6 { 12 - diff } else { diff };
-                if (1..=6).contains(&ic) {
-                    iv[(ic - 1) as usize] += 1;
-                }
-            }
-        }
-        iv
+        let counts = self.cyclic_set().interval_class_counts();
+        std::array::from_fn(|index| {
+            u8::try_from(*counts.get(&(index as u32 + 1)).unwrap_or(&0))
+                .expect("a twelve-class interval count fits in u8")
+        })
     }
 
     /// Look up the Forte number for this set class (e.g., "3-11").
@@ -147,14 +110,6 @@ impl<'de> serde::Deserialize<'de> for PitchClassSet {
             pcs: wire.pcs.into_iter().collect(),
         })
     }
-}
-
-fn zero_based(nf: &[u8]) -> Vec<u8> {
-    if nf.is_empty() {
-        return vec![];
-    }
-    let base = nf[0];
-    nf.iter().map(|&pc| (pc + 12 - base) % 12).collect()
 }
 
 #[cfg(test)]

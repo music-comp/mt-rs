@@ -223,16 +223,6 @@ impl<'de> Deserialize<'de> for OthMode {
 
 /// Build the representative `PcChord` for an orbit by stacking its interval
 /// structure forward from pitch class 0.
-fn representative_pc_chord(orbit: &Orbit) -> PcChord {
-    let is = orbit.representative();
-    let intervals = is.intervals();
-    let p0: u8 = 0;
-    let p1 = (p0 + intervals[0]) % 12;
-    let p2 = (p1 + intervals[1]) % 12;
-    let p3 = (p2 + intervals[2]) % 12;
-    PcChord::new([p0, p1, p2, p3]).expect("orbit representative is always valid")
-}
-
 /// Compute the chord-scale step sequence for any PcChord (4 PCs in ascending order).
 pub fn pc_chord_step_sequence(chord: &PcChord) -> [u8; 4] {
     chord.cyclic_steps()
@@ -241,7 +231,7 @@ pub fn pc_chord_step_sequence(chord: &PcChord) -> [u8; 4] {
 /// Compute the chord-scale step sequence for an orbit from its representative PcChord.
 /// Works entirely in pitch-class space — no VoicedChord needed.
 pub fn orbit_step_sequence(orbit: &Orbit) -> [u8; 4] {
-    let repr = representative_pc_chord(orbit);
+    let repr = super::orbit::orbit_representative(*orbit);
     pc_chord_step_sequence(&repr)
 }
 
@@ -533,7 +523,7 @@ impl OrbitModes {
 
     /// Forte number computed on demand via existing set_class infrastructure.
     pub fn forte_number(&self) -> Option<String> {
-        let repr = representative_pc_chord(&self.orbit);
+        let repr = super::orbit::orbit_representative(self.orbit);
         let pcs = repr.pcs();
         let pcs_set = PitchClassSet::new(&pcs);
         pcs_set.forte_number()
@@ -589,7 +579,7 @@ impl<'de> Deserialize<'de> for OrbitModes {
             ));
         }
 
-        let target = representative_pc_chord(&wire.orbit).pcs();
+        let target = super::orbit::orbit_representative(wire.orbit).pcs();
         let mut identities = std::collections::BTreeSet::new();
         for parent in &wire.parent_scales {
             if !target.iter().all(|pc| parent.pcs.binary_search(pc).is_ok()) {
@@ -628,15 +618,8 @@ pub fn orbit_modes(orbit: &Orbit) -> OrbitModes {
     let cluster = step_vocabulary_cluster_from_multiset(&multiset);
 
     let mut modes = Vec::with_capacity(4);
-    let mut seen_steps: Vec<[u8; 4]> = Vec::with_capacity(4);
-
-    for rot in 0..4u8 {
-        let steps = rotate_steps(&base_steps, rot as usize);
-        if seen_steps.contains(&steps) {
-            continue;
-        }
-        seen_steps.push(steps);
-
+    for index in music_comp_discrete_maths::finite::distinct_rotation_indices(&base_steps) {
+        let rot = u8::try_from(index).expect("rotation index below four");
         // The loop's closed range proves every generated rotation is in 0..=3.
         modes.push(OthMode::new(*orbit, rot).expect("orbit_modes only uses rotations 0..=3"));
     }
@@ -705,7 +688,7 @@ pub fn verify_multiset_uniqueness() -> Result<(), ModeError> {
 pub fn verify_fiber_mode_connection() -> Result<(), ModeError> {
     for orbit in Orbit::all() {
         let base_steps = orbit_step_sequence(orbit);
-        let repr = representative_pc_chord(orbit);
+        let repr = super::orbit::orbit_representative(*orbit);
         let pcs = repr.pcs();
 
         let pitches: [u8; 4] = [48 + pcs[0], 48 + pcs[1], 48 + pcs[2], 48 + pcs[3]];
@@ -861,7 +844,7 @@ pub fn all_parent_scales() -> Vec<(Orbit, Vec<ParentScale>)> {
     Orbit::all()
         .iter()
         .map(|orbit| {
-            let repr = representative_pc_chord(orbit);
+            let repr = super::orbit::orbit_representative(*orbit);
             (
                 *orbit,
                 parent_scales(&repr.pcs())

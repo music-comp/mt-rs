@@ -9,21 +9,12 @@ use super::PcChord;
 ///
 /// Chords are returned in lexicographic order of their pitch-class arrays.
 pub fn enumerate_all() -> Vec<PcChord> {
-    let mut chords = Vec::new();
-    for a in 0..9u8 {
-        for b in (a + 1)..10 {
-            for c in (b + 1)..11 {
-                for d in (c + 1)..12 {
-                    // new() sorts, but inputs are already ascending.
-                    let chord = PcChord::new([a, b, c, d]).unwrap();
-                    if chord.is_legal() {
-                        chords.push(chord);
-                    }
-                }
-            }
-        }
-    }
-    chords
+    music_comp_discrete_maths::finite::combinations::<4>(12)
+        .map(|points| {
+            PcChord::new(points.map(|point| point as u8)).expect("in-range distinct classes")
+        })
+        .filter(PcChord::is_legal)
+        .collect()
 }
 
 /// Two `PcChord`s are adjacent if they share exactly 3 pitch classes
@@ -35,28 +26,18 @@ pub fn is_adjacent(a: &PcChord, b: &PcChord) -> bool {
         return false;
     }
 
-    let mut only_a = Vec::new();
-    let mut only_b = Vec::new();
-
-    for &pc in &a.pcs() {
-        if !b.pcs().contains(&pc) {
-            only_a.push(pc);
-        }
-    }
-    for &pc in &b.pcs() {
-        if !a.pcs().contains(&pc) {
-            only_b.push(pc);
-        }
-    }
-
-    if only_a.len() != 1 || only_b.len() != 1 {
+    let Some((removed, added)) =
+        music_comp_discrete_maths::finite::single_exchange(&a.pcs(), &b.pcs())
+    else {
         return false;
-    }
-
-    let x = only_a[0];
-    let y = only_b[0];
-    let diff = (x as i16 - y as i16).rem_euclid(12);
-    diff == 1 || diff == 11
+    };
+    let distance = music_comp_discrete_maths::cyclic::forward_distance(
+        12,
+        u32::from(removed),
+        u32::from(added),
+    )
+    .expect("PcChord coordinates are canonical");
+    distance == 1 || distance == 11
 }
 
 /// The base space B: the graph of all 228 legal quintal chords
