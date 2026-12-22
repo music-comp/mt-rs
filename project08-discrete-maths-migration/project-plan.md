@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
 status: active
-version: 1.0
+version: 1.1
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -14,7 +14,7 @@ related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0
 
 Keep the music library, CLI and examples usable while general mathematics moves into the independent library. Duncan chose incremental migration and the `release/0.8.x` line. Sophie plans each arc, opens its first slice and owns the Git indexes, commits and source mutations per the planning branch's [AGENTS.md](../AGENTS.md). Use the same CC implementation and independent CDC review discipline as discrete-maths. CC supplies patches or evidence without writing to the managed checkouts. Sophie applies approved changes and records actual identities before review. CDC reproduces results from those identities. Preserve issued assignments and use numbered correction prompts with a five-refinement limit. Stop on scope, release or compatibility decisions for Duncan.
 
-This kickoff covers the local migration baseline. Later slices need a specific handoff. No permission to publish, push mt-rs, merge to main, tag, bump manifests or change musical behaviour is inferred from the release branch name. The accepted 0.7.2 versions stay fixed during the baseline comparison. Keep the original planning history, eight pre-existing Project07 untracked build directories and the ten modified or untracked owner paths on main outside every assignment.
+This kickoff covers the local migration baseline. Later slices need a specific handoff. No permission to publish, push mt-rs, merge to main, tag, bump manifests or change musical behaviour is inferred from the release branch name. Slice01 preserves the original 0.7.2 comparison. Duncan approved integrating the committed 0.7.3 dyads in Slice02 and making that release the new reference. Keep the original planning history, eight pre-existing Project07 untracked build directories and any owner changes on main outside every assignment.
 
 ## Paired development
 
@@ -42,3 +42,4 @@ Each slice returns a report, independent verification and retrospective. At each
 ## Version History
 
 - **v1.0 · 2026-12-22.** Sophie opened Project08 for the incremental migration and established release/0.8.x as the adopter line.
+- **v1.1 · 2026-12-22.** Duncan authorised the 0.7.3 baseline and dyad verification. The 0.8.x release decision remains separate.

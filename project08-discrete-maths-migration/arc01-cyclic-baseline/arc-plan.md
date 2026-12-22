@@ -11,10 +11,11 @@ Start 0.8.x with the reviewed cyclic maths, preserving the committed main build 
 
 ## Delivery and verification
 
-[Slice01](slice01-release-candidate/slice-plan.md) carries the four reviewed commits as a single coherent delivery and verifies the resulting candidate. One slice suffices because the provider and musical algorithms already have independent acceptance. Check the union of both histories, the default shortcut and custom target, all typed and musical contracts and package identity. Preserve the diagnostic that the unpublished provider prevents registry-only packaging. Arc02 consumes this pair only after acceptance and a separate handoff for the signed operation.
+[Slice01](slice01-release-candidate/slice-plan.md) carries the four reviewed commits as a single coherent delivery and verifies the resulting candidate. [Slice02](slice02-dyad-integration/slice-plan.md) adds the newly committed 0.7.3 dyads and repeats the comparison on the combined tree. Check the union of both histories, the default shortcut and custom target, all typed and musical contracts and package identity. Preserve the diagnostic that the unpublished provider prevents registry-only packaging. Arc02 consumes this pair only after acceptance and a separate handoff for the signed operation.
 
-CC provides a clean-room evidence report. Sophie owns application and the index. CDC independently checks both the source and evidence. Record a separate composition decision on this assembled pair with a reviewer independent of the assembler. Stop before any coordinate migration, external action or version change.
+CC provides a clean-room evidence report. Sophie owns application and the index. CDC independently checks both the source and evidence. Record a separate composition decision on this assembled pair with a reviewer independent of the assembler. Stop before any coordinate migration, external action or further version change.
 
 ## Version History
 
 - **v1.0 · 2026-12-22.** Sophie opened the baseline arc using the accepted provider and the committed main change.
+- **v1.1 · 2026-12-22.** The operator added the 0.7.3 comparison to this arc. A02 covers the initial transfer, A03 and A04 apply to the final assembly, and A05 covers the second slice.
