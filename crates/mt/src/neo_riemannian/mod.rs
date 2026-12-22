@@ -1,5 +1,5 @@
 use crate::chord::{Chord, Number, Quality};
-use crate::note::Pitch;
+use crate::note::{transpose_pitch_class, Pitch};
 
 /// A neo-Riemannian operation on a triad.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -52,13 +52,13 @@ pub fn transform(chord: &Chord, op: NROperation) -> Result<Chord, NRError> {
 
         // R: major → relative minor (root down minor 3rd = +9)
         //    minor → relative major (root up minor 3rd = +3)
-        (Quality::Major, NROperation::R) => ((root_pc + 9) % 12, Quality::Minor),
-        (Quality::Minor, NROperation::R) => ((root_pc + 3) % 12, Quality::Major),
+        (Quality::Major, NROperation::R) => (transpose_pitch_class(root_pc, 9), Quality::Minor),
+        (Quality::Minor, NROperation::R) => (transpose_pitch_class(root_pc, 3), Quality::Major),
 
         // L: major → move root down semitone → new chord rooted on major 3rd
         //    minor → move 5th up semitone → new chord rooted on (root+8)%12
-        (Quality::Major, NROperation::L) => ((root_pc + 4) % 12, Quality::Minor),
-        (Quality::Minor, NROperation::L) => ((root_pc + 8) % 12, Quality::Major),
+        (Quality::Major, NROperation::L) => (transpose_pitch_class(root_pc, 4), Quality::Minor),
+        (Quality::Minor, NROperation::L) => (transpose_pitch_class(root_pc, 8), Quality::Major),
 
         _ => unreachable!(),
     };

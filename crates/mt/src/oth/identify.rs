@@ -1,7 +1,7 @@
 //! Recognition in low-to-high voice order and the seven-tone extension of a pure stack.
 
 use super::{DyadPair, OthSymbol, SymbolError};
-use crate::note::{NoteLetter, Pitch};
+use crate::note::{pitch_class_distance, transpose_pitch_class, NoteLetter, Pitch};
 use crate::quintal::{PcChord, PcStack, StackKind, VoicedChord};
 use crate::scale::Mode;
 
@@ -92,7 +92,7 @@ pub struct NaturalScale {
 
 pub(super) fn spell(letter: NoteLetter, pc: u8) -> Pitch {
     let natural = Pitch::new(letter, 0).as_u8();
-    let accidental = ((pc + 18 - natural) % 12) as i8 - 6;
+    let accidental = ((pitch_class_distance(natural, pc) + 6) % 12) as i8 - 6;
     if accidental.abs() > 2 {
         Pitch::from_u8(pc)
     } else {
@@ -163,8 +163,8 @@ impl OthSymbol {
     pub fn inversion(self) -> u8 {
         let root = self.root.as_u8();
         let distance = |pc: u8| match self.stack.kind() {
-            StackKind::Quintal => (pc + 12 - root) % 12,
-            StackKind::Quartal => (root + 12 - pc) % 12,
+            StackKind::Quintal => pitch_class_distance(root, pc),
+            StackKind::Quartal => pitch_class_distance(pc, root),
         };
         let end = distance(self.bass.as_u8());
         self.stack
@@ -201,12 +201,13 @@ impl OthSymbol {
             [5, 5, 5] => (5, Mode::Locrian, 1),
             _ => return None,
         };
-        let mut offsets: [u8; 7] = std::array::from_fn(|i| (i as u8 * step) % 12);
+        let mut offsets: [u8; 7] =
+            std::array::from_fn(|i| transpose_pitch_class(0, i as i64 * i64::from(step)));
         offsets.sort_unstable();
         let mut pitches = std::array::from_fn(|i| {
             spell(
                 NoteLetter::from_index(self.root.letter as u8 + i as u8),
-                (self.root.as_u8() + offsets[i]) % 12,
+                transpose_pitch_class(self.root.as_u8(), i64::from(offsets[i])),
             )
         });
         pitches[0] = self.root;

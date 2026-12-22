@@ -81,7 +81,7 @@ fn lead_sheet(root: Pitch, quality: &str, bass: Pitch) -> String {
 // additional transposition class reached by disjoint dyads.
 // Keys are sorted non-root semitone offsets. "add" implies no seventh.
 fn suffix(pcs: [u8; 4], root: u8) -> Option<&'static str> {
-    let mut offsets = pcs.map(|p| (p + 12 - root) % 12);
+    let mut offsets = pcs.map(|p| crate::note::pitch_class_distance(root, p));
     offsets.sort_unstable();
     Some(match [offsets[1], offsets[2], offsets[3]] {
         [3, 4, 11] => "maj7(#9,no5)",

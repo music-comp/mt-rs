@@ -1,7 +1,7 @@
 use crate::analysis::roman::{ROMAN_LOWER, ROMAN_UPPER};
 use crate::chord::{Chord, Number, Quality};
 use crate::harmony::{diatonic_triads, DiatonicChord};
-use crate::note::Pitch;
+use crate::note::{transpose_pitch_class, Pitch};
 use crate::scale::Mode;
 
 /// A secondary dominant analysis result.
@@ -37,7 +37,7 @@ pub fn secondary_dominant(
 
     for dc in &diatonic {
         let target_pc = dc.root.as_u8();
-        let dominant_of_target = (target_pc + 7) % 12;
+        let dominant_of_target = transpose_pitch_class(target_pc, 7);
 
         if chord_root_pc == dominant_of_target && dc.degree != 1 {
             let seventh_suffix = match chord.number() {

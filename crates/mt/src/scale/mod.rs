@@ -271,38 +271,39 @@ impl Scale {
     /// Returns (tonic, mode) pairs sorted by closeness of fit (smallest
     /// matching scale first).
     pub fn identify(pitches: &[Pitch]) -> Vec<(Pitch, Mode)> {
-        use std::collections::HashSet;
         use strum::IntoEnumIterator;
 
         if pitches.is_empty() {
             return vec![];
         }
-
-        let input_pcs: HashSet<u8> = pitches.iter().map(|p| p.as_u8()).collect();
-        let mut matches: Vec<(Pitch, Mode, usize)> = Vec::new();
-
-        for semitone in 0..12u8 {
-            let tonic = Pitch::from_u8(semitone);
-            for mode in Mode::iter() {
-                let scale_type = ScaleType::from_mode(mode);
-                if let Ok(scale) =
-                    Scale::new(scale_type, tonic, 4, Some(mode), Direction::Ascending)
-                {
-                    let scale_pcs: HashSet<u8> = scale
-                        .pitch_classes_in_traversal_order()
-                        .into_iter()
-                        .collect();
-
-                    if input_pcs.is_subset(&scale_pcs) {
-                        matches.push((tonic, mode, scale_pcs.len()));
-                    }
+        let target = crate::set_class::cyclic_set(pitches.iter().map(|pitch| pitch.as_u8()));
+        let mut matches = Vec::new();
+        for (mode_index, mode) in Mode::iter().enumerate() {
+            let scale_type = ScaleType::from_mode(mode);
+            if let Ok(scale) = Scale::new(
+                scale_type,
+                Pitch::from_u8(0),
+                4,
+                Some(mode),
+                Direction::Ascending,
+            ) {
+                let template =
+                    crate::set_class::cyclic_set(scale.pitch_classes_in_traversal_order());
+                for root in template.translated_containing(&target) {
+                    matches.push((template.points().len(), root, mode_index, mode));
                 }
             }
         }
-
-        // Exact/smallest matches first
-        matches.sort_by_key(|(_, _, size)| *size);
-        matches.into_iter().map(|(p, m, _)| (p, m)).collect()
+        matches.sort_by_key(|&(size, root, mode_index, _)| (size, root, mode_index));
+        matches
+            .into_iter()
+            .map(|(_, root, _, mode)| {
+                (
+                    Pitch::from_u8(u8::try_from(root).expect("root below twelve")),
+                    mode,
+                )
+            })
+            .collect()
     }
 
     /// Return the ascending-prefix distances in the stored interval recipe.

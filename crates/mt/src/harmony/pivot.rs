@@ -3,7 +3,6 @@ use crate::chord::Chord;
 use crate::harmony::diatonic_triads;
 use crate::note::Pitch;
 use crate::scale::Mode;
-use std::collections::HashSet;
 
 /// A chord that is diatonic to two different keys.
 #[derive(Debug, Clone, PartialEq)]
@@ -27,21 +26,14 @@ pub fn pivot_chords(
 
     let mut results = Vec::new();
 
+    let sets_b: Vec<_> = chords_b
+        .iter()
+        .map(|dc| crate::set_class::cyclic_set(dc.chord.pitch_classes_in_chord_order()))
+        .collect();
     for dc_a in &chords_a {
-        let pcs_a: HashSet<u8> = dc_a
-            .chord
-            .pitch_classes_in_chord_order()
-            .into_iter()
-            .collect();
-
-        for dc_b in &chords_b {
-            let pcs_b: HashSet<u8> = dc_b
-                .chord
-                .pitch_classes_in_chord_order()
-                .into_iter()
-                .collect();
-
-            if pcs_a == pcs_b {
+        let pcs_a = crate::set_class::cyclic_set(dc_a.chord.pitch_classes_in_chord_order());
+        for (dc_b, pcs_b) in chords_b.iter().zip(&sets_b) {
+            if &pcs_a == pcs_b {
                 if let (Some(rn_a), Some(rn_b)) = (
                     roman_numeral(key_a_tonic, key_a_mode, &dc_a.chord),
                     roman_numeral(key_b_tonic, key_b_mode, &dc_b.chord),

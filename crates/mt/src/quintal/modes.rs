@@ -579,10 +579,11 @@ impl<'de> Deserialize<'de> for OrbitModes {
             ));
         }
 
-        let target = super::orbit::orbit_representative(wire.orbit).pcs();
+        let target =
+            crate::set_class::cyclic_set(super::orbit::orbit_representative(wire.orbit).pcs());
         let mut identities = std::collections::BTreeSet::new();
         for parent in &wire.parent_scales {
-            if !target.iter().all(|pc| parent.pcs.binary_search(pc).is_ok()) {
+            if !target.is_subset(&crate::set_class::cyclic_set(parent.pcs.iter().copied())) {
                 return Err(serde::de::Error::custom(
                     "nested parent scales must contain the orbit representative pitch classes",
                 ));
@@ -771,9 +772,8 @@ fn pattern_cardinality(scale_type: ScaleType) -> u8 {
 }
 
 fn transposed_pattern(offsets: &[u8], root: u8) -> Vec<u8> {
-    let mut pcs: Vec<_> = offsets.iter().map(|&step| (root + step) % 12).collect();
-    pcs.sort_unstable();
-    pcs
+    let shifted = crate::set_class::cyclic_set(offsets.iter().copied()).translated(i64::from(root));
+    crate::set_class::pitch_classes(shifted.points())
 }
 
 fn pattern_matches(scale_type: ScaleType, root: u8, pcs: &[u8]) -> bool {
@@ -809,19 +809,22 @@ fn pattern_matches(scale_type: ScaleType, root: u8, pcs: &[u8]) -> bool {
 ///
 pub fn parent_scales(pcs: &[u8; 4]) -> Result<Vec<ParentScale>, ParentScaleError> {
     let target = PcChord::new(*pcs)?;
-    let target = target.pcs();
+    let target = crate::set_class::cyclic_set(target.pcs());
     let mut results = Vec::new();
 
-    for (scale_type, base_intervals) in scale_library() {
-        for root in 0..12u8 {
-            let scale_pcs = transposed_pattern(base_intervals, root);
-
-            if target.iter().all(|pc| scale_pcs.binary_search(pc).is_ok()) {
-                results.push(
-                    ParentScale::new(*scale_type, root, scale_pcs)
-                        .expect("closed scale template/root produces a valid parent scale"),
-                );
-            }
+    for (scale_type, offsets) in scale_library() {
+        let template = crate::set_class::cyclic_set(offsets.iter().copied());
+        for root in template.translated_containing(&target) {
+            let root = u8::try_from(root).expect("root below twelve");
+            let scale_pcs =
+                crate::set_class::pitch_classes(template.translated(i64::from(root)).points());
+            // The closed template and its translation already establish the
+            // same invariants checked by ParentScale::new.
+            results.push(ParentScale {
+                scale_type: *scale_type,
+                root,
+                pcs: scale_pcs,
+            });
         }
     }
 

@@ -256,22 +256,18 @@ impl Chord {
             let root = pitches[root_idx];
             let root_pc = pcs[root_idx];
 
-            // Compute intervals from this root to all other pitches
-            let mut above_root: Vec<u8> = pcs
+            let others: Vec<_> = pcs
                 .iter()
                 .enumerate()
-                .filter(|(i, _)| *i != root_idx)
-                .map(|(_, &pc)| pitch_class_distance(root_pc, pc))
+                .filter(|(index, _)| *index != root_idx)
+                .map(|(_, &pc)| u32::from(pc))
                 .collect();
-            above_root.sort();
-
-            // Convert to adjacent step intervals (what from_interval expects)
-            let mut steps = Vec::new();
-            let mut prev = 0u8;
-            for &interval in &above_root {
-                steps.push(interval - prev);
-                prev = interval;
-            }
+            let steps: Vec<_> =
+                music_comp_discrete_maths::finite::rooted_steps(12, u32::from(root_pc), &others)
+                    .expect("positive period")
+                    .into_iter()
+                    .map(|step| u8::try_from(step).expect("step below twelve"))
+                    .collect();
 
             if let Ok(chord) = Self::from_interval(root, &steps) {
                 // Determine inversion: which chord tone is the bass (first input pitch)?

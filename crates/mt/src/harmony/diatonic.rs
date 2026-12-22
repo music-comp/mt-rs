@@ -1,5 +1,5 @@
 use crate::chord::{Chord, Number, Quality};
-use crate::note::Pitch;
+use crate::note::{pitch_class_distance, Pitch};
 use crate::scale::{Direction, Mode, Scale, ScaleType};
 
 /// A chord built on a scale degree with its diatonic context.
@@ -59,12 +59,12 @@ fn build_diatonic_chords(tonic: Pitch, mode: Mode, sevenths: bool) -> Vec<Diaton
         let third_pc = pitch_classes[(degree_idx + 2) % degree_count];
         let fifth_pc = pitch_classes[(degree_idx + 4) % degree_count];
 
-        let third_interval = (third_pc + 12 - root.as_u8()) % 12;
-        let fifth_interval = (fifth_pc + 12 - root.as_u8()) % 12;
+        let third_interval = pitch_class_distance(root.as_u8(), third_pc);
+        let fifth_interval = pitch_class_distance(root.as_u8(), fifth_pc);
 
         let (quality, number) = if sevenths {
             let seventh_pc = pitch_classes[(degree_idx + 6) % degree_count];
-            let seventh_interval = (seventh_pc + 12 - root.as_u8()) % 12;
+            let seventh_interval = pitch_class_distance(root.as_u8(), seventh_pc);
             classify_seventh(third_interval, fifth_interval, seventh_interval)
         } else {
             (

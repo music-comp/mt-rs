@@ -1,7 +1,7 @@
 //! Two-note stacks and possible sources for independently borrowed pairs.
 
 use super::{identify::spell, OthSymbol, SymbolError};
-use crate::note::{NoteLetter, Pitch};
+use crate::note::{pitch_class_distance, transpose_pitch_class, NoteLetter, Pitch};
 use crate::quintal::{enumerate_all, PcChord, StackKind, VoicedChord};
 use std::{collections::BTreeMap, fmt, str::FromStr, sync::LazyLock};
 
@@ -20,7 +20,7 @@ impl Dyad {
     /// # Errors
     /// Rejects steps outside the two stack families.
     pub fn from_pitch_order([root, top]: [Pitch; 2]) -> Result<Self, SymbolError> {
-        let step = (top.as_u8() + 12 - root.as_u8()) % 12;
+        let step = pitch_class_distance(root.as_u8(), top.as_u8());
         let kind = match step {
             6 if root.letter.distance_to(top.letter) == 4 => StackKind::Quintal,
             4..=6 => StackKind::Quartal,
@@ -40,7 +40,10 @@ impl Dyad {
         let letter = NoteLetter::from_index(self.root.letter as u8 + stride);
         [
             self.root,
-            spell(letter, (self.root.as_u8() + self.step) % 12),
+            spell(
+                letter,
+                transpose_pitch_class(self.root.as_u8(), i64::from(self.step)),
+            ),
         ]
     }
 
