@@ -197,7 +197,10 @@ impl Pitch {
 
     /// Convert the pitch into its corresponding integer, where 0 is C and 11 is B.
     pub fn as_u8(&self) -> u8 {
-        (natural_semitone(self.letter) + i32::from(self.accidental)).rem_euclid(12) as u8
+        let natural = u32::try_from(natural_semitone(self.letter))
+            .expect("natural pitch classes are nonnegative");
+        let (_, position) = super::translate_semitones(natural, i64::from(self.accidental));
+        u8::try_from(position).expect("a twelve-class position fits in u8")
     }
 
     /// Create a pitch by moving up the given pitch by an interval.

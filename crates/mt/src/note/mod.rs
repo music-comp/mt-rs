@@ -11,9 +11,23 @@ pub use pitch::{NoteLetter, Pitch};
 pub use pitch_symbol::PitchSymbol;
 
 use crate::note::pitch::natural_semitone;
+use music_comp_discrete_maths::cyclic::translate_with_carry;
 use std::fmt;
 use std::fmt::Formatter;
 use std::io::{self, Write};
+
+// A natural pitch class or zero is a canonical start for this fixed period.
+// Signed accidentals and spelling-adjusted coordinates may cross many periods.
+fn translate_semitones(start: u32, displacement: i64) -> (i64, u32) {
+    translate_with_carry(12, start, displacement)
+        .expect("the twelve-class period and start are canonical")
+}
+
+// Octaves from the parser are signed i16; written notes use u8. Both domains
+// fit comfortably in i32 after the octave bias and semitone multiplication.
+fn absolute_sound(pitch: Pitch, octave: i16) -> i32 {
+    (i32::from(octave) + 1) * 12 + natural_semitone(pitch.letter) + i32::from(pitch.accidental)
+}
 
 /// A note.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
@@ -35,9 +49,8 @@ impl Note {
     ///
     /// This is a MIDI-style semitone coordinate without MIDI's 0..=127 limit.
     pub fn absolute_semitones(&self) -> i16 {
-        (12 * (i32::from(self.octave) + 1)
-            + natural_semitone(self.pitch.letter)
-            + i32::from(self.pitch.accidental)) as i16
+        i16::try_from(absolute_sound(self.pitch, i16::from(self.octave)))
+            .expect("a u8 written octave and i8 accidental fit in i16")
     }
 
     /// Convert to MIDI pitch number (0-127).
@@ -112,8 +125,7 @@ pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
     let pitch = Pitch::try_parse(pitch_part).ok_or(NoteError::InvalidPitch)?;
     let octave: i16 = octave_part.parse().map_err(|_| NoteError::InvalidPitch)?;
 
-    let midi =
-        (i32::from(octave) + 1) * 12 + natural_semitone(pitch.letter) + i32::from(pitch.accidental);
+    let midi = absolute_sound(pitch, octave);
     if !(0..=127).contains(&midi) {
         return Err(NoteError::MidiPitchOutOfRange {
             absolute_semitones: midi,
@@ -215,21 +227,16 @@ pub(crate) fn note_from_spelling_and_absolute(
     target: i32,
 ) -> Result<Note, NoteError> {
     let pitch_offset = i64::from(natural_semitone(pitch.letter)) + i64::from(pitch.accidental);
-    let octave_coordinate = i64::from(target) - pitch_offset;
-    if octave_coordinate.rem_euclid(12) != 0 {
-        return Err(NoteError::UnrepresentableNote {
-            pitch,
-            absolute_semitones: target,
-        });
+    let (periods, residual) = translate_semitones(0, i64::from(target) - pitch_offset);
+    let error = NoteError::UnrepresentableNote {
+        pitch,
+        absolute_semitones: target,
+    };
+    if residual != 0 {
+        return Err(error);
     }
-    let octave = octave_coordinate.div_euclid(12) - 1;
-    if !(0..=i64::from(u8::MAX)).contains(&octave) {
-        return Err(NoteError::UnrepresentableNote {
-            pitch,
-            absolute_semitones: target,
-        });
-    }
-    Ok(Note::new(pitch, octave as u8))
+    let octave = u8::try_from(periods - 1).map_err(|_| error)?;
+    Ok(Note::new(pitch, octave))
 }
 
 #[cfg(test)]
@@ -567,3 +574,6 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+mod register_tests;
