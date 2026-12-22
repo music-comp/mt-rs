@@ -20,3 +20,5 @@ This may be prepared privately while the prior delivery gates finish. Before app
 ## Assignment history
 
 - v1.0 · 2026-12-22. Sophie issued the initial assignment under the joint Arc03 authority.
+
+- v1.1 · 2026-12-22. [Accepted locally](closing-report.md) at b6241fa and 43427eb after [independent review](cdc-verification.md).
