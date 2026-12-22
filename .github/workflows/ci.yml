@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, release/0.7.x]
+    branches: [main, release/0.7.x, release/0.8.x]
   pull_request:
     branches: [main]
   schedule:
@@ -23,6 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/discrete-maths
+        if: github.ref == 'refs/heads/release/0.8.x'
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -54,6 +56,8 @@ jobs:
         os: [ubuntu-latest, macos-26-intel, windows-latest]
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/discrete-maths
+        if: github.ref == 'refs/heads/release/0.8.x'
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -93,6 +97,8 @@ jobs:
       RUSTFLAGS: "-D warnings"
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/discrete-maths
+        if: github.ref == 'refs/heads/release/0.8.x'
 
       - name: Install Rust 1.91.0
         uses: dtolnay/rust-toolchain@master
@@ -132,6 +138,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: ./.github/actions/discrete-maths
+        if: github.ref == 'refs/heads/release/0.8.x'
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@stable

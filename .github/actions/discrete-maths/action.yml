@@ -1,0 +1,25 @@
+name: Prepare discrete-maths
+description: Test the 0.8.x migration against the reviewed provider before its first publication.
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@v4
+      with:
+        repository: music-comp/discrete-maths
+        ref: 26ec9b1324bb46d7b75e04ee8e090bcf60278e9c
+        path: .ci/discrete-maths
+        persist-credentials: false
+
+    - name: Configure the runner's workspace-local Cargo patch
+      shell: bash
+      run: |
+        set -euo pipefail
+        revision=$(git -C .ci/discrete-maths rev-parse HEAD)
+        echo "Using discrete-maths $revision"
+        grep -Fq "$revision" docs/discrete-maths-development.md
+        mkdir -p .cargo
+        test ! -e .cargo/config && test ! -e .cargo/config.toml || exit 1
+        cat > .cargo/config.toml <<'TOML'
+        [patch.crates-io]
+        music-comp-discrete-maths = { path = ".ci/discrete-maths" }
+        TOML
