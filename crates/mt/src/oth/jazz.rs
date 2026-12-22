@@ -1,7 +1,8 @@
 //! Jazz names describe pitch content and bass. They deliberately leave the
 //! register, upper voice order and generating perspective to the performer.
 
-use super::OthSymbol;
+use super::{DyadPair, OthSymbol};
+use crate::note::Pitch;
 
 /// How to choose the jazz root for an OTH symbol.
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
@@ -28,11 +29,8 @@ impl OthSymbol {
     #[must_use]
     pub fn jazz_with(self, style: JazzStyle) -> String {
         let pcs = self.stack.pitch_classes_in_stack_order();
-        let suffix_for = |root: u8| {
-            let mut offsets = pcs.map(|p| (p + 12 - root) % 12);
-            offsets.sort_unstable();
-            suffix([offsets[1], offsets[2], offsets[3]])
-        };
+        let suffix_for =
+            |root| suffix(pcs, root).expect("validated OTH stack with a member as root");
         let (root, quality) = match style {
             JazzStyle::BassAsRoot => (self.bass, suffix_for(self.bass.as_u8())),
             JazzStyle::PreserveRoot => (self.root, suffix_for(self.root.as_u8())),
@@ -40,7 +38,6 @@ impl OthSymbol {
                 let choices = pcs.map(suffix_for);
                 let mut best = 0;
                 for i in 1..4 {
-                    let rank = |s: &str| (s != "7sus4", s.len());
                     if rank(choices[i]) < rank(choices[best]) {
                         best = i;
                     }
@@ -48,19 +45,48 @@ impl OthSymbol {
                 (self.member(best), choices[best])
             }
         };
-        if root.is_enharmonic_to(&self.bass) {
-            format!("{}{quality}", self.bass)
-        } else {
-            format!("{root}{quality}/{}", self.bass)
-        }
+        lead_sheet(root, quality, self.bass)
     }
 }
 
-// All 76 rooted interval sets in the 228-chord OTH space. A single spelling
-// per set makes choices auditable and independent of inversion and register.
+impl DyadPair {
+    /// Exact pitch content and bass. Prefer 7sus4, then the shortest
+    /// available quality. Break ties in the supplied voice order.
+    #[must_use]
+    pub fn jazz(self) -> String {
+        let pitches = self.pitches();
+        let pcs = pitches.map(|p| p.as_u8());
+        let (root, quality) = pitches
+            .into_iter()
+            .filter_map(|p| suffix(pcs, p.as_u8()).map(|quality| (p, quality)))
+            .min_by_key(|(_, quality)| rank(quality))
+            .expect("every disjoint dyad pair has an exact reading");
+        lead_sheet(root, quality, pitches[0])
+    }
+}
+
+fn rank(quality: &str) -> (bool, usize) {
+    (quality != "7sus4", quality.len())
+}
+
+fn lead_sheet(root: Pitch, quality: &str, bass: Pitch) -> String {
+    if root.is_enharmonic_to(&bass) {
+        format!("{bass}{quality}")
+    } else {
+        format!("{root}{quality}/{bass}")
+    }
+}
+
+// All 76 rooted interval sets in OTH, plus one exact reading per
+// additional transposition class reached by disjoint dyads.
 // Keys are sorted non-root semitone offsets. "add" implies no seventh.
-fn suffix(offsets: [u8; 3]) -> &'static str {
-    match offsets {
+fn suffix(pcs: [u8; 4], root: u8) -> Option<&'static str> {
+    let mut offsets = pcs.map(|p| (p + 12 - root) % 12);
+    offsets.sort_unstable();
+    Some(match [offsets[1], offsets[2], offsets[3]] {
+        [3, 4, 11] => "maj7(#9,no5)",
+        [3, 6, 9] => "dim7",
+        [4, 7, 11] => "maj7",
         [1, 4, 6] => "(b5,addb9)",
         [1, 4, 7] => "(addb9)",
         [1, 4, 8] => "aug(addb9)",
@@ -137,6 +163,6 @@ fn suffix(offsets: [u8; 3]) -> &'static str {
         [6, 7, 11] => "maj7(#11,no3)",
         [6, 8, 10] => "7(#5,#11,no3)",
         [6, 8, 11] => "maj7(#5,#11,no3)",
-        _ => unreachable!("validated OTH stack with a member as root"),
-    }
+        _ => return None,
+    })
 }

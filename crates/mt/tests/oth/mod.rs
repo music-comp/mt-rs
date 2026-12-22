@@ -4,6 +4,8 @@ use music_comp_mt::quartal::{from_stacked_fourths_voiced, quartal_inversion_cycl
 use music_comp_mt::quintal::{inversion_cycle, PcStack, StackKind, VoicedChord};
 use std::collections::BTreeSet;
 
+mod dyads;
+
 #[test]
 fn the_eight_voicings_have_four_suspended_readings() {
     for (name, pitches, jazz, by_bass, by_root) in [
@@ -174,6 +176,7 @@ fn read_jazz(text: &str) -> (u8, u8, Vec<u8>) {
         "m7" => vec![0, 3, 7, 10],
         "m7b5" => vec![0, 3, 6, 10],
         "dim" => vec![0, 3, 6],
+        "dim7" => vec![0, 3, 6, 9],
         "aug" => vec![0, 4, 8],
         "sus2" => vec![0, 2, 7],
         "7sus2" => vec![0, 2, 7, 10],

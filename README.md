@@ -74,7 +74,7 @@ Chord spelling is intentionally bounded. The supplied root spelling is kept; for
 ### As a CLI
 
 ```sh
-cargo install music-comp-mt-cli --version 0.7.2 --locked
+cargo install music-comp-mt-cli --version 0.7.3 --locked
 ```
 
 `make build` and `make build-release` copy the binary to `./target/bin/mt`
@@ -959,6 +959,64 @@ For **C⟨5 ♭3 ♭4⟩** the compatible parents are A♭ major and F harmonic 
 Altered stacks get every matching parent from the OTH scale library, with
 no preferred mode. The search uses the actual notes in their transposition.
 
+### Borrowing two dyads
+
+Square brackets describe a two-note stack. In **`G[4]|B[4]`** the lower
+fourth is G–C and the upper fourth is B–E. The vertical bar keeps the two
+units together in voice order. Quote the symbol so the shell passes the bar
+through to `mt`.
+
+```sh
+mt oth identify G C B E
+mt oth identify G2 C3 B3 E4
+mt oth identify --midi 43,48,59,64
+mt oth name 'G[4]|B[4]'
+```
+
+All four examples give `G[4]|B[4]` and **Cmaj7/G**. To see one possible
+source, play C⟨5⟩ (C G ∣ D A) and D⟨5⟩ (D A ∣ E B). Set aside their common
+D–A and turn each remaining fifth over. The two fourths are exactly G–C
+and B–E.
+
+`identify` counts each dyad's possible parent sets and shows its pure
+parents with their duals. Then it lists every possible shared dyad. Each
+row gives one quintal representative for each parent set, with the lower
+dyad's parent first. The shared notes must form a formal pair in both
+parents. Seven rows qualify here. Only D–A gives two pure parents, so it
+comes first. The ranking counts pure parents and breaks ties by ascending
+shared pitch classes. Independent borrowing can also use unrelated sources.
+
+A formal OTH voicing takes precedence. Use `--dyads` to explore its two
+pairs explicitly. The following readings both give **Cmaj7(#11,no3)**.
+
+```sh
+mt oth identify C G B 'F#'           # G⟨4 ♯3 ♯4⟩/C
+mt oth identify --dyads C G B 'F#'   # C[5]|B[5], eleven possible shared dyads
+```
+
+Both readings require four distinct pitch classes. For dyads, voices 1–2
+and 3–4 each span 4–8 semitones. With octaves or MIDI the gap *between*
+dyads is free as long as the four notes ascend. A formal order with wrong
+spacing still fails automatic identification. Alterations address the second
+member of a dyad. C–F♯ gives `C[4 ♯2]` and C–G♭ gives `C[5 ♭2]`.
+
+In Rust, `OthReading::from_pitch_order` recognises both cases.
+`OthSymbol::from_pitch_order` retains the strict four-note rule.
+
+```rust
+use music_comp_mt::oth::DyadPair;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let pair: DyadPair = "G[4]|B[4]".parse()?;
+    assert_eq!(pair.jazz(), "Cmaj7/G");
+    let paths = pair.lineages();
+    assert_eq!(paths.len(), 7);
+    assert_eq!(paths[0].shared, [2, 9]); // D and A
+    assert_eq!(paths[0].parents.map(|s| s.ascii()), ["C<5>", "D<5>"]);
+    Ok(())
+}
+```
+
 ### Open Tone Harmony CLI Commands
 
 ```sh
@@ -1037,9 +1095,9 @@ make check-all    # Build + lint + coverage + docs
 
 ### Package and Release Checks
 
-Both crates are version 0.7.2 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
+Both crates are version 0.7.3 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
 
-`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.2 library already being visible to the registry index; local package validation does not establish that registry condition.
+`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.3 library already being visible to the registry index; local package validation does not establish that registry condition.
 
 The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.
 

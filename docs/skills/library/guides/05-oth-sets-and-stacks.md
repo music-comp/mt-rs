@@ -66,6 +66,23 @@ Lydian and Locrian respectively. An altered stack returns `None`. Use
 `parent_scales(&symbol.stack().to_pc_chord().pcs())?` to find compatible
 parents of the actual transposition.
 
+## Ordered dyads and possible parents
+
+[`OthReading::from_pitch_order`](../../../../crates/mt/src/oth/identify.rs)
+prefers a formal stack or inversion. When the order falls outside those
+cycles it tries voices 1–2 and 3–4 as separate dyads. With MIDI input,
+`OthReading::try_from(voiced)` checks the chosen reading's spacing.
+A spacing error in a formal order still fails.
+
+Use [`DyadPair`](../../../../crates/mt/src/oth/dyad.rs) directly to keep
+the pairing even when a formal stack fits. In `G[4]|B[4]` the fourths
+are G–C and B–E. Each dyad's `.parents()` returns one quintal representative
+per possible parent set. The pair's `.lineages()` lists parents that share
+the same complementary dyad, with the most pure stacks first. Here only
+D–A gives two pure parents, C⟨5⟩ and D⟨5⟩. See the
+[exhaustive tests](../../../../crates/mt/tests/oth/dyads.rs) for the
+ordering, spacing and jazz checks.
+
 ## Independent selection and selected-stack duality
 
 `quintal_stack` selects the lexical smallest legal quintal traversal. `quartal_stack` independently selects the lexical smallest quartal traversal. `quartal_stack_from_quintal` dualizes the selected quintal traversal. Those policies differ for 13 of the 228 legal sets. A caller preserving an explicit input traversal should keep its PcStack rather than project to a set and hope canonical selection recovers it.

@@ -1,9 +1,82 @@
 //! Recognition in low-to-high voice order and the seven-tone extension of a pure stack.
 
-use super::{OthSymbol, SymbolError};
+use super::{DyadPair, OthSymbol, SymbolError};
 use crate::note::{NoteLetter, Pitch};
 use crate::quintal::{PcChord, PcStack, StackKind, VoicedChord};
 use crate::scale::Mode;
+
+/// A named four-voice reading. Automatic identification prefers formal
+/// OTH orders. Explicit square brackets always retain the chosen dyads.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum OthReading {
+    /// A generating stack or one of its inversions.
+    Stack(OthSymbol),
+    /// Two ordered dyads, with no implied common generating stack.
+    Dyads(DyadPair),
+}
+
+impl OthReading {
+    /// Identify four pitches from bass upwards, ignoring register.
+    ///
+    /// # Errors
+    /// Rejects duplicate classes and orders that fit neither description.
+    pub fn from_pitch_order(pitches: [Pitch; 4]) -> Result<Self, SymbolError> {
+        Self::select(OthSymbol::from_pitch_order(pitches), pitches)
+    }
+
+    fn select(
+        stack: Result<OthSymbol, SymbolError>,
+        pitches: [Pitch; 4],
+    ) -> Result<Self, SymbolError> {
+        match stack {
+            Ok(name) => Ok(Self::Stack(name)),
+            Err(SymbolError::OutsideCycle) => DyadPair::from_pitch_order(pitches).map(Self::Dyads),
+            Err(e) => Err(e),
+        }
+    }
+
+    /// Verify the selected reading. A spacing error in a formal order
+    /// cannot fall through to the less restrictive dyad spacing rule.
+    ///
+    /// # Errors
+    /// Returns the selected reading's note or spacing error.
+    pub fn check_spacing(self, v: VoicedChord) -> Result<(), SymbolError> {
+        match self {
+            Self::Stack(s) => s.check_spacing(v),
+            Self::Dyads(d) => d.check_spacing(v),
+        }
+    }
+}
+
+impl TryFrom<VoicedChord> for OthReading {
+    type Error = SymbolError;
+    fn try_from(v: VoicedChord) -> Result<Self, Self::Error> {
+        let pcs = v.pitch_classes_in_voice_order();
+        let reading = Self::select(OthSymbol::from_voice_order(pcs), pcs.map(Pitch::from_u8))?;
+        reading.check_spacing(v)?;
+        Ok(reading)
+    }
+}
+
+impl std::str::FromStr for OthReading {
+    type Err = SymbolError;
+    fn from_str(input: &str) -> Result<Self, Self::Err> {
+        if input.contains('[') || input.contains('|') {
+            input.parse().map(Self::Dyads)
+        } else {
+            input.parse().map(Self::Stack)
+        }
+    }
+}
+
+impl std::fmt::Display for OthReading {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        match self {
+            Self::Stack(s) => s.fmt(f),
+            Self::Dyads(d) => d.fmt(f),
+        }
+    }
+}
 
 /// The diatonic collection obtained by continuing a perfect stack to seven
 /// tones. Its parent major key describes the collection, not the key of a piece.

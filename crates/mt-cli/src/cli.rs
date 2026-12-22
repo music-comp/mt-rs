@@ -1,7 +1,7 @@
 use clap::{Parser, Subcommand, ValueEnum};
 use music_comp_mt::chord::Chord;
 use music_comp_mt::note::Notes;
-use music_comp_mt::oth::{JazzStyle, OthSymbol};
+use music_comp_mt::oth::{JazzStyle, OthReading};
 use music_comp_mt::quintal::{
     all_modes, geodesic_distribution, modes_by_opening_interval, modes_in_cluster, orbit_modes,
     pc_to_note_name, render_chord_dashed, step_vocabulary_cluster, verify_fiber_mode_connection,
@@ -112,7 +112,7 @@ pub enum ChordAction {
 
 #[derive(Subcommand)]
 pub enum OthAction {
-    /// Identify an OTH voicing, its inversion, dual, scales and jazz symbol
+    /// Identify a formal OTH voicing or two dyads, their possible parents and jazz name
     Identify {
         /// Four notes in voice order, e.g. D3 A3 G4 C5 or D A G C
         #[arg(required = true, num_args = 1..=4, value_delimiter = ',')]
@@ -120,12 +120,18 @@ pub enum OthAction {
         /// Read four ascending MIDI numbers, e.g. --midi 50,57,67,72
         #[arg(long)]
         midi: bool,
+        /// Read voices 1–2 and 3–4 as dyads even when a formal stack fits
+        #[arg(long)]
+        dyads: bool,
     },
-    /// Show canonical, ASCII, interval and jazz names for a stack or voicing
+    /// Show canonical, ASCII and jazz names for a stack, dyad pair or voicing
     Name {
-        /// OTH symbol, e.g. "C<5>/D" or "C⟨5 ♭3 ♭4⟩/A♭"
-        #[arg(required_unless_present = "midi", conflicts_with = "midi")]
-        symbol: Option<OthSymbol>,
+        #[arg(
+            required_unless_present = "midi",
+            conflicts_with = "midi",
+            help = r#"OTH symbol, e.g. "C<5>/D", "C⟨5 ♭3 ♭4⟩/A♭" or "G[4]|B[4]""#
+        )]
+        symbol: Option<OthReading>,
         /// Four ascending MIDI pitches, e.g. 48,55,62,69
         #[arg(long)]
         midi: Option<String>,
@@ -341,23 +347,29 @@ fn note_name_to_pc(s: &str) -> Option<u8> {
 
 fn run_oth(action: OthAction) -> Result<String, CliError> {
     match action {
-        OthAction::Identify { notes, midi } => identify::run(&notes, midi),
+        OthAction::Identify { notes, midi, dyads } => identify::run(&notes, midi, dyads),
         OthAction::Name { symbol, midi } => {
-            let name = match (symbol, midi) {
+            let reading = match (symbol, midi) {
                 (Some(name), None) => name,
                 (None, Some(input)) => {
                     let pitches = parse_four(&input, |t| t.parse().ok(), "MIDI pitch")?;
                     let voiced = music_comp_mt::quintal::VoicedChord::new(pitches)
                         .map_err(|e| CliError::Oth(e.to_string()))?;
-                    OthSymbol::try_from(voiced).map_err(|e| CliError::Oth(e.to_string()))?
+                    OthReading::try_from(voiced).map_err(|e| CliError::Oth(e.to_string()))?
                 }
                 _ => return Err(CliError::Oth("supply one symbol or --midi".into())),
             };
-            Ok(format!(
-                "OTH: {name}\nASCII: {}\nIntervals: {}\nJazz: {}\nBass as root: {}\nStack root: {}\n",
-                name.ascii(), name.interval_name(), name.jazz(),
-                name.jazz_with(JazzStyle::BassAsRoot), name.jazz_with(JazzStyle::PreserveRoot)
-            ))
+            match reading {
+                OthReading::Dyads(pair) => Ok(format!(
+                    "Dyads: {pair}\nASCII: {}\nNotes: {}\nJazz: {}\n",
+                    pair.ascii(), pair.pitches().map(|p| p.to_string()).join(" "), pair.jazz()
+                )),
+                OthReading::Stack(name) => Ok(format!(
+                    "OTH: {name}\nASCII: {}\nIntervals: {}\nJazz: {}\nBass as root: {}\nStack root: {}\n",
+                    name.ascii(), name.interval_name(), name.jazz(),
+                    name.jazz_with(JazzStyle::BassAsRoot), name.jazz_with(JazzStyle::PreserveRoot)
+                )),
+            }
         }
         OthAction::Modes { orbit, opening } => run_oth_modes(orbit, opening),
         OthAction::Orbits => run_oth_orbits(),

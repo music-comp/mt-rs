@@ -13,9 +13,11 @@
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
+mod dyad;
 mod identify;
 mod jazz;
-pub use identify::NaturalScale;
+pub use dyad::{Dyad, DyadLineage, DyadPair};
+pub use identify::{NaturalScale, OthReading};
 pub use jazz::JazzStyle;
 
 use crate::note::{NoteLetter, Pitch};
@@ -29,6 +31,15 @@ pub enum SymbolError {
     /// Malformed brackets, root, alteration or bass token.
     #[error("expected an OTH symbol such as C⟨5 ♭3 ♭4⟩/A♭ or C<5 b3 b4>/Ab")]
     Syntax,
+    /// Malformed square-bracket notation.
+    #[error("expected a dyad such as G[4] or a pair such as G[4]|B[4]")]
+    DyadSyntax,
+    /// Neither family admits this upward interval.
+    #[error("not a formal OTH order or dyad pair (dyad step {0} outside 4–8 semitones)")]
+    DyadStep(u8),
+    /// The physical voicing does not realise the two directed intervals.
+    #[error("notes or spacing within a dyad do not match the dyad symbol")]
+    DyadSpacing,
     /// The altered members fail stack validation.
     #[error(transparent)]
     Stack(#[from] StackError),
