@@ -20,3 +20,5 @@ Handoff condition. The provider source and all manager gates are ready. Do not a
 ## Assignment history
 
 - v1.0 · 2026-12-22. Sophie issued the initial assignment under the joint Arc03 authority.
+
+- v1.1 · 2026-12-22. [Accepted locally](closing-report.md) at b6241fa and ed3680f after [independent review](cdc-verification.md).
