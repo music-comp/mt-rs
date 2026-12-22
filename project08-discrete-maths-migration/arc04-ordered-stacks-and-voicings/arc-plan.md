@@ -27,3 +27,4 @@ Each increment requires both locked toolchains, warning gates, external extracti
 ## Version history
 
 - v1.0 · 2026-12-22. Sophie opened the approved paired scope.
+- v1.1 · 2026-12-22. [Closed locally](closing-report.md) with independent composition review. Authority ends here.
