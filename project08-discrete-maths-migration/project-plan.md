@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
 status: active
-version: 1.1
+version: 1.2
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -16,6 +16,10 @@ Keep the music library, CLI and examples usable while general mathematics moves 
 
 This kickoff covers the local migration baseline. Later slices need a specific handoff. No permission to publish, push mt-rs, merge to main, tag, bump manifests or change musical behaviour is inferred from the release branch name. Slice01 preserves the original 0.7.2 comparison. Duncan approved integrating the committed 0.7.3 dyads in Slice02 and making that release the new reference. Keep the original planning history, eight pre-existing Project07 untracked build directories and any owner changes on main outside every assignment.
 
+## Arc02 authority
+
+Duncan authorised Autonomous Mode on 22 December 2026 through both Arc02 closeouts, including local commits and remediation. This supersedes the earlier Slice01 limit. Sophie owns arc design, opening handoffs, application and Git indexes. CC (/root/cc, GPT-6 Luna High) returns implementation patches and evidence from private exports. CDC (/root/cdc, GPT-6.1 Sol High) reviews independently and records retrospectives. These are the selected settings, with no substitution. Keep two contributors and expedited handoffs with at most five refinements. Stop at both local closes. No push, merge, tag, publish, version bump or Arc03 execution.
+
 ## Paired development
 
 Project01 on the discrete-maths planning branch owns the laws and provider implementation. Project08 owns the adopter diff, tests, remaining musical decisions and compatibility evidence. Track a change once per repository. Cross-reference the same accepted pair, operation keys, caller map and findings. Do not fork the implementation into two tickets. Take only a reviewed provider commit, never a moving checkout. For a provider-only increment keep the last proven pair runnable from Git archives. Do not advance the consumer lock just because the provider branch advanced.
@@ -25,7 +29,7 @@ A complete adoption records the old and new caller, inherited source and actual 
 ## Delivery sequence
 
 1. [Cyclic baseline](arc01-cyclic-baseline/arc-plan.md). Bring the four reviewed adopter commits onto committed main in the new worktree. Verify the real CLI, isolated build behaviour, package route and unchanged musical transcript.
-2. **Coordinates and intervals.** After provider Arc02 Slice01, adopt signed displacement and decomposition in pitch and register conversion. Retain notation, octave bias and checked MIDI errors. Follow with interval, relative key, scale, chord and harmonizer callers as their operations are accepted. Check every i8 accidental, 12 → 12 inversion and B♯3 / C4 and C♭4 / B3 sound equivalence.
+2. [Coordinates and intervals](arc02-coordinates-and-intervals/arc-plan.md). After provider Arc02 Slice01, adopt signed displacement and decomposition in pitch and register conversion. Retain notation, octave bias and checked MIDI errors. Follow with interval, relative key, scale, chord and harmonizer callers as their operations are accepted. Check every i8 accidental, 12 → 12 inversion and B♯3 / C4 and C♭4 / B3 sound equivalence.
 3. **Finite sets and transformations.** Migrate eligible set-class, harmony, identification, orbit and rule arithmetic. Compare all 4,096 pitch-class subsets and keep tie, naming and classification policy.
 4. **Ordered stacks and voices.** Migrate eligible traversal, permutations and transport. Compare octave-free and voiced identification, inversion cycles, duals, 2,016 symbols and 5,472 orders. Preserve distinct public types and wire validation.
 5. **Graphs and movement.** Migrate suitable graph operations, preserving vertex order, weighted/unweighted semantics, paths, reachability and ties. Compare all 51,984 ordered base-space pairs. Track backend choices upstream.
@@ -43,3 +47,4 @@ Each slice returns a report, independent verification and retrospective. At each
 
 - **v1.0 · 2026-12-22.** Sophie opened Project08 for the incremental migration and established release/0.8.x as the adopter line.
 - **v1.1 · 2026-12-22.** Duncan authorised the 0.7.3 baseline and dyad verification. The 0.8.x release decision remains separate.
+- **v1.2 · 2026-12-22.** Opened paired Arc02 after local Arc01 acceptance.
