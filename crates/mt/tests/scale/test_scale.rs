@@ -675,4 +675,107 @@ mod scale_tests {
         assert_eq!(serde_json::from_value::<Scale>(high_wire).unwrap(), high);
         assert!(high.notes().is_err());
     }
+    #[test]
+    fn extracted_prefixes_preserve_all_scale_requests() {
+        let scale_types = [
+            ScaleType::Diatonic,
+            ScaleType::MelodicMinor,
+            ScaleType::HarmonicMinor,
+            ScaleType::PentatonicMajor,
+            ScaleType::PentatonicMinor,
+            ScaleType::Blues,
+            ScaleType::Chromatic,
+            ScaleType::WholeTone,
+            ScaleType::Octatonic,
+        ];
+        let modes = [
+            None,
+            Some(Mode::Ionian),
+            Some(Mode::Dorian),
+            Some(Mode::Phrygian),
+            Some(Mode::Lydian),
+            Some(Mode::Mixolydian),
+            Some(Mode::Aeolian),
+            Some(Mode::Locrian),
+            Some(Mode::HarmonicMinor),
+            Some(Mode::MelodicMinor),
+            Some(Mode::PentatonicMajor),
+            Some(Mode::PentatonicMinor),
+            Some(Mode::Blues),
+            Some(Mode::Chromatic),
+            Some(Mode::WholeTone),
+        ];
+        let directions = [Direction::Ascending, Direction::Descending];
+        let mut requests = 0;
+        let mut accepted = 0;
+        let mut rejected = 0;
+        for scale_type in scale_types {
+            for mode in modes {
+                for direction in directions {
+                    for tonic in 0..12 {
+                        requests += 1;
+                        let result =
+                            Scale::new(scale_type, Pitch::from_u8(tonic), 4, mode, direction);
+                        match result {
+                            Ok(scale) => {
+                                accepted += 1;
+                                let steps = scale.intervals();
+                                let expected: Vec<_> = (0..steps.len())
+                                    .map(|i| {
+                                        let sum: u16 = steps[..i]
+                                            .iter()
+                                            .map(|step| u16::from(step.semitone_count))
+                                            .sum();
+                                        Interval::from_semitone(u8::try_from(sum).unwrap()).unwrap()
+                                    })
+                                    .collect();
+                                assert_eq!(scale.absolute_intervals(), expected);
+                            }
+                            Err(ScaleError::IncompatibleMode {
+                                scale_type: actual,
+                                mode: actual_mode,
+                            }) => {
+                                rejected += 1;
+                                assert_eq!(actual, scale_type);
+                                assert_eq!(Some(actual_mode), mode);
+                            }
+                            Err(error) => panic!("unexpected scale error: {error:?}"),
+                        }
+                    }
+                }
+            }
+        }
+        assert_eq!((requests, accepted, rejected), (3240, 552, 2688));
+    }
+
+    #[test]
+    fn extracted_prefixes_follow_stored_recipe_in_both_directions() {
+        for (kind, mode, direction, expected) in [
+            (
+                ScaleType::Diatonic,
+                Some(Mode::Ionian),
+                Direction::Ascending,
+                [0, 2, 4, 5, 7, 9, 11],
+            ),
+            (
+                ScaleType::Diatonic,
+                Some(Mode::Ionian),
+                Direction::Descending,
+                [0, 2, 4, 5, 7, 9, 11],
+            ),
+            (
+                ScaleType::MelodicMinor,
+                None,
+                Direction::Descending,
+                [0, 2, 3, 5, 7, 8, 10],
+            ),
+        ] {
+            let scale = Scale::new(kind, Pitch::new(NoteLetter::C, 0), 4, mode, direction).unwrap();
+            let expected: Vec<_> = expected
+                .into_iter()
+                .map(|n| Interval::from_semitone(n).unwrap())
+                .collect();
+            assert_eq!(scale.absolute_intervals(), expected);
+        }
+    }
 }

@@ -149,12 +149,13 @@ impl OthMode {
             return Err(ModeError::InvalidRotation(rotation));
         }
         let steps = rotate_steps(&orbit_step_sequence(&orbit), rotation as usize);
-        let pcs_from_c = [
-            0,
-            steps[0],
-            steps[0] + steps[1],
-            steps[0] + steps[1] + steps[2],
-        ];
+        // Orbit recipes have four positive gaps totaling 12. Their partial
+        // sums are below 12, so the inverse returns the same four starts
+        // without wrapping, and each result fits in u8.
+        let pcs_from_c =
+            music_comp_discrete_maths::cyclic::points_from_gaps(12, 0, &steps.map(u32::from))
+                .expect("validated orbit steps form one positive octave")
+                .map(|pc| u8::try_from(pc).expect("pitch classes below 12 fit in u8"));
         Ok(Self {
             orbit,
             rotation,
@@ -254,11 +255,8 @@ pub fn step_size_multiset(steps: &[u8; 4]) -> [u8; 4] {
 
 /// Rotate a step sequence by `n` positions to the left.
 fn rotate_steps(steps: &[u8; 4], n: usize) -> [u8; 4] {
-    let n = n % 4;
-    let mut result = [0u8; 4];
-    for i in 0..4 {
-        result[i] = steps[(i + n) % 4];
-    }
+    let mut result = *steps;
+    result.rotate_left(n % 4);
     result
 }
 
@@ -1094,6 +1092,11 @@ mod tests {
         assert_eq!(rotate_steps(&[2, 5, 2, 3], 0), [2, 5, 2, 3]);
         assert_eq!(rotate_steps(&[2, 5, 2, 3], 1), [5, 2, 3, 2]);
         assert_eq!(rotate_steps(&[2, 5, 2, 3], 4), [2, 5, 2, 3]);
+        let steps = [2, 5, 2, 3];
+        for n in [0, 1, 4, usize::MAX] {
+            let expected = std::array::from_fn(|i| steps[(i + n % 4) % 4]);
+            assert_eq!(rotate_steps(&steps, n), expected);
+        }
     }
 
     #[test]

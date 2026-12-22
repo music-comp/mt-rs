@@ -1062,3 +1062,19 @@ fn exact_multiset_collision_remains_visible() {
         })
     );
 }
+
+#[test]
+fn q777_closed_cycle_starts() {
+    let expected = [
+        ([2, 5, 2, 3], [0, 2, 7, 9]),
+        ([5, 2, 3, 2], [0, 5, 7, 10]),
+        ([2, 3, 2, 5], [0, 2, 5, 7]),
+        ([3, 2, 5, 2], [0, 3, 5, 10]),
+    ];
+    for (rotation, (steps, starts)) in expected.into_iter().enumerate() {
+        let mode = OthMode::new(Orbit::Q777, rotation as u8).unwrap();
+        assert_eq!(mode.steps(), steps);
+        assert_eq!(mode.pcs_from_c(), starts);
+    }
+    assert!(OthMode::new(Orbit::Q777, 4).is_err());
+}

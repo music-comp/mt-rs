@@ -310,13 +310,21 @@ impl Scale {
     /// For descending scales this retains its historical ascending meaning;
     /// it does not describe the directed traversal.
     pub fn absolute_intervals(&self) -> Vec<Interval> {
-        let mut qualities = Vec::new();
-        let mut sum = 0;
-        for interval in &self.intervals {
-            qualities.push(Interval::from_semitone(sum).unwrap());
-            sum += interval.semitone_count;
-        }
-        qualities
+        // Constructors and deserialization validate a positive 12-semitone
+        // recipe. Its exclusive starts therefore fit in u8 and Interval.
+        let steps: Vec<u32> = self
+            .intervals
+            .iter()
+            .map(|interval| u32::from(interval.semitone_count))
+            .collect();
+        music_comp_discrete_maths::sequence::exclusive_prefix_sums(&steps)
+            .expect("validated scale prefixes fit in u32")
+            .into_iter()
+            .map(|start| {
+                let semitones = u8::try_from(start).expect("validated scale starts fit in u8");
+                Interval::from_semitone(semitones).expect("scale starts lie below 12")
+            })
+            .collect()
     }
 }
 

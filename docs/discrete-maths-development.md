@@ -1,7 +1,7 @@
 # Developing against the discrete-maths candidate
 
 The library depends on `music-comp-discrete-maths` 0.1.0. For this development
-candidate, use provider commit `cf645966426b5dd5fd81d038263c5b50729db2e5`.
+candidate, use provider commit `03df7dc76fb8ae556ae3cf762ad037a73bc01314`.
 The adopter identity is the local commit containing this document. Record it
 with `git rev-parse HEAD` from the adopter checkout. The checked-in lock
 contains a path-resolved development dependency. A registry release lock and
@@ -18,7 +18,7 @@ from Clippy and llvm-cov. Only existing download caches are linked.
 (
     set -eu
     provider=/absolute/path/to/discrete-maths
-    test "$(git -C "$provider" rev-parse HEAD)" = cf645966426b5dd5fd81d038263c5b50729db2e5
+    test "$(git -C "$provider" rev-parse HEAD)" = 03df7dc76fb8ae556ae3cf762ad037a73bc01314
     test -z "$(git -C "$provider" status --porcelain)"
     test -z "$(git status --porcelain)"
     printf 'Adopter: '
@@ -64,5 +64,14 @@ for when interpreting the result.
 make package-check
 ```
 
-Registry availability, a release lock and the final staged package proof
-require their own checks.
+This native check can fail until the provider is available in the registry.
+The final staged proof uses a disposable Git archive of each exact revision.
+Add the provider as a workspace member and give mt its versioned local path
+only in the stage. Keep the source lock unchanged and run `make package-check`
+with normal registry access and no Cargo patch. Inspect all three archives,
+then use a fresh client with explicit paths and temporary patches to the
+extracted packages. Confirm both manifest paths in Cargo metadata and the
+normal dependency tree. The CLI also needs patches to the extracted mt and
+provider, since a published mt with the same version can shadow the candidate.
+Compare the D-bass identification and mode/verification outputs with the source
+CLI. Staging establishes package composition, not registry publication.
