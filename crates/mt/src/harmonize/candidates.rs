@@ -1,7 +1,14 @@
+use crate::note::transpose_pitch_class;
 use crate::quartal::{quartal_inversion_cycle, quartal_root};
 use crate::quintal::{inversion_cycle, quintal_root, BaseSpace, VoicedChord};
 
 use super::{DualityScope, HarmonizeError};
+
+// Project a validated MIDI coordinate from canonical pitch-class zero.
+// Physical voice shifts remain signed and are checked separately.
+fn midi_pitch_class(midi: u8) -> u8 {
+    transpose_pitch_class(0, i64::from(midi))
+}
 
 /// Enumerate all candidate VoicedChords for a given target top MIDI pitch.
 ///
@@ -32,7 +39,7 @@ pub(crate) fn candidates_for_top(
     // shift_to_top call afterward moves each candidate to the actual target.
     const BASE_OCTAVE: i8 = 3;
 
-    let target_pc = target_top_midi % 12;
+    let target_pc = midi_pitch_class(target_top_midi);
     let mut candidates = Vec::new();
 
     for pc_chord in space.chords() {
@@ -46,7 +53,7 @@ pub(crate) fn candidates_for_top(
             for inv in inversion_cycle(&q_root)
                 .map_err(|source| HarmonizeError::QuintalOperation { position, source })?
             {
-                if inv.pitches()[3] % 12 == target_pc {
+                if midi_pitch_class(inv.pitches()[3]) == target_pc {
                     if let Some(candidate) = shift_to_top(&inv, target_top_midi, position)? {
                         candidates.push(candidate);
                     }
@@ -61,7 +68,7 @@ pub(crate) fn candidates_for_top(
             for inv in quartal_inversion_cycle(&qv_root)
                 .map_err(|source| HarmonizeError::QuartalOperation { position, source })?
             {
-                if inv.pitches()[3] % 12 == target_pc {
+                if midi_pitch_class(inv.pitches()[3]) == target_pc {
                     if let Some(candidate) =
                         shift_to_top(inv.as_voiced(), target_top_midi, position)?
                     {
@@ -93,8 +100,8 @@ pub(crate) fn shift_to_top(
     }
 
     let pitches = chord.pitches();
-    let actual_top_pitch_class = pitches[3] % 12;
-    if target_midi % 12 != actual_top_pitch_class {
+    let actual_top_pitch_class = midi_pitch_class(pitches[3]);
+    if midi_pitch_class(target_midi) != actual_top_pitch_class {
         return Err(HarmonizeError::CandidatePitchClassMismatch {
             position,
             target_midi,
@@ -281,5 +288,128 @@ mod tests {
         assert_eq!(quartal[0].pitches(), [0, 4, 6, 14]);
         assert_eq!(both.len(), 31);
         assert_eq!(both[0].pitches(), [0, 4, 6, 14]);
+    }
+
+    #[test]
+    fn projection_and_signed_placement_match_integer_oracle() {
+        // A quintal and a quartal example, including a valid sounding MIDI zero.
+        for pitches in [
+            [48, 55, 62, 69],
+            [0, 4, 6, 14],
+            [0, 4, 7, 12],
+            [0, 4, 7, 19],
+        ] {
+            let chord = VoicedChord::new(pitches).unwrap();
+            for target in 0..=127_u8 {
+                assert_eq!(midi_pitch_class(target), target % 12);
+                let actual_pc = pitches[3] % 12;
+                let result = shift_to_top(&chord, target, 7);
+                if target % 12 != actual_pc {
+                    assert!(
+                        matches!(result, Err(HarmonizeError::CandidatePitchClassMismatch {
+                        position: 7, target_midi, actual_top_pitch_class
+                    }) if target_midi == target && actual_top_pitch_class == actual_pc)
+                    );
+                } else {
+                    let delta = i16::from(target) - i16::from(pitches[3]);
+                    let shifted = pitches.map(|p| i16::from(p) + delta);
+                    let expected = if shifted.iter().all(|p| (0..=127).contains(p)) {
+                        Some(shifted.map(|p| p as u8))
+                    } else {
+                        None
+                    };
+                    assert_eq!(result.unwrap().map(|c| c.pitches()), expected);
+                }
+            }
+        }
+        let chord = VoicedChord::new([0, 4, 7, 12]).unwrap();
+        assert_eq!(
+            shift_to_top(&chord, 12, 0).unwrap().unwrap().pitches(),
+            [0, 4, 7, 12]
+        );
+        let high = VoicedChord::new([0, 4, 7, 19]).unwrap();
+        assert_eq!(
+            shift_to_top(&high, 127, 0).unwrap().unwrap().pitches(),
+            [108, 112, 115, 127]
+        );
+    }
+
+    #[test]
+    fn invalid_targets_precede_projection_and_placement() {
+        let chord = VoicedChord::new([0, 4, 6, 14]).unwrap();
+        let space = BaseSpace::new();
+        for target in 128..=u8::MAX {
+            for result in [
+                shift_to_top(&chord, target, 9).map(|_| ()),
+                candidates_for_top(target, DualityScope::Both, &space, 9).map(|_| ()),
+            ] {
+                assert!(matches!(result, Err(HarmonizeError::TargetMidiOutOfRange {
+                    position: 9, target_midi
+                }) if target_midi == i16::from(target)));
+            }
+        }
+    }
+
+    #[test]
+    fn public_melody_forms_preserve_ranked_motion() {
+        use crate::harmonize::{harmonize_melody, HarmonizeOptions, MelodyInput};
+        for duality in [
+            DualityScope::QuintalOnly,
+            DualityScope::QuartalOnly,
+            DualityScope::Both,
+        ] {
+            let options = HarmonizeOptions {
+                top_voice_offset: 0,
+                melody_octave: 4,
+                duality,
+                k: 4,
+            };
+            let midi =
+                harmonize_melody(MelodyInput::Pitches(vec![60, 64, 67]), options.clone()).unwrap();
+            let pcs = harmonize_melody(MelodyInput::PitchClasses(vec![0, 4, 7]), options.clone())
+                .unwrap();
+            let rows = |paths: &[crate::harmonize::Harmonization]| {
+                paths
+                    .iter()
+                    .map(|path| {
+                        (
+                            path.total_movement(),
+                            path.chords()
+                                .iter()
+                                .map(|c| c.pitches())
+                                .collect::<Vec<_>>(),
+                        )
+                    })
+                    .collect::<Vec<_>>()
+            };
+            assert_eq!(rows(&midi), rows(&pcs));
+            assert_eq!(midi.len(), 4);
+            assert!(midi
+                .windows(2)
+                .all(|pair| pair[0].total_movement() <= pair[1].total_movement()));
+            for path in &midi {
+                assert_eq!(
+                    path.chords()
+                        .iter()
+                        .map(|c| c.pitches()[3])
+                        .collect::<Vec<_>>(),
+                    [60, 64, 67]
+                );
+                let motion: u64 = path
+                    .chords()
+                    .windows(2)
+                    .map(|pair| {
+                        crate::voice_leading::min_voiced_chord_l1(&pair[0], &pair[1]) as u64
+                    })
+                    .sum();
+                assert_eq!(path.total_movement(), motion);
+            }
+            let none = harmonize_melody(
+                MelodyInput::Pitches(vec![60]),
+                HarmonizeOptions { k: 0, ..options },
+            )
+            .unwrap();
+            assert!(none.is_empty());
+        }
     }
 }
