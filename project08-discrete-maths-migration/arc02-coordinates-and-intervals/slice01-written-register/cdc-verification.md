@@ -4,7 +4,7 @@
 
 ## Shared row walk
 
-| Row in both records | Focused disposition | Independent evidence |
+| Row in both records | Final disposition | Independent evidence |
 |---|---|---|
 | S01 · paired scope | verified | Exact four-file diff: note/mod.rs, note/pitch.rs, new note/register_tests.rs, development pin. No manifest/lock/version/public signature/wire change. Locked metadata resolves the direct edge to my exact provider archive. |
 | S02 · signed pitch | verified | All 1,792 letter/accidental combinations checked using a repeated twelve-step clock walk, including negative crossings. Source delegates both canonical-natural displacement and zero-start reverse decomposition through one private fixed-period adapter; no duplicate residue/division body. Rhythm controls use public provider periods 16 and 7. |
