@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
 status: active
-version: 1.7
+version: 1.8
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -11,6 +11,10 @@ related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0
 [Project ledger](ledger.md) · [First arc](arc01-cyclic-baseline/arc-plan.md) · [First slice](arc01-cyclic-baseline/slice01-release-candidate/slice-plan.md) · [Provider project at the first handoff](https://github.com/music-comp/discrete-maths/blob/40ee73751cd2a7cee7807ea8dbde3c8a703d4a91/project01-extract-general-maths/project-plan.md)
 
 ## Outcome and authority
+
+[Arc05](arc05-graphs-of-musical-relationships/arc-plan.md) · On 24 December 2026 Duncan authorised both complete Arc05s locally in Autonomous Mode. The CTO sets technical direction and resolves scope or public-contract changes. Sophie (Astra), VP of Engineering, owns programme and project direction, these arc plans, first handoffs, slice oversight, integration decisions and all repository mutations. CDC (GPT-6.1 Sol High), Director of Engineering, advises on arc design, owns slice planning and project coordination, independently verifies CC's work and the assembled results, and supplies verification and retrospectives. CC (GPT-6 Luna High) implements in isolated exports and can challenge the design directly. Each role can initiate feedback. CDC and Sophie both evaluate proposed changes, recording decisions with the evidence. Preserve issued prompts and allow up to five numbered corrections per slice. Independent acceptance precedes dependent integration. No further contexts, push, publication, tag, merge, version change, project-wide acceptance or Arc06.
+
+The CTO requires petgraph wherever applicable, including compositions for operations without a direct equivalent. Prefer a backend-independent public API in discrete-maths. The priority supersedes the earlier deferral of petgraph. Preserve published mt-rs semantics, including musical selection, pitch order, stable indices, borrowed neighbours, wire shape, ties and errors.
 
 **Arc04 closed locally, 22 December 2026.** [Results](arc04-ordered-stacks-and-voicings/closing-report.md) · [Independent review](arc04-ordered-stacks-and-voicings/cdc-verification.md). The integrated pair `e715c3c` and `974b11e` passed the native and staged comparisons against mt-rs 0.7.3. Hosted and registry checks remain separate. Autonomous Mode ended with Arc04. Sophie owns the next plan and initial handoff when authorised.
 
@@ -63,3 +67,4 @@ Each slice returns a report, independent verification and retrospective. At each
 - **v1.5 · 2026-12-22.** Closed Arc03 locally with the paired finite-set migration verified and P03 accepted.
 - **v1.6 · 2026-12-22.** Opened [Arc04](arc04-ordered-stacks-and-voicings/arc-plan.md) after both Arc03 release workflows passed.
 - **v1.7 · 2026-12-22.** Closed Arc04 locally with ordered stacks and physical voicings independently verified. Accepted P04.
+- **v1.8 · 2026-12-24.** Opened Arc05 with petgraph required wherever applicable.
