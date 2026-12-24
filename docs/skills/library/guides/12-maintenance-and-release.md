@@ -25,6 +25,8 @@ No fixed test count is an enduring correctness criterion. Record which unit/inte
 
 ## Native validation from the workspace root
 
+First follow the [scoped dependency setup](../../../../docs/discrete-maths-development.md). Run the source commands inside that Cargo environment.
+
 The tracked root Cargo.lock fixes the reviewed workspace resolution. Use installed required tools and inspect [Makefile](../../../../Makefile), both member manifests and [CI](../../../../.github/workflows/ci.yml) when a tool or target changes. Common checks must not silently install or update dependencies. Deliberate dependency changes deserve their own reviewed lock diff and compatibility evidence.
 
 A focused development check can select the actual combined integration binary:
@@ -63,10 +65,16 @@ This small program checks the public note-producing API:
 ```sh
 set -e
 source_root=/absolute/path/to/mt-rs-release-checkout
-consumer=/absolute/path/to/scratch-parent/scratch/consumer
+provider=/absolute/path/to/discrete-maths
+consumer=/absolute/path/to/new-scratch-consumer
 manifest="$consumer/Cargo.toml"
 target="$consumer/target"
-mkdir -p "$consumer/src"
+test ! -e "$consumer"
+test "$(git -C "$provider" rev-parse HEAD)" = 2f32bf25ec4bca03190626ffd6351d9b56ad703f
+test -z "$(git -C "$provider" status --porcelain)"
+rustup run 1.91.0 cargo --version
+mkdir -p "$consumer/src" "$consumer/cargo-home"
+export CARGO_HOME="$consumer/cargo-home"
 cat > "$manifest" <<EOF
 [package]
 name = "mt-rs-maintenance-check"
@@ -78,6 +86,9 @@ publish = false
 
 [dependencies]
 music-comp-mt = { path = "$source_root/crates/mt", default-features = false }
+
+[patch.crates-io]
+music-comp-discrete-maths = { path = "$provider" }
 EOF
 cat > "$consumer/src/main.rs" <<'EOF'
 use std::error::Error;
@@ -93,11 +104,11 @@ fn main() -> Result<(), Box<dyn Error>> {
 }
 EOF
 cd "$consumer"
-cargo +1.100.1 generate-lockfile --offline --manifest-path "$manifest"
-CARGO_TARGET_DIR="$target" cargo +1.100.1 run --offline --locked --manifest-path "$manifest"
+cargo +1.91.0 generate-lockfile --manifest-path "$manifest"
+CARGO_TARGET_DIR="$target" cargo +1.91.0 run --locked --manifest-path "$manifest"
 ```
 
-Cargo writes the consumer's `Cargo.lock`; keep the source checkout's lock and the ancestor workspace's manifest/lock untouched. If a dependency is not cached, offline resolution stops; it neither promises the same graph as an online resolution nor authorizes an unreviewed source-lock change, tool install, or update.
+The first resolution requires registry access. The patch selects the unpublished provider for this external client. Cargo writes the consumer's `Cargo.lock`; keep the source checkout's lock and the ancestor workspace's manifest/lock untouched. If a dependency is not cached, offline resolution stops; it neither promises the same graph as an online resolution nor authorizes an unreviewed source-lock change, tool install, or update.
 
 The library's optional `midi` and `serde` features are explicit consumer choices: add `features = ["midi"]` or `features = ["serde"]` on `music-comp-mt` when that API is needed. `--no-default-features` applies to the selected consumer package; it does not turn off a feature that the consumer explicitly enabled on a dependency. For serde JSON use, the consumer also declares its own `serde_json` dependency. Keep each check attempt separate. Before a diagnostic or retry, copy the exact manifest, consumer source and lock into a new attempt directory; write stdout and stderr to distinct files and record the command and exit status. When a failure is expected, capture it with an `if command; then status=0; else status=$?; fi` branch before writing the status file, so `set -e` cannot skip that record. Restore or correct the input only for a separate retry.
 

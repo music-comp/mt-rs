@@ -1,6 +1,6 @@
 use clap::{Parser, Subcommand, ValueEnum};
 use music_comp_mt::chord::Chord;
-use music_comp_mt::note::Notes;
+use music_comp_mt::note::{NoteLetter, Notes, Pitch};
 use music_comp_mt::oth::{JazzStyle, OthReading};
 use music_comp_mt::quintal::{
     all_modes, geodesic_distribution, modes_by_opening_interval, modes_in_cluster, orbit_modes,
@@ -326,14 +326,14 @@ fn note_name_to_pc(s: &str) -> Option<u8> {
         // More than two characters → reject (no double accidentals).
         return None;
     }
-    let natural: u8 = match letter {
-        'C' => 0,
-        'D' => 2,
-        'E' => 4,
-        'F' => 5,
-        'G' => 7,
-        'A' => 9,
-        'B' => 11,
+    let letter = match letter {
+        'C' => NoteLetter::C,
+        'D' => NoteLetter::D,
+        'E' => NoteLetter::E,
+        'F' => NoteLetter::F,
+        'G' => NoteLetter::G,
+        'A' => NoteLetter::A,
+        'B' => NoteLetter::B,
         _ => return None,
     };
     let offset: i8 = match acc {
@@ -342,7 +342,7 @@ fn note_name_to_pc(s: &str) -> Option<u8> {
         Some('b' | '♭') => -1,
         _ => return None,
     };
-    Some(((natural as i8 + offset).rem_euclid(12)) as u8)
+    Some(Pitch::new(letter, offset).as_u8())
 }
 
 fn run_oth(action: OthAction) -> Result<String, CliError> {
@@ -1346,6 +1346,30 @@ mod tests {
         assert_eq!(note_name_to_pc("Cbb"), None);
         assert_eq!(note_name_to_pc("C#x"), None);
         assert_eq!(note_name_to_pc("CC"), None);
+    }
+
+    #[test]
+    fn note_name_to_pc_preserves_exact_cli_vocabulary() {
+        for (letter, natural) in [
+            ('C', 0i16),
+            ('D', 2),
+            ('E', 4),
+            ('F', 5),
+            ('G', 7),
+            ('A', 9),
+            ('B', 11),
+        ] {
+            for (accidental, offset) in [("", 0), ("#", 1), ("♯", 1), ("b", -1), ("♭", -1)] {
+                let token = format!(" {letter}{accidental} ");
+                assert_eq!(
+                    note_name_to_pc(&token),
+                    Some((natural + offset).rem_euclid(12) as u8)
+                );
+            }
+        }
+        for token in ["", "c", "c#", "H", "C##", "Cbb", "C#x", "CC", "C♯♯", "C x"] {
+            assert_eq!(note_name_to_pc(token), None, "{token}");
+        }
     }
 
     // ─── geodesic-distribution handler ──────────────────────────────────

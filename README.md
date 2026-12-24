@@ -30,7 +30,7 @@ use std::error::Error;
 use music_comp_mt::note::{Notes, Pitch, PitchSymbol::*};
 use music_comp_mt::chord::{Chord, Number, Quality};
 use music_comp_mt::note::NoteLetter;
-use music_comp_mt::scale::{Direction, Mode, Scale, ScaleType};
+use music_comp_mt::scale::{Mode, Scale};
 use music_comp_mt::interval::Interval;
 
 fn main() -> Result<(), Box<dyn Error>> {
@@ -50,21 +50,21 @@ assert_eq!(d_sharp_notes.iter().map(|note| note.pitch.to_string()).collect::<Vec
 
 // Identify chords from notes
 let matches = Chord::identify(&[Pitch::from(E), Pitch::from(G), Pitch::from(C)]);
-// Finds: C major, first inversion
+assert!(matches.iter().any(|chord| chord.root() == Pitch::from(C) && chord.inversion() == 1));
 
 // Calculate intervals between pitches (letter-aware)
 let interval = Interval::between(
     &Pitch::from(F),
     &Pitch::from(B),
 )?;
-// Augmented 4th (not diminished 5th — letters matter)
+assert_eq!(interval.semitone_count, 6); // Augmented fourth
 
 // Find scales containing a set of notes
 let scales = Scale::identify(&[
     Pitch::from(C), Pitch::from(D), Pitch::from(E),
     Pitch::from(Fs), Pitch::from(G), Pitch::from(A), Pitch::from(B),
 ]);
-// Matches: C Lydian, G Ionian, ...
+assert!(scales.contains(&(Pitch::from(C), Mode::Lydian)));
 Ok(())
 }
 ```
@@ -483,7 +483,7 @@ use music_comp_mt::scale::Mode;
 fn main() -> Result<(), Box<dyn Error>> {
 // Diatonic chords in C major
 let chords = harmony::diatonic_triads(Pitch::from(C), Mode::Ionian);
-// I=C maj, ii=D min, iii=E min, IV=F maj, V=G maj, vi=A min, vii°=B dim
+assert_eq!(chords.len(), 7);
 
 // Roman numeral analysis
 let g7 = Chord::new(Pitch::from(G), Quality::Dominant, Number::Seventh);
@@ -502,7 +502,7 @@ let pivots = harmony::pivot_chords(
     Pitch::from(C), Mode::Ionian,
     Pitch::from(G), Mode::Ionian,
 );
-// G major is V in C, I in G; C major is I in C, IV in G; etc.
+assert!(!pivots.is_empty()); // C major and G major share pivot chords.
 Ok(())
 }
 ```
@@ -550,23 +550,27 @@ return `None`.
 ```rust
 use music_comp_mt::set_class::PitchClassSet;
 
-let major_triad = PitchClassSet::new(&[0, 4, 7]);
-assert_eq!(major_triad.normal_form(), vec![0, 4, 7]);
-assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);
-assert_eq!(major_triad.forte_number(), Some("3-11".to_string()));
-assert_eq!(major_triad.interval_vector(), [0, 0, 1, 1, 1, 0]);
+fn main() {
+    let major_triad = PitchClassSet::new(&[0, 4, 7]);
+    assert_eq!(major_triad.normal_form(), vec![0, 4, 7]);
+    assert_eq!(major_triad.prime_form(), vec![0, 3, 7]);
+    assert_eq!(major_triad.forte_number(), Some("3-11".to_string()));
+    assert_eq!(major_triad.interval_vector(), [0, 0, 1, 1, 1, 0]);
 
-let wrapped = PitchClassSet::new(&[1, 4, 8, 9]);
-assert_eq!(wrapped.normal_form(), vec![8, 9, 1, 4]);
-assert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);
-assert_eq!(wrapped.forte_number(), Some("4-20".to_string()));
+    let wrapped = PitchClassSet::new(&[1, 4, 8, 9]);
+    assert_eq!(wrapped.normal_form(), vec![8, 9, 1, 4]);
+    assert_eq!(wrapped.prime_form(), vec![0, 1, 5, 8]);
+    assert_eq!(wrapped.forte_number(), Some("4-20".to_string()));
 
-let deeper_tie = PitchClassSet::new(&[0, 1, 5, 6, 8]);
-assert_eq!(deeper_tie.normal_form(), vec![5, 6, 8, 0, 1]);
+    let deeper_tie = PitchClassSet::new(&[0, 1, 5, 6, 8]);
+    assert_eq!(deeper_tie.normal_form(), vec![5, 6, 8, 0, 1]);
 
-// Transpose and invert
-let transposed = major_triad.transpose(5);  // T_5
-let inverted = major_triad.invert(0);       // I_0
+    // Transpose and invert
+    let transposed = major_triad.transpose(5);  // T_5
+    let inverted = major_triad.invert(0);       // I_0
+    assert_eq!(transposed, PitchClassSet::new(&[0, 5, 9]));
+    assert_eq!(inverted, PitchClassSet::new(&[0, 5, 8]));
+}
 ```
 
 ### Quintal Voice-Leading Geometry
@@ -1082,6 +1086,8 @@ The `-p music-comp-mt` selector tells Cargo which workspace member owns the
 example; without it Cargo asks you to disambiguate.
 
 ## Building From Source
+
+The 0.8.x source checkout uses an unpublished discrete-maths development candidate. Before building, follow the [scoped Cargo setup](https://github.com/music-comp/mt-rs/blob/release/0.8.x/docs/discrete-maths-development.md) from the checkout. Run the commands below inside its configured subshell. Registry installation remains a separate release route.
 
 ```sh
 git clone https://github.com/music-comp/mt-rs && cd mt-rs

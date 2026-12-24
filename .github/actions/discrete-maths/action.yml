@@ -3,10 +3,10 @@ description: Test the 0.8.x migration against the reviewed provider before its f
 runs:
   using: composite
   steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v6
       with:
         repository: music-comp/discrete-maths
-        ref: 62ab685055a23771f5e443b04b2fdffa5b18e513
+        ref: 2f32bf25ec4bca03190626ffd6351d9b56ad703f
         path: .ci/discrete-maths
         persist-credentials: false
 
