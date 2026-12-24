@@ -11,3 +11,5 @@ Sophie confirmed the two source trees, prior arc records, exact pins and hosted 
 ## Version history
 
 - v1.0 · 2026-12-24. Issued the paired audit and repair.
+
+- v1.1 · 2026-12-24. Closed locally after [independent verification](cdc-verification.md).
