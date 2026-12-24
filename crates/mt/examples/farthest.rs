@@ -10,6 +10,9 @@ fn run() -> String {
     for (chord, distance) in &dists {
         by_dist.entry(*distance).or_default().push(*chord);
     }
+    for chords in by_dist.values_mut() {
+        chords.sort_unstable();
+    }
     let mut text = format!("Distance distribution from C-D-G-A {:?}:\n", from.pcs());
     let mut total = 0;
     for (distance, set) in &by_dist {

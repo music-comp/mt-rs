@@ -426,3 +426,58 @@ mod base_space_tests {
         assert!(serde_json::from_str::<BaseSpace>(&duplicate_key).is_err());
     }
 }
+
+#[test]
+fn graph_views_match_legacy_chord_order() {
+    let space = BaseSpace::new();
+    let chords = space.chords();
+    let rows: Vec<Vec<usize>> = chords
+        .iter()
+        .map(|a| {
+            chords
+                .iter()
+                .enumerate()
+                .filter_map(|(i, b)| is_adjacent(a, b).then_some(i))
+                .collect()
+        })
+        .collect();
+    let expected_arcs: Vec<_> = rows
+        .iter()
+        .enumerate()
+        .flat_map(|(i, row)| row.iter().map(move |&j| (i, j)))
+        .collect();
+    assert_eq!(space.arcs().collect::<Vec<_>>(), expected_arcs);
+    for (i, chord) in chords.iter().enumerate() {
+        let row = space.neighbors(chord).unwrap();
+        assert_eq!(row, rows[i]);
+        assert!(std::ptr::eq(
+            row.as_ptr(),
+            space.neighbors(chord).unwrap().as_ptr()
+        ));
+        let walks: Vec<_> = rows[i]
+            .iter()
+            .flat_map(|&j| rows[j].iter().map(move |&k| [i, j, k]))
+            .collect();
+        assert_eq!(space.two_step_walks(i).unwrap().collect::<Vec<_>>(), walks);
+    }
+    assert!(space.two_step_walks(chords.len()).is_none());
+
+    struct Legacy<'a> {
+        chords: &'a [PcChord],
+        adjacency: &'a [Vec<usize>],
+    }
+    impl std::fmt::Debug for Legacy<'_> {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.debug_struct("BaseSpace")
+                .field("chords", &self.chords)
+                .field("adjacency", &self.adjacency)
+                .finish()
+        }
+    }
+    let legacy = Legacy {
+        chords,
+        adjacency: &rows,
+    };
+    assert_eq!(format!("{space:?}"), format!("{legacy:?}"));
+    assert_eq!(format!("{space:#?}"), format!("{legacy:#?}"));
+}

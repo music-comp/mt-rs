@@ -297,13 +297,10 @@ fn run() -> String {
     // in B with one endpoint in orbit i and the other in orbit j.
     // For directed-adjacency-from-orbit-i, we use directed_count[(i,j)].
     let mut directed_count: BTreeMap<(Orbit, Orbit), usize> = BTreeMap::new();
-    for &c in space.chords() {
-        let oi = classify_orbit(&c).unwrap();
-        let neigh = space.neighbors(&c).unwrap();
-        for &nidx in neigh {
-            let oj = classify_orbit(&space.chords()[nidx]).unwrap();
-            *directed_count.entry((oi, oj)).or_insert(0) += 1;
-        }
+    for (i, j) in space.arcs() {
+        let oi = classify_orbit(&space.chords()[i]).unwrap();
+        let oj = classify_orbit(&space.chords()[j]).unwrap();
+        *directed_count.entry((oi, oj)).or_insert(0) += 1;
     }
     // Per-chord neighbor count from orbit i to orbit j is
     // directed_count[(i,j)] / |orbit i| because the orbit acts transitively.
@@ -421,26 +418,21 @@ fn run() -> String {
     let mut total_walks_ordered = 0usize;
     for &a in &ridge_set {
         let oa = classify_orbit(&a).unwrap();
-        for &mid_idx in space.neighbors(&a).unwrap() {
-            let m = space.chords()[mid_idx];
-            let om = classify_orbit(&m).unwrap();
-            for &b_idx in space.neighbors(&m).unwrap() {
-                let b = space.chords()[b_idx];
-                if a == b {
-                    continue;
-                }
-                if !ridge_set.contains(&b) {
-                    continue;
-                }
-                let ob = classify_orbit(&b).unwrap();
-                let pair = if (oa as u8) <= (ob as u8) {
-                    (oa, ob)
-                } else {
-                    (ob, oa)
-                };
-                *walk_catalog.entry((pair.0, pair.1, om)).or_insert(0) += 1;
-                total_walks_ordered += 1;
+        let index = space.chord_index(&a).unwrap();
+        for [_, mid_idx, b_idx] in space.two_step_walks(index).unwrap() {
+            let b = space.chords()[b_idx];
+            if a == b || !ridge_set.contains(&b) {
+                continue;
             }
+            let om = classify_orbit(&space.chords()[mid_idx]).unwrap();
+            let ob = classify_orbit(&b).unwrap();
+            let pair = if (oa as u8) <= (ob as u8) {
+                (oa, ob)
+            } else {
+                (ob, oa)
+            };
+            *walk_catalog.entry((pair.0, pair.1, om)).or_insert(0) += 1;
+            total_walks_ordered += 1;
         }
     }
 

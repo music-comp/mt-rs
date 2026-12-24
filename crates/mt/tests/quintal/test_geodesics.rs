@@ -356,3 +356,19 @@ mod geodesics_tests {
         assert!(geodesic_distribution(&space, &bogus).is_none());
     }
 }
+
+#[test]
+fn geodesic_order_follows_bfs_parent_discovery() {
+    let space = BaseSpace::new();
+    let chord = |pcs| PcChord::new(pcs).unwrap();
+    let a = chord([0, 1, 4, 6]);
+    let b = chord([0, 5, 6, 11]);
+    // The target's parents are discovered in BFS order, which differs
+    // from their ascending chord indices for this pair.
+    let expected = vec![
+        vec![a, chord([0, 1, 5, 6]), chord([1, 5, 6, 11]), b],
+        vec![a, chord([1, 4, 6, 11]), chord([1, 5, 6, 11]), b],
+        vec![a, chord([1, 4, 6, 11]), chord([0, 4, 6, 11]), b],
+    ];
+    assert_eq!(geodesics(&space, &a, &b), expected);
+}

@@ -292,3 +292,28 @@ fn test_crossroads_chords_alias_matches_saddle_chords() {
     assert_eq!(saddle.len(), 6, "saddle result has duplicate members");
     assert_eq!(crossroads, saddle);
 }
+
+#[test]
+fn saddle_ties_are_in_ascending_chord_order() {
+    let space = BaseSpace::new();
+    let scores = betweenness_centrality(&space);
+    let saddle = saddle_chords(&space);
+    let mut expected: Vec<_> = scores
+        .iter()
+        .map(|(&chord, &score)| (chord, score))
+        .collect();
+    expected.sort_by(|a, b| b.1.total_cmp(&a.1).then_with(|| a.0.cmp(&b.0)));
+    assert_eq!(
+        saddle,
+        expected
+            .iter()
+            .take(6)
+            .map(|&(chord, _)| chord)
+            .collect::<Vec<_>>()
+    );
+    for pair in saddle.windows(2) {
+        if scores[&pair[0]].total_cmp(&scores[&pair[1]]).is_eq() {
+            assert!(pair[0] < pair[1]);
+        }
+    }
+}

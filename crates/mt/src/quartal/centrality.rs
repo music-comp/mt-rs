@@ -1,8 +1,8 @@
 //! Quartal-labelled centrality views — symmetric counterpart to
 //! [`crate::quintal::centrality`].
 //!
-//! The mathematical content (Brandes' algorithm, betweenness centrality
-//! values) lives in quintal. This module surfaces those values keyed by
+//! The graph provider computes betweenness and the quintal adapter maps scores
+//! to chords. This module surfaces those values keyed by
 //! [`QuartalOrbit`] and [`QuartalIntervalStructure`] so quartal-minded
 //! callers can read centrality in their native vocabulary without
 //! quintal-side conversion at every call site.
@@ -65,7 +65,7 @@ pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalInterval
 ///
 /// # Algorithm
 ///
-/// 1. Compute [`crate::quintal::betweenness_centrality`] once — `O(V·E)`.
+/// 1. Compute [`crate::quintal::betweenness_centrality`] once.
 /// 2. For each `PcChord` in the result, look up its quintal `Orbit` via
 ///    [`crate::quintal::classify_orbit`] and convert to [`QuartalOrbit`]
 ///    via [`QuartalOrbit::from_quintal`].

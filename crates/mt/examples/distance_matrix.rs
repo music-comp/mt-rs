@@ -1,6 +1,6 @@
-//! Distance matrix dump: all-pairs BFS distances over the quintal base space.
+//! Distance matrix dump: all-pairs distances over the quintal base space.
 //!
-//! For every chord in the 228-chord base space, runs a single-source BFS via
+//! For every chord in the 228-chord base space, requests single-source distance labels via
 //! [`all_distances_from`] and emits CSV rows of the form:
 //!
 //! ```text

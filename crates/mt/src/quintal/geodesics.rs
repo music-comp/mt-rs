@@ -6,93 +6,11 @@
 //! from a single source.
 
 use std::cmp::Reverse;
-use std::collections::{BTreeMap, HashMap, VecDeque};
+use std::collections::{BTreeMap, HashMap};
 
 use super::base_space::BaseSpace;
 use super::orbit::{classify_orbit, Orbit};
 use super::PcChord;
-
-/// BFS from `source` recording distances, parent lists, and shortest-path counts.
-///
-/// Returns `(dist, parents, sigma)` where:
-/// - `dist[v]` is `Some(d)` if `v` is reachable at distance `d`, else `None`
-/// - `parents[v]` is the list of all neighbors of `v` at distance `d-1`
-/// - `sigma[v]` is the number of shortest paths from `source` to `v`
-fn bfs_with_parents(
-    space: &BaseSpace,
-    source: usize,
-) -> (Vec<Option<u8>>, Vec<Vec<usize>>, Vec<usize>) {
-    let n = space.len();
-    let mut dist: Vec<Option<u8>> = vec![None; n];
-    let mut parents: Vec<Vec<usize>> = vec![Vec::new(); n];
-    let mut sigma: Vec<usize> = vec![0; n];
-    let mut queue = VecDeque::new();
-
-    dist[source] = Some(0);
-    sigma[source] = 1;
-    queue.push_back(source);
-
-    while let Some(current) = queue.pop_front() {
-        let current_dist = dist[current].unwrap();
-        for &ni in space.neighbors_by_index(current) {
-            match dist[ni] {
-                None => {
-                    // First visit: set distance, record parent, propagate count.
-                    dist[ni] = Some(current_dist + 1);
-                    parents[ni].push(current);
-                    sigma[ni] = sigma[current];
-                    queue.push_back(ni);
-                }
-                Some(d) if d == current_dist + 1 => {
-                    // Another shortest path through `current`.
-                    parents[ni].push(current);
-                    sigma[ni] += sigma[current];
-                }
-                _ => {}
-            }
-        }
-    }
-
-    (dist, parents, sigma)
-}
-
-/// Simple BFS returning only distances (no parent tracking).
-fn bfs_dist_only(space: &BaseSpace, source: usize) -> Vec<Option<u8>> {
-    let n = space.len();
-    let mut dist: Vec<Option<u8>> = vec![None; n];
-    let mut queue = VecDeque::new();
-
-    dist[source] = Some(0);
-    queue.push_back(source);
-
-    while let Some(current) = queue.pop_front() {
-        let current_dist = dist[current].unwrap();
-        for &ni in space.neighbors_by_index(current) {
-            if dist[ni].is_none() {
-                dist[ni] = Some(current_dist + 1);
-                queue.push_back(ni);
-            }
-        }
-    }
-
-    dist
-}
-
-/// Recursively collect all shortest paths from `source` to `current` using
-/// the parent lists produced by BFS.
-fn collect_paths(parents: &[Vec<usize>], current: usize, source: usize) -> Vec<Vec<usize>> {
-    if current == source {
-        return vec![vec![source]];
-    }
-    let mut all = Vec::new();
-    for &p in &parents[current] {
-        for mut path in collect_paths(parents, p, source) {
-            path.push(current);
-            all.push(path);
-        }
-    }
-    all
-}
 
 /// All shortest paths from chord `a` to chord `b` in the base space.
 ///
@@ -113,23 +31,13 @@ fn collect_paths(parents: &[Vec<usize>], current: usize, source: usize) -> Vec<V
 /// assert_eq!(paths, vec![vec![a]]);
 /// ```
 pub fn geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<Vec<PcChord>> {
-    let ai = match space.chord_index(a) {
-        Some(i) => i,
-        None => return vec![],
+    let (Some(ai), Some(bi)) = (space.chord_index(a), space.chord_index(b)) else {
+        return Vec::new();
     };
-    let bi = match space.chord_index(b) {
-        Some(i) => i,
-        None => return vec![],
-    };
-    if ai == bi {
-        return vec![vec![*a]];
-    }
-    let (dist, parents, _) = bfs_with_parents(space, ai);
-    if dist[bi].is_none() {
-        return vec![];
-    }
-    let index_paths = collect_paths(&parents, bi, ai);
-    index_paths
+    space
+        .graph()
+        .shortest_paths(ai, bi)
+        .expect("canonical indices")
         .into_iter()
         .map(|path| path.into_iter().map(|i| space.chords()[i]).collect())
         .collect()
@@ -150,23 +58,14 @@ pub fn geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<Vec<PcChord
 /// assert_eq!(count_geodesics(&space, &a, &a), 1);
 /// ```
 pub fn count_geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> usize {
-    let ai = match space.chord_index(a) {
-        Some(i) => i,
-        None => return 0,
+    let (Some(ai), Some(bi)) = (space.chord_index(a), space.chord_index(b)) else {
+        return 0;
     };
-    let bi = match space.chord_index(b) {
-        Some(i) => i,
-        None => return 0,
-    };
-    if ai == bi {
-        return 1;
-    }
-    let (dist, _, sigma) = bfs_with_parents(space, ai);
-    if dist[bi].is_none() {
-        0
-    } else {
-        sigma[bi]
-    }
+    let counts = space
+        .graph()
+        .distances_and_counts_from(ai)
+        .expect("canonical counts fit u64");
+    usize::try_from(counts.counts[bi]).expect("canonical counts are at most 1136")
 }
 
 /// All chords metrically between `a` and `b`: every chord `z` where
@@ -188,41 +87,21 @@ pub fn count_geodesics(space: &BaseSpace, a: &PcChord, b: &PcChord) -> usize {
 /// assert!(passing_chords(&space, &a, &b).is_empty());
 /// ```
 pub fn passing_chords(space: &BaseSpace, a: &PcChord, b: &PcChord) -> Vec<PcChord> {
-    let ai = match space.chord_index(a) {
-        Some(i) => i,
-        None => return vec![],
+    let (Some(ai), Some(bi)) = (space.chord_index(a), space.chord_index(b)) else {
+        return Vec::new();
     };
-    let bi = match space.chord_index(b) {
-        Some(i) => i,
-        None => return vec![],
-    };
-    if ai == bi {
-        return vec![];
-    }
-    let dist_a = bfs_dist_only(space, ai);
-    let dist_b = bfs_dist_only(space, bi);
-    let d_ab = match dist_a[bi] {
-        Some(d) => d,
-        None => return vec![],
-    };
-
-    let mut result = Vec::new();
-    for i in 0..space.len() {
-        if i == ai || i == bi {
-            continue;
-        }
-        if let (Some(da), Some(db)) = (dist_a[i], dist_b[i]) {
-            if da + db == d_ab {
-                result.push(space.chords()[i]);
-            }
-        }
-    }
-    result
+    space
+        .graph()
+        .passing_points(ai, bi)
+        .expect("canonical indices")
+        .into_iter()
+        .map(|i| space.chords()[i])
+        .collect()
 }
 
 // ───────────────────────────── Distribution API ─────────────────────────────
 
-/// The (distances, geodesic counts) pair returned by a single BFS pass.
+/// The distances and checked geodesic counts from a single source.
 ///
 /// **Both maps include the source** with `distance = 0` and
 /// `geodesic_count = 1`, matching the σ(source | source) = 1 base case used
@@ -312,7 +191,7 @@ pub struct GeodesicDistribution {
     pub per_chord: Vec<GeodesicProfileEntry>,
 }
 
-/// Single-pass BFS exposing both distance and σ counts for every reachable
+/// Expose both distance and σ counts for every reachable
 /// chord. Returns `None` if `source` is not a member of `space`.
 ///
 /// **The source itself is included** in both maps with distance 0 and
@@ -338,13 +217,16 @@ pub fn distances_and_geodesic_counts(
     source: &PcChord,
 ) -> Option<DistAndGeodesicCounts> {
     let si = space.chord_index(source)?;
-    let (dist, _parents, sigma) = bfs_with_parents(space, si);
+    let result = space
+        .graph()
+        .distances_and_counts_from(si)
+        .expect("canonical counts fit u64");
     let mut distances = HashMap::with_capacity(space.len());
     let mut geodesic_counts = HashMap::with_capacity(space.len());
     for (i, chord) in space.chords().iter().enumerate() {
-        if let Some(d) = dist[i] {
-            distances.insert(*chord, d);
-            geodesic_counts.insert(*chord, sigma[i] as u64);
+        if let Some(d) = result.distances[i] {
+            distances.insert(*chord, super::distance::narrow_distance(d));
+            geodesic_counts.insert(*chord, result.counts[i]);
         }
     }
     Some(DistAndGeodesicCounts {
@@ -356,7 +238,7 @@ pub fn distances_and_geodesic_counts(
 /// Compute the full §6 geodesic-distribution profile from `source` over the
 /// base space.
 ///
-/// Aggregates the single-pass BFS result of [`distances_and_geodesic_counts`]
+/// Aggregates the distance and count result of [`distances_and_geodesic_counts`]
 /// into per-distance buckets (count, average σ, max σ, and the chord
 /// identities tying for max σ) plus a per-target detail vector. Returns
 /// `None` if `source` is not a member of `space`.
@@ -367,8 +249,7 @@ pub fn distances_and_geodesic_counts(
 /// *other* chord. If you need σ(source | source) = 1, use
 /// [`distances_and_geodesic_counts`] instead.
 ///
-/// One BFS per call — O(|V| + |E|) on the quintal base space, sub-millisecond
-/// for |B| = 228.
+/// The provider computes distances and counts without enumerating paths.
 ///
 /// # Examples
 ///

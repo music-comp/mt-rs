@@ -229,7 +229,7 @@ Ok(())
 
 - **228-chord base space B** — all four-note pitch-class sets admitting an ordered stack with upward modular steps in {d5, P5, A5} (quintal) / {d4, P4, A4} (quartal), with full adjacency graph (600 edges, degree distribution {4:90, 5:48, 6:60, 8:30})
 - **14 T/I orbits** — classification under the 24-element T/I group, with dual labeling (quintal Q777 = quartal Q555, etc.) and structural analogies to major/minor/augmented/diminished
-- **Metric space** — BFS shortest-path distance (diameter 8), eccentricity (range 7-8), 54-chord center, geodesic enumeration (up to 1,136 shortest paths across ordered pairs; the C–G–D–A source has a maximum of 298 to six tied targets), passing chords, single-source geodesic-distribution profiles (`geodesic_distribution`, `distances_and_geodesic_counts`)
+- **Metric space** — shortest-path distance via the graph provider (diameter 8), eccentricity (range 7-8), 54-chord center, geodesic enumeration (up to 1,136 shortest paths across ordered pairs; the C–G–D–A source has a maximum of 298 to six tied targets), passing chords, single-source geodesic-distribution profiles (`geodesic_distribution`, `distances_and_geodesic_counts`)
 - **Betweenness centrality** — Brandes' algorithm identifies 6 saddle chords as the most structurally important
 - **Tymoczko inversion operators** — chord-scale construction, t1/t-1 interscalar transposition, inversion cycles in both quintal and quartal traversal directions
 - **Universal L1 Law** — consecutive inversions always cost [12, 12, 12, 36] semitones, verified across all 228 chords in both directions
@@ -618,7 +618,7 @@ assert_eq!(saddle_chords(&space).len(), 6);
 let centrality = betweenness_centrality(&space);
 assert!((centrality[&saddle] - 0.045638334234672145).abs() < 1e-12);
 
-// Single-source geodesic-distribution profile (one BFS pass).
+// Single-source geodesic-distribution profile from provider distances and path counts.
 // `per_chord` excludes the source itself — one row per *other* chord.
 // For the include-source view, use `distances_and_geodesic_counts`.
 let dist = geodesic_distribution(&space, &cgda)
@@ -1073,7 +1073,7 @@ cargo run -p music-comp-mt --example farthest
 # Verification harness for OTH ridge / connector-profile claims:
 # independently re-derives orbit cardinality, summit/ridge identification,
 # and the saddle triple-property from the public quintal API. Use --release
-# — the harness performs work proportional to ~228 BFS passes and runs much
+# — the harness evaluates profiles across ~228 sources and runs much
 # faster optimised.
 cargo run -p music-comp-mt --example oth_ridge_verify --release
 ```
