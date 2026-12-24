@@ -50,3 +50,5 @@ Deliver intake.md and close.md with both distinct S01–S05 walks, actual read e
 ## Assignment history
 
 - v1.0 · 2026-12-24. Approved by Sophie after provider acceptance. Guide 06 anchor repair is now in scope.
+
+- v1.1 · 2026-12-24. Closed locally after [independent verification](cdc-verification.md).
