@@ -191,7 +191,7 @@ Coverage is the exact **unreduced** pair `(4, cardinality)` and a display `f32` 
 
 `ParentScale::new` checks root, cardinality, PC range, duplicates and named pattern, in that order. It accepts unordered input and stores sorted PCs. `OrbitModes::parent_scales()` is empty in canonical generation; `all_modes` does not silently perform the separate parent queries. `all_parent_scales` applies them to each designated orbit representative. A transposed target needs its own query rather than the representative's unchanged root labels.
 
-Sources: [ParentScale factory and caches](../../../../crates/mt/src/quintal/modes.rs#L378), [template library and parent query](../../../../crates/mt/src/quintal/modes.rs#L771), [OrbitModes parent getter](../../../../crates/mt/src/quintal/modes.rs#L550). Tests: `metadata_parent_factory_checks_precedence_and_patterns`, `metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie`, and complete ordered fixtures in [test_modes.rs](../../../../crates/mt/tests/quintal/test_modes.rs#L437).
+Sources: [ParentScale factory and caches](../../../../crates/mt/src/quintal/modes.rs#L378), [template library](../../../../crates/mt/src/quintal/modes.rs#L747) and [parent query](../../../../crates/mt/src/quintal/modes.rs#L810), [OrbitModes parent getter](../../../../crates/mt/src/quintal/modes.rs#L550). Tests: `metadata_parent_factory_checks_precedence_and_patterns`, `metadata_parent_query_validates_raw_non_oth_targets_and_octatonic_tie`, and complete ordered fixtures in [test_modes.rs](../../../../crates/mt/tests/quintal/test_modes.rs#L437).
 
 ## Preserve derived metadata when exchanging JSON
 
@@ -234,7 +234,7 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
 These validated metadata types reject unknown fields, missing fields, duplicate keys and wrong lengths/types. Do not infer that every serde type in the crate has this policy: passive reports and other modules have different contracts. Prefer constructing named facts through their factories and use canonical serialized output as the exchange shape. See [representations](02-representations.md) and [core and parsing](03-core-and-parsing.md) for their separate wire boundaries.
 
-Sources: [OthMode wire](../../../../crates/mt/src/quintal/modes.rs#L195), [ParentScale wire](../../../../crates/mt/src/quintal/modes.rs#L489), [OrbitModes wire](../../../../crates/mt/src/quintal/modes.rs#L573). Tests: `metadata_serde_checks_mode_parent_and_orbit_snapshots`, `metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection`, and `metadata_serde_parent_factory_and_containment_have_separate_boundaries` in [test_modes.rs](../../../../crates/mt/tests/quintal/test_modes.rs#L713).
+Sources: [OthMode wire](../../../../crates/mt/src/quintal/modes.rs#L198), [ParentScale wire](../../../../crates/mt/src/quintal/modes.rs#L473), [OrbitModes wire](../../../../crates/mt/src/quintal/modes.rs#L557). Tests: `metadata_serde_checks_mode_parent_and_orbit_snapshots`, `metadata_serde_requires_exact_orbit_modes_and_duplicate_key_rejection`, and `metadata_serde_parent_factory_and_containment_have_separate_boundaries` in [test_modes.rs](../../../../crates/mt/tests/quintal/test_modes.rs#L713).
 
 ## Read region pathways separately from graph or physical optimization
 

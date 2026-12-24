@@ -1090,7 +1090,9 @@ example; without it Cargo asks you to disambiguate.
 The 0.8.x source checkout uses an unpublished discrete-maths development candidate. Before building, follow the [scoped Cargo setup](https://github.com/music-comp/mt-rs/blob/release/0.8.x/docs/discrete-maths-development.md) from the checkout. Run the commands below inside its configured subshell. Registry installation remains a separate release route.
 
 ```sh
-git clone https://github.com/music-comp/mt-rs && cd mt-rs
+git clone --branch release/0.8.x https://github.com/music-comp/mt-rs && cd mt-rs
+# Set the provider path in docs/discrete-maths-development.md, then run
+# the commands below inside its configured subshell.
 make build        # Build library + CLI
 make test         # Run the workspace test suite
 make lint         # Clippy + fmt (same checks as CI)
