@@ -2,6 +2,8 @@
 
 [Project plan](project-plan.md) · v1.1. Keep attestation separate from independent reproduction. Record exact revisions, observations, failures and owners before closing a row.
 
+[Arc07 evidence](arc07-full-fixes-pass/slice01-audit-and-repair/closing-report.md) · [Outstanding work](backlog.md). Arc07 supplies evidence for the remaining project review. It leaves project-level statuses unchanged.
+
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|
 | P01 | Cyclic baseline preserved | Inspect Arc01 paired review, release tree, carry-forward history, build isolation and CLI. | serious | Arc01 | done | [Arc01](arc01-cyclic-baseline/closing-report.md) · [CDC](arc01-cyclic-baseline/cdc-verification.md) | Accepted locally at eac868e + 03df7dc against 2439924. Registry and CI remain P08. |
@@ -9,7 +11,7 @@
 | P03 | Finite-set consumers adopted | Compare complete set domain, labels and tied outcomes. | serious | Arc03 | done | [Arc03](arc03-finite-sets-and-transformations/closing-report.md) · [CDC](arc03-finite-sets-and-transformations/cdc-verification.md) | Local b6241fa + 43427eb against 2439924. Three packages and native checks verified. Registry and hosted results remain separate. |
 | P04 | Stack and voicing consumers adopted | Reproduce inversion, dual, wire and identification populations. Repeat the [dyad comparison](arc01-cyclic-baseline/slice02-dyad-integration/artifacts/compare-dyads.rs) against 0.7.3. | serious | Arc04 | done | [Arc04](arc04-ordered-stacks-and-voicings/closing-report.md) · [CDC](arc04-ordered-stacks-and-voicings/cdc-verification.md) | Local e715c3c + 974b11e against 2439924. Native and staged checks verified. Registry and hosted gates are separate. |
 | P05 | Graph consumers adopted | Compare all pairs, paths, ties and unreachable cases. | serious | Arc05 | done | [Arc05](arc05-graphs-of-musical-relationships/closing-report.md) · [CDC](arc05-graphs-of-musical-relationships/cdc-verification.md) | Local 8e6cd52 + 24226d8 against 2439924. Native and staged graph checks verified. Registry and hosted gates separate. |
-| P06 | Optimisation and support reconciled | Inspect assignment, harmonisation, CLI, example, inherited and remaining use sites. | serious | Arc06 | done | [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md) | Local pair `62ab685` + `201904a`. [Full fixes pass](backlog.md) next. |
+| P06 | Optimisation and support reconciled | Inspect assignment, harmonisation, CLI, example, inherited and remaining use sites. | serious | Arc06 | done | [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md) | Local pair `62ab685` + `201904a`. [Subsequent repairs](arc07-full-fixes-pass/closing-report.md). |
 | P07 | One final pair preserves public behaviour | Rerun old versus new APIs, CLI, musical replay, feature matrix and native gates at exact commits. | serious | Composition | open |  |  |
 | P08 | Release readiness distinguished from development | Verify registry lock, extraction, installations and hosted jobs, or retain explicit outstanding gates. | serious | Release boundary | open |  |  |
 | P09 | Independent system verdict and Duncan's decision | Check aggregate migration, attribution, retrospectives, open findings and explicit approval. | serious | Closure | open |  |  |

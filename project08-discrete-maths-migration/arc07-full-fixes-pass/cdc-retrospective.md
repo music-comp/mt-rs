@@ -1,0 +1,11 @@
+# Project08 · Arc07 · CDC retrospective
+
+The one accepted child composes into the promised local repair capability at planning `5cbf8ded…`, paired with provider planning `d38eae15…`. The installed records retain the distinct adopter criteria, the final source pair and the boundary between substantive tests and the documentation-only follow-up. This assembly review reused applicable sealed evidence and inspected the actual retained replay bundle.
+
+The most useful review improvement was moving from valid line numbers to actual source meaning. The first subset of assertions missed a counterpoint regression link inside a reporting helper, a parent-query link on an unrelated brace and a raw reversal label pointing to a physical checker. The correction and expanded inventory addressed those cases. Running the public programs against the final extracted packages then checked the documented imports and assertions at the delivered boundary. Preserving the false ridge hypothesis kept a scientific counterexample from becoming an incidental casualty of “fixing” output.
+
+Evidence also remained stronger when it retained identities and order: exact graph paths, candidate multiplicity, full ranked musical searches, source/package metadata and MIDI/event comparisons exercised different obligations. They support compatibility within their explicit populations; neither fixture counts nor passing examples imply a universal theory of harmony or absence of defects.
+
+The assembly review found one small record inconsistency: the already issued correction used a noncanonical filename without a sequence note. Both slice plans now identify that preserved path and the next unused canonical number. No prompt was relocated, and no code or costly test rerun was needed. This is completed follow-through, not a new implementation finding.
+
+For later work, keep the complete semantic target inventory in the initial handoff, retain truthful negative hypotheses and use explicit override-lifetime checks when moving between source and extracted clients. The project/backlog transfer correctly keeps new hosted jobs, registry installation, historical timing scope and explicit project acceptance open. No further work is authorised by this review.

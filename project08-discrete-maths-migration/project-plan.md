@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
 status: active
-version: 1.12
+version: 1.13
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -12,9 +12,9 @@ related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0
 
 ## Outcome and authority
 
-[Arc07 · Full fixes pass](arc07-full-fixes-pass/arc-plan.md) opened after the six extraction arcs. [Backlog](backlog.md) · [Ledger](arc07-full-fixes-pass/ledger.md). The current assignment ends at local remediation review.
+**[Arc07 · Full fixes pass](arc07-full-fixes-pass/closing-report.md) closed locally on 24 December 2026.** [Backlog](backlog.md) · [Ledger](arc07-full-fixes-pass/ledger.md) · [Independent review](arc07-full-fixes-pass/cdc-verification.md). Post-fix hosted checks, registry delivery, historical timing scope and project-level acceptance remain open.
 
-**Arc06 closed locally · 24 December 2026.** [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md). [Full fixes pass](backlog.md) first. The two Arc06 assignments are complete.
+**Arc06 closed locally · 24 December 2026.** [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md). The [full fixes pass](backlog.md) followed the two Arc06 assignments.
 
 [Arc06 authority](arc06-assignment-and-optimal-paths/arc-plan.md) · On 24 December 2026 Duncan authorised both local Arc06s in Autonomous Mode with the same roles as Arc05. Sophie (Astra, /root) owns the programme, arc plans, first handoff, slice oversight, integration and all repository writes and Git indexes. CDC (/root/director5, selected GPT-6.1 Sol High) owns slice design and project coordination and independently verifies CC and the assembled arcs. CC (/root/coder5, selected GPT-6 Luna High) implements in private exports. Feedback flows both ways, with Sophie and CDC assessing proposed changes. Duncan retains CTO decisions. Preserve prompts and up to five numbered corrections per slice. Authority includes local commits, reviews and arc closure. No new push, merge, version change, publication or project acceptance. The [full fixes pass](backlog.md) is first after integration.
 
@@ -79,6 +79,7 @@ Each slice returns a report, independent verification and retrospective. At each
 - **v1.7 · 2026-12-22.** Closed Arc04 locally with ordered stacks and physical voicings independently verified. Accepted P04.
 - **v1.8 · 2026-12-24.** Opened Arc05 with petgraph required wherever applicable.
 - **v1.9 · 2026-12-24.** Closed Arc05 locally and accepted P05 after independent review of the petgraph migration.
+- **v1.13 · 2026-12-24.** [Paired repairs](arc07-full-fixes-pass/closing-report.md) closed locally at 2f32bf2 and e048196. Preserve the six extraction verdicts and the open project gates.
 - **v1.12 · 2026-12-24.** Duncan authorised the paired remediation pass after green Arc06 CI. Keep the six original arc verdicts and project gates.
 - **v1.11 · 2026-12-24.** [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md). All six arcs closed locally. Start the [paired fixes pass](backlog.md) before new feature work. Registry, hosted checks on these revisions and independent project acceptance remain open.
 - **v1.10 · 2026-12-24.** Opened the final extraction arc. The next priority is the [full fixes pass](backlog.md) across both libraries after integration.

@@ -21,3 +21,5 @@ Start with paired audit and repair. Use the current [project gates](../project-p
 ## Version history
 
 - v1.0 · 2026-12-24. Opened on the exact published pair.
+
+- v1.1 · 2026-12-24. [Audit and repair](slice01-audit-and-repair/closing-report.md) accepted after the first follow-up. [Local composition review](cdc-verification.md) and [close](closing-report.md) complete. See the [backlog](../backlog.md) for work outside this pass.
