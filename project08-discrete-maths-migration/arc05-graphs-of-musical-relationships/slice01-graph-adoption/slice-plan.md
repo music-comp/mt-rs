@@ -29,3 +29,5 @@ Use an independent enumeration of 228 legal sets and 600 edges. Compare every bo
 - v1.1 · 2026-12-24. [Iteration 01](cc-prompt-iteration01.md) covers obsolete traversal descriptions and source anchors found during review.
 
 - v1.2 · 2026-12-24. [Iteration 02](cc-prompt-iteration02.md) includes the three corresponding README claims.
+
+- v1.3 · 2026-12-24. Closed locally after independent review. See the [evidence](closing-report.md) and [review](cdc-verification.md).
