@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
 status: active
-version: 1.11
+version: 1.12
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -11,6 +11,8 @@ related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0
 [Project ledger](ledger.md) · [First arc](arc01-cyclic-baseline/arc-plan.md) · [First slice](arc01-cyclic-baseline/slice01-release-candidate/slice-plan.md) · [Provider project at the first handoff](https://github.com/music-comp/discrete-maths/blob/40ee73751cd2a7cee7807ea8dbde3c8a703d4a91/project01-extract-general-maths/project-plan.md)
 
 ## Outcome and authority
+
+[Arc07 · Full fixes pass](arc07-full-fixes-pass/arc-plan.md) opened after the six extraction arcs. [Backlog](backlog.md) · [Ledger](arc07-full-fixes-pass/ledger.md). The current assignment ends at local remediation review.
 
 **Arc06 closed locally · 24 December 2026.** [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md). [Full fixes pass](backlog.md) first. The two Arc06 assignments are complete.
 
@@ -77,5 +79,6 @@ Each slice returns a report, independent verification and retrospective. At each
 - **v1.7 · 2026-12-22.** Closed Arc04 locally with ordered stacks and physical voicings independently verified. Accepted P04.
 - **v1.8 · 2026-12-24.** Opened Arc05 with petgraph required wherever applicable.
 - **v1.9 · 2026-12-24.** Closed Arc05 locally and accepted P05 after independent review of the petgraph migration.
+- **v1.12 · 2026-12-24.** Duncan authorised the paired remediation pass after green Arc06 CI. Keep the six original arc verdicts and project gates.
 - **v1.11 · 2026-12-24.** [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md). All six arcs closed locally. Start the [paired fixes pass](backlog.md) before new feature work. Registry, hosted checks on these revisions and independent project acceptance remain open.
 - **v1.10 · 2026-12-24.** Opened the final extraction arc. The next priority is the [full fixes pass](backlog.md) across both libraries after integration.
