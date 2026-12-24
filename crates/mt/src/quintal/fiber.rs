@@ -222,10 +222,9 @@ pub fn project(chord: &VoicedChord) -> Result<PcChord, QuintalError> {
 
 /// Measure the total absolute MIDI movement between corresponding voices.
 pub fn l1_distance(a: &VoicedChord, b: &VoicedChord) -> u32 {
-    let a = a.pitches();
-    let b = b.pitches();
-    a.iter()
-        .zip(b.iter())
-        .map(|(&x, &y)| u32::from(x.abs_diff(y)))
-        .sum()
+    let a = a.pitches().map(i64::from);
+    let b = b.pitches().map(i64::from);
+    let distance = music_comp_discrete_maths::optimisation::positional_l1(&a, &b)
+        .expect("four MIDI voices have equal lengths and a total at most 508");
+    u32::try_from(distance).expect("four MIDI voices have a total at most 508")
 }

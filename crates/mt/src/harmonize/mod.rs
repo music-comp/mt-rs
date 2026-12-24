@@ -342,9 +342,8 @@ fn checked_add_movement(
     distance: u32,
     position: usize,
 ) -> Result<u64, HarmonizationError> {
-    total
-        .checked_add(u64::from(distance))
-        .ok_or(HarmonizationError::MovementOverflow { position })
+    music_comp_discrete_maths::optimisation::add_cost(total, u64::from(distance))
+        .map_err(|_| HarmonizationError::MovementOverflow { position })
 }
 
 /// Errors returned by [`harmonize_melody`].

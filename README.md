@@ -436,7 +436,7 @@ equal voice counts. Unequal lengths, including one empty slice, return
 `VoiceLeadingError::LengthMismatch`; two empty slices succeed with an empty
 result. The assignment compares full signed `Note::absolute_semitones()`
 sound, preserves each note's spelling, and returns movements in the original
-source order. Ties are deterministic: notes are ranked by sound and then by
+source order through the discrete-maths rank assignment. Ties are deterministic: notes are ranked by sound and then by
 their original index. Signed movements use `i16`, and the checked total uses
 `u64`; an unrepresentable sum returns
 `VoiceLeadingError::DistanceOverflow`. These result and width changes, and
@@ -463,10 +463,10 @@ fn main() -> Result<(), Box<dyn Error>> {
 }
 ```
 
-The bounded `min_voiced_chord_l1` helper remains a separate four-voice API for
+The `min_voiced_chord_l1` helper remains a separate four-voice API for
 strictly ascending MIDI `VoicedChord` values. Its minimum assignment cost
 equals positional `quintal::l1_distance` for every such pair, because rank
-pairing minimizes one-dimensional absolute distance.
+pairing minimizes one-dimensional absolute distance. Both use the discrete-maths positional adapter; the library retains musical validation and spelling.
 
 ## Examples
 
@@ -780,7 +780,7 @@ Ok(())
 
 The `harmonize` module requires a nonempty melody. It checks every raw value in input order before computing any targets: `PitchClasses` must be in `0..=11`, and absolute MIDI `Pitches` in `0..=127`. Only after the complete raw pass does it compute signed `i16` targets in input order (`12 * (melody_octave + 1) + pitch_class + top_voice_offset`, or `pitch + top_voice_offset`). Thus a later invalid raw value is reported before an earlier target-range failure. Once all targets are valid, `k = 0` returns an empty list without enumerating candidates; for `k > 0`, the first target with no playable finite placement returns an error.
 
-Candidates come from the 228-chord OTH base space's selected quintal and quartal cycles. Their `{6, 7, 8}` and `{4, 5, 6}` values are modular root steps, not limits on adjacent physical MIDI intervals. A position has at most 76 candidates per perspective (152 together), before finite MIDI placement. Progressions are ranked by total semitone movement across all four voices. For equal-cost paths, colexicographic order compares candidate-index sequences from the last melody position backward, using canonical surviving candidate order (legal sets, quintal before paired quartal, with only unplayable placements omitted).
+Candidates come from the 228-chord OTH base space's selected quintal and quartal cycles. Their `{6, 7, 8}` and `{4, 5, 6}` values are modular root steps, not limits on adjacent physical MIDI intervals. A position has at most 76 candidates per perspective (152 together), before finite MIDI placement. The discrete-maths layered-path operation ranks progressions by total semitone movement across all four voices. For equal-cost paths, colexicographic order compares candidate-index sequences from the last melody position backward, using canonical surviving candidate order (legal sets, quintal before paired quartal, with only unplayable placements omitted).
 
 Each result is an immutable, validated `Harmonization`. Its public `new` factory accepts any nonempty progression of legal OTH chords with arbitrary strictly ascending physical spacings, and derives `u32` per-step costs plus a checked `u64` total. Read them through `chords()`, `per_step_movements()`, and `total_movement()`; callers cannot forge the caches. With the optional `serde` feature, the wire fields are exactly `chords`, `per_step_movements`, and `total_movement` in that order. Deserialization revalidates chords and recomputes the caches, rejecting malformed/empty/non-OTH chords, missing/unknown/duplicate fields, wrong or out-of-range numeric types, and mismatched edge or total values.
 

@@ -332,9 +332,8 @@ fn place_first_chord(
 /// Returns `ExampleError::MovementOverflow` if the widened `u32` edge cannot
 /// be added to the current `u64` total.
 fn checked_total(total: u64, edge: u32) -> Result<u64, ExampleError> {
-    total
-        .checked_add(u64::from(edge))
-        .ok_or(ExampleError::MovementOverflow)
+    music_comp_discrete_maths::optimisation::add_cost(total, u64::from(edge))
+        .map_err(|_| ExampleError::MovementOverflow)
 }
 
 /// Pick the least-cost root-position chord using the existing cost/bottom/set tie order.

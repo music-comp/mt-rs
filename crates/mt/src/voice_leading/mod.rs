@@ -82,70 +82,38 @@ pub fn minimal_movement(from: &[Note], to: &[Note]) -> Result<VoiceLeading, Voic
             to: to.len(),
         });
     }
+    use music_comp_discrete_maths::optimisation::{rank_assignment, AssignmentError};
 
-    if from.is_empty() {
-        return Ok(VoiceLeading {
-            movements: Vec::new(),
-            total_distance: 0,
-        });
-    }
-
-    let mut source_ranks: Vec<(i16, usize)> = from
+    let source: Vec<_> = from
+        .iter()
+        .map(|n| i64::from(n.absolute_semitones()))
+        .collect();
+    let target: Vec<_> = to
+        .iter()
+        .map(|n| i64::from(n.absolute_semitones()))
+        .collect();
+    let assignment = rank_assignment(&source, &target).map_err(|error| match error {
+        AssignmentError::LengthMismatch { from, to } => {
+            VoiceLeadingError::LengthMismatch { from, to }
+        }
+        AssignmentError::CostOverflow => VoiceLeadingError::DistanceOverflow,
+    })?;
+    let movements = assignment
+        .target_indices()
         .iter()
         .enumerate()
-        .map(|(index, note)| (note.absolute_semitones(), index))
+        .map(|(i, &j)| {
+            // Note coordinates bound their signed difference to ±3326.
+            let semitones = to[j].absolute_semitones() - from[i].absolute_semitones();
+            VoiceMovement {
+                from: from[i].clone(),
+                to: to[j].clone(),
+                semitones,
+            }
+        })
         .collect();
-    let mut target_ranks: Vec<(i16, usize)> = to
-        .iter()
-        .enumerate()
-        .map(|(index, note)| (note.absolute_semitones(), index))
-        .collect();
-    source_ranks.sort_unstable();
-    target_ranks.sort_unstable();
-
-    let mut assignments = vec![0usize; from.len()];
-    for ((_, source_index), (_, target_index)) in source_ranks.into_iter().zip(target_ranks) {
-        assignments[source_index] = target_index;
-    }
-
-    let mut movements = Vec::with_capacity(from.len());
-    let mut total_distance = 0u64;
-    for (source_index, &target_index) in assignments.iter().enumerate() {
-        let source_sound = from[source_index].absolute_semitones();
-        let target_sound = to[target_index].absolute_semitones();
-        // The Note representation bounds every difference to ±3326.
-        let semitones = target_sound - source_sound;
-        total_distance = checked_add_distance(total_distance, semitones.unsigned_abs())?;
-        movements.push(VoiceMovement {
-            from: from[source_index].clone(),
-            to: to[target_index].clone(),
-            semitones,
-        });
-    }
-
     Ok(VoiceLeading {
         movements,
-        total_distance,
+        total_distance: assignment.total_cost(),
     })
-}
-
-fn checked_add_distance(total: u64, distance: u16) -> Result<u64, VoiceLeadingError> {
-    total
-        .checked_add(u64::from(distance))
-        .ok_or(VoiceLeadingError::DistanceOverflow)
-}
-
-#[cfg(test)]
-mod tests {
-    use super::{checked_add_distance, VoiceLeadingError};
-
-    #[test]
-    fn assignment_contract_checked_add_distance() {
-        assert_eq!(checked_add_distance(u64::MAX - 1, 1), Ok(u64::MAX));
-        assert_eq!(checked_add_distance(u64::MAX, 0), Ok(u64::MAX));
-        assert_eq!(
-            checked_add_distance(u64::MAX, 1),
-            Err(VoiceLeadingError::DistanceOverflow)
-        );
-    }
 }

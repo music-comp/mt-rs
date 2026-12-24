@@ -337,9 +337,8 @@ fn resolve_endpoint(
 /// Returns `ExampleError::MovementOverflow` if widening the edge to `u64` and
 /// adding it would exceed the representable total.
 fn checked_total(total: u64, edge: u32) -> Result<u64, ExampleError> {
-    total
-        .checked_add(u64::from(edge))
-        .ok_or(ExampleError::MovementOverflow)
+    music_comp_discrete_maths::optimisation::add_cost(total, u64::from(edge))
+        .map_err(|_| ExampleError::MovementOverflow)
 }
 
 /// Render one graph path into exact physical voicings using the accepted finite

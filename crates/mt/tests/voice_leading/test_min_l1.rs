@@ -106,3 +106,41 @@ fn assignment_contract_fixed_matcher_agrees_with_generic_examples() {
         assert_eq!(u64::from(l1_distance(&a, &b)), result.total_distance);
     }
 }
+
+#[test]
+fn assignment_contract_all_permutations_are_an_independent_minimum() {
+    let samples: [[u8; 4]; 6] = [
+        [0, 1, 126, 127],
+        [0, 11, 70, 127],
+        [24, 30, 37, 44],
+        [48, 55, 62, 69],
+        [50, 57, 64, 71],
+        [61, 62, 63, 64],
+    ];
+    for a in samples {
+        for b in samples {
+            let mut best = u32::MAX;
+            let mut permutations = 0;
+            for i in 0..4 {
+                for j in 0..4 {
+                    for k in 0..4 {
+                        for l in 0..4 {
+                            let p = [i, j, k, l];
+                            if (0..4).any(|x| (x + 1..4).any(|y| p[x] == p[y])) {
+                                continue;
+                            }
+                            permutations += 1;
+                            let cost: u32 = (0..4).map(|x| u32::from(a[x].abs_diff(b[p[x]]))).sum();
+                            best = best.min(cost);
+                        }
+                    }
+                }
+            }
+            assert_eq!(permutations, 24);
+            let a = VoicedChord::new(a).unwrap();
+            let b = VoicedChord::new(b).unwrap();
+            assert_eq!(min_voiced_chord_l1(&a, &b), best);
+            assert_eq!(l1_distance(&a, &b), best);
+        }
+    }
+}
