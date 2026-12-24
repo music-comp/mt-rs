@@ -27,3 +27,5 @@ Use an independent enumeration of 228 legal sets and 600 edges. Compare every bo
 - v1.0 · 2026-12-24. Initial approved joint handoff. Sophie owns integration. CC implements privately and CDC verifies the resulting commits independently.
 
 - v1.1 · 2026-12-24. [Iteration 01](cc-prompt-iteration01.md) covers obsolete traversal descriptions and source anchors found during review.
+
+- v1.2 · 2026-12-24. [Iteration 02](cc-prompt-iteration02.md) includes the three corresponding README claims.

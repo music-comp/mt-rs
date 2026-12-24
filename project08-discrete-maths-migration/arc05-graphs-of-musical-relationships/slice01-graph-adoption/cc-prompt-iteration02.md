@@ -1,0 +1,3 @@
+# Iteration 02 · README traversal claims
+
+Continue the [original assignment](cc-prompt.md) and [guide correction](cc-prompt-iteration01.md). A repository-wide text check found the same obsolete algorithm and performance claims in the mt-rs root README at lines 232, 621 and 1076. Read the surrounding metric-space, profile and example text. Update only these claims to describe the current computations. Keep the existing music examples, release-mode recommendation, commands and counts. Check the repo for leftover single-pass promises and run the existing checks in the same submission. No other assignment terms change. Three corrective iterations remain.
