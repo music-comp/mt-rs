@@ -1,0 +1,5 @@
+# Iteration 01 · Graph documentation
+
+This supplement to the [issued assignment](cc-prompt.md) preserves the source pins, implementation boundary and all evidence obligations in the [slice plan](slice-plan.md). The two paired copies describe one change. Sophie and CDC found that some teaching material still promises a single BFS and links into code being removed.
+
+Read the graph sections and adjacent source links in docs/skills/library/guides/06-oth-fibers-and-geometry.md and the module introduction in crates/mt/examples/distance_matrix.rs. Include that guide in scope. Correct obsolete graph algorithm descriptions and moved links in those files and affected Rust module docs. Distinguish distance labels, traversal order and checked counts. Check local link targets, formatting, rustdoc and example compilation. Preserve all musical claims, example behaviour and unrelated material. Record the results in the original joint submission. The original correction limit now has four iterations left.
