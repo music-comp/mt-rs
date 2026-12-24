@@ -24,3 +24,5 @@ Preserve CC's intake and proposal, CDC's verification and retrospective and Soph
 ## Version history
 
 - v1.0 · 2026-12-24. Opened paired Arc06 on the accepted graph baseline.
+
+- v1.1 · 2026-12-24. [Closed locally](closing-report.md) after review of the installed slices.

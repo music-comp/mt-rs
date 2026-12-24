@@ -1,6 +1,8 @@
 # mt-rs planning
 
-**First after the migration** · [Full fixes pass across discrete-maths and mt-rs](project08-discrete-maths-migration/backlog.md)
+**Next priority** · [Full fixes pass across discrete-maths and mt-rs](project08-discrete-maths-migration/backlog.md)
+
+All six arcs are complete locally. [Project08 · Arc06 · Assignment and optimal paths](project08-discrete-maths-migration/arc06-assignment-and-optimal-paths/closing-report.md) · [Nine-chord MIDI example](project08-discrete-maths-migration/arc06-assignment-and-optimal-paths/slice01-optimisation-adoption/artifacts/return.mid). Project acceptance and registry delivery remain open.
 
 Projects01–06 reconstruct the six historical minor-release lines. Project07 closed the 0.7.0 audit, remediation and release. [Project08](project08-discrete-maths-migration/project-plan.md) owns the incremental discrete-maths migration on `release/0.8.x`. Read `AGENTS.md` before editing.
 
