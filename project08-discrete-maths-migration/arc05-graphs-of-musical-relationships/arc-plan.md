@@ -24,3 +24,4 @@ First prove the provider independently. Then migrate the consuming graph and all
 ## Version history
 
 - v1.0 · 2026-12-24. Opened the paired local arc for design review.
+- v1.1 · 2026-12-24. [Closed locally](closing-report.md) after independent composition review. Arc05 authority ends here.

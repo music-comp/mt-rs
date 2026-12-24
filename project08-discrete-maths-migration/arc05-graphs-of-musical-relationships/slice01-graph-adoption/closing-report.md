@@ -90,7 +90,7 @@ Paths under crates/mt/src/quintal use B for base_space.rs (ae7796a), Dst for dis
 | R1 | B enumerate_all and is_adjacent, legal sets and one-semitone exchanges | 2 | R · OTH policy after finite combinations, single_exchange and cyclic forward_distance | 495 subsets give 228 legal chords. Graph construction accepts any predicate. |
 | R2 | B BaseSpace debug and serde (89a727e), canonical chord and row projection | 2 | R · wire and diagnostic contract | No cached second graph. Reject malformed rows and unknown fields. |
 | R3 | G geodesic_distribution, orbit-labelled buckets and chord ranking | 1 | R · grouping and standard sorting after G3 | CLI run_oth_geodesic_distribution at crates/mt-cli/src/cli.rs. All source profiles. |
-| R4 | C saddle_chords and Q centrality.rs (fa499e6), saddle and orbit presentation | 3 | R · chord ranking, quartal rendering and orbit means after C1 | Six saddles, crossroads alias, quartal order and fixed equal-score ties. |
+| R4 | C saddle_chords and Q centrality.rs (fa499e6), saddle and orbit presentation | 3 | R · chord ranking, quartal rendering and orbit maxima after C1 | Six saddles, crossroads alias, quartal order and fixed equal-score ties. |
 | R5 | X Layers 4, 6 and 7, orbit weighting, ridge qualification, label intersections | 3 | R · musical filters over X1, X2 and B2 | Complete output including the pre-existing failed uniqueness assertion. |
 | R6 | Q constructors.rs quartal_neighbors (bb076a5) and quintal Orbit::degree (90dce44) | 2 | R · attach quartal intervals or look up fixed orbit data | Borrowed rows and named orbit classifications. No second traversal. |
 
