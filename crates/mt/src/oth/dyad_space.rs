@@ -122,6 +122,16 @@ impl DyadSpace {
             .expect("validated dyad")
     }
 
+    /// Restrict one-semitone dyad motion to partners compatible with `held`.
+    #[must_use]
+    pub fn holding(&self, held: PcDyad) -> super::HeldDyadSpace {
+        let indices = CATALOGUE
+            .graph
+            .neighbors(self.index(held))
+            .expect("catalogue vertex");
+        super::HeldDyadSpace::new(held, indices, &CATALOGUE.dyads)
+    }
+
     /// Formal neighbours in lexicographic pitch-class order.
     #[must_use]
     pub fn neighbours(&self, x: PcDyad) -> Vec<PcDyad> {

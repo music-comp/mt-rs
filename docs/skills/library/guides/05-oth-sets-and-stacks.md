@@ -103,6 +103,43 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+## Routes over a held dyad
+
+The held dyad selects compatible partners. A move changes one pitch class of
+the partner by a semitone, including B–C across the octave boundary. The
+provider finds shortest routes and vertices whose individual removal destroys
+all routes. Longer bypasses count. The following example sustains C3 and G3
+while the upper voices move. The result describes formal connectivity.
+
+```rust
+use music_comp_mt::oth::{DyadSpace, PcDyad};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let space = DyadSpace::default();
+    let cg = PcDyad::new([0, 7])?;
+    let start = PcDyad::new([2, 9])?;
+    let finish = PcDyad::new([6, 11])?;
+    let held = space.holding(cg);
+    let paths = held.shortest_paths(start, finish)?;
+    assert_eq!(paths.len(), 8);
+    assert!(paths.iter().all(|path| path.len() == 7));
+    assert_eq!(held.separators_between(start, finish)?, [PcDyad::new([5, 10])?]);
+
+    // Sustain C3 and G3 (MIDI 48 and 55). Move the upper voices.
+    let upper = [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [5, 11], [6, 11]];
+    let route: Vec<_> = upper.into_iter().map(PcDyad::new).collect::<Result<_, _>>()?;
+    assert!(paths.contains(&route));
+    for partner in route {
+        let chord = space.chord(cg, partner).unwrap();
+        let [a, b] = partner.pcs();
+        let voiced_midi = [48, 55, 60 + a, 60 + b];
+        assert!(voiced_midi.iter().all(|p| chord.pcs().contains(&(p % 12))));
+        println!("{voiced_midi:?}");
+    }
+    Ok(())
+}
+```
+
 ## Independent selection and selected-stack duality
 
 `quintal_stack` selects the lexical smallest legal quintal traversal. `quartal_stack` independently selects the lexical smallest quartal traversal. `quartal_stack_from_quintal` dualizes the selected quintal traversal. Those policies differ for 13 of the 228 legal sets. A caller preserving an explicit input traversal should keep its PcStack rather than project to a set and hope canonical selection recovers it.

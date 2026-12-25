@@ -950,6 +950,43 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Only D–A ([2, 9]) completes two pure fifth stacks. These graph connections
 are possible derivations. They do not establish what a listener hears.
 
+#### Moving two voices over a held dyad
+
+Hold C–G while D–A moves to B–F♯. The eight shortest routes each take six
+steps. F–B♭ is the only internal dyad required by every legal route, including
+longer ones. Each partner identifies a complete chord with C–G. The example
+voices one route with C3 and G3 sustained. The graph establishes formal
+connectivity, without a claim about perceived resolution.
+
+```rust
+use music_comp_mt::oth::{DyadSpace, PcDyad};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let space = DyadSpace::default();
+    let cg = PcDyad::new([0, 7])?;
+    let start = PcDyad::new([2, 9])?;
+    let finish = PcDyad::new([6, 11])?;
+    let held = space.holding(cg);
+    let paths = held.shortest_paths(start, finish)?;
+    assert_eq!(paths.len(), 8);
+    assert!(paths.iter().all(|path| path.len() == 7));
+    assert_eq!(held.separators_between(start, finish)?, [PcDyad::new([5, 10])?]);
+
+    // Sustain C3 and G3 (MIDI 48 and 55). Move the upper voices.
+    let upper = [[2, 9], [3, 9], [4, 9], [5, 9], [5, 10], [5, 11], [6, 11]];
+    let route: Vec<_> = upper.into_iter().map(PcDyad::new).collect::<Result<_, _>>()?;
+    assert!(paths.contains(&route));
+    for partner in route {
+        let chord = space.chord(cg, partner).unwrap();
+        let [a, b] = partner.pcs();
+        let voiced_midi = [48, 55, 60 + a, 60 + b];
+        assert!(voiced_midi.iter().all(|p| chord.pcs().contains(&(p % 12))));
+        println!("{voiced_midi:?}");
+    }
+    Ok(())
+}
+```
+
 ### Identifying an OTH voicing
 
 Give `mt oth identify` four notes in order from bass to top voice. Try
