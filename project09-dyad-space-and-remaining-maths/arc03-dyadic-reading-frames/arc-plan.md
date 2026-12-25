@@ -24,6 +24,10 @@ Duncan authorised paired Arc03 only, locally in Autonomous Mode with expedited h
 
 [Slice01](slice01-ordered-evidence/closing-report.md) delivered the index operations and their musical use together. [Independent review](slice01-ordered-evidence/cdc-verification.md) · [Retrospective](slice01-ordered-evidence/cdc-retrospective.md). Keep the original event indices and separate generated material from observed events. No further implementation slice is needed.
 
+## Local close
+
+[Closing report](closing-report.md) · [Composition review](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Stop at this paired local endpoint.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · Open the paired ordered-data increment.
