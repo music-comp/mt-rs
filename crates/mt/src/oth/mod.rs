@@ -14,9 +14,11 @@
 //! ```
 
 mod dyad;
+mod dyad_space;
 mod identify;
 mod jazz;
 pub use dyad::{Dyad, DyadLineage, DyadPair};
+pub use dyad_space::{DyadSpace, PcDyad};
 pub use identify::{NaturalScale, OthReading};
 pub use jazz::JazzStyle;
 

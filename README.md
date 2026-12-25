@@ -926,6 +926,30 @@ selected quintal stack and its dual. A MIDI tuple cannot retain every
 alternative generating root or written spelling. Parsing a symbol preserves
 its root spelling. Pitch-class inputs default to sharp roots.
 
+#### Connecting two independent dyads
+
+`DyadSpace` exposes the formal graph directly. Its vertices are unordered
+pitch-class pairs, while `Dyad` retains directed spelling. C–G and E–B have
+seven common neighbours. Each gives a possible pair of parent sets.
+
+```rust
+use music_comp_mt::oth::{DyadSpace, PcDyad};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let space = DyadSpace::new();
+    let cg = PcDyad::new([0, 7])?;
+    let eb = PcDyad::new([4, 11])?;
+    let shared = space.common_neighbours(cg, eb);
+    assert_eq!(shared.iter().map(|d| d.pcs()).collect::<Vec<_>>(),
+        [[1, 8], [1, 9], [2, 8], [2, 9], [2, 10], [3, 9], [3, 10]]);
+    assert_eq!(space.chord(cg, PcDyad::new([2, 9])?).unwrap().pcs(), [0, 2, 7, 9]);
+    Ok(())
+}
+```
+
+Only D–A ([2, 9]) completes two pure fifth stacks. These graph connections
+are possible derivations. They do not establish what a listener hears.
+
 ### Identifying an OTH voicing
 
 Give `mt oth identify` four notes in order from bass to top voice. Try

@@ -1,6 +1,6 @@
 use super::read_jazz;
 use music_comp_mt::note::Pitch;
-use music_comp_mt::oth::{Dyad, DyadPair, OthReading, OthSymbol, SymbolError};
+use music_comp_mt::oth::{Dyad, DyadLineage, DyadPair, OthReading, OthSymbol, SymbolError};
 use music_comp_mt::quintal::{enumerate_all, PcChord, VoicedChord};
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -177,4 +177,140 @@ fn lineages_match_the_actual_stack_pairs_for_every_disjoint_combination() {
         }
     }
     assert_eq!(total, 315);
+}
+
+#[test]
+fn checked_pc_dyads_cover_every_byte_pair() {
+    use music_comp_mt::oth::{DyadSpace, PcDyad};
+    use music_comp_mt::quintal::QuintalError;
+
+    for a in 0..=u8::MAX {
+        for b in 0..=u8::MAX {
+            let result = PcDyad::new([a, b]);
+            let expected = if a > 11 || b > 11 {
+                Err(SymbolError::Voice(QuintalError::PitchClassOutOfRange(
+                    if a > 11 { a } else { b },
+                )))
+            } else if a == b {
+                Err(SymbolError::Voice(QuintalError::DuplicatePitchClasses))
+            } else {
+                let gap = a.abs_diff(b);
+                if (4..=8).contains(&gap) {
+                    Ok(sorted([a, b]))
+                } else {
+                    Err(SymbolError::DyadStep(gap))
+                }
+            };
+            assert_eq!(result.map(PcDyad::pcs), expected, "{a},{b}");
+        }
+    }
+    let space = DyadSpace::new();
+    assert_eq!(space.dyads().len(), 30);
+    assert!(space.dyads().windows(2).all(|p| p[0] < p[1]));
+    assert_eq!(space.dyads(), DyadSpace::default().dyads());
+    for text in ["C[4]", "C[5]", "C[4 b2]", "C[4 #2]", "C[5 b2]", "C[5 #2]"] {
+        let dyad: Dyad = text.parse().unwrap();
+        let mut pcs = dyad.pitches().map(|p| p.as_u8());
+        pcs.sort_unstable();
+        assert_eq!(PcDyad::from(dyad).pcs(), pcs);
+    }
+}
+
+#[test]
+fn formal_space_and_ordered_queries_match_selected_stack_oracle() {
+    use music_comp_mt::oth::{DyadSpace, PcDyad};
+    let space = DyadSpace::new();
+    let mut edges = BTreeMap::new();
+    for chord in enumerate_all() {
+        let stack = chord.quintal_stack().unwrap();
+        let [a, b, c, d] = stack.pitch_classes_in_stack_order();
+        let x = PcDyad::new([a, b]).unwrap();
+        let y = PcDyad::new([c, d]).unwrap();
+        assert!(edges
+            .insert((x.min(y), x.max(y)), OthSymbol::from(stack))
+            .is_none());
+    }
+    assert_eq!(edges.len(), 228);
+    let edge = |x: PcDyad, y: PcDyad| edges.get(&(x.min(y), x.max(y))).copied();
+    let pure = |s: OthSymbol| matches!(s.stack().intervals_upward_mod12(), [7, 7, 7] | [5, 5, 5]);
+    let mut disjoint = [0; 3];
+    let mut ordered_lineages = 0;
+    for &x in space.dyads() {
+        let neighbours: Vec<_> = space
+            .dyads()
+            .iter()
+            .copied()
+            .filter(|&y| edge(x, y).is_some())
+            .collect();
+        assert_eq!(space.neighbours(x), neighbours);
+        assert_eq!(space.common_neighbours(x, x), neighbours);
+        let degree = neighbours.len();
+        let [a, b] = x.pcs();
+        let expected_degree = match b - a {
+            4 | 8 => 13,
+            5 | 7 => 16,
+            6 => 18,
+            _ => unreachable!(),
+        };
+        assert_eq!(degree, expected_degree, "{x:?}");
+        let lower = Dyad::from_pitch_order(x.pcs().map(Pitch::from_u8)).unwrap();
+        let mut expected_parents: Vec<_> =
+            neighbours.iter().map(|&y| edge(x, y).unwrap()).collect();
+        expected_parents.sort_by_key(|&s| !pure(s));
+        assert_eq!(lower.parents(), expected_parents);
+        for &y in space.dyads() {
+            assert_eq!(
+                space.chord(x, y),
+                edge(x, y).map(|s| s.stack().to_pc_chord())
+            );
+            assert_eq!(space.chord(x, y), space.chord(y, x));
+            let shared: Vec<_> = space
+                .dyads()
+                .iter()
+                .copied()
+                .filter(|&z| edge(x, z).is_some() && edge(y, z).is_some())
+                .collect();
+            assert_eq!(space.common_neighbours(x, y), shared);
+            if x.pcs().iter().any(|p| y.pcs().contains(p)) {
+                assert!(edge(x, y).is_none());
+                continue;
+            }
+            if x < y {
+                let [a, b] = x.pcs();
+                let [c, d] = y.pcs();
+                let chord = PcChord::new([a, b, c, d]).unwrap();
+                disjoint[if edge(x, y).is_some() {
+                    0
+                } else if chord.is_legal() {
+                    1
+                } else {
+                    2
+                }] += 1;
+            }
+            let upper = Dyad::from_pitch_order(y.pcs().map(Pitch::from_u8)).unwrap();
+            let mut expected: Vec<_> = shared
+                .iter()
+                .map(|&z| DyadLineage {
+                    shared: z.pcs(),
+                    parents: [edge(x, z).unwrap(), edge(y, z).unwrap()],
+                })
+                .collect();
+            expected.sort_by_key(|p| std::cmp::Reverse(p.pure_count()));
+            let actual = DyadPair::new(lower, upper).unwrap().lineages();
+            assert_eq!(actual, expected);
+            ordered_lineages += actual.len();
+        }
+    }
+    assert_eq!(disjoint, [228, 48, 39]);
+    assert_eq!(ordered_lineages, 4260);
+    let cg = PcDyad::new([0, 7]).unwrap();
+    let eb = PcDyad::new([4, 11]).unwrap();
+    assert_eq!(
+        space
+            .common_neighbours(cg, eb)
+            .into_iter()
+            .map(PcDyad::pcs)
+            .collect::<Vec<_>>(),
+        [[1, 8], [1, 9], [2, 8], [2, 9], [2, 10], [3, 9], [3, 10]]
+    );
 }

@@ -1,9 +1,9 @@
 //! Two-note stacks and possible sources for independently borrowed pairs.
 
-use super::{identify::spell, OthSymbol, SymbolError};
+use super::{identify::spell, DyadSpace, OthSymbol, PcDyad, SymbolError};
 use crate::note::{pitch_class_distance, transpose_pitch_class, NoteLetter, Pitch};
-use crate::quintal::{enumerate_all, PcChord, StackKind, VoicedChord};
-use std::{collections::BTreeMap, fmt, str::FromStr, sync::LazyLock};
+use crate::quintal::{PcChord, StackKind, VoicedChord};
+use std::{fmt, str::FromStr};
 
 /// One oriented fourth or fifth, possibly altered at the second member.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
@@ -62,17 +62,17 @@ impl Dyad {
         format!("{}[{body}]", self.root)
     }
 
-    fn neighbours(self) -> &'static BTreeMap<[u8; 2], OthSymbol> {
-        let mut key = self.pitches().map(|p| p.as_u8());
-        key.sort_unstable();
-        &PARENTS[&key]
-    }
-
     /// One selected quintal symbol per parent set, pure stacks first.
     /// The dyad must be a formal pair in the parent, in either orientation.
     #[must_use]
     pub fn parents(self) -> Vec<OthSymbol> {
-        let mut parents: Vec<_> = self.neighbours().values().copied().collect();
+        let space = DyadSpace::new();
+        let key = PcDyad::from(self);
+        let mut parents: Vec<_> = space
+            .neighbours(key)
+            .into_iter()
+            .map(|other| space.symbol(key, other).expect("formal edge"))
+            .collect();
         parents.sort_by_key(|s| !is_pure(*s));
         parents
     }
@@ -191,16 +191,19 @@ impl DyadPair {
     /// then ascending shared pitch classes. These are possible derivations.
     #[must_use]
     pub fn lineages(self) -> Vec<DyadLineage> {
-        let [lower, upper] = self.0.map(Dyad::neighbours);
-        let mut paths = Vec::new();
-        for (&shared, &first) in lower {
-            if let Some(&second) = upper.get(&shared) {
-                paths.push(DyadLineage {
-                    shared,
-                    parents: [first, second],
-                });
-            }
-        }
+        let space = DyadSpace::new();
+        let [lower, upper] = self.0.map(PcDyad::from);
+        let mut paths: Vec<_> = space
+            .common_neighbours(lower, upper)
+            .into_iter()
+            .map(|shared| DyadLineage {
+                shared: shared.pcs(),
+                parents: [
+                    space.symbol(lower, shared).expect("formal edge"),
+                    space.symbol(upper, shared).expect("formal edge"),
+                ],
+            })
+            .collect();
         paths.sort_by_key(|path| std::cmp::Reverse(path.pure_count()));
         paths
     }
@@ -244,17 +247,3 @@ fn is_pure(symbol: OthSymbol) -> bool {
         [7, 7, 7] | [5, 5, 5]
     )
 }
-
-// A legal stack visits cyclic ranks 0,2,1,3 up to rotation. Its two
-// opposite-rank pairs survive inversion, duality and generator ambiguity.
-type Neighbours = BTreeMap<[u8; 2], OthSymbol>;
-static PARENTS: LazyLock<BTreeMap<[u8; 2], Neighbours>> = LazyLock::new(|| {
-    let mut graph = BTreeMap::<_, Neighbours>::new();
-    for chord in enumerate_all() {
-        let [u, v, w, x] = chord.pcs();
-        let symbol = OthSymbol::from(chord.quintal_stack().expect("enumerated legal set"));
-        graph.entry([u, w]).or_default().insert([v, x], symbol);
-        graph.entry([v, x]).or_default().insert([u, w], symbol);
-    }
-    graph
-});

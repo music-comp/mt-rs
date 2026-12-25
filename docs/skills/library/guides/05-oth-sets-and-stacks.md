@@ -83,6 +83,26 @@ D–A gives two pure parents, C⟨5⟩ and D⟨5⟩. See the
 [exhaustive tests](../../../../crates/mt/tests/oth/dyads.rs) for the
 ordering, spacing and jazz checks.
 
+The formal graph is also available without constructing a spelled dyad.
+[`DyadSpace`](../../../../crates/mt/src/oth/dyad_space.rs) shares one immutable
+catalogue. `PcDyad::new` checks the unordered interval and sorts the classes.
+Neighbours and common neighbours are returned in lexical order. A chord is
+available only when the two dyads form a formal edge.
+
+```rust
+use music_comp_mt::oth::{DyadSpace, PcDyad};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let space = DyadSpace::new();
+    let cg = PcDyad::new([7, 0])?;
+    let eb = PcDyad::new([4, 11])?;
+    assert_eq!(space.common_neighbours(cg, eb).len(), 7);
+    assert_eq!(space.common_neighbours(cg, cg), space.neighbours(cg));
+    assert!(space.chord(cg, eb).is_none());
+    Ok(())
+}
+```
+
 ## Independent selection and selected-stack duality
 
 `quintal_stack` selects the lexical smallest legal quintal traversal. `quartal_stack` independently selects the lexical smallest quartal traversal. `quartal_stack_from_quintal` dualizes the selected quintal traversal. Those policies differ for 13 of the 228 legal sets. A caller preserving an explicit input traversal should keep its PcStack rather than project to a set and hope canonical selection recovers it.
