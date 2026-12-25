@@ -18,6 +18,10 @@ Use the real consumer and both release revisions. Rebuild all three Project02 re
 
 [Slice01](slice01-common-neighbours/closing-report.md) delivered the assigned public API and retained existing results. [Independent review](slice01-common-neighbours/cdc-verification.md) · [Retrospective](slice01-common-neighbours/cdc-retrospective.md). The paired project records the correction of a truncated intake after edits. The next handoff should use bounded, complete reads before editing. No scope change.
 
+## Local close
+
+[Closing report](closing-report.md) · [Composition review](cdc-verification.md) · [Retrospective](cdc-retrospective.md). The agreed local endpoint has been reached.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · First paired capability. One vertical slice per repository.

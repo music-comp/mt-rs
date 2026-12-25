@@ -1,5 +1,7 @@
 # mt-rs planning
 
+**[Project09 · DyadSpace and the remaining mathematics](project09-dyad-space-and-remaining-maths/project-plan.md)** · [Arc01 · Dyad compatibility, closed locally](project09-dyad-space-and-remaining-maths/arc01-dyad-compatibility/closing-report.md) · [Ledger](project09-dyad-space-and-remaining-maths/ledger.md)
+
 **[Paired fixes completed locally](project08-discrete-maths-migration/arc07-full-fixes-pass/closing-report.md)** · [Open checks and release decisions](project08-discrete-maths-migration/backlog.md)
 
 The six extraction arcs and the full fixes pass are complete locally. [Project08 · Arc06 · Assignment and optimal paths](project08-discrete-maths-migration/arc06-assignment-and-optimal-paths/closing-report.md) · [Nine-chord MIDI example](project08-discrete-maths-migration/arc06-assignment-and-optimal-paths/slice01-optimisation-adoption/artifacts/return.mid). Project acceptance and registry delivery remain open.
