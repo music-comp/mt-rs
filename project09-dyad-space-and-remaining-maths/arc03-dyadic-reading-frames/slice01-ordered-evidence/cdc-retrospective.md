@@ -1,0 +1,29 @@
+# Retrospective · paired Arc03 Slice01
+
+Sol, independent CDC context, 25 December 2026. Reviewed provider `29e18aec828837c27ad007393bc532d0f360384b` and adopter `821d5e854f67ec9f2289cd4169c21d19714fa469`, full candidate deltas, governing plans, Luna's intake/return, original music research and fresh independent replay. All eight slice rows are accepted locally without source findings. Full stable/MSRV, coverage, documentation, lint and staged/extracted package gates have completed; Sol inspected their raw records and independently reconciled the original ordering/CLI/research artifacts. This analysis does not replace verification or arc acceptance.
+
+## Observations
+
+The concrete contract delivered two useful, distinct readings: finite/cyclic generating positions and supplied ordered dyad events. Checked timing and parts remain evidence supplied by the caller. The actual landmarks and all fifteen exercise comparisons are preserved without adding generated G–D to the observations. The generic operations are used by the real adopter and are independent of musical types.
+
+The assignment supplied explicit output shapes, error precedence, boundary behavior, checked span semantics, pure-first tie ordering, connector provenance and exact musical fixtures. Luna recorded no unresolved design questions. Source review found no weakened criterion or out-of-scope implementation. Independent references rejected 96 alternative partitions despite legal unions and checked all 7,044 ranked connector records with doubled real occurrences, so a green result was supported by discriminating negative cases rather than only successful harmonies.
+
+Initial design advice asked for wrong-partition rejection, invalid leftovers, MAX bounds, odd/singleton cyclic closure, repeated connector provenance, endpoint orientation and stable ranking. All are implemented and independently reproduced. No advice was left as an unowned watch item. The parent and CC records should retain the exact pins and package-vs-registry boundary through integration.
+
+The independent oracle itself initially failed to compile because a nested move closure captured the sequence. Root caught that in a draft-snapshot syntax check. Sol changed it to borrow the sequence, formatted the artifact, and then ran the final oracle against newly archived exact candidate commits. The draft run is not represented as candidate evidence. This was a reviewer artifact correction, not an implementation defect.
+
+Luna's record also distinguishes ordinary implementation corrections: a 2024 let-chain in a 2021 crate, a connector fixture whose candidate was its own endpoint, Clippy's rejection of a reversed range literal, and the explicit zero-gap fast path. The final relevant tests and fresh independent oracle pass. The record supports those specific causes and corrections; it does not establish a broader model or workflow failure pattern.
+
+The executor's symlinked writable-root failure was environmental. The authorized escalated shell restored read/local-temporary execution, keeping canonical trees, normal cache state and Git indexes outside Sol's write scope. Each review used exact archives and a private cache/target. This made candidate identity and provenance directly inspectable.
+
+## Interpretation and recommendations
+
+The combination of explicit positional/provenance rules and real musical fixtures was useful here: it exposed differences that a set-only oracle would miss. That is a local observation, not a measured claim that more prompt detail improves every assignment. Raw interval-chain references add mathematical independence to the public catalogue tests; original transcript equality and real extracted clients add source-of-record and delivery checks.
+
+For the next relevant assignment, root should retain this separation between generating positions, observed event indices and supplied performance evidence, and continue giving one concrete negative example wherever a valid union can still be the wrong formal partition. Later evidence would challenge this recommendation if those examples duplicate generic invariants without catching actual boundary mistakes.
+
+For future replay artifacts, compile the client against a draft API early for syntax only, then preserve a fresh exact-commit run for acceptance. Root's early check caught the review artifact's ownership error without changing source or confusing draft identity with final evidence. This adds a small build step; it is useful when the independent client is substantial and does not substitute for final reproduction.
+
+## Follow-through and remaining handoff
+
+All initial Sol design recommendations are adopted and independently tested. No material plan amendment, new slice or source iteration is recommended by this review. Root completed the stable/MSRV/coverage/package gate packet. Both replay drivers and adopter gates pass, optimized provider tests and all six adopter feature states pass, coverage meets the native gates, and extracted packages reproduce the actual operations. Sol independently checked original ordering/CLI/research artifact equality on both toolchains. Root owns canonical copying of verification/retrospective and replay evidence, and integration. The independent arc context owns fresh higher-scale composition. Keep registry publication and listening questions explicitly outside the locally accepted claim. Final delivery evidence is complete; there is no outstanding slice corrective action. The provider coverage diagnostic retains nine external-function profile mismatches, without claiming perfect diagnostics. The unpatched registry gate still fails on the unpublished provider and remains a separately recorded release boundary. Sol's reviewer replay is retained as `independent.sh`; root's full driver is `replay.sh`. The scripts share the same unchanged oracle while proving different layers of the result.

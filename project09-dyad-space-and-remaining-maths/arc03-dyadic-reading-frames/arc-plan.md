@@ -20,6 +20,11 @@ Reproduce the two six-cycles at every fourth and fifth origin. Check C G D A E B
 
 Duncan authorised paired Arc03 only, locally in Autonomous Mode with expedited handoffs. OpenAI Codex. The coordinating chat owns programme design, arc plans, initial prompts and canonical integration. GPT-6.1 Sol High directs slice review and independently verifies results. GPT-6 Luna High implements both halves. No substitutions. A fresh Sol context at the arc gate checks the integrated release pair separately from the candidate review. Retain both verification and retrospective at both scales. Escalate material changes or the five-iteration limit. Stop at local Arc03. No further pushes, publication, tags, releases, manifest changes or later arcs. Root owns all four canonical worktrees. Use isolated candidate clones and exact Git archives. Preserve the eight unrelated Project07 outputs. Any provider revision requires repinning and retesting the pair.
 
+## Slice disposition
+
+[Slice01](slice01-ordered-evidence/closing-report.md) delivered the index operations and their musical use together. [Independent review](slice01-ordered-evidence/cdc-verification.md) · [Retrospective](slice01-ordered-evidence/cdc-retrospective.md). Keep the original event indices and separate generated material from observed events. No further implementation slice is needed.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · Open the paired ordered-data increment.
+- 2026-12-25 · v1.1 · Record paired Slice01 and the distinction between observations and generated positions.
