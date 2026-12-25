@@ -11,7 +11,7 @@ use std::collections::BTreeMap;
 
 use super::types::QuartalVoicedChord;
 use super::voicing::{quartal_inversion_cycle, quartal_l1_distances};
-use crate::quintal::{classify_orbit, BaseSpace, FiberClass, Orbit, PcChord};
+use crate::quintal::{classify_all, BaseSpace, FiberClass, Orbit, PcChord};
 
 /// Verify the Universal L1 Law in the quartal direction.
 ///
@@ -60,30 +60,26 @@ pub fn verify_quartal_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcCh
 /// chord is the *added* value of this quartal-side verifier; it is asserted
 /// in `tests/quartal/test_quartal_quintal_identity.rs::test_fibers_same_chords`.
 pub fn verify_quartal_fiber_classes(space: &BaseSpace) -> BTreeMap<Orbit, FiberClass> {
-    let mut result = BTreeMap::new();
-    for &orb in Orbit::all() {
-        for &chord in space.chords() {
-            if classify_orbit(&chord) == Some(orb) {
-                if let Some(qvc) = pc_chord_to_quartal_voiced(&chord) {
-                    let cycle = quartal_inversion_cycle(&qvc).expect(
-                        "all canonical fiber representatives lie in the proven safe register",
-                    );
-                    let count = cycle
-                        .iter()
-                        .filter(|qinv| qinv.as_voiced().interval_structure().is_legal())
-                        .count();
-                    let fc = match count {
-                        1 => FiberClass::ClassA,
-                        2 => FiberClass::ClassB,
-                        _ => continue,
-                    };
-                    result.insert(orb, fc);
-                    break;
+    classify_all(space.chords())
+        .into_iter()
+        .filter_map(|(orbit, chords)| {
+            let class = chords.iter().find_map(|chord| {
+                let qvc = pc_chord_to_quartal_voiced(chord)?;
+                let cycle = quartal_inversion_cycle(&qvc)
+                    .expect("all canonical fiber representatives lie in the proven safe register");
+                let count = cycle
+                    .iter()
+                    .filter(|qinv| qinv.as_voiced().interval_structure().is_legal())
+                    .count();
+                match count {
+                    1 => Some(FiberClass::ClassA),
+                    2 => Some(FiberClass::ClassB),
+                    _ => None,
                 }
-            }
-        }
-    }
-    result
+            })?;
+            Some((orbit, class))
+        })
+        .collect()
 }
 
 // The quartal perspective wraps the same quintal representative.
@@ -94,6 +90,7 @@ fn pc_chord_to_quartal_voiced(chord: &PcChord) -> Option<QuartalVoicedChord> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::quintal::classify_orbit;
 
     #[test]
     fn helper_round_trips_q777() {

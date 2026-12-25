@@ -6,7 +6,9 @@ Programs G07-1 through G07-3 and G07-5 use the empty default library feature set
 
 ## Start with the orbit and its actual representative
 
-The library's 228 legal four-PC sets form 14 T/I orbits. An `Orbit` label names one representative's three quintal stack steps, not every member's independently selected stack recipe. `classify_orbit` computes a target's T/I set orbit and finds the recognized representative. It returns `None` for an unrecognized set. `classify_all` skips those sets instead of returning an error. The underlying `group::orbit` works on any valid four-PC set; the named 14-orbit classification is limited to the legal OTH population.
+The library's 228 legal four-PC sets form 14 T/I orbits. An `Orbit` label names one representative's three quintal stack steps, not every member's independently selected stack recipe. `classify_orbit` looks up the target in a once-built index of the representatives' complete T/I images. It returns `None` for an unrecognized set. `classify_all` skips those sets instead of returning an error. The underlying `group::orbit` works on any valid four-PC set; the named 14-orbit classification is limited to the legal OTH population.
+
+Orbit size is the number of distinct indexed sets. Degree is checked across each orbit against the canonical BaseSpace graph on the first degree request. A shared degree does not imply a shared orbit.
 
 The quartal label is the reversed complement of that representative's quintal tuple. It denotes the same orbit of **sets**, not an assertion that independent quartal selection for every member chooses that exact traversal. The quartal enum delegates size and degree to its mapped quintal orbit.
 
@@ -29,7 +31,7 @@ The quartal label is the reversed complement of that representative's quintal tu
 
 “Major”, “minor”, “diminished” and “augmented” are the API's analogies for Q777, Q787, Q676 and Q686. They do not identify those four-PC sets as ordinary tertian triads. Similarly, landform names are the project's functional vocabulary. A declared “maximum stability” comment is not evidence of universal perceptual stability.
 
-Sources: [quintal orbit labels and metadata](../../../../crates/mt/src/quintal/orbit.rs#L15), [quartal bijection](../../../../crates/mt/src/quartal/orbit.rs#L131), [region mapping](../../../../crates/mt/src/quintal/functional.rs#L47). Tests: `test_orbit_sizes_match`, `test_orbit_degrees_match`, `test_orbit_representative_roundtrip` in [test_orbit.rs](../../../../crates/mt/tests/quintal/test_orbit.rs); [quartal orbit identity](../../../../crates/mt/tests/quartal/test_quartal_quintal_identity.rs#L34) and [all region mappings](../../../../crates/mt/tests/quartal/test_functional.rs#L14).
+Sources: [quintal orbit labels and metadata](../../../../crates/mt/src/quintal/orbit.rs#L25), [quartal bijection](../../../../crates/mt/src/quartal/orbit.rs#L131), [region mapping](../../../../crates/mt/src/quintal/functional.rs#L47). Tests: `test_orbit_sizes_match`, `test_orbit_degrees_match`, `test_orbit_representative_roundtrip` in [test_orbit.rs](../../../../crates/mt/tests/quintal/test_orbit.rs); [quartal orbit identity](../../../../crates/mt/tests/quartal/test_quartal_quintal_identity.rs#L34) and [all region mappings](../../../../crates/mt/tests/quartal/test_functional.rs#L14).
 
 ## Rotate the scale gaps, not the harmonic stack
 

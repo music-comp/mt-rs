@@ -8,6 +8,9 @@
 use std::collections::BTreeMap;
 use std::fmt;
 use std::str::FromStr;
+use std::sync::OnceLock;
+
+use music_comp_discrete_maths::finite::OrbitIndex;
 
 use super::group;
 use super::{IntervalStructure, PcChord};
@@ -99,24 +102,34 @@ impl Orbit {
     /// Possible values are 6, 12, or 24, determined by the chord's
     /// stabilizer subgroup within the T/I group.
     pub fn size(&self) -> usize {
-        match self {
-            Orbit::Q676 | Orbit::Q686 => 6,
-            Orbit::Q777 | Orbit::Q767 | Orbit::Q787 | Orbit::Q878 | Orbit::Q868 | Orbit::Q688 => 12,
-            Orbit::Q776 | Orbit::Q877 | Orbit::Q867 | Orbit::Q876 | Orbit::Q788 | Orbit::Q786 => 24,
-        }
+        catalogue()
+            .members(self)
+            .expect("every named orbit is nonempty")
+            .len()
     }
 
-    /// Returns the degree of each chord in this orbit within the base space.
+    /// Returns the common degree in the canonical base graph.
     ///
-    /// All chords in the same orbit have the same degree because the T/I
-    /// group preserves adjacency structure.
+    /// The first request builds the graph and checks every member of each
+    /// orbit. Later requests reuse the checked values.
     pub fn degree(&self) -> usize {
-        match self {
-            Orbit::Q767 | Orbit::Q676 | Orbit::Q878 | Orbit::Q868 | Orbit::Q867 | Orbit::Q788 => 4,
-            Orbit::Q776 | Orbit::Q876 => 5,
-            Orbit::Q877 | Orbit::Q786 | Orbit::Q688 => 6,
-            Orbit::Q777 | Orbit::Q787 | Orbit::Q686 => 8,
-        }
+        static DEGREES: OnceLock<BTreeMap<Orbit, usize>> = OnceLock::new();
+        DEGREES.get_or_init(|| {
+            let space = super::BaseSpace::new();
+            Orbit::all()
+                .iter()
+                .map(|&orbit| {
+                    let degree = catalogue()
+                        .invariant(&orbit, |chord| {
+                            space
+                                .degree(chord)
+                                .expect("named chord belongs to BaseSpace")
+                        })
+                        .expect("degree is constant on a named orbit");
+                    (orbit, degree)
+                })
+                .collect()
+        })[self]
     }
 
     /// Returns the tonal analogy for this orbit, if one exists.
@@ -157,35 +170,35 @@ pub(super) fn orbit_representative(orb: Orbit) -> PcChord {
         .to_pc_chord()
 }
 
-/// Classify a single chord into its orbit type.
+fn catalogue() -> &'static OrbitIndex<Orbit, PcChord> {
+    static CATALOGUE: OnceLock<OrbitIndex<Orbit, PcChord>> = OnceLock::new();
+    CATALOGUE.get_or_init(|| {
+        OrbitIndex::new(
+            Orbit::all()
+                .iter()
+                .map(|&orb| (orb, orbit_representative(orb))),
+            group::orbit,
+        )
+    })
+}
+
+/// Classify a chord using the named T/I orbits of legal quintal sets.
 ///
-/// Computes the full T/I orbit of the given chord, then checks which of
-/// the 14 known orbit representatives falls within that orbit. Returns
-/// `None` if the chord does not belong to any recognized orbit (which
-/// should not happen for legal quintal chords).
+/// Unrecognized sets return `None`. The immutable catalogue is built once.
 pub fn classify_orbit(chord: &PcChord) -> Option<Orbit> {
-    let orbit_chords = group::orbit(chord);
-    for &orb in Orbit::all() {
-        let rep = orbit_representative(orb);
-        if orbit_chords.contains(&rep) {
-            return Some(orb);
-        }
-    }
-    None
+    catalogue().lookup(chord).copied()
 }
 
 /// Partition a slice of chords by orbit.
 ///
-/// Returns a map from each `Orbit` to the vector of chords belonging to it.
-/// Chords that cannot be classified (non-legal chords) are silently skipped.
+/// Input order and duplicates are preserved within each bucket. Chords
+/// that cannot be classified are skipped.
 pub fn classify_all(chords: &[PcChord]) -> BTreeMap<Orbit, Vec<PcChord>> {
-    let mut map: BTreeMap<Orbit, Vec<PcChord>> = BTreeMap::new();
-    for &chord in chords {
-        if let Some(orb) = classify_orbit(&chord) {
-            map.entry(orb).or_default().push(chord);
-        }
-    }
-    map
+    catalogue()
+        .classify(chords.iter().copied())
+        .into_iter()
+        .map(|(&orbit, members)| (orbit, members))
+        .collect()
 }
 
 impl FromStr for Orbit {

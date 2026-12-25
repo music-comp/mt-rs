@@ -79,11 +79,6 @@ pub fn transform(chord: &Chord, op: NROperation) -> Result<Chord, NRError> {
 /// chords are not returned when an operation in the chain fails. An empty
 /// chain succeeds with a clone of the input and does not validate it.
 pub fn transform_chain(chord: &Chord, ops: &[NROperation]) -> Result<Vec<Chord>, NRError> {
-    let mut results = vec![chord.clone()];
-    let mut current = chord.clone();
-    for &op in ops {
-        current = transform(&current, op)?;
-        results.push(current.clone());
-    }
-    Ok(results)
+    music_comp_discrete_maths::finite::try_chain(chord.clone(), ops.iter().copied(), transform)
+        .map_err(|failure| failure.error)
 }

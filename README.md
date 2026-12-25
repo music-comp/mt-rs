@@ -654,6 +654,24 @@ Ok(())
 }
 ```
 
+### Sets, stacks and finite classification
+
+The inversion `I9` fixes the set C–G–D–A and reverses that ordered
+stack. The set alone does not identify the traversal.
+
+```rust
+use music_comp_mt::quintal::{classify_all, invert_transpose, Orbit, PcChord};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let set = PcChord::new([0, 7, 2, 9])?;
+    assert_eq!(invert_transpose(&set, 9), set);
+    let unrecognized = PcChord::new([0, 1, 2, 3])?;
+    let groups = classify_all(&[set, unrecognized, set]);
+    assert_eq!(groups[&Orbit::Q777], [set, set]);
+    Ok(())
+}
+```
+
 ### Quartal Perspective (Dual View)
 
 ```rust

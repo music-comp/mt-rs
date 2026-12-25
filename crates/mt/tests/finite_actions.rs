@@ -191,3 +191,66 @@ fn declared_representatives_and_modes_keep_first_rotation() {
         );
     }
 }
+
+#[test]
+fn catalogue_statistics_match_every_graph_vertex_and_preserve_groups() {
+    let space = quintal::BaseSpace::new();
+    let grouped = quintal::classify_all(space.chords());
+    assert_eq!(grouped.len(), 14);
+    for (&orbit, chords) in &grouped {
+        assert_eq!(orbit.size(), chords.len());
+        for chord in chords {
+            assert_eq!(space.degree(chord), Some(orbit.degree()));
+            for n in 0..12 {
+                assert_eq!(
+                    quintal::classify_orbit(&quintal::transpose(chord, n)),
+                    Some(orbit)
+                );
+                assert_eq!(
+                    quintal::classify_orbit(&quintal::invert_transpose(chord, n)),
+                    Some(orbit)
+                );
+            }
+        }
+    }
+    let a = PcChord::new([0, 2, 7, 9]).unwrap();
+    let b = PcChord::new([0, 1, 2, 3]).unwrap();
+    let c = PcChord::new([1, 3, 8, 10]).unwrap();
+    assert_eq!(
+        quintal::classify_all(&[c, b, a, c])[&Orbit::Q777],
+        [c, a, c]
+    );
+    assert_eq!(quintal::invert_transpose(&a, 9), a);
+    assert_eq!(
+        [0_i16, 7, 2, 9].map(|p| (9 - p).rem_euclid(12)),
+        [9, 2, 7, 0]
+    );
+}
+
+#[test]
+fn a_guarded_partial_musical_chain_stops_after_success() {
+    use music_comp_discrete_maths::finite::try_chain;
+    use music_comp_mt::chord::{Chord, Number, Quality};
+    use music_comp_mt::neo_riemannian::{transform, NROperation};
+    use music_comp_mt::note::{NoteLetter, Pitch};
+
+    let initial = Chord::new(Pitch::new(NoteLetter::C, 0), Quality::Major, Number::Triad);
+    let mut calls = 0;
+    let failure = try_chain(
+        initial,
+        [NROperation::P, NROperation::R, NROperation::L],
+        |chord, op| {
+            calls += 1;
+            if chord.quality() == Quality::Minor {
+                Err("minor excluded by this caller")
+            } else {
+                transform(chord, op).map_err(|_| "invalid chord")
+            }
+        },
+    )
+    .unwrap_err();
+    assert_eq!(
+        (failure.index, failure.error, calls),
+        (1, "minor excluded by this caller", 2)
+    );
+}

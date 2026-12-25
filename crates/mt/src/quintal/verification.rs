@@ -14,7 +14,7 @@ use std::collections::BTreeMap;
 use super::base_space::BaseSpace;
 use super::constructors::pc_chord_to_voiced;
 use super::fiber::{inversion_cycle, l1_distance};
-use super::orbit::{classify_orbit, Orbit};
+use super::orbit::{classify_all, Orbit};
 use super::types::{FiberClass, PcChord, VoicedChord};
 
 /// Which inversions (indices 0..3) of the voiced chord have legal quintal
@@ -159,16 +159,13 @@ pub fn verify_universal_l1_law(space: &BaseSpace) -> Result<(), Vec<PcChord>> {
 /// The expected result is 11 Class A orbits and 3 Class B orbits (Q676,
 /// Q686, Q688).
 pub fn verify_fiber_classes(space: &BaseSpace) -> BTreeMap<Orbit, FiberClass> {
-    let mut result = BTreeMap::new();
-    for &orb in Orbit::all() {
-        for &chord in space.chords() {
-            if classify_orbit(&chord) == Some(orb) {
-                if let Some(fc) = fiber_class(&chord) {
-                    result.insert(orb, fc);
-                    break;
-                }
-            }
-        }
-    }
-    result
+    classify_all(space.chords())
+        .into_iter()
+        .filter_map(|(orbit, chords)| {
+            chords
+                .iter()
+                .find_map(fiber_class)
+                .map(|class| (orbit, class))
+        })
+        .collect()
 }

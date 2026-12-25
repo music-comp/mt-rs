@@ -92,7 +92,13 @@ pub struct NaturalScale {
 
 pub(super) fn spell(letter: NoteLetter, pc: u8) -> Pitch {
     let natural = Pitch::new(letter, 0).as_u8();
-    let accidental = ((pitch_class_distance(natural, pc) + 6) % 12) as i8 - 6;
+    let accidental = music_comp_discrete_maths::cyclic::centred_distance(
+        12,
+        u32::from(natural),
+        u32::from(pc),
+        music_comp_discrete_maths::cyclic::HalfTurn::Negative,
+    )
+    .expect("pitch classes are canonical") as i8;
     if accidental.abs() > 2 {
         Pitch::from_u8(pc)
     } else {
@@ -220,5 +226,27 @@ impl OthSymbol {
             mode,
             pitches,
         })
+    }
+}
+
+#[cfg(test)]
+mod spelling_tests {
+    use super::*;
+
+    #[test]
+    fn every_letter_and_target_retains_the_original_spelling_rule() {
+        for index in 0..7 {
+            let letter = NoteLetter::from_index(index);
+            let natural = Pitch::new(letter, 0).as_u8();
+            for pc in 0..12 {
+                let delta = (i16::from(pc) - i16::from(natural) + 6).rem_euclid(12) - 6;
+                let expected = if delta.abs() > 2 {
+                    Pitch::from_u8(pc)
+                } else {
+                    Pitch::new(letter, delta as i8)
+                };
+                assert_eq!(spell(letter, pc), expected, "{letter} to {pc}");
+            }
+        }
     }
 }

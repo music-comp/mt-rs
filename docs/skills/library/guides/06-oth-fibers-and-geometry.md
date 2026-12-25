@@ -109,7 +109,7 @@ Sources: [cyclic action](../../../../crates/mt/src/quintal/fiber.rs#L205), [quar
 
 ## Separate T/I equivalence from stack duality
 
-PC transposition adds `n mod 12`; PC inversion maps `x` to `−x mod 12`. `invert_transpose` performs inversion followed by transposition. These operations return sorted sets. They preserve the implemented legality and adjacency relation, but they do not retain a spelled root, a selected traversal or a physical register. A T/I orbit contains sets, whereas a four-element fiber cycle contains physical voicings over one set.
+PC transposition adds `n mod 12`; PC inversion maps `x` to `−x mod 12`. `invert_transpose` performs inversion followed by transposition. These operations return sorted sets. They preserve the implemented legality and adjacency relation, but they do not retain a spelled root, a selected traversal or a physical register. A T/I orbit contains sets, whereas a four-element fiber cycle contains physical voicings over one set. The classifier indexes the complete images of the 14 named representatives once and skips unrecognized sets in grouped results.
 
 The stack dual is a different operation: reverse the chosen ordered PCs and switch kind. Its upward steps become `(12−i3, 12−i2, 12−i1)`. Independently selecting the lexicographically smallest quartal stack can choose another root. The `[0,1,6,7]` witness prevents a symmetric perfect-stack example from hiding that difference.
 
@@ -164,7 +164,7 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
 The quartal import of `PcChord` is the shared type. Its legacy `interval_structure()` still reports the selected **quintal** traversal. Use the explicit stack method or `pc_chord_quartal_intervals` for the named quartal reading. That helper and `quartal_root` use the selected-quintal dual; the quartal renderer uses independent quartal selection. These policies differ for 13 of the 228 sets. See the prior [sets and stacks guide](05-oth-sets-and-stacks.md) for construction and rendering tasks.
 
-Sources: [T/I operations](../../../../crates/mt/src/quintal/group.rs#L18), [classification](../../../../crates/mt/src/quintal/orbit.rs#L166), [selection policies](../../../../crates/mt/src/quintal/types.rs#L100), [dual operation](../../../../crates/mt/src/quintal/stack.rs#L202), [quartal helper](../../../../crates/mt/src/quartal/conversion.rs#L11). Tests: group/classification cases in [test_orbit.rs](../../../../crates/mt/tests/quintal/test_orbit.rs), `exhaustive_stack_selection_matches_independent_495_set_oracle` and altered-step cases in [test_stack_contract.rs](../../../../crates/mt/tests/quintal/test_stack_contract.rs#L145).
+Sources: [T/I operations](../../../../crates/mt/src/quintal/group.rs#L18), [classification](../../../../crates/mt/src/quintal/orbit.rs#L188), [selection policies](../../../../crates/mt/src/quintal/types.rs#L100), [dual operation](../../../../crates/mt/src/quintal/stack.rs#L202), [quartal helper](../../../../crates/mt/src/quartal/conversion.rs#L11). Tests: group/classification cases in [test_orbit.rs](../../../../crates/mt/tests/quintal/test_orbit.rs), `exhaustive_stack_selection_matches_independent_495_set_oracle` and altered-step cases in [test_stack_contract.rs](../../../../crates/mt/tests/quintal/test_stack_contract.rs#L145).
 
 ## Find all shortest PC routes, then decide how to voice them
 
