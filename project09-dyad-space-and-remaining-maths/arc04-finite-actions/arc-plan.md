@@ -20,6 +20,11 @@ Use 228 legal sets among 495 four-element subsets as the fixed musical catalogue
 
 Duncan authorised paired Arc04 only, locally in Autonomous Mode with expedited handoffs. OpenAI Codex. The coordinating chat owns programme design, arc plans, initial prompts and canonical integration. GPT-6.1 Sol High directs slice review and independently verifies results. GPT-6 Luna High implements both halves. No substitutions. A fresh Sol context at the arc gate checks the integrated release pair separately from the candidate review. Retain both verification and retrospective at both scales. Escalate material changes or the five-iteration limit. Stop at local Arc04. No further pushes, publication, tags, releases, manifest changes or later arcs. Root owns all four canonical worktrees. Use isolated candidate clones and exact Git archives. Preserve unrelated Project07 outputs. Any provider revision requires repinning and retesting the pair.
 
+## Slice disposition
+
+[Slice01](slice01-transformations/closing-report.md) delivered the signed distances, finite catalogue and partial chains in both libraries. [Independent review](slice01-transformations/cdc-verification.md) · [Retrospective](slice01-transformations/cdc-retrospective.md). A class label must never coalesce distinct orbits if the result is to describe the orbit partition. No further implementation slice is needed.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · Open the paired finite action increment.
+- 2026-12-25 · v1.1 · Record paired Slice01 and the complete-orbit and label assumptions.
