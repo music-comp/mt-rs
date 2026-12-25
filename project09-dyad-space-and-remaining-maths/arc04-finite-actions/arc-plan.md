@@ -24,6 +24,10 @@ Duncan authorised paired Arc04 only, locally in Autonomous Mode with expedited h
 
 [Slice01](slice01-transformations/closing-report.md) delivered the signed distances, finite catalogue and partial chains in both libraries. [Independent review](slice01-transformations/cdc-verification.md) · [Retrospective](slice01-transformations/cdc-retrospective.md). A class label must never coalesce distinct orbits if the result is to describe the orbit partition. No further implementation slice is needed.
 
+## Local close
+
+[Closing report](closing-report.md) · [Composition review](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Stop at this paired local endpoint.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · Open the paired finite action increment.

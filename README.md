@@ -1,6 +1,6 @@
 # mt-rs planning
 
-**[Project09 · DyadSpace and the remaining mathematics](project09-dyad-space-and-remaining-maths/project-plan.md)** · [Arc01 · Dyad compatibility, pushed](project09-dyad-space-and-remaining-maths/arc01-dyad-compatibility/closing-report.md) · [Arc02 · Held dyad paths, pushed](project09-dyad-space-and-remaining-maths/arc02-held-dyad-paths/closing-report.md) · [Arc03 · Dyadic reading frames, closed locally](project09-dyad-space-and-remaining-maths/arc03-dyadic-reading-frames/closing-report.md) · [Ledger](project09-dyad-space-and-remaining-maths/ledger.md)
+**[Project09 · DyadSpace and the remaining mathematics](project09-dyad-space-and-remaining-maths/project-plan.md)** · [Arc01 · Dyad compatibility, pushed](project09-dyad-space-and-remaining-maths/arc01-dyad-compatibility/closing-report.md) · [Arc02 · Held dyad paths, pushed](project09-dyad-space-and-remaining-maths/arc02-held-dyad-paths/closing-report.md) · [Arc03 · Dyadic reading frames, pushed](project09-dyad-space-and-remaining-maths/arc03-dyadic-reading-frames/closing-report.md) · [Arc04 · Finite actions, closed locally](project09-dyad-space-and-remaining-maths/arc04-finite-actions/closing-report.md) · [Ledger](project09-dyad-space-and-remaining-maths/ledger.md)
 
 **[Paired fixes completed locally](project08-discrete-maths-migration/arc07-full-fixes-pass/closing-report.md)** · [Open checks and release decisions](project08-discrete-maths-migration/backlog.md)
 
