@@ -1,5 +1,7 @@
 # Slice01 independent verification · mt-rs
 
+> **Archive note from the coordinator.** The review below uses the original temporary workspace names. The paths under sol and final, including relative paths to logs, refer to that run. The name slice-verify.md denotes the present cdc-verification.md. The durable matrix, scripts and independent clients are in discrete-maths planning, project02-remaining-maths/arc04-finite-actions/slice01-transformations/artifacts, in results.md and README.md. See also [the musical demonstration](artifacts/README.md).
+
 Sol, 25 December 2026. **Slice implementation and local delivery review pass. All four rows are done with reproduced or reconciled evidence.** This review does not close Arc04 or replace its fresh integrated composition review.
 
 Reviewed adopter `20208ff39f0d3c8e5981d9ac38ea552891f9ca47` against `d8fb58e4e5c3e5a9a00e00102bd29ae1107118a4`, paired with provider `1bfa7ed4e06366917add1433532d7e6c285614d9`. Initial candidate `aba887f64001d00b5014afe465141b4e25a1ddf0` differed from the final adopter only in one guide source anchor. Both projects' contracts, ledgers and all three issued prompts were read. Reviewed all changed source/tests/docs and traced the canonical spelling, BaseSpace construction, quartal identity and first-valid fibre classification paths.
