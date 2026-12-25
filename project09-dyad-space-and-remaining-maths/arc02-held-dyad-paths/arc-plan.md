@@ -12,6 +12,11 @@ Start from discrete-maths release/0.1.x a46a747a0a2c6034a7114f6289bcb81bff37591f
 
 One vertical slice per repository. First commit the general operation, then update all adopter pins and exercise the exact candidate. Repeat both checks after any provider revision. Isolate candidate clones, archives, Cargo state and targets. Root alone changes canonical worktrees. Keep unrelated Project07 files intact. Run locked stable and 1.91 checks, examples, coverage and extracted-package integration. Track registry availability separately. Compare original probes and CLI transcripts, and independently reproduce the held views against chord-space moves before local close. Defer temporal inference to Arc03.
 
+## Slice disposition
+
+[Slice01](slice01-induced-paths/closing-report.md) delivered the restriction and moving-partner queries together. [Independent review](slice01-induced-paths/cdc-verification.md) · [Retrospective](slice01-induced-paths/cdc-retrospective.md). Keep both the bypass and the true separator as controls for future route work. No further implementation slice is needed.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · Coordinate the induced graph and its first musical use.
+- 2026-12-25 · v1.1 · Record paired Slice01 and the distinction between shortest and unavoidable.
