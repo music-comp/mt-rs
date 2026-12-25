@@ -1,6 +1,6 @@
 ---
 project: project09-dyad-space-and-remaining-maths
-version: '1.2'
+version: '1.3'
 status: active
 depends-on: ["project08-discrete-maths-migration at Arc07 source baseline"]
 blocks: []
@@ -32,7 +32,7 @@ Each row describes a usable pair. This project owns the mt-rs column. The siblin
 | 05 · Constrained traversals and register | Directed admissible paths visiting each vertex once, coordinate projection, bounded uniform translations, repeated lifts and representatives. Use petgraph for supported graph operations. | Replace general permutation search, projection and register calculations in stack selection, fibre inversion and harmonisation. Preserve lexical first legal stack, voice order, MIDI bounds, duality and voicing. | Existing traversal, cyclic operations and the adopted finite primitives where needed. No general transport theory required. |
 | 06 · Constrained choice and remaining callers | Finite candidate indexing and filtering with multiplicity and stable order. Deliver remaining reusable kernels found across current and inherited sources. Use existing provider or standard primitives before adding wrappers. | Migrate candidate generation, harmony, set, interval, rhythmic and remaining callers as applicable. Remove redundant implementations, document every retained rule, complete public examples and exercise the combined library and CLI. | Existing optimisation and preceding public contracts. Reconcile original and final inventories together. Route newly found operations to the earliest relevant arc. |
 
-[Arc01 closed locally](arc01-dyad-compatibility/closing-report.md) after independent composition review. Preserve the distinction between lexical graph order and ranked musical answers. For the next handoff verify complete delivery of the required sections before CC edits. Arcs 03–06 await detailed planning and separate authority. Preserve open choices around timed input, grouping bounds, rests, simultaneous evidence and public result types for the owning arc. A sequence of pitch classes alone cannot establish what was sustained or heard. Use [the exercise](https://github.com/music-comp/discrete-maths/blob/cb67fe8fc57803264ae0d397b6a5ede022ad9792/project02-remaining-maths/artifacts/how-long.md) to test candidate groupings.
+[Arc01 closed locally](arc01-dyad-compatibility/closing-report.md) after independent composition review. Preserve the distinction between lexical graph order and ranked musical answers. For the next handoff verify complete delivery of the required sections before CC edits. [Arc02 closed locally](arc02-held-dyad-paths/closing-report.md) with both a genuine separator and a longer bypass. A formal route does not establish a sustained performance. Arcs 03–06 await detailed planning and separate authority. Preserve open choices around timed input, grouping bounds, rests, simultaneous evidence and public result types for the owning arc. A sequence of pitch classes alone cannot establish what was sustained or heard. Use [the exercise](https://github.com/music-comp/discrete-maths/blob/cb67fe8fc57803264ae0d397b6a5ede022ad9792/project02-remaining-maths/artifacts/how-long.md) to test candidate groupings.
 
 ## Delivery and acceptance
 
@@ -51,3 +51,4 @@ Plans live in mt-rs/.worktrees/planning/project09-dyad-space-and-remaining-maths
 - 2026-12-25 · v1.0 · Initial paired roadmap following the dyad findings and Duncan's choice to extract all reusable mathematics and adopt DyadSpace.
 - 2026-12-25 · v1.1 · Arc01 established the paired compatibility API and preserved prior outputs. Record local acceptance and the preflight correction. The six-arc scope is unchanged.
 - 2026-12-25 · v1.2 · Open local Arc02 after baseline CI. Test motion while one formal pair remains fixed.
+- 2026-12-25 · v1.3 · Close local Arc02 after independent composition. Retain temporal inference for Arc03.

@@ -16,6 +16,10 @@ One vertical slice per repository. First commit the general operation, then upda
 
 [Slice01](slice01-induced-paths/closing-report.md) delivered the restriction and moving-partner queries together. [Independent review](slice01-induced-paths/cdc-verification.md) · [Retrospective](slice01-induced-paths/cdc-retrospective.md). Keep both the bypass and the true separator as controls for future route work. No further implementation slice is needed.
 
+## Local close
+
+[Closing report](closing-report.md) · [Composition review](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Stop at this paired local endpoint.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · Coordinate the induced graph and its first musical use.

@@ -1,10 +1,10 @@
 # Paired Arc02 Slice01 CDC retrospective
 
-Sol, assigned CDC reviewer; 2026-12-25. Source binding: provider `d289b5e39af572d84fdafc9ba6f81d337f7ff028`, adopter `a14d71d15e627f5c074773c4616fb349b5ec3640`. This analysis covers both paired Slice01 assignments, Luna's implementation/readback and Sol's independent source/oracle/example review. Root's wider matrix is complete and both bound candidates are accepted in slice-verify.md. This retrospective records observations and does not substitute for that verification.
+Sol, assigned CDC reviewer; 2026-12-25. Source binding: provider `d289b5e39af572d84fdafc9ba6f81d337f7ff028`, adopter `a14d71d15e627f5c074773c4616fb349b5ec3640`. This analysis covers both paired Slice01 assignments, Luna's implementation/readback and Sol's independent source/oracle/example review. Root's wider matrix is complete and both bound candidates are accepted in [cdc-verification.md](cdc-verification.md). This retrospective records observations and does not substitute for that verification.
 
 ## Outcome
 
-The requested usable pair is present: compact induced graphs with reversible parent identity and individually mandatory internal vertices; the adopter holds one formal dyad while routing the other through semitone moves. Independent exact-SHA archives reproduce every small graph/subset and the full held catalogue, including the eight six-step C–G example and F–B♭ separator. Completed stable/MSRV gates, staged clients, baseline parity and coverage are attributed to root in `slice-verify.md`; Sol inspected their final results. All eight paired slice rows pass.
+The requested usable pair is present: compact induced graphs with reversible parent identity and individually mandatory internal vertices; the adopter holds one formal dyad while routing the other through semitone moves. Independent exact-SHA archives reproduce every small graph/subset and the full held catalogue, including the eight six-step C–G example and F–B♭ separator. Completed stable/MSRV gates, staged clients, baseline parity and coverage are attributed to root in [cdc-verification.md](cdc-verification.md); Sol inspected their final results. All eight paired slice rows pass.
 
 ## Observations and interpretation
 

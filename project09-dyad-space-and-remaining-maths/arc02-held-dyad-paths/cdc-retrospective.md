@@ -1,0 +1,23 @@
+# Paired Arc02 CDC retrospective
+
+Sol, assigned fresh CDC reviewer, 2026-12-25. This analysis covers the paired Arc02 close at provider `d289b5e39af572d84fdafc9ba6f81d337f7ff028` and adopter `a14d71d15e627f5c074773c4616fb349b5ec3640`, both Slice01 retrospectives, root's completed matrix and closure assembly, and a fresh integrated composition. The companion `cdc-verification.md` owns acceptance. Retrospective analysis does not establish comparative workflow effectiveness.
+
+## Outcome and observations
+
+The one-slice decomposition delivered a usable pair: an indexed graph can be compactly restricted and queried for individually unavoidable internal vertices; DyadSpace holds one formal pair while the other moves by semitone. Independent arc reproduction against the integrated release archives recovers every held view/move/query, the eight-route example and its unique separator. The fresh study matches the stored MIDI exactly. This closes the promised Arc02 capability rather than merely a packet of child reports.
+
+Both child retrospectives describe the same paired implementation, so they are one observation source, not two independent recurrences. Their useful mechanisms survived at arc scale: exact provider-first pinning, separate mathematical and delivery evidence, explicit compatibility/motion distinction, and the longer-bypass control. Fresh metadata confirms a real provider dependency; exact edges and query order prevent totals from hiding identity errors. No production correction iteration was necessary. This supports retaining these choices locally without proving they outperform another workflow.
+
+Two evidence-maintenance repairs emerged during close. Root caught a joined shell command in the retained replay and corrected it in provider planning `cc4d837`; root reran the final MIDI commands for both package outputs. The arc reviewer found obsolete scratch verification filenames in both child retrospectives; root repaired them, and the reviewer checked the corrected references. Source revisions were unchanged. These are separate repair observations, not a recurring production defect. The short final consumed-artifact check caught real issues; the record does not establish why they were introduced or estimate unobserved effort.
+
+The slice's dev/test rlib ambiguity remains visible in the portable replay, which now builds a clean dev-only client export. Fresh arc review used a dedicated external Cargo client and target and encountered no identity ambiguity. That is successful follow-through on the slice's isolation recommendation, within this one run. The recurring local shell-startup blocker was handled through the approved executor without changing configuration or source ownership.
+
+## Interpretation and follow-through
+
+The mathematical counterexample was especially useful: a common shortest-route point need not be unavoidable over all routes. Checking both that bypass and the actual F–B♭ separator tests the meaning of the new API. The compact restriction preserves parent identity, while petgraph supplies traversal/filtering/connectivity; a second line-graph store would add identity maintenance without a demonstrated need here.
+
+The prior advice to retain exact-SHA archives, actual dependency checks and explicit matrix attribution was followed and independently checked at arc close. The coverage watch remains open in its precise sense: all 30 public held views are connected, so the adopter's disconnected fallback has no real public fixture. Generic disconnected cases remain dynamic; the adapter mapping remains source-reviewed. No new public constructor is warranted solely for a coverage number.
+
+For the next separately authorized paired increment, root should carry forward the exact-pair acceptance binding and the clean client target. Check executable tails and final record references as consumed artifacts during close; avoid reconstructing unchanged matrices when the retained claims, revisions and conditions remain applicable. These are scoped recommendations for handoff authors and reviewers, not new framework requirements. Reassess usefulness if a future pair changes provider APIs, catalogue connectivity or toolchain conditions.
+
+Bubble-up is limited to DP02/MP02: keep deterministic route order, the bypass/separator contrast and the disconnected-domain limit visible. Temporal reading frames, listener perception, later extraction decisions, registry delivery and explicit project acceptance remain with their owners. No extra slice or scope reduction arose, and no broader framework change is justified by this single paired arc. The authorized endpoint is local Arc02; stop after reporting closure.
