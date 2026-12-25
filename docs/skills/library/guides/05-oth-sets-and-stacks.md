@@ -202,3 +202,31 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 Stack input validation checks PC range before duplicates before steps. Raw recipes are checked before modular accumulation, so 19 is an illegal raw step, not silently normalized to 7. Physical validation checks finite MIDI before strict order. Projection and OTH membership are later checks. Under serde, named PcStack wire preserves kind and ordered PCs while validating its invariant; sorted PcChord wire canonicalizes valid PC order. These are separate data shapes.
 
 Owners: [sets/physical carriers](../../../../crates/mt/src/quintal/types.rs), [stacks](../../../../crates/mt/src/quintal/stack.rs), [scientific quintal roots](../../../../crates/mt/src/quintal/constructors.rs), [quartal constructors](../../../../crates/mt/src/quartal/constructors.rs), [quartal conversion policy](../../../../crates/mt/src/quartal/conversion.rs), [rendering](../../../../crates/mt/src/quartal/display.rs). Main discriminating tests: [stack contract](../../../../crates/mt/tests/quintal/test_stack_contract.rs), especially stack_order_and_set_order_are_separate, physical_direction_is_not_stack_duality, exhaustive_stack_selection_matches_independent_495_set_oracle and scientific_octave_contract tests; [quartal roots](../../../../crates/mt/tests/quartal/test_root_constructors.rs).
+
+## Comparing a six-event study
+
+Play C–G, G–D, A–E, E–B, B–F♯, D–A in that order.
+The four pure comparisons below use the original event indices. A gap in
+indices carries no claim about elapsed time or what the listener hears.
+The finite generating stack C G D A E B F♯ also has two reading frames,
+with F♯ and C respectively left over at their boundaries.
+
+```rust
+use music_comp_mt::oth::{DyadSequence, DyadSpace, PcDyad};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let sequence = DyadSequence::new([
+        PcDyad::new([0, 7])?, PcDyad::new([7, 2])?,
+        PcDyad::new([9, 4])?, PcDyad::new([4, 11])?,
+        PcDyad::new([11, 6])?, PcDyad::new([2, 9])?,
+    ]);
+    let space = DyadSpace::default();
+    let pure: Vec<_> = space.within_gap(&sequence, usize::MAX)
+        .into_iter().filter(|r| r.is_pure()).map(|r| r.indices).collect();
+    assert_eq!(pure, [[0, 5], [1, 2], [2, 4], [3, 5]]);
+    let frames = space.reading_frames(&[0, 7, 2, 9, 4, 11, 6])?;
+    assert_eq!(frames[0].leftovers, [6]);
+    assert_eq!(frames[1].leftovers, [0]);
+    Ok(())
+}
+```

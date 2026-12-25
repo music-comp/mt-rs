@@ -66,15 +66,7 @@ impl Dyad {
     /// The dyad must be a formal pair in the parent, in either orientation.
     #[must_use]
     pub fn parents(self) -> Vec<OthSymbol> {
-        let space = DyadSpace::new();
-        let key = PcDyad::from(self);
-        let mut parents: Vec<_> = space
-            .neighbours(key)
-            .into_iter()
-            .map(|other| space.symbol(key, other).expect("formal edge"))
-            .collect();
-        parents.sort_by_key(|s| !is_pure(*s));
-        parents
+        DyadSpace::default().parents(PcDyad::from(self))
     }
 }
 
@@ -191,16 +183,21 @@ impl DyadPair {
     /// then ascending shared pitch classes. These are possible derivations.
     #[must_use]
     pub fn lineages(self) -> Vec<DyadLineage> {
-        let space = DyadSpace::new();
         let [lower, upper] = self.0.map(PcDyad::from);
-        let mut paths: Vec<_> = space
+        DyadSpace::default().lineages(lower, upper)
+    }
+}
+
+impl DyadSpace {
+    pub(super) fn lineages(&self, lower: PcDyad, upper: PcDyad) -> Vec<DyadLineage> {
+        let mut paths: Vec<_> = self
             .common_neighbours(lower, upper)
             .into_iter()
             .map(|shared| DyadLineage {
                 shared: shared.pcs(),
                 parents: [
-                    space.symbol(lower, shared).expect("formal edge"),
-                    space.symbol(upper, shared).expect("formal edge"),
+                    self.symbol(lower, shared).expect("formal edge"),
+                    self.symbol(upper, shared).expect("formal edge"),
                 ],
             })
             .collect();
@@ -241,7 +238,7 @@ impl DyadLineage {
     }
 }
 
-fn is_pure(symbol: OthSymbol) -> bool {
+pub(super) fn is_pure(symbol: OthSymbol) -> bool {
     matches!(
         symbol.stack().intervals_upward_mod12(),
         [7, 7, 7] | [5, 5, 5]

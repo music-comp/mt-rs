@@ -14,15 +14,19 @@
 //! ```
 
 mod dyad;
+mod dyad_sequence;
 mod dyad_space;
 mod held_dyad_space;
 mod identify;
 mod jazz;
+mod reading_frames;
 pub use dyad::{Dyad, DyadLineage, DyadPair};
+pub use dyad_sequence::{Connector, DyadEvent, DyadReading, DyadSequence, SequenceError};
 pub use dyad_space::{DyadSpace, PcDyad};
 pub use held_dyad_space::{HeldDyadError, HeldDyadSpace};
 pub use identify::{NaturalScale, OthReading};
 pub use jazz::JazzStyle;
+pub use reading_frames::{IndexedDyad, ReadingFrame};
 
 use crate::note::{NoteLetter, Pitch};
 use crate::quintal::{t1, t_minus1, PcStack, QuintalError, StackError, StackKind, VoicedChord};

@@ -1024,6 +1024,32 @@ For **C⟨5 ♭3 ♭4⟩** the compatible parents are A♭ major and F harmonic 
 Altered stacks get every matching parent from the OTH scale library, with
 no preferred mode. The search uses the actual notes in their transposition.
 
+#### Reading dyads across time
+
+The moving pairs D–A, A–E, E–B and B–F♯ share a note at each
+adjacent attack. Connecting alternate observations recovers the D and A fifth
+stacks. C–G and E–B also give the Cmaj7 collection without a formal edge.
+The G–D pair in the generating stack is a possible reconstruction, and the
+sequence below contains only the four supplied observations.
+
+```rust
+use music_comp_mt::oth::{DyadSequence, DyadSpace, PcDyad};
+use std::num::NonZeroUsize;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let sequence = DyadSequence::new([
+        PcDyad::new([2, 9])?, PcDyad::new([9, 4])?,
+        PcDyad::new([4, 11])?, PcDyad::new([11, 6])?,
+    ]);
+    let space = DyadSpace::default();
+    assert!(space.implied_chords(&sequence).iter().all(|r| r.chord.is_none()));
+    let alternate = space.at_stride(&sequence, NonZeroUsize::new(2).unwrap());
+    assert_eq!(alternate.len(), 2);
+    assert!(alternate.iter().all(|r| r.is_pure()));
+    Ok(())
+}
+```
+
 ### Borrowing two dyads
 
 Square brackets describe a two-note stack. In **`G[4]|B[4]`** the lower

@@ -1,7 +1,7 @@
 # Developing against the discrete-maths candidate
 
 The library depends on `music-comp-discrete-maths` 0.1.0. For this development
-candidate, use provider commit `d289b5e39af572d84fdafc9ba6f81d337f7ff028`.
+candidate, use provider commit `29e18aec828837c27ad007393bc532d0f360384b`.
 The adopter identity is the local commit containing this document. Record it
 with `git rev-parse HEAD` from the adopter checkout. The checked-in lock
 contains a path-resolved development dependency. A registry release lock and
@@ -21,7 +21,7 @@ the same subshell after the configuration step.
 (
     set -eu
     provider=/absolute/path/to/discrete-maths
-    test "$(git -C "$provider" rev-parse HEAD)" = d289b5e39af572d84fdafc9ba6f81d337f7ff028
+    test "$(git -C "$provider" rev-parse HEAD)" = 29e18aec828837c27ad007393bc532d0f360384b
     test -z "$(git -C "$provider" status --porcelain)"
     test -z "$(git status --porcelain)"
     test ! -e .cargo/config && test ! -e .cargo/config.toml

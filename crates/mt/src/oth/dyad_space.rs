@@ -157,6 +157,18 @@ impl DyadSpace {
             .collect()
     }
 
+    /// All selected parent symbols, pure stacks first, then lexical neighbour order.
+    #[must_use]
+    pub fn parents(&self, dyad: PcDyad) -> Vec<OthSymbol> {
+        let mut parents: Vec<_> = self
+            .neighbours(dyad)
+            .into_iter()
+            .map(|other| self.symbol(dyad, other).expect("formal edge"))
+            .collect();
+        parents.sort_by_key(|s| !super::dyad::is_pure(*s));
+        parents
+    }
+
     /// The four-note set for a formal edge, or `None` for any non-edge.
     #[must_use]
     pub fn chord(&self, x: PcDyad, y: PcDyad) -> Option<PcChord> {
