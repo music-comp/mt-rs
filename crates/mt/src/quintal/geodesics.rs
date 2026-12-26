@@ -5,8 +5,9 @@
 //! ("passing") chords, and compute the full geodesic-distribution profile
 //! from a single source.
 
+use music_comp_discrete_maths::choice::{max_positions, IncidenceIndex};
 use std::cmp::Reverse;
-use std::collections::{BTreeMap, HashMap};
+use std::collections::HashMap;
 
 use super::base_space::BaseSpace;
 use super::orbit::{classify_orbit, Orbit};
@@ -269,51 +270,6 @@ pub fn geodesic_distribution(space: &BaseSpace, source: &PcChord) -> Option<Geod
         geodesic_counts,
     } = distances_and_geodesic_counts(space, source)?;
 
-    // Bucket targets by distance, excluding the source (distance 0).
-    let mut by_distance: BTreeMap<u8, Vec<PcChord>> = BTreeMap::new();
-    for (chord, &d) in &distances {
-        if d == 0 {
-            continue;
-        }
-        by_distance.entry(d).or_default().push(*chord);
-    }
-
-    let buckets: Vec<GeodesicBucket> = by_distance
-        .iter()
-        .map(|(&distance, members)| {
-            let chords_at_d = members.len();
-            let sum_geodesics: u64 = members.iter().map(|c| geodesic_counts[c]).sum();
-            let avg_geodesics = sum_geodesics as f64 / chords_at_d as f64;
-            let max_geodesics = members
-                .iter()
-                .map(|c| geodesic_counts[c])
-                .max()
-                .expect("bucket is non-empty by construction");
-
-            let mut max_chords: Vec<(PcChord, Orbit)> = members
-                .iter()
-                .filter(|c| geodesic_counts[*c] == max_geodesics)
-                .map(|c| {
-                    let orbit =
-                        classify_orbit(c).expect("BaseSpace chords are always classifiable");
-                    (*c, orbit)
-                })
-                .collect();
-            max_chords.sort_by_key(|(c, _)| c.pcs());
-
-            GeodesicBucket {
-                distance,
-                chords_at_d,
-                avg_geodesics,
-                max_geodesics,
-                max_chords,
-            }
-        })
-        .collect();
-
-    let eccentricity = buckets.last().map(|b| b.distance).unwrap_or(0);
-    let reachable_chords: usize = buckets.iter().map(|b| b.chords_at_d).sum();
-
     let mut per_chord: Vec<GeodesicProfileEntry> = distances
         .iter()
         .filter(|(_, &distance)| distance != 0)
@@ -325,6 +281,39 @@ pub fn geodesic_distribution(space: &BaseSpace, source: &PcChord) -> Option<Geod
         })
         .collect();
     per_chord.sort_by_key(|e| (e.distance, Reverse(e.geodesic_count), e.chord.pcs()));
+
+    let by_distance = IncidenceIndex::new(per_chord.iter().map(|entry| [entry.distance]));
+    let buckets: Vec<GeodesicBucket> = by_distance
+        .groups()
+        .map(|(&distance, members)| {
+            let counts: Vec<_> = members
+                .iter()
+                .map(|&i| per_chord[i].geodesic_count)
+                .collect();
+            let chords_at_d = counts.len();
+            let sum_geodesics: u128 = counts.iter().map(|&count| u128::from(count)).sum();
+            let avg_geodesics = sum_geodesics as f64 / chords_at_d as f64;
+            let winners = max_positions(&counts);
+            let max_geodesics = counts[winners[0]];
+            // Equal counts already follow ascending chord order in per_chord.
+            let max_chords: Vec<_> = winners
+                .iter()
+                .map(|&i| {
+                    let entry = &per_chord[members[i]];
+                    (entry.chord, entry.orbit)
+                })
+                .collect();
+            GeodesicBucket {
+                distance,
+                chords_at_d,
+                avg_geodesics,
+                max_geodesics,
+                max_chords,
+            }
+        })
+        .collect();
+    let eccentricity = buckets.last().map(|b| b.distance).unwrap_or(0);
+    let reachable_chords = per_chord.len();
 
     Some(GeodesicDistribution {
         source: *source,

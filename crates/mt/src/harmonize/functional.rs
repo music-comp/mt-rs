@@ -53,11 +53,7 @@ pub fn match_functional_pathways(harmonization: &Harmonization) -> Vec<MatchedPa
     let mut matches = Vec::new();
     for &pathway in Pathway::all() {
         let pattern = pathway.region_sequence();
-        if pattern.len() > regions.len() {
-            continue;
-        }
-        for i in 0..=regions.len() - pattern.len() {
-            let window = &regions[i..i + pattern.len()];
+        for (i, window) in regions.windows(pattern.len()).enumerate() {
             let matched = window
                 .iter()
                 .zip(pattern.iter())
@@ -123,18 +119,15 @@ pub fn classify_trajectory(harmonization: &Harmonization) -> Trajectory {
         return Trajectory::Traverse;
     }
 
-    let all_equal = degrees.windows(2).all(|w| w[0] == w[1]);
-    if all_equal {
+    if degrees.iter().all(|degree| *degree == degrees[0]) {
         return Trajectory::Traverse;
     }
 
-    let non_decreasing = degrees.windows(2).all(|w| w[0] <= w[1]);
-    if non_decreasing {
+    if degrees.is_sorted() {
         return Trajectory::Ascent;
     }
 
-    let non_increasing = degrees.windows(2).all(|w| w[0] >= w[1]);
-    if non_increasing {
+    if degrees.iter().rev().is_sorted() {
         return Trajectory::Descent;
     }
 

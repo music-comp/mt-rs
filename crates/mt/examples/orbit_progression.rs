@@ -165,12 +165,23 @@ fn midi_to_name(midi: u8) -> String {
 /// tuple outside MIDI range is the expected finite-search absence (`Ok(None)`).
 fn translate_bottom(chord: &VoicedChord, target: u8) -> Result<Option<VoicedChord>, ExampleError> {
     let pitches = chord.pitches();
-    let delta = i16::from(target) - i16::from(pitches[0]);
-    let wide = pitches.map(|pitch| i16::from(pitch) + delta);
-    if wide.iter().any(|pitch| !(0..=127).contains(pitch)) {
-        return Ok(None);
-    }
-    let translated = wide.map(|pitch| pitch as u8);
+    let translated = match music_comp_discrete_maths::geometry::align(
+        pitches.map(i64::from),
+        0,
+        i64::from(target),
+        0..=127,
+    ) {
+        Ok(translated) => translated.map(|pitch| pitch as u8),
+        Err(music_comp_discrete_maths::geometry::GeometryError::OutOfBounds { .. }) => {
+            return Ok(None)
+        }
+        Err(source) => {
+            return Err(ExampleError::Domain {
+                context: "translate bottom voice".to_owned(),
+                source: Box::new(source),
+            })
+        }
+    };
     VoicedChord::new(translated)
         .map(Some)
         .map_err(|source| ExampleError::Domain {

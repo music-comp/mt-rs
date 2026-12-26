@@ -1,8 +1,27 @@
 use crate::note::transpose_pitch_class;
 use crate::quartal::{quartal_inversion_cycle, quartal_root};
 use crate::quintal::{inversion_cycle, quintal_root, BaseSpace, VoicedChord};
+use music_comp_discrete_maths::choice::IncidenceIndex;
 
 use super::{DualityScope, HarmonizeError};
+
+// Keep the canonical base positions, including distinct recipes with equal
+// pitch-class membership. Build once for the entire melody.
+pub(crate) struct CandidateIndex<'a> {
+    space: &'a BaseSpace,
+    by_pitch_class: IncidenceIndex<u8>,
+}
+
+impl<'a> CandidateIndex<'a> {
+    pub(crate) fn new(space: &'a BaseSpace) -> Self {
+        let index = Self {
+            space,
+            by_pitch_class: IncidenceIndex::new(space.chords().iter().map(|c| c.pcs())),
+        };
+        debug_assert_eq!(index.by_pitch_class.row_count(), space.len());
+        index
+    }
+}
 
 // Project a validated MIDI coordinate from canonical pitch-class zero.
 // Physical voice shifts remain signed and are checked separately.
@@ -21,7 +40,7 @@ fn midi_pitch_class(midi: u8) -> u8 {
 pub(crate) fn candidates_for_top(
     target_top_midi: u8,
     duality: DualityScope,
-    space: &BaseSpace,
+    index: &CandidateIndex<'_>,
     position: usize,
 ) -> Result<Vec<VoicedChord>, HarmonizeError> {
     if target_top_midi > 127 {
@@ -42,10 +61,8 @@ pub(crate) fn candidates_for_top(
     let target_pc = midi_pitch_class(target_top_midi);
     let mut candidates = Vec::new();
 
-    for pc_chord in space.chords() {
-        if !pc_chord.pcs().contains(&target_pc) {
-            continue;
-        }
+    for &source in index.by_pitch_class.positions(&target_pc) {
+        let pc_chord = &index.space.chords()[source];
 
         if matches!(duality, DualityScope::QuintalOnly | DualityScope::Both) {
             let q_root = quintal_root(pc_chord, BASE_OCTAVE)
@@ -135,6 +152,92 @@ pub(crate) fn shift_to_top(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    // Direct scan of the historical base-space order, independent of the index.
+    fn scan_candidates(
+        target: u8,
+        scope: DualityScope,
+        space: &BaseSpace,
+        position: usize,
+    ) -> Result<Vec<VoicedChord>, HarmonizeError> {
+        if target > 127 {
+            return Err(HarmonizeError::TargetMidiOutOfRange {
+                position,
+                target_midi: i16::from(target),
+            });
+        }
+        let pc = target % 12;
+        let mut result = Vec::new();
+        for chord in space
+            .chords()
+            .iter()
+            .filter(|chord| chord.pcs().contains(&pc))
+        {
+            if matches!(scope, DualityScope::QuintalOnly | DualityScope::Both) {
+                let root = quintal_root(chord, 3)
+                    .map_err(|source| HarmonizeError::QuintalOperation { position, source })?;
+                for inv in inversion_cycle(&root)
+                    .map_err(|source| HarmonizeError::QuintalOperation { position, source })?
+                {
+                    if inv.pitches()[3] % 12 == pc {
+                        if let Some(placed) = shift_to_top(&inv, target, position)? {
+                            result.push(placed);
+                        }
+                        break;
+                    }
+                }
+            }
+            if matches!(scope, DualityScope::QuartalOnly | DualityScope::Both) {
+                let root = quartal_root(chord, 3)
+                    .map_err(|source| HarmonizeError::QuartalOperation { position, source })?;
+                for inv in quartal_inversion_cycle(&root)
+                    .map_err(|source| HarmonizeError::QuartalOperation { position, source })?
+                {
+                    if inv.pitches()[3] % 12 == pc {
+                        if let Some(placed) = shift_to_top(inv.as_voiced(), target, position)? {
+                            result.push(placed);
+                        }
+                        break;
+                    }
+                }
+            }
+        }
+        Ok(result)
+    }
+
+    #[test]
+    fn indexed_candidates_match_complete_direct_scan() {
+        let space = BaseSpace::new();
+        let index = CandidateIndex::new(&space);
+        for scope in [
+            DualityScope::QuintalOnly,
+            DualityScope::QuartalOnly,
+            DualityScope::Both,
+        ] {
+            for target in 0..=127 {
+                let actual = candidates_for_top(target, scope, &index, 7).unwrap();
+                let expected = scan_candidates(target, scope, &space, 7).unwrap();
+                assert_eq!(
+                    actual.iter().map(VoicedChord::pitches).collect::<Vec<_>>(),
+                    expected
+                        .iter()
+                        .map(VoicedChord::pitches)
+                        .collect::<Vec<_>>(),
+                    "target {target}"
+                );
+            }
+            for target in 128..=u8::MAX {
+                for result in [
+                    candidates_for_top(target, scope, &index, 7),
+                    scan_candidates(target, scope, &space, 7),
+                ] {
+                    assert!(
+                        matches!(result, Err(HarmonizeError::TargetMidiOutOfRange { position: 7, target_midi }) if target_midi == i16::from(target))
+                    );
+                }
+            }
+        }
+    }
 
     #[test]
     fn harmonization_contract_test_shift_identity() {
@@ -247,7 +350,8 @@ mod tests {
     #[test]
     fn harmonization_contract_test_quintal_only_76_candidates() {
         let space = BaseSpace::new();
-        let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &space, 0).unwrap();
+        let index = CandidateIndex::new(&space);
+        let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &index, 0).unwrap();
         assert_eq!(candidates.len(), 76);
         for c in &candidates {
             assert_eq!(c.pitches()[3], 60);
@@ -257,7 +361,8 @@ mod tests {
     #[test]
     fn harmonization_contract_test_quartal_only_76_candidates() {
         let space = BaseSpace::new();
-        let candidates = candidates_for_top(60, DualityScope::QuartalOnly, &space, 0).unwrap();
+        let index = CandidateIndex::new(&space);
+        let candidates = candidates_for_top(60, DualityScope::QuartalOnly, &index, 0).unwrap();
         assert_eq!(candidates.len(), 76);
         for c in &candidates {
             assert_eq!(c.pitches()[3], 60);
@@ -268,7 +373,8 @@ mod tests {
     fn harmonization_contract_test_both_152_distinct() {
         use std::collections::BTreeSet;
         let space = BaseSpace::new();
-        let candidates = candidates_for_top(60, DualityScope::Both, &space, 0).unwrap();
+        let index = CandidateIndex::new(&space);
+        let candidates = candidates_for_top(60, DualityScope::Both, &index, 0).unwrap();
         assert_eq!(candidates.len(), 152);
         let unique: BTreeSet<_> = candidates.iter().map(|c| c.pitches()).collect();
         assert_eq!(unique.len(), 152);
@@ -278,7 +384,8 @@ mod tests {
     fn harmonization_contract_test_specific_chord_cgda() {
         use std::collections::BTreeSet;
         let space = BaseSpace::new();
-        let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &space, 0).unwrap();
+        let index = CandidateIndex::new(&space);
+        let candidates = candidates_for_top(60, DualityScope::QuintalOnly, &index, 0).unwrap();
         let cgda = candidates
             .iter()
             .find(|c| {
@@ -292,9 +399,10 @@ mod tests {
     #[test]
     fn harmonization_contract_low_target_layer_filters_only_finite_placement() {
         let space = BaseSpace::new();
-        let quintal = candidates_for_top(14, DualityScope::QuintalOnly, &space, 0).unwrap();
-        let quartal = candidates_for_top(14, DualityScope::QuartalOnly, &space, 0).unwrap();
-        let both = candidates_for_top(14, DualityScope::Both, &space, 0).unwrap();
+        let index = CandidateIndex::new(&space);
+        let quintal = candidates_for_top(14, DualityScope::QuintalOnly, &index, 0).unwrap();
+        let quartal = candidates_for_top(14, DualityScope::QuartalOnly, &index, 0).unwrap();
+        let both = candidates_for_top(14, DualityScope::Both, &index, 0).unwrap();
         assert!(quintal.is_empty());
         assert_eq!(quartal.len(), 31);
         assert_eq!(quartal[0].pitches(), [0, 4, 6, 14]);
@@ -350,10 +458,11 @@ mod tests {
     fn invalid_targets_precede_projection_and_placement() {
         let chord = VoicedChord::new([0, 4, 6, 14]).unwrap();
         let space = BaseSpace::new();
+        let index = CandidateIndex::new(&space);
         for target in 128..=u8::MAX {
             for result in [
                 shift_to_top(&chord, target, 9).map(|_| ()),
-                candidates_for_top(target, DualityScope::Both, &space, 9).map(|_| ()),
+                candidates_for_top(target, DualityScope::Both, &index, 9).map(|_| ()),
             ] {
                 assert!(matches!(result, Err(HarmonizeError::TargetMidiOutOfRange {
                     position: 9, target_midi

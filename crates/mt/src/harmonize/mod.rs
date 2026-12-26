@@ -564,10 +564,11 @@ pub fn harmonize_melody(
     }
 
     let space = crate::quintal::BaseSpace::new();
+    let index = candidates::CandidateIndex::new(&space);
 
     let mut layers: Vec<Vec<VoicedChord>> = Vec::with_capacity(targets.len());
     for (pos, &target) in targets.iter().enumerate() {
-        let cands = candidates::candidates_for_top(target, options.duality, &space, pos)?;
+        let cands = candidates::candidates_for_top(target, options.duality, &index, pos)?;
         if cands.is_empty() {
             return Err(HarmonizeError::NoCandidatesForPosition {
                 position: pos,

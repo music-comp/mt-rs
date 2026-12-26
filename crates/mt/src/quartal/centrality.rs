@@ -7,8 +7,8 @@
 //! callers can read centrality in their native vocabulary without
 //! quintal-side conversion at every call site.
 
+use music_comp_discrete_maths::choice::{max_positions_by, IncidenceIndex};
 use std::cmp::Ordering;
-use std::collections::HashMap;
 
 use crate::quintal::{betweenness_centrality, classify_orbit, saddle_chords, BaseSpace, PcChord};
 
@@ -94,22 +94,25 @@ pub fn quartal_saddle_chords(space: &BaseSpace) -> Vec<(PcChord, QuartalInterval
 pub fn quartal_orbits_by_betweenness(space: &BaseSpace) -> Vec<(QuartalOrbit, f64)> {
     let bc = betweenness_centrality(space);
 
-    let mut max_per_orbit: HashMap<QuartalOrbit, f64> = HashMap::new();
-    for (chord, value) in &bc {
-        if let Some(orb) = classify_orbit(chord) {
-            let q_orb = QuartalOrbit::from_quintal(&orb);
-            max_per_orbit
-                .entry(q_orb)
-                .and_modify(|cur| {
-                    if *value > *cur {
-                        *cur = *value;
-                    }
-                })
-                .or_insert(*value);
-        }
-    }
-
-    let mut ranked: Vec<(QuartalOrbit, f64)> = max_per_orbit.into_iter().collect();
+    let members: Vec<_> = bc
+        .iter()
+        .filter_map(|(chord, &value)| {
+            classify_orbit(chord).map(|orbit| (QuartalOrbit::from_quintal(&orbit), value))
+        })
+        .collect();
+    let by_orbit = IncidenceIndex::new(members.iter().map(|&(orbit, _)| [orbit]));
+    let mut ranked: Vec<_> = by_orbit
+        .groups()
+        .map(|(&orbit, positions)| {
+            let maxima = max_positions_by(positions, |&a, &b| {
+                members[a]
+                    .1
+                    .partial_cmp(&members[b].1)
+                    .unwrap_or(Ordering::Equal)
+            });
+            (orbit, members[positions[maxima[0]]].1)
+        })
+        .collect();
     ranked.sort_by(|a, b| {
         b.1.partial_cmp(&a.1)
             .unwrap_or(Ordering::Equal)

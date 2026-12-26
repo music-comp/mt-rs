@@ -468,6 +468,27 @@ strictly ascending MIDI `VoicedChord` values. Its minimum assignment cost
 equals positional `quintal::l1_distance` for every such pair, because rank
 pairing minimizes one-dimensional absolute distance. Both use the discrete-maths positional adapter; the library retains musical validation and spelling.
 
+## Indexed harmonization candidates
+
+The harmonizer indexes the base space by pitch class once per melody.
+Candidate positions retain base-space order and the quintal-before-quartal
+order for each chord. Ranking preserves distinct occurrences at the K boundary.
+
+```rust
+// indexed-harmonization-example
+use music_comp_mt::harmonize::{harmonize_melody, DualityScope, HarmonizeOptions, MelodyInput};
+
+let options = HarmonizeOptions {
+    top_voice_offset: 0,
+    duality: DualityScope::Both,
+    k: 2,
+    ..HarmonizeOptions::default()
+};
+let paths = harmonize_melody(MelodyInput::Pitches(vec![60, 64]), options).unwrap();
+assert_eq!(paths.len(), 2);
+assert_eq!(paths[0].chords()[1].pitches()[3], 64);
+```
+
 ## Examples
 
 ### Harmony Analysis
