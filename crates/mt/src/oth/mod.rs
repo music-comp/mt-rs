@@ -191,11 +191,15 @@ impl OthSymbol {
         };
         for _ in 0..4 {
             if v.pitches()[0] % 12 == self.bass.as_u8() {
-                let shift = 12 * (i16::from(bass_octave) + 1) + i16::from(self.bass.as_u8())
-                    - i16::from(v.pitches()[0]);
-                return Ok(VoicedChord::from_signed(
-                    v.pitches().map(|p| i16::from(p) + shift),
-                )?);
+                let target = 12 * (i64::from(bass_octave) + 1) + i64::from(self.bass.as_u8());
+                let shifted = music_comp_discrete_maths::geometry::align(
+                    v.pitches().map(i64::from),
+                    0,
+                    target,
+                    0..=127,
+                )
+                .map_err(crate::quintal::geometry_error)?;
+                return Ok(VoicedChord::from_signed(shifted.map(|p| p as i16))?);
             }
             v = advance(&v)?;
         }

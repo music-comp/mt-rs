@@ -7,7 +7,7 @@
 //! tuples, including the uniform octave relation between opposite directions.
 
 use super::base_space::BaseSpace;
-use super::fiber::{inversion_cycle, t_minus1};
+use super::fiber::{inversion_cycle, inversion_cycle_in_direction};
 use super::orbit::{classify_orbit, Orbit};
 use super::types::{IntervalStructure, VoicedChord};
 
@@ -46,10 +46,7 @@ pub fn reverse_interval_structure(is: &IntervalStructure) -> IntervalStructure {
 ///
 pub fn t1_reversal_equivalence(chord: &VoicedChord) -> Result<bool, super::QuintalError> {
     let up = inversion_cycle(chord)?;
-    let mut down = [*chord; 4];
-    for k in 1..4 {
-        down[k] = t_minus1(&down[k - 1])?;
-    }
+    let down = inversion_cycle_in_direction(chord, false)?;
     Ok(physical_reversal_matches(&up, &down))
 }
 

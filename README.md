@@ -888,6 +888,23 @@ Bass as root: Gsus4(add9)
 Stack root: Am7(add11,no5)/G
 ```
 
+#### Ordered inversion and pitch classes
+
+A successor moves every voice to its next chord-scale pitch. Projecting the
+result keeps voice order, even when the pitch classes wrap around C.
+
+```rust
+use music_comp_mt::quintal::{t1, VoicedChord};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let root = VoicedChord::new([48, 55, 62, 69])?;
+    let ordered_successors = t1(&root)?;
+    assert_eq!(ordered_successors.pitches(), [50, 57, 67, 72]);
+    assert_eq!(ordered_successors.pitch_classes_in_voice_order(), [2, 9, 7, 0]);
+    Ok(())
+}
+```
+
 #### Altering stack members
 
 Count from the bottom of the **generating stack**, starting at 1. In

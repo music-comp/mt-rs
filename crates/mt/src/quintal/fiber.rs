@@ -109,33 +109,17 @@ pub fn chord_scale(chord: &VoicedChord) -> Result<ChordScale, QuintalError> {
 }
 
 fn step_for(chord: &VoicedChord, upward: bool) -> Result<[i16; 4], QuintalError> {
-    let pitches = chord.pitches();
-    use music_comp_discrete_maths::traversal::{neighbour_displacements, Direction};
+    use music_comp_discrete_maths::geometry::lift;
+    use music_comp_discrete_maths::traversal::Direction;
     let direction = if upward {
         Direction::Forward
     } else {
         Direction::Backward
     };
-    let deltas = neighbour_displacements(
-        12,
-        chord.pitch_classes_in_voice_order().map(u32::from),
-        direction,
-    )
-    // The period is fixed and all projected coordinates are canonical.
-    // Duplicate pitch classes are the only possible validation failure.
-    .map_err(|_| QuintalError::DuplicatePitchClasses)?;
-    let mut next = [0i16; 4];
-    for (voice, (pitch, delta)) in pitches.into_iter().zip(deltas).enumerate() {
-        next[voice] = i16::try_from(i64::from(pitch) + delta).expect("MIDI neighbour fits i16");
-        if !(0..=127).contains(&next[voice]) {
-            return Err(QuintalError::MidiPitchOutOfRange {
-                voice,
-                pitch: next[voice],
-            });
-        }
-    }
-    next.sort();
-    Ok(next)
+    let lifted = lift(12, chord.pitches().map(i64::from), direction, 0..=127)
+        .map_err(super::constructors::geometry_error)?;
+    // The strict neighbour map on the periodic set preserves physical order.
+    Ok(lifted.map(|pitch| i16::try_from(pitch).expect("MIDI pitch fits i16")))
 }
 
 /// Move every physical voice to its successor pitch class in the cyclic scale.
@@ -203,11 +187,34 @@ pub fn t_minus1(chord: &VoicedChord) -> Result<VoicedChord, QuintalError> {
 /// [`QuintalError::MidiPitchOutOfRange`] from a required successor step.
 ///
 pub fn inversion_cycle(chord: &VoicedChord) -> Result<[VoicedChord; 4], QuintalError> {
-    let inv0 = *chord;
-    let inv1 = t1(&inv0)?;
-    let inv2 = t1(&inv1)?;
-    let inv3 = t1(&inv2)?;
-    Ok([inv0, inv1, inv2, inv3])
+    inversion_cycle_in_direction(chord, true)
+}
+
+// Only the three requested destinations are evaluated, in order.
+pub(crate) fn inversion_cycle_in_direction(
+    chord: &VoicedChord,
+    upward: bool,
+) -> Result<[VoicedChord; 4], QuintalError> {
+    use music_comp_discrete_maths::traversal::Direction;
+    let direction = if upward {
+        Direction::Forward
+    } else {
+        Direction::Backward
+    };
+    let trace = music_comp_discrete_maths::geometry::lift_steps(
+        12,
+        chord.pitches().map(i64::from),
+        direction,
+        0..=127,
+        3,
+    )
+    .map_err(|failure| super::constructors::geometry_error(failure.error))?;
+    let mut states = [*chord; 4];
+    for (state, pitches) in states.iter_mut().zip(trace) {
+        // Strict successor/predecessor preserves physical order.
+        *state = VoicedChord::from_signed(pitches.map(|pitch| pitch as i16))?;
+    }
+    Ok(states)
 }
 
 /// Project the physical voices to their canonical four-PC set.

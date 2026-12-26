@@ -605,3 +605,52 @@ fn serde_preserves_stack_order_and_validates_payloads() {
         );
     }
 }
+
+#[test]
+fn directed_selection_keeps_independent_quartal_choice() {
+    let chord = PcChord::new([0, 1, 6, 7]).unwrap();
+    let quintal = chord.quintal_stack().unwrap();
+    let quartal = chord.quartal_stack().unwrap();
+    assert_eq!(quintal.pitch_classes_in_stack_order(), [0, 6, 1, 7]);
+    assert_eq!(quartal.pitch_classes_in_stack_order(), [1, 7, 0, 6]);
+    assert_eq!(quintal.dual().pitch_classes_in_stack_order(), [7, 1, 6, 0]);
+    assert_ne!(quartal, quintal.dual());
+}
+
+#[test]
+fn inversion_errors_follow_required_upward_states_first() {
+    let chord = VoicedChord::new([0, 1, 126, 127]).unwrap();
+    assert_eq!(
+        theory::quintal::t1_reversal_equivalence(&chord),
+        Err(QuintalError::MidiPitchOutOfRange {
+            voice: 3,
+            pitch: 132
+        })
+    );
+    assert_eq!(
+        t_minus1(&chord),
+        Err(QuintalError::MidiPitchOutOfRange {
+            voice: 0,
+            pitch: -5
+        })
+    );
+    let duplicate = VoicedChord::new([0, 12, 13, 14]).unwrap();
+    assert_eq!(
+        inversion_cycle(&duplicate),
+        Err(QuintalError::DuplicatePitchClasses)
+    );
+}
+
+#[test]
+fn cycle_requires_three_destinations_only() {
+    let chord = VoicedChord::new([96, 103, 110, 117]).unwrap();
+    let cycle = inversion_cycle(&chord).unwrap();
+    assert_eq!(cycle[3].pitches(), [105, 110, 120, 127]);
+    assert_eq!(
+        t1(&cycle[3]),
+        Err(QuintalError::MidiPitchOutOfRange {
+            voice: 3,
+            pitch: 129
+        })
+    );
+}

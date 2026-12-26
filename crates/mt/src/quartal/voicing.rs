@@ -106,11 +106,10 @@ pub fn t_quartal_reverse(
 pub fn quartal_inversion_cycle(
     chord: &QuartalVoicedChord,
 ) -> Result<[QuartalVoicedChord; 4], super::QuartalError> {
-    let inv0 = *chord;
-    let inv1 = t_quartal(&inv0)?;
-    let inv2 = t_quartal(&inv1)?;
-    let inv3 = t_quartal(&inv2)?;
-    Ok([inv0, inv1, inv2, inv3])
+    Ok(
+        quintal::inversion_cycle_in_direction(chord.as_voiced(), false)?
+            .map(QuartalVoicedChord::from_voiced),
+    )
 }
 
 /// L1 distances between consecutive quartal inversions, closing back to root.

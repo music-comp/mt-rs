@@ -236,7 +236,9 @@ impl VoicedChord {
     /// Return each voice reduced modulo twelve, preserving voice order.
     #[must_use]
     pub fn pitch_classes_in_voice_order(&self) -> [u8; 4] {
-        self.pitches.map(|pitch| pitch % 12)
+        music_comp_discrete_maths::geometry::project(12, self.pitches.map(i64::from))
+            .expect("positive pitch-class period")
+            .map(|pc| pc as u8)
     }
 
     /// Return the physical upward gaps between adjacent stored voices.

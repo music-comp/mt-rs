@@ -230,11 +230,31 @@ impl<'de> serde::Deserialize<'de> for PcStack {
 
 /// Select the lexicographically smallest valid traversal of this set.
 pub(crate) fn select_stack(chord: &PcChord, kind: StackKind) -> Option<PcStack> {
-    let pcs = chord.pcs();
-    for permutation in music_comp_discrete_maths::traversal::index_permutations::<4>() {
-        if let Ok(stack) = PcStack::new(kind, permutation.map(|index| pcs[index])) {
-            return Some(stack);
+    use music_comp_discrete_maths::traversal::DirectedPaths;
+    use std::sync::OnceLock;
+
+    type Catalogue = [Option<[u8; 4]>; 4096];
+    static QUINTAL: OnceLock<Catalogue> = OnceLock::new();
+    static QUARTAL: OnceLock<Catalogue> = OnceLock::new();
+    let cache = match kind {
+        StackKind::Quintal => &QUINTAL,
+        StackKind::Quartal => &QUARTAL,
+    };
+    let catalogue = cache.get_or_init(|| {
+        let mut entries = [None; 4096];
+        for pcs in music_comp_discrete_maths::finite::combinations::<4>(12) {
+            let pcs = pcs.map(|pc| pc as u8);
+            let mask = pcs.into_iter().fold(0usize, |mask, pc| mask | (1 << pc));
+            let paths = DirectedPaths::<4>::new(|a, b| {
+                kind.contains(crate::note::pitch_class_distance(pcs[a], pcs[b]))
+            });
+            entries[mask] = paths.first().map(|path| path.map(|i| pcs[i]));
         }
-    }
-    None
+        entries
+    });
+    let mask = chord
+        .pcs()
+        .into_iter()
+        .fold(0usize, |mask, pc| mask | (1 << pc));
+    catalogue[mask].map(|pcs| PcStack::new(kind, pcs).expect("catalogue contains legal paths"))
 }

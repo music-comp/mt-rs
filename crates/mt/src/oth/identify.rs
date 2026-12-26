@@ -160,8 +160,10 @@ impl OthSymbol {
         }
         let expected = self.voicing(3)?.pitches().map(i64::from);
         let actual = v.pitches().map(i64::from);
-        if !matches!(music_comp_discrete_maths::traversal::uniform_shift(&expected, &actual), Some(shift) if shift % 12 == 0)
-        {
+        use music_comp_discrete_maths::geometry::representative;
+        let expected = representative(12, expected, 0).map_err(|_| SymbolError::OutsideCycle)?;
+        let actual = representative(12, actual, 0).map_err(|_| SymbolError::OutsideCycle)?;
+        if expected != actual {
             return Err(SymbolError::OutsideCycle);
         }
         Ok(())

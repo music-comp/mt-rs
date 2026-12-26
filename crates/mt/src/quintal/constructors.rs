@@ -13,6 +13,28 @@ pub(crate) fn physical_stack(root: i16, steps: [u8; 3]) -> [i16; 4] {
     [root, a, b, c]
 }
 
+// Map bounded provider placement failures into the existing musical error.
+pub(crate) fn geometry_error(
+    error: music_comp_discrete_maths::geometry::GeometryError,
+) -> QuintalError {
+    use music_comp_discrete_maths::geometry::GeometryError;
+    match error {
+        GeometryError::OutOfBounds { index, coordinate } => QuintalError::MidiPitchOutOfRange {
+            voice: index,
+            pitch: i16::try_from(coordinate).expect("bounded scientific octave fits i16"),
+        },
+        GeometryError::Cycle(_) => QuintalError::DuplicatePitchClasses,
+        _ => unreachable!("valid anchor and MIDI bounds"),
+    }
+}
+
+pub(crate) fn placed_stack(root: i16, steps: [u8; 3]) -> Result<VoicedChord, QuintalError> {
+    let template = physical_stack(0, steps).map(i64::from);
+    let pitches = music_comp_discrete_maths::geometry::align(template, 0, i64::from(root), 0..=127)
+        .map_err(geometry_error)?;
+    VoicedChord::from_signed(pitches.map(|p| p as i16))
+}
+
 // Both perspectives derive their representative from the quintal traversal.
 pub(crate) fn pc_chord_to_voiced(chord: &PcChord) -> Option<VoicedChord> {
     let steps = chord.interval_structure()?.intervals();
@@ -60,6 +82,5 @@ pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, 
         .ok_or(QuintalError::NoLegalStacking)?;
 
     let bottom_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(ordered[0]);
-    let pitches = physical_stack(bottom_midi, is.intervals());
-    VoicedChord::from_signed(pitches)
+    placed_stack(bottom_midi, is.intervals())
 }

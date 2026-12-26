@@ -70,7 +70,7 @@ consumer=/absolute/path/to/new-scratch-consumer
 manifest="$consumer/Cargo.toml"
 target="$consumer/target"
 test ! -e "$consumer"
-test "$(git -C "$provider" rev-parse HEAD)" = 1bfa7ed4e06366917add1433532d7e6c285614d9
+test "$(git -C "$provider" rev-parse HEAD)" = 0220731d96ba984ae447615925bac105fd734880
 test -z "$(git -C "$provider" status --porcelain)"
 rustup run 1.91.0 cargo --version
 mkdir -p "$consumer/src" "$consumer/cargo-home"

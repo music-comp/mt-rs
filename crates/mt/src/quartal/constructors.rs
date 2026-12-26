@@ -91,17 +91,10 @@ pub fn from_stacked_fourths_voiced(
             return Err(QuartalError::IllegalInterval(step));
         }
     }
-    let root = i16::from(root_pitch);
-    let pitches = crate::quintal::physical_stack(
-        root,
+    let voiced = crate::quintal::placed_stack(
+        i16::from(root_pitch),
         intervals.try_into().expect("validated interval count"),
-    );
-    for (voice, pitch) in pitches.iter().copied().enumerate() {
-        if !(0..=127).contains(&pitch) {
-            return Err(QuartalError::MidiPitchOutOfRange { voice, pitch });
-        }
-    }
-    let voiced = crate::quintal::VoicedChord::from_signed(pitches)?;
+    )?;
     Ok(QuartalVoicedChord::from_voiced(voiced))
 }
 
@@ -167,15 +160,8 @@ pub fn quartal_root(
     let quartal_bottom_pc = stack.pitch_classes_in_stack_order()[0];
     let steps = stack.intervals_upward_mod12();
     let root_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(quartal_bottom_pc);
-    let pitches = crate::quintal::physical_stack(root_midi, steps);
-    for (voice, pitch) in pitches.iter().copied().enumerate() {
-        if !(0..=127).contains(&pitch) {
-            return Err(QuartalError::MidiPitchOutOfRange { voice, pitch });
-        }
-    }
-    Ok(QuartalVoicedChord::from_voiced(
-        crate::quintal::VoicedChord::from_signed(pitches)?,
-    ))
+    let voiced = crate::quintal::placed_stack(root_midi, steps)?;
+    Ok(QuartalVoicedChord::from_voiced(voiced))
 }
 
 /// Return the neighbors of a chord in the base space, paired with their

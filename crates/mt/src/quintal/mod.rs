@@ -23,7 +23,7 @@ pub use base_space::{enumerate_all, is_adjacent, BaseSpace};
 pub use centrality::crossroads_chords;
 pub use centrality::{betweenness_centrality, saddle_chords};
 pub use constructors::quintal_root;
-pub(crate) use constructors::{pc_chord_to_voiced, physical_stack};
+pub(crate) use constructors::{geometry_error, pc_chord_to_voiced, physical_stack, placed_stack};
 pub use display::{pc_to_note_name, render_chord_dashed, render_pcset_dashed};
 pub use distance::{all_distances_from, center, diameter, distance, eccentricity};
 pub use duality::{
@@ -31,6 +31,7 @@ pub use duality::{
     verify_all_orbits_self_dual,
 };
 pub use error::QuintalError;
+pub(crate) use fiber::inversion_cycle_in_direction;
 pub use fiber::{chord_scale, inversion_cycle, l1_distance, project, t1, t_minus1, ChordScale};
 pub use functional::{FunctionalRegion, Pathway};
 pub use geodesics::{

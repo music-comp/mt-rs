@@ -109,11 +109,23 @@ pub(crate) fn shift_to_top(
         });
     }
 
-    let delta = i16::from(target_midi) - i16::from(pitches[3]);
-    let shifted = pitches.map(|pitch| i16::from(pitch) + delta);
-    if shifted.iter().any(|pitch| !(0..=127).contains(pitch)) {
-        return Ok(None);
-    }
+    let shifted = match music_comp_discrete_maths::geometry::align(
+        pitches.map(i64::from),
+        3,
+        i64::from(target_midi),
+        0..=127,
+    ) {
+        Ok(shifted) => shifted.map(|pitch| pitch as i16),
+        Err(music_comp_discrete_maths::geometry::GeometryError::OutOfBounds { .. }) => {
+            return Ok(None)
+        }
+        Err(error) => {
+            return Err(HarmonizeError::QuintalOperation {
+                position,
+                source: crate::quintal::geometry_error(error),
+            })
+        }
+    };
 
     VoicedChord::from_signed(shifted)
         .map(Some)
