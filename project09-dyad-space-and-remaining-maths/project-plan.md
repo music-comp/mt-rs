@@ -1,6 +1,6 @@
 ---
 project: project09-dyad-space-and-remaining-maths
-version: '1.11'
+version: '1.12'
 status: active
 depends-on: ["project08-discrete-maths-migration at Arc07 source baseline"]
 blocks: []
@@ -42,7 +42,11 @@ At project close, reconcile all ledger rows and child findings with a fresh comb
 
 ## Authority and worktrees
 
-After Arc05 was pushed and CI passed, Duncan selected paired Arc06 only, local Autonomous Mode with expedited handoffs, 26 December 2026. OpenAI Codex, current coordinating chat as programme and arc lead, GPT-6.1 Sol High as CDC for slice design feedback, independent review and retrospectives, GPT-6 Luna High as CC for implementation and self-checks. No substitutions. Root owns the canonical worktrees, indexes, commits, first handoffs and integration. CC works on isolated candidates. Sol reviews actual candidate bytes and independently reproduces results. Keep cdc-verification.md and cdc-retrospective.md separate at slice and arc. Root assembles the close, retaining independent composition review. Escalate consequential design or scope changes and the five-iteration limit. Preserve issued prompts and dated amendments. No later arc, new remote push, cross-branch merge, tag, registry or external messaging authority.
+Duncan requested project-wide acceptance on 26 December 2026 after the Arc06 pushes and green CI. On the canonical release worktrees [discrete-maths 1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae](https://github.com/music-comp/discrete-maths/actions/runs/51995954749) and [mt-rs 09f777b32b39348d1e1c0659b973f0aad0865f9f](https://github.com/music-comp/mt-rs/actions/runs/51995961338) are fixed. The two planning baselines are 4812e19ae5353c79809d2ba6987e9dba03a27de0 and 1e20bdf1d8df3d25bf8c91c594a3acf51d110e59. The two push triggers run only on the release branches in this scope. The protected Project07 outputs are outside this work.
+
+Use the collaboration framework, Rust guidelines and both Rust-only AGENTS instructions. Same Autonomous Mode in OpenAI Codex with expedited handoffs. The current chat directs both projects, integrates and reproduces results, owns canonical worktrees, indexes and local planning commits. GPT-6 Luna High (CC) owns a new public Rust client that combines the six capabilities into a musical example. Self-check the actual result. GPT-6.1 Sol High (CDC) independently verifies final composition, all six child reports, ledgers and amendments, original scope, file and operation coverage, attribution and package provenance. Review the new client independently. Produce cdc-verification.md and cdc-retrospective.md for both projects. Work only in isolated exports with private Cargo state. Follow the [project ledger](ledger.md) through rows 07–10 and the independent part of 11. Preserve exact transcripts and investigate any mismatch. Surface unresolved material plan changes or the five-iteration limit to Duncan.
+
+Stop before Duncan’s own decision on row 11. Leave historical timing scope, previous project acceptance and registry delivery with their existing owners. No new publication, tag, merge or further push.
 
 Plans live in mt-rs/.worktrees/planning/project09-dyad-space-and-remaining-maths on planning. Durable slice evidence goes in the slice's artifacts/ directory. The earlier Project02 research collection remains at project level by Duncan's direction. The initial provider is 2f32bf25ec4bca03190626ffd6351d9b56ad703f and adopter e0481968d9b093d381e169a0305c89e002a05259. Keep unrelated mt-rs Project07 untracked outputs intact.
 
@@ -60,3 +64,4 @@ Plans live in mt-rs/.worktrees/planning/project09-dyad-space-and-remaining-maths
 - 2026-12-25 · v1.9 · Close local Arc05 after independent review. Keep constrained choice and the remaining survey for Arc06.
 - 2026-12-26 · v1.10 · Open paired Arc06 after CI. Use Rust for all tooling and verification.
 - 2026-12-26 · v1.11 · Close paired local Arc06 after independent composition review. Preserve retired timing and registry decisions.
+- 2026-12-26 · v1.12 · Open paired project acceptance on the exact GitHub releases after all eight jobs passed.
