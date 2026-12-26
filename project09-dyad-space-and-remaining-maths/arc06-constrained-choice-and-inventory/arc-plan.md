@@ -2,7 +2,7 @@
 
 [Project](../project-plan.md) · [Ledger](ledger.md) · [Slice01](slice01-constrained-choice/slice-plan.md)
 
-Try a repeated top note. Two admissible recipes can realize the same chord in the same register. A finite set of pitches would erase one answer. The source position must survive filtering and every subsequent tie break. Test the full ordered output. Compare distance buckets as well, where several targets can share a maximum. Preserve all of them.
+Two harmonisations of A C D G A put the oboe’s F♯ on different beats. Their total movement is 22 in both cases. Preserve each tied path and the position used to select it. In the observed catalogue each of the 384 single-target lists has unique physical tuples. Verify the more general repeated-row contract with synthetic inputs. Test the full ordered output. Compare distance buckets as well, where several targets can share a maximum. Preserve all of them.
 
 ## Delivery
 
@@ -18,6 +18,9 @@ Duncan selected paired Arc06 only, locally in Autonomous Mode, on 26 December 20
 
 Read the collaboration framework and Rust guidelines, both planning AGENTS.md files, both governing plans, original research, inherited inventory and previous close. All new scripts, probes, tests and verification programs must be Rust. No Python or shell-script helpers, including old replay runners. Use direct tool commands and preserve old files as historical evidence. Use stable and Rust 1.91 with private Cargo homes and a scoped provider patch. Check Rust 1.101 as well. Keep the versions, dependency direction, manifests, lockfiles and user-visible musical contracts. The independent registry check remains separate.
 
+[Review and corrections](slice01-constrained-choice/cc-prompt-iteration01.md) cover the equality join, inherited example, documentation and the distinction between repeated rows and actual tied paths.
+
 ## Version History
 
 - 2026-12-26 · v1.0 · Open paired local Arc06 and apply the Rust-only rule.
+- 2026-12-26 · v1.1 · Correct the motivating example against the release baseline and record review findings.
