@@ -24,6 +24,10 @@ Duncan authorised paired Arc05 only, locally in Autonomous Mode with expedited h
 
 [Slice01](slice01-geometry/closing-report.md) delivered directed traversals and register geometry in both libraries. [Independent review](slice01-geometry/cdc-verification.md) · [Retrospective](slice01-geometry/cdc-retrospective.md). A four-state inversion cycle stops after three moves. Preserve lexical index order separately from physical voice order. No further implementation slice is needed.
 
+## Local close
+
+[Closing report](closing-report.md) · [Composition review](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Stop at this paired local endpoint.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · Open the paired traversal and register increment.
