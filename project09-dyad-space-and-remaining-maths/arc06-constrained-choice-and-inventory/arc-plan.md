@@ -24,8 +24,13 @@ Read the collaboration framework and Rust guidelines, both planning AGENTS.md fi
 
 [Slice01](slice01-constrained-choice/closing-report.md) delivered the index and extrema with four production callers, example register placement, standard window operations and a reconciled source inventory. [Verification](slice01-constrained-choice/cdc-verification.md) · [Retrospective](slice01-constrained-choice/cdc-retrospective.md). No further implementation slice is required.
 
+## Arc disposition
+
+[Close](closing-report.md) · [Verification](cdc-verification.md) · [Retrospective](cdc-retrospective.md). Stop at local Arc06.
+
 ## Version History
 
 - 2026-12-26 · v1.0 · Open paired local Arc06 and apply the Rust-only rule.
 - 2026-12-26 · v1.1 · Correct the motivating example against the release baseline and record review findings.
 - 2026-12-26 · v1.2 · Accept Slice01 and carry the tied-path fixture into integrated review.
+- 2026-12-26 · v1.3 · Record independent composition review and local closure.
