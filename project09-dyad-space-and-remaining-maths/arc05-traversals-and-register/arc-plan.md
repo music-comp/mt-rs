@@ -20,6 +20,11 @@ Preserve four distinct layers. An ordered physical tuple retains voice identity.
 
 Duncan authorised paired Arc05 only, locally in Autonomous Mode with expedited handoffs. OpenAI Codex. The coordinating chat owns programme design, arc plans, initial prompts and canonical integration. GPT-6.1 Sol High directs slice review and independently verifies results. GPT-6 Luna High implements both halves. No substitutions. A fresh Sol context at the arc gate checks the integrated release pair separately from the candidate review. Retain both verification and retrospective at both scales. Escalate material changes or the five-iteration limit. Stop at local Arc05. No further pushes, publication, tags, releases, manifest changes or later arcs. Root owns the canonical worktrees and all external operations. Preserve unrelated Project07 outputs and the historical research. Any provider revision requires repinning and retesting the pair.
 
+## Slice disposition
+
+[Slice01](slice01-geometry/closing-report.md) delivered directed traversals and register geometry in both libraries. [Independent review](slice01-geometry/cdc-verification.md) · [Retrospective](slice01-geometry/cdc-retrospective.md). A four-state inversion cycle stops after three moves. Preserve lexical index order separately from physical voice order. No further implementation slice is needed.
+
 ## Version History
 
 - 2026-12-25 · v1.0 · Open the paired traversal and register increment.
+- 2026-12-25 · v1.1 · Record paired Slice01 and the finite-register stopping rule.
