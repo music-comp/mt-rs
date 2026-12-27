@@ -1,7 +1,7 @@
 ---
 project: project10-harmonics
-version: '1.0'
-status: planned
+version: '1.1'
+status: active
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project04-acoustics, by paired increment"]
 blocks: []
 related: ["project08-discrete-maths-migration", "music-comp/discrete-maths project03-groups-fibres"]
@@ -125,10 +125,11 @@ Project10 is a finite delivery. Its dependency is the **D1–D3 harmonics checkp
 
 ## Authority and evidence
 
-This request covers planning only. The first three arcs are planned at roadmap level. None has started. Duncan owns scope and acceptance. The coordinating chat plans each arc and its first handoff. The default two-contributor workflow separates CC implementation from CDC review. Assign contexts at kickoff. Any Autonomous Mode run needs its own scope and endpoint. Planning authorises no implementation, delegation, commits, push or release.
+The initial planning commits were pushed to GitHub. [Arc01](arc01-frequency-series/arc-plan.md) is active. Only paired Arc01 preflight is underway. Implementation awaits the source-base decision. The [arc preflight](arc01-frequency-series/arc-plan.md#paired-preflight-and-authority) records the named roles, settings, ownership and boundaries. Duncan retains project acceptance.
 
 Use the confirmed `planning` branch at `.worktrees/planning/project10-harmonics/`, sibling ledgers, dated histories and the owning slice’s `artifacts/`. Open detailed plans and prompts when their arc starts. Require `closing-report.md` and attributed `cdc-verification.md` with independent reproduction. At arc and project close, use a fresh reviewer or Duncan for composition and reconcile every finding. Include `cdc-retrospective.md` at each scale if Autonomous Mode is selected. Bring material contract changes back to Duncan. Keep all custom tests, generators and verification tools in Rust.
 
 ## Version History
 
 - **1.0 · 27 December 2026** — Plan the harmonic-series library and CLI with the three Project04 handoffs. Planning baseline `cb57e2a`. Duncan selected `project10-harmonics`. Source branches and release numbers remain undecided.
+- **1.1 · 27 December 2026** — Open Arc01 in the paired local run. Preserve the Project03 branch and use an isolated Cargo override for unpublished package checks.
