@@ -16,9 +16,14 @@ Check the public musical results in a fresh client of the staged package and tes
 
 ## Paired preflight and authority
 
-Duncan selected OpenAI Codex Autonomous Mode with this coordinating chat planning and reviewing at programme level, GPT-6.1 Sol High as CDC and independent reviewer, and GPT-6 Luna High as CC. The immediate scope is the first paired increment. No later arc is assumed. Source worktree bases and the final endpoint are pending Duncan’s selection. Hold implementation assignments until the pin and boundary are recorded. No release or default branch edits, pushes beyond the initial two planning commits, publication, tags or version changes.
+Duncan selected the published release bases for OpenAI Codex Autonomous Mode. This coordinating chat owns the arc designs, first assignments, high-level review, planning writes and acceptance decisions within scope. GPT-6.1 Sol High directs and independently verifies the work as CDC. GPT-6 Luna High implements as CC. A fresh GPT-6.1 Sol High context verifies both sides of the package handoff before arc close. Assignments are `sol_acoustics`, `luna_acoustics` and a separate `sol_pair_gate` for composition. Do not substitute models. Use the collaboration framework, Rust guidelines and both repositories’ Rust-only rules. Preserve implementation reports, independent `cdc-verification.md` and `cdc-retrospective.md` at each closing scale. Escalate material changes, model unavailability, failing gates or five unsuccessful corrections. No self-acceptance.
 
-Planning starts at `2ce1dca` in discrete-maths and `9108dac` in mt-rs, verified on GitHub. Both plans stay in their own worktrees. Project03’s parallel Arc06 plan at `local/project03-arc06` explicitly keeps `release/0.2.x` and isolates its planning changes. Keep this work inside the two designated project directories and dedicated source branches. Leave unrelated files and indexes untouched.
+Authority ends after local close of both Arc01s. No subsequent arc is authorised. Only the two initial planning commits were authorised for GitHub. Local feature and planning commits are included. No later pushes, merge into a release or default branch, publication, tags or version changes.
+
+- `discrete-maths` planning at `2ce1dca`, source `feature/acoustics` at `1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae` in `/Users/oubiwann/lab/music-comp/discrete-maths/.worktrees/feature-acoustics`.
+- `mt-rs` planning at `9108dac`, source `feature/harmonics` at `99dfc2d3467dce4cdadc79dd3065912e9bc434d5` in `/Users/oubiwann/lab/music-comp/mt-rs/.worktrees/feature-harmonics`.
+- Use the existing `.worktrees/planning` in each checkout. Stage and commit only the relevant project paths. The parallel Project03 Arc06 plan integrated at `13d02b4` records its separate planning and release/0.2.x ownership. Leave that work, old untracked files and shared indexes alone. Resolve branch integration separately.
+- CDC reviews the exact pinned source. Verify the actual unpacked provider in a disposable mt-rs copy with a scoped Cargo override before closing either arc. Both crates retain their published version numbers during this rehearsal. Distinguish local evidence from release readiness.
 
 ## Baseline rehearsal
 
@@ -31,3 +36,4 @@ Sol’s read-only design review at those planning pins confirmed the D1 and M1 s
 ## Version History
 
 - 1.0 · 27 December 2026 · Open the raw Hz capability, with implementation gated on D1.
+- 1.1 · 27 December 2026 · Duncan selected both isolated source branches and authorised both first arcs through local close.
