@@ -25,7 +25,7 @@ No fixed test count is an enduring correctness criterion. Record which unit/inte
 
 ## Native validation from the workspace root
 
-First follow the [scoped dependency setup](../../../../docs/discrete-maths-development.md). Run the source commands inside that Cargo environment.
+Use the [published discrete-maths dependency](../../../../docs/discrete-maths-development.md). Run the source commands from the workspace root.
 
 The tracked root Cargo.lock fixes the reviewed workspace resolution. Use installed required tools and inspect [Makefile](../../../../Makefile), both member manifests and [CI](../../../../.github/workflows/ci.yml) when a tool or target changes. Common checks must not silently install or update dependencies. Deliberate dependency changes deserve their own reviewed lock diff and compatibility evidence.
 
@@ -60,22 +60,9 @@ Public README examples are another consumer surface. Enumerate every complete cu
 
 Source-native checks belong at the actual source checkout's workspace root and use its reviewed lock with `--locked`. For a path-dependency consumer, use a scratch package with its own lock and target. Set `source_root` to the absolute path of the actual source checkout being tested; do not infer it from the current planning, main, or tool directory. An explicit empty `[workspace]` makes the consumer its own workspace even when it is nested under another workspace. Run Cargo with the consumer as its actual current directory and pass its absolute manifest path as well: `CARGO_TARGET_DIR` selects build output, not the manifest or workspace.
 
-This small program checks the public note-producing API:
+Create a separate scratch package with `cargo new --bin mt-rs-maintenance-check`. Replace its manifest with the following, substituting the absolute path to the checkout.
 
-```sh
-set -e
-source_root=/absolute/path/to/mt-rs-release-checkout
-provider=/absolute/path/to/discrete-maths
-consumer=/absolute/path/to/new-scratch-consumer
-manifest="$consumer/Cargo.toml"
-target="$consumer/target"
-test ! -e "$consumer"
-test "$(git -C "$provider" rev-parse HEAD)" = 1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae
-test -z "$(git -C "$provider" status --porcelain)"
-rustup run 1.91.0 cargo --version
-mkdir -p "$consumer/src" "$consumer/cargo-home"
-export CARGO_HOME="$consumer/cargo-home"
-cat > "$manifest" <<EOF
+```toml
 [package]
 name = "mt-rs-maintenance-check"
 version = "0.0.0"
@@ -85,12 +72,12 @@ publish = false
 [workspace]
 
 [dependencies]
-music-comp-mt = { path = "$source_root/crates/mt", default-features = false }
+music-comp-mt = { path = "/absolute/path/to/mt-rs/crates/mt", default-features = false }
+```
 
-[patch.crates-io]
-music-comp-discrete-maths = { path = "$provider" }
-EOF
-cat > "$consumer/src/main.rs" <<'EOF'
+Use this program as `src/main.rs` to check the public note-producing API.
+
+```rust
 use std::error::Error;
 use music_comp_mt::chord::{Chord, Number, Quality};
 use music_comp_mt::note::{Notes, Pitch, PitchSymbol::*};
@@ -102,15 +89,18 @@ fn main() -> Result<(), Box<dyn Error>> {
         ["G", "Bb", "D"]);
     Ok(())
 }
-EOF
-cd "$consumer"
-cargo +1.91.0 generate-lockfile --manifest-path "$manifest"
-CARGO_TARGET_DIR="$target" cargo +1.91.0 run --locked --manifest-path "$manifest"
 ```
 
-The first resolution requires registry access. The patch selects the unpublished provider for this external client. Cargo writes the consumer's `Cargo.lock`; keep the source checkout's lock and the ancestor workspace's manifest/lock untouched. If a dependency is not cached, offline resolution stops; it neither promises the same graph as an online resolution nor authorizes an unreviewed source-lock change, tool install, or update.
+Run these commands from the consumer root with a fresh Cargo home and target directory.
 
-The library's optional `midi` and `serde` features are explicit consumer choices: add `features = ["midi"]` or `features = ["serde"]` on `music-comp-mt` when that API is needed. `--no-default-features` applies to the selected consumer package; it does not turn off a feature that the consumer explicitly enabled on a dependency. For serde JSON use, the consumer also declares its own `serde_json` dependency. Keep each check attempt separate. Before a diagnostic or retry, copy the exact manifest, consumer source and lock into a new attempt directory; write stdout and stderr to distinct files and record the command and exit status. When a failure is expected, capture it with an `if command; then status=0; else status=$?; fi` branch before writing the status file, so `set -e` cannot skip that record. Restore or correct the input only for a separate retry.
+```text
+cargo +1.91.0 generate-lockfile
+cargo +1.91.0 run --locked
+```
+
+Initial resolution requires registry access. Cargo writes the consumer’s own lockfile. Preserve the source workspace lockfile and any ancestor manifest. A missing cached dependency can stop an offline build. Keep each diagnostic attempt separate and record the exact inputs, output and exit status.
+
+Enable `midi` or `serde` on the dependency when needed. The consumer’s `--no-default-features` flag leaves explicitly enabled dependency features active. A JSON consumer also declares `serde_json`.
 
 ## Debugging and extending a concept
 
@@ -140,7 +130,7 @@ Reconstructed historical plans can preserve exact old notes without establishing
 
 ## Packages, publication and release identity
 
-Both packages are version 0.7.3. The library package is published before the CLI package because the CLI resolves a compatible 0.7 library with serde through the registry. The root workspace lock, each crate's MIT LICENSE, the full current README, source/test data and example support files are part of the package verification surface. Read current Cargo behavior and native output when changing packaging; do not substitute a file listing for extraction/build verification.
+Both packages are version 0.8.0. The library package is published before the CLI package because the CLI resolves a compatible 0.8 library with serde through the registry. The root workspace lock, each crate's MIT LICENSE, the full current README, source/test data and example support files are part of the package verification surface. Read current Cargo behavior and native output when changing packaging; do not substitute a file listing for extraction/build verification.
 
 On clean reviewed source, this target performs real workspace package verification without publishing:
 

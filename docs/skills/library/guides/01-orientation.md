@@ -10,7 +10,7 @@
 | `music-comp-mt-cli` | Published CLI Cargo package | Install or select the CLI package |
 | `mt` | Installed executable | Run `mt scale C Ionian` or `mt oth orbits` |
 
-The library is in [crates/mt](../../../../crates/mt/Cargo.toml), the CLI in [crates/mt-cli](../../../../crates/mt-cli/Cargo.toml). The root [Cargo.toml](../../../../Cargo.toml) describes a workspace, not an importable third crate. The library and CLI have a shared release version but separate package/publication identities. Both require Rust 1.91.0 or newer for 0.7. The library's Rust edition is 2021; an application can choose its own supported edition.
+The library is in [crates/mt](../../../../crates/mt/Cargo.toml), the CLI in [crates/mt-cli](../../../../crates/mt-cli/Cargo.toml). The root [Cargo.toml](../../../../Cargo.toml) describes a workspace, not an importable third crate. The library and CLI have a shared release version but separate package/publication identities. Both require Rust 1.91.0 or newer for 0.8. The library's Rust edition is 2021; an application can choose its own supported edition.
 
 ## A first library task
 
@@ -18,7 +18,7 @@ In an application's Cargo.toml, declare:
 
 ```toml
 [dependencies]
-music-comp-mt = "0.7"
+music-comp-mt = "0.8"
 ```
 
 Then use a complete program such as this:
@@ -51,7 +51,7 @@ For local development before a registry release is available, a consumer can ins
 | `serde` | Each annotated type's serialization contract | The same checked constructor boundaries and core operations |
 | both | Both optional surfaces | All core operations |
 
-For MIDI conversion use `music-comp-mt = { version = "0.7", features = ["midi"] }`. For wire formats enable `serde`; a JSON consumer separately declares `serde_json = "1"`. The library's serde feature does not choose a storage format or install a JSON dependency in the application.
+For MIDI conversion use `music-comp-mt = { version = "0.8", features = ["midi"] }`. For wire formats enable `serde`; a JSON consumer separately declares `serde_json = "1"`. The library's serde feature does not choose a storage format or install a JSON dependency in the application.
 
 The CLI's library dependency enables serde. Consequently a workspace all-feature or unified build does not independently demonstrate that the library's empty-default build works. Maintainers test the library member in all four feature states; see [maintenance](12-maintenance-and-release.md).
 
@@ -60,7 +60,7 @@ The CLI's library dependency enables serde. Consequently a workspace all-feature
 For the published CLI:
 
 ```sh
-cargo install music-comp-mt-cli --version 0.7.3 --locked
+cargo install music-comp-mt-cli --version 0.8.0 --locked
 mt --version
 mt scale C Ionian
 mt chord C Major

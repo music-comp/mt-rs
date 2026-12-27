@@ -65,7 +65,7 @@ For an external consumer, configure the optional conversion explicitly:
 music-comp-mt = { path = "/path/to/mt-rs/crates/mt", features = ["midi"] }
 ```
 
-Replace the illustrative checkout path with the actual clone. Use the final accepted published version for a registry consumer. This guide does not assume that an unreleased 0.7 package is already available.
+Replace the illustrative checkout path with the actual clone. For a registry consumer replace the path entry with `version = "0.8"` and keep the MIDI feature.
 
 `PitchSymbol` is a convenience vocabulary of 21 spellings, rather than every Pitch. General Pitch supports i8 accidentals; use `Pitch::new` or complete-token parsing for spellings outside the enum. PitchSymbol Display uses Unicode accidentals, while Pitch/Note Display uses ASCII #/b. Display text is presentation, not a wire encoding of register.
 

@@ -217,13 +217,15 @@ dependencies = [
 [[package]]
 name = "music-comp-discrete-maths"
 version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "762e4a6f2c096801f7adcdbe8508bfa872feeaabb2b248114611572724817986"
 dependencies = [
  "petgraph",
 ]
 
 [[package]]
 name = "music-comp-mt"
-version = "0.7.3"
+version = "0.8.0"
 dependencies = [
  "midly",
  "music-comp-discrete-maths",
@@ -237,7 +239,7 @@ dependencies = [
 
 [[package]]
 name = "music-comp-mt-cli"
-version = "0.7.3"
+version = "0.8.0"
 dependencies = [
  "clap",
  "music-comp-mt",

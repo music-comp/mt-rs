@@ -12,7 +12,7 @@
 
 This library covers music-theoretic fundamentals through graduate-level theory: notes, intervals, chords, scales, harmony analysis, voice leading, neo-Riemannian transformations, pitch-class set theory, counterpoint, figured bass, and a complete quintal/quartal voice-leading geometry based on the fiber bundle framework.
 
-The checked-in [library field manual](https://github.com/music-comp/mt-rs/blob/release/0.7.x/docs/skills/library/SKILL.md) explains the public representations, APIs, examples and maintenance boundaries. In a normal clone, open `docs/skills/library/SKILL.md`.
+The checked-in [library field manual](https://github.com/music-comp/mt-rs/blob/0.8.0/docs/skills/library/SKILL.md) explains the public representations, APIs, examples and maintenance boundaries. In a normal clone, open `docs/skills/library/SKILL.md`.
 
 Note that this project started as a fork of Ozan Kaşıkçı's [excellent library](https://github.com/ozankasikci/rust-music-theory).
 
@@ -22,7 +22,7 @@ Note that this project started as a fork of Ozan Kaşıkçı's [excellent librar
 
 ```toml
 [dependencies]
-music-comp-mt = "0.7"
+music-comp-mt = "0.8"
 ```
 
 ```rust
@@ -74,7 +74,7 @@ Chord spelling is intentionally bounded. The supplied root spelling is kept; for
 ### As a CLI
 
 ```sh
-cargo install music-comp-mt-cli --version 0.7.3 --locked
+cargo install music-comp-mt-cli --version 0.8.0 --locked
 ```
 
 `make build` and `make build-release` copy the binary to `./target/bin/mt`
@@ -248,10 +248,10 @@ Ok(())
 | `serde` | Enables `Serialize`/`Deserialize` on the public types that declare serde support |
 
 ```toml
-music-comp-mt = { version = "0.7", features = ["serde", "midi"] }
+music-comp-mt = { version = "0.8", features = ["serde", "midi"] }
 ```
 
-## Core Note API in 0.7
+## Core Note API
 
 `Note` is a spelled pitch plus its written octave. `absolute_semitones()` gives its signed sound coordinate; MIDI conversion is separate, feature-gated, and checked with a `Result`. The `Notes` trait now has an associated error type, and `notes()`, `format_notes()`, and `print_notes()` are fallible. Handle those results with `?` or a match instead of assuming every symbolic value has a physical note.
 
@@ -1230,12 +1230,12 @@ example; without it Cargo asks you to disambiguate.
 
 ## Building From Source
 
-The 0.8.x source checkout uses an unpublished discrete-maths development candidate. Before building, follow the [scoped Cargo setup](https://github.com/music-comp/mt-rs/blob/release/0.8.x/docs/discrete-maths-development.md) from the checkout. Run the commands below inside its configured subshell. Registry installation remains a separate release route.
+Cargo resolves [music-comp-discrete-maths 0.1.0](https://crates.io/crates/music-comp-discrete-maths/0.1.0) from crates.io. The workspace lockfile records the published checksum. Remove any local Cargo patch used during 0.8 development before checking a release build.
 
 ```sh
-git clone --branch release/0.8.x https://github.com/music-comp/mt-rs && cd mt-rs
-# Set the provider path in docs/discrete-maths-development.md, then run
-# the commands below inside its configured subshell.
+git clone --branch 0.8.0 https://github.com/music-comp/mt-rs
+cd mt-rs
+cargo fetch --locked
 make build        # Build library + CLI
 make test         # Run the workspace test suite
 make lint         # Clippy + fmt (same checks as CI)
@@ -1246,9 +1246,9 @@ make check-all    # Build + lint + coverage + docs
 
 ### Package and Release Checks
 
-Both crates are version 0.7.3 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
+Both crates are version 0.8.0 and declare Rust 1.91.0 as their minimum supported version. The workspace `Cargo.lock` is tracked so `--locked` checks and installs use the reviewed dependency graph.
 
-`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.7.3 library already being visible to the registry index; local package validation does not establish that registry condition.
+`make package-check` runs Cargo package extraction and build validation for both workspace crates. Acceptance packaging must run from a clean source archive; this target does not publish. `make publish-dry-run` runs Cargo’s real per-crate publish dry run in dependency order. The CLI dry run depends on the matching `music-comp-mt` 0.8.0 library already being visible to the registry index; local package validation does not establish that registry condition.
 
 The native coverage gate requires at least 90% line coverage. `make coverage-check` delegates that threshold to `cargo llvm-cov` and fails when the command or threshold fails.
 
