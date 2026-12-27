@@ -1,0 +1,24 @@
+# CC · M1 · The raw harmonic series
+
+## Authority and intake
+
+Duncan authorised local implementation of the first pair. Work on `feature/harmonics` at 99dfc2d3467dce4cdadc79dd3065912e9bc434d5 in /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/feature-harmonics only. You own the explicitly named paths below. No planning writes, changes to release lines, remote actions or edits to the provider. Keep the canonical lockfile at its released version. Follow both AGENTS files, use direct tools and Rust only for tests or automation. Save scratch in /private/tmp/acoustic.QN7DPH7s/luna-m.
+
+Before editing read this assignment, sibling plan and ledger and the parent arc plan and ledger, Project10 M1 and MA01, MA08, MA11–12, README library usage, current crate exports, both manifests and docs/discrete-maths-development.md. Read the reviewed provider's public ratio module and tests in its unpacked archive. Check source branch, commit and clean status. Apply rust-guidelines API-20 for runnable examples, EH-01, EH-04 and API-02 for owned series and borrowed rows. Confirm the handoff and raise scope questions before changing it.
+
+## Reviewed provider
+
+D1 is a5914c38efcb53fa9af9e041984ba71f25ebdd3f, tree 0a430032d400bf6f4214227913150ffb62f4e36e. Use version 0.1.0 at /private/tmp/acoustic.QN7DPH7s/d1-stable/dist/music-comp-discrete-maths-0.1.0 from the stable archive with digest 36dfbd3bd0a7f82b231a1fea75e13fc8bf94bd16894304e231f1d5c50d72c8ea. Check its .cargo_vcs_info.json and digest against the actual archive. Only this local candidate contains the new operations. The existing registry crate with the same version lacks them.
+
+## Delivery recipe
+
+1. Export `pub mod acoustics` from crates/mt/src/lib.rs and implement in crates/mt/src/acoustics/mod.rs. Use an owned HarmonicSeries with `new(fundamental_hz: f64, max_partial: u32) -> Result<Self, AcousticsError>` and `with_default(fundamental_hz)` for 16. Expose `fundamental_hz()` and `partials() -> &[Partial]`. Give the immutable Partial accessors `number() -> u32`, `frequency_hz() -> f64` and `reduced_ratio() -> (u64,u64)` in numerator, denominator order. Preserve the integral number independently of the exact ratio. No new public dependency type. Send signatures early.
+2. Delegate to `music_comp_discrete_maths::ratio::multiples` and `PositiveRatio::octave(NonZeroU32)`. Read `.ratio().numerator()` and `.ratio().denominator()` from the period reduction. Use the guaranteed nonzero indices, with a checked public model. No local GCD, ratio calculation, power-of-two calculation or floating product in production. Prevent zero-count, above-limit, bad fundamental and product overflow from producing any rows. Use a public limit of 65,536 partials for this eager result, roughly two MiB of row data when each row is 32 bytes. This is a resource policy, not an acoustic limit. Check before allocation. Follow established errors with useful Display and Error, document precedence, range and units. No note, MIDI, tuning, CLI or serialization change.
+3. Test the external-facing model in crates/mt/tests/harmonics.rs. Check partial 1 and default and explicit sizes, inclusive last index, off-grid frequencies, no altered Hz, independent integer witnesses for all indices through 4096, 110 Hz partials 1/3/7/16, distinct registered rows at 3/6/12 despite identical reduced ratios, invalid values and counts, adjacent limits, subnormals, representable extreme and product overflow. The same API must work with no features, each optional feature alone and both.
+4. Add runnable rustdoc and a README example using the raw model plus a clear staged-development caveat. Give an executable, portable Cargo override recipe for a disposable copy in docs/discrete-maths-development.md. Preserve published release guidance, describe exactly what remains unavailable until publication and keep all absolute local paths out of tracked source. Keep older APIs, dependencies and feature settings untouched.
+
+## Build and handoff
+
+In a temporary copy (e.g. using git archive at the base and copying your changed files in), use a parent .cargo/config.toml containing only a patch for the unpacked D1 path. `cargo tree -i music-comp-discrete-maths` may update the disposable lockfile. Confirm the single selected path with `cargo metadata --locked --format-version 1`. Check fmt, warning-denied Clippy and docs, harmonics under no defaults, midi, serde and all features, release harmonics and git diff --check. Test both Rust 1.91.0 and current stable. Independent review runs complete paired matrices.
+
+Commit only crates/mt/src/lib.rs, crates/mt/src/acoustics/mod.rs, crates/mt/tests/harmonics.rs, README.md and docs/discrete-maths-development.md. Send SHA and tree promptly then write /private/tmp/acoustic.QN7DPH7s/m1-cc.md with the S1–S5 walk, commands, input identity, evidence, scope and bubble-up. Do not self-accept or start M2.
