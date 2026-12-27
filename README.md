@@ -71,6 +71,29 @@ Ok(())
 
 Chord spelling is intentionally bounded. The supplied root spelling is kept; for generated non-root tones, the intended note letter is kept when it needs a natural, single sharp, or single flat. If it needs a wider accidental, the chord uses the canonical spelling for that pitch class. D-sharp major therefore sounds correctly as D-sharp/G/A-sharp, but G is not the theoretical F-double-sharp. Raw `Pitch` and `Note` values can still store wider accidentals.
 
+### Physical harmonic series
+
+The fundamental is partial 1. Frequencies remain in Hz, and each row keeps
+its number and exact octave-reduced ratio.
+
+```rust
+use music_comp_mt::acoustics::HarmonicSeries;
+
+fn main() -> Result<(), music_comp_mt::acoustics::AcousticsError> {
+    let series = HarmonicSeries::with_default(110.0)?;
+    let seventh = series.partials()[6];
+    assert_eq!(seventh.number(), 7);
+    assert_eq!(seventh.frequency_hz(), 770.0);
+    assert_eq!(seventh.reduced_ratio(), (7, 4));
+    Ok(())
+}
+```
+
+This API is under development. It requires the staged discrete-maths D1
+candidate, whose new ratio operations are absent from the published 0.1.0
+crate. See [the isolated development recipe](docs/discrete-maths-development.md)
+before building this branch. The published 0.8 release does not include this API.
+
 ### As a CLI
 
 ```sh

@@ -34,6 +34,7 @@
 //! let chord_notes = chord.notes().expect("C major is representable");
 //! ```
 
+pub mod acoustics;
 pub mod analysis;
 pub mod chord;
 pub mod counterpoint;
