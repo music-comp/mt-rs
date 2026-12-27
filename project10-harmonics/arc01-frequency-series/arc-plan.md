@@ -37,3 +37,4 @@ Sol’s read-only design review at those planning pins confirmed the D1 and M1 s
 
 - 1.0 · 27 December 2026 · Open the raw Hz capability, with implementation gated on D1.
 - 1.1 · 27 December 2026 · Duncan selected both isolated source branches and authorised both first arcs through local close.
+- 1.2 · 27 December 2026 · [Slice01 accepted](slice01-frequency-series/closing-report.md) on `e4bae9d` after independent package review.
