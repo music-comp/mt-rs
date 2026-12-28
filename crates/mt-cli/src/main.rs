@@ -149,4 +149,24 @@ mod tests {
             ExitCode::from(1)
         );
     }
+    #[test]
+    fn harmonics_output_preserves_write_and_flush_failures() {
+        let cli = Cli::try_parse_from(["mt", "harmonics", "A2", "--max-partial", "1"]).unwrap();
+        let rendered = run(cli).unwrap();
+        assert!(rendered.contains("110.000"));
+        for error in [
+            write_output(FailWriter(io::ErrorKind::PermissionDenied), &rendered).unwrap_err(),
+            write_output(FlushFailWriter(io::ErrorKind::PermissionDenied), &rendered).unwrap_err(),
+        ] {
+            assert_eq!(output_exit_code(&error), ExitCode::from(1));
+            assert_eq!(
+                std::error::Error::source(&error)
+                    .unwrap()
+                    .downcast_ref::<io::Error>()
+                    .unwrap()
+                    .kind(),
+                io::ErrorKind::PermissionDenied
+            );
+        }
+    }
 }

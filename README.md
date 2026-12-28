@@ -89,10 +89,32 @@ fn main() -> Result<(), music_comp_mt::acoustics::AcousticsError> {
 }
 ```
 
-This API is under development. It requires the staged discrete-maths D1
-candidate, whose new ratio operations are absent from the published 0.1.0
+This API is under development. It requires the staged discrete-maths D2 candidate, whose new operations are absent from the published 0.1.0
 crate. See [the isolated development recipe](docs/discrete-maths-development.md)
 before building this branch. The published 0.8 release does not include this API.
+
+### Comparing harmonics
+
+The fundamental is partial 1. Compare the physical series of A2 with 12-EDO,
+inspect an unretuned raw frequency, or request conventional MIDI projections
+at an alternate reference pitch.
+
+```sh
+mt harmonics A2 --max-partial 7
+mt harmonics --frequency 256 --max-partial 1 --format md
+mt harmonics A4 --reference-pitch 415 --with-midi --format json
+```
+
+The Note column uses the selected A4 reference, and cents are signed relative
+to that note. MIDI always uses A4 = 440 Hz. It is automatic at the default
+reference and opt-in at other references. Unavailable MIDI notes appear as an
+em dash in tables and null in JSON. The JSON v1 result retains the physical
+frequencies, exact ratios and separate MIDI deviations. This development
+branch needs the reviewed D2 provider described in the
+[development guide](docs/discrete-maths-development.md#staged-harmonic-development).
+
+A2's seventh partial is 770 Hz, about 31.17 cents flat of G5.
+Comparison names use canonical sharps. The maximum count is 65,536.
 
 ### As a CLI
 

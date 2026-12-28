@@ -12,6 +12,7 @@ use music_comp_mt::scale::{Direction, Scale};
 use music_comp_mt::set_class::PitchClassSet;
 use std::{error::Error, fmt, io};
 
+mod harmonics;
 mod identify;
 
 const AVAILABLE_SCALES: [&str; 14] = [
@@ -69,6 +70,14 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Commands {
+    /// Compare physical harmonics with 12-EDO notes
+    #[command(
+        after_help = "Examples:\n  mt harmonics A2 --max-partial 7\n  mt harmonics --frequency 256 --format md\n  mt harmonics A4 --reference-pitch 415 --with-midi"
+    )]
+    Harmonics {
+        #[command(flatten)]
+        args: harmonics::HarmonicsArgs,
+    },
     /// Provides information for the specified scale
     Scale {
         #[command(subcommand)]
@@ -183,6 +192,7 @@ pub enum GeodesicFormat {
 /// CLI error type.
 #[derive(Debug)]
 pub enum CliError {
+    Harmonics(String),
     Scale(String),
     Chord(String),
     MissingArgs(String),
@@ -195,6 +205,7 @@ pub enum CliError {
 impl fmt::Display for CliError {
     fn fmt(&self, f: &mut fmt::Formatter) -> fmt::Result {
         match self {
+            CliError::Harmonics(msg) => write!(f, "{msg}"),
             CliError::Scale(msg) => write!(f, "{}", msg),
             CliError::Chord(msg) => write!(f, "{}", msg),
             CliError::MissingArgs(msg) => write!(f, "{}", msg),
@@ -213,7 +224,8 @@ impl Error for CliError {
         match self {
             CliError::Verification(error) => Some(error),
             CliError::Output(error) => Some(error),
-            CliError::Scale(_)
+            CliError::Harmonics(_)
+            | CliError::Scale(_)
             | CliError::Chord(_)
             | CliError::MissingArgs(_)
             | CliError::Oth(_)
@@ -231,6 +243,7 @@ impl Error for CliError {
 /// output-stream failures are reported by the process boundary instead.
 pub fn run(cli: Cli) -> Result<String, CliError> {
     match cli.command {
+        Commands::Harmonics { args } => harmonics::run(args),
         Commands::Scale {
             action,
             args,
