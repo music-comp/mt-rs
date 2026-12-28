@@ -1,7 +1,7 @@
 ---
 slice: slice01-musical-actions
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Slice01 · Musical actions
@@ -45,3 +45,8 @@ Durable supporting evidence belongs under the canonical slice `artifacts/` direc
 ## Exit
 
 Every S row has an explicit disposition and attributable evidence. The coordinator writes the slice close and bubble-up after independent CDC verification, then obtains separate fresh review of Arc01 composition.
+
+## Version History
+
+- **1.0 · 28 December 2026** — Define musical actions on four-class sets and labelled pairings.
+- **1.1 · 28 December 2026** — [Close locally](closing-report.md) at `a0a1371` with S1–S8 independently checked.
