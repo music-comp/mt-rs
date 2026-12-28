@@ -18,13 +18,21 @@ For packaging, external consumer checks and the minimum supported Rust version, 
 
 ## Staged harmonic development
 
-The harmonic-series and logarithmic APIs on `feature/harmonics` require the reviewed D2 candidate. Those APIs are absent from the published 0.1.0 crate despite its identical version. Ordinary registry builds of this development branch cannot compile the new API. Feature CI uses `.github/harmonics.toml` to select the unpublished provider commit. That configuration is reserved for the feature branch and does not establish a registry release.
+The harmonic APIs on `feature/harmonics` require the reviewed D3 candidate.
+The published 0.1.0 crate lacks these APIs despite its identical version.
+Feature CI uses `.github/harmonics.toml` for the unpublished provider.
+The exact source revision is `7b48ba9fde71018741b0deab995296160a6f10f1`,
+with tree `b3ac1cdd15d6807ac83e3f13660fab5f6977fa82`.
+The reviewed stable archive SHA-256 is
+`d0114a9d82d4d1e234cfd86bbcefaea8fe248dc3524a2f121b7b6e4885cc8bff`.
 
-For a disposable rehearsal, use local repositories containing both feature branches. Substitute their absolute paths below and run from a new directory outside both checkouts.
+For a disposable rehearsal, create a new directory outside both source checkouts.
+Clone both feature branches into that directory.
+Substitute local repository paths below.
 
 ```sh
 git clone --no-hardlinks --branch feature/acoustics /path/to/discrete-maths provider-source
-git -C provider-source checkout --detach a9aa43126ba695fe7c2289e331c64f2a5840ec24
+git -C provider-source checkout --detach 7b48ba9fde71018741b0deab995296160a6f10f1
 cargo package --locked --manifest-path provider-source/Cargo.toml --target-dir provider-target
 shasum -a 256 provider-target/package/music-comp-discrete-maths-0.1.0.crate
 tar -xzf provider-target/package/music-comp-discrete-maths-0.1.0.crate
@@ -32,23 +40,28 @@ git clone --no-hardlinks --branch feature/harmonics /path/to/mt-rs workspace
 mkdir .cargo
 ```
 
-Create `.cargo/config.toml` in the new directory with this content. Cargo resolves the path relative to the directory containing `.cargo`.
+Create `.cargo/config.toml` in the new directory with the following content.
 
 ```toml
 [patch.crates-io]
 music-comp-discrete-maths = { path = "music-comp-discrete-maths-0.1.0" }
 ```
 
-Run these commands from the cloned workspace.
+Run from the cloned workspace. The first tree command updates only its
+disposable lockfile. Inspect the tree and metadata for one provider at the
+unpacked path. Check the archive's `.cargo_vcs_info.json` for the pinned
+revision. Packaging toolchain differences can affect archive bytes.
 
 ```sh
 cd workspace
 cargo tree -i music-comp-discrete-maths
 cargo metadata --locked --format-version 1
-cargo test --locked -p music-comp-mt --test harmonics_comparison
+cargo test --locked -p music-comp-mt --test periodic_harmonics
+cargo run --locked -p music-comp-mt --example periodic_harmonics
+cargo run --locked -p music-comp-mt --example pure_fifths
 cargo run --locked -p music-comp-mt-cli --bin mt -- harmonics A2 --max-partial 7
 ```
 
-The reviewed stable archive has SHA-256 `0a151829f8f7e379aab3e77e82a54deb02dba4f2416867633e88c457dd7a9408`. Packaging toolchain differences can affect archive bytes. Check the unpacked `.cargo_vcs_info.json` for the pinned commit and the tree output for the temporary provider path. Metadata must contain one resolved `music-comp-discrete-maths` package at that path. The first tree command updates only the disposable lockfile. Run further Cargo commands from `workspace` so they see the same temporary patch.
-
-Keep the patch out of shipped manifests and personal Cargo configuration. Release preparation still requires the provider to be published first, followed by a verified registry resolution and the ordinary release checks.
+Keep patches out of shipped manifests and personal Cargo configuration.
+Release preparation requires the provider to be published first, followed by
+verified registry resolution and the ordinary release checks.

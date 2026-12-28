@@ -180,3 +180,6 @@ impl HarmonicSeries {
 
 mod comparison;
 pub use comparison::*;
+
+mod periodic;
+pub use periodic::*;

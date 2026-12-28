@@ -89,7 +89,7 @@ fn main() -> Result<(), music_comp_mt::acoustics::AcousticsError> {
 }
 ```
 
-This API is under development. It requires the staged discrete-maths D2 candidate, whose new operations are absent from the published 0.1.0
+This API is under development. It requires the staged discrete-maths D3 candidate, whose new operations are absent from the published 0.1.0
 crate. See [the isolated development recipe](docs/discrete-maths-development.md)
 before building this branch. The published 0.8 release does not include this API.
 
@@ -110,11 +110,34 @@ to that note. MIDI always uses A4 = 440 Hz. It is automatic at the default
 reference and opt-in at other references. Unavailable MIDI notes appear as an
 em dash in tables and null in JSON. The JSON v1 result retains the physical
 frequencies, exact ratios and separate MIDI deviations. This development
-branch needs the reviewed D2 provider described in the
+branch needs the reviewed D3 provider described in the
 [development guide](docs/discrete-maths-development.md#staged-harmonic-development).
 
 A2's seventh partial is 770 Hz, about 31.17 cents flat of G5.
 Comparison names use canonical sharps. The maximum count is 65,536.
+
+### Comparing explicit periodic tunings
+
+A caller can supply a repeating table and degree labels. The physical partials
+retain their frequencies and exact ratios when the comparison changes.
+
+```rust
+use music_comp_mt::acoustics::{HarmonicSeries, PeriodicTuning};
+
+let tuning = PeriodicTuning::new(100.0, 2.0, &[1.0, 1.5], &["root", "fifth"]).unwrap();
+let rows = tuning.compare(&HarmonicSeries::new(76.0, 1).unwrap()).unwrap();
+assert_eq!((rows[0].frequency_hz, rows[0].period_index), (75.0, -1));
+```
+
+The pure fifth example lowers partials 1, 3, 9 and 27 by 0, 1, 2 and 3
+octaves respectively. The resulting ratios 1, 3/2, 9/4 and 27/8 retain
+the rising stack C3–G3–D4–A4. The octave-reduced 27/16 is at A3.
+Rounding to MIDI would discard the physical frequency and accumulated
+cents difference from 12-EDO.
+
+Run `cargo run --locked -p music-comp-mt --example periodic_harmonics` or
+`cargo run --locked -p music-comp-mt --example pure_fifths` using the
+[isolated development recipe](docs/discrete-maths-development.md#staged-harmonic-development).
 
 ### As a CLI
 
