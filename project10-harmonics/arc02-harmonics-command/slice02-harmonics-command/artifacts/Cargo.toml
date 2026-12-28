@@ -1,0 +1,13 @@
+[workspace]
+[package]
+name="paired-check"
+version="0.0.0"
+edition="2024"
+publish=false
+
+[dependencies]
+serde_json="=1.0.157"
+
+[[bin]]
+name="check-cli"
+path="check-cli.rs"
