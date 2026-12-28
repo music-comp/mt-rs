@@ -1,0 +1,7 @@
+# CC · Move by degrees
+
+Read the [arc plan](../arc-plan.md), [arc ledger](../ledger.md), [project plan](../../project-plan.md), MT11-04 and MT11-05 in the [project ledger](../../ledger.md), both AGENTS files and [Sol’s slice plan](slice-plan.md). Work only in the disposable export of `a0a13716` with the staged parent override. Sol owns slice planning and independent review. Coordinate API decisions and unresolved design questions with Sol and the coordinator.
+
+Deliver a public owned `RegisteredScale` in the scale module with an explicit registered origin borrowing provider `PeriodicScale` for computation. Include registered chromatic motion independent of collection membership, pitch and ordered voice movement, aligned mapping, signed carry and a useful `VoicedChord` bridge. Document collection order, duplicates, bounds, first offending voice and overflow. Preserve repeats and player slots. Distinguish endpoints from atomic checks on a supplied sequence of moves. Avoid loops proportional to untrusted degree magnitude. Preserve `t1`, `t_minus1` and previous errors.
+
+Include executable Rust docs, tests against independent arithmetic, README use and a shipped `registered_motion` example. Run targeted checks, Clippy and the example on stable and 1.91.0. Send files, design choices, findings and evidence to both reviewers. No dependency, CLI, release, Git or canonical worktree changes. All code, probes and helpers in Rust. This assignment ends at proposed completion.
