@@ -21,6 +21,7 @@ mod held_dyad_space;
 mod identify;
 mod jazz;
 mod reading_frames;
+mod voicing_space;
 pub use chord_action::{ActionError, ChordAction, SlotPairing, SlotPermutation};
 pub use dyad::{Dyad, DyadLineage, DyadPair};
 pub use dyad_sequence::{Connector, DyadEvent, DyadReading, DyadSequence, SequenceError};
@@ -29,6 +30,7 @@ pub use held_dyad_space::{HeldDyadError, HeldDyadSpace};
 pub use identify::{NaturalScale, OthReading};
 pub use jazz::JazzStyle;
 pub use reading_frames::{IndexedDyad, ReadingFrame};
+pub use voicing_space::{VoicingError, VoicingOrigin, VoicingSpace, VoicingState};
 
 use crate::note::{NoteLetter, Pitch};
 use crate::quintal::{t1, t_minus1, PcStack, QuintalError, StackError, StackKind, VoicedChord};

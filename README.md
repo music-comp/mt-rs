@@ -1151,6 +1151,41 @@ order and doubles. Optional inclusive bounds check inputs and endpoints.
 Use `played_steps` to check each requested stop as well. Run
 `cargo run -p music-comp-mt --example registered_motion` for the full example.
 
+### Choosing a voicing
+
+Each legal chord has four quintal states and four states in the quartal
+family of its selected quintal stack. Quartal ranks count predecessors.
+`relative` and `apply` always count successors and identify common octave
+displacements. The sounding register remains a separate choice.
+
+```rust
+use music_comp_mt::{oth::VoicingSpace, quintal::{PcChord, StackKind}};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let space = VoicingSpace::new();
+    let chord = PcChord::new([0, 2, 7, 9])?;
+    let states = space.states(chord, StackKind::Quintal)?;
+    let opening = space.place(states[0], 48)?;
+    let zero = space.apply(states[0], 1)?;
+    let distance = space.relative(zero, states[0])?;
+    assert_eq!(distance, 3);
+    assert_eq!(space.place(space.apply(zero, distance.into())?, 48)?, opening);
+    let sounding_zero = space.place(zero, 50)?;
+    assert_eq!(space.recover(&sounding_zero, StackKind::Quintal, -1)?, opening);
+    assert_eq!(space.recover(&sounding_zero, StackKind::Quintal, 3)?.pitches(),
+               [60, 67, 74, 81]);
+    Ok(())
+}
+```
+
+The finite distance has no octave carry. Moving up three degrees from the
+new zero reaches the opening one octave higher. Moving down one returns to
+the original register. `project_registered` and `realize` also support
+signed pitches. `origin_from_stack` retains an explicitly supplied traversal,
+including an independently selected quartal root that may occupy another
+rank in the selected dual family. Run
+`cargo run -p music-comp-mt --example voicing_space` to compare the choices.
+
 ### Identifying an OTH voicing
 
 Give `mt oth identify` four notes in order from bass to top voice. Try
