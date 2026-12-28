@@ -1,7 +1,7 @@
 ---
 project: project11-musical-transport
-version: '1.1'
-status: planned
+version: '1.2'
+status: active
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project03-groups-fibres", "reviewed discrete-maths 0.2.0 API for implementation"]
 blocks: []
 related: ["project10-harmonics", "music-comp/discrete-maths project04-acoustics", "music-comp/discrete-maths project05-transporters-and-lifts"]
@@ -11,7 +11,7 @@ related: ["project10-harmonics", "music-comp/discrete-maths project04-acoustics"
 
 [Acceptance ledger](ledger.md) · [DyadSpace](../project09-dyad-space-and-remaining-maths/closing-report.md) · [Mathematical design and conventions](https://github.com/music-comp/discrete-maths/blob/planning/project03-groups-fibres/project-plan.md) · [Provider backlog](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md#next-project--musical-transport)
 
-**Planned on 28 December 2026.** All six arcs await kickoff. Duncan requested the design and the identification of general mathematics for discrete-maths 0.2.0. The local adoption branch is `uat/discrete-maths-0.2.0`. The mt-rs release number remains open.
+**Planned on 28 December 2026.** [Arc01](arc01-hear-a-symmetry/arc-plan.md) is underway. Five arcs await kickoff. Duncan requested the design and the identification of general mathematics for discrete-maths 0.2.0. The local adoption branch is `uat/discrete-maths-0.2.0`. The mt-rs release number remains open.
 
 ## What can a composer ask?
 
@@ -101,9 +101,10 @@ A fresh external client can use the packaged public musical APIs for all six arc
 
 Use the [ledger](ledger.md) against a single final candidate. Keep implementation, tests, examples and custom verification in Rust. Check both compiler versions, supported features, package contents, user documentation, current musical clients, CLI and the integrated harmonics baseline. Require all child decisions, a fresh composition review, resolution of findings and Duncan’s explicit project decision.
 
-Duncan is Operator and co-designer. The coordinating chat owns the roadmap and first handoff for each arc. The default two-contributor workflow gives CDC slice planning and independent verification of CC’s implementation. Record independent checks in `cdc-verification.md`, decisions in `closing-report.md` and lessons in `cdc-retrospective.md`. Escalate changes of scope, musical convention, dependencies or release order to Duncan. This request authorises planning only. No implementation assignments or Autonomous Mode run have started.
+Duncan is Operator and co-designer. The coordinating chat owns the roadmap and first handoff for each arc. The default two-contributor workflow gives CDC slice planning and independent verification of CC’s implementation. Record independent checks in `cdc-verification.md`, decisions in `closing-report.md` and lessons in `cdc-retrospective.md`. Escalate changes of scope, musical convention, dependencies or release order to Duncan. The original request authorised planning only. Duncan subsequently authorised [Arc01 Autonomous Mode](arc01-hear-a-symmetry/arc-plan.md#authority) through local arc closure. Later arcs require their own kickoff.
 
 ## Version History
 
 - **1.0 · 28 December 2026** — Define the six musical increments, the three-phrase study and the handoff for discrete-maths 0.2.0.
 - **1.1 · 28 December 2026** — Record the combined 0.2.0 provider, initial dependency switch and UAT branch after the acceptance of Projects05 and 10. Retain the six-arc scope and registry handoff.
+- **1.2 · 28 December 2026** — Start Arc01 after the combined provider passed hosted CI. Retain the UAT branch and release boundary.
