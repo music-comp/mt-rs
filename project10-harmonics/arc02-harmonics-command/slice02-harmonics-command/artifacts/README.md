@@ -36,3 +36,16 @@ BUILD/c-extra MT_OUT /absolute/path/to/c-probe.rs
 rustc --edition 2021 full.rs -o BUILD/full
 BUILD/full MT_OUT/installed/bin/mt
 ```
+
+## Project10 composer check
+
+A reference change retunes a written note. It leaves an input in Hz fixed. Luna’s [Rust client](src/bin/composer-check.rs) compares five seven-partial runs against independent formulas. It checks selected and conventional MIDI names, registered octaves, exact ratios, frequencies and signed cents. These ordinary examples are away from ties. Use the periodic grid tests to check exact boundary behaviour.
+
+Build from this directory, using the same locked standalone manifest as the command probe. Substitute absolute paths for BUILD and MT_OUT.
+
+```text
+cargo build --locked --offline --bin composer-check --target-dir BUILD
+BUILD/debug/composer-check MT_OUT/installed/bin/mt
+```
+
+Compare with the [observed output](composer-check.txt). Both compiler installations produced these same lines.
