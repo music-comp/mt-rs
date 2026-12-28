@@ -12,3 +12,27 @@ BUILD/legacy-check BASELINE_MT_OUT MT_OUT
 The [command probe](check-cli.rs) checks the full default A2 one-row schema, six independently computed multi-row series, alternate references, out-of-range MIDI, written inputs, malformed requests, both human formats and example output. It uses a direct equal-tempered formula as an independent witness. The provider checks exact midpoint arithmetic separately.
 
 The [regression check](legacy-check.rs) uses the released 0.8.0 installation as its first argument and the current consumer as its second. It checks ten commands including OTH help, spelling, MIDI, dyads and graph output. Top-level help intentionally gains `harmonics`. It then exercises the entire library with defaults, no defaults, MIDI, serde and both on the staged workspace. For the stable coverage check run `cargo llvm-cov --workspace --all-features --locked --summary-only --fail-under-lines 90` inside MT_OUT/source using cargo-llvm-cov 0.9.4 with llvm-tools.
+
+## Installed examples
+
+Run these with the installed binary under `MT_OUT/installed/bin`. Compare with [A2](A2.txt), [C2](C2.md), [the alternate reference](A4-415.json) and [raw 256 Hz](raw-256.md).
+
+```text
+mt harmonics A2 --max-partial 7
+mt harmonics C2 --max-partial 16 --format md
+mt harmonics A4 --reference-pitch 415 --max-partial 1 --with-midi --format json
+mt harmonics --frequency 256 --max-partial 1 --format md
+```
+
+The 11th partial above C2 is 48.68 cents flat of F♯5, just 1.32 cents above the halfway point from F5 to F♯5. The 13th is 40.53 cents sharp of G♯5. The Note column gives the nearest name. The signed cents tell a player how far away the actual partial sits. The A4 example shows how a perfect match at the chosen tuning can simultaneously fall a little flat of a conventional MIDI pitch.
+
+## Supplementary verifiers
+
+Sol’s [driver](c-extra.rs) builds a standalone check of the [installed command](c-probe.rs) using the packaged library and a JSON parser configured for correctly rounded binary64 input. Use a fresh replay directory. The coordinator’s [Unix output test](full.rs) passes a full nonblocking socket as stdout and forces a write failure in each format while the other end remains open. It distinguishes a nonzero error response from the established quiet success on broken pipes.
+
+```text
+rustc --edition 2021 c-extra.rs -o BUILD/c-extra
+BUILD/c-extra MT_OUT /absolute/path/to/c-probe.rs
+rustc --edition 2021 full.rs -o BUILD/full
+BUILD/full MT_OUT/installed/bin/mt
+```
