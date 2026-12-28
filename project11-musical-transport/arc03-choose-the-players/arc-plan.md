@@ -1,7 +1,7 @@
 ---
 arc: arc03-choose-the-players
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Arc03 · Choose the players
@@ -27,3 +27,4 @@ GitHub mt-rs planning was verified at `59349a82982b47dabb83fe6200dcb5263fa00830`
 ## Version History
 
 - **1.0 · 28 December 2026** — Open the voicing-space increment after Arc02.
+- **1.1 · 28 December 2026** — [Close locally](closing-report.md) after independent package review. Preserve the [dyad proof](artifacts/two-dyads.md) and [quartet study](artifacts/README.md).
