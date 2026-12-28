@@ -62,7 +62,7 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - ${{ github.ref == 'refs/heads/feature/harmonics' && 'macos-26' || 'macos-26-intel' }}
+          - ${{ github.ref == 'refs/heads/feature/harmonics' && 'macos-15' || 'macos-26-intel' }}
           - windows-latest
     steps:
       - uses: actions/checkout@v6
@@ -101,7 +101,7 @@ jobs:
 
       # Test both architectures while the hosted Intel pool is unavailable.
       - name: Run the same suites for x86-64 on the harmonics macOS runner
-        if: matrix.os == 'macos-26'
+        if: matrix.os == 'macos-15'
         run: |
           rustup target add x86_64-apple-darwin
           cargo test --target x86_64-apple-darwin --workspace --all-features --locked
