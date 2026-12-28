@@ -1110,6 +1110,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+### Hearing a symmetry
+
+Play C–G–D–A, then A–D–G–C. The four pitch classes stay the same.
+The inversion `ChordAction::invert(9)` sends each pitch class *x* to
+*9 − x* modulo 12. It exchanges C–G with D–A and reverses each pair.
+Reversing the four players’ parts gives the same result here. Try it
+on D–A–E–B and the two operations come apart. Inversion gives G–C–F–B♭,
+while reversing the parts gives B–E–A–D.
+
+Run `cargo run -p music-comp-mt --example musical_actions` to find D–A
+starting from C–G and E–B, then recover both symmetries with
+`ChordAction::stabilizer`. The [example](crates/mt/examples/musical_actions.rs)
+also uses `SlotPermutation` to count the ways four labelled players
+can change places while keeping the same pairing.
+
 ### Identifying an OTH voicing
 
 Give `mt oth identify` four notes in order from bass to top voice. Try

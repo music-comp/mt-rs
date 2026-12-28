@@ -13,6 +13,7 @@
 //! # Ok::<(), Box<dyn std::error::Error>>(())
 //! ```
 
+mod chord_action;
 mod dyad;
 mod dyad_sequence;
 mod dyad_space;
@@ -20,6 +21,7 @@ mod held_dyad_space;
 mod identify;
 mod jazz;
 mod reading_frames;
+pub use chord_action::{ActionError, ChordAction, SlotPairing, SlotPermutation};
 pub use dyad::{Dyad, DyadLineage, DyadPair};
 pub use dyad_sequence::{Connector, DyadEvent, DyadReading, DyadSequence, SequenceError};
 pub use dyad_space::{DyadSpace, PcDyad};
