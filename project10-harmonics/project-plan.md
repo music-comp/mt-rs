@@ -1,6 +1,6 @@
 ---
 project: project10-harmonics
-version: '1.4'
+version: '1.5'
 status: active
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project04-acoustics, by paired increment"]
 blocks: []
@@ -125,7 +125,7 @@ Project10 is a finite delivery. Its dependency is the **D1–D3 harmonics checkp
 
 ## Authority and evidence
 
-[Arc01](arc01-frequency-series/closing-report.md) closed locally. [Arc02](arc02-harmonics-command/arc-plan.md) is active on the isolated branches. Duncan authorised the paired local Arc02s in Autonomous Mode. Only the preceding Arc01 tips and the CI changes are authorised for GitHub. Project acceptance remains separate.
+[Arc02](arc02-harmonics-command/closing-report.md) closed locally on the reviewed D2 and M2 pair. M3 has not started. Project acceptance remains separate.
 
 Use the confirmed `planning` branch at `.worktrees/planning/project10-harmonics/`, sibling ledgers, dated histories and the owning slice’s `artifacts/`. Open detailed plans and prompts when their arc starts. Require `closing-report.md` and attributed `cdc-verification.md` with independent reproduction. At arc and project close, use a fresh reviewer or Duncan for composition and reconcile every finding. Include `cdc-retrospective.md` at each scale if Autonomous Mode is selected. Bring material contract changes back to Duncan. Keep all custom tests, generators and verification tools in Rust.
 
@@ -137,3 +137,4 @@ Use the confirmed `planning` branch at `.worktrees/planning/project10-harmonics/
 - **1.3 · 27 December 2026** — Close the first pair locally at `e4bae9d`. Carry this evidence into the eventual harmonics checkpoint.
 
 - **1.4 · 28 December 2026** — Open the paired Arc02s after the hosted Arc01 checks. Correct MA02 to 103.75 Hz at A2 when A4 is 415 Hz. Preserve the 207.5 Hz A3 witness.
+- **1.5 · 28 December 2026** — Close Arc02 at `04e9fb7` after independent paired verification. Carry its evidence forward to the harmonics checkpoint.
