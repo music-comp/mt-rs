@@ -2,7 +2,7 @@
 
 [Project plan](project-plan.md) · [Musical score](project-plan.md#the-borrowed-step) · [Provider requests](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md#next-project--musical-transport)
 
-All rows start open. Figures specify test oracles on the accepted Project03 catalogue. The planning calculation establishes reference values only. For each row record the exact candidate pair, independent method, result and evidence strength at project review. Preserve each arc’s decisions, findings and evidence separately.
+[Arc01](arc01-hear-a-symmetry/closing-report.md) provides local evidence for MT11-01–03 and the cross-cutting checks at `a0a1371`. All project rows remain open for independent project review. Figures specify test oracles on the accepted Project03 catalogue. The planning calculation establishes reference values only. For each row record the exact candidate pair, independent method, result and evidence strength at project review. Preserve each arc’s decisions, findings and evidence separately.
 
 | ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
 |---|---|---|---|---|---|---|---|

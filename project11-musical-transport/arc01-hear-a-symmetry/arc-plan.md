@@ -1,7 +1,7 @@
 ---
 arc: arc01-hear-a-symmetry
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Arc01 · Hear a symmetry
@@ -25,3 +25,4 @@ Start at mt-rs `f514fb37fee8a8c6b5cd570698ea48548b69eb98` on `uat/discrete-maths
 ## Version History
 
 - **1.0 · 28 December 2026** — Open the first musical action increment against the combined candidate.
+- **1.1 · 28 December 2026** — [Close Arc01](closing-report.md) after independent package review and the [quartet study](artifacts/README.md).
