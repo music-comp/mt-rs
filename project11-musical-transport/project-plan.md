@@ -1,17 +1,17 @@
 ---
 project: project11-musical-transport
-version: '1.0'
+version: '1.1'
 status: planned
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project03-groups-fibres", "reviewed discrete-maths 0.2.0 API for implementation"]
 blocks: []
-related: ["project10-harmonics", "music-comp/discrete-maths project04-acoustics", "music-comp/discrete-maths next project, DM-07 through DM-09"]
+related: ["project10-harmonics", "music-comp/discrete-maths project04-acoustics", "music-comp/discrete-maths project05-transporters-and-lifts"]
 ---
 
 # Project11 · Musical transport
 
 [Acceptance ledger](ledger.md) · [DyadSpace](../project09-dyad-space-and-remaining-maths/closing-report.md) · [Mathematical design and conventions](https://github.com/music-comp/discrete-maths/blob/planning/project03-groups-fibres/project-plan.md) · [Provider backlog](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md#next-project--musical-transport)
 
-**Planned on 28 December 2026.** All six arcs await kickoff. Duncan requested the design and the identification of general mathematics for discrete-maths 0.2.0. The mt-rs release number and implementation branch remain open.
+**Planned on 28 December 2026.** All six arcs await kickoff. Duncan requested the design and the identification of general mathematics for discrete-maths 0.2.0. The local adoption branch is `uat/discrete-maths-0.2.0`. The mt-rs release number remains open.
 
 ## What can a composer ask?
 
@@ -83,6 +83,10 @@ The packaged example should print enough information to play all three phrases a
 
 ## Provider handoff and sequencing
 
+**Current handoff · 28 December 2026.** Project05 delivered DM-07 and DM-08. DM-09 retains standard Euclidean operations for exact relative carry and absolute acoustic register. The [local UAT pair](artifacts/uat-0.2.0/pair.md) combines the accepted harmonics, groups and transport work. A [dyad study](artifacts/uat-0.2.0/README.md) checks the two packages together. The manifest now requests 0.2.0 on the dedicated branch, with a local override outside the worktree. Complete musical adoption and feed any defects back to the provider before publishing. The six planned arcs and their acceptance criteria remain open.
+
+### Original sequencing at design time
+
 At planning, mt-rs `99dfc2d` uses the published discrete-maths 0.1.0. The [accepted Project03 candidate](https://github.com/music-comp/discrete-maths/tree/9c5ac78a19640b1cc5a3d558245a2349b178c81c) still declares 0.1.0. **0.2.0 is the intended discrete-maths API.** Verify source identity independently of the manifest version.
 
 The next discrete-maths project should consider DM-07 (all witnesses) and DM-08 (registered transport) before freezing 0.2.0. DM-09 records a possible overlap with periodic tuning. Existing operations suffice to express the reference study. The new requests give shared calculations an explicit home. Record whether each is implemented, met by an existing composition, or deferred with its impact before adopting the API. If a missing operation is necessary, take it back to the provider before completing the affected arc. Keep this list current as the design develops.
@@ -102,3 +106,4 @@ Duncan is Operator and co-designer. The coordinating chat owns the roadmap and f
 ## Version History
 
 - **1.0 · 28 December 2026** — Define the six musical increments, the three-phrase study and the handoff for discrete-maths 0.2.0.
+- **1.1 · 28 December 2026** — Record the combined 0.2.0 provider, initial dependency switch and UAT branch after the acceptance of Projects05 and 10. Retain the six-arc scope and registry handoff.
