@@ -1,7 +1,7 @@
 ---
 arc: arc02-move-by-degrees
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Arc02 · Move by degrees
@@ -27,3 +27,4 @@ GitHub planning was verified at `6145feee4ab273f5e2bf2f78e82f31ddc312c6ec` befor
 ## Version History
 
 - **1.0 · 28 December 2026** — Open registered chromatic, scalar and aligned motion after Arc01.
+- **1.1 · 28 December 2026** — [Close locally](closing-report.md) after independent package review. Retain the [alignment study](artifacts/README.md).

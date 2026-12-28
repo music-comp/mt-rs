@@ -2,7 +2,7 @@
 
 **[Project11 · Musical transport](project11-musical-transport/project-plan.md)** · [Acceptance ledger](project11-musical-transport/ledger.md) · [The Borrowed Step](project11-musical-transport/project-plan.md#the-borrowed-step)
 
-Start with two dyads. Find their connecting chord, compare the players’ routes and ask which inversion comes home. [Arc01 closed locally](project11-musical-transport/arc01-hear-a-symmetry/closing-report.md) against the staged discrete-maths 0.2.0 API. [Hear Two Hands of Nine](project11-musical-transport/arc01-hear-a-symmetry/artifacts/README.md).
+Start with two dyads. Find their connecting chord, compare the players’ routes and ask which inversion comes home. [Arc01 closed locally](project11-musical-transport/arc01-hear-a-symmetry/closing-report.md) against the staged discrete-maths 0.2.0 API. [Hear Two Hands of Nine](project11-musical-transport/arc01-hear-a-symmetry/artifacts/README.md). [Arc02 closed locally](project11-musical-transport/arc02-move-by-degrees/closing-report.md) with [The Fifth That Stayed](project11-musical-transport/arc02-move-by-degrees/artifacts/README.md).
 
 **[Project10 · Acoustics and the harmonic series](project10-harmonics/project-plan.md)** · [Accepted 28 December 2026](project10-harmonics/closing-report.md) · [Ledger](project10-harmonics/ledger.md) · [Composer’s check](project10-harmonics/arc02-harmonics-command/slice02-harmonics-command/artifacts/composer-check.txt)
 
