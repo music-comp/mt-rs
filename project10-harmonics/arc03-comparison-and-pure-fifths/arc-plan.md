@@ -21,3 +21,4 @@ Run the retained Arc01 Rust package replays on 1.91.0 and stable 1.101.0 using a
 ## Version History
 
 - 28 December 2026 · Open Arc03. Hold the implementation handoff for the reviewed D3 pin.
+- 28 December 2026 · [Accepted the slice](slice01-comparison/closing-report.md) at `6f99e5e` after independent reproduction.

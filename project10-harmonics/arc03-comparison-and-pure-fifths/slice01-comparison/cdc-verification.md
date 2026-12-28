@@ -1,0 +1,51 @@
+# M3 slice independent verification
+
+Reviewer: OpenAI GPT-6.1 Sol High (`sol03`), assigned CDC slice reviewer. Luna implemented, the coordinator integrated and committed. Assignment: `arc03-comparison-and-pure-fifths/slice01-comparison/cc-prompt.md` at planning `276e43c`; all five original ledger rows accounted for.
+
+**Verdict: S1–S5 pass, independently reproduced and reconciled, at consumer `6f99e5e01ee041ab087848878579f2e09ae17cd0`, tree `db471c38cff9c280f919f2366dcbd54899899601`.** Baseline `bded0bbda95b27162ca2d06fe3d0413211e85c54`. Provider is the accepted D3 `7b48ba9fde71018741b0deab995296160a6f10f1`, tree `b3ac1cdd15d6807ac83e3f13660fab5f6977fa82`, using the same stable extraction for both compiler builds. No unresolved product finding. This is slice acceptance; fresh paired checkpoint composition and Project10's explicit acceptance remain separate.
+
+I inspected the complete eight-file product diff, public wrapper/error/row API, all new integration tests, both examples, README, development recipe and feature-only provider pin. The M2 implementation, public CLI, JSON schema, manifests, dependency versions and committed lockfile are unchanged. All later source identity checks found the canonical checkout clean at the reviewed pin. A transient empty audit log created by an incorrect working directory was immediately removed; no tracked file or index content was changed.
+
+| Row | Verdict | Independent evidence |
+|---|---|---|
+| S1 | Pass | Extracted-package public client compares the same physical series through caller-labelled spacing and 12-EDO. Checks 256 ordered physical records and exact `Partial` equality, frequencies, exact fractions, labels and signed registration. Explicit equal tables agree with standard comparison for 12 input/reference combinations of 32 rows. Caller label mutation after construction does not alter the owned tuning. Mismatched label counts return the typed variant and exact counts. |
+| S2 | Pass | Public seams 76 → 75 at degree 1/period −1/index −1 and 180 → 200 at degree 0/period 1/index 2. Covers singleton, exact lower ties and immediate binary64 neighbours, negative seams, malformed grids, typed constructor errors and a collapsed-level comparison failure with preserved source. Source confirms atomic `Result<Vec<_>>` collection; the original physical series remains unchanged. |
+| S3 | Pass | Both examples run from copies of each actual extracted library with default features. The independent client derives C3 from `440 × 2^(-21/12)`, selects physical partials 1, 3, 9, 27 and applies separate 0,1,2,3 octave shifts. Verifies three 3/2 steps, C3/G3/D4/A4, accumulated residuals and final rounded 441.493141 Hz. Actual packaged output is +0.000000, +1.955001, +3.910002, +5.865003 cents; final ratio 27/8 remains distinct from reduced 27/16. Documentation explains the derivation and loss from MIDI rounding. |
+| S4 | Pass | Both independent installed commands pass retained complete public-model/JSON v1/all-renderer checks, including named/raw inputs, 415/432/440 references, all 128 MIDI notes, range boundaries, omitted/null/present MIDI, malformed input, maximum 65,536 rows and closed-pipe convention. Each also passes 49 byte-exact complete process comparisons against accepted M2. Native workspace debug/release suites and isolated library feature-unit subsets pass. Coordinator-owned five full library feature configurations were inspected and reconciled on both compilers: 5,323 native executions in 60 suite summaries each, including integration tests and doctests. |
+| S5 | Pass | Two independent package replays assert effective stable 1.101.0 / exact 1.91.0 and finish `OK consumer` at the reviewed pin. Each passes fmt, all-target/all-feature warning-denied Clippy/rustdoc, locked workspace debug/release tests, native packaging/extraction/install, external README doctests and public client. Each executes 2,676 native tests/doctests in 35 suite summaries, excluding custom clients. Metadata asserts exactly one provider at the accepted stable extraction and the installed CLI's extracted library. Original manifests/README/VCS and all 179 library + 7 CLI tracked product files match their packages; all 184 library and 12 CLI extracted files match across compilers. Coverage evidence is reconciled below. |
+
+Ordinary independent expectations use relative frequency tolerance 1e-12 and absolute 1e-8 cents; discrete and schema fields compare exactly. The retained full JSON checker uses `serde_json`'s `float_roundtrip` for exact actual-CLI/public-model comparison. It emits two verifier-only dead-code warnings from unused retained neighbouring-float helpers; warning-denied product and rustdoc gates pass cleanly.
+
+## Pins and evidence
+
+The one provider path selected by every consumer build is `/private/tmp/partials03.82wNZutz/d-stable/dist/music-comp-discrete-maths-0.1.0`, archive SHA-256 `d0114a9d82d4d1e234cfd86bbcefaea8fe248dc3524a2f121b7b6e4885cc8bff`. I independently compared its VCS identity and all 32 extracted files against my separately reproduced D3 package before adoption.
+
+| Compiler | Library archive SHA-256 | CLI archive SHA-256 |
+|---|---|---|
+| Stable 1.101.0 | `85fc38d07798124eef1001b73510a3ddb939fadea293fbb3f22c4d173273aaa1` | `b1bed21ad3b912058b1d105a1cd990d899b6309b987b50f1047e3f12e95ac033` |
+| Rust 1.91.0 | `769e6806fc986535f6b2214076b3f81acb79278fddae46e2e11e0027eac7e898` | `f5cc28f42b0e898f5af4a16e577d4bb6f7c016a18a9fcf0853d887998a98fe1d` |
+
+Replays run from Sol scratch with `CARGO_HOME=/private/tmp/partials03.82wNZutz/home`, offline true and these explicit selections:
+
+```text
+env CARGO_HOME=/private/tmp/partials03.82wNZutz/home CARGO_NET_OFFLINE=true RUSTUP_HOME=/private/tmp/dmgroups.E4KfaAGP/current RUSTUP_TOOLCHAIN=stable /private/tmp/partials03.82wNZutz/build/debug/replay /private/tmp/partials03.82wNZutz/sol/m-stable consumer /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/feature-harmonics /private/tmp/partials03.82wNZutz/d-stable/dist/music-comp-discrete-maths-0.1.0 /private/tmp/partials03.82wNZutz/sol/m-probe.rs
+env CARGO_HOME=/private/tmp/partials03.82wNZutz/home CARGO_NET_OFFLINE=true RUSTUP_HOME=/private/tmp/dmgroups.E4KfaAGP/rustup RUSTUP_TOOLCHAIN=1.91.0 /private/tmp/partials03.82wNZutz/build/debug/replay /private/tmp/partials03.82wNZutz/sol/m-msrv consumer /Users/oubiwann/lab/music-comp/mt-rs/.worktrees/feature-harmonics /private/tmp/partials03.82wNZutz/d-stable/dist/music-comp-discrete-maths-0.1.0 /private/tmp/partials03.82wNZutz/sol/m-probe.rs
+```
+
+`m-stable.log` / `m-msrv.log` each end `OK consumer 6f99e5e01ee041ab087848878579f2e09ae17cd0`. `m-probe.rs` combines the preserved, attributed Arc02 typed public oracle and new M3 witnesses using Rust-only `assemble.rs`. `m-counts.log` records counts derived from actual suite result lines by `log-summary.rs`.
+
+Each `m-*-json.log` records the compiled retained `m-run.rs` runner, `m-check.rs` and `d-oracle.rs` from the M2 arc artifacts against the respective extracted library/installed CLI and fixed D3 path; each finishes the complete JSON/model/renderer composition success. `m-extra.rs ROOT PROVIDER examples-only` copies the extracted library so only its disposable example lockfile is regenerated, then runs both default-feature examples; `m-*-extra.log` retains output. `cli-parity.rs ACCEPTED_M2_BIN CANDIDATE_BIN` records every status/stdout/stderr comparison in `m-*-parity.log`. Baseline binary was the retained accepted M2 stable installation under `/private/tmp/overtones.8hLLskFt/gate/m-stable`; it was freshly executed, not rebuilt in this review. `m-audit.log` records complete product-input and cross-compiler extracted-package identity.
+
+Consumer packaging uses the retained replay's disposable source lockfiles and `--allow-dirty --no-verify`, followed by actual extracted builds, installation and public clients. The dirty metadata refers to the disposable resolution lockfile. Source/product manifests are unchanged and contain no shipped path patch. This establishes local staged composition, not clean registry resolution, new hosted CI or publication.
+
+## Coordinator evidence reconciled separately
+
+I inspected `/private/tmp/partials03.82wNZutz/features-{stable,msrv}.log` through all five complete commands/results and independently counted 5,323 successful executions in 60 summaries each. Their source roots are the coordinator's corresponding `m-*/source` clones at the reviewed pin; I did not rerun those full matrices. My own replays independently execute workspace all-feature integration/doc tests and the no-default/midi/serde library-unit subsets.
+
+I read `m-cov.log`'s header, source/test paths and TOTAL: **8,505 lines, 280 missed, 96.71% covered**, with unmeasured branches. The clone is at `6f99e5e` with only its disposable Cargo.lock changed. The binding Makefile lines 256–259 and CI call enforce 90% workspace lines; `docs/skills/library/guides/12-maintenance-and-release.md` lines 51–53 explicitly distinguish that gate from separately commissioned 95% hardening. No per-new-module threshold applies. The new wrapper's measured 49 lines / 12 missed = 75.51% is an exposed measurement limit, chiefly formatting/source paths, not a failed threshold. I also inspected the coordinator's `error-context.rs` and both `error-{stable,msrv}.log` successes: both Display/source variants and an error reached after prior valid series entries are checked independently of the coverage measurement. These are coordinator-reproduced, reviewer-reconciled results, not runs I authored or executed.
+
+## Bubble-up and limits
+
+The eight-file change delivers the complete assigned public comparator and examples. Pre-handoff review requested the pure-fifths derivation/MIDI interpretation and preservation of the recipe's outside-both-checkouts condition; both were resolved before the committed pin. No product repair iteration or material arc-plan amendment is needed. The existing M2 path remains unchanged; no shared traversal helper was necessary for this bounded wrapper.
+
+All five criteria are met. The coordinator owns final canonical artifact placement and slice closure. The separate fresh paired reviewer owns D1–D3/M1–M3 checkpoint composition. Project04 remains open; Project10 explicit acceptance, remote CI for these new commits and publishing remain outside this verdict.
