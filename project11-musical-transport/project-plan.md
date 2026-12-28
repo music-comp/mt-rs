@@ -1,6 +1,6 @@
 ---
 project: project11-musical-transport
-version: '1.3'
+version: '1.4'
 status: active
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project03-groups-fibres", "reviewed discrete-maths 0.2.0 API for implementation"]
 blocks: []
@@ -11,7 +11,7 @@ related: ["project10-harmonics", "music-comp/discrete-maths project04-acoustics"
 
 [Acceptance ledger](ledger.md) · [DyadSpace](../project09-dyad-space-and-remaining-maths/closing-report.md) · [Mathematical design and conventions](https://github.com/music-comp/discrete-maths/blob/planning/project03-groups-fibres/project-plan.md) · [Provider backlog](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md#next-project--musical-transport)
 
-**Planned on 28 December 2026.** [Arc01](arc01-hear-a-symmetry/closing-report.md) closed locally at `a0a1371`. [Two Hands of Nine](arc01-hear-a-symmetry/artifacts/README.md) demonstrates the distinction between pitch and slot operations. Five arcs await kickoff. Duncan requested the design and the identification of general mathematics for discrete-maths 0.2.0. The local adoption branch is `uat/discrete-maths-0.2.0`. The mt-rs release number remains open.
+**Planned on 28 December 2026.** [Arc01](arc01-hear-a-symmetry/closing-report.md) closed locally at `a0a1371`. [Two Hands of Nine](arc01-hear-a-symmetry/artifacts/README.md) demonstrates the distinction between pitch and slot operations. [Arc02](arc02-move-by-degrees/arc-plan.md) is underway. Four arcs await kickoff. Duncan requested the design and the identification of general mathematics for discrete-maths 0.2.0. The local adoption branch is `uat/discrete-maths-0.2.0`. The mt-rs release number remains open.
 
 ## What can a composer ask?
 
@@ -109,3 +109,4 @@ Duncan is Operator and co-designer. The coordinating chat owns the roadmap and f
 - **1.1 · 28 December 2026** — Record the combined 0.2.0 provider, initial dependency switch and UAT branch after the acceptance of Projects05 and 10. Retain the six-arc scope and registry handoff.
 - **1.2 · 28 December 2026** — Start Arc01 after the combined provider passed hosted CI. Retain the UAT branch and release boundary.
 - **1.3 · 28 December 2026** — Record Arc01 acceptance and preserve the independent project gate. No further arc opened.
+- **1.4 · 28 December 2026** — Open Arc02 with Duncan’s [Autonomous Mode authorisation](arc02-move-by-degrees/arc-plan.md#authority) through local closure.
