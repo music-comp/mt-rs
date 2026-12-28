@@ -89,8 +89,7 @@ fn main() -> Result<(), music_comp_mt::acoustics::AcousticsError> {
 }
 ```
 
-This API is under development. It requires the staged discrete-maths D3 candidate, whose new operations are absent from the published 0.1.0
-crate. See [the isolated development recipe](docs/discrete-maths-development.md)
+This API is under development. This branch uses the staged discrete-maths 0.2.0 package. See [the isolated development recipe](docs/discrete-maths-development.md)
 before building this branch. The published 0.8 release does not include this API.
 
 ### Comparing harmonics
@@ -110,7 +109,7 @@ to that note. MIDI always uses A4 = 440 Hz. It is automatic at the default
 reference and opt-in at other references. Unavailable MIDI notes appear as an
 em dash in tables and null in JSON. The JSON v1 result retains the physical
 frequencies, exact ratios and separate MIDI deviations. This development
-branch needs the reviewed D3 provider described in the
+branch needs the combined 0.2.0 candidate described in the
 [development guide](docs/discrete-maths-development.md#staged-harmonic-development).
 
 A2's seventh partial is 770 Hz, about 31.17 cents flat of G5.
@@ -1298,7 +1297,9 @@ example; without it Cargo asks you to disambiguate.
 
 ## Building From Source
 
-Cargo resolves [music-comp-discrete-maths 0.1.0](https://crates.io/crates/music-comp-discrete-maths/0.1.0) from crates.io. The workspace lockfile records the published checksum. Remove any local Cargo patch used during 0.8 development before checking a release build.
+For this UAT branch, follow the [candidate setup](docs/discrete-maths-development.md#staged-harmonic-development) before running Cargo.
+
+For the released mt-rs 0.8.0 checkout below, Cargo resolves [music-comp-discrete-maths 0.1.0](https://crates.io/crates/music-comp-discrete-maths/0.1.0) from crates.io. The workspace lockfile records the published checksum. Remove any local Cargo patch used during 0.8 development before checking a release build.
 
 ```sh
 git clone --branch 0.8.0 https://github.com/music-comp/mt-rs
