@@ -1,7 +1,7 @@
 ---
 slice: slice01-registered-motion
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Slice01 · Registered motion
@@ -38,8 +38,9 @@ Every S row receives an attributable final disposition, candidate/provider pins,
 
 ## Assignment history
 
-- Initial assignment: coordinator-issued `cc-prompt.md`, 28 December 2026; active. This scratch plan supplies CDC's slice terms for canonical integration.
+- The coordinator issued [the initial assignment](cc-prompt.md) on 28 December 2026. It is [closed locally](closing-report.md).
 
 ## Version History
 
 - **1.0 · 28 December 2026** — Define one slice for owned registered scalar motion and explicitly anchored mapping.
+- **1.1 · 28 December 2026** — Close S1–S8 on `f97ecc4` after CDC review of both compiler runs and the final candidate.
