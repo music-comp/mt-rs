@@ -60,7 +60,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-26-intel, windows-latest]
+        os:
+          - ubuntu-latest
+          - ${{ github.ref == 'refs/heads/feature/harmonics' && 'macos-26' || 'macos-26-intel' }}
+          - windows-latest
     steps:
       - uses: actions/checkout@v6
 
@@ -95,6 +98,17 @@ jobs:
 
       - name: Library midi and serde tests
         run: cargo test -p music-comp-mt --no-default-features --features midi,serde --locked
+
+      # Test both architectures while the hosted Intel pool is unavailable.
+      - name: Run the same suites for x86-64 on the harmonics macOS runner
+        if: matrix.os == 'macos-26'
+        run: |
+          rustup target add x86_64-apple-darwin
+          cargo test --target x86_64-apple-darwin --workspace --all-features --locked
+          cargo test --target x86_64-apple-darwin -p music-comp-mt --locked
+          cargo test --target x86_64-apple-darwin -p music-comp-mt --no-default-features --features midi --locked
+          cargo test --target x86_64-apple-darwin -p music-comp-mt --no-default-features --features serde --locked
+          cargo test --target x86_64-apple-darwin -p music-comp-mt --no-default-features --features midi,serde --locked
 
   test-msrv:
     name: MSRV 1.91.0 tests (ubuntu-latest)
