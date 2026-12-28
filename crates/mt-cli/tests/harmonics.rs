@@ -1,4 +1,4 @@
-use std::process::{Command, Output, Stdio};
+use std::process::{Command, Output};
 
 use music_comp_mt::acoustics::{HarmonicAnalysis, HarmonicOptions};
 use serde_json::{json, Value};
@@ -219,6 +219,8 @@ fn invalid_requests_and_upper_bound() {
 #[cfg(unix)]
 #[test]
 fn output_failure_and_broken_pipe() {
+    use std::process::Stdio;
+
     let mut child = Command::new(env!("CARGO_BIN_EXE_mt"))
         .args(["harmonics", "A2", "--max-partial", "65536"])
         .stdout(Stdio::piped())
