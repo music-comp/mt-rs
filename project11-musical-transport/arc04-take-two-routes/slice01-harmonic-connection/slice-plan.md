@@ -1,7 +1,7 @@
 ---
 slice: slice01-harmonic-connection
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Slice01 · Harmonic connection
@@ -38,8 +38,9 @@ Close every ledger row against one final source/provider pair, preserving CC fin
 
 ## Assignment history
 
-- The coordinator issued the [initial assignment](cc-prompt.md) to Luna on 28 December 2026. Active.
+- The coordinator issued the [initial assignment](cc-prompt.md) to Luna on 28 December 2026. [Closed locally](closing-report.md).
 
 ## Version History
 
 - **1.0 · 28 December 2026** — Define the single end-to-end harmonic-connection slice and independent acceptance obligations.
+- **1.1 · 28 December 2026** — Close S1–S9 on `04b4613` after independent review of the final pair.
