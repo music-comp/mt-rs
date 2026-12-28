@@ -124,6 +124,11 @@ fn main() {
                 "{name}/{package}: VCS pin/subpath, README and {count} source/test/example files match exact source"
             );
             let manifest = fs::read_to_string(unpacked.join("Cargo.toml")).unwrap();
+            assert_eq!(
+                fs::read(source.join(subpath).join("Cargo.toml")).unwrap(),
+                fs::read(unpacked.join("Cargo.toml.orig")).unwrap(),
+                "{name}/{package}: original manifest"
+            );
             assert!(!manifest.contains("/private/tmp/"));
             let archive = root.join("target/package").join(format!("{package}.crate"));
             let hash = Command::new("shasum")
@@ -163,6 +168,8 @@ fn main() {
         count += 1;
     }
     let meta_manifest = fs::read_to_string(provider.join("Cargo.toml")).unwrap();
+    assert_eq!(fs::read(src.join("Cargo.toml")).unwrap(),fs::read(provider.join("Cargo.toml.orig")).unwrap());
+    assert_eq!(fs::read(src.join("README.md")).unwrap(),fs::read(provider.join("README.md")).unwrap());
     assert!(!meta_manifest.contains("music-comp-mt"));
     println!(
         "D3: {count} tracked source/test files match archive; provider has no reverse dependency"
