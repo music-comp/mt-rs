@@ -1,6 +1,6 @@
 ---
 project: project10-harmonics
-version: '1.8'
+version: '1.9'
 status: active
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project04-acoustics, by paired increment"]
 blocks: []
@@ -125,7 +125,7 @@ Project10 is a finite delivery. Its dependency is the **D1–D3 harmonics checkp
 
 ## Authority and evidence
 
-[Arc03](arc03-comparison-and-pure-fifths/closing-report.md) closed locally. Project10 awaits the separate project gate and Duncan’s acceptance.
+[Arc03](arc03-comparison-and-pure-fifths/closing-report.md) is on GitHub. The [project review](closing-report.md) and [independent verification](cdc-verification.md) are complete. MA13 awaits Duncan’s decision.
 
 Use the confirmed `planning` branch at `.worktrees/planning/project10-harmonics/`, sibling ledgers, dated histories and the owning slice’s `artifacts/`. Open detailed plans and prompts when their arc starts. Require `closing-report.md` and attributed `cdc-verification.md` with independent reproduction. At arc and project close, use a fresh reviewer or Duncan for composition and reconcile every finding. Include `cdc-retrospective.md` at each scale if Autonomous Mode is selected. Bring material contract changes back to Duncan. Keep all custom tests, generators and verification tools in Rust.
 
@@ -151,3 +151,4 @@ Duncan authorised local review while the hosted Mac job waits for a runner. All 
 - **1.6 · 28 December 2026** — Open the paired Arc03s with the approved hosted Mac capacity exception. Close the consumer arc before recording the independently reproduced D3 harmonics checkpoint.
 - **1.7 · 28 December 2026** — Close Arc03 on D3 `7b48ba9` and M3 `6f99e5e`. Project10 awaits the separate project gate and Duncan’s acceptance.
 - **1.8 · 28 December 2026** — Open the independent final review on the pushed Arc03 pair with the approved Mac capacity exception. Preserve Duncan’s decision for MA13.
+- **1.9 · 28 December 2026** — Record MA01–12 after independent reproduction. Submit the [recommendation](closing-report.md) for Duncan’s decision under MA13.
