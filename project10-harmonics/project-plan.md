@@ -1,6 +1,6 @@
 ---
 project: project10-harmonics
-version: '1.7'
+version: '1.8'
 status: active
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project04-acoustics, by paired increment"]
 blocks: []
@@ -129,6 +129,16 @@ Project10 is a finite delivery. Its dependency is the **D1–D3 harmonics checkp
 
 Use the confirmed `planning` branch at `.worktrees/planning/project10-harmonics/`, sibling ledgers, dated histories and the owning slice’s `artifacts/`. Open detailed plans and prompts when their arc starts. Require `closing-report.md` and attributed `cdc-verification.md` with independent reproduction. At arc and project close, use a fresh reviewer or Duncan for composition and reconcile every finding. Include `cdc-retrospective.md` at each scale if Autonomous Mode is selected. Bring material contract changes back to Duncan. Keep all custom tests, generators and verification tools in Rust.
 
+## Project acceptance run · 28 December 2026
+
+Duncan commissioned the final Project10 review in Autonomous Mode using the same OpenAI Codex team. The coordinating chat owns integration, approval of the evidence and the planning records. A fresh GPT-6.1 Sol High reviewer directs the technical review, independently reproduces MA01–12, reconciles the three arcs and DA10, and supplies the verification and retrospective. GPT-6 Luna High exercises the public interfaces as a composer and handles any assigned corrections. Each contributor uses a separate scratch directory. Only the coordinator may change canonical records. All custom executable checks are Rust. A product issue requires a recorded assignment, independent review and a fresh replay of the affected gates.
+
+Use `feature/acoustics` at `7b48ba9fde71018741b0deab995296160a6f10f1` and `feature/harmonics` at `6f99e5e01ee041ab087848878579f2e09ae17cd0`. GitHub planning baselines are `8712b93` and `7205cb0`. The Project04 DA10 record is `cf10a51`. Check the public library, packaged examples and installed command on one selected stable provider extraction with both Rust toolchains. Compare the original scope to the current ledger and record limitations. Retain this work locally in `.worktrees/planning/project10-harmonics`.
+
+Stop at a recommendation to Duncan. MA13 requires his explicit decision. Project04 stays open. No merge, release, subsequent push or new arc is included.
+
+Duncan authorised local review while the hosted Mac job waits for a runner. All seven other jobs and all ten local Mac suites passed. Keep following hosted CI independently and record the exact result.
+
 ## Version History
 
 - **1.0 · 27 December 2026** — Plan the harmonic-series library and CLI with the three Project04 handoffs. Planning baseline `cb57e2a`. Duncan selected `project10-harmonics`. Source branches and release numbers remain undecided.
@@ -140,3 +150,4 @@ Use the confirmed `planning` branch at `.worktrees/planning/project10-harmonics/
 - **1.5 · 28 December 2026** — Close Arc02 at `04e9fb7` after independent paired verification. Carry its evidence forward to the harmonics checkpoint.
 - **1.6 · 28 December 2026** — Open the paired Arc03s with the approved hosted Mac capacity exception. Close the consumer arc before recording the independently reproduced D3 harmonics checkpoint.
 - **1.7 · 28 December 2026** — Close Arc03 on D3 `7b48ba9` and M3 `6f99e5e`. Project10 awaits the separate project gate and Duncan’s acceptance.
+- **1.8 · 28 December 2026** — Open the independent final review on the pushed Arc03 pair with the approved Mac capacity exception. Preserve Duncan’s decision for MA13.
