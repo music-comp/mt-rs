@@ -234,7 +234,7 @@ impl VoicingSpace {
         Ok(i * 2 + usize::from(family == StackKind::Quartal))
     }
 
-    fn state_id(&self, state: VoicingState) -> Result<usize, VoicingError> {
+    pub(super) fn state_id(&self, state: VoicingState) -> Result<usize, VoicingError> {
         let base = self.base(state.chord, state.family)?;
         let fibre = self.projection.fibre(base).expect("valid base");
         let id = fibre[usize::from(state.successor_rank())];
@@ -242,6 +242,33 @@ impl VoicingSpace {
             return Err(VoicingError::DifferentFibre);
         }
         Ok(id)
+    }
+
+    pub(super) fn chord_projection(&self) -> &Projection {
+        &self.chord_projection
+    }
+
+    pub(super) fn state_at(&self, id: usize) -> Option<VoicingState> {
+        self.states.get(id).copied()
+    }
+
+    pub(super) fn chord_rank(&self, state: VoicingState) -> Result<usize, VoicingError> {
+        let id = self.state_id(state)?;
+        let base = self
+            .chord_projection
+            .project(id)
+            .map_err(|_| VoicingError::DifferentFibre)?;
+        self.chord_projection
+            .fibre(base)
+            .map_err(|_| VoicingError::DifferentFibre)?
+            .binary_search(&id)
+            .map_err(|_| VoicingError::DifferentFibre)
+    }
+
+    pub(super) fn at_chord_rank(&self, chord: PcChord, rank: usize) -> Option<VoicingState> {
+        let base = self.chords.binary_search(&chord).ok()?;
+        let id = *self.chord_projection.fibre(base).ok()?.get(rank)?;
+        self.state_at(id)
     }
 
     /// The catalogue in pitch-class order.

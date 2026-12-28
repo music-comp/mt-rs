@@ -62,7 +62,7 @@ impl BaseSpace {
             .collect()
     }
 
-    pub(super) fn graph(&self) -> &Graph {
+    pub(crate) fn graph(&self) -> &Graph {
         &self.graph
     }
 }

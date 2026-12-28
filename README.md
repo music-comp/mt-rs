@@ -1186,6 +1186,40 @@ including an independently selected quartal root that may occupy another
 rank in the selected dual family. Run
 `cargo run -p music-comp-mt --example voicing_space` to compare the choices.
 
+### Taking two routes
+
+`HarmonicConnection` follows chord edges using common tones or a fixed
+family index. Finite traces retain the selected family. A registered view
+also carries signed octave displacement and can check bounds at every stop.
+Fixed-index playback requires an explicit register policy.
+
+```rust
+use music_comp_mt::{
+    oth::{HarmonicConnection, HarmonicRule, VoicingSpace},
+    quintal::{BaseSpace, PcChord, StackKind},
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let base = BaseSpace::new();
+    let space = VoicingSpace::new();
+    let connection = HarmonicConnection::new(&base, &space, HarmonicRule::CommonTone)?;
+    let registered = connection.registered()?;
+    let chord = PcChord::new([0, 2, 7, 9])?;
+    let neighbour = PcChord::new([0, 2, 7, 10])?;
+    let opening = [48, 55, 62, 69];
+    let family = StackKind::Quintal;
+    let trace = registered.trace(opening, family, &[neighbour, chord], Some(0..=127))?;
+    assert_eq!(trace.pitches()[1], [48, 55, 62, 70]);
+    assert_eq!(trace.pitches().last(), Some(&opening));
+    Ok(())
+}
+```
+
+Run `cargo run -p music-comp-mt --example harmonic_connection` to compare
+the two halfway arrivals in *Four Returns*, by Duncan McGreggor and Sofie.
+The comparison acts at the shared destination and carries the second arrival
+to the first. Swapping the routes gives its inverse.
+
 ### Identifying an OTH voicing
 
 Give `mt oth identify` four notes in order from bass to top voice. Try

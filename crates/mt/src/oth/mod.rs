@@ -17,6 +17,7 @@ mod chord_action;
 mod dyad;
 mod dyad_sequence;
 mod dyad_space;
+mod harmonic_connection;
 mod held_dyad_space;
 mod identify;
 mod jazz;
@@ -26,6 +27,10 @@ pub use chord_action::{ActionError, ChordAction, SlotPairing, SlotPermutation};
 pub use dyad::{Dyad, DyadLineage, DyadPair};
 pub use dyad_sequence::{Connector, DyadEvent, DyadReading, DyadSequence, SequenceError};
 pub use dyad_space::{DyadSpace, PcDyad};
+pub use harmonic_connection::{
+    FixedIndexRegister, HarmonicComparison, HarmonicConnection, HarmonicError, HarmonicRule,
+    HarmonicTrace, RegisteredComparison, RegisteredConnection, RegisteredTrace,
+};
 pub use held_dyad_space::{HeldDyadError, HeldDyadSpace};
 pub use identify::{NaturalScale, OthReading};
 pub use jazz::JazzStyle;
