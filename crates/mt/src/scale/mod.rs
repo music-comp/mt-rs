@@ -2,10 +2,15 @@
 
 mod errors;
 mod mode;
+mod registered;
 mod scale_type;
 
 pub use errors::ScaleError;
 pub use mode::Mode;
+pub use registered::{
+    chromatic_shift, DegreeError, RegisteredMove, RegisteredScale, RegisteredScaleError,
+    VoiceMotionError,
+};
 pub use scale_type::ScaleType;
 
 use crate::interval::Interval;

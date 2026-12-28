@@ -1125,6 +1125,32 @@ starting from C–G and E–B, then recover both symmetries with
 also uses `SlotPermutation` to count the ways four labelled players
 can change places while keeping the same pairing.
 
+### Registered scalar motion
+
+Play C3 G3 D4 A4. One semitone gives C♯3 G♯3 D♯4 A♯4. One degree in
+the collection C–D–G–A gives D3 A3 G4 C5. Four degrees raise every player
+by an octave.
+
+```rust
+use music_comp_mt::scale::{chromatic_shift, RegisteredScale};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let scale = RegisteredScale::new([0, 2, 7, 9], 48)?;
+    let voices = [48, 55, 62, 69];
+    assert_eq!(chromatic_shift(48, 1)?.coordinate, 49);
+    let next = scale.shift_voices(&voices, 1, Some(0..=127))?;
+    assert_eq!(next.iter().map(|m| m.coordinate).collect::<Vec<_>>(), [50, 57, 67, 72]);
+    let target = RegisteredScale::new([0, 3, 5, 8], 60)?;
+    assert_eq!(scale.map_to(&target, 48, 0)?.coordinate, 60);
+    Ok(())
+}
+```
+
+The registered origin is degree zero. Voice operations preserve supplied
+order and doubles. Optional inclusive bounds check inputs and endpoints.
+Use `played_steps` to check each requested stop as well. Run
+`cargo run -p music-comp-mt --example registered_motion` for the full example.
+
 ### Identifying an OTH voicing
 
 Give `mt oth identify` four notes in order from bass to top voice. Try
