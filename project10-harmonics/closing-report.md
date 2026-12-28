@@ -2,7 +2,7 @@
 
 28 December 2026 · [Plan](project-plan.md) · [Ledger](ledger.md) · [Independent verification](cdc-verification.md) · [Retrospective](cdc-retrospective.md)
 
-**Recommendation for Duncan** — Accept the harmonic series library and command on the staged pair below. MA01–12 passed technical review. MA13 stays open for your decision. The standing Project04 remains open. This review concerns the feature branches. No successor release or registry publication is implied.
+**Accepted and closed on 28 December 2026.** Duncan formally accepted the harmonic series library and `mt harmonics` after independent verification of MA01–12. [MA13](#ma13) records his decision. Project04 remains open. Integration and publication are separate decisions.
 
 ## What a composer can hear
 
@@ -97,4 +97,4 @@ Consumer packaging used the isolated development override and disposable lockfil
 
 ### MA13
 
-The independent review reconciled the project definition, all three arc closes and the DA10 checkpoint. No technical item was silently deferred. The remaining decision belongs to Duncan. Keep the project active until that decision is recorded.
+The independent review reconciled the project definition, all three arc closes and the DA10 checkpoint. No technical item was silently deferred. Duncan formally accepted Project10 on 28 December 2026 after reviewing the technical recommendation at mt-rs planning `e2f7c8a`. This closes MA13 on discrete-maths `7b48ba9` and mt-rs `6f99e5e`. All 13 project criteria and all three arcs are complete. The independent verification and retrospective retain their original review dates and scope.

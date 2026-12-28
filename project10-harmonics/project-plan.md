@@ -1,7 +1,7 @@
 ---
 project: project10-harmonics
-version: '1.9'
-status: active
+version: '1.10'
+status: closed
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project04-acoustics, by paired increment"]
 blocks: []
 related: ["project08-discrete-maths-migration", "music-comp/discrete-maths project03-groups-fibres"]
@@ -125,7 +125,7 @@ Project10 is a finite delivery. Its dependency is the **D1–D3 harmonics checkp
 
 ## Authority and evidence
 
-[Arc03](arc03-comparison-and-pure-fifths/closing-report.md) is on GitHub. The [project review](closing-report.md) and [independent verification](cdc-verification.md) are complete. MA13 awaits Duncan’s decision.
+[Arc03](arc03-comparison-and-pure-fifths/closing-report.md) is on GitHub. The [project review](closing-report.md) and [independent verification](cdc-verification.md) are complete. Duncan [formally accepted Project10](closing-report.md#ma13) on 28 December 2026. All 13 criteria are complete. Project04 remains open.
 
 Use the confirmed `planning` branch at `.worktrees/planning/project10-harmonics/`, sibling ledgers, dated histories and the owning slice’s `artifacts/`. Open detailed plans and prompts when their arc starts. Require `closing-report.md` and attributed `cdc-verification.md` with independent reproduction. At arc and project close, use a fresh reviewer or Duncan for composition and reconcile every finding. Include `cdc-retrospective.md` at each scale if Autonomous Mode is selected. Bring material contract changes back to Duncan. Keep all custom tests, generators and verification tools in Rust.
 
@@ -135,9 +135,9 @@ Duncan commissioned the final Project10 review in Autonomous Mode using the same
 
 Use `feature/acoustics` at `7b48ba9fde71018741b0deab995296160a6f10f1` and `feature/harmonics` at `6f99e5e01ee041ab087848878579f2e09ae17cd0`. GitHub planning baselines are `8712b93` and `7205cb0`. The Project04 DA10 record is `cf10a51`. Check the public library, packaged examples and installed command on one selected stable provider extraction with both Rust toolchains. Compare the original scope to the current ledger and record limitations. Retain this work locally in `.worktrees/planning/project10-harmonics`.
 
-Stop at a recommendation to Duncan. MA13 requires his explicit decision. Project04 stays open. No merge, release, subsequent push or new arc is included.
+The technical review ended with a recommendation to Duncan. He then accepted Project10 and authorised the planning closeout and push. Integration and release remain separate.
 
-Duncan authorised local review while the hosted Mac job waits for a runner. All seven other jobs and all ten local Mac suites passed. Keep following hosted CI independently and record the exact result.
+Duncan authorised local review while the hosted Mac job waited for a runner. All ten local Mac suites passed. The fourth hosted Mac attempt passed on both architectures, completing all eight hosted jobs across the two repositories.
 
 ## Version History
 
@@ -152,3 +152,4 @@ Duncan authorised local review while the hosted Mac job waits for a runner. All 
 - **1.7 · 28 December 2026** — Close Arc03 on D3 `7b48ba9` and M3 `6f99e5e`. Project10 awaits the separate project gate and Duncan’s acceptance.
 - **1.8 · 28 December 2026** — Open the independent final review on the pushed Arc03 pair with the approved Mac capacity exception. Preserve Duncan’s decision for MA13.
 - **1.9 · 28 December 2026** — Record MA01–12 after independent reproduction. Submit the [recommendation](closing-report.md) for Duncan’s decision under MA13.
+- **1.10 · 28 December 2026** — Close Project10 after Duncan’s formal acceptance. Record MA13 as done on the reviewed D3 and M3 commits.
