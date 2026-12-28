@@ -1,7 +1,7 @@
 ---
 arc: arc04-take-two-routes
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Arc04 · Take two routes
@@ -27,3 +27,4 @@ GitHub planning verified at `70b4c86302935448503e28f9f9945a3675ab2f73`. Local `u
 ## Version History
 
 - **1.0 · 28 December 2026** — Open the checked route and comparison increment after Arc03.
+- **1.1 · 28 December 2026** — [Close locally](closing-report.md) after independent package review. Preserve the [six-step proof](artifacts/six-steps.md) and [study](artifacts/README.md).
