@@ -1,5 +1,9 @@
 # mt-rs planning
 
+**[Project11 · Musical transport](project11-musical-transport/project-plan.md)** · [Acceptance ledger](project11-musical-transport/ledger.md) · [The Borrowed Step](project11-musical-transport/project-plan.md#the-borrowed-step)
+
+Start with two dyads. Find their connecting chord, compare the players’ routes and ask which inversion comes home. Project11 is planned against the discrete-maths 0.2.0 API.
+
 **[Project09 · DyadSpace and the remaining mathematics](project09-dyad-space-and-remaining-maths/project-plan.md)** · [Arc01 · Dyad compatibility, pushed](project09-dyad-space-and-remaining-maths/arc01-dyad-compatibility/closing-report.md) · [Arc02 · Held dyad paths, pushed](project09-dyad-space-and-remaining-maths/arc02-held-dyad-paths/closing-report.md) · [Arc03 · Dyadic reading frames, pushed](project09-dyad-space-and-remaining-maths/arc03-dyadic-reading-frames/closing-report.md) · [Arc04 · Finite actions, pushed](project09-dyad-space-and-remaining-maths/arc04-finite-actions/closing-report.md) · [Arc05 · Traversals and register, pushed](project09-dyad-space-and-remaining-maths/arc05-traversals-and-register/closing-report.md) · [Arc06 · Constrained choice, pushed](project09-dyad-space-and-remaining-maths/arc06-constrained-choice-and-inventory/closing-report.md) · [Project accepted · 26 December 2026](project09-dyad-space-and-remaining-maths/closing-report.md) · [Ledger](project09-dyad-space-and-remaining-maths/ledger.md)
 
 **[Paired fixes completed locally](project08-discrete-maths-migration/arc07-full-fixes-pass/closing-report.md)** · [Open checks and release decisions](project08-discrete-maths-migration/backlog.md)

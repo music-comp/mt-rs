@@ -13,3 +13,7 @@ Write all project code in Rust. This includes tests, fixtures that generate data
 Use Git, Cargo, rustup, rustfmt, Clippy and other standard tools directly. Keep workflow configuration declarative and put custom logic in Rust. Apply the same rule to delegated work.
 
 Preserve historical evidence and attribution. Where an older procedure depends on a non-Rust helper, replace that active step with Rust and verify its results against the preserved fixtures.
+
+## Project11 planning
+
+Project11 uses the existing `planning` branch at `.worktrees/planning/project11-musical-transport/` with sibling plans and ledgers. Keep durable slice evidence in the owning slice’s `artifacts/` directory.
