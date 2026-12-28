@@ -1,7 +1,7 @@
 ---
 slice: slice01-voicing-space
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Slice01 · Voicing space
@@ -36,8 +36,9 @@ Every ledger row receives an exact final candidate/provider pair, attributable e
 
 ## Assignment history
 
-- Initial assignment: coordinator-issued cc-prompt.md, 28 December 2026; active. This scratch contract is for canonical integration before implementation begins.
+- The coordinator issued [the initial assignment](cc-prompt.md) on 28 December 2026. It is [closed locally](closing-report.md).
 
 ## Version History
 
 - **1.0 · 28 December 2026** — Define the single Arc03 voicing-space slice and independent acceptance obligations.
+- **1.1 · 28 December 2026** — Close S1–S8 on `d5015f2` after final candidate and package review.
