@@ -85,11 +85,7 @@ impl Note {
     #[cfg(feature = "midi")]
     pub fn midi_pitch(&self) -> Result<u8, NoteError> {
         let absolute_semitones = i32::from(self.absolute_semitones());
-        if (0..=127).contains(&absolute_semitones) {
-            Ok(absolute_semitones as u8)
-        } else {
-            Err(NoteError::MidiPitchOutOfRange { absolute_semitones })
-        }
+        checked_midi_pitch(absolute_semitones)
     }
 }
 
@@ -121,6 +117,49 @@ impl fmt::Display for Note {
 /// and [`NoteError::MidiPitchOutOfRange`] when a valid coordinate is outside MIDI range 0–127.
 ///
 pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
+    checked_midi_pitch(parse_registered_parts(s)?.2)
+}
+
+pub(crate) fn checked_midi_pitch(absolute_semitones: i32) -> Result<u8, NoteError> {
+    u8::try_from(absolute_semitones)
+        .ok()
+        .filter(|&number| number <= 127)
+        .ok_or(NoteError::MidiPitchOutOfRange { absolute_semitones })
+}
+
+/// A written note with a signed octave and an unrestricted sound coordinate.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RegisteredNote {
+    /// Original pitch spelling, excluding the octave.
+    pub name: String,
+    /// Written octave, which can be negative.
+    pub octave: i32,
+    /// MIDI-style sound coordinate before any MIDI range check.
+    pub absolute_semitones: i32,
+}
+
+/// Parse a complete registered note without imposing the MIDI range.
+///
+/// # Errors
+/// Returns [`NoteError::InvalidPitch`] for an invalid pitch or an octave
+/// outside the signed 16-bit range.
+///
+/// # Examples
+/// ```
+/// use music_comp_mt::note::parse_registered_note;
+/// let note = parse_registered_note("B#3").unwrap();
+/// assert_eq!((note.name.as_str(), note.octave, note.absolute_semitones), ("B#", 3, 60));
+/// ```
+pub fn parse_registered_note(s: &str) -> Result<RegisteredNote, NoteError> {
+    let (name, octave, absolute_semitones) = parse_registered_parts(s)?;
+    Ok(RegisteredNote {
+        name: name.to_owned(),
+        octave,
+        absolute_semitones,
+    })
+}
+
+fn parse_registered_parts(s: &str) -> Result<(&str, i32, i32), NoteError> {
     let s = s.trim();
     if s.is_empty() {
         return Err(NoteError::InvalidPitch);
@@ -146,13 +185,31 @@ pub fn parse_midi_pitch(s: &str) -> Result<u8, NoteError> {
     let pitch = Pitch::try_parse(pitch_part).ok_or(NoteError::InvalidPitch)?;
     let octave: i16 = octave_part.parse().map_err(|_| NoteError::InvalidPitch)?;
 
-    let midi = absolute_sound(pitch, octave);
-    if !(0..=127).contains(&midi) {
-        return Err(NoteError::MidiPitchOutOfRange {
-            absolute_semitones: midi,
-        });
-    }
-    Ok(midi as u8)
+    Ok((pitch_part, i32::from(octave), absolute_sound(pitch, octave)))
+}
+
+// Canonical sharp spelling for an unrestricted sound coordinate.
+pub(crate) fn sound_name(absolute: i32) -> (String, i32) {
+    let pitch = Pitch::from_u8(absolute.rem_euclid(12) as u8);
+    let name = pitch.to_string().replace('#', "♯").replace('b', "♭");
+    (name, absolute.div_euclid(12) - 1)
+}
+
+/// Format a MIDI number using the library's sharp spelling and signed octave.
+///
+/// # Errors
+/// Returns [`NoteError::MidiPitchOutOfRange`] outside 0 through 127.
+///
+/// # Examples
+/// ```
+/// use music_comp_mt::note::midi_name;
+/// assert_eq!(midi_name(0).unwrap(), "C-1");
+/// assert_eq!(midi_name(68).unwrap(), "G♯4");
+/// ```
+pub fn midi_name(number: i32) -> Result<String, NoteError> {
+    checked_midi_pitch(number)?;
+    let (name, octave) = sound_name(number);
+    Ok(format!("{name}{octave}"))
 }
 
 /// A type that can produce a sequence of notes.

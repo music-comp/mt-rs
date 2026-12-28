@@ -177,3 +177,6 @@ impl HarmonicSeries {
         &self.partials
     }
 }
+
+mod comparison;
+pub use comparison::*;

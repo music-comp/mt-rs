@@ -1,5 +1,5 @@
 use super::CliError;
-use music_comp_mt::note::{parse_midi_pitch, Pitch};
+use music_comp_mt::note::{midi_name, parse_midi_pitch, Pitch};
 use music_comp_mt::oth::{DyadPair, OthReading, OthSymbol};
 use music_comp_mt::quintal::{classify_orbit, parent_scales, ParentScale, StackKind, VoicedChord};
 use music_comp_mt::scale::ScaleType;
@@ -124,13 +124,11 @@ pub(super) fn run(input: &[String], midi: bool, dyads: bool) -> Result<String, C
                 .map_err(|_| oth_error(format!("invalid MIDI pitch {token:?}")))?;
         }
         let v = VoicedChord::new(pitches).map_err(oth_error)?;
-        let names = pitches.map(|p| {
-            format!(
-                "{}{}",
-                pretty(Pitch::from_u8(p % 12)),
-                i16::from(p / 12) - 1
-            )
-        });
+        let names = pitches
+            .map(|p| midi_name(i32::from(p)))
+            .into_iter()
+            .collect::<Result<Vec<_>, _>>()
+            .map_err(oth_error)?;
         (
             v.pitch_classes_in_voice_order().map(Pitch::from_u8),
             Some(v),
