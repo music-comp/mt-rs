@@ -14,18 +14,28 @@ Both Rust versions passed all six configurations locally, including 1,114 all-fe
 - [x] Give each finding one owning repository, evidence, impact, reproduction, expected behaviour and a regression check. Link matching entries across repositories. Recheck earlier corrections against the final pair. Separate already fixed items, genuine defects, research hypotheses and release prerequisites.
 - [x] Fix every confirmed defect. Record the repair commit and independent result beside each item. Explain any false positive or duplicate. Keep unresolved items visible until fixed or explicitly deferred by Duncan with a reason and a condition for reopening.
 - [x] Verify the corrected GitHub workflows on the paired migration commits (DM-06 and MT-06).
-- [x] Verify the published maths crate in an unpatched workspace (DM-04). MT-03 retains the package and public install checks.
+- [x] Verify the published maths crate in an unpatched workspace (DM-04) and install both public packages (MT-03).
 
 ## Release checklist for mt-rs 0.9.0
 
+**Published 29 December 2026.** [GitHub release](https://github.com/music-comp/mt-rs/releases/tag/0.9.0) · [Library](https://crates.io/crates/music-comp-mt/0.9.0) · [CLI](https://crates.io/crates/music-comp-mt-cli/0.9.0) · [API](https://docs.rs/music-comp-mt/)
+
 - [x] Verify [Linux CI](https://github.com/music-comp/mt-rs/actions/runs/52591299981) at `49149090` and audit the staged lockfile. The registry dependency was initially blocked until the [discrete-maths release](https://github.com/music-comp/discrete-maths/releases/tag/0.2.0).
 - [x] Edit the README, documentation and twelve field guides. Run 60 Rust programs as external consumers on stable and Rust 1.91 with the local maths candidate (54 default, one MIDI, five Serde). Check the C major, spelling and MIDI examples separately against the published library. Preserve historical capability dates.
-- [x] Resolve discrete-maths 0.2.0 from crates.io once. Verify checksum `76b42580c97314ec6650fa9f227e53b4877abc92eb74ec38fdcc379320a8aa2c`. Retire the temporary CI patch locally. The unpatched clone passed locked all-feature tests, audit, a fresh CLI install and the A2 example.
+- [x] Resolve discrete-maths 0.2.0 from crates.io once. Verify checksum `76b42580c97314ec6650fa9f227e53b4877abc92eb74ec38fdcc379320a8aa2c`. Removed the temporary CI patch. The unpatched clone passed locked all-feature tests, audit, a fresh CLI install and the A2 example.
 - [x] Set both packages and the CLI’s library requirement to `0.9.0` at [f5203814](https://github.com/music-comp/mt-rs/commit/f52038140b11a9008de622356bb6ddf3116bdc36). The lockfile diff contains the two version changes and the registry source and checksum for discrete-maths.
 - [x] Use `music-comp-mt = "0.9"` for the README and harmonic study, and `cargo install music-comp-mt-cli --locked` for the CLI. Removed the maths overrides from CI, installation, examples and guides.
 - [x] Built and extracted both packages with `make package-check`, checked both VCS revisions, compared both packaged READMEs and matched the CLI’s library checksum to the local archive. The library dry run and dependency audit passed.
-- [ ] Verify [release CI](https://github.com/music-comp/mt-rs/actions/runs/52597701135) on the final commit. Prepare the release notes and migration guidance.
-- [ ] Publish the library first, verify it, then dry-run and publish the CLI. Test both registry packages and check docs.rs. Advance main and verify CI, then reconcile the tag and GitHub release with that commit. Complete MT-03 and MT-07.
+- [x] All four [release CI jobs](https://github.com/music-comp/mt-rs/actions/runs/52597701135) passed. The line coverage gate measured 96.68% (324 missed lines out of 9,767). The GitHub release includes upgrade guidance and runnable examples.
+- [x] Published the library, verified its registry archive, then ran the CLI dry run and published the CLI. Each public download matched the corresponding tested archive byte for byte. Both recorded the release revision. The CLI lockfile matched the published library checksum.
+- [x] Ran all 60 Rust programs on Rust 1.91 and stable against both the packaged library and the registry. A fresh tutorial project resolved one copy of discrete-maths 0.2.0 and printed partial 7 at 770 Hz, ratio 7/4 and G5 at −31.17 cents. All 15 runnable studies passed from a fresh public clone.
+- [x] Installed the published CLI with `--locked` into an empty prefix. Verified `mt 0.9.0`, C Ionian, the A2 series, the 415 Hz JSON comparison and the D3–A3–G4–C5 identification. Checked both rendered READMEs and the live Rust API pages for harmonic analysis and transport.
+- [x] Fast-forwarded main, verified all four [main CI jobs](https://github.com/music-comp/mt-rs/actions/runs/52598477865) and published the annotated tag and GitHub release. Both branches and tag `0.9.0` resolve to `f52038140b11a9008de622356bb6ddf3116bdc36`.
+
+| Crate | SHA-256 of the 0.9.0 archive |
+|---|---|
+| `music-comp-mt` | `8e491275dea9a9cc9a6e189b4c9cec258f64965ba5a927b20006da0c88951cba` |
+| `music-comp-mt-cli` | `0fae88b377df93b7a9fc1c0837925871e19a0cc6c8c43930191477e3de712021` |
 
 ## Current entries
 
@@ -43,7 +53,7 @@ Add findings here as they arise. Keep the full pass first and preserve closed en
 - [x] **Local replay.** Both compilers passed the [package and reader checks](arc08-release-documentation/artifacts/package-review.md).
 - [x] **Verify the reader’s path after delivery.** Follow the README and guide from scratch as an external user. Run every retained snippet, command and linked example with the stated features on minimum and stable Rust. Check output, links and anchors on GitHub and in the package preview. Distinguish the `music-comp-mt` dependency from installing `music-comp-mt-cli` and running `mt`. Both crates publish the same README. Check both package previews, the installed CLI, the field manual links and the exact maths dependency.
 
-- [ ] **Registry follow-up.** Before release, repeat package, install and application checks using the published maths dependency without a Cargo override. Check registry rendering after publication.
+- [x] **Registry follow-up complete.** Verified both rendered READMEs and tested the published application and CLI without overrides. See the [0.9.0 release record](#release-checklist-for-mt-rs-090).
 
 ### MT-01 · Repair the physical distance link
 
@@ -65,7 +75,7 @@ At `201904a`, oth_ridge_verify reported maximum 2 for Q676, Q686 and Q688. The f
 
 ### MT-03 · Verify the unpatched consumer
 
-**Registry dependency verified.** The [release checklist](#release-checklist-for-mt-rs-090) records the local registry transition. Package and install the versioned mt-rs release pair, then recheck the published crates before closing this item.
+**Complete.** The [0.9.0 release record](#release-checklist-for-mt-rs-090) covers the verified public packages, clean installation, dependency checksums and CI without overrides.
 
 ### MT-04 · Recheck inherited and downstream behaviour
 
