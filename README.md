@@ -39,8 +39,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-This prints C, E and G in chord order. Follow a physical partial into
-equal temperament in the [getting-started guide](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/getting-started.md).
+This prints C, E and G in chord order.
 
 The default feature set is empty. Enable `midi` for checked MIDI pitch
 conversion and `serde` for serialization on supported types. The CLI enables
@@ -61,13 +60,21 @@ mt harmonics A2 --max-partial 7
 mt oth identify D3 A3 G4 C5
 ```
 
-See the [runnable examples](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/examples.md)
-for voice leading, tuning and OTH studies. The
-[library field manual](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/skills/library/SKILL.md)
-covers API representations and advanced work. The
-[advanced studies](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/advanced-studies.md)
-include focused API examples.
+## Explore
+
+- [Getting started](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/getting-started.md)
+  — Measure how far the seventh harmonic of A2 falls below G5.
+- [Runnable examples](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/examples.md)
+  — Try a chain of pure fifths, harmonize a melody or export a progression to MIDI.
+- [Rust API documentation](https://docs.rs/music-comp-mt/0.8.0/music_comp_mt/)
+  — Look up types and methods in the published 0.8.0 library.
+- [Library field manual](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/skills/library/SKILL.md)
+  — Choose a representation for a musical task and find the corresponding
+  Rust API or CLI command on this branch.
+- [Advanced studies](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/advanced-studies.md)
+  — Explore voice assignment, OTH inversions and how two voices can move
+  while a dyad stays fixed.
 
 ## License
 
-MIT
+[MIT](https://github.com/music-comp/mt-rs/blob/release/0.9.x/LICENSE)
