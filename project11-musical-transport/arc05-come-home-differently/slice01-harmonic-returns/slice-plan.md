@@ -1,7 +1,7 @@
 ---
 slice: slice01-harmonic-returns
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Slice01 · Harmonic returns
@@ -16,9 +16,9 @@ A public mt-only Rust client takes the actual Arc01 connector, Arc02 scalar succ
 
 Add an OTH harmonic-return module borrowing the existing HarmonicConnection and shared musical catalogue. Keep one connection covering both StackKind families. Supply checked chord-level closed walks, a tree/cycle-basis view, finite return maps and a user-facing group whose elements act on selected states. Expose sufficient chord paths, root, frame and permutation data for a public client to replay the answer without private indices or a direct maths import. Use staged provider CycleBasis, spanning trees, Connection holonomy, finite permutations/groups and coordinate changes; do not copy a graph or group engine into mt-rs. Preserve all existing public APIs.
 
-A closed walk must start and end at the declared chord. The empty walk is identity. Validate every chord, edge, endpoint, local frame, family and application base point. Return typed errors for open walks, nonedges, absent chords, duplicate/missing/incompatible coordinate data and a return applied at a different chord. Reuse checked Arc04 registered playback, including bounds and full signed displacement; finite identity does not imply registered identity. Four reference laps return the finite state while raising every player twelve semitones.
+A closed walk must start and end at the declared chord. The empty walk is identity. Validate every chord, edge, endpoint, local frame, family and application base point. Return typed errors for open walks, nonedges, absent chords, duplicate/invalid coordinate data and a return applied at a different chord. Pass a reusable checked Arc04 RegisteredConnection to closed-walk playback and reuse registered playback, including bounds and full signed displacement; finite identity does not imply registered identity. Four reference laps return the finite state while raising every player twelve semitones.
 
-Use successor coordinates internally; retain native quartal predecessor numbering explicitly. Local labels are coordinates, not physical ranks. A local relabelling q changes edge A→B to q_B composed with edge composed with inverse(q_A), and a based return H to q_root composed with H composed with inverse(q_root). Applying these labels to the same musical route must leave physical pitches unchanged. Include the non-involutive, order-three permutation [1,2,0,3] and a noncommuting return; verify that reversing conjugation order changes the result. Cyclic-only frames cannot discriminate that error.
+Use successor coordinates internally; retain native quartal predecessor numbering explicitly. Local labels are coordinates, not physical ranks. Omitted local labels explicitly retain identity coordinates. A local relabelling q changes edge A→B to q_B composed with edge composed with inverse(q_A), and a based return H to q_root composed with H composed with inverse(q_root). Applying these labels to the same musical route must leave physical pitches unchanged. Include the non-involutive, order-three permutation [1,2,0,3] and a noncommuting return; verify that reversing conjugation order changes the result. Cyclic-only frames cannot discriminate that error.
 
 Each connected catalogue has 228 vertices and 600 undirected edges, giving 373 fundamental closed walks per spanning tree. Support two genuinely different trees, not merely two root labels on an identical undirected edge set. A provider preferred-root basis is acceptable after independent comparison establishes distinct tree edges. Common-tone returns form the same diagonal cyclic group of order four on both families; fixed-index returns form order one. For this catalogue/rule, signed semitone sum along a closed chord walk divided by twelve modulo four independently predicts successor rotation on both families. Keep the signed integer sum and actual endpoints alongside that finite answer.
 
@@ -36,8 +36,9 @@ Durable evidence defaults to the canonical slice artifacts/ directory, integrate
 
 ## Assignment history
 
-- The coordinator issued the [initial assignment](cc-prompt.md) to Luna on 28 December 2026. Active.
+- The coordinator issued the [initial assignment](cc-prompt.md) to Luna on 28 December 2026. [Closed locally](closing-report.md).
 
 ## Version History
 
 - **1.0 · 28 December 2026** — Define one end-to-end harmonic-return slice and its independent acceptance contract.
+- **1.1 · 28 December 2026** — Record identity labels at omitted chords and the reusable registered view. Close S1–S9 on `5bdc3843` after independent verification.
