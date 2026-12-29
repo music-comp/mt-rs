@@ -1,0 +1,17 @@
+# Project08 · Arc08 · Slice01 ledger
+
+[Plan](slice-plan.md) · [MT-07](../../backlog.md#mt-07-readme-and-introductory-how-to)
+
+CC evidence is proposed-done until Sol independently reviews the same revision. All rows remain open until that review; any deferral needs Duncan’s decision, reason, owner and re-entry condition. Evidence must distinguish source/staged package success from registry publication.
+
+| ID | Criterion | Verify | Significance | Origin | Status | Evidence | Notes |
+|---|---|---|---|---|---|---|---|
+| S1 | Retained claims agree with implementation/rustdoc, spelling, octave/MIDI conventions, tuning, feature defaults, CLI output, Rust/version/prerequisite and exact provider facts; original fork credit survives. Any implementation repair has a Rust regression. | Read called definitions against each claim; run relevant examples/doctests and affected regressions on 1.91.0/stable; inspect manifests, features and dependency identity. | correctness-grade | MT-07 claims; slice S1 | open | — | Release branch name alone proves no manifest version or registry availability. |
+| S2 | Every original README example/worked lesson, including compile-fail/CLI snippets, has a learning-goal disposition/destination; every runnable example including periodic_harmonics, pure_fifths and borrowed_step is assessed; duplicate lessons have one home. | Compare baseline README headings/fences with the complete CC lesson map/final destinations; run retained examples with stated features; review removal reasons, taught results and support/data availability. | correctness-grade | MT-07 duplicate/remaining lessons; slice S2 | open | — | Counts alone do not establish complete lesson coverage. |
+| S3 | Small README gives audience, dependency, minimal working Rust integration, selected everyday/distinctive capabilities, direct guide/example links and compatibility/licence/fork credit; library dependency and CLI install/use are distinct. | Read both package README views as first contact; compile/run integration downstream on both compilers; inspect CLI instructions, badges and links. | correctness-grade | MT-07 README; slice S3 | open | — | The same README ships in music-comp-mt and music-comp-mt-cli. |
+| S4 | Introductory how-to progressively teaches a complete fresh-project task with prerequisites, expected output, interpretation, prediction/variation, pitfall and deeper links, using explicit tuning assumptions. | Independently execute every step on 1.91.0/stable; check A2/seventh-partial/G5/cents or equivalent concrete result, variation prediction and distinct lesson home. | correctness-grade | MT-07 how-to; slice S4 | open | — | Approximate frequency and cents must be described accurately. |
+| S5 | All retained snippets/commands/linked examples work on minimum/stable with stated features; links/anchors and field manual work in GitHub and both package previews; installed CLI and exact provider are checked. | Independent fresh-reader runs, CLI parser/install checks, target/anchor inspection and package archive reachability; compare Sophie’s package acceptance and explicit no-override pre-release gate. | correctness-grade | MT-07 reader path/packaging; slice S5 | open | — | Sophie owns long replay/full packaging, docs/skills, development recipe and integration. Published no-override installation and hosted macOS remain separate gates. |
+
+## Review record
+
+Pending CC return and Sol independent verification. Review and retrospective files are written when their analysis occurs, not as prefilled acceptance.
