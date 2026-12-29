@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main, release/0.7.x, release/0.8.x, feature/harmonics]
+    branches: [main, release/0.7.x, release/0.8.x, release/0.9.x, feature/harmonics]
   pull_request:
     branches: [main]
   schedule:
@@ -37,8 +37,8 @@ jobs:
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
       - &harmonics-provider
-        name: Resolve the reviewed acoustics candidate for feature CI
-        if: github.ref == 'refs/heads/feature/harmonics' || github.head_ref == 'feature/harmonics'
+        name: Resolve the reviewed discrete-maths 0.2.0 candidate
+        if: github.ref == 'refs/heads/release/0.9.x' || github.ref == 'refs/heads/feature/harmonics' || github.head_ref == 'feature/harmonics'
         shell: bash
         run: |
           mkdir -p .cargo
@@ -62,7 +62,7 @@ jobs:
       matrix:
         os:
           - ubuntu-latest
-          - ${{ github.ref == 'refs/heads/feature/harmonics' && 'macos-15' || 'macos-26-intel' }}
+          - ${{ (github.ref == 'refs/heads/feature/harmonics' || github.ref == 'refs/heads/release/0.9.x') && 'macos-15' || 'macos-26-intel' }}
           - windows-latest
     steps:
       - uses: actions/checkout@v6
@@ -87,6 +87,9 @@ jobs:
       - name: Workspace all-feature tests
         run: cargo test --workspace --all-features --locked
 
+      - name: Check the exact interval examples
+        run: cargo test --locked -p music-comp-mt --example pure_fifths --example two_routes_to_e
+
       - name: Library default tests
         run: cargo test -p music-comp-mt --locked
 
@@ -100,11 +103,12 @@ jobs:
         run: cargo test -p music-comp-mt --no-default-features --features midi,serde --locked
 
       # Test both architectures while the hosted Intel pool is unavailable.
-      - name: Run the same suites for x86-64 on the harmonics macOS runner
+      - name: Run the same suites for x86-64 on the macOS runner
         if: matrix.os == 'macos-15'
         run: |
           rustup target add x86_64-apple-darwin
           cargo test --target x86_64-apple-darwin --workspace --all-features --locked
+          cargo test --target x86_64-apple-darwin --locked -p music-comp-mt --example pure_fifths --example two_routes_to_e
           cargo test --target x86_64-apple-darwin -p music-comp-mt --locked
           cargo test --target x86_64-apple-darwin -p music-comp-mt --no-default-features --features midi --locked
           cargo test --target x86_64-apple-darwin -p music-comp-mt --no-default-features --features serde --locked
@@ -140,6 +144,9 @@ jobs:
 
       - name: Workspace all-feature tests
         run: cargo +1.91.0 test --workspace --all-features --locked
+
+      - name: Check the exact interval examples
+        run: cargo +1.91.0 test --locked -p music-comp-mt --example pure_fifths --example two_routes_to_e
 
       - name: Library default tests
         run: cargo +1.91.0 test -p music-comp-mt --locked
