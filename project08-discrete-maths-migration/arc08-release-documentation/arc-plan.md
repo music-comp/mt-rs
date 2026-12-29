@@ -13,3 +13,5 @@ Give the README, tutorial, examples and API contracts distinct jobs as specified
 ## Version history
 
 - 1.0 · 29 December 2026 — Opened a single paired documentation slice.
+
+- 1.1 · 29 December 2026 — Duncan switched the release checks to Linux only. Both GitHub runs passed. [Reader review](closing-report.md) completed locally at `3003eda0`. Public checks remain separate.

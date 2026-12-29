@@ -35,3 +35,5 @@ Current assignment: `arc08-release-documentation/slice01-reader-path/cc-prompt.m
 ## Version history
 
 - v1.0 · 2026-12-29 · Sol authored S1–S5 design and independent review contract; reflects source inspection, backlog and Sophie’s ownership instructions.
+
+- v1.1 · 2026-12-29 · Sol completed local independent slice acceptance and retrospective. Duncan’s later Linux-only CI direction supersedes the earlier pending macOS intent. Sophie reported both release runs green; mt-rs Linux-only run: https://github.com/music-comp/mt-rs/actions/runs/52580432118. Sol did not independently rerun hosted CI. Public new-document links remain pending delivery; registry handoff and fresh composition remain separate gates.

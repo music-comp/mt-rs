@@ -69,6 +69,7 @@ Each slice returns a report, independent verification and retrospective. At each
 
 ## Version History
 
+- **v1.14 · 2026-12-29.** [Reader documentation](arc08-release-documentation/closing-report.md) completed locally at `3003eda0` for [MT-07](backlog.md#mt-07-readme-and-introductory-how-to). Earlier project verdicts stand. Live links and registry verification remain release work.
 - **v1.0 · 2026-12-22.** Sophie opened Project08 for the incremental migration and established release/0.8.x as the adopter line.
 - **v1.1 · 2026-12-22.** Duncan authorised the 0.7.3 baseline and dyad verification. The 0.8.x release decision remains separate.
 - **v1.2 · 2026-12-22.** Opened paired Arc02 after local Arc01 acceptance.
