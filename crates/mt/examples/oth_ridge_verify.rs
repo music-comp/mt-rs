@@ -1,11 +1,10 @@
 //! Verification harness for OTH ridge / connector-profile claims.
 //!
-//! Independently re-derives the structural facts in
-//! `oth_ridge_theoretical_roots.md` using only the public mt-rs `quintal`
-//! API. Used to audit a previous Claude session whose Python helpers were
-//! buggy — the goal is for every claim to be checked from primitives the
-//! library is already known to compute correctly (`BaseSpace`,
-//! `classify_orbit`, `betweenness_centrality`, `inversion_cycle`).
+//! Rechecks the counts and relationships studied in
+//! `oth_ridge_theoretical_roots.md` by aggregating and comparing results from
+//! the public mt-rs `quintal` API. Base-space construction, orbit
+//! classification, betweenness and inversion cycles remain shared library
+//! operations. The checks do not independently validate those implementations.
 //!
 //! Run with:
 //!
