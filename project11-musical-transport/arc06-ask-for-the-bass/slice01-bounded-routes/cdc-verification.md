@@ -1,0 +1,51 @@
+# Slice01 · CDC independent verification
+
+28 December 2026 · CDC Sol · **Pass; recommend local slice acceptance.** This records independent review of Luna's Arc06 implementation at mt-rs `67ef6005697dac0a4a5a9799bc1169a7cf3ac3cc` / tree `69c8cb774ca293674e3745f7695ed6bc7e27750d`, with staged discrete-maths `7d2507691a6cfa6af33d0adceab5d98521df3576`. It does not accept Project11 or establish a registry/hosted/release result.
+
+## Contract and inspected change
+
+The active assignment is `arc06-ask-for-the-bass/slice01-bounded-routes/cc-prompt.md`, reconciled with its final slice plan and all nine ledger rows. Luna owns implementation; Sol owns independent checks, only under `/private/tmp/mt11arc6.b5W0Lodb/sol`. Coordinator owns Git, canonical records, package construction and the fresh assembled arc gate. Both Rust-only AGENTS files and collaboration-framework/Rust guidance apply. No production, Git, network or delegated work was performed by this reviewer.
+
+Read all six changed files: harmonic_connection, public oth re-exports, harmonic_routes tests, borrowed_step example, nested four_returns/walk.txt and README increment. Read the complete CC return and proposed canonical slice/arc close drafts. The implementation adds public RoutePolicy/RouteDirection, finite and registered shortest_route methods and result views; it retains the existing checked connection and register policy. Generic exploration remains in the provider's petgraph-backed finite/integer lifted search. The registered key is a one-to-one representation of the ordered tuple: finite family/state supplies all normalized pitches, signed bass octave supplies their common displacement. Inclusive bounds and signed representability filter every admitted slot; no arbitrary realization error is swallowed. Direct DiscoveryLimit is distinguishable by an mt-only caller.
+
+Binding clarifications were resolved before freeze: finite bounds are rejected, direction describes base chromatic replacement for either rule, a finite successor rank differs from zero projected chord distance, and the three-phrase MIDI remains separate from the four-lap reference. The implementation, rustdoc and README agree. No product defect or post-freeze corrective iteration was found.
+
+## Independent musical/search oracle
+
+`client/src/oracle.rs` reconstructs 228 chords/600 undirected edges from set differences, selected representatives from pre-transport root constructors and scalar semitone walking, and physical motion by locating the replaced pitch-class slot. Its scratch-only queue never calls production/provider route search to produce expectations. Fixed-index motion independently retains the appropriate rank and common octave. The adapter checks every returned chord edge, direction, full tuple/state, endpoint, inclusive bounds and minimum length against that physical model. A tie may return any minimum witness.
+
+Each definitive run passes 7,314 finite-goal comparisons and 885 bounded registered/discovery-limit comparisons, across both rules, both families, all four ranks and all three directions. Complete domains are enumerated from each selected source; production targets are exhaustive for rank-zero finite domains and deterministically sampled for the other/registered domains. No global all-pairs exhaustiveness is claimed. Independent path counts identify 7,130 checked finite goals with multiple equal minima. Boundary checks add 531 cases touching exact i64 MIN/MAX and 498 negative/seam cases, with i128 construction and explicit oracle-side candidate overflow rejection.
+
+The client directly pattern-matches DiscoveryLimit, FamilyMismatch, FiniteBounds and InvalidBounds where applicable. It checks zero/one/tiny discovery budgets, invalid single-player octave changes, endpoints before budget, exact inclusive bounds and fully explored unreachable bounded domains. It separates finite octave identity from 48 registered rising moves. The simultaneous scalar target requires 12 rising edges, attaining 2 + 2 + 5 + 3; every octave-shifted player requires 48. A second independent fresh-arc client supplies additional exact-threshold and two-route discriminators; that is separate gate evidence.
+
+An actual six-arc client derives the pure D–A connector from C–G/E–B, uses the returned inversion action to recover the parent, preserves its stack/family/origin, derives the target through RegisteredScale, derives finite prediction through HarmonicReturn and passes those computed values to finite/registered search. It uses no private ID or direct maths dependency. All 49 historical ordered tuples, bass C D G A C and full +12 are independently reproduced.
+
+## Scheduled score and historical material
+
+Physical replay verifies the exact Retrace/Borrow/Go-round edge lists. Their endpoints are [48,55,62,69], [50,57,67,72] and [50,57,67,72]; only Borrow has the simultaneous scalar fibre step. The midpoint [47,53,60,68] becomes [48,56,65,71]. `score_check.rs` separately parses the example output from both matrix runs. It checks 49 reference tuples against independently carried slots and the exact preserved provider walk; all 40 phrase stops and relative/global timings agree, with starts 0/17/36, durations 16/18/16 beats, cutoffs 16/35/52 and two-beat midpoint/arrival holds. Attribution and open suspension-question wording remain intact.
+
+The coordinator's Rust MIDI decoder/record is separately owned and was inspected: the historical score has 49 stops, 52 attacks and paired releases, cutoff 32640 at 500000 microseconds/quarter; the new score has 40 stops, 52 attacks/releases, cutoff 24960 at 789473, sustained unchanged notes, appropriate choir and phrase silences. Both compiler score outputs agree. This reviewer does not claim to have executed that raw decoder or infer listening preferences from numerical/signal checks.
+
+## Compiler, package and provenance checks
+
+After explicit source freeze, `snapshot.rs` copied 234 files into immutable sol/review. `final_compare.rs` verified all 232 final tracked Git files byte-for-byte against that review input. Stable Rust 1.101.0 and Rust 1.91.0 ran simultaneously with explicit cwd/toolchain/offline cache, separate targets and locks. `matrix-summary.txt` accounts for 50 successful Cargo commands plus 2 rustc identity probes: debug/release default workspace, mt none/midi/serde and combined workspace features; fmt; six all-target locked Clippy variants per compiler with denied warnings; denied-warning docs; all six incremental examples. There were 22,540 passing repeated test executions across 20 configurations. Both runners completed successfully. The initial scratch probe's local type-adapter error was corrected before these definitive checks and did not concern product source.
+
+The same final public client passed on the frozen source and both actual unpacked 0.8.0 library packages, with separate stable/MSRV targets. Metadata and inverse trees confirm exactly one intended 0.2.0 provider. All 196 shipped library src/test/example/input files—including the nested walk—and README match final source. Provider 48 original source/test/example/README/LICENSE/manifest files equal 7d250769 Git objects. DM-07 transporters and DM-08 integer transport/search are delivered; DM-09 remains standard Euclidean division with distinct exact-relative/acoustic-absolute meanings, and no new shared gap was found.
+
+`archives.rs` independently checks raw VCS pins, manifests free of local paths/patches, all changed library/input files, README, and raw/resolved locks. Stable mt/CLI hashes are 4ed897d41a263a9d6393140f742e536c46df9e5de537ae374c92fa94b42e2b74 / d176b89538a1919793b1e5d64ca153f93a1d208793adece6b47f496272f4b84d. Rust 1.91 mt/CLI hashes are 93ff3d852c10cea8458859759e4da6941c78fb911fb1b4ce0a6c360c91e562a2 / e296f4928bc865ea9aa4fcd087482b58683e803efbdf9636755ef7234555ae85. Each raw CLI lock identifies its corresponding raw library hash; local resolution removes only that library's registry source/checksum lines. The library lock is unchanged. Raw compressed archives are not described as identical across compilers.
+
+Coordinator-owned package rehearsal records were reviewed separately: 2,735 executions/compiler, 34 external README doctests, 9/9 installed CLI comparisons, 736 acoustics rows, 128 MIDI round trips, and 96.70% workspace line coverage (9,766 lines/322 missed). These augment independent source matrices and package clients; they are not attributed as Sol's own executions. The archived external checker warnings are distinct from product Clippy/docs, which deny warnings.
+
+## Ledger and bubble-up
+
+All nine original slice rows are done with the mapped evidence in done-ledger.md; none was deferred or silently reduced. The six-file change delivers the assigned bounded-route and packaged-performance increment. The draft closing reports accurately describe it and preserve project/release boundaries. No structural arc-plan change, new provider request or additional source slice is needed. Canonical artifacts remain coordinator-owned; raw/retry evidence stays distinguishable. Slice and arc CDC retrospectives are delivered alongside this verification. The fresh assembled reviewer owns arc composition and final arc reconciliation; Duncan retains explicit project acceptance.
+
+## Coordinator’s archive
+
+- [Implementation return](artifacts/cc-return.md), [source comparison](artifacts/final-snapshot-comparison.txt), [provider comparison](artifacts/provider-inspection.txt), [package comparison](artifacts/package-inspection.txt) and [dependency paths](artifacts/metadata-inspection.txt)
+- [Public client](artifacts/main.rs), [physical model](artifacts/oracle.rs), [observations](artifacts/oracle.txt), [matrix](artifacts/matrix.txt) and [score inspection](artifacts/score-inspection.txt)
+- [Portable replay](../artifacts/replay.md), [independent MIDI analysis](../artifacts/performance.txt) and [arc review](../cdc-verification.md)
+
+The scratch paths in the review identify the actual run. The linked files and replay instructions are the durable record.
+
+See the [raw archive inspection](artifacts/archive-inspection.txt). The two extra files in the 234-file review snapshot were temporary example output and MIDI. Both matched the final stable package output byte for byte and were absent from the 232-file source commit.

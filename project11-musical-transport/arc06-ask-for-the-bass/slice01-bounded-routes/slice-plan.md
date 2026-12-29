@@ -1,7 +1,7 @@
 ---
 slice: slice01-bounded-routes
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Slice01 · Bounded routes
@@ -16,7 +16,7 @@ A public mt-only Rust client carries the actual Arc01 connector, action result, 
 
 The finite goal is a validated VoicingState (including family and rank); the registered goal retains the full ordered [i64; 4] tuple in the visited key. An equivalent lossless key of finite state and bass octave is acceptable if justified. Common-octave equivalence must not collapse registered states. A route contains both endpoints and records its unit base-edge count. Return a valid empty journey when the selected goal already holds, proven unreachability only after complete exploration of the permitted state domain, typed invalid-input errors, and an explicitly distinct discovery-limit error. The discovery budget counts distinct valid states including start and goal. Validate both endpoint meanings, bounds and policy before the limit; a zero budget fails even for an empty journey. Document deterministic tie selection as an implementation order, with no musical preference claim.
 
-Expose permitted motion as both directions, ascending-only and descending-only common-tone semitone edges. Finite search works for either existing HarmonicRule. Registered fixed-index search requires the existing explicit register policy. Any supplied inclusive pitch bounds apply to the start, goal and every intermediate sounding slot, not merely endpoints. A disallowed direction or rejected out-of-bounds successor is pruned. Invalid endpoints and malformed bounds are errors; a valid endpoint pair separated by policy can be unreachable. Keep checked arithmetic and existing typed error chains. No arbitrary weighted preference or new CLI grammar is included.
+Direction permits both, ascending or descending semitone replacements on the base chord. For fixed index this direction can differ from the movement of individual players. Finite search works for either existing HarmonicRule and rejects sounding bounds with FiniteBounds. Registered fixed-index search requires the existing explicit register policy. On registered queries, inclusive pitch bounds apply to the start, goal and every intermediate sounding slot, not merely endpoints. A disallowed direction or rejected out-of-bounds successor is pruned. Invalid endpoints and malformed bounds are errors; a valid endpoint pair separated by policy can be unreachable. Keep checked arithmetic. Exclude out-of-domain i64 neighbours. Expose DiscoveryLimit directly for an mt-only client. No arbitrary weighted preference or new CLI grammar is included.
 
 Reuse the existing BaseSpace graph, provider Connection::shortest_lift/shortest_lift_by and existing registered step/register policy. Do not add a BFS, duplicate adjacency engine or copied generic mathematics to production mt-rs. Add a musical wrapper beside harmonic_connection and expose user-facing query/result/error types through oth. Recommended: a reusable checked route policy carrying direction, optional inclusive register bounds and discovery limit; methods on finite and registered connections; result views reusable by existing trace/play operations. Exact public names and private layout are CC discretion if behavior remains this contract and the interface is reported settled before CDC adapter binding.
 
@@ -42,8 +42,9 @@ Baseline mt-rs 5bdc38433090e2375f3b4682b96a2e8eb004b6fe; staged provider 7d25076
 
 ## Readiness and assignment
 
-The inspected baseline already supplies the public finite/registered connections, chosen families, checked scalar steps, closed returns and shared provider payload search. Provider discovery semantics establish the endpoint-before-budget and exact-state-count rules. Separate ordered tuple payloads settle register identity; a public direction/bounds adapter supplies musical policy. The proposed independent physical enumerator and 12/48 displacement bounds distinguish a collapsed-register or nonminimal implementation. The coordinator issued the [assignment](cc-prompt.md) to Luna on 28 December 2026. Active.
+The inspected baseline already supplies the public finite/registered connections, chosen families, checked scalar steps, closed returns and shared provider payload search. Provider discovery semantics establish the endpoint-before-budget and exact-state-count rules. Separate ordered tuple payloads settle register identity; a public direction/bounds adapter supplies musical policy. The proposed independent physical enumerator and 12/48 displacement bounds distinguish a collapsed-register or nonminimal implementation. The coordinator issued the [assignment](cc-prompt.md) to Luna on 28 December 2026. [Closed locally](closing-report.md).
 
 ## Version History
 
 - **1.0 · 28 December 2026** — Open the end-to-end search and performance slice.
+- **1.1 · 28 December 2026** — Clarify finite bounds, direction, signed representability and the discovery error. Close S1–S9 at `67ef6005` after independent review.
