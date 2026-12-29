@@ -1,6 +1,6 @@
 ---
 project: project11-musical-transport
-version: '1.13'
+version: '1.14'
 status: active
 depends-on: ["project09-dyad-space-and-remaining-maths", "music-comp/discrete-maths project03-groups-fibres", "reviewed discrete-maths 0.2.0 API for implementation"]
 blocks: []
@@ -11,7 +11,7 @@ related: ["project10-harmonics", "music-comp/discrete-maths project04-acoustics"
 
 [Acceptance ledger](ledger.md) · [DyadSpace](../project09-dyad-space-and-remaining-maths/closing-report.md) · [Mathematical design and conventions](https://github.com/music-comp/discrete-maths/blob/planning/project03-groups-fibres/project-plan.md) · [Provider backlog](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md#next-project--musical-transport)
 
-**Planned on 28 December 2026.** [Arc01](arc01-hear-a-symmetry/closing-report.md) closed locally at `a0a1371`. [Two Hands of Nine](arc01-hear-a-symmetry/artifacts/README.md) demonstrates the distinction between pitch and slot operations. [Arc02](arc02-move-by-degrees/closing-report.md) closed locally at `f97ecc4`. [The Fifth That Stayed](arc02-move-by-degrees/artifacts/README.md) explores aligned movement. [Arc03](arc03-choose-the-players/closing-report.md) closed locally at `d5015f2`. [Call This Zero](arc03-choose-the-players/artifacts/README.md) explores voicing and changes of origin. [Arc04](arc04-take-two-routes/closing-report.md) closed locally at `04b4613`. [Six Each Way](arc04-take-two-routes/artifacts/README.md) compares the two arrivals. [Arc05](arc05-come-home-differently/closing-report.md) closed locally at `5bdc3843`. [Home on D](arc05-come-home-differently/artifacts/README.md) explores two circuits with inverse returns. [Arc06](arc06-ask-for-the-bass/closing-report.md) closed locally at `67ef6005`. [The Borrowed Step](arc06-ask-for-the-bass/artifacts/README.md) compares three journeys, with a separate [mirror pair](arc06-ask-for-the-bass/artifacts/paths.md). All six arcs await collective project review. Duncan requested the design and the identification of general mathematics for discrete-maths 0.2.0. The local adoption branch is `uat/discrete-maths-0.2.0`. The mt-rs release number remains open.
+**Planned on 28 December 2026.** [Arc01](arc01-hear-a-symmetry/closing-report.md) closed locally at `a0a1371`. [Two Hands of Nine](arc01-hear-a-symmetry/artifacts/README.md) demonstrates the distinction between pitch and slot operations. [Arc02](arc02-move-by-degrees/closing-report.md) closed locally at `f97ecc4`. [The Fifth That Stayed](arc02-move-by-degrees/artifacts/README.md) explores aligned movement. [Arc03](arc03-choose-the-players/closing-report.md) closed locally at `d5015f2`. [Call This Zero](arc03-choose-the-players/artifacts/README.md) explores voicing and changes of origin. [Arc04](arc04-take-two-routes/closing-report.md) closed locally at `04b4613`. [Six Each Way](arc04-take-two-routes/artifacts/README.md) compares the two arrivals. [Arc05](arc05-come-home-differently/closing-report.md) closed locally at `5bdc3843`. [Home on D](arc05-come-home-differently/artifacts/README.md) explores two circuits with inverse returns. [Arc06](arc06-ask-for-the-bass/closing-report.md) closed locally at `67ef6005`. [The Borrowed Step](arc06-ask-for-the-bass/artifacts/README.md) compares three journeys, with a separate [mirror pair](arc06-ask-for-the-bass/artifacts/paths.md). All six arcs passed [technical review](cdc-verification.md) together. The local `release/0.9.x` branch now contains the exact UAT commit. [Formal acceptance](closing-report.md#decision) awaits Duncan. Release management remains on hold.
 
 ## What can a composer ask?
 
@@ -83,7 +83,9 @@ The packaged example should print enough information to play all three phrases a
 
 ## Provider handoff and sequencing
 
-**Current handoff · 28 December 2026.** Project05 delivered DM-07 and DM-08. DM-09 retains standard Euclidean operations for exact relative carry and absolute acoustic register. The [local UAT pair](artifacts/uat-0.2.0/pair.md) combines the accepted harmonics, groups and transport work. A [dyad study](artifacts/uat-0.2.0/README.md) checks the two packages together. The manifest now requests 0.2.0 on the dedicated branch, with a local override outside the worktree. Complete musical adoption and feed any defects back to the provider before publishing. The project criteria remain open until project review.
+**Project review · 29 December 2026.** The [tested pair](artifacts/acceptance/README.md) uses the local and GitHub provider tip `7d250769` and integrated consumer `67ef6005`. No new maths request or harmonics change was needed. Keep the temporary override outside the source tree. [Remaining release checks](closing-report.md#integration-and-handoff) require separate authorisation.
+
+**Original UAT handoff · 28 December 2026.** Project05 delivered DM-07 and DM-08. DM-09 retains standard Euclidean operations for exact relative carry and absolute acoustic register. The [local UAT pair](artifacts/uat-0.2.0/pair.md) combines the accepted harmonics, groups and transport work. A [dyad study](artifacts/uat-0.2.0/README.md) checks the two packages together. The manifest now requests 0.2.0 on the dedicated branch, with a local override outside the worktree. Complete musical adoption and feed any defects back to the provider before publishing. The project criteria remain open until project review.
 
 ### Original sequencing at design time
 
@@ -101,7 +103,7 @@ A fresh external client can use the packaged public musical APIs for all six arc
 
 Use the [ledger](ledger.md) against a single final candidate. Keep implementation, tests, examples and custom verification in Rust. Check both compiler versions, supported features, package contents, user documentation, current musical clients, CLI and the integrated harmonics baseline. Require all child decisions, a fresh composition review, resolution of findings and Duncan’s explicit project decision.
 
-Duncan is Operator and co-designer. The coordinating chat owns the roadmap and first handoff for each arc. The default two-contributor workflow gives CDC slice planning and independent verification of CC’s implementation. Record independent checks in `cdc-verification.md`, decisions in `closing-report.md` and lessons in `cdc-retrospective.md`. Escalate changes of scope, musical convention, dependencies or release order to Duncan. The original request authorised planning only. Duncan subsequently authorised [Arc01 Autonomous Mode](arc01-hear-a-symmetry/arc-plan.md#authority) through local arc closure. Later arcs require their own kickoff.
+Duncan is Operator and co-designer. The coordinating chat owns the roadmap and first handoff for each arc. The default two-contributor workflow gives CDC slice planning and independent verification of CC’s implementation. Record independent checks in `cdc-verification.md`, decisions in `closing-report.md` and lessons in `cdc-retrospective.md`. Escalate changes of scope, musical convention, dependencies or release order to Duncan. The original request authorised planning only. Duncan subsequently authorised [Arc01 Autonomous Mode](arc01-hear-a-symmetry/arc-plan.md#authority) through local arc closure. Duncan subsequently authorised the other five arcs individually, then [project-wide Autonomous Mode and local integration](artifacts/acceptance/assignment.md). The current endpoint is the technical recommendation. MT11-18 belongs to Duncan.
 
 ## Version History
 
@@ -119,3 +121,4 @@ Duncan is Operator and co-designer. The coordinating chat owns the roadmap and f
 - **1.11 · 28 December 2026** — Close Arc05 against the staged provider. Arc06 and project acceptance remain open.
 - **1.12 · 28 December 2026** — Open Arc06 with Duncan’s [Autonomous Mode authorisation](arc06-ask-for-the-bass/arc-plan.md#authority) through local closure.
 - **1.13 · 28 December 2026** — Close Arc06 and retain all project criteria for project-wide acceptance.
+- **1.14 · 29 December 2026** — Record local integration and technical acceptance on one final pair. Retain MT11-18 and the release hold.
