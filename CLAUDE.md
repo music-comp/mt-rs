@@ -12,7 +12,7 @@ Use [`docs/skills/library/SKILL.md`](docs/skills/library/SKILL.md) as the reposi
 
 ## Build & Test Commands
 
-Both workspace crates are version 0.8.0 and require Rust 1.91.0 or newer. The tracked `Cargo.lock` is used by validation commands. On this UAT branch Cargo resolves the [staged discrete-maths 0.2.0 package](docs/discrete-maths-development.md) through a checkout-local override. Verify the source before testing. Use Rust for tests, scripts and automation as specified in AGENTS.md.
+The 0.9 release line requires Rust 1.91.0 or newer. Run checks from the workspace root with the committed lockfile. [Verify discrete-maths](docs/discrete-maths-development.md) against crates.io. Follow [AGENTS.md](AGENTS.md) for Rust-only tooling, documentation and commit attribution.
 
 ```bash
 cargo build --workspace --locked

@@ -1,10 +1,16 @@
 # Move physical voices and navigate the OTH graph
 
-Use this guide when you want to change a physical voicing, find legal PC neighbors or shortest paths, or interpret a centrality score. Start with [sets and stacks](05-oth-sets-and-stacks.md) if the input's order or selection policy is unclear. [Modes and functional views](07-oth-modes-and-functional-views.md) explains the orbit labels and scalar rotations used below.
+Start with C–G–D–A. Raising each voice to the next member of its chord
+keeps the pitch-class set fixed. Moving just A to A♭ changes the set.
+Which kind of movement do you want to measure? Review [sets and stacks](05-oth-sets-and-stacks.md)
+for the difference between a set and a voicing, or [modes](07-oth-modes-and-functional-views.md)
+for the orbit labels.
 
 ## Choose the space before choosing the distance
 
-A musician's “move this chord” can mean several operations. Keep the input and result in the same named space:
+A fiber groups voicings that project to the same chord.
+A move within that fiber can cost several semitones while the
+distance between the two pitch-class sets stays zero.
 
 | Task | Input and operation | What the result measures or retains |
 | --- | --- | --- |
@@ -27,7 +33,7 @@ For C–G–D–A, the selected upward fifth stack is `[0,7,2,9]`; its sorted se
 
 `t1` moves **every** voice to the next PC in the periodic scale, then sorts the physical results. `t_minus1` moves every voice to its predecessor. Neither operation merely raises the bottom note or lowers the top note by an octave. Four successor steps collectively raise every voice by twelve, when all required values fit MIDI. The returned `inversion_cycle` contains only the root and three successors.
 
-Program G06-1 — physical action, opposite direction, classes and failure:
+Try moving forwards and backwards. Watch what happens at the MIDI limits.
 
 ```rust
 use music_comp_mt::quartal::{
@@ -113,7 +119,7 @@ PC transposition adds `n mod 12`; PC inversion maps `x` to `−x mod 12`. `inver
 
 The stack dual is a different operation: reverse the chosen ordered PCs and switch kind. Its upward steps become `(12−i3, 12−i2, 12−i1)`. Independently selecting the lexicographically smallest quartal stack can choose another root. The `[0,1,6,7]` witness prevents a symmetric perfect-stack example from hiding that difference.
 
-Program G06-2 — group action and the three selection policies:
+Compare the dual of a chosen stack with a stack selected independently.
 
 ```rust
 use music_comp_mt::quartal::{
@@ -170,7 +176,7 @@ Sources: [T/I operations](../../../../crates/mt/src/quintal/group.rs#L18), [clas
 
 From `[0,2,7,9]` to the saddle set `[0,2,6,8]`, the graph distance is two. Either replace 7 with 6 first, or replace 9 with 8 first. Both intermediate sets are legal, yielding two shortest paths and two passing chords. A passing chord lies on at least one shortest path and excludes the endpoints; it need not lie on every shortest path.
 
-Program G06-3 — graph topology, exact paths and profile boundaries:
+Check that both orders of moving the two pitches give shortest routes.
 
 ```rust
 use music_comp_mt::quintal::{
@@ -248,7 +254,7 @@ Betweenness asks how frequently a vertex lies on shortest paths between other ve
 
 The provider uses distance labels and BFS predecessor order to build a shortest-path DAG. Checked counts support the reverse Brandes reduction, which accumulates both endpoint directions, so this implementation divides the doubled sum by `(n−1)(n−2) = 51,302`. The 0.7 correction halves the former doubled normalized values; it does not change the graph or ranking. This is a structural routing score, not a measured preference, consonance or compositional recommendation.
 
-Program G06-4 — normalized values, quartal labels and scoped verifiers:
+Compare normalized scores and check which claims each verifier tests.
 
 ```rust
 use music_comp_mt::quartal::{

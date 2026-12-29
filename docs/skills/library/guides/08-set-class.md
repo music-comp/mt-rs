@@ -1,6 +1,10 @@
 # Compare pitch-class content without inventing a voicing
 
-Use `set_class::PitchClassSet` when the question concerns pitch-class membership, transposition/inversion equivalence, compact set ordering, interval-class counts, or the implemented Forte lookup. Use the [OTH set/stack guide](05-oth-sets-and-stacks.md) for named quintal/quartal traversals and physical voices. A set-class result cannot recover spelling, register, root, or the order that the input lost.
+What do C major and C minor have in common? Invert the pitch classes
+of one triad and transpose the result. You can obtain the other triad.
+This guide uses `set_class::PitchClassSet` to measure that relationship.
+A set forgets spelling, register, order and the chosen root. To retain
+a particular traversal, see [OTH sets and stacks](05-oth-sets-and-stacks.md).
 
 ## Choose the representation first
 
@@ -15,8 +19,6 @@ Use `set_class::PitchClassSet` when the question concerns pitch-class membership
 The OTH `quintal::PcChord` is a different type: exactly four sorted, distinct, range-checked PCs. OTH validity is a further musical condition; constructing a general `PitchClassSet` does not certify it. To compare an OTH chord's set class, explicitly pass its `pcs()` array to `PitchClassSet::new`. Retain the original `PcStack` or `VoicedChord` separately if traversal or register matters.
 
 `PitchClassSet::new` reduces each `u8` modulo 12 and deduplicates it. `contains`, `transpose` and `invert` also reduce their raw argument modulo 12. That is intentional constructor arithmetic, and differs from this type's checked serde input below. There is no public mutable field or ordered-input-preserving accessor.
-
-Default-feature standalone program:
 
 ```rust
 use music_comp_mt::set_class::PitchClassSet;
@@ -56,9 +58,8 @@ The returned PCs still belong to the original set. For C–G–D–A's set `[0,2
 
 `prime_form` separately searches transpositions and inversions, zeroes each resulting normal order, and chooses the lexicographically smallest offsets. C-major and C-minor triads therefore share prime `[0,3,7]` and the implemented label `3-11`. A prime representative is not a root-position chord.
 
-This is the repository's explicit deeper-tie convention. Do not silently substitute another source's convention merely because it also says “normal order.” A semantic change must reconcile the oracle fixture, prime forms, Forte labels, OTH metadata, CLI export, and the worked documentation together.
-
-Default-feature standalone program:
+Normal-order conventions vary. When comparing results with another
+source, check how it breaks ties, especially for symmetrical sets.
 
 ```rust
 use music_comp_mt::set_class::PitchClassSet;
@@ -93,8 +94,6 @@ For each unordered pair, take the mod-12 distance and fold it to its smaller com
 
 Different T/I set classes can share a vector. This complete example checks a concrete pair with the same six counts, then checks all twelve transpositions and twelve inversions to demonstrate that the two sets remain different. Here “24 operations” need not mean 24 distinct results for every input.
 
-Default-feature standalone program:
-
 ```rust
 use music_comp_mt::set_class::PitchClassSet;
 
@@ -120,7 +119,7 @@ fn main() {
 
 The current table contains 12 trichord and 29 tetrachord representatives. `None` for another cardinality means the lookup does not supply a label; it does not mean the set is invalid. Label spelling comes from the actual table, including lowercase `z`. Extending it is a source-and-theory change requiring justified entries and tests, rather than a documentation promise that arbitrary labels exist.
 
-## Decode sets through the type's own wire policy
+## Read and validate pitch-class sets in JSON
 
 With `serde`, serialization uses `{"pcs":[...]}` in numeric set order. Deserialization requires `pcs`, checks every number is in `0..12`, and deduplicates/sorts accepted values. Unknown fields are currently tolerated; duplicate `pcs` keys reject. The direct constructor's modulo reduction is deliberately **not** the wire policy. Do not generalize another checked type's unknown-field rule to this type.
 

@@ -1,13 +1,19 @@
 # Use the CLI and MIDI examples
 
-Choose `mt` for note lists, OTH mode/parent queries and machine-readable metadata. Choose a Cargo example for an orbit progression, a physically voiced geodesic, fixed-melody harmonization or a finite graph report. There is no `mt harmonize` command in the inspected command enum; use `harmonize_melody` below ([command declarations](../../../../crates/mt-cli/src/cli.rs)).
+Use [`mt`](../../../../crates/mt-cli/src/cli.rs) to list notes, identify a
+voicing or inspect JSON. The [runnable studies](../../../examples.md) let
+you hear a progression, harmonize a melody and explore the OTH graph.
 
-CLI blocks assume the intended `mt` executable is on PATH. From a repository checkout, the equivalent launcher is `cargo run -p music-comp-mt-cli --locked -- <mt arguments>`. Cargo-example blocks run from the repository root; put Cargo options before `--` and example arguments after it. The six examples use the library package's existing development dependencies, including `midly`; their inspected manifests require no optional library `midi` or `serde` feature for these invocations ([library manifest](../../../../crates/mt/Cargo.toml), [CLI binary](../../../../crates/mt-cli/Cargo.toml)).
+[Prepare a checkout](../../../discrete-maths-development.md#run-the-release-branch)
+and run the Cargo commands from its root. For commands beginning with
+`mt`, install the CLI from that checkout or replace `mt` with
+`cargo run -p music-comp-mt-cli --locked --`. Put Cargo options before
+`--` and musical arguments after it. These examples need no extra features.
 
 ## Compare harmonics with notes
 
-Use the [release branch setup](../../../discrete-maths-development.md#run-the-release-branch)
-for this command. The 0.8 CLI predates `harmonics`.
+The third harmonic of 110 Hz is 330 Hz. Which note is closest when
+the orchestra tunes A4 to 415 Hz? Compare that answer with MIDI.
 
 ```sh
 cargo run --locked -p music-comp-mt-cli -- harmonics --frequency 110 --reference-pitch 415 --with-midi --max-partial 3 --format json
@@ -26,11 +32,11 @@ and the [first project](../../../getting-started.md) for the library API.
 
 ## Ask for notes or OTH metadata
 
-G11-1 exercises ordinary commands. Put `--descending` before the scale's text arguments. These commands print numbered pitch spellings, without octave labels; a spelled B# stays B# rather than being rewritten as C. A successful C major seventh has the four entries C, E, G, B ([integration literals](../../../../crates/mt-cli/tests/cli_tests.rs)).
+Put `--descending` before the scale name. The output keeps the written
+spelling, including B♯, and omits octave labels. Look for C, E, G and B
+in the [C major seventh](../../../../crates/mt-cli/tests/cli_tests.rs).
 
 ```sh
-# G11-1 — complete exercise
-set -eu
 mt scale list
 mt chord list
 mt scale C major
@@ -38,7 +44,7 @@ mt scale --descending C major
 mt chord C Major Seventh
 ```
 
-The OTH command surface is:
+### Choose an OTH command
 
 | Task | Command / flags |
 | --- | --- |
@@ -70,8 +76,6 @@ Q777 Q767 Q787 Q676 Q686 Q878 Q868 Q776 Q877 Q867 Q876 Q788 Q786 Q688
 Human output may display `Q(7,7,7) [major]`; that display string is not an input token. Empty strings, `Q`, prefixes/suffixes such as `Q777suffix`, and unknown `Q999` fail. This corrects the old CLI substring matcher; it does not broaden the separate note-token grammar ([shared parser](../../../../crates/mt/src/quintal/orbit.rs), [Orbit filter parser](../../../../crates/mt-cli/src/cli.rs)).
 
 ```sh
-# G11-2 — complete exercise
-set -eu
 mt oth modes --orbit ' q777 '
 mt oth modes --opening 1
 mt oth parent-scales --orbit Q777
@@ -91,7 +95,9 @@ The public uniqueness verifier returns its first collision; one command does not
 
 ## Preserve the meaning of exported arrays
 
-**JSON migration in 0.7:** `prime_form` becomes the actual T/I set-class prime form; the old representative moves to the added `representative_pcs` key. For Q777, the intended values are:
+Since 0.7, `prime_form` gives the set class under transposition and
+inversion. Use `representative_pcs` to recover the orbit’s representative.
+Compare the two fields for Q777.
 
 | Field | Value / meaning |
 | --- | --- |
@@ -105,8 +111,6 @@ The public uniqueness verifier returns its first collision; one command does not
 None of these arrays is a physical MIDI tuple. The selected quintal stack order for that set is [0,7,2,9], while a C3 physical root is [48,55,62,69]. Exported note names use the existing sharps-only PC display. Prime form removes transposition/inversion identity; representative and mode data retain their separate roles. Preserve JSON numbers and array order when consuming it. Do not infer prime form from a field's old name ([export assignment](../../../../crates/mt-cli/src/cli.rs), [current prime algorithm](../../../../crates/mt/src/set_class/mod.rs), [14-orbit literal controls](../../../../crates/mt/tests/set_class/test_set_class.rs)).
 
 ```sh
-# G11-3 — complete exercise
-set -eu
 mt oth export > oth-modes.json
 ```
 
@@ -117,8 +121,6 @@ The complete export contains 14 orbit records and 52 distinct modes grouped into
 `geodesic-distribution` defaults to source set [0,2,7,9] and format `md`. Select four comma-separated note names with `--from`, or four PCs in 0–11 with `--from-pcs`; the two flags conflict. Note tokens here are uppercase A–G with at most one ASCII/Unicode sharp or flat, trimmed around commas. They have no octave; lowercase letters and double accidentals are not accepted by this particular helper. Four distinct PCs must also belong to the base space. `--format` accepts `md` or `json` ([geodesic source parser](../../../../crates/mt-cli/src/cli.rs), [command flags](../../../../crates/mt-cli/src/cli.rs)).
 
 ```sh
-# G11-4 — complete exercise
-set -eu
 mt oth geodesic-distribution
 mt oth geodesic-distribution --from 'C,G,D,A' --format json > cgda-profile.json
 mt oth geodesic-distribution --from-pcs '0,2,6,8' --format md
@@ -130,17 +132,16 @@ The default profile describes 227 **other** chords; the source is excluded from 
 
 `orbit_progression` reads one complete Orbit token per line. Blank lines and lines whose trimmed first character is `#` are ignored; an empty/comment-only file fails. Inline annotations after a token are not part of this grammar. Errors identify the input line where applicable. The required value flag is `--input`; defaults are `--root-pitch C3`, `--inversion 0`, `--duration whole`, `--bpm 120`. `--export-midi` is optional ([orbit file reader](../../../../crates/mt/examples/orbit_progression.rs), [argument owner](../../../../crates/mt/examples/orbit_progression.rs)).
 
-G11-5 uses a temporary directory for its input and MIDI destination. Q777 at A7 with inversion 0 has the exact finite tuple [105,112,119,126], so the four played notes are A7, E8, B8, F#9. Quarter duration at 120 BPM is 480 ticks and 500,000 microseconds per quarter. The generated directory remains available for listening.
+In a fresh checkout, create a file named `orbits.txt` containing just
+`Q777` on one line. With A7 in the bass and inversion 0 the MIDI file contains
+A7, E8, B8 and F♯9 (MIDI 105, 112, 119 and 126). At 120 BPM the quarter
+note lasts 500 milliseconds, or 480 ticks in this file. Choose an unused
+output filename before running the example.
 
 ```sh
-# G11-5 — complete exercise
-set -eu
-example_dir=$(mktemp -d)
-printf 'Q777\n' > "$example_dir/orbits.txt"
 cargo run --release -p music-comp-mt --locked --example orbit_progression -- \
-  --input "$example_dir/orbits.txt" --root-pitch A7 --inversion 0 \
-  --duration quarter --bpm 120 --export-midi "$example_dir/orbit-a7.mid"
-printf 'MIDI destination: %s\n' "$example_dir/orbit-a7.mid"
+  --input orbits.txt --root-pitch A7 --inversion 0 \
+  --duration quarter --bpm 120 --export-midi orbit-a7.mid
 ```
 
 The first chord matches the requested bottom pitch in its exact register, using the existing root-position matching order and, when needed, its first permitted matching inversion. Subsequent choices are greedy minimum-L1 root-position candidates in the finite register window; ties use cost, then bottom MIDI pitch, then lexicographic PC set. Requested inversion 0–3 is applied afterward to every selected chord. This is not a global optimizer over every possible register or inversion.
@@ -154,8 +155,6 @@ The first chord matches the requested bottom pitch in its exact register, using 
 **Zero-edge rule:** equal endpoint PC sets produce a one-vertex graph path. If the resolved physical tuples are identical, return that one chord and movement 0. Q777 C3→C3 therefore gives [48,55,62,69] once. Q777 C3→C4 has the same set but different physical tuples, so it fails `ZeroEdgeEndpointMismatch` before opening a MIDI destination. An empty graph path is `NoPath`, not a zero-cost success. The renderer checks physical endpoint equality before accepting the one-vertex result ([physical renderer](../../../../crates/mt/examples/geodesic.rs)).
 
 ```sh
-# G11-6 — complete exercise
-set -eu
 cargo run --release -p music-comp-mt --locked --example geodesic -- \
   --start-orbit Q777 --start-pitch C3 --end-orbit Q777 --end-pitch C3
 cargo run --release -p music-comp-mt --locked --example geodesic -- \
@@ -172,19 +171,15 @@ Intermediate voicings are selected greedily along each shortest **graph** path w
 Only `--sort=movement` and `--sort=functional` are supported sort forms; the default is movement. Keep the equals sign: `--sort functional` is not an alternative interface. Functional sorting ranks the returned results by descending count of contiguous canonical pathway matches, then ascending movement. It changes presentation/ranking among those results, not the harmonizer's movement objective. Trajectory labels describe graph-degree motion, not melodic register. Optional `--export-midi` concatenates every returned progression from all three sections in their displayed order.
 
 ```sh
-# G11-7 — complete exercise
-set -eu
 cargo run --release -p music-comp-mt --locked --example harmonize_melody -- \
   --sort=functional --export-midi harmonizations.mid
 ```
 
 There is no melody, BPM, duration, K or scope flag on this example. Its MIDI is fixed at 120 BPM, 240-tick eighth notes and 7/8: seven melody/chord positions take 1,680 ticks per returned progression. The file has a conductor, melody track on channel 0 at velocity 80, and harmony track on channel 1 at velocity 70; both use program 0. Track indices and MIDI channels are separate: track 0 contains conductor metadata, track 1 carries the melody on channel 0, and track 2 carries harmony on channel 1. Select the harmony track by that actual layout when decoding; channel 1 does not mean track index 1. The exporter validates the raw melody independently of the already checked chord carriers ([SMF exporter](../../../../crates/mt/examples/harmonize_melody.rs)).
 
-## Read the other three finite reports
+## Compare three reports on the OTH graph
 
 ```sh
-# G11-8 — complete exercise
-set -eu
 cargo run --release -p music-comp-mt --locked --example distance_matrix > chord-distances.csv
 cargo run --release -p music-comp-mt --locked --example farthest
 cargo run --release -p music-comp-mt --locked --example oth_ridge_verify

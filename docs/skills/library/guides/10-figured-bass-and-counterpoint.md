@@ -1,6 +1,9 @@
 # Figured bass and bounded counterpoint
 
-Use figured bass when you have a spelled bass line and want specified numeric intervals above each note. Use counterpoint when you already have two aligned note lines and want a report about five particular predicates. Realizing a figure does not select doublings, connect voices between chords or certify an exercise. Checking an exercise does not realize figures or invent missing notes.
+Given a bass G and figures 6 and 4 in C major, which notes belong
+above it? Figured bass answers that question. If you already have two
+lines, the counterpoint checker tests five rules at aligned positions.
+You choose the doublings and connect the voices between chords.
 
 The public modules are `music_comp_mt::figured_bass` and `music_comp_mt::counterpoint` ([library module declarations](../../../../crates/mt/src/lib.rs)). Their current fallible entry points are:
 
@@ -11,7 +14,9 @@ check_first_species(&[Note], &[Note])
     -> Result<CounterpointResult, CounterpointError>
 ```
 
-Programs G10-1 through G10-3 need the library with no optional features; G10-4 needs library feature `serde` and the consumer dependency `serde_json = "1"`. The package is `music-comp-mt`; the Rust import is `music_comp_mt` ([library manifest](../../../../crates/mt/Cargo.toml)). Each block is a complete independent `main.rs`, not a fragment to concatenate. Successful execution produces no output: its assertions express the expected result.
+Run each program separately as `src/main.rs`. The first three use the
+default features. For the last example, enable `serde` and add
+`serde_json = "1"` to your application. The assertions pass silently.
 
 ## Realize written intervals without losing their spelling
 
@@ -36,7 +41,7 @@ Shorthand matches the **complete supplied list of numbers**, ignoring request or
 
 Thus [4] requests one fourth, [10] one tenth, and [53] one fifty-third. [3,4,10] does not acquire a sixth. A 6/4 above G3 in C gives exactly C4 and E4, two upper voices. The focused integration tests exercise the whole-list shorthand table, request-order permutations and exact realized notes ([figured-bass integration tests](../../../../crates/mt/tests/figured_bass/test_figured_bass.rs)).
 
-G10-1 checks that ordinary 6/4, then keeps deltas attached when the request arrives as altered 6 then altered 4. Cb4 and E#4 sound at 59 and 65, both above G3 at 55. The result is in **numeric interval order**. It need not ascend acoustically: a sufficiently raised third can sound above a fifth, and distinct requested intervals may sound equal. Every individual returned upper Note must still sound strictly above its bass. No sound-based sorting or deduplication follows.
+First check the ordinary 6/4. Then alter the sixth and fourth. Each alteration stays with its interval when the results are sorted. Cb4 and E#4 sound at 59 and 65, both above G3 at 55. The result is in **numeric interval order**. It need not ascend acoustically: a sufficiently raised third can sound above a fifth, and distinct requested intervals may sound equal. Every individual returned upper Note must still sound strictly above its bass. No sound-based sorting or deduplication follows.
 
 ```rust
 use music_comp_mt::figured_bass::{realize, Figure};
@@ -114,7 +119,7 @@ This is per-list zero-then-duplicate validation. An earlier list's duplicate can
 | `OctaveOutOfRange { bass_index, interval, octave }` | The requested written octave cannot fit `u8`. |
 | `NotAboveBass { bass_index, interval, bass_semitones, upper_semitones }` | The exact spelling/register sounds equal to or below the bass. |
 
-No octave is added to rescue an equal-sound B#3-to-C4 second. No respelling, clamping or fallback key rescues a request. Both error enums implement `std::error::Error`, provide `Display`, and are `#[non_exhaustive]`; external matches need a fallback. G10-2 handles expected errors explicitly and propagates unexpected ones. It also distinguishes accidental failure from a simultaneous octave failure: a second above B255 in D Ionian requests C256 with accidental +128, so accidental failure wins.
+No octave is added to rescue an equal-sound B#3-to-C4 second. No respelling, clamping or fallback key rescues a request. Both error enums implement `std::error::Error`, provide `Display`, and are `#[non_exhaustive]`; external matches need a fallback. The next example handles expected errors explicitly and propagates unexpected ones. It also distinguishes accidental failure from a simultaneous octave failure: a second above B255 in D Ionian requests C256 with accidental +128, so accidental failure wins.
 
 ```rust
 use music_comp_mt::figured_bass::{realize, Figure, FiguredBassError};
@@ -218,7 +223,7 @@ For the motion predicate, stationary, oblique and contrary motion do not qualify
 
 The report preserves category order: chronological vertical positions, dissonance before crossing at a shared position; then opening, closing, and chronological perfect-family transitions. Positions are zero-based; a motion violation uses the destination position. Descriptions are nonempty explanatory prose, with no fixed literal wording promised. Keep the supplied vector if callers need the API's order; a globally position-sorted presentation is a separate application view.
 
-G10-3 first checks a clean five-position exercise and its swapped lines. Its second exercise has P5 at positions 0 and 1, then D4 below E4 at position 2. That last beat is dissonant, crosses the established upper side and fails closing; the earlier ascending fifths still report a motion fault at position 1. The expected vector therefore ends with position 1. Further assertions distinguish E4 from Fb4, apply closing to a singleton fifth and preserve the first strict side through touches.
+The next program checks a clean five-position exercise and its swapped lines. Its second exercise has P5 at positions 0 and 1, then D4 below E4 at position 2. That last beat is dissonant, crosses the established upper side and fails closing; the earlier ascending fifths still report a motion fault at position 1. The expected vector therefore ends with position 1. Further assertions distinguish E4 from Fb4, apply closing to a singleton fifth and preserve the first strict side through touches.
 
 ```rust
 use music_comp_mt::counterpoint::{check_first_species, CounterpointError, CounterpointResult};
@@ -285,11 +290,11 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 
 The focused integration tests cover the five predicates, their order, singleton endpoints, written quality and crossing touches ([counterpoint integration tests](../../../../crates/mt/tests/counterpoint/test_counterpoint.rs)); the inline tests exercise wide and enharmonic interval cases ([counterpoint source](../../../../crates/mt/src/counterpoint/mod.rs)).
 
-## Exchange passive records without mistaking them for certificates
+## Which checks happen when you read JSON?
 
 `Figure`, `Realization`, `Violation` and `CounterpointResult` retain public editable fields and optional serde derives. A decoded Figure with interval 0 is a valid request record that `realize` must reject. A decoded Realization can put an upper voice below its bass. A decoded CounterpointResult can say `valid:true` while carrying a violation at position 999. Only actual successful calls promise the stated return invariants; deserialization and subsequent field edits do not rerun analysis.
 
-G10-4 uses literal JSON keys rather than treating semantic example fixtures as a wire schema. Enable `serde` on the library and add `serde_json` to the consumer. Primitive width errors still belong to serde; semantic figure validation belongs to `realize`. The error enums do not declare serde derives; the passive records do not validate musical invariants when decoded.
+The final example shows which JSON fields the reader expects. Enable `serde` on the library and add `serde_json` to the consumer. Primitive width errors still belong to serde; semantic figure validation belongs to `realize`. The error enums do not declare serde derives; the passive records do not validate musical invariants when decoded.
 
 ```rust
 use music_comp_mt::counterpoint::{CounterpointResult, Violation};

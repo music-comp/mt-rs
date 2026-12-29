@@ -7,11 +7,14 @@ their answers with assertions and finish quietly when the answers agree.
 
 | Question | Study |
 |---|---|
-| Which notes belong to this chord or scale? | [Notes and scales](#notes-and-scales) |
-| Which voice should move to which note? | [Voice assignment](#voice-assignment) |
-| How does an ordered stack differ from the pitches I hear? | [Stack and sounding order](#stack-and-sounding-order) |
-| Can I turn a chord symbol into a specific voicing? | [Lead sheets and MIDI voicing](#lead-sheets-and-midi-voicing) |
-| What can move while C and G stay put? | [Moving over a held dyad](#moving-over-a-held-dyad) |
+| How do I spell and read a chord? | [Notes and scales](#notes-and-scales) · [Figured bass](#figured-bass) · [Symbolic notation](#symbolic-notation) |
+| Which voice should move to which note? | [Voice assignment](#voice-assignment) · [Ranked harmonizations](#ranked-harmonizations) |
+| How can I relate two chords? | [Functional harmony](#functional-harmony) · [Neo-Riemannian transformations](#neo-riemannian-transformations) |
+| What survives transposition or inversion? | [Pitch-class sets](#pitch-class-sets) · [Finite classification](#finite-classification) |
+| How do I hear the order of an OTH stack? | [Stack and sounding order](#stack-and-sounding-order) · [OTH modes](#oth-modes) · [Ordered inversion](#ordered-inversion) |
+| How do I specify a voicing? | [Altered stack symbols](#altered-stack-symbols) · [Lead sheets and MIDI voicing](#lead-sheets-and-midi-voicing) |
+| What can move while C and G stay put? | [Moving over a held dyad](#moving-over-a-held-dyad) · [A bounded route](#a-bounded-route) |
+| Which harmonies can a pair of notes suggest? | [Dyads across time](#dyads-across-time) · [Borrowed dyads](#borrowed-dyads) |
 
 ## Notes and scales
 

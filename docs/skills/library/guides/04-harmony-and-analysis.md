@@ -1,10 +1,17 @@
 # Contextual harmony and triad transformations
 
-These helpers answer specific questions about twelve-tone pitch classes and supplied kinds. They do not infer a complete historical or stylistic analysis from one chord. Keep the musical context and the helper's actual predicate explicit.
+## Can C minor be labelled i in C Ionian?
+
+Yes. The root C belongs to the scale, so the library can label its
+degree. E♭ lies outside the scale. A Roman numeral alone tells you
+too little to decide whether every pitch belongs.
 
 `diatonic_triads` and `diatonic_sevenths` stack thirds on each degree of a diatonic mode. The former builds triads and the latter builds tetrads. Both constructions are tertian. Other named modes return an empty collection, even harmonic/melodic minor with seven tones. `compatible_scales` delegates to mode-backed pitch-class containment search. `pivot_chords` compares diatonic triad PC sets between two contexts. These helpers do not inspect a progression's function or voice leading.
 
-`roman_numeral` finds the root's diatonic degree, then labels the supplied quality/number. A Some result does not require every supplied chord tone to belong to the scale. `secondary_dominant` recognizes Major/Dominant quality and a root a perfect fifth above a non-I diatonic target; it does not inspect a subsequent resolution.
+`roman_numeral` finds the root’s degree, then labels the chord’s quality
+and size. `secondary_dominant` looks for major or dominant quality and a
+root a perfect fifth above a diatonic target other than I. The D major
+triad below qualifies as V/V in C even before you play a G chord.
 
 ```rust
 use music_comp_mt::{analysis, harmony};
@@ -31,7 +38,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`common_tones` checks membership by PC but returns exact Pitch values from the first argument, in that argument's order. Repetitions are retained. It is not a deduplicated sorted set intersection.
+## Which spellings survive?
+
+`common_tones` compares pitch classes and returns the matching pitches
+from its first argument in their original order. Predict how many times
+B or C♭ will appear in this example. Repetitions count.
 
 ```rust
 use music_comp_mt::harmony::common_tones;
@@ -47,7 +58,13 @@ fn main() {
 }
 ```
 
-Neo-Riemannian P/R/L operations accept only Major or Minor Triad. They construct a new canonical-PC-spelled root at default register/root position; this is a transformation of triad kind/root, not preservation of every Chord field. P/R/L involution at the musical root/quality level does not imply whole-object equality after two calls on a custom-spelled/inverted/register-adjusted Chord. `transform_chain` includes the original as its first element; an empty chain clones it without validating triad eligibility.
+## What returns after two transformations?
+
+The neo-Riemannian operations P, R and L act on major and minor triads.
+Applying the same operation twice restores the root pitch class and
+quality. Each step uses canonical spelling, root position and default
+register, so a particular voicing may change. `transform_chain` begins
+with the original chord. An empty chain simply clones it.
 
 ```rust
 use music_comp_mt::chord::{Chord, Number, Quality};

@@ -3,7 +3,7 @@
 Play A2, then G5. The seventh partial of that A falls close to the G
 on an equal-tempered piano. How close? Measure the difference in cents,
 where 100 cents make one equal-tempered semitone. You need Rust 1.91
-or newer and Git.
+or newer with Cargo.
 
 ## Create an application
 
@@ -12,22 +12,11 @@ cargo new harmonic-study
 cd harmonic-study
 ```
 
-Replace the contents of `Cargo.toml` with the following. The application
-uses the pinned development revision and the provider revision used by the
-release branch. The patch belongs in the application’s root manifest. Remove
-it after the provider is published and the dependency graph is updated.
+Add this line under `[dependencies]` in your project’s `Cargo.toml`.
+Cargo downloads the maths library automatically.
 
 ```toml
-[package]
-name = "harmonic-study"
-version = "0.1.0"
-edition = "2021"
-
-[dependencies]
-music-comp-mt = { git = "https://github.com/music-comp/mt-rs.git", rev = "0ff677bd97f293fceab41462f23958ca4fe652f2" }
-
-[patch.crates-io]
-music-comp-discrete-maths = { git = "https://github.com/music-comp/discrete-maths.git", rev = "39fe0a52709ad13a6f3a1f96c2e0f0de05cf4e1b" }
+music-comp-mt = "0.9"
 ```
 
 ## Read the seventh partial
@@ -77,8 +66,8 @@ The original partial is still 770 Hz. The nearest
 means the physical partial is about 31 cents below that G5.
 
 The series starts at partial 1, while Rust indexing starts at zero.
-Using `series[7]` would select partial 8, and would fail if only seven
-partials were requested.
+Here `series[6]` is the last entry. Reading `series[7]` would panic
+unless you requested at least eight partials.
 
 ## Predict and check
 

@@ -1,6 +1,9 @@
 # Spelling, sound, pitch classes and MIDI
 
-Start by deciding which information the task needs. A spelling answers “which written note?” A pitch class forgets register and enharmonic spelling. A signed sound coordinate keeps register while allowing values outside MIDI. A physical MIDI value adds the finite 0..127 requirement.
+C♭4 and B3 share a piano key. A score may need to distinguish them,
+while a MIDI player needs the key number. Choose the smallest type
+that retains the information your next operation needs. Here PC means
+pitch class.
 
 | Value | Preserves | Deliberately does not establish |
 | --- | --- | --- |
@@ -41,7 +44,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-With the library's `midi` feature enabled, Note gains a separate checked conversion. A valid symbolic Note can fail that conversion. Its sound is neither clamped nor wrapped.
+## Which notes fit in MIDI?
+
+In the [spelling project](01-orientation.md#a-first-library-task), run
+`cargo add music-comp-mt --features midi` before trying this program.
+Predict which conversion will fail. MIDI keys run from 0 through 127.
 
 ```rust
 use music_comp_mt::note::{Note, NoteError, NoteLetter, Pitch};
@@ -58,14 +65,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-For an external consumer, configure the optional conversion explicitly:
+C10 is a valid written note. Its semitone number is 132, so
+`midi_pitch()` returns an error and leaves the note unchanged.
 
-```toml
-[dependencies]
-music-comp-mt = { path = "/path/to/mt-rs/crates/mt", features = ["midi"] }
-```
-
-Replace the illustrative checkout path with the actual clone. For a registry consumer replace the path entry with `version = "0.8"` and keep the MIDI feature.
+## Why can six semitones be a fourth or a fifth?
 
 `PitchSymbol` is a convenience vocabulary of 21 spellings, rather than every Pitch. General Pitch supports i8 accidentals; use `Pitch::new` or complete-token parsing for spellings outside the enum. PitchSymbol Display uses Unicode accidentals, while Pitch/Note Display uses ASCII #/b. Display text is presentation, not a wire encoding of register.
 
@@ -91,4 +94,4 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 When maintaining a conversion, check the boundary it promises. A valid symbolic pattern can fail to realize its chosen spelling in a u8 written octave. A valid four-MIDI carrier can fail four-distinct-PC projection. A valid four-PC set can have no legal OTH stack. One successful constructor does not silently certify all downstream domains.
 
-Implementation: [note production and MIDI](../../../../crates/mt/src/note/mod.rs), [Pitch arithmetic/parser](../../../../crates/mt/src/note/pitch.rs), [finite convenience spellings](../../../../crates/mt/src/note/pitch_symbol.rs), [letter-aware interval](../../../../crates/mt/src/interval/mod.rs). Tests: [Note](../../../../crates/mt/tests/note/test_note.rs), [enharmonic boundaries](../../../../crates/mt/tests/note/test_enharmonic.rs), [interval distinctions](../../../../crates/mt/tests/interval/test_between.rs). These are navigation anchors, not a claim those tests ran here.
+Implementation: [note production and MIDI](../../../../crates/mt/src/note/mod.rs), [Pitch arithmetic/parser](../../../../crates/mt/src/note/pitch.rs), [finite convenience spellings](../../../../crates/mt/src/note/pitch_symbol.rs), [letter-aware interval](../../../../crates/mt/src/interval/mod.rs). Tests: [Note](../../../../crates/mt/tests/note/test_note.rs), [enharmonic boundaries](../../../../crates/mt/tests/note/test_enharmonic.rs), [interval distinctions](../../../../crates/mt/tests/interval/test_between.rs).

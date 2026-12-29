@@ -1,8 +1,12 @@
-# Maintain the musical contract and its evidence
+# Test, package and release mt-rs
 
 ## Start where the information is owned
 
-A music-theory change often crosses several representations. Name the promise before choosing a module: does equality mean spelling, signed sound, pitch class, sorted set, selected stack, ascending MIDI tuple, graph node or a normalized set class? [Representations](02-representations.md) and [OTH sets and stacks](05-oth-sets-and-stacks.md) give explicit counterexamples. A generic “sort the notes first” fix can discard exactly the information the consumer needs.
+Before changing a conversion, write down what must survive it.
+C♭4 and B3 are equal as MIDI pitches and distinct as written notes.
+Sorting C–G–D–A retains the pitch classes but loses the generating order.
+[Representations](02-representations.md) and [OTH sets and stacks](05-oth-sets-and-stacks.md)
+give tests for both distinctions.
 
 Use the affected guide's source/test map, then inspect complete current owners and actual callers. The [library root](../../../../crates/mt/src/lib.rs) exposes the public modules. CLI parsing/application/output policy belongs in [crates/mt-cli/src](../../../../crates/mt-cli/src); executable examples live under [crates/mt/examples](../../../../crates/mt/examples). The public integration entrypoint [tests/tests.rs](../../../../crates/mt/tests/tests.rs) wires topic submodules into one test binary; a file inside a topic folder is not automatically a separately named Cargo `--test` target. Private helper contracts often have inline unit tests. [coverage.rs](../../../../crates/mt/tests/coverage.rs) is a distinct integration target and can contain real callers affected by API changes.
 
@@ -25,9 +29,9 @@ No fixed test count is an enduring correctness criterion. Record which unit/inte
 
 ## Native validation from the workspace root
 
-First [prepare a disposable workspace](../../../discrete-maths-development.md#run-the-release-branch) while discrete-maths 0.2.0 awaits publication. Run the checks from that workspace root.
-
-The tracked root Cargo.lock fixes the reviewed workspace resolution. Use installed required tools and inspect [Makefile](../../../../Makefile), both member manifests and [CI](../../../../.github/workflows/ci.yml) when a tool or target changes. Common checks must not silently install or update dependencies. Deliberate dependency changes deserve their own reviewed lock diff and compatibility evidence.
+Run these checks from the [workspace root](../../../discrete-maths-development.md#run-the-release-branch)
+using the committed lockfile. See the [Makefile](../../../../Makefile)
+for the checks each target runs.
 
 A focused development check can select the actual combined integration binary:
 
@@ -57,11 +61,16 @@ Both packages require Rust 1.91.0. On the 0.9 branch, CI currently runs
 stable and 1.91.0 on Linux only. Check the hosted run for the reviewed
 commit and record the exact compiler versions used for release verification.
 
-Public README examples are another consumer surface. Enumerate every complete current Rust-class fence, including directives and required features; compile and execute externally rather than assuming rustdoc tests cover README. Verify the manual's complete programs, feature needs, expected values and source links after API changes. A field manual can still have valid YAML while teaching the wrong operation, so also try real use/learn/teach/maintain tasks with only the skill and ordinary repository context.
+Compile the README and guide programs in fresh applications with the
+stated features. Compare the results with the printed notes, assertions
+and errors in each lesson. Check links in both GitHub and the packaged
+README. Rustdoc alone leaves these Markdown programs untested.
 
 ### Check an external consumer separately from the source workspace
 
-Source-native checks belong at the actual source checkout's workspace root and use its reviewed lock with `--locked`. For a path-dependency consumer, use a scratch package with its own lock and target. Set `source_root` to the absolute path of the actual source checkout being tested; do not infer it from the current planning, main, or tool directory. An explicit empty `[workspace]` makes the consumer its own workspace even when it is nested under another workspace. Run Cargo with the consumer as its actual current directory and pass its absolute manifest path as well: `CARGO_TARGET_DIR` selects build output, not the manifest or workspace.
+Give the test application its own lockfile and target directory.
+Use the absolute path to the checkout under review. The empty
+`[workspace]` table keeps this package independent of any parent workspace.
 
 Create a separate scratch package with `cargo new --bin mt-rs-maintenance-check`. Replace its manifest with the following, substituting the absolute path to the checkout.
 
@@ -78,8 +87,6 @@ publish = false
 music-comp-mt = { path = "/absolute/path/to/mt-rs/crates/mt", default-features = false }
 ```
 
-Before publication of the maths crate, add the [same patch as the
-first project](../../../getting-started.md) to this scratch manifest.
 Use this program as `src/main.rs` to check the public note-producing API.
 
 ```rust
@@ -135,9 +142,13 @@ Reconstructed historical plans can preserve exact old notes without establishing
 
 ## Packages, publication and release identity
 
-Both manifests still say 0.8.0 during preparation of 0.9.0. Before packaging for release, update both versions and the CLI's library requirement together. Publish the library first. The CLI needs the matching registry library with `midi` and `serde`.
+For 0.9.0, check the version in [the library](../../../../crates/mt/Cargo.toml),
+[the CLI](../../../../crates/mt-cli/Cargo.toml) and the CLI’s requirement on
+`music-comp-mt`. All three should say `0.9.0`. Keep `midi` and `serde`
+enabled on that dependency.
 
-After the [registry handoff](../../../discrete-maths-development.md#registry-handoff), run this target on clean reviewed source for workspace package verification.
+[Check the registry dependency](../../../discrete-maths-development.md#registry-handoff)
+and verify both packages from a clean checkout.
 
 ```sh
 make package-check
@@ -151,4 +162,10 @@ Before publication, confirm exact version/commit/lock, current advisories and re
 
 Publishing, tag/branch updates and GitHub release creation are deliberate external actions under the user's authority. Inspect current automation before pushing; use the intended remote explicitly. This repository's broad `make push` utility historically targets several remotes and tags. It is unsuitable when authorization names only one remote. After actual publication, verify registry version/metadata, downloaded archive hash, an external clean consumer and installed CLI version/behavior, then reconcile source/tag/main/GitHub release identities. A Git tag or a green dry run alone does not prove the crate is available and usable.
 
-The 0.7 release includes intentional 0.x API corrections. The OTH octave migration is especially easy to miss: public scientific octave 4 now means C4/MIDI 60; an old numeric block 4 seed preserving physical MIDI 48 becomes scientific 3. Widen before subtracting 1 from an old unsigned block and check the new signed API domain. Absolute MIDI inputs retain their original values. Other breaking changes, checked constructors/errors/getters and wire strictness must be described from the actual final diff, with a migration warning in release notes.
+### Migrating older OTH octave numbers
+
+Since 0.7 the public OTH constructors use scientific pitch notation.
+C4 is MIDI 60. To preserve the sound of a pre-0.7 block number, widen
+the unsigned value before subtracting one, then check the signed octave
+range. For example, old C block 4 becomes C3, still MIDI 48. Leave
+absolute MIDI inputs unchanged.

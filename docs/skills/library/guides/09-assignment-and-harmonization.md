@@ -1,6 +1,10 @@
 # Assign voices and rank OTH harmonizations
 
-## Two tasks with different input domains
+Suppose you have two chords and want the smallest total movement.
+Can the players trade parts? The assignment algorithm allows that.
+If the top voice must carry a melody, start with the harmonizer.
+
+## Choose the operation
 
 | Task | API | Input/output meaning |
 | --- | --- | --- |
@@ -9,13 +13,25 @@
 | Find selected OTH progressions whose top voice follows a melody | `harmonize::harmonize_melody` | Checked target sequence, finite selected candidate layers, ranked validated progressions |
 | Validate an already chosen physical OTH progression | `harmonize::Harmonization::new` | Any nonempty legal ascending OTH voicings, with costs derived from the actual sequence |
 
-These operations do not return a complete stylistic judgment. Generic minimum assignment can permute input voices; an instrument-specific voice identity, forbidden leap or counterpoint constraint needs its own model. OTH ranking optimizes the defined movement metric over the selected candidate policy, not every possible spacing of every possible chord.
+Check instrumental ranges, forbidden leaps and counterpoint separately.
+A harmonization ranking compares the candidate voicings admitted by
+the selected search settings.
 
 ## Generic assignment keeps spelling and original source order
 
-`minimal_movement(&[Note], &[Note]) -> Result<VoiceLeading, VoiceLeadingError>` compares full signed `Note::absolute_semitones`. MIDI conversion is unnecessary. It sorts each side by `(sound, original index)`, pairs equal ranks, then returns movements in ORIGINAL `from` order. Equal-sound spellings remain distinct objects. There can be several minimum-cost assignments; this rank/index rule chooses one deterministically.
+`minimal_movement(&[Note], &[Note]) -> Result<VoiceLeading, VoiceLeadingError>` compares full signed `Note::absolute_semitones`. MIDI conversion is unnecessary. It sorts each side by `(sound, original index)`, pairs equal ranks, then returns movements in the original `from` order. Equal-sound spellings remain distinct objects. There can be several minimum-cost assignments; this rank/index rule chooses one deterministically.
 
-For sorted x≤y and u≤v, uncrossing gives |x−u|+|y−v|≤|x−v|+|y−u|. Repeated uncrossing establishes the one-dimensional rank assignment optimum. The provider implementation uses O(n log n) time and O(n) extra storage, rather than enumerating arbitrary voice permutations. Each signed movement is i16 and the checked absolute total is u64.
+Why does pairing by rank work? Take two pitches `x ≤ y` and two targets
+`u ≤ v`. Crossing the assignments can only increase the distance or
+leave it unchanged.
+
+```text
+|x − u| + |y − v| ≤ |x − v| + |y − u|
+```
+
+Uncross the pairs one at a time to obtain the sorted assignment.
+Sorting takes O(n log n) time and the algorithm uses O(n) extra space.
+Each signed movement is an `i16` and the checked total is a `u64`.
 
 This complete default-feature example puts the inputs in deliberately different orders:
 
@@ -133,7 +149,7 @@ For targets [60,64,67], offset 0, QuintalOnly, the full 76³ population has 438,
 
 `classify_trajectory` classifies OTH orbit-degree trends as Ascent/Descent/Traverse/Mixed. It does not classify the top melody's physical direction; transposed versions of one orbit can give Traverse, as in A–B–A above. `match_functional_pathways` finds contiguous canonical region sequences, allowing overlaps. Region names and matched pathways are model vocabulary, not evidence that a progression satisfies every stylistic or perceptual criterion. [Modes and functional views](07-oth-modes-and-functional-views.md) owns those distinctions.
 
-## Strict result wire versus lossless diagnostic wire
+## Why JSON errors can contain invalid pitches
 
 With the library serde feature and a consumer serde_json dependency, a Harmonization encodes exact fields in declaration order: chords, per_step_movements, total_movement. Decoding calls checked construction, recomputes the costs and requires exact supplied caches. Empty/non-OTH progressions, malformed carriers, missing/unknown/duplicate fields, out-of-width/wrong primitive numbers and wrong caches are rejected. This complete program includes the same-length/same-sum discriminator:
 

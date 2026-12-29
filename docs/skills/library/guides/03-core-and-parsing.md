@@ -1,10 +1,19 @@
-# Chords, scales, production and recognition
+# Build, recognize and spell chords and scales
 
-Construct a known kind with typed constructors. Use recognition when the program has notation or pitches whose interpretation is genuinely unknown. A recognizer's returned candidate is bounded by its table/grammar; it does not prove unique naming or reconstruct information absent from the input.
+Start with `Chord::new` when you know the root, quality and size.
+If you have a symbol or a sequence of notes, recognition can suggest
+a reading. The same pitches can support more than one name.
 
-Chord and Scale keep dependent caches private. Read state through getters, and use setters which rebuild related state. Their `Notes` implementation produces `Result<Vec<Note>, Error>`; `format_notes` propagates generation failure, and `print_notes` separately exposes production or I/O error. Generation is symbolic and may exceed MIDI; a later MIDI conversion is a separate check.
+Consider the spelling of D♯ major. The library
+keeps D♯ as the root. For the third it writes G because the intended
+F𝄪 needs a double accidental. Generated chord tones keep the intended
+letter whenever a natural, single sharp or single flat suffices.
+You can still represent wider accidentals directly with `Pitch` and `Note`.
 
-Chord spelling follows a bounded core policy: the supplied root spelling is retained. For each generated non-root tone, the intended note letter is retained when its needed accidental is natural, a single sharp, or a single flat; otherwise the pitch class uses its canonical spelling. D-sharp major therefore produces D-sharp/G/A-sharp rather than the theoretical F-double-sharp. The sound is preserved, but every theoretical letter spelling is not promised. Raw `Pitch` and `Note` still store wider accidentals.
+Use setters to update a `Chord` or `Scale` so its cached values stay
+consistent. `Notes::notes` returns a result because spelling and register
+can fail. `format_notes` propagates those errors and `print_notes` can
+also report I/O errors. Check MIDI range separately.
 
 ## Chord recipe, inversion and physical result
 
@@ -34,7 +43,7 @@ Chord construction normalizes inversion modulo realized tone count. `set_kind` r
 
 `Number::Triad` is the parser's historical token for an unextended chord. It covers both tertian triads and suspended chords. Suspended extensions outside the explicit seventh cases fall back to the unextended suspended chord. Factory coverage and recognition table coverage also differ, so do not promise a complete round trip through every naming route.
 
-## Ordered recognition is not an unordered or registered input
+## What does the order of the notes tell us?
 
 `identify` tries supplied Pitch roots and uses the first supplied Pitch as bass for inversion. It cannot discover a physical bass from unregistered pitches. `from_string` is a different route: remove commas, split whitespace, fully parse each Pitch token, and recognize ordered adjacent upward modular intervals. This is not generalCSV parsing.
 
@@ -120,7 +129,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-## Validated caches on the wire
+## Validate cached values when reading JSON
 
 With optional serde, Chord/Scale deserialization requires their existing keys, rejects unknown/duplicate fields and validates complete cached intervals against the supplied kind/pattern. Chord wire inversion rejects an out-of-range value rather than applying the programmatic constructor's modulo policy. Scale requires mode even when its value is null. Constructor validation does not require physical note production.
 

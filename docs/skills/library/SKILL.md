@@ -5,9 +5,18 @@ description: Use, learn, teach and maintain this repository's music-comp-mt Rust
 
 # mt-rs library
 
-Use this field manual to choose the right musical representation, follow the actual public API and find the source and tests that own its behavior. Read the guide for the task; follow its dependencies when a representation or failure boundary matters. Ordinary use and teaching work from the checked-in files without a global skill installation.
+Choose a musical question from the table. If you’re new to the library,
+start with [C♭4 and B3](guides/01-orientation.md#a-first-library-task).
+They sound alike on a piano. When should your program treat them as equal?
 
-For first use, start with [orientation](guides/01-orientation.md). For teaching, start with [representations](guides/02-representations.md) and work through the topic's complete examples. For a change, read the affected topic and [maintenance](guides/12-maintenance-and-release.md), then inspect current code and tests before deciding the implementation. Rust authoring also uses applicable available Rust guidance or authoritative Rust sources; the manual supplies repository knowledge.
+Each Rust block is a separate program. Use the [first project](../../getting-started.md)
+for the 0.9 API, replace `src/main.rs` and run `cargo run`. A successful
+assertion is silent. For the MIDI conversion example add `features = ["midi"]`
+to the library dependency. For JSON examples use `features = ["serde"]`
+and add `serde_json = "1"` under `[dependencies]`.
+
+For the repository commands, [prepare a checkout](../../discrete-maths-development.md#run-the-release-branch).
+Before changing an API, read the relevant guide and check its linked source and tests.
 
 | Task | Guide |
 | --- | --- |
@@ -34,4 +43,4 @@ Keep these distinctions explicit when explaining results or designing an adapter
 - Scientific octave 4 places C at MIDI 60, including public OTH root constructors. Opposite-direction fibers, physical octave alignment, cyclic modes and graph nodes each have their own equivalence relation.
 - Constructor-validated models differ from passive requests/reports/error records. Optional serde preserves each owner's contract; a diagnostic's recorded bad value need not itself be valid input.
 
-Choose scope from the request and current repository instructions. Historical planning records supply provenance; archived commands are historical evidence. The guides' source/test anchors identify where to recheck behavior as the repository changes.
+For contribution and release checks, see [Maintenance and release](guides/12-maintenance-and-release.md) and the [repository instructions](../../../AGENTS.md).

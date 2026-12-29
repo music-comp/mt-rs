@@ -10,21 +10,24 @@
 | `music-comp-mt-cli` | Published CLI Cargo package | Install or select the CLI package |
 | `mt` | Installed executable | Run `mt scale C Ionian` or `mt oth orbits` |
 
-The library is in [crates/mt](../../../../crates/mt/Cargo.toml), the CLI in [crates/mt-cli](../../../../crates/mt-cli/Cargo.toml). The root [Cargo.toml](../../../../Cargo.toml) describes a workspace, not an importable third crate. The library and CLI have a shared release version but separate package/publication identities. Both require Rust 1.91.0 or newer for 0.8. The library's Rust edition is 2021; an application can choose its own supported edition.
+The [workspace](../../../../Cargo.toml) contains two packages, the
+[library](../../../../crates/mt/Cargo.toml) and the [CLI](../../../../crates/mt-cli/Cargo.toml).
+Both require Rust 1.91 or newer. They share a release number and are
+published separately.
 
 ## A first library task
 
-The spelling exercise below works with the published 0.8 library.
-For the harmonic series and other additions on the 0.9 branch, follow
-the [first project](../../../getting-started.md) instead.
-Use this dependency for the spelling exercise.
+Are C♭4 and B3 the same note? Try the spelling exercise with the published
+library. For a project that also uses the 0.9 harmonic series, follow
+[Getting started](../../../getting-started.md).
 
-```toml
-[dependencies]
-music-comp-mt = "0.8"
+```sh
+cargo new spelling-study
+cd spelling-study
+cargo add music-comp-mt
 ```
 
-Then use a complete program such as this:
+Replace `src/main.rs` with this program, then run `cargo run`.
 
 ```rust
 use music_comp_mt::note::{parse_midi_pitch, Note, NoteLetter, Pitch};
@@ -41,11 +44,15 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-This runs with empty default features. It deliberately separates two decisions: the written notes are different, while their sound is equal. `parse_midi_pitch` is available without the `midi` feature; its result is already a checked finite number. A `Note` can represent sounds outside that range. Its written octave is unsigned, so a parsed `C-1` is a MIDI result rather than a promise that `Note::new` accepts a negative octave.
+The assertions pass quietly. C♭4 and B3 have different spellings and
+written octaves, yet both sound at semitone 59. The parser accepts the
+text `C-1` and returns MIDI 0. A `Note` stores its octave as an unsigned
+integer, so it cannot store that written octave. No optional features are
+needed for this exercise.
 
-A local path dependency points to `crates/mt`. Until the maths crate is
-published, the application's workspace root must also select the
-[staged dependency](../../../discrete-maths-development.md).
+For a local path dependency, point Cargo at `crates/mt`.
+[Check the dependency tree](../../../discrete-maths-development.md)
+to confirm where Cargo found the maths library.
 
 ## Features belong to the library dependency
 
@@ -56,16 +63,18 @@ published, the application's workspace root must also select the
 | `serde` | Each annotated type's serialization contract | The same checked constructor boundaries and core operations |
 | both | Both optional surfaces | All core operations |
 
-For MIDI conversion use `music-comp-mt = { version = "0.8", features = ["midi"] }`. For wire formats enable `serde`; a JSON consumer separately declares `serde_json = "1"`. The library's serde feature does not choose a storage format or install a JSON dependency in the application.
+For checked conversion from `Note`, run `cargo add music-comp-mt --features midi`
+in the spelling project. For JSON, enable `serde` and run `cargo add serde_json`.
+The application chooses the format.
 
 The CLI enables both `midi` and `serde`. [Check the library separately](12-maintenance-and-release.md) to verify its default features.
 
 ## A first CLI task
 
-For the published CLI:
+Install the published CLI and try a scale, a chord and a list of OTH orbits.
 
 ```sh
-cargo install music-comp-mt-cli --version 0.8.0 --locked
+cargo install music-comp-mt-cli --locked
 mt --version
 mt scale C Ionian
 mt chord C Major
@@ -79,7 +88,10 @@ cargo run -p music-comp-mt-cli --locked -- scale C Ionian
 cargo run -p music-comp-mt-cli --locked -- oth orbits
 ```
 
-The separator `--` ends Cargo arguments. The CLI takes scale/chord tokens through its own parser, which then calls the library. Token parsing, pitch spelling, recognition and realization are separate operations. Start with `mt --help`, then `mt oth --help` for current commands. OTH melody harmonization is a library API and repository example; use [assignment and harmonization](09-assignment-and-harmonization.md) rather than guessing an `mt harmonize` command.
+The separator `--` ends Cargo’s arguments. Use `mt --help` and
+`mt oth --help` to explore the commands. For melody harmonization, run
+the [example](../../../examples.md#voice-leading-and-oth) or use the
+[library API](09-assignment-and-harmonization.md).
 
 [CLI and MIDI examples](11-cli-and-midi-examples.md) covers JSON shapes, orbit filters, process exit behavior, closed output pipes and finite MIDI export. Treat generated CSV/JSON/MIDI as the requested output, checking process status before trusting a partially written file.
 
@@ -103,4 +115,6 @@ A useful learning sequence is spelled pitch → signed sound → set versus orde
 
 ## Source and checks
 
-Read [README](../../../../README.md) for the user-facing overview and [CLAUDE](../../../../CLAUDE.md) for current repository work instructions. Source anchors above resolve in a normal repository clone, and the topic guides name public integration and inline regression owners. Root workspace manifests define membership/features; member manifests define packages, versions and dependencies. The [maintenance guide](12-maintenance-and-release.md) explains how to distinguish a passing focused test, a complete native gate, clean package verification and actual publication.
+The [README](../../../../README.md) introduces the library.
+For changes to this workspace, read [AGENTS.md](../../../../AGENTS.md) and
+the [maintenance guide](12-maintenance-and-release.md).

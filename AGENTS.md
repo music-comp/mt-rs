@@ -8,6 +8,17 @@ Use Git, Cargo, rustup, rustfmt, Clippy and other standard tools directly. Keep 
 
 Preserve historical evidence and attribution. Where an older procedure depends on a non-Rust helper, replace that active step with Rust and verify its results against the preserved fixtures.
 
+## Commit attribution
+
+Include both trailers below in every assistant-authored commit on
+implementation and planning branches. Leave a blank line between the
+commit message and the trailers.
+
+```text
+Co-authored-by: Codex <noreply@openai.com>
+Co-authored-by: Billo AI <ai-engineering@billo.systems>
+```
+
 ## Documentation
 
 Give each lesson one home. When adding a feature, update the appropriate

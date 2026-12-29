@@ -1,6 +1,10 @@
 # OTH sets, named stacks and physical voicings
 
-Open Tone Harmony is tetradic. Its basic chord is a tetrad of four distinct pitch classes with a legal ordered traversal. A quintal stack uses fifths (upward steps of `6..=8` semitones modulo 12). A quartal stack uses fourths (`4..=6`). Stacks of perfect fifths give 7/7/7 and stacks of perfect fourths give 5/5/5. The step sizes alone do not specify written spellings.
+Play C–G–D–A in ascending fifths. Sorting the pitch classes gives
+C–D–G–A. Both lists describe the same keys within an octave, but only
+the first tells you how to build this quintal stack.
+
+Open Tone Harmony (OTH) is tetradic. Its basic chord is a tetrad of four distinct pitch classes with a legal ordered traversal. A quintal stack uses fifths (upward steps of `6..=8` semitones modulo 12). A quartal stack uses fourths (`4..=6`). Stacks of perfect fifths give 7/7/7 and stacks of perfect fourths give 5/5/5. The step sizes alone do not specify written spellings.
 
 `PcChord` stores the sorted set and loses input root/order. `PcStack` validates and preserves a named traversal. `VoicedChord` stores ascending physical MIDI and can contain repeated PCs; its gaps need not be a legal root-stack recipe. All three can describe related music while promising different information.
 
@@ -107,7 +111,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 The held dyad selects compatible partners. A move changes one pitch class of
 the partner by a semitone, including B–C across the octave boundary. The
-provider finds shortest routes and vertices whose individual removal destroys
+graph search finds shortest routes and vertices whose individual removal destroys
 all routes. Longer bypasses count. The following example sustains C3 and G3
 while the upper voices move. The result describes formal connectivity.
 

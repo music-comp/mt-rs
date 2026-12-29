@@ -1,8 +1,15 @@
 # Read OTH modes, parent scales and functional views
 
-Use this guide to ask which cyclic gap patterns an OTH orbit yields, which named scales contain a four-PC target, or how the library assigns region/pathway labels. For constructing and selecting stacks, use [sets and stacks](05-oth-sets-and-stacks.md); for physical cycles and PC graph distance, use [fibers and geometry](06-oth-fibers-and-geometry.md). These are distinct questions even when their arrays sometimes coincide.
+C–G–D–A is built from three fifths. Sort its pitch classes and walk
+around the octave from C. The gaps are 2, 5, 2 and 3 semitones.
+Starting the same walk on D gives 5, 2, 3 and 2. This rotation is the
+starting point for an OTH mode. Finding a larger scale that contains
+all four notes is a separate question.
 
-Programs G07-1 through G07-3 and G07-5 use the empty default library feature set. G07-4 requires the library's `serde` feature **and** a consumer dependency on `serde_json`; it does not require `midi`. The Rust import is `music_comp_mt`, from Cargo package `music-comp-mt`; version and feature instructions belong in [orientation](01-orientation.md).
+Review [sets and stacks](05-oth-sets-and-stacks.md) for the generating
+intervals and [fibers and geometry](06-oth-fibers-and-geometry.md) for
+physical inversions. Only the JSON example needs the `serde` feature
+and a direct dependency on `serde_json`.
 
 ## Start with the orbit and its actual representative
 
@@ -44,7 +51,7 @@ For Q777, stack its representative `[7,7,7]` from PC 0, then forget stack order:
 | 2 | `[2,3,2,5]` | `[0,2,5,7]` |
 | 3 | `[3,2,5,2]` | `[0,3,5,10]` |
 
-Program G07-1 — mode construction, deduplication and quartal delegation:
+Try all four starting points and compare the quintal and quartal results.
 
 ```rust
 use music_comp_mt::quartal::{quartal_orbit_modes, QuartalOrbit};
@@ -110,7 +117,7 @@ This is a bass-relative scalar view. It does not say an arbitrary spread physica
 
 Step-vocabulary clusters are mechanical, provisional groupings. Rules apply in this order: a gap of six gives `ContainsTritoneStep`; otherwise all-even gaps give `EvenStepsOnly`; otherwise a gap of one gives `ContainsSemitone`; otherwise `NoSemitoneNoTritone`. These refer to scale gaps, so Q676's stack containing six does not put its `[1,5,1,5]` scale gaps into the tritone-step cluster.
 
-Program G07-2 — a scoped verifier and a deliberately false uniqueness claim:
+Can two different orbits have the same collection of step sizes? Try the verifier.
 
 ```rust
 use music_comp_mt::quintal::{
@@ -148,7 +155,7 @@ Source: [cluster rules](../../../../crates/mt/src/quintal/modes.rs#L278), [multi
 
 The search includes major/minor pentatonic, Ionian diatonic, melodic minor, harmonic minor, whole tone, blues, and both octatonic templates. The standalone `ParentScale` factory also accepts Chromatic, but Chromatic is deliberately absent from this search. A diatonic root denotes the tonic of the Ionian template; it is not an argument selecting another diatonic Mode.
 
-Program G07-3 — exact containment, coverage and invalid targets:
+Check which scales contain every note and see what happens with an invalid target.
 
 ```rust
 use music_comp_mt::quintal::{
@@ -201,7 +208,7 @@ With `serde`, `OthMode` input must contain exactly the derived steps and normali
 
 `OrbitModes` validates its orbit's multiset, cluster and canonical distinct-mode list exactly, including order. Its optional parent subset must contain the designated representative and must not repeat a type/root/PC identity. It need not be the full parent search result. Accepted subsets are sorted by cardinality, type, root and PCs. The factory and this nested-wire containment check have different responsibilities.
 
-Program G07-4 — a valid snapshot and rejection of invented derived facts:
+Try changing a derived value after serializing a valid mode.
 
 ```rust
 use music_comp_mt::quintal::{orbit_modes, Orbit, OrbitModes, OthMode, ParentScale};
@@ -244,7 +251,7 @@ Sources: [OthMode wire](../../../../crates/mt/src/quintal/modes.rs#L198), [Paren
 
 The shared `FunctionalRegion` and `Pathway` types are re-exported through quartal. `QuartalOrbit::functional_region` delegates to the one quintal region mapping. Thus Q877 and its quartal label Q554 are both Plateau, even though they have degree six while another Plateau orbit has degree eight.
 
-Program G07-5 — region grammar and a checked harmonization view:
+Compare the labels on a path with the movement of its voices.
 
 ```rust
 use music_comp_mt::harmonize::{

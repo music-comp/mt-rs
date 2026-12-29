@@ -36,15 +36,6 @@ jobs:
           cache-on-failure: true
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      - &harmonics-provider
-        name: Resolve the reviewed discrete-maths 0.2.0 candidate
-        if: github.ref == 'refs/heads/release/0.9.x' || github.ref == 'refs/heads/feature/harmonics' || github.head_ref == 'feature/harmonics'
-        shell: bash
-        run: |
-          mkdir -p .cargo
-          cp .github/harmonics.toml .cargo/config.toml
-          cargo tree -i music-comp-discrete-maths
-
       - name: Lint (fmt + clippy)
         run: make lint
 
@@ -74,8 +65,6 @@ jobs:
           shared-key: "ci-test-stable-ubuntu-latest"
           cache-on-failure: true
           save-if: ${{ github.ref == 'refs/heads/main' }}
-
-      - *harmonics-provider
 
       - name: Workspace all-feature tests
         run: cargo test --workspace --all-features --locked
@@ -121,8 +110,6 @@ jobs:
           cache-on-failure: true
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
-      - *harmonics-provider
-
       - name: Workspace all-feature tests
         run: cargo +1.91.0 test --workspace --all-features --locked
 
@@ -160,8 +147,6 @@ jobs:
           shared-key: "ci-coverage"
           cache-on-failure: true
           save-if: ${{ github.ref == 'refs/heads/main' }}
-
-      - *harmonics-provider
 
       - name: Check coverage threshold
         run: make coverage-check

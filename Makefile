@@ -406,7 +406,7 @@ publish:
 
 .PHONY: publish-dry-run
 publish-dry-run:
-	@echo "$(YELLOW)Cargo publish dry-run requires music-comp-mt 0.8.0 to be visible in the registry index.$(RESET)"
+	@echo "$(YELLOW)Cargo publish dry-run requires the matching version of music-comp-mt to be visible in the registry index.$(RESET)"
 	@cargo publish -p music-comp-mt --all-features --locked --dry-run
 	@cargo publish -p music-comp-mt-cli --all-features --locked --dry-run
 
