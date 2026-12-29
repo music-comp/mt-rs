@@ -1,7 +1,7 @@
 ---
 arc: arc05-come-home-differently
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Arc05 · Come home differently
@@ -27,3 +27,4 @@ GitHub planning verified at `a7c9c0f99f2b7f12fe27b76435b2a2f4ceaf6333`. Local `u
 ## Version History
 
 - **1.0 · 28 December 2026** — Open the closed-walk and holonomy increment after Arc04.
+- **1.1 · 28 December 2026** — [Close locally](closing-report.md) after independent package review. Retain the [holonomy proof](artifacts/returns.md) and [study](artifacts/README.md).
