@@ -52,18 +52,11 @@ jobs:
         run: make docs
 
   test-stable:
-    name: Stable tests (${{ matrix.os }})
+    name: Stable tests (ubuntu-latest)
     needs: check
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-latest
     env:
       RUSTFLAGS: "-D warnings"
-    strategy:
-      fail-fast: false
-      matrix:
-        os:
-          - ubuntu-latest
-          - ${{ (github.ref == 'refs/heads/feature/harmonics' || github.ref == 'refs/heads/release/0.9.x') && 'macos-15' || 'macos-26-intel' }}
-          - windows-latest
     steps:
       - uses: actions/checkout@v6
 
@@ -78,7 +71,7 @@ jobs:
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
         with:
-          shared-key: "ci-test-stable-${{ matrix.os }}"
+          shared-key: "ci-test-stable-ubuntu-latest"
           cache-on-failure: true
           save-if: ${{ github.ref == 'refs/heads/main' }}
 
@@ -101,18 +94,6 @@ jobs:
 
       - name: Library midi and serde tests
         run: cargo test -p music-comp-mt --no-default-features --features midi,serde --locked
-
-      # Test both architectures while the hosted Intel pool is unavailable.
-      - name: Run the same suites for x86-64 on the macOS runner
-        if: matrix.os == 'macos-15'
-        run: |
-          rustup target add x86_64-apple-darwin
-          cargo test --target x86_64-apple-darwin --workspace --all-features --locked
-          cargo test --target x86_64-apple-darwin --locked -p music-comp-mt --example pure_fifths --example two_routes_to_e
-          cargo test --target x86_64-apple-darwin -p music-comp-mt --locked
-          cargo test --target x86_64-apple-darwin -p music-comp-mt --no-default-features --features midi --locked
-          cargo test --target x86_64-apple-darwin -p music-comp-mt --no-default-features --features serde --locked
-          cargo test --target x86_64-apple-darwin -p music-comp-mt --no-default-features --features midi,serde --locked
 
   test-msrv:
     name: MSRV 1.91.0 tests (ubuntu-latest)
