@@ -134,8 +134,11 @@ the rising stack C3–G3–D4–A4. The octave-reduced 27/16 is at A3.
 Rounding to MIDI would discard the physical frequency and accumulated
 cents difference from 12-EDO.
 
-Run `cargo run --locked -p music-comp-mt --example periodic_harmonics` or
-`cargo run --locked -p music-comp-mt --example pure_fifths` using the
+The two-routes example joins a quintal stack and its quartal dual at partial
+54, then compares the two E5 frequencies and their syntonic comma.
+Run `cargo run --locked -p music-comp-mt --example periodic_harmonics`,
+`cargo run --locked -p music-comp-mt --example pure_fifths`, or
+`cargo run --locked -p music-comp-mt --example two_routes_to_e` using the
 [isolated development recipe](docs/discrete-maths-development.md#staged-harmonic-development).
 
 ### As a CLI
