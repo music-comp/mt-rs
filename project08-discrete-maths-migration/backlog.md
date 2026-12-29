@@ -19,6 +19,19 @@ Both Rust versions passed all six configurations locally, including 1,114 all-fe
 
 Add findings here as they arise. Keep the full pass first and preserve closed entries with their evidence.
 
+### MT-07 README and introductory how-to
+
+**Open · before 0.9.0 publication.** Work on `release/0.9.x`. Coordinate with [DM-11](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md#dm-11-readme-and-introductory-how-to). Review each library on its own merits.
+
+- [ ] **Check the claims.** Read the code, comments, rustdoc, examples and prose together. Reproduce the behaviours described and check versions, defaults, prerequisites and limitations. Replace inflated or unsupported claims with precise statements. Fix errors where they originate. For an implementation defect, add a Rust regression test and rerun affected checks. Check note spellings, octave and MIDI conventions, tuning assumptions, feature flags and CLI output. Keep the original fork credit.
+- [ ] **Remove duplicate lessons.** Match each README example by learning goal against `crates/mt/examples/`, including `periodic_harmonics`, `pure_fifths` and `borrowed_step`. Note the destination for each snippet. Where a runnable example already teaches the lesson, remove the inline copy and link to the program with its run command. Do not copy it again into the guide.
+- [ ] **Assess what remains.** For each example, name what a newcomer can now do and what the result teaches. Cut repetitions, unexplained output and examples that add no understanding. Simplify setups that hide the point. Save useful, distinct lessons for the guide.
+- [ ] **Trim the README.** State who the library helps. Show the dependency and smallest working Rust integration, one or two everyday capabilities and one or two distinctive ones. A single example can cover several goals. Link directly to runnable examples and the introductory how-to. Move extended explanations to the guide and API inventories to rustdoc. Retain essential compatibility, licence and credit information.
+- [ ] **Write the introductory how-to.** Start with a concrete question in a fresh Cargo project. Give prerequisites, complete runnable steps, expected results and plain-language interpretations. Introduce one idea at a time, then offer a variation, a likely pitfall and links for deeper exploration. A reader might start with a familiar interval and discover why the seventh harmonic of A2 falls about 31 cents below G5 in 12-EDO at A4 = 440 Hz. Let them change the partial and predict the sign of the difference.
+- [ ] **Verify the reader’s path.** Follow the README and guide from scratch as an external user. Run every retained snippet, command and linked example with the stated features on minimum and stable Rust. Check output, links and anchors on GitHub and in the package preview. Distinguish the `music-comp-mt` dependency from installing `music-comp-mt-cli` and running `mt`. Both crates publish the same README. Check both package previews, the installed CLI, the field manual links and the exact maths dependency. Repeat with the published dependency and no local override before release.
+
+Close with the reviewed revision, links to both finished documents, the example decisions and verification results. Confirm a new reader can reach and explain a first result using only the published instructions.
+
 ### MT-01 · Repair the physical distance link
 
 **Repaired and retested at 98aeec4 and e048196. All 255 relative links, 67 line anchors and 41 named declaration labels passed. All 55 programs now run under denied warnings.** [Evidence](arc07-full-fixes-pass/slice01-audit-and-repair/closing-report.md) · [Review](arc07-full-fixes-pass/slice01-audit-and-repair/cdc-verification.md).
