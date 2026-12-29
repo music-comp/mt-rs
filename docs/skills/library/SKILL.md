@@ -11,6 +11,8 @@ For first use, start with [orientation](guides/01-orientation.md). For teaching,
 
 | Task | Guide |
 | --- | --- |
+| Compare a harmonic partial with the nearest note | [First project](../../getting-started.md) · [CLI output](guides/11-cli-and-midi-examples.md#compare-harmonics-with-notes) |
+| Compare a chromatic shift with a scale step or trace a dyad sequence | [Registered motion](../../../crates/mt/examples/registered_motion.rs) · [Borrowed step](../../../crates/mt/examples/borrowed_step.rs) |
 | Choose packages, features, library imports or commands | [Orientation](guides/01-orientation.md) |
 | Preserve spelling, register and sound; cross a MIDI boundary | [Representations](guides/02-representations.md) |
 | Build, parse, recognize or mutate chords/scales and compute intervals | [Core and parsing](guides/03-core-and-parsing.md) |

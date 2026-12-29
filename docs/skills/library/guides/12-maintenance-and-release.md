@@ -25,7 +25,7 @@ No fixed test count is an enduring correctness criterion. Record which unit/inte
 
 ## Native validation from the workspace root
 
-Use the [published discrete-maths dependency](../../../../docs/discrete-maths-development.md). Run the source commands from the workspace root.
+First [prepare a disposable workspace](../../../discrete-maths-development.md#run-the-release-branch) while discrete-maths 0.2.0 awaits publication. Run the checks from that workspace root.
 
 The tracked root Cargo.lock fixes the reviewed workspace resolution. Use installed required tools and inspect [Makefile](../../../../Makefile), both member manifests and [CI](../../../../.github/workflows/ci.yml) when a tool or target changes. Common checks must not silently install or update dependencies. Deliberate dependency changes deserve their own reviewed lock diff and compatibility evidence.
 
@@ -39,6 +39,7 @@ This is a focused result, not a complete repository gate. The normal complete fe
 
 ```sh
 cargo test --workspace --all-features --locked
+cargo test --locked -p music-comp-mt --example pure_fifths --example two_routes_to_e
 cargo test -p music-comp-mt --no-default-features --locked
 cargo test -p music-comp-mt --no-default-features --features midi --locked
 cargo test -p music-comp-mt --no-default-features --features serde --locked
@@ -75,6 +76,8 @@ publish = false
 music-comp-mt = { path = "/absolute/path/to/mt-rs/crates/mt", default-features = false }
 ```
 
+Before publication of the maths crate, add the [same patch as the
+first project](../../../getting-started.md) to this scratch manifest.
 Use this program as `src/main.rs` to check the public note-producing API.
 
 ```rust
@@ -130,9 +133,9 @@ Reconstructed historical plans can preserve exact old notes without establishing
 
 ## Packages, publication and release identity
 
-Both packages are version 0.8.0. The library package is published before the CLI package because the CLI resolves a compatible 0.8 library with serde through the registry. The root workspace lock, each crate's MIT LICENSE, the full current README, source/test data and example support files are part of the package verification surface. Read current Cargo behavior and native output when changing packaging; do not substitute a file listing for extraction/build verification.
+Both manifests still say 0.8.0 during preparation of 0.9.0. Before packaging for release, update both versions and the CLI's library requirement together. Publish the library first. The CLI needs the matching registry library with `midi` and `serde`.
 
-On clean reviewed source, this target performs real workspace package verification without publishing:
+After the [registry handoff](../../../discrete-maths-development.md#registry-handoff), run this target on clean reviewed source for workspace package verification.
 
 ```sh
 make package-check

@@ -1,11 +1,34 @@
 # Checking the mathematics dependency
 
+## Run the release branch
+
+The 0.9 branch depends on discrete-maths 0.2.0. Until it is published,
+use Rust 1.91 or later and Git to prepare a **fresh, disposable clone**.
+The commands below copy the same [revision pin](../.github/harmonics.toml)
+used by CI into that clone's local Cargo configuration.
+
+```sh
+git clone --branch release/0.9.x https://github.com/music-comp/mt-rs.git workspace
+cd workspace
+mkdir -p .cargo
+cp .github/harmonics.toml .cargo/config.toml
+cargo tree -i music-comp-discrete-maths
+```
+
+Look for a single `music-comp-discrete-maths v0.2.0` at `39fe0a52`.
+The first resolution updates this clone's lockfile. You can now run the
+[field manual](skills/library/SKILL.md) commands with `--locked` from
+the workspace root. Keep this configuration and lockfile change local.
+For a separate application, put the patch in the application's own
+root manifest as in the [first project](getting-started.md).
+
 ## Staged harmonic development
 
-The library requests `music-comp-discrete-maths = "0.2.0"`. For local development
-before registry publication, package the reviewed provider and pass its extracted
-path to Cargo on the command line. The historical UAT checkout and its overrides
-remain available for earlier evidence.
+To reproduce the CI revision as a Cargo archive, start again outside
+the disposable clone. The reference below identifies the code used by
+CI. A later documentation commit will produce a different archive.
+For a release rehearsal, record the commit, tree and digest of that
+candidate separately and repeat the checks against its archive.
 
 | Candidate property | Value |
 |---|---|
@@ -59,6 +82,6 @@ cargo test --locked --workspace --all-features
 ```
 
 Require one 0.2.0 package with a crates.io source and the verified checksum.
-Retire the feature-only CI patch, repeat the [release checks](skills/library/guides/12-maintenance-and-release.md)
+Retire the CI and reader overrides, repeat the [release checks](skills/library/guides/12-maintenance-and-release.md)
 and verify clean installs. Once separately approved, publish the mt-rs library
 before its CLI.

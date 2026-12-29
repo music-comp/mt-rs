@@ -4,6 +4,26 @@ Choose `mt` for note lists, OTH mode/parent queries and machine-readable metadat
 
 CLI blocks assume the intended `mt` executable is on PATH. From a repository checkout, the equivalent launcher is `cargo run -p music-comp-mt-cli --locked -- <mt arguments>`. Cargo-example blocks run from the repository root; put Cargo options before `--` and example arguments after it. The six examples use the library package's existing development dependencies, including `midly`; their inspected manifests require no optional library `midi` or `serde` feature for these invocations ([library manifest](../../../../crates/mt/Cargo.toml), [CLI binary](../../../../crates/mt-cli/Cargo.toml)).
 
+## Compare harmonics with notes
+
+Use the [release branch setup](../../../discrete-maths-development.md#run-the-release-branch)
+for this command. The 0.8 CLI predates `harmonics`.
+
+```sh
+cargo run --locked -p music-comp-mt-cli -- harmonics --frequency 110 --reference-pitch 415 --with-midi --max-partial 3 --format json
+```
+
+Read `metadata` for the tuning and `series` for the ordered partials.
+The first row is the fundamental. The third row is 330 Hz. At A4 = 415 Hz,
+that partial sits 3.23 cents above F4. Why does its MIDI field say E4?
+MIDI uses A4 = 440 Hz here, where 330 Hz is 1.96 cents above E4.
+A positive `deviation_cents` means the partial lies above that note.
+Remove `--with-midi` here to omit
+the field. At 440 Hz the CLI includes it automatically. A JSON `null`
+means the projection was requested but falls outside MIDI range.
+See the [row definition](../../../../crates/mt/src/acoustics/comparison.rs)
+and the [first project](../../../getting-started.md) for the library API.
+
 ## Ask for notes or OTH metadata
 
 G11-1 exercises ordinary commands. Put `--descending` before the scale's text arguments. These commands print numbered pitch spellings, without octave labels; a spelled B# stays B# rather than being rewritten as C. A successful C major seventh has the four entries C, E, G, B ([integration literals](../../../../crates/mt-cli/tests/cli_tests.rs)).

@@ -14,7 +14,10 @@ The library is in [crates/mt](../../../../crates/mt/Cargo.toml), the CLI in [cra
 
 ## A first library task
 
-In an application's Cargo.toml, declare:
+The spelling exercise below works with the published 0.8 library.
+For the harmonic series and other additions on the 0.9 branch, follow
+the [first project](../../../getting-started.md) instead.
+Use this dependency for the spelling exercise.
 
 ```toml
 [dependencies]
@@ -40,7 +43,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 This runs with empty default features. It deliberately separates two decisions: the written notes are different, while their sound is equal. `parse_midi_pitch` is available without the `midi` feature; its result is already a checked finite number. A `Note` can represent sounds outside that range. Its written octave is unsigned, so a parsed `C-1` is a MIDI result rather than a promise that `Note::new` accepts a negative octave.
 
-For local development before a registry release is available, a consumer can instead use a path dependency to this checkout's `crates/mt` directory. That path names the library member, not the workspace root. Keep application manifests and locks in the application; inspect the repository's tracked lock for workspace reproducibility. Do not add a local path or patch to a published application's manifest merely because a guide was tested from a checkout.
+A local path dependency points to `crates/mt`. Until the maths crate is
+published, the application's workspace root must also select the
+[staged dependency](../../../discrete-maths-development.md).
 
 ## Features belong to the library dependency
 
@@ -53,7 +58,7 @@ For local development before a registry release is available, a consumer can ins
 
 For MIDI conversion use `music-comp-mt = { version = "0.8", features = ["midi"] }`. For wire formats enable `serde`; a JSON consumer separately declares `serde_json = "1"`. The library's serde feature does not choose a storage format or install a JSON dependency in the application.
 
-The CLI's library dependency enables serde. Consequently a workspace all-feature or unified build does not independently demonstrate that the library's empty-default build works. Maintainers test the library member in all four feature states; see [maintenance](12-maintenance-and-release.md).
+The CLI enables both `midi` and `serde`. [Check the library separately](12-maintenance-and-release.md) to verify its default features.
 
 ## A first CLI task
 
@@ -67,7 +72,7 @@ mt chord C Major
 mt oth orbits
 ```
 
-From a repository checkout, use the corresponding Cargo invocation:
+From a [prepared source checkout](../../../discrete-maths-development.md#run-the-release-branch), try the same commands.
 
 ```sh
 cargo run -p music-comp-mt-cli --locked -- scale C Ionian
@@ -80,10 +85,12 @@ The separator `--` ends Cargo arguments. The CLI takes scale/chord tokens throug
 
 ## Find the owning concept
 
-The [library root](../../../../crates/mt/src/lib.rs) exposes 14 public modules. Read the manual by task rather than loading all guides for every question.
+Use the [library root](../../../../crates/mt/src/lib.rs) to find a module by name or this table to find one by task.
 
 | Modules | Typical task | Start here |
 | --- | --- | --- |
+| `acoustics` | Generate an ideal series and compare partials with a tuning | [First project](../../../getting-started.md) |
+| `oth` | Name a tetrad, identify a voicing or follow a pair of dyads | [OTH notation](../../../../crates/mt/src/oth/mod.rs) · [Dyads](05-oth-sets-and-stacks.md#ordered-dyads-and-possible-parents) |
 | `note`, `interval` | Preserve spelling/register, compare signed sound, name intervals | [Representations](02-representations.md), [core](03-core-and-parsing.md) |
 | `chord`, `scale` | Construct, parse, recognize and realize named material | [Core and parsing](03-core-and-parsing.md) |
 | `harmony`, `analysis`, `neo_riemannian` | Compare keys, label roots, find common tones or apply P/R/L | [Harmony and analysis](04-harmony-and-analysis.md) |
