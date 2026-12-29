@@ -12,13 +12,33 @@ Explore notes, chords and scales in Rust, then compare physical harmonic
 partials or investigate Open Tone Harmony (OTH) voicings. The library grew
 from Ozan Kaşıkçı's [rust-music-theory](https://github.com/ozankasikci/rust-music-theory).
 
+## Capabilities
+
+Versions follow the Git tags for `music-comp-mt`, starting with 0.4.0.
+Version 0.9.0 is in development on this branch.
+
+| Name | Description | Introduced in |
+|---|---|---|
+| Notes, intervals and scales | Spell notes, measure intervals and build scales in different modes. | 0.4.0 |
+| Chords and harmony | Build and identify chords, label them with Roman numerals and realise figured bass. | 0.4.0 |
+| Harmonic series | Compare partials with nearby notes and measure the difference in cents. | 0.9.0 |
+| Voice leading and counterpoint | Minimise movement between chords and check selected rules of two-voice counterpoint. | 0.4.0 |
+| Chord transformations | Apply neo-Riemannian moves to triads or compare pitch-class sets under transposition and inversion. | 0.4.0 |
+| OTH tetrads | Build stacks of fourths or fifths and explore their inversions and duals. | 0.5.0 |
+| OTH notation | Read and write stack symbols and convert them to jazz chord names. | 0.7.1 |
+| OTH identification | Find the generating stack, dual and inversion of a recognised four-note voicing. | 0.7.2 |
+| OTH modes | Find the modes of a tetrad and the parent scales that contain its notes. | 0.5.1 |
+| Borrowed dyads | Trace two pairs of notes back to possible parent tetrads. | 0.7.3 |
+| Dyad sequences | Trace changes in harmony over time, including paths that keep one dyad fixed. | 0.8.0 |
+| Melody harmonisation | Rank OTH chord progressions that carry a given melody in the top voice. | 0.6.0 |
+| Harmonic transport | Follow voices through scale steps and compare voicings reached by different chord paths. | 0.9.0 |
+
 ## Use the library
 
-This is the 0.9 development branch. The crates.io badge links to the
-published 0.8 library. To try the new features, use Rust 1.91 or newer
-and Git. Add the library under `[dependencies]` in `Cargo.toml` and put
-the patch in the workspace root manifest. It selects discrete-maths
-0.2.0 while that release is in preparation.
+To try this branch, use Rust 1.91 or newer and Git. Add the library
+under `[dependencies]` in `Cargo.toml` and put the patch in the workspace
+root manifest. It selects discrete-maths 0.2.0 while that release is in
+preparation.
 
 ```toml
 [dependencies]
