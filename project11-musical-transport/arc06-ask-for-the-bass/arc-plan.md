@@ -1,7 +1,7 @@
 ---
 arc: arc06-ask-for-the-bass
-version: '1.0'
-status: active
+version: '1.1'
+status: closed
 ---
 
 # Arc06 · Ask for the bass
@@ -25,3 +25,4 @@ Verified GitHub planning at `2a00417497d00686e8d0fd90a324eaca79394bc4`. Only tha
 ## Version History
 
 - **1.0 · 28 December 2026** — Open the last scheduled arc after local acceptance of Arc05.
+- **1.1 · 28 December 2026** — [Close locally](closing-report.md) with [The Borrowed Step](artifacts/README.md) and the [path counts](artifacts/paths.md).
