@@ -1,6 +1,9 @@
-# Getting started
+# Why does the seventh harmonic of A2 sound flat against G5?
 
-Explore the seventh partial of A2 with a small Rust program. You need Rust 1.91 or newer and Git.
+Play A2, then G5. The seventh partial of that A falls close to the G
+on an equal-tempered piano. How close? Measure the difference in cents,
+where 100 cents make one equal-tempered semitone. You need Rust 1.91
+or newer and Git.
 
 ## Create an application
 
@@ -42,8 +45,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let analysis = HarmonicAnalysis::from_note("A2", options)?;
     let seventh = &analysis.series[6];
     println!("Partial {}: {} Hz", seventh.partial, seventh.frequency_hz);
-    println!("Ratio {}/{}", seventh.reduced_ratio.numerator, seventh.reduced_ratio.denominator);
-    println!("{}{} {:+.2} cents", seventh.note.name, seventh.note.octave, seventh.deviation_cents);
+    println!(
+        "Ratio {}/{}",
+        seventh.reduced_ratio.numerator, seventh.reduced_ratio.denominator
+    );
+    println!(
+        "{}{} {:+.2} cents",
+        seventh.note.name, seventh.note.octave, seventh.deviation_cents
+    );
     Ok(())
 }
 ```
@@ -61,7 +70,9 @@ G5 -31.17 cents
 ```
 
 With A4 at 440 Hz, A2 is 110 Hz. Partial 7 sounds at 7 × 110 = 770 Hz.
-The octave-reduced ratio 7/4 places it within one octave of A. The nearest
+To place that interval within one octave of A2, halve the frequency
+twice. The ratio to the fundamental goes from 7/1 to 7/2 to 7/4.
+The original partial is still 770 Hz. The nearest
 12-tone equal-tempered note is G5, about 784 Hz. The negative cents value
 means the physical partial is about 31 cents below that G5.
 

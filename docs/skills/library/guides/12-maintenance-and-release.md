@@ -53,7 +53,9 @@ The four member-selected library invocations avoid feature unification through t
 
 The project gate is 90% line coverage. The separate 95% hardening template under `assets/ai` applies only when the current task explicitly assigns that work and its target; it does not expand ordinary maintenance scope. Keep useful root-cause tests and the actual assigned gate distinct from an optional hardening campaign.
 
-The minimum supported compiler is Rust 1.91.0 for both packages. Exact-MSRV checks use `cargo +1.91.0 ...` only after confirming that toolchain is available. Final release verification also uses the actual selected current stable toolchain, recording its identity. A previously installed “stable” version is not proof of today's latest version. CI runs stable tests on Linux/macOS/Windows and exact 1.91.0 on Linux, including isolated feature states and invocation/job-local warnings denial. Static YAML inspection and a local Linux/macOS pass do not establish those remote jobs ran: inspect actual current run/job URLs and outcomes for the reviewed commit.
+Both packages require Rust 1.91.0. On the 0.9 branch, CI currently runs
+stable and 1.91.0 on Linux only. Check the hosted run for the reviewed
+commit and record the exact compiler versions used for release verification.
 
 Public README examples are another consumer surface. Enumerate every complete current Rust-class fence, including directives and required features; compile and execute externally rather than assuming rustdoc tests cover README. Verify the manual's complete programs, feature needs, expected values and source links after API changes. A field manual can still have valid YAML while teaching the wrong operation, so also try real use/learn/teach/maintain tasks with only the skill and ordinary repository context.
 

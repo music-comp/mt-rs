@@ -14,10 +14,11 @@ from Ozan Kaşıkçı's [rust-music-theory](https://github.com/ozankasikci/rust-
 
 ## Use the library
 
-This release branch uses a prerelease dependency. With Rust 1.91 or newer,
-add these entries to your application's `Cargo.toml`. The patch belongs in
-the application’s root manifest and can be removed when the provider is
-published and the dependency graph is updated.
+This is the 0.9 development branch. The crates.io badge links to the
+published 0.8 library. To try the new features, use Rust 1.91 or newer
+and Git. Add the library under `[dependencies]` in `Cargo.toml` and put
+the patch in the workspace root manifest. It selects discrete-maths
+0.2.0 while that release is in preparation.
 
 ```toml
 [dependencies]
@@ -47,7 +48,9 @@ both features.
 
 ## Use the CLI
 
-Clone the branch and install its binary with the same provider patch.
+The `music-comp-mt-cli` package installs the `mt` command. To try this
+branch in a fresh clone, use the same maths revision as CI. Cargo's
+binary directory must be on your PATH.
 
 ```sh
 git clone --branch release/0.9.x https://github.com/music-comp/mt-rs.git
