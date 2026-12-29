@@ -21,3 +21,9 @@ Eighteen Markdown pages contained 318 links, including 79 anchors. All 154 disti
 From fresh GitHub clones, Rust 1.91.0 and 1.95.0 each ran 20 standalone Rust programs, the third-partial variation and all 15 indexed examples. The checks used cached Cargo dependencies. The new README matched the extracted package previews byte for byte on both toolchains. Both isolated CLI installs ran the scale, harmonics and OTH identification commands with the staged maths dependency.
 
 Before release, repeat package, install and application checks using the published maths dependency without a Cargo override. Check registry rendering after publication.
+
+## Explore navigation · 29 December 2026
+
+[Explore](https://github.com/music-comp/mt-rs/blob/release/0.9.x/README.md#explore) now runs from a first project to advanced studies in five link-first bullets. [Linux CI](https://github.com/music-comp/mt-rs/actions/runs/52584597528) passed at `6594ae0e`. Only README.md changed from `3003eda0`. The Rust programs were unchanged.
+
+The final inventory covers 320 links across 18 documents, including 79 anchors. All five links in the list returned HTTP 200. The direct Rust API reference opens the published 0.8.0 documentation. The library and CLI package previews contain the same README. Each CLI lockfile records its own toolchain's library archive checksum. We checked the rendered section and rebuilt the package previews on Rust 1.91.0 and 1.95.0. The packaged READMEs matched the public checkout. Across the two repositories the final set of 174 distinct URLs resolved. Publication checks remain separate.
