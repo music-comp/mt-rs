@@ -1,0 +1,14 @@
+crates/mt/src/quintal/types.rs:35 /// and [`PcChord::quartal_stack`]. => 38 pub struct PcChord {
+crates/mt/src/quintal/types.rs:100     /// ordered object and returns `None` when the set has no legal quintal => 103     pub fn quintal_stack(&self) -> Option<PcStack> {
+crates/mt/examples/oth_ridge_verify.rs:132         ); => 131             actual_degrees.len() == 1 && actual_degrees.contains(&declared_degree),
+crates/mt/src/quintal/modes.rs:278 /// 4. Otherwise → NoSemitoneNoTritone => 279 pub fn step_vocabulary_cluster(orbit: &Orbit) -> StepVocabularyCluster {
+crates/mt/src/quintal/modes.rs:378     /// => 382     pub fn new(
+crates/mt/src/quintal/modes.rs:473 } => 477     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+crates/mt/src/quintal/modes.rs:550         self.modes.len() as u8 => 554     pub fn parent_scales(&self) -> &[ParentScale] {
+crates/mt/src/quintal/modes.rs:557 } => 561     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+crates/mt/src/quintal/modes.rs:616 /// => 620 pub fn orbit_modes(orbit: &Orbit) -> OrbitModes {
+crates/mt/src/quintal/modes.rs:646 } => 650 pub fn modes_by_opening_interval(interval: u8) -> Vec<OthMode> {
+crates/mt/src/quintal/modes.rs:662  => 666 pub fn verify_multiset_uniqueness() -> Result<(), ModeError> {
+crates/mt/src/quintal/modes.rs:689 /// => 693 pub fn verify_fiber_mode_connection() -> Result<(), ModeError> {
+crates/mt/src/quintal/modes.rs:747  => 751 fn scale_library() -> &'static [(ScaleType, &'static [u8])] {
+crates/mt/src/quintal/modes.rs:810 /// four-PC chord. Valid non-OTH pitch-class sets are supported. => 812 pub fn parent_scales(pcs: &[u8; 4]) -> Result<Vec<ParentScale>, ParentScaleError> {

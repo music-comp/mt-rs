@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
 status: active
-version: 1.13
+version: 1.16
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -12,7 +12,9 @@ related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0
 
 ## Outcome and authority
 
-**[Arc07 · Full fixes pass](arc07-full-fixes-pass/closing-report.md) closed locally on 24 December 2026.** [Backlog](backlog.md) · [Ledger](arc07-full-fixes-pass/ledger.md) · [Independent review](arc07-full-fixes-pass/cdc-verification.md). Post-fix hosted checks, registry delivery, historical timing scope and project-level acceptance remain open.
+**29 December 2026 · Technical review complete.** [Proposed completion](closing-report.md) · [Independent review](cdc-verification.md) · [Ledger](ledger.md). Duncan’s formal decision remains open. The following arc notes record the status on their respective dates.
+
+**[Arc07 · Full fixes pass](arc07-full-fixes-pass/closing-report.md) closed locally on 24 December 2026.** [Backlog](backlog.md) · [Ledger](arc07-full-fixes-pass/ledger.md) · [Independent review](arc07-full-fixes-pass/cdc-verification.md). At this checkpoint the hosted checks, registry delivery, historical timing scope and project-level acceptance were still open.
 
 **Arc06 closed locally · 24 December 2026.** [Arc06](arc06-assignment-and-optimal-paths/closing-report.md) · [Independent verdict](arc06-assignment-and-optimal-paths/cdc-verification.md). The [full fixes pass](backlog.md) followed the two Arc06 assignments.
 
@@ -67,7 +69,15 @@ Before registry availability, stage exact archives with only the provider member
 
 Each slice returns a report, independent verification and retrospective. At each arc close reconcile the ledger against actual paired evidence and have a context independent of the assembly reproduce composition. At project close verify the entire migration, release limitations and residuals, then obtain Duncan's explicit acceptance.
 
+## Paired project acceptance · 29 December 2026
+
+Duncan authorised the [Autonomous Mode review](artifacts/acceptance/assignment.md) through the technical verdict on P07–P09 with discrete-maths Project01. DM-05 and MT-05 move to Project06 · Rhythm and Musical Time. Duncan retains final acceptance.
+
 ## Version History
+
+- **v1.16 · 2026-12-29.** [Technical review](closing-report.md) completed on both release pairs. Original migration proposed for acceptance. Duncan retains the decision. MT-08 records later guide drift.
+
+- **v1.15 · 2026-12-29.** Open the paired review. Preserve the original migration pair and check continuity in 0.9.0.
 
 - **v1.14 · 2026-12-29.** [Reader documentation](arc08-release-documentation/closing-report.md) completed locally at `3003eda0` for [MT-07](backlog.md#mt-07-readme-and-introductory-how-to). Earlier project verdicts stand. Live links and registry verification remain release work.
 - **v1.0 · 2026-12-22.** Sophie opened Project08 for the incremental migration and established release/0.8.x as the adopter line.

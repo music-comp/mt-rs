@@ -1,0 +1,38 @@
+     Locking 8 packages to latest Rust 1.95.0 compatible versions
+   Compiling foldhash v0.1.5
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling fixedbitset v0.5.9
+   Compiling hashbrown v0.15.5
+   Compiling indexmap v2.15.0
+   Compiling petgraph v0.8.3
+   Compiling music-comp-discrete-maths v0.1.0 (/private/tmp/cdc-paired-acceptance-0MGTLX/dm01)
+   Compiling cdc-math-oracle01 v0.0.0 (/private/tmp/cdc-paired-acceptance-0MGTLX/client01)
+error[E0599]: no variant or associated item named `Up` found for enum `HalfTurn` in the current scope
+  --> ../math-oracle.rs:42:234
+   |
+42 | ...else{distance});for tie in [HalfTurn::Up,HalfTurn::Down]{let actual=cyclic::centred_distance(p,a,b,tie).unwrap();require(actual.u...
+   |                                          ^^ variant or associated item not found in `HalfTurn`
+
+error[E0599]: no variant or associated item named `Down` found for enum `HalfTurn` in the current scope
+  --> ../math-oracle.rs:42:247
+   |
+42 | ...);for tie in [HalfTurn::Up,HalfTurn::Down]{let actual=cyclic::centred_distance(p,a,b,tie).unwrap();require(actual.unsigned_abs()<...
+   |                                         ^^^^ variant or associated item not found in `HalfTurn`
+
+error[E0689]: can't call method `abs_diff` on ambiguous numeric type `{integer}`
+  --> ../math-oracle.rs:47:98
+   |
+47 | ...perms.iter().map(|p|a.iter().zip(p).map(|(&x,&j)|x.abs_diff(b[j])).sum::<u64>()).min().unwrap();let actual=rank_assignment(a,b).u...
+   |                                               -       ^^^^^^^^
+   |                                               |
+   |                                               you must specify a type for this binding
+   |
+help: specify the type in the closure argument list
+   |
+47 |  for a in &vectors{for b in &vectors{let best=perms.iter().map(|p|a.iter().zip(p).map(|(&x: &i32,&j)|x.abs_diff(b[j])).sum::<u64>()).min().unwrap();let actual=rank_assignment(a,b).unwrap();assert_eq!(actual.total_cost(),best);let cost:u64=a.iter().zip(actual.target_indices()).map(|(&x,&j)|x.abs_diff(b[j])).sum();assert_eq!(cost,best);count+=1;}}
+   |                                                                                           ++++++
+
+Some errors have detailed explanations: E0599, E0689.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `cdc-math-oracle01` (bin "oracle") due to 3 previous errors

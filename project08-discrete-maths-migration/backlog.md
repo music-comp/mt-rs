@@ -2,6 +2,12 @@
 
 [Project plan](project-plan.md) · [Ledger](ledger.md) · [Companion backlog](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md)
 
+## Open follow-up
+
+### MT-08 · Restore 14 source targets in field manual guides 06 and 07
+
+**Open on 0.9.0 · 29 December 2026.** The mt-rs maintainer should apply or refresh the [tested proposal](artifacts/acceptance/MT-08.patch) when the next documentation change is authorised. All 67 paths and line numbers resolve. Three references in Guide 06 and eleven in Guide 07 now land away from their 0.8.0 targets. For example, the parent scale accessor points inside the mode count method. The [target audit and reproduction](artifacts/acceptance/README.md#guide-targets) show 14 changed lines on the release and zero in scratch after the proposal. Recheck the declarations, all 67 targets and affected guide examples against the actual merge candidate. No released source changed during review.
+
 ## 1. Full fixes pass across both libraries
 
 **Local pass complete · 24 December 2026.** [Arc07](arc07-full-fixes-pass/closing-report.md) · [Detailed checks and fixes](arc07-full-fixes-pass/slice01-audit-and-repair/closing-report.md) · [Independent review](arc07-full-fixes-pass/cdc-verification.md). The reviewed release commits are discrete-maths 2f32bf25ec4bca03190626ffd6351d9b56ad703f and mt-rs e0481968d9b093d381e169a0305c89e002a05259. The six extraction arcs remain intact.
@@ -87,7 +93,7 @@ Original observation and assignment
 
 ### MT-05 · Historical timing scope
 
-**Tracked by DM-05.** [Deleted MIDI timing operations](arc06-assignment-and-optimal-paths/slice01-optimisation-adoption/artifacts/files.md#timing-disposition) await a scope decision. Current field encoding stays in the examples. No playback restoration is planned.
+**Deferred by Duncan on 29 December 2026 to discrete-maths Project06 · Rhythm and Musical Time.** [DM-05](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md#dm-05--historical-rhythm-calculations) owns this single follow-up. [Deleted MIDI timing operations](arc06-assignment-and-optimal-paths/slice01-optimisation-adoption/artifacts/files.md#timing-disposition) have no live callers. Revisit adoption if a checked timing API is commissioned there. Current MIDI field encoding stays in the examples. No playback restoration or new project starts here.
 
 ### MT-06 · Verify the corrected workflow on GitHub
 

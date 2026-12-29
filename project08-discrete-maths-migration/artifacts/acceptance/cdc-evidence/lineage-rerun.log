@@ -1,0 +1,297 @@
+mt08 20c9f2ad846eb3126106c44b4f8b80bb6873fed3 65 Rust paths
+mt08 f56c915b2afe715f7f21c0fb4fca24e4669d2d60 153 Rust paths
+mt08 2439924a2d72de38eea56ecb2ddf2ac9eab7b3ef 155 Rust paths
+mt08 201904aa3839ca167e4ec9439985611cf7d9b29a 161 Rust paths
+mt08 e0481968d9b093d381e169a0305c89e002a05259 161 Rust paths
+mt08 99dfc2d3467dce4cdadc79dd3065912e9bc434d5 167 Rust paths
+mt08 f52038140b11a9008de622356bb6ddf3116bdc36 195 Rust paths
+dm02 1f81cad2d9dc2170b55bd3da7fefd630ff0bfbae 20 Rust paths
+dm02 8aa82260acb8352100c041dd85f25df7531a9b37 42 Rust paths
+Historical rows 65/65: 22 MIDI retirements, 6 WASM retirements, 37 successor records in both releases
+4eb377a529dcefdf7382c2c2480a9fc8fcb87b51 Reece McMillin Late-night attempt at finding chords from given notes as a string. Lots of room for growth, but it's a solid start!
+fbabefaab6edc8b428d5e74f8dbb5d7e4edc4245 Ozan Kaşıkçı improve error handling
+8e35eb6a029009118b9aa44ec9df750a88b8813e Tim van Cann feat: add quality of life additions
+1923fcf84f366769d9a6cc04210a3a811499d09f Duncan McGreggor Preserve spelled sound coordinates and make core note production fallible
+e47c7780c752cb046221cd84cfbfe825ac0acaf3 Duncan McGreggor refactor: eliminate module_inception by merging into mod.rs
+d906a88ae2473dd87620567f282eafa8eaf7b787 Duncan McGreggor refactor: migrate to cargo workspace with mt and mt-cli crates
+87f3d086df0ca023aa904a87db2cde8c0ff364da Duncan McGreggor Validate OTH carriers and finite operations
+7b1e8ca20969bad68b004a436a7568d07b845579 Duncan McGreggor feat(quintal): add orbit_step_sequence and step_size_multiset
+
+f56c915 -> 0.7.3 2 added, 7 modified, no removals
+M crates/mt-cli/src/cli.rs
+M crates/mt-cli/src/cli/identify.rs
+M crates/mt-cli/tests/cli_tests.rs
+A crates/mt/src/oth/dyad.rs
+M crates/mt/src/oth/identify.rs
+M crates/mt/src/oth/jazz.rs
+M crates/mt/src/oth/mod.rs
+A crates/mt/tests/oth/dyads.rs
+M crates/mt/tests/oth/mod.rs
+
+0.7.3 -> 201904a 6 added, 55 modified, no removals
+M crates/mt/examples/distance_matrix.rs
+M crates/mt/examples/farthest.rs
+M crates/mt/examples/geodesic.rs
+M crates/mt/examples/orbit_progression.rs
+M crates/mt/examples/oth_ridge_verify.rs
+M crates/mt/src/analysis/secondary.rs
+M crates/mt/src/chord/mod.rs
+M crates/mt/src/counterpoint/mod.rs
+M crates/mt/src/figured_bass/mod.rs
+M crates/mt/src/harmonize/candidates.rs
+M crates/mt/src/harmonize/mod.rs
+M crates/mt/src/harmonize/viterbi.rs
+M crates/mt/src/harmony/common_tones.rs
+M crates/mt/src/harmony/diatonic.rs
+M crates/mt/src/harmony/pivot.rs
+M crates/mt/src/interval/mod.rs
+M crates/mt/src/neo_riemannian/mod.rs
+A crates/mt/src/note/directed_tests.rs
+M crates/mt/src/note/key_signature.rs
+M crates/mt/src/note/mod.rs
+M crates/mt/src/note/pitch.rs
+A crates/mt/src/note/register_tests.rs
+M crates/mt/src/oth/dyad.rs
+M crates/mt/src/oth/identify.rs
+M crates/mt/src/oth/jazz.rs
+M crates/mt/src/oth/mod.rs
+M crates/mt/src/quartal/centrality.rs
+M crates/mt/src/quartal/constructors.rs
+M crates/mt/src/quartal/interval.rs
+M crates/mt/src/quartal/verification.rs
+M crates/mt/src/quintal/base_space.rs
+M crates/mt/src/quintal/centrality.rs
+M crates/mt/src/quintal/constructors.rs
+M crates/mt/src/quintal/distance.rs
+M crates/mt/src/quintal/duality.rs
+M crates/mt/src/quintal/fiber.rs
+M crates/mt/src/quintal/geodesics.rs
+M crates/mt/src/quintal/group.rs
+M crates/mt/src/quintal/mod.rs
+M crates/mt/src/quintal/modes.rs
+M crates/mt/src/quintal/orbit.rs
+M crates/mt/src/quintal/stack.rs
+M crates/mt/src/quintal/types.rs
+M crates/mt/src/quintal/verification.rs
+M crates/mt/src/scale/mod.rs
+M crates/mt/src/set_class/mod.rs
+M crates/mt/src/voice_leading/min_l1.rs
+M crates/mt/src/voice_leading/mod.rs
+M crates/mt/tests/chord/test_identify.rs
+A crates/mt/tests/finite_actions.rs
+A crates/mt/tests/identification_harmony.rs
+A crates/mt/tests/ordered_stack_identity.rs
+M crates/mt/tests/quintal/mod.rs
+A crates/mt/tests/quintal/physical_voices.rs
+M crates/mt/tests/quintal/test_base_space.rs
+M crates/mt/tests/quintal/test_centrality.rs
+M crates/mt/tests/quintal/test_fiber.rs
+M crates/mt/tests/quintal/test_geodesics.rs
+M crates/mt/tests/quintal/test_modes.rs
+M crates/mt/tests/scale/test_scale.rs
+M crates/mt/tests/voice_leading/test_min_l1.rs
+
+201904a -> e0481968 0 added, 1 modified, no removals
+M crates/mt-cli/src/cli.rs
+
+e0481968 -> 0.8.0 6 added, 26 modified, no removals
+M crates/mt/examples/orbit_progression.rs
+M crates/mt/src/harmonize/candidates.rs
+M crates/mt/src/harmonize/functional.rs
+M crates/mt/src/harmonize/mod.rs
+M crates/mt/src/harmony/pivot.rs
+M crates/mt/src/neo_riemannian/mod.rs
+M crates/mt/src/oth/dyad.rs
+A crates/mt/src/oth/dyad_sequence.rs
+A crates/mt/src/oth/dyad_space.rs
+A crates/mt/src/oth/held_dyad_space.rs
+M crates/mt/src/oth/identify.rs
+M crates/mt/src/oth/mod.rs
+A crates/mt/src/oth/reading_frames.rs
+M crates/mt/src/quartal/centrality.rs
+M crates/mt/src/quartal/constructors.rs
+M crates/mt/src/quartal/verification.rs
+M crates/mt/src/quartal/voicing.rs
+M crates/mt/src/quintal/constructors.rs
+M crates/mt/src/quintal/duality.rs
+M crates/mt/src/quintal/fiber.rs
+M crates/mt/src/quintal/geodesics.rs
+M crates/mt/src/quintal/mod.rs
+M crates/mt/src/quintal/orbit.rs
+M crates/mt/src/quintal/stack.rs
+M crates/mt/src/quintal/types.rs
+M crates/mt/src/quintal/verification.rs
+A crates/mt/tests/dyad_sequence.rs
+M crates/mt/tests/finite_actions.rs
+M crates/mt/tests/harmony/test_pivot.rs
+A crates/mt/tests/held_dyad_space.rs
+M crates/mt/tests/oth/dyads.rs
+M crates/mt/tests/quintal/test_stack_contract.rs
+
+0.8.0 -> 0.9.0 28 added, 27 modified, no removals
+M crates/mt-cli/src/cli.rs
+A crates/mt-cli/src/cli/harmonics.rs
+M crates/mt-cli/src/cli/identify.rs
+M crates/mt-cli/src/main.rs
+M crates/mt-cli/tests/cli_tests.rs
+A crates/mt-cli/tests/harmonics.rs
+A crates/mt/examples/borrowed_step.rs
+A crates/mt/examples/harmonic_connection.rs
+A crates/mt/examples/harmonic_return.rs
+A crates/mt/examples/musical_actions.rs
+M crates/mt/examples/oth_ridge_verify.rs
+A crates/mt/examples/periodic_harmonics.rs
+A crates/mt/examples/pure_fifths.rs
+A crates/mt/examples/registered_motion.rs
+A crates/mt/examples/two_routes_to_e.rs
+A crates/mt/examples/voicing_space.rs
+A crates/mt/src/acoustics/comparison.rs
+A crates/mt/src/acoustics/mod.rs
+A crates/mt/src/acoustics/periodic.rs
+M crates/mt/src/chord/mod.rs
+M crates/mt/src/chord/number.rs
+M crates/mt/src/harmonize/mod.rs
+M crates/mt/src/harmony/diatonic.rs
+M crates/mt/src/lib.rs
+M crates/mt/src/note/mod.rs
+A crates/mt/src/oth/chord_action.rs
+M crates/mt/src/oth/dyad_space.rs
+A crates/mt/src/oth/harmonic_connection.rs
+A crates/mt/src/oth/harmonic_return.rs
+M crates/mt/src/oth/mod.rs
+A crates/mt/src/oth/voicing_space.rs
+M crates/mt/src/quartal/constructors.rs
+M crates/mt/src/quartal/error.rs
+M crates/mt/src/quartal/mod.rs
+M crates/mt/src/quartal/types.rs
+M crates/mt/src/quintal/base_space.rs
+M crates/mt/src/quintal/error.rs
+M crates/mt/src/quintal/modes.rs
+M crates/mt/src/quintal/types.rs
+M crates/mt/src/scale/mod.rs
+A crates/mt/src/scale/registered.rs
+M crates/mt/tests/finite_actions.rs
+A crates/mt/tests/harmonic_connection.rs
+A crates/mt/tests/harmonic_return.rs
+A crates/mt/tests/harmonic_routes.rs
+A crates/mt/tests/harmonics.rs
+A crates/mt/tests/harmonics_comparison.rs
+A crates/mt/tests/musical_actions.rs
+M crates/mt/tests/ordered_stack_identity.rs
+A crates/mt/tests/periodic_harmonics.rs
+M crates/mt/tests/quartal/test_constructors.rs
+M crates/mt/tests/quartal/test_quartal_quintal_identity.rs
+M crates/mt/tests/quintal/test_types.rs
+A crates/mt/tests/registered_motion.rs
+A crates/mt/tests/voicing_space.rs
+
+0.1.0 -> 0.2.0 22 added, 3 modified, no removals
+A examples/four_returns/catalogue.rs
+A examples/four_returns/main.rs
+A src/fibre.rs
+M src/graph.rs
+A src/graph/cycles.rs
+A src/group.rs
+M src/lib.rs
+A src/logarithmic.rs
+A src/ratio.rs
+A src/transport.rs
+A src/transport/integer.rs
+A src/transport/search.rs
+M src/traversal.rs
+A src/traversal/transposition.rs
+A tests/cycles.rs
+A tests/fibres.rs
+A tests/groups.rs
+A tests/holonomy.rs
+A tests/integer_lifts.rs
+A tests/logarithmic.rs
+A tests/periodic.rs
+A tests/ratios.rs
+A tests/search.rs
+A tests/transport.rs
+A tests/transposition.rs
+
+0.8.0 explicit provider references in 34 Rust paths
+0.8.0:crates/mt/examples/geodesic.rs
+0.8.0:crates/mt/examples/orbit_progression.rs
+0.8.0:crates/mt/src/chord/mod.rs
+0.8.0:crates/mt/src/counterpoint/mod.rs
+0.8.0:crates/mt/src/figured_bass/mod.rs
+0.8.0:crates/mt/src/harmonize/candidates.rs
+0.8.0:crates/mt/src/harmonize/mod.rs
+0.8.0:crates/mt/src/harmonize/viterbi.rs
+0.8.0:crates/mt/src/harmony/pivot.rs
+0.8.0:crates/mt/src/neo_riemannian/mod.rs
+0.8.0:crates/mt/src/note/mod.rs
+0.8.0:crates/mt/src/note/pitch.rs
+0.8.0:crates/mt/src/oth/dyad_sequence.rs
+0.8.0:crates/mt/src/oth/dyad_space.rs
+0.8.0:crates/mt/src/oth/held_dyad_space.rs
+0.8.0:crates/mt/src/oth/identify.rs
+0.8.0:crates/mt/src/oth/mod.rs
+0.8.0:crates/mt/src/oth/reading_frames.rs
+0.8.0:crates/mt/src/quartal/centrality.rs
+0.8.0:crates/mt/src/quintal/base_space.rs
+0.8.0:crates/mt/src/quintal/constructors.rs
+0.8.0:crates/mt/src/quintal/duality.rs
+0.8.0:crates/mt/src/quintal/fiber.rs
+0.8.0:crates/mt/src/quintal/geodesics.rs
+0.8.0:crates/mt/src/quintal/group.rs
+0.8.0:crates/mt/src/quintal/modes.rs
+0.8.0:crates/mt/src/quintal/orbit.rs
+0.8.0:crates/mt/src/quintal/stack.rs
+0.8.0:crates/mt/src/quintal/types.rs
+0.8.0:crates/mt/src/scale/mod.rs
+0.8.0:crates/mt/src/set_class/mod.rs
+0.8.0:crates/mt/src/voice_leading/mod.rs
+0.8.0:crates/mt/tests/finite_actions.rs
+0.8.0:crates/mt/tests/harmony/test_pivot.rs
+
+
+0.9.0 explicit provider references in 45 Rust paths
+0.9.0:crates/mt/examples/geodesic.rs
+0.9.0:crates/mt/examples/orbit_progression.rs
+0.9.0:crates/mt/examples/pure_fifths.rs
+0.9.0:crates/mt/examples/two_routes_to_e.rs
+0.9.0:crates/mt/src/acoustics/comparison.rs
+0.9.0:crates/mt/src/acoustics/mod.rs
+0.9.0:crates/mt/src/acoustics/periodic.rs
+0.9.0:crates/mt/src/chord/mod.rs
+0.9.0:crates/mt/src/counterpoint/mod.rs
+0.9.0:crates/mt/src/figured_bass/mod.rs
+0.9.0:crates/mt/src/harmonize/candidates.rs
+0.9.0:crates/mt/src/harmonize/mod.rs
+0.9.0:crates/mt/src/harmonize/viterbi.rs
+0.9.0:crates/mt/src/harmony/pivot.rs
+0.9.0:crates/mt/src/neo_riemannian/mod.rs
+0.9.0:crates/mt/src/note/mod.rs
+0.9.0:crates/mt/src/note/pitch.rs
+0.9.0:crates/mt/src/oth/chord_action.rs
+0.9.0:crates/mt/src/oth/dyad_sequence.rs
+0.9.0:crates/mt/src/oth/dyad_space.rs
+0.9.0:crates/mt/src/oth/harmonic_connection.rs
+0.9.0:crates/mt/src/oth/harmonic_return.rs
+0.9.0:crates/mt/src/oth/held_dyad_space.rs
+0.9.0:crates/mt/src/oth/identify.rs
+0.9.0:crates/mt/src/oth/mod.rs
+0.9.0:crates/mt/src/oth/reading_frames.rs
+0.9.0:crates/mt/src/oth/voicing_space.rs
+0.9.0:crates/mt/src/quartal/centrality.rs
+0.9.0:crates/mt/src/quintal/base_space.rs
+0.9.0:crates/mt/src/quintal/constructors.rs
+0.9.0:crates/mt/src/quintal/duality.rs
+0.9.0:crates/mt/src/quintal/fiber.rs
+0.9.0:crates/mt/src/quintal/geodesics.rs
+0.9.0:crates/mt/src/quintal/group.rs
+0.9.0:crates/mt/src/quintal/modes.rs
+0.9.0:crates/mt/src/quintal/orbit.rs
+0.9.0:crates/mt/src/quintal/stack.rs
+0.9.0:crates/mt/src/quintal/types.rs
+0.9.0:crates/mt/src/scale/mod.rs
+0.9.0:crates/mt/src/scale/registered.rs
+0.9.0:crates/mt/src/set_class/mod.rs
+0.9.0:crates/mt/src/voice_leading/mod.rs
+0.9.0:crates/mt/tests/finite_actions.rs
+0.9.0:crates/mt/tests/harmony/test_pivot.rs
+0.9.0:crates/mt/tests/periodic_harmonics.rs
