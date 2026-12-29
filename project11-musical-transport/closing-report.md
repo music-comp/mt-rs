@@ -2,7 +2,7 @@
 
 29 December 2026 · [Plan](project-plan.md) · [Ledger](ledger.md) · [Independent review](cdc-verification.md) · [Retrospective](cdc-retrospective.md) · [Reproduce the evidence](artifacts/acceptance/README.md)
 
-**Technical recommendation — accept Project11.** All six arcs work together on the merged local candidate. MT11-01 through MT11-17 pass. **Duncan’s formal decision remains open** under MT11-18. Release management remains on hold.
+**Accepted and closed on 29 December 2026.** Duncan formally accepted all six arcs and all 18 project criteria on the merged local candidate. Release management remains on hold.
 
 ## The question a composer can now ask
 
@@ -47,4 +47,6 @@ Retain these checks for a separately authorised release transition.
 
 ## Decision
 
-The independent reviewer and coordinator recommend technical acceptance at the pins above. MT11-18 awaits Duncan’s decision. Formal project closure and authorisation for any release activity are separate decisions.
+After reviewing the [independent verification](cdc-verification.md) and technical recommendation recorded at planning commit `d36cb533`, Duncan formally accepted Project11 on 29 December 2026. This completes MT11-18 for mt-rs `67ef6005` and discrete-maths `7d250769`. All 18 project criteria, 30 arc criteria and 51 slice criteria are complete. The verification and retrospective preserve the review as it stood before Duncan’s decision.
+
+Duncan authorised pushing the mt-rs `planning` branch to GitHub. Release management remains on hold.
