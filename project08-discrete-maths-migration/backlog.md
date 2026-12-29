@@ -13,7 +13,19 @@ Both Rust versions passed all six configurations locally, including 1,114 all-fe
 - [x] Audit both complete libraries together, including inherited code, the CLI, examples, package contents, dependencies, documentation, workflows and test infrastructure. Review every arc and slice ledger, correction, verification, retrospective and closing report alongside open issues and new changes on main. Include findings outside the extraction itself.
 - [x] Give each finding one owning repository, evidence, impact, reproduction, expected behaviour and a regression check. Link matching entries across repositories. Recheck earlier corrections against the final pair. Separate already fixed items, genuine defects, research hypotheses and release prerequisites.
 - [x] Fix every confirmed defect. Record the repair commit and independent result beside each item. Explain any false positive or duplicate. Keep unresolved items visible until fixed or explicitly deferred by Duncan with a reason and a condition for reopening.
-- [ ] Complete hosted platform checks on the new pair (MT-06) and ordinary unpatched installation (DM-04 and MT-03). Local source, staged delivery and musical comparisons passed.
+- [x] Verify the corrected GitHub workflows on the paired migration commits (DM-06 and MT-06).
+- [x] Verify the published maths crate in an unpatched workspace (DM-04). MT-03 retains the package and public install checks.
+
+## Release checklist for mt-rs 0.9.0
+
+- [x] Verify [Linux CI](https://github.com/music-comp/mt-rs/actions/runs/52591299981) at `49149090` and audit the staged lockfile. The registry dependency was initially blocked until the [discrete-maths release](https://github.com/music-comp/discrete-maths/releases/tag/0.2.0).
+- [x] Edit the README, documentation and twelve field guides. Run 60 Rust programs as external consumers on stable and Rust 1.91 with the local maths candidate (54 default, one MIDI, five Serde). Check the C major, spelling and MIDI examples separately against the published library. Preserve historical capability dates.
+- [x] Resolve discrete-maths 0.2.0 from crates.io once. Verify checksum `76b42580c97314ec6650fa9f227e53b4877abc92eb74ec38fdcc379320a8aa2c`. Retire the temporary CI patch locally. The unpatched clone passed locked all-feature tests, audit, a fresh CLI install and the A2 example.
+- [x] Set both packages and the CLI’s library requirement to `0.9.0` at [f5203814](https://github.com/music-comp/mt-rs/commit/f52038140b11a9008de622356bb6ddf3116bdc36). The lockfile diff contains the two version changes and the registry source and checksum for discrete-maths.
+- [x] Use `music-comp-mt = "0.9"` for the README and harmonic study, and `cargo install music-comp-mt-cli --locked` for the CLI. Removed the maths overrides from CI, installation, examples and guides.
+- [x] Built and extracted both packages with `make package-check`, checked both VCS revisions, compared both packaged READMEs and matched the CLI’s library checksum to the local archive. The library dry run and dependency audit passed.
+- [ ] Verify [release CI](https://github.com/music-comp/mt-rs/actions/runs/52597701135) on the final commit. Prepare the release notes and migration guidance.
+- [ ] Publish the library first, verify it, then dry-run and publish the CLI. Test both registry packages and check docs.rs. Advance main and verify CI, then reconcile the tag and GitHub release with that commit. Complete MT-03 and MT-07.
 
 ## Current entries
 
@@ -53,7 +65,7 @@ At `201904a`, oth_ridge_verify reported maximum 2 for Q676, Q686 and Q688. The f
 
 ### MT-03 · Verify the unpatched consumer
 
-**Waiting for release decision.** [Staging works](arc05-graphs-of-musical-relationships/slice01-graph-adoption/closing-report.md#delivery-checks). After the provider is published, regenerate the registry lock, verify package identity and checksums, and run make package-check plus clean library and CLI installs without a local patch. Reconcile the temporary CI checkout and development guide with the release route. Track progress under [P08](ledger.md). Do not publish either crate as part of a backlog edit.
+**Registry dependency verified.** The [release checklist](#release-checklist-for-mt-rs-090) records the local registry transition. Package and install the versioned mt-rs release pair, then recheck the published crates before closing this item.
 
 ### MT-04 · Recheck inherited and downstream behaviour
 
@@ -63,11 +75,10 @@ Original observation and assignment
 
 [Arc06 evidence](arc06-assignment-and-optimal-paths/slice01-optimisation-adoption/closing-report.md#ownership-and-historical-coverage) covers 65 historical and 161 current Rust paths plus the assignment and optimisation callers. Reconcile all operation inventories at project level. Check remaining callers, historical migrations and omitted helpers against [P07–P09](ledger.md). Include every tied ranking, invalid input, serialized representation, graph view and octave boundary. Rerun the [graph and listening comparison](arc05-graphs-of-musical-relationships/slice01-graph-adoption/closing-report.md#a-listening-check) after the fixes. Match every change in externally observable output to a documented decision.
 
-
 ### MT-05 · Historical timing scope
 
 **Tracked by DM-05.** [Deleted MIDI timing operations](arc06-assignment-and-optimal-paths/slice01-optimisation-adoption/artifacts/files.md#timing-disposition) await a scope decision. Current field encoding stays in the examples. No playback restoration is planned.
 
 ### MT-06 · Verify the corrected workflow on GitHub
 
-**Open until the corrected commits run on GitHub.** Checkout v6 replaces the deprecated runtime at 2f32bf2 and 98aeec4. The adopter pins that provider in its nested checkout and updates the main-only Codecov action. Local workflow and dependency checks passed. When authorised, push the provider first, confirm its exact SHA and then run the consumer against it. Verify every platform job. The main-only upload remains outside release-branch CI.
+**Verified.** [The provider run](https://github.com/music-comp/discrete-maths/actions/runs/51811031814) passed both jobs at `2f32bf2`. [The mt-rs run](https://github.com/music-comp/mt-rs/actions/runs/51811038408) passed all six jobs at `e0481968`. That commit contains the workflow from `98aeec4` unchanged and its checkout action selects exactly `2f32bf2`. These historical results cover the migration workflows. The main-only Codecov upload and the next release candidates require separate checks.
