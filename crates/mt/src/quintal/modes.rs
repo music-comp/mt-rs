@@ -236,7 +236,8 @@ pub fn orbit_step_sequence(orbit: &Orbit) -> [u8; 4] {
 }
 
 /// Compute the step-size multiset for a step sequence (sorted, rotation-invariant).
-/// Returns a fixed-size array — OTH chords are always 4-note.
+/// The four cyclic gaps include the return from the last pitch class
+/// to the first. A generating stack has only three steps.
 pub fn step_size_multiset(steps: &[u8; 4]) -> [u8; 4] {
     let mut sorted = *steps;
     sorted.sort();
@@ -304,7 +305,7 @@ pub struct ParentScale {
 pub enum ParentScaleError {
     /// A scale root must be a pitch class in `0..=11`.
     RootOutOfRange(u8),
-    /// A named scale pattern requires an exact number of pitch classes.
+    /// The input length differs from the pattern size. Duplicates are checked separately.
     WrongCardinality { expected: u8, actual: usize },
     /// A raw pitch-class value must be in `0..=11`.
     PitchClassOutOfRange(u8),
@@ -321,7 +322,10 @@ impl fmt::Display for ParentScaleError {
         match self {
             Self::RootOutOfRange(root) => write!(f, "scale root {root} is outside 0..=11"),
             Self::WrongCardinality { expected, actual } => {
-                write!(f, "scale requires {expected} pitch classes, got {actual}")
+                write!(
+                    f,
+                    "scale requires {expected} pitch-class entries, got {actual}"
+                )
             }
             Self::PitchClassOutOfRange(pc) => write!(f, "pitch class {pc} is outside 0..=11"),
             Self::DuplicatePitchClasses => f.write_str("scale pitch classes must be distinct"),
@@ -785,9 +789,7 @@ fn pattern_matches(scale_type: ScaleType, root: u8, pcs: &[u8]) -> bool {
         .any(|(kind, offsets)| *kind == scale_type && transposed_pattern(offsets, root) == pcs)
 }
 
-/// Identify all traditional scales that contain the given 4-PC set as a subset.
-///
-/// Finds named parent scales that contain a valid four-pitch-class target.
+/// Find the supported named scales that contain all four distinct target pitch classes.
 ///
 /// Results retain the historical template/root tie order after sorting by ascending
 /// cardinality and [`ScaleType`] declaration order. This query order is distinct from

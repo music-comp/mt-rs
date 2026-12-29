@@ -35,8 +35,8 @@ const AVAILABLE_SCALES: [&str; 14] = [
 const AVAILABLE_CHORDS: [&str; 22] = [
     "Major Triad",
     "Minor Triad",
-    "Suspended2 Triad",
-    "Suspended4 Triad",
+    "Suspended2",
+    "Suspended4",
     "Augmented Triad",
     "Diminished Triad",
     "Major Seventh",
@@ -123,7 +123,7 @@ pub enum ChordAction {
 pub enum OthAction {
     /// Identify a formal OTH voicing or two dyads, their possible parents and jazz name
     Identify {
-        /// Four notes in voice order, e.g. D3 A3 G4 C5 or D A G C
+        /// Four distinct pitch classes in voice order, e.g. D3 A3 G4 C5 or D A G C
         #[arg(required = true, num_args = 1..=4, value_delimiter = ',')]
         notes: Vec<String>,
         /// Read four ascending MIDI numbers, e.g. --midi 50,57,67,72

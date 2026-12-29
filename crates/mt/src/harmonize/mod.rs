@@ -8,7 +8,7 @@
 //!
 //! # Conceptual model
 //!
-//! Each melody note pins the **top voice** of a four-note voiced chord.
+//! Each melody note pins the **top voice** of an OTH tetrad.
 //! For every pitch class in the melody, each legal set contributes at most
 //! one selected inversion per requested perspective. The two selected cycles
 //! have modular root steps in pitch-class space of {6, 7, 8} for quintal and
@@ -312,7 +312,7 @@ pub enum HarmonizationError {
     #[error("harmonization must contain at least one chord")]
     EmptyProgression,
 
-    /// A chord failed conversion to its four-note pitch-class set.
+    /// The voices failed to project to four distinct pitch classes.
     #[error("harmonization chord at position {position} could not be projected: {source}")]
     Projection {
         /// The chord's index in the input progression.
@@ -467,8 +467,8 @@ pub enum HarmonizeError {
 /// # OTH framing
 ///
 /// The returned progressions draw exclusively from the 228-chord OTH base
-/// space. Each chord is a four-note quintal or quartal voicing; the
-/// progression minimizes total semitone movement across all four voices.
+/// space. Each tetrad has a voicing from the quintal or quartal family.
+/// Progressions are ranked by total semitone movement across all four voices.
 ///
 /// ```
 /// use music_comp_mt::harmonize::{

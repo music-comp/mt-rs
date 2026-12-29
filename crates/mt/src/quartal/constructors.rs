@@ -11,8 +11,9 @@ use super::types::{QuartalIntervalStructure, QuartalVoicedChord};
 
 /// Build a [`PcChord`] by stacking fourths upward from a root pitch class.
 ///
-/// Each interval must be in {4, 5, 6} (diminished, perfect, or augmented
-/// fourth). Exactly 3 intervals are required to produce a 4-note chord.
+/// The three upward steps must each span 4, 5 or 6 semitones and visit
+/// four distinct pitch classes. The result is sorted. To keep stack
+/// order, use [`super::PcStack::from_intervals`] with [`super::StackKind::Quartal`].
 ///
 /// # Examples
 ///
@@ -98,18 +99,17 @@ pub fn from_stacked_fourths_voiced(
     Ok(QuartalVoicedChord::from_voiced(voiced))
 }
 
-/// Build a [`PcChord`] from three stacked perfect fourths (5, 5, 5).
+/// Return the pitch-class set of a tetrad built in perfect fourths.
 ///
-/// This is a convenience wrapper around [`from_stacked_fourths`] for the
-/// most common quartal voicing.
+/// The [`PcChord`] retains neither the root nor the order of the stack.
 ///
 /// # Examples
 ///
 /// ```
-/// use music_comp_mt::quartal::pure_quartal_stack;
+/// use music_comp_mt::quartal::pure_quartal_tetrad;
 ///
 /// // Ordered PCs [0,5,10,3] project to sorted set [0,3,5,10]
-/// let chord = pure_quartal_stack(0);
+/// let chord = pure_quartal_tetrad(0);
 /// assert_eq!(chord.pcs(), [0, 3, 5, 10]);
 /// ```
 ///
@@ -117,10 +117,16 @@ pub fn from_stacked_fourths_voiced(
 ///
 /// Panics if `root_pc > 11`. Use [`from_stacked_fourths`] for fallible
 /// construction.
-pub fn pure_quartal_stack(root_pc: u8) -> PcChord {
-    from_stacked_fourths(root_pc, &[5, 5, 5])
-        .expect("pure_quartal_stack requires root_pc in 0..=11")
+pub fn pure_quartal_tetrad(root_pc: u8) -> PcChord {
+    from_stacked_fourths(root_pc, &[5, 5, 5]).expect("a quartal tetrad requires root_pc in 0..=11")
 }
+
+/// Compatibility name for [`pure_quartal_tetrad`]. Returns a sorted [`PcChord`].
+///
+/// # Panics
+///
+/// Panics if `root_pc > 11`.
+pub use pure_quartal_tetrad as pure_quartal_stack;
 
 /// Build the quartal-root [`QuartalVoicedChord`] derived from a [`PcChord`]'s
 /// selected quintal stack.
@@ -176,10 +182,10 @@ pub fn quartal_root(
 /// # Examples
 ///
 /// ```
-/// use music_comp_mt::quartal::{pure_quartal_stack, quartal_neighbors, BaseSpace};
+/// use music_comp_mt::quartal::{pure_quartal_tetrad, quartal_neighbors, BaseSpace};
 ///
 /// let space = BaseSpace::new();
-/// let chord = pure_quartal_stack(0);
+/// let chord = pure_quartal_tetrad(0);
 /// let neighbors = quartal_neighbors(&chord, &space);
 /// assert!(!neighbors.is_empty());
 /// ```

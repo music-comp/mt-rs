@@ -236,7 +236,7 @@ mod error_display_tests {
     #[test]
     fn test_wrong_cardinality_display() {
         let err = QuintalError::WrongCardinality(3);
-        assert_eq!(err.to_string(), "wrong cardinality: expected 4, got 3");
+        assert_eq!(err.to_string(), "expected 4 pitch-class entries, got 3");
     }
 
     #[test]

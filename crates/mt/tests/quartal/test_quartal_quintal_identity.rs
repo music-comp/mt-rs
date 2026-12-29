@@ -2,7 +2,7 @@ use theory::quartal::QuartalVoicedChord;
 extern crate music_comp_mt as theory;
 
 use theory::quartal::{
-    self, pc_chord_quartal_intervals, pure_quartal_stack, quartal_inversion_cycle, QuartalOrbit,
+    self, pc_chord_quartal_intervals, pure_quartal_tetrad, quartal_inversion_cycle, QuartalOrbit,
 };
 use theory::quintal::{
     self, classify_orbit, enumerate_all, inversion_cycle, saddle_chords, BaseSpace, Orbit, PcChord,
@@ -143,15 +143,13 @@ fn test_distance_identical() {
     }
 }
 
-/// Quartal root vs quintal root: `pure_quartal_stack(0)` has quartal root C,
-/// but viewed as quintal the ordering starts from Eb.
+/// The quartal stack begins on C. Its quintal dual begins on E♭.
 #[test]
 fn test_quartal_root_vs_quintal_root() {
-    let quartal_c = pure_quartal_stack(0); // C-F-Bb-Eb = {0,3,5,10}
-
-    // The chord contains both the quartal root (C=0) and the quintal
-    // "root" (Eb=3), which are different pitch classes.
-    assert!(quartal_c.pcs().contains(&0)); // quartal root C
-    assert!(quartal_c.pcs().contains(&3)); // quintal root Eb
-    assert_ne!(0u8, 3u8); // they are different notes
+    let tetrad = pure_quartal_tetrad(0);
+    let quartal = tetrad.quartal_stack().unwrap();
+    let quintal = quartal.dual();
+    assert_eq!(quartal.pitch_classes_in_stack_order(), [0, 5, 10, 3]);
+    assert_eq!(quintal.pitch_classes_in_stack_order(), [3, 10, 5, 0]);
+    assert_eq!(quintal.to_pc_chord(), tetrad);
 }

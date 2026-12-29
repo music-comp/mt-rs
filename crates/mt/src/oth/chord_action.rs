@@ -9,7 +9,7 @@ use std::{collections::BTreeSet, sync::LazyLock};
 #[derive(Debug, Clone, PartialEq, Eq, thiserror::Error)]
 #[non_exhaustive]
 pub enum ActionError {
-    /// The pitch classes do not form a four-note set.
+    /// The input must supply four distinct pitch classes in `0..=11`.
     #[error(transparent)]
     Pitch(#[from] QuintalError),
     /// Slot images must be a permutation of 0, 1, 2, 3.

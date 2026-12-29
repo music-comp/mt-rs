@@ -1,5 +1,7 @@
-//! Open Tone Harmony chord symbols. The brackets describe a generating stack.
-//! The optional slash selects one of its four inversions by sounding bass.
+//! Open Tone Harmony (OTH) takes the tetrad as its basic chord. In a tetrad
+//! symbol, the brackets describe the generating stack of fourths (quartal)
+//! or fifths (quintal). The optional slash selects the sounding bass from
+//! the four positions in the inversion cycle.
 //!
 //! ```
 //! use music_comp_mt::oth::{JazzStyle, OthSymbol};

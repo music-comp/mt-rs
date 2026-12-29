@@ -54,7 +54,7 @@ impl fmt::Display for QuartalError {
                 voice, pitch
             ),
             QuartalError::WrongCardinality(n) => {
-                write!(f, "wrong cardinality: expected 4, got {}", n)
+                write!(f, "expected 4 pitch-class entries, got {}", n)
             }
             QuartalError::StackValidation(error) => write!(f, "stack validation failed: {error}"),
         }

@@ -253,13 +253,29 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
 ### Quintal/Quartal Voice-Leading Geometry
 
+Open Tone Harmony (OTH) is **tetradic** because its basic chord is a
+**tetrad**, a chord of four distinct pitch classes. The generating
+intervals describe its construction. C–G–D–A is **quintal** (fifths)
+and its dual A–D–G–C is **quartal** (fourths). Both stacks project to
+the same **tetrachord**, the pitch-class set `{0, 2, 7, 9}`.
+
+Common-practice harmony is **triadic** because its basic chord is the
+triad. C–E–G is a triad and C–E–G–B is a tetrad. Both are **tertian**
+(built in thirds). A jazz practice that takes seventh chords as its
+basic units can be both tertian and tetradic.
+
 | Module | Description |
 |--------|-------------|
 | `quintal` | Complete fiber bundle framework for quintal harmony (fifths perspective) |
 | `quartal` | Dual quartal perspective on the same 228-chord space (fourths perspective) |
 | [`oth`](#naming-open-tone-harmony-chords) | Name stacks and inversions, recognize MIDI voicings and render jazz symbols |
 
-The `quintal` and `quartal` modules implement the voice-leading geometry from *"Quintal Harmony as a Fiber Bundle"*. Both use the same pitch-class-set base space. Quintal and quartal stacks are ordered traversals with positive upward modular steps; the quartal dual reverses the selected traversal and complements its steps. `VoicedChord` and `QuartalVoicedChord` instead expose physical gaps between ascending MIDI voices:
+The `quintal` and `quartal` modules implement the voice-leading geometry from *"Quintal Harmony as a Fiber Bundle"*. Both use the same pitch-class-set base space. A `PcChord` stores the sorted set. A `PcStack` preserves the ordered traversal with positive upward modular steps. The quartal dual of a quintal stack reverses the traversal and complements its steps.
+
+`VoicedChord` and `QuartalVoicedChord` store four ascending MIDI pitches.
+Octave doublings add voices without increasing cardinality. C3–G3–C4–G4
+has four voices and just two pitch classes, so it cannot project to a
+`PcChord`.
 
 The OTH root factories `quintal_root` and `quartal_root` take signed scientific
 octaves for the selected bottom pitch class: MIDI is `12 * (octave + 1) + pc`.
@@ -294,7 +310,7 @@ Ok(())
 }
 ```
 
-- **228-chord base space B** — all four-note pitch-class sets admitting an ordered stack with upward modular steps in {d5, P5, A5} (quintal) / {d4, P4, A4} (quartal), with full adjacency graph (600 edges, degree distribution {4:90, 5:48, 6:60, 8:30})
+- **228-chord base space B** — of the 495 tetrachords, 228 admit an ordered stack with upward modular steps of 6–8 semitones (quintal) or 4–6 semitones (quartal). The adjacency graph has 600 edges and degree distribution {4:90, 5:48, 6:60, 8:30}.
 - **14 T/I orbits** — classification under the 24-element T/I group, with dual labeling (quintal Q777 = quartal Q555, etc.) and structural analogies to major/minor/augmented/diminished
 - **Metric space** — shortest-path distance via the graph provider (diameter 8), eccentricity (range 7-8), 54-chord center, geodesic enumeration (up to 1,136 shortest paths across ordered pairs; the C–G–D–A source has a maximum of 298 to six tied targets), passing chords, single-source geodesic-distribution profiles (`geodesic_distribution`, `distances_and_geodesic_counts`)
 - **Betweenness centrality** — Brandes' algorithm identifies 6 saddle chords as the most structurally important
@@ -302,7 +318,7 @@ Ok(())
 - **Universal L1 Law** — consecutive inversions always cost [12, 12, 12, 36] semitones, verified across all 228 chords in both directions
 - **Fiber classification** — 11 Class A orbits (1 inversion in [6,8]) and 3 Class B orbits (2 inversions in [6,8])
 - **Quartal/quintal duality** — stack dual reverses an ordered pitch-class traversal and complements each upward modular step. Raw same-kind interval-tuple reversal and its T/I-orbit property are separate operations. The physical opposite-direction checker compares finite tuples: `D[0] = U[0]`, then `D[k] = U[4-k] - 12` per voice for `k=1..3`; matching pitch classes alone is insufficient.
-- **Quartal-native API** — interval complement bijection (P5 <-> P4), quartal chord constructors (`from_stacked_fourths`, `pure_quartal_stack`), quartal orbit labels, shared base space re-exports
+- **Quartal-native API** — interval complement bijection (P5 <-> P4), quartal chord constructors (`from_stacked_fourths`, `pure_quartal_tetrad`), quartal orbit labels, shared base space re-exports
 - **Chord rendering** — paired helpers for the two natural string forms of a `PcChord`: `render_chord_dashed` returns root chord form ordered by the chord's `[6, 8]` stack walk (`"C–G–D–A"` for C-G-D-A), `render_pcset_dashed` returns ascending-pc form (`"C–D–G–A"` for the same chord) — pick the one that matches the identity you want
 - **OTH mode analysis** — Open Tone Harmony (quartal/quintal music system) step sequences, cyclic rotations (52 distinct modes across 14 orbits), step-vocabulary clusters (4 provisional categories), parent-scale identification (pentatonic, diatonic, whole-tone, octatonic, etc.), and fiber-mode connection verification
 - **Melody harmonization** — top-K voice-led OTH chord progressions ranked by least total semitone movement, drawing from quintal and/or quartal voicings of the full 228-chord space
@@ -766,7 +782,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 use std::error::Error;
 use music_comp_mt::quartal::{
     QuartalVoicedChord, QuartalOrbit, QuartalIntervalStructure,
-    pure_quartal_stack, quartal_l1_distances, pc_chord_quartal_intervals,
+    pure_quartal_tetrad, quartal_l1_distances, pc_chord_quartal_intervals,
     BaseSpace,
 };
 use music_comp_mt::quintal::{Orbit, VoicedChord};
@@ -776,9 +792,8 @@ fn main() -> Result<(), Box<dyn Error>> {
 let space = BaseSpace::new();  // re-exported from quintal
 assert_eq!(space.len(), 228);
 
-// Build a stack with ordered PCs [9,2,7,0] (sorted set [0,2,7,9])
-let quartal_a = pure_quartal_stack(9);  // {0, 2, 7, 9}
-// Same pitch-class set as quintal C-G-D-A, with a different root/order.
+// A–D–G–C and C–G–D–A project to the same sorted pitch-class set.
+let quartal_a = pure_quartal_tetrad(9);
 assert_eq!(quartal_a.pcs(), [0, 2, 7, 9]);
 
 // Upward modular steps of the selected quintal-stack dual: (5,5,5)
@@ -1336,7 +1351,7 @@ Whether that gesture sounds like a suspension is a listening question.
 
 ### Identifying an OTH voicing
 
-Give `mt oth identify` four notes in order from bass to top voice. Try
+Give `mt oth identify` four distinct pitch classes in order from bass to top voice. Try
 these two voicings with the same bass and the same four pitch classes.
 
 ```sh
@@ -1439,7 +1454,8 @@ spacing still fails automatic identification. Alterations address the second
 member of a dyad. C–F♯ gives `C[4 ♯2]` and C–G♭ gives `C[5 ♭2]`.
 
 In Rust, `OthReading::from_pitch_order` recognises both cases.
-`OthSymbol::from_pitch_order` retains the strict four-note rule.
+`OthSymbol::from_pitch_order` accepts only a generating stack or one of
+its inversions.
 
 ```rust
 use music_comp_mt::oth::DyadPair;
@@ -1460,7 +1476,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 ```sh
 mt oth name 'C<5 b3 b4>/Ab'       # Canonical, ASCII, interval and three jazz readings
 mt oth name 'A⟨4⟩/C'              # Unicode input
-mt oth name --midi 48,55,62,69    # Recognize an ascending four-note voicing
+mt oth name --midi 48,55,62,69    # Recognize a voicing of the quintal tetrad C–G–D–A
 mt oth modes                      # List all 52 distinct modes
 mt oth modes --orbit Q777         # Modes for a specific orbit
 mt oth modes --opening 1          # Modes with semitone opening interval

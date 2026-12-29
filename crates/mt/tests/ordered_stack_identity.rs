@@ -43,12 +43,12 @@ fn all_recipes_and_independent_selections() {
         );
     }
     let mut differences = 0;
-    let mut quartets = 0;
+    let mut tetrachords = 0;
     for a in 0..12 {
         for b in a + 1..12 {
             for c in b + 1..12 {
                 for d in c + 1..12 {
-                    quartets += 1;
+                    tetrachords += 1;
                     let chord = PcChord::new([a, b, c, d]).unwrap();
                     let expected = |family: usize| {
                         families[family]
@@ -80,7 +80,7 @@ fn all_recipes_and_independent_selections() {
             }
         }
     }
-    assert_eq!(quartets, 495);
+    assert_eq!(tetrachords, 495);
     assert_eq!(differences, 13);
 }
 

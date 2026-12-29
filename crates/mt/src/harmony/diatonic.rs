@@ -24,7 +24,7 @@ pub fn diatonic_triads(tonic: Pitch, mode: Mode) -> Vec<DiatonicChord> {
     build_diatonic_chords(tonic, mode, false)
 }
 
-/// Generate diatonic seventh chords for each degree of the given scale.
+/// Generate a tertian tetrad (seventh chord) on each degree of the given scale.
 /// Only works with diatonic (7-note) modes; returns empty for others.
 pub fn diatonic_sevenths(tonic: Pitch, mode: Mode) -> Vec<DiatonicChord> {
     build_diatonic_chords(tonic, mode, true)
@@ -55,7 +55,7 @@ fn build_diatonic_chords(tonic: Pitch, mode: Mode, sevenths: bool) -> Vec<Diaton
     for degree_idx in 0..degree_count {
         let root = scale_notes[degree_idx];
 
-        // Stack thirds: root, 3rd (skip one), 5th (skip two), [7th (skip three)]
+        // Stack thirds by taking alternate scale degrees from the root.
         let third_pc = pitch_classes[(degree_idx + 2) % degree_count];
         let fifth_pc = pitch_classes[(degree_idx + 4) % degree_count];
 

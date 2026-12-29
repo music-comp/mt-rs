@@ -30,7 +30,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-Chord construction normalizes inversion modulo realized tone count. `set_kind` rebuilds intervals and renormalizes inversion; `set_root` and `set_octave` change symbolic inputs. Extensions may retain repeated PCs. The preserved table falls back to the base triad for suspended extensions beyond its explicit seventh arms, so a stored Number does not alone promise a specific tone count. Factory coverage and recognition table coverage also differ; do not promise a complete round trip through every naming route.
+Chord construction normalizes inversion modulo realized tone count. `set_kind` rebuilds intervals and renormalizes inversion. `set_root` and `set_octave` change symbolic inputs. Extensions may retain repeated PCs. Count distinct pitch classes for cardinality.
+
+`Number::Triad` is the parser's historical token for an unextended chord. It covers both tertian triads and suspended chords. Suspended extensions outside the explicit seventh cases fall back to the unextended suspended chord. Factory coverage and recognition table coverage also differ, so do not promise a complete round trip through every naming route.
 
 ## Ordered recognition is not an unordered or registered input
 

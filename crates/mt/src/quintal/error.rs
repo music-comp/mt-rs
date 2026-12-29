@@ -7,7 +7,7 @@ use std::fmt;
 pub enum QuintalError {
     /// A pitch class value was outside the valid range 0..=11.
     PitchClassOutOfRange(u8),
-    /// The pitch class set contains duplicate values (mod 12).
+    /// Two or more input entries represent the same pitch class.
     DuplicatePitchClasses,
     /// The input slice had the wrong number of elements (expected 4).
     WrongCardinality(usize),
@@ -29,7 +29,7 @@ impl fmt::Display for QuintalError {
                 write!(f, "duplicate pitch classes")
             }
             QuintalError::WrongCardinality(n) => {
-                write!(f, "wrong cardinality: expected 4, got {}", n)
+                write!(f, "expected 4 pitch-class entries, got {}", n)
             }
             QuintalError::MidiPitchOutOfRange { voice, pitch } => write!(
                 f,

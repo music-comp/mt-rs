@@ -1,22 +1,25 @@
 extern crate music_comp_mt as theory;
 
 use theory::quartal::{
-    from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, quartal_neighbors,
-    BaseSpace, QuartalError,
+    from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, pure_quartal_tetrad,
+    quartal_neighbors, BaseSpace, PcStack, QuartalError, StackKind,
 };
 
 #[test]
-fn test_pure_quartal_stack_c() {
-    // C with P4+P4+P4 = C-F-Bb-Eb = {0,5,10,3} = sorted [0,3,5,10]
-    let chord = pure_quartal_stack(0);
+fn test_pure_quartal_tetrad_c() {
+    // C–F–B♭–E♭ in stack order projects to the sorted pitch-class set.
+    let chord = pure_quartal_tetrad(0);
     assert_eq!(chord.pcs(), [0, 3, 5, 10]);
 }
 
 #[test]
-fn test_pure_quartal_stack_a() {
-    // A with P4+P4+P4 = A-D-G-C = {9,2,7,0} = sorted [0,2,7,9]
-    // Same as quintal C-G-D-A!
-    let chord = pure_quartal_stack(9);
+fn quartal_a_and_quintal_c_share_a_pitch_class_set() {
+    let stack = PcStack::from_intervals(StackKind::Quartal, 9, [5; 3]).unwrap();
+    assert_eq!(stack.pitch_classes_in_stack_order(), [9, 2, 7, 0]);
+    assert_eq!(stack.dual().pitch_classes_in_stack_order(), [0, 7, 2, 9]);
+    let chord = pure_quartal_tetrad(9);
+    assert_eq!(chord, stack.to_pc_chord());
+    assert_eq!(chord, stack.dual().to_pc_chord());
     assert_eq!(chord.pcs(), [0, 2, 7, 9]);
 }
 
@@ -71,13 +74,14 @@ fn test_voiced_stacked_fourths() {
 }
 
 #[test]
-fn test_all_pure_stacks_in_base_space() {
+fn pure_quartal_tetrads_match_legacy_sets_in_base_space() {
     let space = BaseSpace::new();
     for root in 0..12u8 {
-        let chord = pure_quartal_stack(root);
+        let chord = pure_quartal_tetrad(root);
+        assert_eq!(chord, pure_quartal_stack(root));
         assert!(
             space.chords().contains(&chord),
-            "pure_quartal_stack({}) = {:?} not in BaseSpace",
+            "pure_quartal_tetrad({}) = {:?} not in BaseSpace",
             root,
             chord
         );
@@ -87,7 +91,7 @@ fn test_all_pure_stacks_in_base_space() {
 #[test]
 fn test_quartal_neighbors_nonempty() {
     let space = BaseSpace::new();
-    let chord = pure_quartal_stack(0);
+    let chord = pure_quartal_tetrad(0);
     let neighbors = quartal_neighbors(&chord, &space);
     assert!(!neighbors.is_empty());
 }
@@ -95,7 +99,7 @@ fn test_quartal_neighbors_nonempty() {
 #[test]
 fn test_quartal_neighbors_have_quartal_intervals() {
     let space = BaseSpace::new();
-    let chord = pure_quartal_stack(0);
+    let chord = pure_quartal_tetrad(0);
     let neighbors = quartal_neighbors(&chord, &space);
     for (_, qis) in &neighbors {
         assert!(

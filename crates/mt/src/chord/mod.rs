@@ -289,7 +289,7 @@ impl Chord {
         use Number::*;
         use Quality::*;
         match (&quality, &number) {
-            // Triads
+            // Unextended chords, including triads and suspended chords
             (Major, Triad) | (Dominant, Triad) => Interval::from_semitones(&[4, 3]),
             (Minor, Triad) => Interval::from_semitones(&[3, 4]),
             (Suspended2, Triad) => Interval::from_semitones(&[2, 5]),
@@ -334,7 +334,7 @@ impl Chord {
             // Suspended sevenths
             (Suspended2, Seventh) => Interval::from_semitones(&[2, 5, 3]),
             (Suspended4, Seventh) => Interval::from_semitones(&[5, 2, 3]),
-            // Suspended extensions beyond 7th default to their base triad
+            // Other suspended extensions fall back to the unextended suspended chord.
             (Suspended2, _) => Interval::from_semitones(&[2, 5]),
             (Suspended4, _) => Interval::from_semitones(&[5, 2]),
         }

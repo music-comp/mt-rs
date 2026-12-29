@@ -1,6 +1,6 @@
 # OTH sets, named stacks and physical voicings
 
-Open Tone Harmony uses four distinct PCs with a legal ordered traversal. A quintal traversal has upward modulo 12 steps in 6..8; a quartal traversal has steps in 4..6. Pure perfect fifths 7/7/7 and perfect fourths 5/5/5 are particular recipes. These semitone families do not themselves encode written letter qualities.
+Open Tone Harmony is tetradic. Its basic chord is a tetrad of four distinct pitch classes with a legal ordered traversal. A quintal stack uses fifths (upward steps of `6..=8` semitones modulo 12). A quartal stack uses fourths (`4..=6`). Stacks of perfect fifths give 7/7/7 and stacks of perfect fourths give 5/5/5. The step sizes alone do not specify written spellings.
 
 `PcChord` stores the sorted set and loses input root/order. `PcStack` validates and preserves a named traversal. `VoicedChord` stores ascending physical MIDI and can contain repeated PCs; its gaps need not be a legal root-stack recipe. All three can describe related music while promising different information.
 
@@ -197,7 +197,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
-`from_stacked_fourths` and `pure_quartal_stack` return sorted PcChord sets despite their recipe-oriented names; keep PcStack when order matters. `pure_quartal_stack` has a documented programmer-precondition root 0..11 and panics outside it; use fallible from_stacked_fourths for external values. The voiced constructor instead accepts an absolute MIDI root: 57 stays 57. A legacy numeric-block argument b migrates to scientific b−1 after widening to signed arithmetic. Do not subtract in u8 or blindly shift raw MIDI tuples.
+`pure_quartal_tetrad` returns a sorted `PcChord`. Its legacy alias `pure_quartal_stack` returns the same set. Both panic for a root outside `0..=11`. Use the fallible `from_stacked_fourths` for external values or `PcStack::from_intervals(StackKind::Quartal, 9, [5; 3])` to keep the order A–D–G–C.
+
+The voiced constructor accepts an absolute MIDI root, so 57 stays 57. A legacy numeric-block argument b migrates to scientific b−1 after widening to signed arithmetic. Do not subtract in u8 or blindly shift raw MIDI tuples.
 
 Stack input validation checks PC range before duplicates before steps. Raw recipes are checked before modular accumulation, so 19 is an illegal raw step, not silently normalized to 7. Physical validation checks finite MIDI before strict order. Projection and OTH membership are later checks. Under serde, named PcStack wire preserves kind and ordered PCs while validating its invariant; sorted PcChord wire canonicalizes valid PC order. These are separate data shapes.
 

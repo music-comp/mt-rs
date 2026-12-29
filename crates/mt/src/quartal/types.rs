@@ -28,7 +28,7 @@ impl QuartalIntervalStructure {
     }
 }
 
-/// A quartal perspective on a four-note voiced chord.
+/// A quartal perspective on four MIDI voices, which may share pitch classes.
 ///
 /// This is a newtype wrapper around [`VoicedChord`] that marks a quartal
 /// direction through the shared inversion fiber. It preserves the same

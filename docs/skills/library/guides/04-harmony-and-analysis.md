@@ -2,7 +2,7 @@
 
 These helpers answer specific questions about twelve-tone pitch classes and supplied kinds. They do not infer a complete historical or stylistic analysis from one chord. Keep the musical context and the helper's actual predicate explicit.
 
-`diatonic_triads` and `diatonic_sevenths` build thirds on each of the seven diatonic Mode degrees. Other named modes return an empty collection, even harmonic/melodic minor with seven tones. `compatible_scales` delegates to mode-backed pitch-class containment search. `pivot_chords` compares diatonic triad PC sets between two contexts. These helpers do not inspect a progression's function or voice leading.
+`diatonic_triads` and `diatonic_sevenths` stack thirds on each degree of a diatonic mode. The former builds triads and the latter builds tetrads. Both constructions are tertian. Other named modes return an empty collection, even harmonic/melodic minor with seven tones. `compatible_scales` delegates to mode-backed pitch-class containment search. `pivot_chords` compares diatonic triad PC sets between two contexts. These helpers do not inspect a progression's function or voice leading.
 
 `roman_numeral` finds the root's diatonic degree, then labels the supplied quality/number. A Some result does not require every supplied chord tone to belong to the scale. `secondary_dominant` recognizes Major/Dominant quality and a root a perfect fifth above a non-I diatonic target; it does not inspect a subsequent resolution.
 

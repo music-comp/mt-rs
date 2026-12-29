@@ -5,8 +5,8 @@ use std::collections::BTreeMap;
 
 use super::PcChord;
 
-/// Enumerate all C(12,4) = 495 four-note pitch-class sets and filter
-/// by the \[6,8\] legality constraint. Produces exactly 228 chords.
+/// Of the 495 sets of four distinct pitch classes, return the 228 that
+/// admit a quintal stack with each upward modular step in `6..=8`.
 ///
 /// Chords are returned in lexicographic order of their pitch-class arrays.
 pub fn enumerate_all() -> Vec<PcChord> {

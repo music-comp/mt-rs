@@ -41,7 +41,18 @@ fn test_chord_list() {
     let output = mt().args(["chord", "list"]).output().unwrap();
     let stdout = String::from_utf8_lossy(&output.stdout);
     assert!(output.status.success());
-    assert!(stdout.contains("Major") || stdout.contains("Triad"));
+    assert!(stdout.contains("Major Triad"));
+    for (quality, middle) in [("Suspended2", "D"), ("Suspended4", "F")] {
+        assert!(stdout.lines().any(|line| line == format!(" - {quality}")));
+        let current = mt().args(["chord", "C", quality]).output().unwrap();
+        let legacy = mt()
+            .args(["chord", "C", quality, "Triad"])
+            .output()
+            .unwrap();
+        assert!(current.status.success() && legacy.status.success());
+        assert_eq!(current.stdout, legacy.stdout);
+        assert!(String::from_utf8_lossy(&current.stdout).contains(&format!("2: {middle}")));
+    }
 }
 
 #[test]

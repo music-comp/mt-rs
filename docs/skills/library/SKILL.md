@@ -27,7 +27,7 @@ For first use, start with [orientation](guides/01-orientation.md). For teaching,
 Keep these distinctions explicit when explaining results or designing an adapter:
 
 - `Pitch` stores spelling; `Note` adds written register. Signed absolute sound can exceed MIDI. `Note` equality preserves spelling and written octave.
-- `PcChord` is a sorted four-PC set. `PcStack` preserves an ordered, validated quintal or quartal walk. `VoicedChord` stores ascending finite MIDI voices. Names such as legacy `pure_quartal_stack` do not establish an ordered return type: inspect the actual type.
+- `PcChord` is a sorted set of four distinct PCs. `pure_quartal_tetrad` (legacy alias `pure_quartal_stack`) returns this set. `PcStack` preserves an ordered, validated quintal or quartal walk. `VoicedChord` stores ascending MIDI voices, which may share pitch classes.
 - Importing a shared type through `quartal` does not change that type's method semantics. An independently selected quartal walk can differ from the dual of the selected quintal walk.
 - Scientific octave 4 places C at MIDI 60, including public OTH root constructors. Opposite-direction fibers, physical octave alignment, cyclic modes and graph nodes each have their own equivalence relation.
 - Constructor-validated models differ from passive requests/reports/error records. Optional serde preserves each owner's contract; a diagnostic's recorded bad value need not itself be valid input.

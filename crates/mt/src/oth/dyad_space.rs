@@ -86,8 +86,8 @@ static CATALOGUE: LazyLock<Catalogue> = LazyLock::new(|| {
 /// The immutable graph of formal dyad pairings in Open Tone Harmony.
 ///
 /// Vertices are unordered pitch-class dyads. An edge joins two disjoint dyads
-/// when they are opposite-rank pairs of a legal four-note set. The catalogue
-/// is built once and shared by all instances.
+/// when they are opposite-rank pairs in the pitch-class set of an OTH
+/// tetrad. The catalogue is built once and shared by all instances.
 ///
 /// ```
 /// use music_comp_mt::oth::{DyadSpace, PcDyad};
@@ -169,7 +169,7 @@ impl DyadSpace {
         parents
     }
 
-    /// The four-note set for a formal edge, or `None` for any non-edge.
+    /// The tetrad's pitch-class set for a formal edge, or `None` for any non-edge.
     #[must_use]
     pub fn chord(&self, x: PcDyad, y: PcDyad) -> Option<PcChord> {
         self.symbol(x, y).map(|symbol| symbol.stack().to_pc_chord())

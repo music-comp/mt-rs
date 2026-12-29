@@ -16,10 +16,13 @@ static NUMBER_REGEXES: LazyLock<Vec<(Regex, Number)>> = LazyLock::new(|| {
     ]
 });
 
-/// The superscript number after a chord.
+/// The extension requested by a chord symbol. Count distinct pitch classes
+/// in the realised chord to determine its cardinality.
 #[derive(Display, Debug, Clone, Copy, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub enum Number {
+    /// Historical token for the unextended form. This covers both tertian
+    /// triads and suspended chords such as C–D–G and C–F–G.
     Triad,
     Seventh,
     MajorSeventh,

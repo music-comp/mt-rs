@@ -23,8 +23,8 @@ mod voicing;
 pub use crate::quintal::{PcStack, StackError, StackKind};
 pub use centrality::{quartal_orbits_by_betweenness, quartal_saddle_chords};
 pub use constructors::{
-    from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, quartal_neighbors,
-    quartal_root,
+    from_stacked_fourths, from_stacked_fourths_voiced, pure_quartal_stack, pure_quartal_tetrad,
+    quartal_neighbors, quartal_root,
 };
 pub use conversion::pc_chord_quartal_intervals;
 pub use display::{

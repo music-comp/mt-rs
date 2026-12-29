@@ -28,8 +28,11 @@ impl IntervalStructure {
     }
 }
 
-/// A pitch-class chord of exactly 4 distinct pitch classes (values 0..=11),
-/// stored in sorted ascending order.
+/// A sorted set of four distinct pitch classes in `0..=11`.
+///
+/// The set contains no stack order or register. Only 228 of the 495
+/// possible sets admit a legal OTH stack. See [`PcChord::quintal_stack`]
+/// and [`PcChord::quartal_stack`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct PcChord {
@@ -156,8 +159,9 @@ impl PcChord {
 
 /// Four physical MIDI pitches in strictly ascending order.
 ///
-/// The voices may share pitch classes; projection to [`PcChord`] or a
-/// [`super::fiber::ChordScale`] can then fail independently.
+/// C3–G3–C4–G4 has four voices but only two distinct pitch classes.
+/// Such octave doublings prevent projection to a [`PcChord`] or a
+/// [`super::fiber::ChordScale`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct VoicedChord {

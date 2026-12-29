@@ -83,19 +83,23 @@ fn every_pitch_set_and_action_matches_independent_arithmetic() {
 }
 
 #[test]
-fn quartet_actions_orbits_and_graph_match_independent_masks() {
-    let mut quartets = Vec::new();
+fn tetrachord_actions_orbits_and_graph_match_independent_masks() {
+    let mut tetrachords = Vec::new();
     for a in 0..12 {
         for b in a + 1..12 {
             for c in b + 1..12 {
                 for d in c + 1..12 {
-                    quartets.push(PcChord::new([a, b, c, d]).unwrap());
+                    tetrachords.push(PcChord::new([a, b, c, d]).unwrap());
                 }
             }
         }
     }
-    assert_eq!(quartets.len(), 495);
-    let legal: Vec<_> = quartets.iter().copied().filter(PcChord::is_legal).collect();
+    assert_eq!(tetrachords.len(), 495);
+    let legal: Vec<_> = tetrachords
+        .iter()
+        .copied()
+        .filter(PcChord::is_legal)
+        .collect();
     assert_eq!(legal.len(), 228);
     assert_eq!(quintal::enumerate_all(), legal);
     let mut named = BTreeMap::new();
@@ -109,7 +113,7 @@ fn quartet_actions_orbits_and_graph_match_independent_masks() {
             }
         }
     }
-    for chord in &quartets {
+    for chord in &tetrachords {
         assert_eq!(
             quintal::classify_orbit(chord),
             named.get(&chord.pcs()).copied()
@@ -133,8 +137,8 @@ fn quartet_actions_orbits_and_graph_match_independent_masks() {
             expected.into_iter().collect::<Vec<_>>()
         );
     }
-    for a in &quartets {
-        for b in &quartets {
+    for a in &tetrachords {
+        for b in &tetrachords {
             let ap = a.pcs();
             let bp = b.pcs();
             let removed: Vec<_> = ap.iter().filter(|p| !bp.contains(p)).collect();
