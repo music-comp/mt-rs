@@ -1278,6 +1278,62 @@ change its root labels by `g = [1, 2, 0, 3]`. The new images are
 `g⁻¹ P g = [1, 3, 0, 2]`, a different permutation. The labels change
 while the sounding players remain the same.
 
+### Asking for the bass
+
+The finite chord graph can return to the same chord while its players move
+to a different rank or octave. A shortest route depends on which goal you
+specify. The registered search preserves all four sounding pitches and checks
+inclusive bounds at every stop.
+
+```rust
+use music_comp_mt::{
+    oth::{HarmonicConnection, HarmonicRule, RouteDirection, RoutePolicy, VoicingSpace},
+    quintal::{BaseSpace, StackKind},
+};
+
+let base = BaseSpace::new();
+let space = VoicingSpace::new();
+let connection = HarmonicConnection::new(&base, &space, HarmonicRule::CommonTone)?;
+let registered = connection.registered()?;
+let policy = RoutePolicy {
+    direction: RouteDirection::Ascending,
+    bounds: Some(0..=127),
+    limit: 100_000,
+};
+let route = registered.shortest_route(
+    [48, 55, 62, 69], [50, 57, 67, 72], StackKind::Quintal, &policy,
+)?.expect("reachable");
+assert_eq!(route.edges(), 12);
+assert_eq!(route.trace().pitches().last(), Some(&[50, 57, 67, 72]));
+# Ok::<(), Box<dyn std::error::Error>>(())
+```
+
+Finite searches take a `VoicingState` and omit register bounds. Both searches
+return one shortest unit-edge route, including its endpoints. Equal-length
+routes follow catalogue order without musical ranking. An empty journey has
+one stop and zero edges. `None` means the permitted domain was fully explored.
+Invalid inputs and an exhausted `DiscoveryLimit` are errors. The limit counts
+distinct discoveries, including the start and goal. A zero limit fails even
+for an empty journey. Direction describes the chromatic base replacement;
+with fixed-index transport it does not describe each player's motion.
+Fixed-index playback requires an explicit `FixedIndexRegister` policy.
+
+Print the playable score for *The Borrowed Step* and optionally write the
+three-phrase MIDI study for playback.
+The example also checks the separately prescribed *Four Returns* by Duncan
+McGreggor and Sofie over four continuous laps.
+
+```sh
+cargo run -p music-comp-mt --example borrowed_step
+cargo run -p music-comp-mt --example borrowed_step -- --midi borrowed-step.mid
+```
+
+The quartet uses bassoon, clarinet, oboe and flute in sounding pitch.
+At 76 BPM, hold each opening, midpoint and arrival for two beats, with one
+beat of silence between phrases. Borrow adds a simultaneous scalar step at
+the midpoint, holding both sides for two beats. The cutoff is beat 52.
+Whether that gesture sounds like a suspension is a listening question.
+
 ### Identifying an OTH voicing
 
 Give `mt oth identify` four notes in order from bass to top voice. Try

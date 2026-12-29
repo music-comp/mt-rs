@@ -28,6 +28,21 @@ pub enum FixedIndexRegister {
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum HarmonicError {
+    /// Finite endpoints belong to different families.
+    #[error("route endpoints belong to different families")]
+    FamilyMismatch,
+    /// Finite states have no absolute register to bound.
+    #[error("finite routes do not accept sounding bounds")]
+    FiniteBounds,
+    /// The discovery budget was exhausted.
+    #[error("route search exceeded its {limit}-state discovery limit")]
+    DiscoveryLimit {
+        /// Maximum allowed distinct discoveries.
+        limit: usize,
+    },
+    /// The provider could not complete the search.
+    #[error(transparent)]
+    Search(#[from] music_comp_discrete_maths::transport::SearchError),
     /// A return map and playback connection use different rules.
     #[error("return and connection use different harmonic rules")]
     RuleMismatch,
@@ -539,4 +554,259 @@ fn realize(
     let bass = i64::try_from(i128::from(state.normalized()[0]) + 12 * i128::from(octave))
         .map_err(|_| HarmonicError::Overflow)?;
     Ok(space.realize(state, bass)?)
+}
+
+/// Allowed direction of the base chord's one-semitone replacement.
+///
+/// For fixed-index transport this describes the base edge, not the motion
+/// of each sounding player.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum RouteDirection {
+    /// Permit either direction.
+    Both,
+    /// Replace a pitch class by its chromatic successor.
+    Ascending,
+    /// Replace a pitch class by its chromatic predecessor.
+    Descending,
+}
+
+/// Constraints on a shortest unit-edge route.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RoutePolicy {
+    /// Allowed direction of each base replacement.
+    pub direction: RouteDirection,
+    /// Inclusive sounding bounds at every stop. Applicable only to registered routes.
+    pub bounds: Option<RangeInclusive<i64>>,
+    /// Maximum distinct discoveries, including the start and goal.
+    pub limit: usize,
+}
+
+/// A shortest finite route, including both endpoints.
+#[derive(Debug, Clone)]
+pub struct HarmonicRoute {
+    chords: Vec<PcChord>,
+    trace: HarmonicTrace,
+}
+
+impl HarmonicRoute {
+    /// Chords in traversal order, including the start.
+    #[must_use]
+    pub fn chords(&self) -> &[PcChord] {
+        &self.chords
+    }
+    /// Finite states along the route.
+    #[must_use]
+    pub fn trace(&self) -> &HarmonicTrace {
+        &self.trace
+    }
+    /// Number of unit base edges.
+    #[must_use]
+    pub fn edges(&self) -> usize {
+        self.chords.len() - 1
+    }
+}
+
+/// A shortest registered route, including both endpoints.
+#[derive(Debug, Clone)]
+pub struct RegisteredRoute {
+    chords: Vec<PcChord>,
+    trace: RegisteredTrace,
+}
+
+impl RegisteredRoute {
+    /// Chords in traversal order, including the start.
+    #[must_use]
+    pub fn chords(&self) -> &[PcChord] {
+        &self.chords
+    }
+    /// Ordered sounding pitches along the route.
+    #[must_use]
+    pub fn trace(&self) -> &RegisteredTrace {
+        &self.trace
+    }
+    /// Number of unit base edges.
+    #[must_use]
+    pub fn edges(&self) -> usize {
+        self.chords.len() - 1
+    }
+}
+
+fn search_error(error: music_comp_discrete_maths::transport::SearchError) -> HarmonicError {
+    match error {
+        music_comp_discrete_maths::transport::SearchError::Limit { limit } => {
+            HarmonicError::DiscoveryLimit { limit }
+        }
+        error => HarmonicError::Search(error),
+    }
+}
+
+fn permits(direction: RouteDirection, from: PcChord, to: PcChord) -> bool {
+    if direction == RouteDirection::Both {
+        return true;
+    }
+    let removed = from.pcs().into_iter().find(|p| !to.pcs().contains(p));
+    let added = to.pcs().into_iter().find(|p| !from.pcs().contains(p));
+    match (removed, added, direction) {
+        (Some(a), Some(b), RouteDirection::Ascending) => (b + 12 - a) % 12 == 1,
+        (Some(a), Some(b), RouteDirection::Descending) => (a + 12 - b) % 12 == 1,
+        _ => false,
+    }
+}
+
+impl HarmonicConnection<'_> {
+    /// Find one shortest route in the finite family. The goal includes its rank.
+    ///
+    /// Neighbours are considered in provider base-catalogue order. Equal
+    /// shortest routes receive no musical ranking. `Ok(None)` means complete
+    /// exploration proved the goal unreachable. An empty journey has zero
+    /// edges and one state. A zero discovery limit fails even for that journey.
+    ///
+    /// # Errors
+    /// Rejects invalid states, different families, register bounds on a finite
+    /// query, or an exhausted discovery budget.
+    pub fn shortest_route(
+        &self,
+        start: VoicingState,
+        goal: VoicingState,
+        policy: &RoutePolicy,
+    ) -> Result<Option<HarmonicRoute>, HarmonicError> {
+        let a = self.space.state_id(start)?;
+        let b = self.space.state_id(goal)?;
+        if start.family() != goal.family() {
+            return Err(HarmonicError::FamilyMismatch);
+        }
+        if policy.bounds.is_some() {
+            return Err(HarmonicError::FiniteBounds);
+        }
+        let path = self
+            .finite
+            .shortest_lift_by(
+                (a, ()),
+                (b, ()),
+                policy.limit,
+                |id, _| {
+                    self.space
+                        .state_at(id)
+                        .is_some_and(|s| s.family() == start.family())
+                },
+                |id, _, next| {
+                    let from = self.space.state_at(id)?;
+                    let to = self.space.state_at(next)?;
+                    permits(policy.direction, from.chord(), to.chord()).then_some(())
+                },
+            )
+            .map_err(search_error)?;
+        path.map(|path| {
+            let states = path
+                .into_iter()
+                .map(|(id, ())| {
+                    self.space
+                        .state_at(id)
+                        .ok_or(HarmonicError::CatalogueMismatch)
+                })
+                .collect::<Result<Vec<_>, _>>()?;
+            let chords = states.iter().map(|s| s.chord()).collect();
+            Ok(HarmonicRoute {
+                chords,
+                trace: HarmonicTrace(states),
+            })
+        })
+        .transpose()
+    }
+}
+
+impl RegisteredConnection<'_, '_> {
+    /// Find one shortest route between exact ordered sounding tuples.
+    ///
+    /// The provider key combines the selected finite state with the signed
+    /// octave of the bass. This uniquely determines every ordered pitch.
+    /// Bounds apply to all four pitches at every stop. Direction refers to
+    /// the base replacement, including for fixed-index transport.
+    /// Ties follow provider base-catalogue order without musical preference.
+    /// Neighbours with any pitch outside the signed i64 domain are excluded.
+    ///
+    /// ```
+    /// use music_comp_mt::{
+    ///     oth::{HarmonicConnection, HarmonicRule, RouteDirection, RoutePolicy, VoicingSpace},
+    ///     quintal::{BaseSpace, StackKind},
+    /// };
+    /// let base = BaseSpace::new();
+    /// let space = VoicingSpace::new();
+    /// let connection = HarmonicConnection::new(&base, &space, HarmonicRule::CommonTone)?;
+    /// let policy = RoutePolicy {
+    ///     direction: RouteDirection::Ascending,
+    ///     bounds: Some(0..=127),
+    ///     limit: 100_000,
+    /// };
+    /// let route = connection.registered()?.shortest_route(
+    ///     [48, 55, 62, 69], [50, 57, 67, 72], StackKind::Quintal, &policy,
+    /// )?.expect("reachable");
+    /// assert_eq!(route.edges(), 12);
+    /// # Ok::<(), Box<dyn std::error::Error>>(())
+    /// ```
+    ///
+    /// # Errors
+    /// Rejects invalid endpoints or bounds, checked arithmetic failures and
+    /// exhausted discovery budgets. `Ok(None)` denotes proven unreachability.
+    pub fn shortest_route(
+        &self,
+        start: [i64; 4],
+        goal: [i64; 4],
+        family: StackKind,
+        policy: &RoutePolicy,
+    ) -> Result<Option<RegisteredRoute>, HarmonicError> {
+        if policy.bounds.as_ref().is_some_and(|r| r.is_empty()) {
+            return Err(HarmonicError::InvalidBounds);
+        }
+        let space = self.connection.space;
+        let a = space.state_id(space.project_registered(start, family)?)?;
+        let b = space.state_id(space.project_registered(goal, family)?)?;
+        if let Some(bounds) = &policy.bounds {
+            for (stop, tuple) in [start, goal].into_iter().enumerate() {
+                for (voice, pitch) in tuple.into_iter().enumerate() {
+                    if !bounds.contains(&pitch) {
+                        return Err(HarmonicError::Bounds { stop, voice, pitch });
+                    }
+                }
+            }
+        }
+        let path = self
+            .lift
+            .shortest_lift_by(
+                (a, start[0].div_euclid(12)),
+                (b, goal[0].div_euclid(12)),
+                policy.limit,
+                |id, octave| {
+                    space.state_at(id).is_some_and(|state| {
+                        let offset = 12 * i128::from(octave);
+                        state.normalized().into_iter().all(|pitch| {
+                            i64::try_from(i128::from(pitch) + offset).is_ok_and(|p| {
+                                policy.bounds.as_ref().is_none_or(|r| r.contains(&p))
+                            })
+                        })
+                    })
+                },
+                |(id, _), target| {
+                    let from = space.state_at(id).map(|s| s.chord());
+                    let to = self.connection.base.chords().get(target).copied();
+                    from.zip(to)
+                        .is_some_and(|(a, b)| permits(policy.direction, a, b))
+                },
+            )
+            .map_err(search_error)?;
+        path.map(|path| {
+            let mut chords = Vec::with_capacity(path.len());
+            let mut pitches = Vec::with_capacity(path.len());
+            for (id, octave) in path {
+                let state = space.state_at(id).ok_or(HarmonicError::CatalogueMismatch)?;
+                chords.push(state.chord());
+                pitches.push(realize(space, state, octave)?);
+            }
+            Ok(RegisteredRoute {
+                chords,
+                trace: RegisteredTrace(pitches),
+            })
+        })
+        .transpose()
+    }
 }

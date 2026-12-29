@@ -29,8 +29,9 @@ pub use dyad::{Dyad, DyadLineage, DyadPair};
 pub use dyad_sequence::{Connector, DyadEvent, DyadReading, DyadSequence, SequenceError};
 pub use dyad_space::{DyadSpace, PcDyad};
 pub use harmonic_connection::{
-    FixedIndexRegister, HarmonicComparison, HarmonicConnection, HarmonicError, HarmonicRule,
-    HarmonicTrace, RegisteredComparison, RegisteredConnection, RegisteredTrace,
+    FixedIndexRegister, HarmonicComparison, HarmonicConnection, HarmonicError, HarmonicRoute,
+    HarmonicRule, HarmonicTrace, RegisteredComparison, RegisteredConnection, RegisteredRoute,
+    RegisteredTrace, RouteDirection, RoutePolicy,
 };
 pub use harmonic_return::{
     ClosedHarmonicWalk, FramedReturns, HarmonicReturn, LocalLabels, LocalReturnMap, ReturnMap,
