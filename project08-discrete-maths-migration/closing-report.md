@@ -1,6 +1,6 @@
 # Project08 · Adopt discrete-maths in mt-rs
 
-**Proposed completion · 29 December 2026.** Duncan’s decision remains open in P09. [Plan](project-plan.md) · [Ledger](ledger.md) · [Independent review](cdc-verification.md) · [Retrospective](cdc-retrospective.md) · [Paired evidence](https://github.com/music-comp/discrete-maths/tree/planning/project01-extract-general-maths/artifacts/acceptance)
+**Accepted and closed on 29 December 2026.** All 9 criteria are complete. [Plan](project-plan.md) · [Ledger](ledger.md) · [Independent review](cdc-verification.md) · [Retrospective](cdc-retrospective.md) · [Paired evidence](https://github.com/music-comp/discrete-maths/tree/planning/project01-extract-general-maths/artifacts/acceptance)
 
 ## What changed for a musician
 
@@ -21,8 +21,8 @@ When a player enters D3 A3 G4 C5, both registry installations report C⟨5⟩/D,
 
 Both Rust 1.91.0 and stable passed the locked workspace and isolated feature runs. On Apple Silicon the 90% coverage gate passed at 97.10% and 97.01%. Main and release push workflows passed at both commits, with the newer matrix scoped to Linux. [The release record](backlog.md) preserves the public 0.9.0 handoff. The historical replay used Rust in place of the retired Python helpers, retaining the original comparison files.
 
-## What remains
+## Formal acceptance
 
 - Duncan deferred [MT-05](backlog.md#mt-05--historical-timing-scope) and DM-05 together to discrete-maths Project06 · Rhythm and Musical Time. The deleted timing methods have no active callers.
-- The 0.8.0 migration documentation is sound. [MT-08](artifacts/acceptance/README.md#guide-targets) records fourteen source references that moved in 0.9.0. All reader programs pass. A tested correction exists in planning only. The release branches are untouched.
-- Only Duncan can accept this project. The requested decision covers the original paired migration and preserves those two dispositions.
+- [MT-08](artifacts/acceptance/README.md#guide-targets) closed in [0b50f666](https://github.com/music-comp/mt-rs/commit/0b50f66674f48339b1c13230216ac80bb2d8be00) on release/0.9.x. Guides 06 and 07 now point at the intended source lines. All 67 targets matched and all 60 reader checks passed on each compiler.
+- Duncan formally accepted Project08 and discrete-maths Project01 on 29 December 2026 after independent review. This completes P09 and closes Project08.

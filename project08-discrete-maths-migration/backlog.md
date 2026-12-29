@@ -2,11 +2,11 @@
 
 [Project plan](project-plan.md) · [Ledger](ledger.md) · [Companion backlog](https://github.com/music-comp/discrete-maths/blob/planning/project01-extract-general-maths/backlog.md)
 
-## Open follow-up
+## Completed follow-up
 
 ### MT-08 · Restore 14 source targets in field manual guides 06 and 07
 
-**Open on 0.9.0 · 29 December 2026.** The mt-rs maintainer should apply or refresh the [tested proposal](artifacts/acceptance/MT-08.patch) when the next documentation change is authorised. All 67 paths and line numbers resolve. Three references in Guide 06 and eleven in Guide 07 now land away from their 0.8.0 targets. For example, the parent scale accessor points inside the mode count method. The [target audit and reproduction](artifacts/acceptance/README.md#guide-targets) show 14 changed lines on the release and zero in scratch after the proposal. Recheck the declarations, all 67 targets and affected guide examples against the actual merge candidate. No released source changed during review.
+**Closed on 29 December 2026** in [0b50f666](https://github.com/music-comp/mt-rs/commit/0b50f66674f48339b1c13230216ac80bb2d8be00) on release/0.9.x. Source changes had shifted three references in Guide 06 and eleven in Guide 07. The [target audit](artifacts/acceptance/README.md#guide-targets) now matches all 67 original targets. All 60 downstream reader checks passed on both Rust 1.95.0 and 1.91.0. The published 0.9.0 tag is unchanged.
 
 ## 1. Full fixes pass across both libraries
 

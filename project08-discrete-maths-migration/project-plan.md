@@ -1,7 +1,7 @@
 ---
 project: project08-discrete-maths-migration
-status: active
-version: 1.16
+status: closed
+version: 1.17
 depends-on: []
 related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0.8.x]
 ---
@@ -12,7 +12,7 @@ related: [music-comp/discrete-maths, project07-rust-audit-and-release, release/0
 
 ## Outcome and authority
 
-**29 December 2026 · Technical review complete.** [Proposed completion](closing-report.md) · [Independent review](cdc-verification.md) · [Ledger](ledger.md). Duncan’s formal decision remains open. The following arc notes record the status on their respective dates.
+**Accepted and closed on 29 December 2026.** Duncan formally accepted Project08 together with discrete-maths Project01. [Closing report](closing-report.md) · [Independent review](cdc-verification.md) · [Ledger](ledger.md). The arc notes below preserve the status at each checkpoint.
 
 **[Arc07 · Full fixes pass](arc07-full-fixes-pass/closing-report.md) closed locally on 24 December 2026.** [Backlog](backlog.md) · [Ledger](arc07-full-fixes-pass/ledger.md) · [Independent review](arc07-full-fixes-pass/cdc-verification.md). At this checkpoint the hosted checks, registry delivery, historical timing scope and project-level acceptance were still open.
 
@@ -71,9 +71,11 @@ Each slice returns a report, independent verification and retrospective. At each
 
 ## Paired project acceptance · 29 December 2026
 
-Duncan authorised the [Autonomous Mode review](artifacts/acceptance/assignment.md) through the technical verdict on P07–P09 with discrete-maths Project01. DM-05 and MT-05 move to Project06 · Rhythm and Musical Time. Duncan retains final acceptance.
+Duncan authorised the [Autonomous Mode review](artifacts/acceptance/assignment.md) through the technical verdict on P07–P09 with discrete-maths Project01. DM-05 and MT-05 move to Project06 · Rhythm and Musical Time. Duncan formally accepted both projects after independent review. P09 is complete. The MT-08 guide correction landed on release/0.9.x in [0b50f666](https://github.com/music-comp/mt-rs/commit/0b50f66674f48339b1c13230216ac80bb2d8be00).
 
 ## Version History
+
+- **v1.17 · 2026-12-29.** Recorded Duncan’s formal acceptance and closed all 9 criteria. Preserved the Project06 timing deferral and recorded the verified MT-08 correction.
 
 - **v1.16 · 2026-12-29.** [Technical review](closing-report.md) completed on both release pairs. Original migration proposed for acceptance. Duncan retains the decision. MT-08 records later guide drift.
 
