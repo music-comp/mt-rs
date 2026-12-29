@@ -1,0 +1,3 @@
+# Reader and source corrections · 29 December 2026
+
+Preserve the five badges and logo with meaningful alt text. Use an everyday triad in the README so the seventh partial belongs to the tutorial. Make the provider patch work in a disposable checkout. Keep a question and command per linked example. In crates/mt/examples/oth_ridge_verify.rs remove the claim that the public API it calls is already known to compute everything correctly. Explain what is independently recomputed and which operations remain shared dependencies. Preserve research provenance without blaming a prior tool. Review for similar claims.
