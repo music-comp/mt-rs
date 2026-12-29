@@ -1220,6 +1220,64 @@ the two halfway arrivals in *Four Returns*, by Duncan McGreggor and Sofie.
 The comparison acts at the shared destination and carries the second arrival
 to the first. Swapping the routes gives its inverse.
 
+### Come home differently
+
+A closed chord route can return with different players on the same pitch
+classes. `HarmonicReturn` checks closure and edges, then reports the action
+on the eight selected voicings. A tree gives fundamental walks and the whole
+finite return group. The group is computed from the connection's rule.
+
+```rust
+use music_comp_mt::{
+    oth::{HarmonicConnection, HarmonicReturn, HarmonicRule, VoicingSpace},
+    quintal::{BaseSpace, PcChord, StackKind},
+};
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let base = BaseSpace::new();
+    let space = VoicingSpace::new();
+    let connection = HarmonicConnection::new(&base, &space, HarmonicRule::CommonTone)?;
+    let returns = HarmonicReturn::new(&connection);
+    let root = PcChord::new([0, 2, 7, 9])?;
+    let tree = returns.tree(root, 100)?;
+    assert_eq!(tree.elements().len(), 4);
+    assert_eq!(tree.cycle_count(), 373);
+    let state = space.states(root, StackKind::Quintal)?[0];
+    let rotation = tree.elements().iter().find(|m| m.apply(state).ok() != Some(state))
+        .ok_or("no moving return")?;
+    let arrival = rotation.apply(state)?;
+    assert_eq!(rotation.inverse().apply(arrival)?, state);
+    Ok(())
+}
+```
+
+Run `cargo run -p music-comp-mt --example harmonic_return` for *Four
+Returns*, by Duncan McGreggor and Sofie. Its twelve-edge lap starts at C3 G3
+D4 A4. The registered output is `[50, 57, 67, 72]`, or D3 A3 G4 C5.
+The individual semitone moves add to twelve, giving one ascending scalar
+step on the returning chord. Four laps raise every player by an octave.
+The finite map alone omits that octave carry. Fixed-index transport instead
+preserves the rank, and playback requires an explicit `FixedIndexRegister`
+policy.
+
+The action of a closed route on its starting voicings is called its
+*holonomy*. The pitch classes come home while the bass moves from C3 to D3.
+Across all routes, common-tone motion gives four finite returns, the four
+successive rotations. Fixed-index motion gives only the identity. The group
+describes finite changes, so use registered playback to see octave carry.
+
+Tree frames give identity on tree edges. A local relabelling changes labels
+at each chord independently, and the loop map at the root changes by
+conjugation. The physical players remain the same. Quintal native ranks
+count successors, while quartal native ranks count predecessors.
+`successor_rank()` puts both families in ascending scalar coordinates.
+
+For example, let a loop have successor images `P = [1, 2, 3, 0]` and
+change its root labels by `g = [1, 2, 0, 3]`. The new images are
+`g P g⁻¹ = [3, 2, 0, 1]`. Reversing the conjugation gives
+`g⁻¹ P g = [1, 3, 0, 2]`, a different permutation. The labels change
+while the sounding players remain the same.
+
 ### Identifying an OTH voicing
 
 Give `mt oth identify` four notes in order from bass to top voice. Try

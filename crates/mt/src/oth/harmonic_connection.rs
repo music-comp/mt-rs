@@ -28,6 +28,20 @@ pub enum FixedIndexRegister {
 #[derive(Debug, thiserror::Error)]
 #[non_exhaustive]
 pub enum HarmonicError {
+    /// A return map and playback connection use different rules.
+    #[error("return and connection use different harmonic rules")]
+    RuleMismatch,
+    /// A local label array is not a permutation of 0 through 3.
+    #[error("invalid local labels for {chord:?} in {family:?}")]
+    InvalidLabels {
+        /// Chord whose labels are invalid.
+        chord: PcChord,
+        /// Family whose labels are invalid.
+        family: StackKind,
+    },
+    /// The same chord was given more than one label assignment.
+    #[error("duplicate local labels for {0:?}")]
+    DuplicateLabels(PcChord),
     /// The chord is absent from the base catalogue.
     #[error("chord {0:?} is outside the base space")]
     OutsideBase(PcChord),
@@ -194,10 +208,10 @@ impl RegisteredComparison {
 /// each family, equivalently its successor rank.
 #[derive(Debug)]
 pub struct HarmonicConnection<'a> {
-    base: &'a BaseSpace,
-    space: &'a VoicingSpace,
-    rule: HarmonicRule,
-    finite: Connection<'a>,
+    pub(super) base: &'a BaseSpace,
+    pub(super) space: &'a VoicingSpace,
+    pub(super) rule: HarmonicRule,
+    pub(super) finite: Connection<'a>,
     offsets: Vec<(usize, usize, Vec<i64>)>,
 }
 
@@ -286,13 +300,13 @@ impl<'a> HarmonicConnection<'a> {
         })
     }
 
-    fn index(&self, chord: PcChord) -> Result<usize, HarmonicError> {
+    pub(super) fn index(&self, chord: PcChord) -> Result<usize, HarmonicError> {
         self.base
             .chord_index(&chord)
             .ok_or(HarmonicError::OutsideBase(chord))
     }
 
-    fn route(&self, route: &[PcChord]) -> Result<Vec<usize>, HarmonicError> {
+    pub(super) fn route(&self, route: &[PcChord]) -> Result<Vec<usize>, HarmonicError> {
         route.iter().map(|&chord| self.index(chord)).collect()
     }
 
@@ -417,7 +431,7 @@ impl<'a> HarmonicConnection<'a> {
 /// A registered view borrowing the validated finite connection.
 #[derive(Debug)]
 pub struct RegisteredConnection<'c, 'a> {
-    connection: &'c HarmonicConnection<'a>,
+    pub(super) connection: &'c HarmonicConnection<'a>,
     lift: IntegerConnection<'c>,
 }
 
@@ -509,7 +523,7 @@ impl RegisteredConnection<'_, '_> {
     }
 }
 
-fn check_chord(expected: PcChord, actual: PcChord) -> Result<(), HarmonicError> {
+pub(super) fn check_chord(expected: PcChord, actual: PcChord) -> Result<(), HarmonicError> {
     if expected == actual {
         Ok(())
     } else {
