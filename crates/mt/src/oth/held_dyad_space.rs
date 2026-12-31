@@ -1,8 +1,8 @@
 //! Motion among formal partners of one held dyad.
 
 use super::{DyadSpace, PcDyad};
+use crate::harmony::{is_semitone_exchange, HarmonicCatalogue, HarmonicSpace};
 use music_comp_discrete_maths::{
-    cyclic::forward_distance,
     finite::single_exchange,
     graph::{Graph, InducedGraph},
 };
@@ -14,12 +14,7 @@ static MOTION: LazyLock<Graph> = LazyLock::new(|| {
     let space = DyadSpace::default();
     let dyads = space.dyads();
     Graph::from_predicate(dyads.len(), |a, b| {
-        let Some((removed, added)) = single_exchange(&dyads[a].pcs(), &dyads[b].pcs()) else {
-            return false;
-        };
-        let distance = forward_distance(12, u32::from(removed), u32::from(added))
-            .expect("canonical pitch classes");
-        distance == 1 || distance == 11
+        is_semitone_exchange(single_exchange(&dyads[a].pcs(), &dyads[b].pcs()))
     })
 });
 
@@ -45,6 +40,19 @@ pub struct HeldDyadSpace {
     held: PcDyad,
     partners: Vec<PcDyad>,
     induced: InducedGraph,
+}
+
+impl HarmonicCatalogue for HeldDyadSpace {
+    type Member = PcDyad;
+    fn members(&self) -> &[PcDyad] {
+        self.partners()
+    }
+}
+
+impl HarmonicSpace for HeldDyadSpace {
+    fn graph(&self) -> &Graph {
+        self.induced.graph()
+    }
 }
 
 impl HeldDyadSpace {

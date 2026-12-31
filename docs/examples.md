@@ -11,6 +11,15 @@ cd mt-rs
 Each link opens the complete program. The commands use the workspace
 lockfile and need no extra features. Arguments after `--` go to the example.
 
+## Harmonic spaces
+
+Which chords are next to C major? Predict the answer if two pitches must
+stay, then try moving the root by a perfect fifth. [Neighbours of C](../crates/mt/examples/neighbours_of_c.rs)
+also keeps the move fixed and changes the vocabulary around D–F–A–C.
+Run `cargo run --locked -p music-comp-mt --example neighbours_of_c` on a
+checkout with harmonic spaces. This example needs no extra features and
+is new since 0.9.0.
+
 ## Chord construction
 
 In [Which notes follow C?](../crates/mt/examples/which_notes_follow_c.rs),

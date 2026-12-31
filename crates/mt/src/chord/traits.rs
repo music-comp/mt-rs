@@ -40,6 +40,16 @@ pub trait PitchContent {
     }
 }
 
+impl<T: PitchContent + ?Sized> PitchContent for &T {
+    fn pitch_class_set(&self) -> PitchClassSet {
+        (**self).pitch_class_set()
+    }
+
+    fn cardinality(&self) -> usize {
+        (**self).cardinality()
+    }
+}
+
 /// Recover editable generating instructions before inversion or placement.
 /// The caller supplies the missing register information. A stored [Recipe]
 /// takes `()` and preserves every start. [DyadPair] takes two independent

@@ -160,6 +160,15 @@ pub struct VoicingSpace {
     action: FiniteAction,
 }
 
+/// Catalogue order follows chord, then quintal before quartal, then successor
+/// order within the family. Use [VoicingSpace::states] for native rank order.
+impl crate::harmony::HarmonicCatalogue for VoicingSpace {
+    type Member = VoicingState;
+    fn members(&self) -> &[VoicingState] {
+        &self.states
+    }
+}
+
 impl Default for VoicingSpace {
     fn default() -> Self {
         Self::new()

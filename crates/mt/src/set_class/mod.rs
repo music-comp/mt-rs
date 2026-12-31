@@ -51,6 +51,15 @@ impl PitchClassSet {
         }
     }
 
+    /// Return the departing and arriving pitch classes in `0..12` if one
+    /// class is replaced. Equal sets, different sizes and multiple changes
+    /// return `None`. The pair specifies no register or voice assignment.
+    pub fn single_exchange(&self, other: &Self) -> Option<(u8, u8)> {
+        self.cyclic_set()
+            .single_exchange(&other.cyclic_set())
+            .map(|(from, to)| (from as u8, to as u8))
+    }
+
     /// T_n: transpose all pitch classes by n.
     pub fn transpose(&self, n: u8) -> Self {
         Self::from_cyclic(self.cyclic_set().translated(i64::from(n)))

@@ -1,8 +1,8 @@
 //! The formal compatibility graph of unordered pitch-class dyads.
 
 use super::{Dyad, OthSymbol, SymbolError};
+use crate::harmony::{ChordSpace, Graph, HarmonicCatalogue, HarmonicSpace};
 use crate::quintal::{enumerate_all, PcChord, QuintalError};
-use music_comp_discrete_maths::graph::Graph;
 use std::{collections::BTreeMap, sync::LazyLock};
 
 /// An unordered pair of distinct pitch classes separated by four to eight semitones.
@@ -50,20 +50,14 @@ impl From<Dyad> for PcDyad {
 }
 
 struct Catalogue {
-    dyads: Vec<PcDyad>,
-    graph: Graph,
+    space: ChordSpace<PcDyad>,
     symbols: BTreeMap<(usize, usize), OthSymbol>,
 }
 
 static CATALOGUE: LazyLock<Catalogue> = LazyLock::new(|| {
-    let mut dyads = Vec::new();
-    for a in 0..12 {
-        for b in a + 1..12 {
-            if let Ok(dyad) = PcDyad::new([a, b]) {
-                dyads.push(dyad);
-            }
-        }
-    }
+    let dyads: Vec<_> = music_comp_discrete_maths::finite::combinations::<2>(12)
+        .filter_map(|pair| PcDyad::new(pair.map(|pc| pc as u8)).ok())
+        .collect();
     let mut symbols = BTreeMap::new();
     // Opposite cyclic ranks form the formal pairing. The selected quintal
     // stack is retained as the label even when another traversal exists.
@@ -75,10 +69,8 @@ static CATALOGUE: LazyLock<Catalogue> = LazyLock::new(|| {
         symbols.insert((x.min(y), x.max(y)), symbol);
     }
     let edges: Vec<_> = symbols.keys().copied().collect();
-    let graph = Graph::new(dyads.len(), &edges).expect("distinct catalogue vertices");
     Catalogue {
-        dyads,
-        graph,
+        space: ChordSpace::from_edges(dyads, &edges).expect("distinct catalogue vertices"),
         symbols,
     }
 });
@@ -102,6 +94,19 @@ pub struct DyadSpace {
     _private: (),
 }
 
+impl HarmonicCatalogue for DyadSpace {
+    type Member = PcDyad;
+    fn members(&self) -> &[PcDyad] {
+        CATALOGUE.space.members()
+    }
+}
+
+impl HarmonicSpace for DyadSpace {
+    fn graph(&self) -> &Graph {
+        CATALOGUE.space.graph()
+    }
+}
+
 impl DyadSpace {
     /// Access the shared formal catalogue.
     #[must_use]
@@ -112,35 +117,31 @@ impl DyadSpace {
     /// All 30 vertices in lexicographic pitch-class order.
     #[must_use]
     pub fn dyads(&self) -> &[PcDyad] {
-        &CATALOGUE.dyads
+        self.members()
     }
 
     fn index(&self, dyad: PcDyad) -> usize {
-        CATALOGUE
-            .dyads
-            .binary_search(&dyad)
-            .expect("validated dyad")
+        self.dyads().binary_search(&dyad).expect("validated dyad")
     }
 
     /// Restrict one-semitone dyad motion to partners compatible with `held`.
     #[must_use]
     pub fn holding(&self, held: PcDyad) -> super::HeldDyadSpace {
-        let indices = CATALOGUE
-            .graph
+        let indices = self
+            .graph()
             .neighbors(self.index(held))
             .expect("catalogue vertex");
-        super::HeldDyadSpace::new(held, indices, &CATALOGUE.dyads)
+        super::HeldDyadSpace::new(held, indices, self.dyads())
     }
 
     /// Formal neighbours in lexicographic pitch-class order.
     #[must_use]
     pub fn neighbours(&self, x: PcDyad) -> Vec<PcDyad> {
-        CATALOGUE
-            .graph
+        self.graph()
             .neighbors(self.index(x))
             .expect("catalogue vertex")
             .iter()
-            .map(|&i| CATALOGUE.dyads[i])
+            .map(|&i| self.dyads()[i])
             .collect()
     }
 
@@ -148,12 +149,11 @@ impl DyadSpace {
     /// An input compared with itself returns all its neighbours.
     #[must_use]
     pub fn common_neighbours(&self, x: PcDyad, y: PcDyad) -> Vec<PcDyad> {
-        CATALOGUE
-            .graph
+        self.graph()
             .common_neighbors(self.index(x), self.index(y))
             .expect("catalogue vertices")
             .into_iter()
-            .map(|i| CATALOGUE.dyads[i])
+            .map(|i| self.dyads()[i])
             .collect()
     }
 

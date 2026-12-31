@@ -1,4 +1,4 @@
-use music_comp_discrete_maths::graph::Graph;
+use crate::harmony::{is_semitone_exchange, ChordSpace, Graph, HarmonicCatalogue, HarmonicSpace};
 #[cfg(feature = "serde")]
 use serde::{Deserialize, Deserializer};
 use std::collections::BTreeMap;
@@ -27,18 +27,10 @@ pub fn is_adjacent(a: &PcChord, b: &PcChord) -> bool {
         return false;
     }
 
-    let Some((removed, added)) =
-        music_comp_discrete_maths::finite::single_exchange(&a.pcs(), &b.pcs())
-    else {
-        return false;
-    };
-    let distance = music_comp_discrete_maths::cyclic::forward_distance(
-        12,
-        u32::from(removed),
-        u32::from(added),
-    )
-    .expect("PcChord coordinates are canonical");
-    distance == 1 || distance == 11
+    is_semitone_exchange(music_comp_discrete_maths::finite::single_exchange(
+        &a.pcs(),
+        &b.pcs(),
+    ))
 }
 
 /// The base space B: the graph of all 228 legal quintal chords
@@ -49,28 +41,39 @@ pub fn is_adjacent(a: &PcChord, b: &PcChord) -> bool {
 /// by one semitone. Serde input is accepted only when its indexed vertices and
 /// adjacency rows exactly match this canonical graph.
 #[derive(Clone)]
-pub struct BaseSpace {
-    chords: Vec<PcChord>,
-    graph: Graph,
+pub struct BaseSpace(ChordSpace<PcChord>);
+
+impl HarmonicCatalogue for BaseSpace {
+    type Member = PcChord;
+    fn members(&self) -> &[PcChord] {
+        self.0.members()
+    }
+}
+
+impl HarmonicSpace for BaseSpace {
+    fn graph(&self) -> &Graph {
+        self.0.graph()
+    }
 }
 
 impl BaseSpace {
     // Project canonical CSR rows in the historical wire/debug shape.
     fn adjacency(&self) -> Vec<&[usize]> {
         (0..self.len())
-            .map(|i| self.graph.neighbors(i).expect("canonical vertex"))
+            .map(|i| self.graph().neighbors(i).expect("canonical vertex"))
             .collect()
     }
 
-    pub(crate) fn graph(&self) -> &Graph {
-        &self.graph
+    /// Borrow the graph indexed in [Self::chords] order.
+    pub fn graph(&self) -> &Graph {
+        self.0.graph()
     }
 }
 
 impl std::fmt::Debug for BaseSpace {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("BaseSpace")
-            .field("chords", &self.chords)
+            .field("chords", &self.chords())
             .field("adjacency", &self.adjacency())
             .finish()
     }
@@ -81,7 +84,7 @@ impl serde::Serialize for BaseSpace {
     fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
         use serde::ser::SerializeStruct;
         let mut wire = serializer.serialize_struct("BaseSpace", 2)?;
-        wire.serialize_field("chords", &self.chords)?;
+        wire.serialize_field("chords", self.chords())?;
         wire.serialize_field("adjacency", &self.adjacency())?;
         wire.end()
     }
@@ -102,7 +105,7 @@ impl<'de> Deserialize<'de> for BaseSpace {
 
         let wire = Wire::deserialize(deserializer)?;
         let canonical = Self::new();
-        if wire.chords != canonical.chords
+        if wire.chords != canonical.chords()
             || wire
                 .adjacency
                 .iter()
@@ -121,24 +124,22 @@ impl BaseSpace {
     /// Build the complete base space by enumerating all legal chords
     /// and computing the full adjacency graph.
     pub fn new() -> Self {
-        let chords = enumerate_all();
-        let graph = Graph::from_predicate(chords.len(), |i, j| is_adjacent(&chords[i], &chords[j]));
-        BaseSpace { chords, graph }
+        Self(ChordSpace::from_relation(enumerate_all(), is_adjacent))
     }
 
     /// Returns the number of chords in the base space.
     pub fn len(&self) -> usize {
-        self.chords.len()
+        self.chords().len()
     }
 
     /// Returns `true` if the base space contains no chords.
     pub fn is_empty(&self) -> bool {
-        self.chords.is_empty()
+        self.chords().is_empty()
     }
 
     /// Returns a slice of all chords in the base space.
     pub fn chords(&self) -> &[PcChord] {
-        &self.chords
+        self.members()
     }
 
     /// Returns the index of the given chord in the base space, or `None`
@@ -146,40 +147,40 @@ impl BaseSpace {
     ///
     /// Uses binary search since chords are stored in sorted order.
     pub fn chord_index(&self, chord: &PcChord) -> Option<usize> {
-        self.chords.binary_search(chord).ok()
+        self.chords().binary_search(chord).ok()
     }
 
     /// Returns the indices of all neighbors of the given chord, or `None`
     /// if the chord is not in the base space.
     pub fn neighbors(&self, chord: &PcChord) -> Option<&[usize]> {
         self.chord_index(chord)
-            .and_then(|i| self.graph.neighbors(i))
+            .and_then(|i| self.graph().neighbors(i))
     }
 
     /// Returns the degree (number of neighbors) of the given chord, or
     /// `None` if the chord is not in the base space.
     pub fn degree(&self, chord: &PcChord) -> Option<usize> {
-        self.chord_index(chord).and_then(|i| self.graph.degree(i))
+        self.chord_index(chord).and_then(|i| self.graph().degree(i))
     }
 
     /// Returns a map from degree to the count of chords having that degree.
     pub fn degree_distribution(&self) -> BTreeMap<usize, usize> {
-        self.graph.degree_distribution()
+        self.graph().degree_distribution()
     }
 
     /// Returns true when every chord is reachable from every other chord.
     pub fn is_connected(&self) -> bool {
-        self.graph.is_connected()
+        self.graph().is_connected()
     }
 
     /// Iterate both orientations of every edge in ascending index order.
     pub fn arcs(&self) -> impl Iterator<Item = (usize, usize)> + '_ {
-        self.graph.arcs()
+        self.graph().arcs()
     }
 
     /// Iterate two-step walks from an indexed chord, including returns.
     pub fn two_step_walks(&self, source: usize) -> Option<impl Iterator<Item = [usize; 3]> + '_> {
-        self.graph.two_step_walks(source)
+        self.graph().two_step_walks(source)
     }
 }
 

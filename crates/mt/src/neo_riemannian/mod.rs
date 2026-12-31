@@ -1,4 +1,5 @@
 use crate::chord::{Chord, Number, Quality};
+use crate::harmony::ChordSpace;
 use crate::note::{transpose_pitch_class, Pitch};
 
 /// A neo-Riemannian operation on a triad.
@@ -68,6 +69,37 @@ pub fn transform(chord: &Chord, op: NROperation) -> Result<Chord, NRError> {
         new_quality,
         Number::Triad,
     ))
+}
+
+/// Connect all 24 major and minor triads by individual P, L and R operations.
+/// Roots follow pitch-class order from C, major before minor at each root,
+/// with the canonical spellings of [Pitch::from_u8]. Use [transform] to
+/// select a particular operation. All three operations are involutions.
+///
+/// This vocabulary spans keys. For degrees in one key including its
+/// diminished triad, see [crate::harmony::CommonPracticeSpace].
+pub fn triad_space() -> ChordSpace<Chord> {
+    let chords: Vec<_> = (0..12)
+        .flat_map(|pc| {
+            [Quality::Major, Quality::Minor]
+                .map(|quality| Chord::new(Pitch::from_u8(pc), quality, Number::Triad))
+        })
+        .collect();
+    let mut edges = Vec::new();
+    for (i, source) in chords.iter().enumerate() {
+        // Each operation exchanges qualities. Visit each edge from its major end.
+        if source.quality() == Quality::Major {
+            for op in [NROperation::P, NROperation::L, NROperation::R] {
+                let target = transform(source, op).expect("major triad");
+                let j = chords
+                    .iter()
+                    .position(|chord| *chord == target)
+                    .expect("canonical minor triad");
+                edges.push((i, j));
+            }
+        }
+    }
+    ChordSpace::from_edges(chords, &edges).expect("distinct major and minor endpoints")
 }
 
 /// Apply a chain of neo-Riemannian transformations.
