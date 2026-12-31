@@ -21,6 +21,10 @@ Checked 31 December 2026. The locked tree resolves one registry `music-comp-disc
 | M4 · Exact time, 06 | [PositiveRatio](https://github.com/music-comp/discrete-maths/blob/8aa82260acb8352100c041dd85f25df7531a9b37/src/ratio.rs) exists. A zero score origin, exact span arithmetic, subdivision and grouped bars are needs in [Project06](https://github.com/music-comp/discrete-maths/blob/e43a4f3cd72fd36abd2e0343357dcfadb3b6e0a1/project06-rhythm/project-plan.md) Arcs01 and 03, still planned. | Interpret note values, notation, beat units, accent, rests and ties. Wait for verified provider contracts. No local fraction type, tick arithmetic or floating-point stand-in. |
 | M5 · Events, 07–08 | [Sequence](https://github.com/music-comp/discrete-maths/blob/8aa82260acb8352100c041dd85f25df7531a9b37/src/sequence.rs) supplies grouping and index pairs. Project06 Arc04 proposes alignment and coincidences. Arc02 owns tempo conversion if used. Confirm coverage for interval boundaries, overlaps and simultaneous events. | Preserve player, attack, continuation, release, source order and spelling. A score-only study need not depend on elapsed time. Any missing generic span query goes upstream. |
 
+## Harmonic spaces in Arc00
+
+[Slice05](arc00-chord-stacks/slice05-harmonic-spaces/artifacts/findings.md) consumes the 0.2.0 [graph provider](https://github.com/music-comp/discrete-maths/blob/8aa82260acb8352100c041dd85f25df7531a9b37/src/graph.rs) for checking endpoints, testing pairs, adjacency, induced subgraphs, distances and paths. [Finite sets](https://github.com/music-comp/discrete-maths/blob/8aa82260acb8352100c041dd85f25df7531a9b37/src/finite.rs) supply combinations and single exchanges. M1 supplies cyclic distance. The musical policy chooses degrees, compatible pairings, permissible pitch changes and root intervals. No new general operation was needed.
+
 ## When a gap appears
 
 1. In the owning ledger identify the blocked musical example, smallest missing operation, units, bounds, order, equality, error cases and literal expected result. Record which existing provider APIs were checked and why they are insufficient.

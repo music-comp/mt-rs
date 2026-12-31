@@ -27,6 +27,10 @@ Give the same D minor seventh to a composer and an analyst. The composer entered
 
 [Slice04](slice04-voice-recipes/slice-plan.md) implements Duncan’s request to use the deeper representation across all audited generators. The [route review and fourth reading](slice04-voice-recipes/artifacts/findings.md) record the separate content and construction traits, the borrowing contract, the changed parser and recognition behaviour, and the external client. Preserve the observations when a construction is unknown.
 
+## Harmonic spaces
+
+[Slice05](slice05-harmonic-spaces/slice-plan.md) separates the choice of members from the relation between them. Use the [two comparisons](slice05-harmonic-spaces/artifacts/findings.md) to change one choice at a time. Preserve specialist pairings, projections and voicing operations.
+
 ## Research questions after the first slice
 
 Which constructions share the same content? Which also preserve spelled pitches, attainable basses, voice identity or held dyads? Enumerate *all* admissible traversals before interpreting a preferred traversal as unique. Define what adjacency means before generalising a space. The [formal OTH dyad graph](../../project09-dyad-space-and-remaining-maths/project-plan.md) encodes a specific pairing rule. A graph of shared tones or a graph of one-semitone motion can answer different questions on the same vertices.

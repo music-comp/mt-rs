@@ -1,0 +1,16 @@
+[package]
+name = "harmonic-space-consumer"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+music-comp-mt = { path = "../../../../../../../target/package/music-comp-mt-0.9.0", features = ["serde"] }
+released = { package = "music-comp-mt", version = "=0.9.0", features = ["serde"] }
+serde_json = "1"
+
+[[example]]
+name = "neighbours_of_c"
+path = "../../../../../../../target/package/music-comp-mt-0.9.0/examples/neighbours_of_c.rs"
