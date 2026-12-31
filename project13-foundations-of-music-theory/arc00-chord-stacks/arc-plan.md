@@ -21,7 +21,11 @@ Give the same D minor seventh to a composer and an analyst. The composer entered
 
 ## Construction audit
 
-[Slice02](slice02-construction-audit/slice-plan.md) traces the path from musical input to sounding notes. The [audit](slice02-construction-audit/artifacts/audit.md) reopens A00-02. Named chords still acquire their written steps after selection from a semitone table. Require a single source for each generated recipe and trace every client back to it. Preserve the meaning of independent voices and observations. The proposed migration and the separate recognition findings await review.
+[Slice02](slice02-construction-audit/slice-plan.md) traced the path from musical input to sounding notes. The [audit](slice02-construction-audit/artifacts/audit.md) reopened A00-02 when named chords still acquired their written steps after selection from a semitone table.
+
+## Shared voice recipes and developer access
+
+[Slice04](slice04-voice-recipes/slice-plan.md) implements Duncan’s request to use the deeper representation across all audited generators. The [route review and fourth reading](slice04-voice-recipes/artifacts/findings.md) record the separate content and construction traits, the borrowing contract, the changed parser and recognition behaviour, and the external client. Preserve the observations when a construction is unknown.
 
 ## Research questions after the first slice
 

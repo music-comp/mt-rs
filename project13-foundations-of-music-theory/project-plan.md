@@ -1,6 +1,6 @@
 ---
 project: project13-foundations-of-music-theory
-version: '1.3'
+version: '1.4'
 status: active
 depends-on: ["music-comp-mt 0.9.0 baseline", "music-comp-discrete-maths 0.2.0 baseline", "discrete-maths Project06 for musical time"]
 related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration", "project11-musical-transport"]
@@ -18,6 +18,8 @@ Start with representations and symbols that let a musician express and compare c
 
 In [Which notes follow C?](arc00-chord-stacks/slice03-shared-language/artifacts/one-voicing.md) three sets of instructions give the same four players exactly the same notes. One edit reveals three different predictions. Use this as a practical test of what the shared representation must remember.
 
+The [library implementation and downstream study](arc00-chord-stacks/slice04-voice-recipes/artifacts/findings.md) add a fourth construction. It matches the chain of thirds on both observations. Retaining the instructions still distinguishes them. Use PitchContent for common evidence, ToRecipe for supplied constructions and borrowed recipes for inspection.
+
 ## The note that stayed
 
 Hold F4. Below it play B3, then C♭4. On a piano in twelve-tone equal temperament the lower key stays put. Why would a composer change the name of a note while a player keeps a finger on the same key?
@@ -34,7 +36,7 @@ Each arc delivers one useful capability in the library and a reproducible lesson
 
 ## Roadmap
 
-**Prerequisite · [Arc00 · Chord stacks](arc00-chord-stacks/arc-plan.md).** Before the teaching sequence, supply the library that the reader can experiment with. The [first result](arc00-chord-stacks/slice01-shared-construction/artifacts/findings.md) connects a D minor seventh to a quintal spelling and the G dominant seventh to the opening B/C♭ question. Use the stack for construction throughout the series. Preserve the evidence for each reading, including the original parts.
+**Prerequisite · [Arc00 · Chord stacks](arc00-chord-stacks/arc-plan.md).** Before the teaching sequence, supply the library that the reader can experiment with. The [first result](arc00-chord-stacks/slice01-shared-construction/artifacts/findings.md) connects a D minor seventh to a quintal spelling and the G dominant seventh to the opening B/C♭ question. Use voice recipes throughout the series, with stacks for successive intervals. Preserve the evidence for each reading, including the original parts.
 
 The source destinations below are relative to `crates/mt/src/`. Each increment includes the relevant public interface, tests, rustdoc, a runnable study in `crates/mt/examples/` and its entry in `docs/examples.md`. Extend an existing study where it teaches the same lesson.
 

@@ -1,0 +1,10 @@
+48 named C inputs, 35 distinct semitone recipes, 35 read back in order, 35 recovered by identify with original root and recipe
+suspended fourth + ninth -> [0, 5, 7], Roman label I
+C Eb G Bb D -> Ok(Chord { recipe: Recipe { voices: [Start(Note { pitch: Pitch { letter: C, accidental: 0 }, octave: 4 }), From { voice: 0, step: StackStep { letters: Some(2), semitones: 3 } }, From { voice: 1, step: StackStep { letters: Some(2), semitones: 4 } }, From { voice: 2, step: StackStep { letters: Some(2), semitones: 3 } }, From { voice: 3, step: StackStep { letters: Some(2), semitones: 4 } }], system: None }, intervals: [Interval { semitone_count: 3, quality: Minor, number: Third, step: None }, Interval { semitone_count: 4, quality: Major, number: Third, step: None }, Interval { semitone_count: 3, quality: Minor, number: Third, step: None }, Interval { semitone_count: 4, quality: Major, number: Third, step: None }], quality: Minor, number: Ninth, inversion: 0 }), identify returns 1 candidates
+released 0.9.0 -> Err(UnknownIntervalPattern([3, 4, 3, 4]))
+C major ninth ordered parse succeeds = true, identify returns 1 candidates
+C<5> -> D7sus4/C -> "D" Suspended4 Seventh inversion 3
+1176 diatonic results readable by recipe and matching registered alternate scale degrees
+456 selected open voicings agree at octave 3
+fourths [4, 4, 4] -> [60, 64, 68, 72], cardinality 3, set result Err(DuplicatePitchClasses)
+C E as OTH input -> C[4 b2], explicit third -> Err(Family)
