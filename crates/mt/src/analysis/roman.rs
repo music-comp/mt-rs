@@ -39,7 +39,7 @@ pub fn roman_numeral(key_tonic: Pitch, key_mode: Mode, chord: &Chord) -> Option<
         Quality::Suspended2 | Quality::Suspended4 => ROMAN_UPPER[idx],
     };
 
-    let suffix = match (&chord.quality(), &chord.number()) {
+    let suffix = match (&chord.quality(), &chord.realised_number()) {
         (Quality::Diminished, Number::Triad) => "°",
         (Quality::Diminished, Number::Seventh) => "°7",
         (Quality::HalfDiminished, Number::Seventh) => "ø7",
@@ -59,6 +59,6 @@ pub fn roman_numeral(key_tonic: Pitch, key_mode: Mode, chord: &Chord) -> Option<
         degree,
         label,
         quality: chord.quality(),
-        number: chord.number(),
+        number: chord.realised_number(),
     })
 }

@@ -1,6 +1,7 @@
 //! Generating stacks and named chords.
 //!
-//! Use [Stack] for an arbitrary sequence of intervals and [Chord] for the
+//! Use [Recipe] for independent starts, branches and interleaved voices,
+//! [Stack] for an arbitrary sequence of intervals and [Chord] for the
 //! established vocabulary of qualities, extensions and inversions. Recover
 //! its recipe with [Chord::stack]. A system label is optional.
 //!
@@ -19,13 +20,16 @@
 //! ```
 
 mod errors;
+mod named;
 mod number;
 mod quality;
+mod recipe;
 pub(crate) mod stack;
 
 pub use errors::ChordError;
 pub use number::Number;
 pub use quality::Quality;
+pub use recipe::{Recipe, RecipeError, Voice};
 pub use stack::{Construction, HarmonicSystem, Stack, StackError, StackStep};
 
 use crate::interval::Interval;
@@ -33,26 +37,40 @@ use crate::note::{Note, NoteError, NoteLetter, Notes, Pitch};
 use music_comp_discrete_maths::cyclic::{forward_gap, translate_with_carry};
 use Number::Triad;
 
-/// A chord.
+/// A named generating recipe with a requested quality, extension and inversion.
+/// The legacy interval view is derived when the recipe changes.
 #[derive(Debug, Clone, PartialEq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct Chord {
-    root: Pitch,
-    octave: u8,
+    recipe: Recipe,
     intervals: Vec<Interval>,
     quality: Quality,
     number: Number,
     inversion: u8,
 }
 
+#[cfg(feature = "serde")]
+impl serde::Serialize for Chord {
+    fn serialize<S: serde::Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
+        use serde::ser::SerializeStruct;
+        let mut wire = serializer.serialize_struct("Chord", 6)?;
+        wire.serialize_field("root", &self.root())?;
+        wire.serialize_field("octave", &self.octave())?;
+        wire.serialize_field("intervals", &self.intervals)?;
+        wire.serialize_field("quality", &self.quality)?;
+        wire.serialize_field("number", &self.number)?;
+        wire.serialize_field("inversion", &self.inversion)?;
+        wire.end()
+    }
+}
+
 impl Chord {
     /// Return the root pitch spelling.
     pub fn root(&self) -> Pitch {
-        self.root
+        self.recipe.first().pitch
     }
     /// Return the written bass/root octave.
     pub fn octave(&self) -> u8 {
-        self.octave
+        self.recipe.first().octave
     }
     /// Return the chord quality.
     pub fn quality(&self) -> Quality {
@@ -66,29 +84,29 @@ impl Chord {
     pub fn inversion(&self) -> u8 {
         self.inversion
     }
-    /// Return the ordered compound interval recipe.
+    /// Return the legacy semitone-based intervals between successive tones.
+    /// Use [Self::stack] to retain written interval families.
     pub fn intervals(&self) -> &[Interval] {
         &self.intervals
     }
 
     /// Replace the root spelling.
     pub fn set_root(&mut self, root: Pitch) {
-        self.root = root;
+        self.recipe.set_first(Note::new(root, self.octave()));
     }
     /// Replace the written bass/root octave.
     pub fn set_octave(&mut self, octave: u8) {
-        self.octave = octave;
+        self.recipe.set_first(Note::new(self.root(), octave));
     }
     /// Replace chord kind and rebuild its canonical intervals.
     pub fn set_kind(&mut self, quality: Quality, number: Number) {
-        self.quality = quality;
-        self.number = number;
-        self.intervals = Self::chord_intervals(quality, number);
-        self.set_inversion(self.inversion);
+        let octave = self.octave();
+        *self = Self::with_inversion(self.root(), quality, number, self.inversion);
+        self.set_octave(octave);
     }
     /// Replace inversion, reducing it modulo the available chord tones.
     pub fn set_inversion(&mut self, inversion: u8) {
-        let count = self.intervals.len() as u32 + 1;
+        let count = self.recipe.voices().len() as u32;
         self.inversion = translate_with_carry(count, 0, inversion.into())
             .expect("a named chord has at least its root")
             .1 as u8;
@@ -96,7 +114,7 @@ impl Chord {
 
     /// Return pitch classes in chord-tone order, retaining extension duplicates.
     pub fn pitch_classes_in_chord_order(&self) -> Vec<u8> {
-        let mut tones = self.stack().pitch_classes();
+        let mut tones = self.recipe.pitch_classes();
         tones.rotate_left(self.inversion as usize);
         tones
     }
@@ -106,19 +124,26 @@ impl Chord {
     /// Use [Stack::pitches] for exact spelling. Legacy rendering simplifies
     /// alterations beyond a single sharp or flat.
     pub fn stack(&self) -> Stack {
-        let steps = self.intervals.iter().enumerate().map(|(index, interval)| {
-            let letters = match (self.quality, index) {
-                (Quality::Suspended2, 0) | (Quality::Suspended4, 1) => 1,
-                (Quality::Suspended4, 0) | (Quality::Suspended2, 1) => 3,
-                _ => 2,
-            };
-            StackStep::new(letters, i16::from(interval.semitone_count))
-        });
-        Stack::new(self.root, steps).expect("all chord recipes have at least one step")
+        self.recipe.as_stack().expect("named recipes are chains").0
+    }
+
+    /// The generating instructions in root position at a written octave.
+    /// Ignores inversion. [Notes::notes] returns the legacy inverted
+    /// realisation with simplified spelling.
+    pub fn recipe(&self, root_octave: u8) -> Recipe {
+        let mut recipe = self.recipe.clone();
+        recipe.set_first(Note::new(self.root(), root_octave));
+        recipe
+    }
+
+    /// The realised extension. Unavailable suspended extensions retain
+    /// the requested [Self::number] but sound as unextended suspensions.
+    pub fn realised_number(&self) -> Number {
+        named::realised_number(self.quality, self.number)
     }
 
     pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
-        self.stack().legacy_pitches(1)
+        self.recipe.legacy_pitches(1)
     }
 
     /// Create a new chord.
@@ -128,10 +153,15 @@ impl Chord {
 
     /// Create a new chord with a given inversion.
     pub fn with_inversion(root: Pitch, quality: Quality, number: Number, inversion: u8) -> Self {
-        let intervals = Self::chord_intervals(quality, number);
-        let mut chord = Chord {
-            root,
-            octave: 4,
+        let stack =
+            Stack::new(root, named::steps(quality, number).iter().copied()).expect("named recipe");
+        Self::from_named_stack(stack, quality, number, inversion)
+    }
+
+    fn from_named_stack(stack: Stack, quality: Quality, number: Number, inversion: u8) -> Self {
+        let intervals = named::intervals(stack.steps());
+        let mut chord = Self {
+            recipe: stack.recipe(4),
             intervals,
             quality,
             number,
@@ -141,6 +171,22 @@ impl Chord {
         chord
     }
 
+    // A scale supplies its own written thirds. Keep the original moves and
+    // use the catalogue only for naming. Degree reports prefer MajorSeventh.
+    pub(crate) fn diatonic(stack: Stack) -> Option<Self> {
+        let pattern = named::patterns()
+            .iter()
+            .find(|p| p.steps == stack.steps())?;
+        let number = match (pattern.quality, pattern.number) {
+            (Quality::Major, Number::Seventh) => Number::MajorSeventh,
+            (_, number) => number,
+        };
+        Some(Self::from_named_stack(stack, pattern.quality, number, 0))
+    }
+
+    /// Read named tones in generating order, measuring consecutive upward
+    /// pitch-class gaps. Enharmonic input is accepted. The result uses the
+    /// named spelling from the first pitch.
     ///
     /// # Errors
     ///
@@ -173,146 +219,118 @@ impl Chord {
         Chord::from_interval(notes[0], &intervals)
     }
 
+    /// Read adjacent upward semitone counts in generating order. Aliases
+    /// prefer major over dominant, diminished over half-diminished, and
+    /// Seventh over MajorSeventh when both describe the same construction.
     ///
     /// # Errors
     ///
     /// Returns [`ChordError::UnknownIntervalPattern`] when the complete
     /// interval slice does not match a recognized chord pattern.
     pub fn from_interval(root: Pitch, interval: &[u8]) -> Result<Self, ChordError> {
-        use Number::*;
-        use Quality::*;
-        let (quality, number) = match *interval {
-            [4, 3] => (Major, Triad),
-            [3, 4] => (Minor, Triad),
-            [2, 5] => (Suspended2, Triad),
-            [5, 2] => (Suspended4, Triad),
-            [4, 4] => (Augmented, Triad),
-            [3, 3] => (Diminished, Triad),
-            [4, 3, 4] => (Major, Seventh),
-            [3, 4, 3] => (Minor, Seventh),
-            [4, 4, 2] => (Augmented, Seventh),
-            [4, 4, 3] => (Augmented, MajorSeventh),
-            [3, 3, 3] => (Diminished, Seventh),
-            [3, 3, 4] => (HalfDiminished, Seventh),
-            [3, 4, 4] => (Minor, MajorSeventh),
-            [4, 3, 3] => (Dominant, Seventh),
-            [2, 5, 3] => (Suspended2, Seventh),
-            [5, 2, 3] => (Suspended4, Seventh),
-            [4, 3, 3, 4] => (Dominant, Ninth),
-            [4, 3, 4, 3] => (Major, Ninth),
-            [4, 3, 3, 4, 3] => (Dominant, Eleventh),
-            [4, 3, 4, 3, 3] => (Major, Eleventh),
-            [3, 4, 3, 4, 3] => (Minor, Eleventh),
-            [4, 3, 3, 4, 3, 4] => (Dominant, Thirteenth),
-            [4, 3, 4, 3, 3, 4] => (Major, Thirteenth),
-            [3, 4, 3, 4, 3, 4] => (Minor, Thirteenth),
-            _ => return Err(ChordError::UnknownIntervalPattern(interval.to_vec())),
-        };
-        Ok(Self::new(root, quality, number))
+        let pattern = named::patterns()
+            .iter()
+            .find(|p| p.gaps == interval)
+            .ok_or_else(|| ChordError::UnknownIntervalPattern(interval.to_vec()))?;
+        Ok(Self::new(root, pattern.quality, pattern.number))
     }
 
-    /// Identify possible chords from a set of pitches.
+    /// Identify named recipes from three through seven pitches. Rooted
+    /// comparison ignores input order after the bass but keeps multiplicity.
+    /// Return candidates in input root order, then catalogue order. Aliases
+    /// use the same preferred names as [Self::from_interval].
     /// Tries each pitch as the potential root and determines inversion
     /// from which chord tone is in the bass (first input pitch).
     pub fn identify(pitches: &[Pitch]) -> Vec<Chord> {
-        if pitches.len() < 2 {
+        if !(3..=7).contains(&pitches.len()) {
             return vec![];
         }
-
-        let pcs: Vec<u8> = pitches.iter().map(|p| p.as_u8()).collect();
-        let n = pcs.len();
-        let mut results = Vec::new();
-
-        for root_idx in 0..n {
-            let root = pitches[root_idx];
-            let root_pc = pcs[root_idx];
-
-            let others: Vec<_> = pcs
-                .iter()
-                .enumerate()
-                .filter(|(index, _)| *index != root_idx)
-                .map(|(_, &pc)| u32::from(pc))
-                .collect();
-            let steps: Vec<_> =
-                music_comp_discrete_maths::finite::rooted_steps(12, u32::from(root_pc), &others)
-                    .expect("positive period")
-                    .into_iter()
-                    .map(|step| u8::try_from(step).expect("step below twelve"))
-                    .collect();
-
-            if let Ok(chord) = Self::from_interval(root, &steps) {
-                // Determine inversion: which chord tone is the bass (first input pitch)?
-                let bass_pc = pcs[0];
-                let root_chord = Self::new(root, chord.quality, chord.number);
-                let chord_pcs = root_chord.pitch_classes_in_chord_order();
-                let inversion = chord_pcs.iter().position(|&pc| pc == bass_pc).unwrap_or(0);
-
-                let mut chord = chord;
-                chord.inversion = inversion as u8;
-                results.push(chord);
+        let pcs: Vec<_> = pitches.iter().map(Pitch::as_u8).collect();
+        let mut matches = Vec::new();
+        for (index, &root) in pitches.iter().enumerate() {
+            let signature = named::signature(&pcs, index);
+            for pattern in named::patterns().iter().filter(|p| p.rooted == signature) {
+                let mut chord = Self::new(root, pattern.quality, pattern.number);
+                let tones = chord.recipe.pitch_classes();
+                let bass = tones
+                    .iter()
+                    .position(|&pc| pc == pcs[0])
+                    .expect("same rooted content");
+                chord.set_inversion(bass as u8);
+                matches.push(chord);
             }
         }
-
-        results
+        matches
     }
 
+    /// Legacy semitone intervals in generating order, derived from the
+    /// written recipe. Use [Self::stack] for the actual staff displacements.
     pub fn chord_intervals(quality: Quality, number: Number) -> Vec<Interval> {
+        named::intervals(named::steps(quality, number))
+    }
+
+    /// Read an exact compact lead-sheet symbol from the named catalogue.
+    /// Supports 7, maj7, m7, dim7, m7b5, m(maj7), dim(maj7), 7(#5),
+    /// maj7(#5), 7sus2, 7sus4 and the major, minor and dominant forms
+    /// of 9, 11 and 13. A slash bass matches by pitch class. This recovers
+    /// content and bass, with no claim about the original generating order.
+    ///
+    /// # Errors
+    /// Returns [ChordError::InvalidRegex] for unsupported suffixes, malformed
+    /// pitches or a bass outside the chord. No default quality is assumed.
+    pub fn from_jazz(input: &str) -> Result<Self, ChordError> {
         use Number::*;
         use Quality::*;
-        match (&quality, &number) {
-            // Unextended chords, including triads and suspended chords
-            (Major, Triad) | (Dominant, Triad) => Interval::from_semitones(&[4, 3]),
-            (Minor, Triad) => Interval::from_semitones(&[3, 4]),
-            (Suspended2, Triad) => Interval::from_semitones(&[2, 5]),
-            (Suspended4, Triad) => Interval::from_semitones(&[5, 2]),
-            (Augmented, Triad) => Interval::from_semitones(&[4, 4]),
-            (Diminished, Triad) | (HalfDiminished, Triad) => Interval::from_semitones(&[3, 3]),
-            // Sevenths
-            (Major, Seventh) | (Major, MajorSeventh) => Interval::from_semitones(&[4, 3, 4]),
-            (Minor, Seventh) => Interval::from_semitones(&[3, 4, 3]),
-            (Augmented, Seventh) => Interval::from_semitones(&[4, 4, 2]),
-            (Augmented, MajorSeventh) => Interval::from_semitones(&[4, 4, 3]),
-            (Diminished, Seventh) => Interval::from_semitones(&[3, 3, 3]),
-            (HalfDiminished, Seventh) => Interval::from_semitones(&[3, 3, 4]),
-            (Minor, MajorSeventh) => Interval::from_semitones(&[3, 4, 4]),
-            (Dominant, Seventh) => Interval::from_semitones(&[4, 3, 3]),
-            // Dominant MajorSeventh is musically the same as Major Seventh
-            (Dominant, MajorSeventh) => Interval::from_semitones(&[4, 3, 4]),
-            (Diminished, MajorSeventh) | (HalfDiminished, MajorSeventh) => {
-                Interval::from_semitones(&[3, 3, 5])
-            }
-            // Ninths
-            (Dominant, Ninth) => Interval::from_semitones(&[4, 3, 3, 4]),
-            (Major, Ninth) => Interval::from_semitones(&[4, 3, 4, 3]),
-            (Minor, Ninth) => Interval::from_semitones(&[3, 4, 3, 4]),
-            (Augmented, Ninth) => Interval::from_semitones(&[4, 4, 2, 4]),
-            (Diminished, Ninth) => Interval::from_semitones(&[3, 3, 3, 5]),
-            (HalfDiminished, Ninth) => Interval::from_semitones(&[3, 3, 4, 4]),
-            // Elevenths
-            (Dominant, Eleventh) => Interval::from_semitones(&[4, 3, 3, 4, 3]),
-            (Major, Eleventh) => Interval::from_semitones(&[4, 3, 4, 3, 3]),
-            (Minor, Eleventh) => Interval::from_semitones(&[3, 4, 3, 4, 3]),
-            (Augmented, Eleventh) => Interval::from_semitones(&[4, 4, 2, 4, 3]),
-            (Diminished, Eleventh) => Interval::from_semitones(&[3, 3, 3, 5, 3]),
-            (HalfDiminished, Eleventh) => Interval::from_semitones(&[3, 3, 4, 4, 3]),
-            // Thirteenths
-            (Dominant, Thirteenth) => Interval::from_semitones(&[4, 3, 3, 4, 3, 4]),
-            (Major, Thirteenth) => Interval::from_semitones(&[4, 3, 4, 3, 3, 4]),
-            (Minor, Thirteenth) => Interval::from_semitones(&[3, 4, 3, 4, 3, 4]),
-            (Augmented, Thirteenth) => Interval::from_semitones(&[4, 4, 2, 4, 3, 4]),
-            (Diminished, Thirteenth) => Interval::from_semitones(&[3, 3, 3, 5, 3, 4]),
-            (HalfDiminished, Thirteenth) => Interval::from_semitones(&[3, 3, 4, 4, 3, 4]),
-            // Suspended sevenths
-            (Suspended2, Seventh) => Interval::from_semitones(&[2, 5, 3]),
-            (Suspended4, Seventh) => Interval::from_semitones(&[5, 2, 3]),
-            // Other suspended extensions fall back to the unextended suspended chord.
-            (Suspended2, _) => Interval::from_semitones(&[2, 5]),
-            (Suspended4, _) => Interval::from_semitones(&[5, 2]),
+        let input = input.trim();
+        let (head, bass) = match input.split_once('/') {
+            Some((head, bass)) => (
+                head,
+                Some(Pitch::try_parse(bass).ok_or(ChordError::InvalidRegex)?),
+            ),
+            None => (input, None),
+        };
+        let (root, prefix) = Pitch::from_regex(head).map_err(|_| ChordError::InvalidRegex)?;
+        let (quality, number) = match &head[prefix.end()..] {
+            "7" => (Dominant, Seventh),
+            "maj7" => (Major, MajorSeventh),
+            "m7" => (Minor, Seventh),
+            "dim7" => (Diminished, Seventh),
+            "m7b5" => (HalfDiminished, Seventh),
+            "m(maj7)" => (Minor, MajorSeventh),
+            "dim(maj7)" => (Diminished, MajorSeventh),
+            "7(#5)" => (Augmented, Seventh),
+            "maj7(#5)" => (Augmented, MajorSeventh),
+            "7sus2" => (Suspended2, Seventh),
+            "7sus4" => (Suspended4, Seventh),
+            "9" => (Dominant, Ninth),
+            "m9" => (Minor, Ninth),
+            "maj9" => (Major, Ninth),
+            "11" => (Dominant, Eleventh),
+            "m11" => (Minor, Eleventh),
+            "maj11" => (Major, Eleventh),
+            "13" => (Dominant, Thirteenth),
+            "m13" => (Minor, Thirteenth),
+            "maj13" => (Major, Thirteenth),
+            _ => return Err(ChordError::InvalidRegex),
+        };
+        let mut chord = Self::new(root, quality, number);
+        if let Some(bass) = bass {
+            let index = chord
+                .recipe
+                .pitch_classes()
+                .iter()
+                .position(|&pc| pc == bass.as_u8())
+                .ok_or(ChordError::InvalidRegex)?;
+            chord.set_inversion(index as u8);
         }
-        .unwrap()
+        Ok(chord)
     }
 
     /// Parse a chord from a symbolic prefix, with an optional slash inversion or bass note.
+    ///
+    /// Compact jazz extensions use [Self::from_jazz] and its strict slash bass.
+    /// Unavailable compact alterations, added tones and sixths return an error.
+    /// The following permissive rules apply to the traditional word grammar.
     ///
     /// Leading and trailing whitespace around the complete input is ignored. The first slash
     /// ends the chord prefix; the root is read first, quality is recognized at the beginning of
@@ -330,7 +348,8 @@ impl Chord {
     /// # Errors
     ///
     /// Returns [`ChordError::InvalidRegex`] when the
-    /// root prefix is not a pitch. Physical note generation errors are reported later by
+    /// root prefix is not a pitch or a compact jazz extension is unsupported.
+    /// Physical note generation errors are reported later by
     /// [`Notes::notes`], not by this method.
     pub fn from_regex(string: &str) -> Result<Self, ChordError> {
         let input = string.trim();
@@ -340,6 +359,20 @@ impl Chord {
             NoteError::InvalidPitch => ChordError::InvalidRegex,
             other => ChordError::Note(other),
         })?;
+
+        let suffix = &head[pitch_match.end()..];
+        if !suffix.contains(char::is_whitespace)
+            && (suffix.contains('(')
+                || suffix.starts_with("add")
+                || suffix.starts_with(|c: char| c.is_ascii_digit())
+                || ["maj", "m", "dim", "aug"].iter().any(|prefix| {
+                    suffix
+                        .strip_prefix(prefix)
+                        .is_some_and(|s| s.starts_with(|c: char| c.is_ascii_digit()))
+                }))
+        {
+            return Self::from_jazz(input);
+        }
 
         let bass_note_result = if let Some(slash) = slash_option {
             Pitch::from_regex(input[slash + 1..].trim())
@@ -352,7 +385,7 @@ impl Chord {
             None
         };
 
-        let quality_input = &head[pitch_match.end()..];
+        let quality_input = suffix;
         let (quality, quality_match_option) = Quality::from_regex(quality_input)?;
 
         let number = if let Some(quality_match) = quality_match_option {
@@ -399,7 +432,7 @@ impl Notes for Chord {
             forward_gap(12, pair[0].as_u8().into(), pair[1].as_u8().into())
                 .expect("canonical pitch classes") as i16
         });
-        stack::place(&tones, self.octave, gaps).map_err(ChordError::Note)
+        stack::place(&tones, self.octave(), gaps).map_err(ChordError::Note)
     }
 }
 
@@ -428,23 +461,18 @@ impl<'de> serde::Deserialize<'de> for Chord {
 
         use serde::de::Error as _;
         let wire = Wire::deserialize(deserializer)?;
-        let canonical = Chord::chord_intervals(wire.quality, wire.number);
-        if wire.intervals != canonical {
+        let mut chord = Self::new(wire.root, wire.quality, wire.number);
+        if wire.intervals != chord.intervals {
             return Err(D::Error::custom("chord intervals do not match its kind"));
         }
-        if usize::from(wire.inversion) > canonical.len() {
+        if usize::from(wire.inversion) > chord.intervals.len() {
             return Err(D::Error::custom(
                 "chord inversion is outside its tone count",
             ));
         }
-        Ok(Self {
-            root: wire.root,
-            octave: wire.octave,
-            intervals: wire.intervals,
-            quality: wire.quality,
-            number: wire.number,
-            inversion: wire.inversion,
-        })
+        chord.set_octave(wire.octave);
+        chord.set_inversion(wire.inversion);
+        Ok(chord)
     }
 }
 

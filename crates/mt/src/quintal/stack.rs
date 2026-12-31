@@ -167,8 +167,8 @@ impl PcStack {
             }
         }
 
-        let [a, b, c] = Stack::walk_classes(root_pc, intervals.map(|s| kind.step(s)));
-        let pitch_classes_in_stack_order = [root_pc, a, b, c];
+        let pitch_classes_in_stack_order =
+            crate::chord::Recipe::four_classes(root_pc, intervals.map(|s| kind.step(s)));
 
         Self::new(kind, pitch_classes_in_stack_order)
     }

@@ -1,3 +1,4 @@
+use crate::chord::{Recipe, StackStep, Voice};
 use crate::note::{Note, NoteLetter, Pitch};
 use crate::scale::{Direction, Mode, Scale, ScaleType};
 
@@ -136,6 +137,35 @@ pub fn realize(
     key_tonic: Pitch,
     key_mode: Mode,
 ) -> Result<Vec<Realization>, FiguredBassError> {
+    let recipes = recipes(bass_notes, figures, key_tonic, key_mode)?;
+    Ok(recipes
+        .into_iter()
+        .map(|recipe| {
+            let mut notes = recipe
+                .notes()
+                .expect("validated figure spellings and registers")
+                .into_iter();
+            Realization {
+                bass: notes.next().expect("bass starts each recipe"),
+                upper_voices: notes.collect(),
+            }
+        })
+        .collect())
+}
+
+/// Resolve the key and shorthand as in [realize], retaining every upper
+/// voice's directed interval from position zero (the given bass).
+/// Replaying with a new bass keeps the resolved intervals. Call this
+/// function again to interpret the figures in a new key.
+///
+/// # Errors
+/// Returns the same validation and written register errors as [realize].
+pub fn recipes(
+    bass_notes: &[Note],
+    figures: &[Vec<Figure>],
+    key_tonic: Pitch,
+    key_mode: Mode,
+) -> Result<Vec<Recipe>, FiguredBassError> {
     if bass_notes.len() != figures.len() {
         return Err(FiguredBassError::LengthMismatch {
             bass_notes: bass_notes.len(),
@@ -181,7 +211,8 @@ pub fn realize(
 
     for (bass_index, (bass, figure_list)) in bass_notes.iter().zip(figures).enumerate() {
         let intervals = resolve_figures(figure_list);
-        let mut upper_voices = Vec::with_capacity(intervals.len());
+        let mut voices = Vec::with_capacity(intervals.len() + 1);
+        voices.push(Voice::Start(bass.clone()));
         for (interval, delta) in intervals {
             // Figure intervals are nonzero after validation.
             let (carry, position) = music_comp_discrete_maths::cyclic::translate_with_carry(
@@ -193,7 +224,6 @@ pub fn realize(
             let letter_index = u8::try_from(position).expect("a letter index is below seven");
             let octave =
                 i32::from(bass.octave) + i32::try_from(carry).expect("a byte figure fits in i32");
-            let letter = NoteLetter::from_index(letter_index);
             let accidental = key_defaults[usize::from(letter_index)] + i32::from(delta);
 
             if !(-128..=127).contains(&accidental) {
@@ -211,24 +241,20 @@ pub fn realize(
                 });
             }
 
-            let upper = Note::new(Pitch::new(letter, accidental as i8), octave as u8);
-            let bass_semitones = bass.absolute_semitones();
-            let upper_semitones = upper.absolute_semitones();
-            if upper_semitones <= bass_semitones {
+            let step = StackStep::figure(bass.pitch, interval, accidental as i8);
+            if step.semitones <= 0 {
+                let bass_semitones = bass.absolute_semitones();
                 return Err(FiguredBassError::NotAboveBass {
                     bass_index,
                     interval,
                     bass_semitones,
-                    upper_semitones,
+                    upper_semitones: bass_semitones + step.semitones,
                 });
             }
-            upper_voices.push(upper);
+            voices.push(Voice::from_voice(0, step));
         }
 
-        results.push(Realization {
-            bass: bass.clone(),
-            upper_voices,
-        });
+        results.push(Recipe::new(voices).expect("all figures refer to the bass"));
     }
 
     Ok(results)

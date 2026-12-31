@@ -1,10 +1,13 @@
-use crate::chord::{Chord, Number, Quality};
-use crate::note::{pitch_class_distance, Pitch};
-use crate::scale::{Direction, Mode, Scale, ScaleType};
+use crate::chord::{Chord, Number, Quality, Stack, StackStep};
+use crate::note::Pitch;
+use crate::scale::{Direction, Mode, RegisteredScale, Scale, ScaleType};
+use music_comp_discrete_maths::traversal::differences;
 
 /// A chord built on a scale degree with its diatonic context.
+/// Deserialisation checks the degree range and agreement with the embedded
+/// chord. The original scale is unavailable for verifying membership.
 #[derive(Debug, Clone, PartialEq)]
-#[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
+#[cfg_attr(feature = "serde", derive(serde::Serialize))]
 pub struct DiatonicChord {
     /// Scale degree (1-7).
     pub degree: u8,
@@ -42,38 +45,26 @@ fn build_diatonic_chords(tonic: Pitch, mode: Mode, sevenths: bool) -> Vec<Diaton
     };
 
     let scale_notes = scale.spelled_tones();
-    // The ordered scale traversal includes the terminal tonic; use degrees 0..6.
-    let degree_count = scale_notes.len() - 1;
-    let pitch_classes: Vec<u8> = scale_notes
-        .iter()
-        .take(degree_count)
-        .map(|pitch| pitch.as_u8())
-        .collect();
-
-    let mut chords = Vec::new();
-
-    for degree_idx in 0..degree_count {
-        let root = scale_notes[degree_idx];
-
-        // Stack thirds by taking alternate scale degrees from the root.
-        let third_pc = pitch_classes[(degree_idx + 2) % degree_count];
-        let fifth_pc = pitch_classes[(degree_idx + 4) % degree_count];
-
-        let third_interval = pitch_class_distance(root.as_u8(), third_pc);
-        let fifth_interval = pitch_class_distance(root.as_u8(), fifth_pc);
-
-        let (quality, number) = if sevenths {
-            let seventh_pc = pitch_classes[(degree_idx + 6) % degree_count];
-            let seventh_interval = pitch_class_distance(root.as_u8(), seventh_pc);
-            classify_seventh(third_interval, fifth_interval, seventh_interval)
-        } else {
-            (
-                classify_triad(third_interval, fifth_interval),
-                Number::Triad,
-            )
-        };
-
-        let chord = Chord::new(root, quality, number);
+    let degrees = &scale_notes[..7]; // omit the terminal tonic
+    let registered = RegisteredScale::new(degrees.iter().map(Pitch::as_u8), tonic.as_u8().into())
+        .expect("seven distinct diatonic degrees");
+    let mut chords = Vec::with_capacity(7);
+    for (degree_idx, &root) in degrees.iter().enumerate() {
+        let start = i64::from(root.as_u8());
+        let targets = [2, 4, 6].map(|offset| {
+            registered
+                .shift(start, offset)
+                .expect("root is a scale member")
+                .coordinate
+        });
+        let steps = differences(start, targets)
+            .expect("diatonic thirds")
+            .map(|gap| StackStep::third(gap as i16));
+        let count = if sevenths { 3 } else { 2 };
+        let stack = Stack::new(root, steps.into_iter().take(count)).expect("at least two thirds");
+        let chord = Chord::diatonic(stack).expect("catalogue covers the seven diatonic modes");
+        let quality = chord.quality();
+        let number = chord.number();
         chords.push(DiatonicChord {
             degree: (degree_idx + 1) as u8,
             root,
@@ -86,25 +77,37 @@ fn build_diatonic_chords(tonic: Pitch, mode: Mode, sevenths: bool) -> Vec<Diaton
     chords
 }
 
-fn classify_triad(third: u8, fifth: u8) -> Quality {
-    match (third, fifth) {
-        (4, 7) => Quality::Major,
-        (3, 7) => Quality::Minor,
-        (3, 6) => Quality::Diminished,
-        (4, 8) => Quality::Augmented,
-        _ => Quality::Major, // fallback
-    }
-}
-
-fn classify_seventh(third: u8, fifth: u8, seventh: u8) -> (Quality, Number) {
-    match (third, fifth, seventh) {
-        (4, 7, 11) => (Quality::Major, Number::MajorSeventh),
-        (3, 7, 10) => (Quality::Minor, Number::Seventh),
-        (4, 7, 10) => (Quality::Dominant, Number::Seventh),
-        (3, 6, 10) => (Quality::HalfDiminished, Number::Seventh),
-        (3, 6, 9) => (Quality::Diminished, Number::Seventh),
-        (4, 8, 11) => (Quality::Augmented, Number::MajorSeventh),
-        (3, 7, 11) => (Quality::Minor, Number::MajorSeventh),
-        _ => (Quality::Major, Number::Seventh), // fallback
+#[cfg(feature = "serde")]
+impl<'de> serde::Deserialize<'de> for DiatonicChord {
+    fn deserialize<D: serde::Deserializer<'de>>(deserializer: D) -> Result<Self, D::Error> {
+        #[derive(serde::Deserialize)]
+        struct Wire {
+            degree: u8,
+            root: Pitch,
+            quality: Quality,
+            number: Number,
+            chord: Chord,
+        }
+        let Wire {
+            degree,
+            root,
+            quality,
+            number,
+            chord,
+        } = Wire::deserialize(deserializer)?;
+        if !(1..=7).contains(&degree)
+            || (root, quality, number) != (chord.root(), chord.quality(), chord.number())
+        {
+            return Err(serde::de::Error::custom(
+                "invalid degree or inconsistent diatonic chord",
+            ));
+        }
+        Ok(Self {
+            degree,
+            root,
+            quality,
+            number,
+            chord,
+        })
     }
 }

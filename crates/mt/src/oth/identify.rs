@@ -177,8 +177,10 @@ impl OthSymbol {
     /// Spell the generating stack from bottom to top, before inversion.
     #[must_use]
     pub fn open_pitches(self) -> [Pitch; 4] {
-        let mut pitches = crate::chord::Stack::render(self.root, self.stack.steps().into_iter(), 2);
-        std::array::from_fn(|_| pitches.next().expect("four OTH members"))
+        self.voice_recipe(0)
+            .legacy_pitches(2)
+            .try_into()
+            .expect("four OTH members")
     }
 
     /// The complementary open stack obtained by reversing this traversal.

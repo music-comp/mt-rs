@@ -2,15 +2,13 @@
 
 use super::error::QuintalError;
 use super::types::{PcChord, VoicedChord};
+use crate::chord::{Recipe, StackStep};
 
 // All callers supply a MIDI root or a signed scientific octave (i8).
 // Even three maximum byte steps fit in i16 for those roots.
-pub(crate) fn physical_stack(root: i16, steps: [u8; 3]) -> [i16; 4] {
-    let points =
-        music_comp_discrete_maths::traversal::integrate(i64::from(root), steps.map(i64::from))
-            .expect("bounded physical stack");
-    let [a, b, c] = points.map(|p| i16::try_from(p).expect("bounded physical pitch"));
-    [root, a, b, c]
+pub(crate) fn physical_stack(root: i16, steps: [StackStep; 3]) -> [i16; 4] {
+    Recipe::four_sounds(root.into(), steps)
+        .map(|p| i16::try_from(p).expect("bounded physical pitch"))
 }
 
 // Map bounded provider placement failures into the existing musical error.
@@ -28,8 +26,8 @@ pub(crate) fn geometry_error(
     }
 }
 
-pub(crate) fn placed_stack(root: i16, steps: [u8; 3]) -> Result<VoicedChord, QuintalError> {
-    let template = physical_stack(0, steps).map(i64::from);
+pub(crate) fn placed_stack(root: i16, steps: [StackStep; 3]) -> Result<VoicedChord, QuintalError> {
+    let template = Recipe::four_sounds(0, steps);
     let pitches = music_comp_discrete_maths::geometry::align(template, 0, i64::from(root), 0..=127)
         .map_err(geometry_error)?;
     VoicedChord::from_signed(pitches.map(|p| p as i16))
@@ -37,16 +35,7 @@ pub(crate) fn placed_stack(root: i16, steps: [u8; 3]) -> Result<VoicedChord, Qui
 
 // Both perspectives derive their representative from the quintal traversal.
 pub(crate) fn pc_chord_to_voiced(chord: &PcChord) -> Option<VoicedChord> {
-    let steps = chord.interval_structure()?.intervals();
-    for start_pc in chord.pcs() {
-        let pitches = physical_stack(48 + i16::from(start_pc), steps);
-        if let Ok(voiced) = VoicedChord::from_signed(pitches) {
-            if voiced.to_pc_chord().ok() == Some(*chord) {
-                return Some(voiced);
-            }
-        }
-    }
-    None
+    quintal_root(chord, 3).ok()
 }
 
 /// Build the canonical quintal-root [`VoicedChord`] for a [`PcChord`].
@@ -77,10 +66,11 @@ pub(crate) fn pc_chord_to_voiced(chord: &PcChord) -> Option<VoicedChord> {
 /// octave and selected stacking are not changed to force success.
 ///
 pub fn quintal_root(pc_chord: &PcChord, base_octave: i8) -> Result<VoicedChord, QuintalError> {
-    let (ordered, is) = pc_chord
-        .legal_quintal_stacking()
+    let stack = pc_chord
+        .quintal_stack()
         .ok_or(QuintalError::NoLegalStacking)?;
 
-    let bottom_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(ordered[0]);
-    placed_stack(bottom_midi, is.intervals())
+    let bottom_midi =
+        12i16 * (i16::from(base_octave) + 1) + i16::from(stack.pitch_classes_in_stack_order()[0]);
+    placed_stack(bottom_midi, stack.steps())
 }

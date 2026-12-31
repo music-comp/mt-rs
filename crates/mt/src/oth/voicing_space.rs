@@ -9,7 +9,6 @@ use music_comp_discrete_maths::{
     fibre::{Projection, Torsor},
     geometry::{self, GeometryError},
     group::{FiniteAction, Permutation, PermutationGroup},
-    traversal,
 };
 
 /// A failure to select, compare or place a voicing.
@@ -428,7 +427,7 @@ impl VoicingSpace {
         stack: PcStack,
         octave: i8,
     ) -> Result<VoicingOrigin, VoicingError> {
-        let pitches = stack_pitches(stack, octave)?;
+        let pitches = stack_pitches(stack, octave);
         let state = self.project_registered(pitches, stack.kind())?;
         Ok(VoicingOrigin {
             stack,
@@ -467,9 +466,7 @@ fn convert_rank(family: StackKind, rank: usize) -> usize {
     }
 }
 
-fn stack_pitches(stack: PcStack, octave: i8) -> Result<[i64; 4], GeometryError> {
+fn stack_pitches(stack: PcStack, octave: i8) -> [i64; 4] {
     let root = 12 * (i64::from(octave) + 1) + i64::from(stack.pitch_classes_in_stack_order()[0]);
-    let [a, b, c] = traversal::integrate(root, stack.intervals_upward_mod12().map(i64::from))
-        .expect("bounded scientific octave");
-    Ok([root, a, b, c])
+    crate::chord::Recipe::four_sounds(root, stack.steps())
 }

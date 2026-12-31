@@ -3,9 +3,7 @@
 //! A stack retains the generating order, including revisits. An inversion,
 //! an unordered pitch-class set and an analysis of the root are separate views.
 
-use crate::note::{
-    note_from_spelling_and_absolute, transpose_pitch_class, Note, NoteError, NoteLetter, Pitch,
-};
+use crate::note::{Note, NoteError, NoteLetter, Pitch};
 use crate::set_class::{cyclic_set, PitchClassSet};
 use music_comp_discrete_maths::{
     cyclic::{centred_distance, translate_with_carry, HalfTurn},
@@ -106,7 +104,8 @@ impl StackStep {
         Self::new(4, semitones)
     }
 
-    fn construction(self) -> Construction {
+    /// The written family, independent of semitones and direction.
+    pub fn construction(self) -> Construction {
         match self.letters.map(i16::unsigned_abs) {
             None => Construction::Chromatic,
             Some(1) => Construction::Secundal,
@@ -117,31 +116,61 @@ impl StackStep {
         }
     }
 
-    fn letter(self, from: NoteLetter) -> Option<NoteLetter> {
+    pub(super) fn family(mut steps: impl Iterator<Item = Self>) -> Option<Construction> {
+        let first = steps.next()?.construction();
+        Some(if steps.all(|s| s.construction() == first) {
+            first
+        } else {
+            Construction::Mixed
+        })
+    }
+
+    pub(super) fn letter(self, from: NoteLetter) -> Option<NoteLetter> {
         let (_, index) = translate_with_carry(7, from as u32, i64::from(self.letters?))
             .expect("a note letter is a valid staff position");
         Some(NoteLetter::from_index(index as u8))
     }
 
-    fn advance(self, from: Pitch, index: usize) -> Result<Pitch, StackError> {
-        let Some(letters) = self.letters else {
-            return Ok(Pitch::from_u8(transpose_pitch_class(
-                from.as_u8(),
-                i64::from(self.semitones),
-            )));
-        };
+    pub(super) fn destination(self, pc: u8) -> u8 {
+        walk(12, pc.into(), [i64::from(self.semitones)]).expect("canonical starting pitch class")[0]
+            as u8
+    }
+
+    fn natural_endpoints(from: Pitch, letters: i16) -> (i64, i64) {
         static NATURALS: LazyLock<CyclicSet> = LazyLock::new(|| cyclic_set([0, 2, 4, 5, 7, 9, 11]));
         let staff = PeriodicScale::new(&NATURALS, 0).expect("C is natural");
         let natural = i64::from(Pitch::new(from.letter, 0).as_u8());
         let target = staff
             .shift(natural, i64::from(letters))
             .expect("bounded staff move");
+        (natural, target.coordinate)
+    }
+
+    // A figure supplies the destination accidental in a key. Recover the
+    // written move before placing the upper voice in the bass's register.
+    pub(crate) fn figure(from: Pitch, interval: u8, accidental: i8) -> Self {
+        let letters = i16::from(interval) - 1;
+        let (start, end) = Self::natural_endpoints(from, letters);
+        let [source] = integrate(start, [i64::from(from.accidental)]).expect("bounded pitch");
+        let [target] = integrate(end, [i64::from(accidental)]).expect("bounded figure");
+        let [gap] = differences(source, [target]).expect("bounded figure");
+        Self::new(
+            letters,
+            i16::try_from(gap).expect("byte figure and accidentals"),
+        )
+    }
+
+    pub(super) fn advance(self, from: Pitch, index: usize) -> Result<Pitch, StackError> {
+        let Some(letters) = self.letters else {
+            return Ok(Pitch::from_u8(self.destination(from.as_u8())));
+        };
+        let (natural, target) = Self::natural_endpoints(from, letters);
         let [_, sound] = integrate(
             natural,
             [i64::from(from.accidental), i64::from(self.semitones)],
         )
         .expect("bounded sound move");
-        let [alteration] = differences(target.coordinate, [sound]).expect("bounded alteration");
+        let [alteration] = differences(target, [sound]).expect("bounded alteration");
         let accidental =
             i8::try_from(alteration).map_err(|_| StackError::Accidental { index, alteration })?;
         Ok(Pitch::new(
@@ -281,37 +310,12 @@ impl Stack {
     }
     /// Classify the written moves independently of system and cardinality.
     pub fn construction(&self) -> Construction {
-        let first = self.steps[0].construction();
-        if self.steps.iter().all(|s| s.construction() == first) {
-            first
-        } else {
-            Construction::Mixed
-        }
+        StackStep::family(self.steps.iter().copied()).expect("nonempty stack")
     }
 
     /// The starting pitch class and successive destinations, with C = 0.
     pub fn pitch_classes(&self) -> Vec<u8> {
-        let root = self.root.as_u8();
-        std::iter::once(root)
-            .chain(Self::destinations(root, self.steps.iter().copied()).map(|(_, pc)| pc))
-            .collect()
-    }
-
-    // Fixed-size OTH adapters can project a whole recipe in a single call.
-    pub(crate) fn walk_classes<const N: usize>(root: u8, steps: [StackStep; N]) -> [u8; N] {
-        walk(12, root.into(), steps.map(|s| i64::from(s.semitones)))
-            .expect("canonical starting pitch class")
-            .map(|pc| pc as u8)
-    }
-
-    fn destinations(
-        root: u8,
-        steps: impl Iterator<Item = StackStep>,
-    ) -> impl Iterator<Item = (StackStep, u8)> {
-        steps.scan(root, |pc, step| {
-            [*pc] = Self::walk_classes(*pc, [step]);
-            Some((step, *pc))
-        })
+        self.recipe(0).pitch_classes()
     }
 
     /// Forget order, context, spelling and repetitions.
@@ -326,46 +330,14 @@ impl Stack {
     /// Render in generating order. Returns [StackError::Accidental] if a
     /// written step cannot be spelled exactly with an i8 accidental.
     pub fn pitches(&self) -> Result<Vec<Pitch>, StackError> {
-        let mut pitch = self.root;
-        let mut result = vec![pitch];
-        for (index, step) in self.steps.iter().enumerate() {
-            pitch = step.advance(pitch, index)?;
-            result.push(pitch);
-        }
-        Ok(result)
+        self.recipe(0).pitches()
     }
 
     /// Place the starting pitch at its written octave and follow the signed
     /// semitone steps, retaining order and repetitions. Checks spelling first,
     /// then returns [StackError::Note] for an unrepresentable written octave.
     pub fn notes(&self, root_octave: u8) -> Result<Vec<Note>, StackError> {
-        let pitches = self.pitches()?;
-        Ok(place(
-            &pitches,
-            root_octave,
-            self.steps.iter().map(|s| s.semitones),
-        )?)
-    }
-
-    // Preserve the 0.9.x display policies. A simplified pitch must never
-    // change the letter used for a later member of the generating stack.
-    pub(crate) fn legacy_pitches(&self, limit: i8) -> Vec<Pitch> {
-        Self::render(self.root, self.steps.iter().copied(), limit).collect()
-    }
-
-    pub(crate) fn render(
-        root: Pitch,
-        steps: impl Iterator<Item = StackStep>,
-        limit: i8,
-    ) -> impl Iterator<Item = Pitch> {
-        let destinations = Self::destinations(root.as_u8(), steps);
-        let mut letter = root.letter;
-        std::iter::once(root).chain(destinations.map(move |(step, pc)| {
-            letter = step
-                .letter(letter)
-                .unwrap_or_else(|| Pitch::from_u8(pc).letter);
-            spell_with_limit(letter, pc, limit)
-        }))
+        self.recipe(root_octave).notes()
     }
 }
 
@@ -386,18 +358,16 @@ impl<'de> serde::Deserialize<'de> for Stack {
     }
 }
 
-// Both callers supply a nonempty spelled sequence and one move per following tone.
+// Legacy inversions supply already-spelled tones in ascending placement order.
 pub(super) fn place(
     pitches: &[Pitch],
     octave: u8,
     steps: impl Iterator<Item = i16>,
 ) -> Result<Vec<Note>, NoteError> {
     let root = Note::new(pitches[0], octave);
-    let mut sound = i64::from(root.absolute_semitones());
     let mut result = vec![root];
     for (step, &pitch) in steps.zip(&pitches[1..]) {
-        [sound] = integrate(sound, [i64::from(step)]).expect("one step from a valid Note");
-        result.push(note_from_spelling_and_absolute(pitch, sound as i32)?);
+        result.push(StackStep::chromatic(step).place(result.last().expect("root"), pitch)?);
     }
     Ok(result)
 }

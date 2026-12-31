@@ -46,7 +46,16 @@ pub struct PcChord {
 impl TryFrom<&crate::chord::Stack> for PcChord {
     type Error = QuintalError;
     fn try_from(stack: &crate::chord::Stack) -> Result<Self, Self::Error> {
-        let set = crate::set_class::cyclic_set(stack.pitch_classes());
+        Self::try_from(&stack.recipe(0))
+    }
+}
+
+/// Compare content across independent or connected voices. Requires four
+/// distinct pitch classes and makes no claim about a generating stack.
+impl TryFrom<&crate::chord::Recipe> for PcChord {
+    type Error = QuintalError;
+    fn try_from(recipe: &crate::chord::Recipe) -> Result<Self, Self::Error> {
+        let set = crate::set_class::cyclic_set(recipe.pitch_classes());
         Self::from_unsorted(&crate::set_class::pitch_classes(set.points()))
     }
 }
@@ -138,17 +147,6 @@ impl PcChord {
     /// interval structure (all forward intervals in {6, 7, 8}).
     pub fn is_legal(&self) -> bool {
         self.interval_structure().is_some()
-    }
-
-    /// Returns the first legal quintal stacking: the ordered pitch classes
-    /// and their interval structure. Returns `None` if no legal stacking exists.
-    pub(crate) fn legal_quintal_stacking(&self) -> Option<([u8; 4], IntervalStructure)> {
-        let stack = self.quintal_stack()?;
-        let [a, b, c] = stack.intervals_upward_mod12();
-        Some((
-            stack.pitch_classes_in_stack_order(),
-            IntervalStructure(a, b, c),
-        ))
     }
 
     /// Compute the indexed gaps of this canonical pitch-class set.

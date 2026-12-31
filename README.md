@@ -20,7 +20,7 @@ The last column gives the first `music-comp-mt` version with each capability.
 |---|---|---|
 | Notes, intervals and scales | Spell notes, measure intervals and build scales in different modes. | 0.4.0 |
 | Chords and harmony | Build and identify chords, label them with Roman numerals and realise figured bass. | 0.4.0 |
-| Chord stacks | Generate spelled stacks of any length in twelve pitch classes and compare constructions across harmonic systems. | Unreleased |
+| Chord construction | Generate spelled stacks, combine independent voices and compare how different recipes respond to the same edit. | Unreleased |
 | Harmonic series | Compare partials with nearby notes and measure the difference in cents. | 0.9.0 |
 | Voice leading and counterpoint | Minimise movement between chords and check selected rules of two-voice counterpoint. | 0.4.0 |
 | Chord transformations | Apply neo-Riemannian moves to triads or compare pitch-class sets under transposition and inversion. | 0.4.0 |

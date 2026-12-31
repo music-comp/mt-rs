@@ -92,9 +92,10 @@ pub fn from_stacked_fourths_voiced(
             return Err(QuartalError::IllegalInterval(step));
         }
     }
+    let gaps: [u8; 3] = intervals.try_into().expect("validated interval count");
     let voiced = crate::quintal::placed_stack(
         i16::from(root_pitch),
-        intervals.try_into().expect("validated interval count"),
+        gaps.map(|s| crate::quintal::StackKind::Quartal.step(s)),
     )?;
     Ok(QuartalVoicedChord::from_voiced(voiced))
 }
@@ -164,7 +165,7 @@ pub fn quartal_root(
         .ok_or(QuartalError::NoLegalStacking)?;
 
     let quartal_bottom_pc = stack.pitch_classes_in_stack_order()[0];
-    let steps = stack.intervals_upward_mod12();
+    let steps = stack.steps();
     let root_midi = 12i16 * (i16::from(base_octave) + 1) + i16::from(quartal_bottom_pc);
     let voiced = crate::quintal::placed_stack(root_midi, steps)?;
     Ok(QuartalVoicedChord::from_voiced(voiced))

@@ -1,8 +1,8 @@
 //! Two-note stacks and possible sources for independently borrowed pairs.
 
 use super::{DyadSpace, OthSymbol, PcDyad, SymbolError};
-use crate::chord::{HarmonicSystem, Stack};
-use crate::note::{pitch_class_distance, Pitch};
+use crate::chord::{HarmonicSystem, Recipe, Stack, StackStep, Voice};
+use crate::note::{pitch_class_distance, Note, Pitch};
 use crate::quintal::{PcChord, StackKind, VoicedChord};
 use std::{fmt, str::FromStr};
 
@@ -11,7 +11,7 @@ use std::{fmt, str::FromStr};
 pub struct Dyad {
     root: Pitch,
     kind: StackKind,
-    step: u8,
+    step: StackStep,
 }
 
 /// Require one ascending OTH fourth or fifth, preserving its root spelling.
@@ -22,12 +22,17 @@ impl TryFrom<&Stack> for Dyad {
         Ok(Self {
             root: stack.root(),
             kind,
-            step,
+            step: kind.step(step),
         })
     }
 }
 
 impl Dyad {
+    fn directed(root: Pitch, kind: StackKind, step: u8) -> Result<Self, SymbolError> {
+        let stack = Stack::dyad(root, kind.step(step)).map_err(|_| SymbolError::DyadStep(step))?;
+        Self::try_from(&stack).map_err(|_| SymbolError::DyadStep(step))
+    }
+
     /// Read an ascending interval modulo twelve. A spelled diminished fifth
     /// selects fifths at six semitones. Other tritones default to fourths.
     ///
@@ -41,27 +46,34 @@ impl Dyad {
             7..=8 => StackKind::Quintal,
             _ => return Err(SymbolError::DyadStep(step)),
         };
-        Ok(Self { root, kind, step })
+        Self::directed(root, kind, step)
     }
 
     /// Recover the directed recipe in its OTH context.
     pub fn stack(self) -> Stack {
-        Stack::new(self.root, [self.kind.step(self.step)])
+        Stack::new(self.root, [self.step])
             .expect("one dyad step")
             .with_system(HarmonicSystem::OpenToneHarmony)
+    }
+
+    /// The generating pair at the given written root octave.
+    pub fn recipe(self, root_octave: u8) -> Recipe {
+        self.stack().recipe(root_octave)
     }
 
     /// Spell both notes in the selected family.
     #[must_use]
     pub fn pitches(self) -> [Pitch; 2] {
-        let mut pitches = Stack::render(self.root, std::iter::once(self.kind.step(self.step)), 2);
-        std::array::from_fn(|_| pitches.next().expect("two dyad members"))
+        self.recipe(0)
+            .legacy_pitches(2)
+            .try_into()
+            .expect("two dyad members")
     }
 
     /// Keyboard spelling, e.g. `C[5 b2]`.
     #[must_use]
     pub fn ascii(self) -> String {
-        let body = match (self.kind, self.step) {
+        let body = match (self.kind, self.step.semitones) {
             (StackKind::Quartal, 4) => "4 b2",
             (StackKind::Quartal, 5) => "4",
             (StackKind::Quartal, 6) => "4 #2",
@@ -107,7 +119,7 @@ impl FromStr for Dyad {
         if tokens.next().is_some() {
             return Err(DyadSyntax);
         }
-        Ok(Self { root, kind, step })
+        Self::directed(root, kind, step)
     }
 }
 
@@ -142,7 +154,7 @@ impl DyadPair {
     /// Rejects any repeated pitch class.
     pub fn new(lower: Dyad, upper: Dyad) -> Result<Self, SymbolError> {
         let pair = Self([lower, upper]);
-        PcChord::new(pair.pitches().map(|p| p.as_u8()))?;
+        PcChord::from_unsorted(&pair.recipe([0, 0]).pitch_classes())?;
         Ok(pair)
     }
 
@@ -163,11 +175,28 @@ impl DyadPair {
         self.0
     }
 
+    /// Keep both generating starts independent. The two written octaves
+    /// belong to the lower and upper dyad roots respectively. The caller
+    /// chooses their spacing. No interval or ordering between pairs is imposed.
+    pub fn recipe(self, octaves: [u8; 2]) -> Recipe {
+        let [lower, upper] = self.0;
+        Recipe::new([
+            Voice::Start(Note::new(lower.root, octaves[0])),
+            Voice::from_voice(0, lower.step),
+            Voice::Start(Note::new(upper.root, octaves[1])),
+            Voice::from_voice(2, upper.step),
+        ])
+        .expect("two independent dyads")
+        .with_system(HarmonicSystem::OpenToneHarmony)
+    }
+
     /// Low-to-high pitches, with no assumption about the gap between dyads.
     #[must_use]
     pub fn pitches(self) -> [Pitch; 4] {
-        let [[a, b], [c, d]] = self.0.map(Dyad::pitches);
-        [a, b, c, d]
+        self.recipe([0, 0])
+            .legacy_pitches(2)
+            .try_into()
+            .expect("two dyads")
     }
 
     /// Keyboard spelling of the two units, separated by a vertical bar.
@@ -183,7 +212,7 @@ impl DyadPair {
     pub fn check_spacing(self, v: VoicedChord) -> Result<(), SymbolError> {
         let [a, _, b] = v.adjacent_intervals_upward();
         if v.pitch_classes_in_voice_order() != self.pitches().map(|p| p.as_u8())
-            || [a, b] != self.0.map(|d| d.step)
+            || [a, b].map(i16::from) != self.0.map(|d| d.step.semitones)
         {
             return Err(SymbolError::DyadSpacing);
         }

@@ -13,6 +13,13 @@ lockfile and need no extra features. Arguments after `--` go to the example.
 
 ## Chord construction
 
+In [Which notes follow C?](../crates/mt/examples/which_notes_follow_c.rs),
+four players start on C4, E4, G4 and B4. Change the first player's starting
+note to C♯4. Predict which players follow when two independent fifths are
+interleaved. Run `cargo run --locked -p music-comp-mt --example which_notes_follow_c`
+on a checkout with voice recipes. Compare the result with two ways of using
+thirds. The example requires no extra features and is new since 0.9.0.
+
 On a checkout containing [Chord stacks](../crates/mt/examples/chord_stacks.rs),
 run `cargo run --locked -p music-comp-mt --example chord_stacks` without extra
 features. This study is new since the 0.9.0 release.

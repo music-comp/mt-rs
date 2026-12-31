@@ -124,6 +124,12 @@ impl OthSymbol {
             .expect("three OTH steps")
             .with_system(HarmonicSystem::OpenToneHarmony)
     }
+    /// Open voices at the given written root octave. Slash bass and inversion
+    /// are separate placement decisions. Use [Self::voicing] for those.
+    pub fn voice_recipe(self, root_octave: u8) -> crate::chord::Recipe {
+        self.recipe().recipe(root_octave)
+    }
+
     /// The generating traversal, before inversion.
     #[must_use]
     pub fn stack(self) -> PcStack {
@@ -160,9 +166,7 @@ impl OthSymbol {
     }
 
     fn member(self, i: usize) -> Pitch {
-        Stack::render(self.root, self.stack.steps().into_iter(), 2)
-            .nth(i)
-            .expect("OTH member index")
+        self.open_pitches()[i]
     }
 
     /// Rootless generating intervals, independent of bass and register.
@@ -213,8 +217,7 @@ impl OthSymbol {
         // Run the library's cycle in a safe register, then move all voices
         // together. An intermediate root may be out of range at the target.
         let r = 48 + self.root.as_u8();
-        let pitches =
-            crate::quintal::physical_stack(i16::from(r), self.stack.intervals_upward_mod12());
+        let pitches = crate::quintal::physical_stack(i16::from(r), self.stack.steps());
         let mut v = VoicedChord::from_signed(pitches)?;
         let advance = match self.stack.kind() {
             StackKind::Quintal => t1,
