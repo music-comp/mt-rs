@@ -1,6 +1,6 @@
 ---
 project: project13-foundations-of-music-theory
-version: '1.2'
+version: '1.3'
 status: active
 depends-on: ["music-comp-mt 0.9.0 baseline", "music-comp-discrete-maths 0.2.0 baseline", "discrete-maths Project06 for musical time"]
 related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration", "project11-musical-transport"]
@@ -11,6 +11,12 @@ related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration"
 [Acceptance ledger](ledger.md) · [Teaching study](teaching-study.md) · [Mathematics and dependencies](mathematics.md) · [Arc01](arc01-one-key-two-names/arc-plan.md)
 
 **31 December 2026 · Shared construction first.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and asked for a working basis for cross-system experiments before continuing. [Arc00](arc00-chord-stacks/arc-plan.md) is a local implementation on `feature/chord-stacks`. The eight proposed lessons retain their order. Arc01 has a draft plan. Release scope remains open.
+
+## A shared language for harmony
+
+Start with representations and symbols that let a musician express and compare constructions across systems, including constructions for which no theory or conventional name is available. Preserve what was played, how it was built and which relationships an analyst proposes. A single sounding result may have several constructions. Carry this distinction through the library and the textbook.
+
+In [Which notes follow C?](arc00-chord-stacks/slice03-shared-language/artifacts/one-voicing.md) three sets of instructions give the same four players exactly the same notes. One edit reveals three different predictions. Use this as a practical test of what the shared representation must remember.
 
 ## The note that stayed
 

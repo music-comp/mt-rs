@@ -71,4 +71,6 @@ If the next release must stay small, stop after A and a typed D7/Dmaj7 analysis 
 - **31 December 2026 · Duncan** proposed [#7 followed by #1 through #6](#a-teaching-sequence) for pedagogical reasons. The extent of #7 before #1 remains open.
 - **31 December 2026 · Duncan** approved that ordering and requested Project13 planning with the computational music theory textbook in mind. All general mathematics belongs in discrete-maths, even for an interim need. The [ownership register](../project13-foundations-of-music-theory/mathematics.md) records the delivery order. Existing research calculations remain historical evidence.
 
+- **31 December 2026 · Duncan** wants a common language and symbolism for the elements of harmony, so that different constructions can be compared even before a unifying theory exists. [Project13’s experiment](../project13-foundations-of-music-theory/arc00-chord-stacks/slice03-shared-language/artifacts/one-voicing.md) demonstrates the difference between three constructions of one exact voicing. The proposed symbols and API choices remain open.
+
 For each subsequent decision, append its date, owner, choice, reasoning, alternatives kept or deferred, acceptance example, and link to any resulting plan. Update the project ledger when a disposition is agreed.

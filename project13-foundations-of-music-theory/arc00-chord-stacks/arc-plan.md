@@ -15,6 +15,10 @@ Give the same D minor seventh to a composer and an analyst. The composer entered
 - Keep the named Chord interface and OTH validation rules as specialised clients. Preserve the independent dyads in a DyadPair. Inventing an interval between the two dyads as a generator would assert a false relationship.
 - General mathematics belongs in [discrete-maths](../mathematics.md). Preserve the existing pitch and letter domains for this increment. Any extension to other divisions or spelling systems needs a concrete musical example and provider review.
 
+## One voicing, several constructions
+
+[Slice03](slice03-shared-language/slice-plan.md) adds the requirement to describe unfamiliar constructions before naming or classifying them. A stack represents a chain of directed intervals. Combinations must also preserve independent starting notes and which voices each interval connects. Use [the four-player experiment](slice03-shared-language/artifacts/one-voicing.md) to evaluate designs. The present client supplies those connections manually.
+
 ## Construction audit
 
 [Slice02](slice02-construction-audit/slice-plan.md) traces the path from musical input to sounding notes. The [audit](slice02-construction-audit/artifacts/audit.md) reopens A00-02. Named chords still acquire their written steps after selection from a semitone table. Require a single source for each generated recipe and trace every client back to it. Preserve the meaning of independent voices and observations. The proposed migration and the separate recognition findings await review.
