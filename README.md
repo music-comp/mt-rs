@@ -1,8 +1,12 @@
 # mt-rs planning
 
+**[Project13 · Foundations of Music Theory](project13-foundations-of-music-theory/project-plan.md)** · [Teaching study](project13-foundations-of-music-theory/teaching-study.md) · [Mathematics](project13-foundations-of-music-theory/mathematics.md) · [Ledger](project13-foundations-of-music-theory/ledger.md)
+
+Play B3 and C♭4 on the same piano key. What does the written octave tell us that the sound cannot? [Arc01 · One key, two names](project13-foundations-of-music-theory/arc01-one-key-two-names/arc-plan.md) opens the proposed eight-arc plan.
+
 **[Project12 · Harmony and coverage after 0.9.0](project12-harmony-and-coverage/project-plan.md)** · [Release options and discussion](project12-harmony-and-coverage/decisions.md) · [Research ledger](project12-harmony-and-coverage/ledger.md)
 
-Compare functional analysis, jazz reharmonisation and Tonal’s coverage. Follow a held F through four routes to C major. Initial research available for discussion.
+Compare functional analysis, jazz reharmonisation and Tonal’s coverage. [Duncan selected the teaching order](project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and commissioned Project13 planning.
 
 **[Project11 · Musical transport](project11-musical-transport/project-plan.md)** · [Acceptance ledger](project11-musical-transport/ledger.md) · [The Borrowed Step](project11-musical-transport/project-plan.md#the-borrowed-step)
 

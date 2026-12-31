@@ -1,0 +1,61 @@
+---
+project: project13-foundations-of-music-theory
+version: '1.0'
+status: planned
+depends-on: ["music-comp-mt 0.9.0 baseline", "music-comp-discrete-maths 0.2.0 baseline", "discrete-maths Project06 for musical time"]
+related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration", "project11-musical-transport"]
+---
+
+# Project13 · Foundations of Music Theory
+
+[Acceptance ledger](ledger.md) · [Teaching study](teaching-study.md) · [Mathematics and dependencies](mathematics.md) · [Arc01](arc01-one-key-two-names/arc-plan.md)
+
+**31 December 2026 · Planning commissioned.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence). The proposed eight arcs below are teaching and delivery increments. They do not prescribe a release count. Arc01 has a draft plan. No implementation has begun.
+
+## The note that stayed
+
+Hold F4. Below it play B3, then C♭4. On a piano in twelve-tone equal temperament the lower key stays put. Why would a composer change the name of a note while a player keeps a finger on the same key?
+
+Start by asking what survived the change. Let the reader predict the written intervals, turn them upside down and check the result in Rust. Later, move the whole passage to another key and change the rhythm underneath the held note. The [two-bar study](teaching-study.md) gives each operation a reason to exist. In the jazz project we can finally ask why the seventh of one chord became the third of another.
+
+## Outcome
+
+A musician using the public Rust library can take named notes in separate parts, distinguish writing from sound, measure and move intervals with an explicit spelling policy, work in a supplied scale and key, and place the result in musical time. They can explain each change, spot information a conversion discards and recover the original wherever the contract promises reversibility.
+
+Each arc delivers one useful capability in the library and a reproducible lesson for a future computational music theory textbook. Retain correct 0.9.0 behaviour where it already serves the reader. A verified example and a clearer contract can be sufficient. Repair defects where they originate. Avoid parallel APIs that differ only in terminology.
+
+**All general mathematics lives in discrete-maths.** Where the necessary operation is absent, the provider must supply and verify it first. No temporary mt-rs implementation is permitted anywhere, including tests and instructional material. The [ownership register](mathematics.md) governs every arc and handoff.
+
+## Roadmap
+
+The source destinations below are relative to `crates/mt/src/`. Each increment includes the relevant public interface, tests, rustdoc, a runnable study in `crates/mt/examples/` and its entry in `docs/examples.md`. Extend an existing study where it teaches the same lesson.
+
+| Arc | What the reader can do | Home and required input |
+|---|---|---|
+| [01 · One key, two names](arc01-one-key-two-names/arc-plan.md) | Compare spelling, pitch class, register and MIDI. Predict which distinctions survive conversion. **First usable increment.** | `note/`, existing parsing and cyclic operations. No timetable or new chord syntax required. |
+| 02 · Turn an interval upside down | Distinguish written inversion from chromatic complement. Measure direction and compounds with registered endpoints. Check B–F and C♭–F, then C–D♯ and C–E♭. | `interval/`, Arc01 spelling and sound. Decide compatibility for `invert`, unison/octave, compound reduction and unsupported qualities before changing semantics. |
+| 03 · Move a line | Transpose by a named interval, by semitones or by degree in a supplied collection. Inspect spelling, octave carry and any loss. Reverse valid moves. | `note/`, `interval/`, `scale/registered.rs`. Arc02 written intervals and existing `RegisteredScale`. Arc04 adds named collections. |
+| 04 · Find the degrees | Build and traverse a scale, locate a degree and distinguish an exact catalogue match from containment. Explain the terminal tonic and alternatives for descending melodic minor. | `scale/`, `set_class/`, Arc03 movement. Reconcile constructible, named and identifiable scales, starting with octatonic. |
+| 05 · Read a key signature | Given a tonic and mode, explain written degrees and alterations. Contrast C major with A minor and A major with A minor. Preserve an intentional chromatic spelling. | `note/key_signature.rs`, `scale/`, Arc04. Keep the supplied key distinct from its signature and from inferred tonality. |
+| 06 · Count the bar | Express durations, rests, ties, dots and tuplets. Compare six eighths grouped 3+3 and 2+2+2 and locate a boundary exactly. | Proposed musical time surface. Requires the exact score and grouping results of [discrete-maths Project06](https://github.com/music-comp/discrete-maths/blob/e43a4f3cd72fd36abd2e0343357dcfadb3b6e0a1/project06-rhythm/project-plan.md) Arcs01 and 03. No pitch dependency. |
+| 07 · Follow the parts | Retain attacks, held notes, rests and part identities. Change one part under a sustained note, compare a reattack and map a short degree pattern into a line. | Proposed event and pattern surface. Arcs03–06. Use provider alignment where needed. Timing projections are separate dependencies. |
+| 08 · The note that stayed | Play or inspect both versions of the study, transpose them, explain what was preserved and run the same example as an external user. Record the coverage assessment and remaining questions. | Composed library and packaged example using Arcs01–07. Compare the [Project12 inventory](../project12-harmony-and-coverage/arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/coverage.md) with the delivered contracts. |
+
+The declared order is the reader’s route. Mathematical prerequisites are specific to each operation. If time support is pending, the pitch studies and untimed examples remain useful. Record any delay against the affected rows. Do not silently drop time, simulate it locally or claim the combined study is complete.
+
+## Where this leads
+
+After Foundations, the agreed sequence is **chord representation and recognition → functional harmony → jazz reharmonisation → four-part writing → transformations across chord families → key evidence and modulation**. Keep the original parts and spelling available to each successor. Here the notes, key and events are given. Determining a root, inferring harmonic spans, ranking a substitution, evaluating SATB rules or detecting a modulation belongs to later work.
+
+Use [Tonal coverage](../project12-harmony-and-coverage/arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/coverage.md) as a checklist of user tasks. Mark each item supported, partial, assigned to a successor or outside the programme, with evidence and a reason. ABC, general chart navigation, external file adapters, playback and an entire textbook production system are outside this first proposal. [Project01](../project01-music-theory-foundations/project-plan.md) remains the historical account of the original library.
+
+## Delivery and acceptance
+
+- Start from [0.9.0](https://github.com/music-comp/mt-rs/tree/f52038140b11a9008de622356bb6ddf3116bdc36). Recheck branch, instructions, provider and package state when opening each arc. No target branch, version, dependency upgrade or release is selected here.
+- Duncan owns priorities, changes to scope and acceptance. Sofie maintains planning and coordination. Default two-contributor workflow with separate CC implementation and CDC review when commissioned. No CC assignment, autonomous run, push or publication is authorised by this plan.
+- Detail subsequent arcs when their inputs are known. Use sibling plans and ledgers, preserve slice prompts and iterations, put durable evidence under the owning slice’s `artifacts/`, and record independent checks in `cdc-verification.md`. Reconcile findings up the ledgers and date amendments. Independent project review and Duncan’s decision precede closure.
+- Done means the [ledger](ledger.md) passes on one integrated revision, including relevant feature combinations, compatibility checks, packaged examples, external replay and the mathematics boundary. A release or a completed textbook is a separate milestone.
+
+## Version History
+
+- **1.0 · 31 December 2026** · Opened planning from Duncan’s programme decision, with the textbook study and mandatory discrete-maths ownership.

@@ -14,6 +14,20 @@ Use Git, Cargo, rustup, rustfmt, Clippy and other standard tools directly. Keep 
 
 Preserve historical evidence and attribution. Where an older procedure depends on a non-Rust helper, replace that active step with Rust and verify its results against the preserved fixtures.
 
+## General mathematics
+
+Duncan’s direction from 31 December 2026 applies to mt-rs work in both
+planning and source trees. All general mathematics lives in the
+discrete-maths library. Consume it in mt-rs. When a capability is missing,
+implement and verify it in discrete-maths first. Never put a temporary,
+private, test-only or illustrative implementation in mt-rs. This includes
+probes, fixtures, reference calculations, examples and textbook code.
+
+Carry the rule into implementation briefs and reviews. Identify the provider
+operation and tested revision, or record the missing contract and stop the
+dependent work. Preserve historical evidence without copying its algorithms
+into new work. See [Project13’s ownership register](project13-foundations-of-music-theory/mathematics.md).
+
 ## Commit attribution
 
 Include both trailers below in every assistant-authored commit on

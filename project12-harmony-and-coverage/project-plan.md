@@ -1,6 +1,6 @@
 ---
 project: project12-harmony-and-coverage
-version: '1.2'
+version: '1.3'
 status: research
 depends-on: ["music-comp-mt 0.9.0"]
 related: ["project08-discrete-maths-migration", "project11-musical-transport", "discrete-maths Project06"]
@@ -10,7 +10,7 @@ related: ["project08-discrete-maths-migration", "project11-musical-transport", "
 
 [Release options and decisions](decisions.md) · [Ledger](ledger.md) · [Evidence and replay](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/evidence.md)
 
-**Open for discussion · 31 December 2026.** Duncan commissioned a comparison of three directions for the next release, with the eventual aim of planning one or more projects. The first assessment is ready for review. Release scope and project choices remain open.
+**Order agreed · 31 December 2026.** Duncan selected [#7 followed by #1–6](decisions.md#a-teaching-sequence) and commissioned [Project13 · Foundations of Music Theory](../project13-foundations-of-music-theory/project-plan.md) planning. Release scope and research acceptance remain open.
 
 ## One phrase, three questions
 
@@ -22,7 +22,7 @@ Play Dm7 – G7 – Cmaj7, with F4 held over the first two chords before settlin
 | Can we change the bass and keep the melodic line? | We can spell both sevenths, compare sounds and search selected OTH voicings. A jazz edit needs a source phrase, a target, a melody and a voicing policy. | [Reharmonisation](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/jazz.md) |
 | Can a musician type this, transpose it, recover it from notes and put it on a chart? | Compact symbols can silently change the music. Some extensions can be constructed but cannot be identified. Charts and general musical time remain open. | [Tonal comparison](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/coverage.md) |
 
-**Recommendation for discussion.** Make that phrase trustworthy from input through analysis, and offer the substitution as the first musical payoff. Keep the original and the alternative side by side. A four-part solver and a general chart system deserve their own decisions.
+**Teaching path.** Project13 takes the notes of the phrase through spelling, register, transposition, key context and musical time. The later projects return to its symbols, analysis, alternative harmonies and realisations.
 
 ## Four mathematical perspectives
 
@@ -34,7 +34,7 @@ Play Dm7 – G7 – Cmaj7, with F4 held over the first two chords before settlin
 ## Roadmap and bounds
 
 1. [Arc01 · Compare the three paths](arc01-compare-release-paths/arc-plan.md) delivers the first usable result here. Inputs are the published API and its source, Duncan’s three references and complementary primary sources. One bounded comparison covers one release, all three questions, the listed Tonal families, selected book passages and a reproducible Rust exercise. Stop when each path has an evidenced gap assessment and a testable first outcome. Mark unknowns. No corpus ingestion, full literature review, port, solver build or listening trial.
-2. **Arc02 · Decide what to commission** depends on the comparison and Duncan’s reactions. Preserve alternatives, rationale, dissent, deferrals and selected boundaries in [the decision record](decisions.md). If projects are chosen, link their actual plans and state which result each needs. A decision to defer all three also resolves the question. Detail this arc when discussion narrows the choice.
+2. **Arc02 · Decide what to commission.** [Decision recorded](decisions.md#a-teaching-sequence). Foundations planning is underway. Preserve later scope decisions, dependencies and links to successor plans as they are commissioned. Formal review remains open.
 
 The research is complete when the [composition criteria](ledger.md) are reviewed and a disposition for each direction is recorded. This project makes no changes to shipped code, dependency policy, release numbering or tags. Future projects own implementation and acceptance. The design alternatives live in the decision record.
 
@@ -47,3 +47,4 @@ Duncan owns priorities and acceptance. Sofie is maintaining the planning record 
 - 1.0 · 31 December 2026 · Created the comparison and decision roadmap from Duncan’s post-0.9.0 request.
 - 1.1 · 31 December 2026 · Arc01 includes Duncan’s three additional papers, the resulting calculations and the distinction between analytical views.
 - 1.2 · 31 December 2026 · Arc01 adds Tymoczko and Newman, four recognition cases and a proposed comparison of observation steps with harmonic spans.
+- 1.3 · 31 December 2026 · Duncan chose the teaching sequence and commissioned Project13 planning. Record the provider-first rule for all general mathematics.

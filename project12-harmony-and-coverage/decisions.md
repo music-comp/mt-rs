@@ -2,11 +2,11 @@
 
 [Project12](project-plan.md) · [Ledger](ledger.md) · [Reproducible findings](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/evidence.md)
 
-**Open.** Duncan proposed [a teaching sequence](#a-teaching-sequence) beginning with broader coverage. No release number, implementation project or priority order has been approved.
+**Order agreed · 31 December 2026.** Duncan selected [the teaching sequence](#a-teaching-sequence) and commissioned [Project13 · Foundations of Music Theory](../project13-foundations-of-music-theory/project-plan.md) planning. The first project’s internal roadmap is proposed. No release number or implementation start has been selected.
 
 ## A teaching sequence
 
-**Duncan’s proposal · 31 December 2026.** Start with #7, then work through #1–6 in order (G → A → B → C → D → E → F in the candidate table). Sofie favours that order for teaching. The earlier composer-first proposal below optimised for the quickest playable edit. With teaching as the priority, introduce each distinction before asking a musician to use it.
+**Duncan’s decision · 31 December 2026.** Start with #7, then work through #1–6 in order (G → A → B → C → D → E → F in the candidate table). Project13 opens #7. Comprehensive coverage continues across the programme. The six subsequent subjects retain their places without assigning them project numbers or releases. Teaching takes priority over the earlier proposal for the quickest playable edit.
 
 | Stage | A question a musician can answer |
 |---|---|
@@ -20,9 +20,11 @@
 
 **Suggested stopping point for the opening project.** Teach spelling, register, directed intervals, transposition, scale degrees and key context with supplied notes. Start with the [written inversion discrepancy](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/evidence.md). Invert B3–F4 to F4–B4 and C♭4–F4 to F4–C♭5. The two results still sound alike, but the first is an augmented fourth and the second a diminished fifth. Then transpose the notes of our three-chord example up a minor third from C to E♭, retaining the sustained F4 as A♭4 and its resolution to G4. Let #1 introduce compact chord input and recognition, then #2 explain the roles. This splits the [breadth test](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/coverage.md) at its actual dependencies.
 
-Keep the wider coverage inventory in view across the series. General time and chart form can proceed when their inputs are ready. They need not delay chord recognition. Introduce fixed parts and bass as early as the jazz example needs them, leaving style-specific four-part rules to #4. Keep the key explicit from the start and reserve inference for #6. This is a proposed teaching order, with no assumption of seven releases.
+Keep the wider coverage inventory in view across the series. Introduce fixed parts and bass as early as the jazz example needs them, leaving style-specific four-part rules to #4. Keep the key explicit from the start and reserve inference for #6. [Project13](../project13-foundations-of-music-theory/project-plan.md) proposes rhythm and event work inside Foundations, with exact mathematics supplied by discrete-maths.
 
-## What I would put in a musician’s hands first
+## Earlier composer-first proposal
+
+Retained for its musical example and alternatives. The teaching sequence above supersedes the priority recommendations below.
 
 Give me Dm7 – G7 – Cmaj7 and a held F. Show me the other ways home, which ones keep my note, and why. Let me hear the original beside the change.
 
@@ -40,7 +42,7 @@ That one task pulls together all three paths without needing a general solver. I
 | **F · Key evidence and modulation** | Show all matching major inventories, minimal identifying subsets and a worked tritone relation. | [The palette experiment](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/modulation.md) works directly from 0.9.0. A contextual modulation claim also needs B and phrase evidence. |
 | **G · Broader coverage** | Prioritise spelling-aware interval operations and catalogue consistency, then a transposable chart with a held note across a change. | First part independent. [Coverage matrix](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/coverage.md) splits exact time, form, events and integrations. General time should coordinate with discrete-maths Project06. High cost as a single programme. |
 
-## Choices worth making explicitly
+## Choices considered before the ordering decision
 
 1. **First audience.** For composers and arrangers I favour A with the small part of B needed for C, ending with the audible comparison. If the priority is teaching four-part writing, B and D have the strongest direct payoff. For downstream library users wanting breadth, A and the interval and catalogue work in G give a useful smaller release.
 2. **Compatibility.** Favour a strict, additive symbol parser and separate analysis results. Keep the old prefix grammar callable. Decide CLI defaults and migration separately. A typed-only experiment can use today’s constructors immediately.
@@ -59,5 +61,6 @@ If the next release must stay small, stop after A and a typed D7/Dmaj7 analysis 
 - **Same session · Sofie** recommends the bounded composer workflow above. No selection is inferred from the references.
 - **31 December 2026 · Duncan** added [Tymoczko and Newman](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tymoczko-newman.md). For B, C and F, Sofie proposes preserving note events separately from proposed chord spans. Accept given boundaries first. Leave statistical inference and corpus training for a separate decision.
 - **31 December 2026 · Duncan** proposed [#7 followed by #1 through #6](#a-teaching-sequence) for pedagogical reasons. The extent of #7 before #1 remains open.
+- **31 December 2026 · Duncan** approved that ordering and requested Project13 planning with the computational music theory textbook in mind. All general mathematics belongs in discrete-maths, even for an interim need. The [ownership register](../project13-foundations-of-music-theory/mathematics.md) records the delivery order. Existing research calculations remain historical evidence.
 
 For each subsequent decision, append its date, owner, choice, reasoning, alternatives kept or deferred, acceptance example, and link to any resulting plan. Update the project ledger when a disposition is agreed.
