@@ -79,10 +79,17 @@ impl fmt::Display for NoteLetter {
     }
 }
 
+/// A letter and signed semitone alteration, independent of octave.
+///
+/// Equality compares these fields. Display uses ASCII `#` and `b`, so it
+/// does not preserve the entered token. Use [Self::is_enharmonic_to] to
+/// compare pitch classes.
 #[derive(Debug, Copy, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Pitch {
+    /// Written note letter.
     pub letter: NoteLetter,
+    /// Signed semitone alteration relative to the natural letter.
     pub accidental: i8,
 }
 
@@ -110,10 +117,10 @@ impl Pitch {
     }
 
     /// Create a pitch from an integer, where 0 is C and everything climbs up from there,
-    /// looping back around once it reaches 12.
+    /// looping back around once it reaches 12. Uses sharp spellings.
     pub fn from_u8(val: u8) -> Self {
         use NoteLetter::*;
-        match val % 12 {
+        match super::transpose_pitch_class(0, i64::from(val)) {
             0 => Pitch::new(C, 0),
             1 => Pitch::new(C, 1),
             2 => Pitch::new(D, 0),
@@ -126,17 +133,19 @@ impl Pitch {
             9 => Pitch::new(A, 0),
             10 => Pitch::new(A, 1),
             11 => Pitch::new(B, 0),
-            _ => unreachable!("val % 12 should always be 0-11"),
+            _ => unreachable!("pitch class is in 0..12"),
         }
     }
 
-    /// Create a pitch from an integer with a preferred spelling based on mode and scale type
+    /// Create a pitch from an integer with a spelling chosen by mode and direction.
+    /// The integer is reduced to a pitch class. With no mode, descending motion
+    /// prefers flats and ascending motion prefers sharps.
     pub fn from_u8_with_scale_context(val: u8, mode: Option<Mode>, direction: Direction) -> Self {
         use super::PitchSymbol;
         use Mode::*;
         use PitchSymbol::*;
 
-        let pitch_number = val % 12;
+        let pitch_number = super::transpose_pitch_class(0, i64::from(val));
 
         // Determine spelling based on mode and pitch number
         let use_flats = match (mode, pitch_number) {
@@ -252,8 +261,8 @@ impl Pitch {
     }
 
     /// Attempt to parse a complete pitch token from a string. It should contain the name of the
-    /// note in either uppercase or lowercase, followed by `#`, `s`, `S`, or `♯` for sharps and
-    /// `b` or `♭` for flats.
+    /// note in either uppercase or lowercase, followed by `#`, `s`, `S`, or `♯` for sharps,
+    /// `x` or `𝄪` for double sharps, and `b` or `♭` for flats. Whitespace is not trimmed.
     /// Returns `None` unless the entire string is a valid pitch token whose accidental can be
     /// represented by `i8`.
     pub fn try_parse(string: &str) -> Option<Self> {
@@ -272,45 +281,24 @@ impl Pitch {
             _ => return None,
         };
 
-        let mut accidental: i16 = 0;
-        let mut direction: Option<i8> = None; // None = undecided, Some(1) = sharps, Some(-1) = flats
+        let mut accidental = 0_i8;
+        let mut direction = None;
         for ch in characters {
-            match ch {
-                '#' | 's' | 'S' | '♯' => {
-                    if direction == Some(-1) {
-                        return None;
-                    }
-                    direction = Some(1);
-                    accidental += 1;
-                    if accidental > i16::from(i8::MAX) {
-                        return None;
-                    }
-                }
-                '𝄪' | 'x' => {
-                    if direction == Some(-1) {
-                        return None;
-                    }
-                    direction = Some(1);
-                    accidental += 2;
-                    if accidental > i16::from(i8::MAX) {
-                        return None;
-                    }
-                }
-                'b' | '♭' => {
-                    if direction == Some(1) {
-                        return None;
-                    }
-                    direction = Some(-1);
-                    accidental -= 1;
-                    if accidental < i16::from(i8::MIN) {
-                        return None;
-                    }
-                }
+            let (token_direction, step) = match ch {
+                '#' | 's' | 'S' | '♯' => (true, 1),
+                '𝄪' | 'x' => (true, 2),
+                'b' | '♭' => (false, -1),
                 _ => return None,
+            };
+            if direction.is_some_and(|previous| previous != token_direction) {
+                return None;
             }
+            direction = Some(token_direction);
+            let next =
+                music_comp_discrete_maths::traversal::integrate(i64::from(accidental), [step])?[0];
+            accidental = i8::try_from(next).ok()?;
         }
 
-        let accidental = i8::try_from(accidental).ok()?;
         Some(Pitch { letter, accidental })
     }
 

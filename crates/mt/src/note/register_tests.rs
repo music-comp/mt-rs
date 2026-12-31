@@ -1,6 +1,7 @@
 use super::*;
 
-// Independent integer oracle: letter positions in a natural major octave.
+// Musical letter positions in a natural octave. The exhaustive checks consume
+// the provider, so they share its arithmetic with the implementation.
 const LETTERS: [(NoteLetter, i32); 7] = [
     (NoteLetter::C, 0),
     (NoteLetter::D, 2),
@@ -13,17 +14,21 @@ const LETTERS: [(NoteLetter, i32); 7] = [
 
 #[test]
 fn exhaustive_written_register_and_spelling() {
+    let octaves = CyclicSet::new(12, [0]).unwrap();
+    let scale = PeriodicScale::new(&octaves, 12).unwrap();
     for (letter, natural) in LETTERS {
         for accidental in i8::MIN..=i8::MAX {
             let pitch = Pitch::new(letter, accidental);
-            let offset = natural + i32::from(accidental);
-            assert_eq!(i32::from(pitch.as_u8()), offset.rem_euclid(12));
+            let offset = integrate(i64::from(natural), [i64::from(accidental)]).unwrap()[0];
+            assert_eq!(u32::from(pitch.as_u8()), translate_semitones(0, offset).1);
             for octave in u8::MIN..=u8::MAX {
-                let expected = 12 * (i32::from(octave) + 1) + offset;
+                let c = scale.shift(12, i64::from(octave)).unwrap().coordinate;
+                let expected = i32::try_from(integrate(c, [offset]).unwrap()[0]).unwrap();
                 let note = Note::new(pitch, octave);
                 assert_eq!(i32::from(note.absolute_semitones()), expected);
                 assert_eq!(note_from_spelling_and_absolute(pitch, expected), Ok(note));
-                let mismatch = expected + 1;
+                let mismatch =
+                    i32::try_from(integrate(i64::from(expected), [1]).unwrap()[0]).unwrap();
                 assert_eq!(
                     note_from_spelling_and_absolute(pitch, mismatch),
                     Err(NoteError::UnrepresentableNote {
@@ -43,7 +48,11 @@ fn exhaustive_written_register_and_spelling() {
                     }
                 );
             }
-            for target in [offset, 12 * 257 + offset, i32::MIN, i32::MAX] {
+            let offset = i32::try_from(offset).unwrap();
+            let outside_c = scale.shift(12, 256).unwrap().coordinate;
+            let outside =
+                i32::try_from(integrate(outside_c, [i64::from(offset)]).unwrap()[0]).unwrap();
+            for target in [offset, outside, i32::MIN, i32::MAX] {
                 assert_eq!(
                     note_from_spelling_and_absolute(pitch, target),
                     Err(NoteError::UnrepresentableNote {

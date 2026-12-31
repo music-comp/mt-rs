@@ -11,10 +11,15 @@ pub use pitch::{NoteLetter, Pitch};
 pub use pitch_symbol::PitchSymbol;
 
 use crate::note::pitch::natural_semitone;
-use music_comp_discrete_maths::cyclic::translate_with_carry;
+use music_comp_discrete_maths::{
+    cyclic::translate_with_carry,
+    finite::CyclicSet,
+    traversal::{differences, integrate, PeriodicScale},
+};
 use std::fmt;
 use std::fmt::Formatter;
 use std::io::{self, Write};
+use std::sync::LazyLock;
 
 // A natural pitch class or zero is a canonical start for this fixed period.
 // Signed accidentals and spelling-adjusted coordinates may cross many periods.
@@ -44,13 +49,32 @@ pub(crate) fn inclusive_interval_offsets(steps: impl Iterator<Item = u8>) -> Vec
         .expect("validated musical recipes have bounded prefixes")
 }
 
-// Octaves from the parser are signed i16; written notes use u8. Both domains
-// fit comfortably in i32 after the octave bias and semitone multiplication.
+// A scale containing only C advances one octave per step. Start at C0
+// (sound 12) so negative written octaves work without a separate case.
 fn absolute_sound(pitch: Pitch, octave: i16) -> i32 {
-    (i32::from(octave) + 1) * 12 + natural_semitone(pitch.letter) + i32::from(pitch.accidental)
+    static OCTAVES: LazyLock<CyclicSet> =
+        LazyLock::new(|| CyclicSet::new(12, [0]).expect("valid octave period"));
+    static SCALE: LazyLock<PeriodicScale<'static>> =
+        LazyLock::new(|| PeriodicScale::new(&OCTAVES, 12).expect("valid octave origin"));
+    let c = SCALE
+        .shift(12, i64::from(octave))
+        .expect("bounded written octave")
+        .coordinate;
+    let sound = integrate(
+        c,
+        [
+            i64::from(natural_semitone(pitch.letter)),
+            i64::from(pitch.accidental),
+        ],
+    )
+    .expect("written octave and accidental fit in i32")[1];
+    i32::try_from(sound).expect("written octave and accidental fit in i32")
 }
 
-/// A note.
+/// A spelled pitch in a written octave from 0 through 255.
+///
+/// Equality compares spelling and octave. Display prints only the pitch,
+/// including its accidental, without the octave.
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 #[cfg_attr(feature = "serde", derive(serde::Serialize, serde::Deserialize))]
 pub struct Note {
@@ -61,7 +85,7 @@ pub struct Note {
 }
 
 impl Note {
-    /// Create a new note.
+    /// Combine a spelled pitch with a nonnegative written octave.
     pub fn new(pitch: Pitch, octave: u8) -> Self {
         Note { pitch, octave }
     }
@@ -127,10 +151,13 @@ pub(crate) fn checked_midi_pitch(absolute_semitones: i32) -> Result<u8, NoteErro
         .ok_or(NoteError::MidiPitchOutOfRange { absolute_semitones })
 }
 
-/// A written note with a signed octave and an unrestricted sound coordinate.
+/// A parsed written note with a signed octave and an unrestricted sound coordinate.
+///
+/// Equality compares all fields, including the entered name. Compare
+/// `absolute_semitones` explicitly for equal sound in twelve-tone temperament.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegisteredNote {
-    /// Original pitch spelling, excluding the octave.
+    /// Entered pitch token, excluding the octave and surrounding whitespace.
     pub name: String,
     /// Written octave, which can be negative.
     pub octave: i32,
@@ -139,6 +166,9 @@ pub struct RegisteredNote {
 }
 
 /// Parse a complete registered note without imposing the MIDI range.
+/// Surrounding whitespace is trimmed. The pitch token is preserved in
+/// [`RegisteredNote::name`], including its case and accidental characters.
+/// The octave follows the written letter, with C4 at sound coordinate 60.
 ///
 /// # Errors
 /// Returns [`NoteError::InvalidPitch`] for an invalid pitch or an octave
@@ -190,9 +220,14 @@ fn parse_registered_parts(s: &str) -> Result<(&str, i32, i32), NoteError> {
 
 // Canonical sharp spelling for an unrestricted sound coordinate.
 pub(crate) fn sound_name(absolute: i32) -> (String, i32) {
-    let pitch = Pitch::from_u8(absolute.rem_euclid(12) as u8);
+    let (carry, position) = translate_semitones(0, i64::from(absolute));
+    let pitch = Pitch::from_u8(u8::try_from(position).expect("pitch class fits in u8"));
     let name = pitch.to_string().replace('#', "♯").replace('b', "♭");
-    (name, absolute.div_euclid(12) - 1)
+    let octave = integrate(carry, [-1]).expect("i32 sound has a bounded octave")[0];
+    (
+        name,
+        i32::try_from(octave).expect("i32 sound has a bounded octave"),
+    )
 }
 
 /// Format a MIDI number using the library's sharp spelling and signed octave.
@@ -304,8 +339,14 @@ pub(crate) fn note_from_spelling_and_absolute(
     pitch: Pitch,
     target: i32,
 ) -> Result<Note, NoteError> {
-    let pitch_offset = i64::from(natural_semitone(pitch.letter)) + i64::from(pitch.accidental);
-    let (periods, residual) = translate_semitones(0, i64::from(target) - pitch_offset);
+    let [pitch_offset] = integrate(
+        i64::from(natural_semitone(pitch.letter)),
+        [i64::from(pitch.accidental)],
+    )
+    .expect("natural pitch and accidental are bounded");
+    let displacement = differences(pitch_offset, [i64::from(target)])
+        .expect("i32 target and bounded pitch offset fit in i64")[0];
+    let (periods, residual) = translate_semitones(0, displacement);
     let error = NoteError::UnrepresentableNote {
         pitch,
         absolute_semitones: target,
@@ -313,7 +354,8 @@ pub(crate) fn note_from_spelling_and_absolute(
     if residual != 0 {
         return Err(error);
     }
-    let octave = u8::try_from(periods - 1).map_err(|_| error)?;
+    let written_octave = integrate(periods, [-1]).expect("i32 target has a bounded octave")[0];
+    let octave = u8::try_from(written_octave).map_err(|_| error)?;
     Ok(Note::new(pitch, octave))
 }
 
