@@ -22,6 +22,10 @@
 
 Keep the wider coverage inventory in view across the series. Introduce fixed parts and bass as early as the jazz example needs them, leaving style-specific four-part rules to #4. Keep the key explicit from the start and reserve inference for #6. [Project13](../project13-foundations-of-music-theory/project-plan.md) proposes rhythm and event work inside Foundations, with exact mathematics supplied by discrete-maths.
 
+## A yardstick for coverage
+
+**31 December 2026.** Duncan asked whether a Tonal user has everything they need in mt-rs. [The 0.9.0 answer is no](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tonal.md). Compare real musical outcomes and preserve the gaps, including features outside Foundations. This benchmark supplies evidence for priorities. Reproducing every JavaScript convention or committing every gap to a release remains undecided.
+
 ## Earlier composer-first proposal
 
 Retained for its musical example and alternatives. The teaching sequence above supersedes the priority recommendations below.

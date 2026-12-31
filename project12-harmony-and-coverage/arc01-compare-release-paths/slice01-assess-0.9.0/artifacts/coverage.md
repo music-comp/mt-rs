@@ -2,6 +2,8 @@
 
 [Project12](../../../project-plan.md) · [Evidence](evidence.md) · [Options](../../../decisions.md)
 
+**Follow-up.** The [published Tonal benchmark](tonal.md) and [function inventory](tonal-functions.md) extend this README-level overview. Use those for tracking. The earlier index below also omits Array and the separate experimental harmony package.
+
 **Finding.** Everyday work breaks first at the joins between symbols, recognised tones, keys and progressions. The largest missing area by subject is general musical time and form. The deepest distinctive capabilities are elsewhere, particularly OTH, set classes, harmonic series and musical transport.
 
 ## Scope

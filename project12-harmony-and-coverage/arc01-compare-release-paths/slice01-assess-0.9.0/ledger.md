@@ -10,5 +10,6 @@
 | S4 | Which general capabilities remain? | Walk the pinned Tonal index against [the matrix](artifacts/coverage.md). Recheck detector and interval rows in S1. | Proposed done · source review and S1 |
 | S5 | How do Duncan’s additional papers change the design? | Check [McClimon](artifacts/mcclimon.md), [Fiore et al.](artifacts/fiore.md) and [Agustín-Aquino and Mazzola](artifacts/modulation.md) against the cited formulas, examples and output E–G. | Proposed done · author calculations |
 | S6 | Can a score imply more than one harmonic reading? | Compare [Tymoczko and Newman](artifacts/tymoczko-newman.md) §§II–IV, VI with the four extra cases in [output B](artifacts/observations.txt). Separate the authors’ conditional agreements from our API observations. | Proposed done · author reading and replay |
+| S7 | Can users carry over their Tonal workflows? | Reconcile [all indexed names](artifacts/tonal-functions.md) against npm 6.20.2, inspect separate packages and [replay the Rust client](artifacts/tonal.md#replay). | Inventory checked · behaviour sampled · wider equivalence open |
 
 No independent verification recorded.

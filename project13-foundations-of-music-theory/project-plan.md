@@ -1,6 +1,6 @@
 ---
 project: project13-foundations-of-music-theory
-version: '1.0'
+version: '1.1'
 status: planned
 depends-on: ["music-comp-mt 0.9.0 baseline", "music-comp-discrete-maths 0.2.0 baseline", "discrete-maths Project06 for musical time"]
 related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration", "project11-musical-transport"]
@@ -47,7 +47,7 @@ The declared order is the reader’s route. Mathematical prerequisites are speci
 
 After Foundations, the agreed sequence is **chord representation and recognition → functional harmony → jazz reharmonisation → four-part writing → transformations across chord families → key evidence and modulation**. Keep the original parts and spelling available to each successor. Here the notes, key and events are given. Determining a root, inferring harmonic spans, ranking a substitution, evaluating SATB rules or detecting a modulation belongs to later work.
 
-Use [Tonal coverage](../project12-harmony-and-coverage/arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/coverage.md) as a checklist of user tasks. Mark each item supported, partial, assigned to a successor or outside the programme, with evidence and a reason. ABC, general chart navigation, external file adapters, playback and an entire textbook production system are outside this first proposal. [Project01](../project01-music-theory-foundations/project-plan.md) remains the historical account of the original library.
+Use the [Tonal 6.20.2 inventory](../project12-harmony-and-coverage/arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tonal-functions.md) at each arc intake and [compare outcomes](../project12-harmony-and-coverage/arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tonal.md#how-to-keep-score) at review. Record catalogue, behaviour and remaining gaps separately. Retain cross-project cases when handing off to a successor. ABC, general chart navigation, external file adapters, playback and an entire textbook production system are outside this first proposal. [Project01](../project01-music-theory-foundations/project-plan.md) remains the historical account of the original library.
 
 ## Delivery and acceptance
 
@@ -59,3 +59,4 @@ Use [Tonal coverage](../project12-harmony-and-coverage/arc01-compare-release-pat
 ## Version History
 
 - **1.0 · 31 December 2026** · Opened planning from Duncan’s programme decision, with the textbook study and mandatory discrete-maths ownership.
+- **1.1 · 31 December 2026** · Start the published Tonal comparison during each arc and reconcile it at Arc08.

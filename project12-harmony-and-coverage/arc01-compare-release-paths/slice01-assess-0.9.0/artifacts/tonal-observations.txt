@@ -1,0 +1,32 @@
+C4 -> Ok(60)
+C -> Err(InvalidPitch)
+B3 -> Ok(59)
+Cb4 -> Ok(59)
+C-1 -> Ok(0)
+G9 -> Ok(127)
+G#9 -> Err(MidiPitchOutOfRange { absolute_semitones: 128 })
+61 -> C♯4
+B–F 5d -> 5d
+Cb–F 4A -> 5d
+D Dorian degree 1 -> D F A C
+D Dorian degree 2 -> E G B D
+D Dorian degree 3 -> F A C E
+D Dorian degree 4 -> G B D F
+D Dorian degree 5 -> A C E G
+D Dorian degree 6 -> B D F A
+D Dorian degree 7 -> C E G B
+C/G major pivot C E G -> I IV
+C/G major pivot E G B -> iii vi
+C/G major pivot G B D -> V I
+C/G major pivot A C E -> vi ii
+Dm7 -> D F# A
+D minor seventh -> D F A C
+G7 -> G B D
+Cmaj7 -> C E G
+Db7 -> Db F Ab
+C/D -> C E G
+C nonsense -> C E G
+D F A C -> ["D Minor Seventh inv0"]
+E G C -> ["C Major Triad inv1"]
+C E G C -> []
+C E G Bb D -> []

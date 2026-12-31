@@ -1,6 +1,6 @@
 ---
 project: project12-harmony-and-coverage
-version: '1.3'
+version: '1.4'
 status: research
 depends-on: ["music-comp-mt 0.9.0"]
 related: ["project08-discrete-maths-migration", "project11-musical-transport", "discrete-maths Project06"]
@@ -22,7 +22,7 @@ Play Dm7 – G7 – Cmaj7, with F4 held over the first two chords before settlin
 | Can we change the bass and keep the melodic line? | We can spell both sevenths, compare sounds and search selected OTH voicings. A jazz edit needs a source phrase, a target, a melody and a voicing policy. | [Reharmonisation](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/jazz.md) |
 | Can a musician type this, transpose it, recover it from notes and put it on a chart? | Compact symbols can silently change the music. Some extensions can be constructed but cannot be identified. Charts and general musical time remain open. | [Tonal comparison](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/coverage.md) |
 
-**Teaching path.** Project13 takes the notes of the phrase through spelling, register, transposition, key context and musical time. The later projects return to its symbols, analysis, alternative harmonies and realisations.
+**Teaching path.** Project13 takes the notes of the phrase through spelling, register, transposition, key context and musical time. The later projects return to its symbols, analysis, alternative harmonies and realisations. Compare each stage against the [published Tonal benchmark](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tonal.md).
 
 ## Four mathematical perspectives
 
@@ -48,3 +48,4 @@ Duncan owns priorities and acceptance. Sofie is maintaining the planning record 
 - 1.1 · 31 December 2026 · Arc01 includes Duncan’s three additional papers, the resulting calculations and the distinction between analytical views.
 - 1.2 · 31 December 2026 · Arc01 adds Tymoczko and Newman, four recognition cases and a proposed comparison of observation steps with harmonic spans.
 - 1.3 · 31 December 2026 · Duncan chose the teaching sequence and commissioned Project13 planning. Record the provider-first rule for all general mathematics.
+- 1.4 · 31 December 2026 · Added a versioned function inventory, catalogue checks and a downstream Tonal comparison.
