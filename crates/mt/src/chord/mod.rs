@@ -5,6 +5,10 @@
 //! established vocabulary of qualities, extensions and inversions. Recover
 //! its recipe with [Chord::stack]. A system label is optional.
 //!
+//! Use [PitchContent] across types to compare pitch classes and [ToRecipe]
+//! to replay a supplied construction. Borrow a named chord's instructions
+//! as `&Recipe` with [AsRef]. [Recipe] also implements [crate::note::Notes].
+//!
 //! Compare [Stack::pitch_class_set] for pitch content. To ask whether the
 //! **given order** is an OTH stack, convert to [crate::quintal::PcStack].
 //! To ask whether **some order** works, project to [crate::quintal::PcChord]
@@ -25,12 +29,14 @@ mod number;
 mod quality;
 mod recipe;
 pub(crate) mod stack;
+mod traits;
 
 pub use errors::ChordError;
 pub use number::Number;
 pub use quality::Quality;
 pub use recipe::{Recipe, RecipeError, Voice};
 pub use stack::{Construction, HarmonicSystem, Stack, StackError, StackStep};
+pub use traits::{PitchContent, ToRecipe};
 
 use crate::interval::Interval;
 use crate::note::{Note, NoteError, NoteLetter, Notes, Pitch};

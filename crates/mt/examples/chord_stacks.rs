@@ -2,7 +2,7 @@
 //! Run `cargo run --locked -p music-comp-mt --example chord_stacks`. No features needed.
 
 use music_comp_mt::{
-    chord::{HarmonicSystem, Stack, StackStep},
+    chord::{HarmonicSystem, PitchContent, Stack, StackStep, ToRecipe},
     harmony::diatonic_sevenths,
     note::Pitch,
     oth::OthSymbol,
@@ -10,8 +10,9 @@ use music_comp_mt::{
     scale::Mode,
 };
 
-fn spelling(stack: &Stack) -> Result<String, Box<dyn std::error::Error>> {
-    Ok(stack
+fn spelling(source: &impl ToRecipe<Register = u8>) -> Result<String, Box<dyn std::error::Error>> {
+    Ok(source
+        .to_recipe(4)
         .pitches()?
         .iter()
         .map(ToString::to_string)
@@ -35,20 +36,18 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     // Keep the original third stack. Ask the projected set for a second reading.
     for degree in diatonic_sevenths("C".parse()?, Mode::Ionian) {
-        let recipe = degree.chord.stack();
-        let alternative = match PcChord::try_from(&recipe)?.quintal_stack() {
+        let alternative = match PcChord::try_from(degree.as_ref())?.quintal_stack() {
             Some(order) => {
                 let oth = OthSymbol::from(order);
-                let other = oth.recipe();
-                assert_eq!(recipe.pitch_class_set(), other.pitch_class_set());
-                format!("{oth} ({})", spelling(&other)?)
+                assert!(degree.same_content(&oth));
+                format!("{oth} ({})", spelling(&oth)?)
             }
             None => "no OTH stack".to_owned(),
         };
         println!(
             "{}  {:12}  {alternative}",
             degree.degree,
-            spelling(&recipe)?
+            spelling(&degree)?
         );
     }
     Ok(())

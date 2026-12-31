@@ -219,6 +219,9 @@ impl PcStack {
 /// A general recipe cannot be used verbatim as a formal OTH construction.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
 pub enum OthStackError {
+    /// Independent starts or branches do not supply one ordered stack.
+    #[error("the supplied voices do not form one consecutive chain")]
+    NotChain,
     /// Wrong number of adjacent moves for the requested object.
     #[error("expected {expected} steps, got {actual}")]
     Length { expected: usize, actual: usize },
@@ -266,6 +269,16 @@ pub(crate) fn oth_steps<const N: usize>(
             })?;
     }
     Ok((kind, intervals))
+}
+
+/// Require one consecutive chain. Use [PcChord::try_from] instead to ask
+/// about content without claiming a generating order.
+impl TryFrom<&crate::chord::Recipe> for PcStack {
+    type Error = OthStackError;
+    fn try_from(recipe: &crate::chord::Recipe) -> Result<Self, Self::Error> {
+        let (stack, _) = recipe.as_stack().ok_or(OthStackError::NotChain)?;
+        Self::try_from(&stack)
+    }
 }
 
 /// Validate the supplied order and raw intervals, ignoring any system label.

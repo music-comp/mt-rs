@@ -28,6 +28,8 @@ Which seventh chords of C major can also be built with OTH fifths?
 Predict the result for D–F–A–C before running the study. Compare the two
 spellings, then try changing the tonic. The example preserves the original
 recipe while asking the unordered pitch-class set for another reading.
+See how `ToRecipe` exposes the scale degree's construction and
+`PitchContent` compares it directly with an OTH symbol.
 
 ## Acoustics and tuning
 

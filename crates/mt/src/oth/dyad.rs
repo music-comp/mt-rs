@@ -14,6 +14,16 @@ pub struct Dyad {
     step: StackStep,
 }
 
+/// Retain a single written dyad, discarding its octave and system label.
+/// Two independent starts do not assert a generating interval.
+impl TryFrom<&Recipe> for Dyad {
+    type Error = crate::quintal::OthStackError;
+    fn try_from(recipe: &Recipe) -> Result<Self, Self::Error> {
+        let (stack, _) = recipe.as_stack().ok_or(Self::Error::NotChain)?;
+        Self::try_from(&stack)
+    }
+}
+
 /// Require one ascending OTH fourth or fifth, preserving its root spelling.
 impl TryFrom<&Stack> for Dyad {
     type Error = crate::quintal::OthStackError;

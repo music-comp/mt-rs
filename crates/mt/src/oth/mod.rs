@@ -92,6 +92,16 @@ pub struct OthSymbol {
     bass: Pitch,
 }
 
+/// Require a single OTH chain and preserve the starting spelling.
+/// Written octave and system annotation are omitted.
+impl TryFrom<&crate::chord::Recipe> for OthSymbol {
+    type Error = crate::quintal::OthStackError;
+    fn try_from(recipe: &crate::chord::Recipe) -> Result<Self, Self::Error> {
+        let (stack, _) = recipe.as_stack().ok_or(Self::Error::NotChain)?;
+        Self::try_from(&stack)
+    }
+}
+
 /// Check the exact generating recipe and preserve its spelled root as bass.
 /// Context labels neither enable nor prevent conversion.
 impl TryFrom<&Stack> for OthSymbol {
