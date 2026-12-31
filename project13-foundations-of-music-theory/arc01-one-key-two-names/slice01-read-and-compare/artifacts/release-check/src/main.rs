@@ -29,7 +29,8 @@ fn main() {
         cfg!(feature = "midi")
     );
     for pitch in [
-        "B", "Cb", "C♭", "B#", "B♯", "c", "Fs", "ES", "Cx", "F𝄪", "Dbb", "Eb#", "H",
+        "B", "Cb", "C♭", "B#", "B♯", "c", "Fs", "ES", "Cx", "F𝄪", "Dbb", "Ebb", "E♭♭", "E𝄫", "Eb#",
+        "H",
     ] {
         for octave in [
             "-32769", "-32768", "-1", "0", "2", "3", "4", "9", "255", "256", "32767", "32768", "",
@@ -69,4 +70,7 @@ fn main() {
         );
     }
     println!("Registered tokens, range errors, MIDI names and pitch spellings agree with 0.9.0.");
+    for text in ["Ebb4", "E♭♭4", "E𝄫4", "D4"] {
+        println!("{text} gives {:?}", current::parse_registered_note(text));
+    }
 }

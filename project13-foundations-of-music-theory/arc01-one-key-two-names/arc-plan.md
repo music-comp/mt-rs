@@ -1,6 +1,6 @@
 ---
 arc: arc01-one-key-two-names
-version: '1.2'
+version: '1.3'
 status: active
 ---
 
@@ -22,6 +22,8 @@ A planning check against the published 0.9.0 crate used a temporary Rust consume
 
 ## Increments
 
+[Slice01](slice01-read-and-compare/cdc-verification.md) passed independent review at `fccdcf6d`. The [second assignment](slice02-find-the-boundary/cc-prompt.md) builds on that result. The provider covers the opening behaviour. Carry the printed double flat into Arc03 with the input caveat in the [teaching study](../teaching-study.md).
+
 1. **Read and compare.** Start at the [0.9.0 source](https://github.com/music-comp/mt-rs/blob/f52038140b11a9008de622356bb6ddf3116bdc36/crates/mt/src/note/mod.rs) and M1. Compare complete note input with pitch-only input. Preserve the entered token where promised, distinguish ASCII from Unicode spelling and keep enharmonic equality separate from equal registered sound. Deliver a small example provisionally called `one_key_two_names` and public contract tests. Identify every general operation in the touched paths and tests. Migrate any missing capability upstream first.
 2. **Find the boundary.** Extend the same lesson with signed octaves, malformed input, both MIDI edges and the B♯2 variation. Use Slice01’s comparison and existing MIDI checks. Demonstrate an explicit failure when a signed written octave cannot fit `Note`. Ensure users can obtain the answer without a lossy cast or a second parser. Review the need for an additive checked conversion only if the public route is inadequate.
 
@@ -36,3 +38,4 @@ Arc02 needs the checked spelled endpoints, signed registers and stated conversio
 - 1.0 · 31 December 2026 · Proposed the opening comparison and two increments.
 - 1.1 · 31 December 2026 · Recorded the proposed working baseline and readiness checks.
 - 1.2 · 31 December 2026 · Opened work on the first lesson at Duncan’s direction.
+- 1.3 · 31 December 2026 · Recorded the first independent pass and opened the boundary comparison.

@@ -1,0 +1,52 @@
+Slice01 CC candidate verification
+Source base 80f6dccbbdc43b445b83660a1fa51fca8f7210b9 plus the six source changes in closing-report.md
+Planning base 5f020a0e2ef3ba149acda7f66870cd828bb7fcd9 plus installed packet and CC evidence
+Working directory /private/tmp/mt13-kickoff.Bcc4cT/cc01
+Rust default and stable 1.95.0, minimum 1.91.0
+
+All commands below exited 0.
+cargo tree --offline --locked -p music-comp-mt -i music-comp-discrete-maths
+One registry provider 0.2.0. Lock checksum 76b42580c97314ec6650fa9f227e53b4877abc92eb74ec38fdcc379320a8aa2c
+cargo test --offline --locked -p music-comp-mt --test one_key_two_names
+cargo test --offline --locked -p music-comp-mt --features midi --test one_key_two_names
+cargo test --offline --locked -p music-comp-mt --features serde --test one_key_two_names
+cargo test --offline --locked -p music-comp-mt --all-features --test one_key_two_names
+Four tests passed in each configuration.
+
+cargo run --offline --locked -p music-comp-mt --example one_key_two_names
+cargo run --offline --locked -p music-comp-mt --features midi --example one_key_two_names
+cargo run --offline --locked -p music-comp-mt --features serde --example one_key_two_names
+cargo run --offline --locked -p music-comp-mt --all-features --example one_key_two_names
+Each printed B3, Cb4 and C♭4 at 59, F4 at 65, B#3, B♯3 and C4 at 60. MIDI 59 names B3.
+
+cargo test --offline --locked --workspace --all-features
+cargo test --offline --locked --workspace --quiet
+cargo test --offline --locked -p music-comp-mt --doc --features midi --quiet
+cargo test --offline --locked -p music-comp-mt --doc --features serde --quiet
+Workspace tests and doctests passed, including existing exhaustive register tests. Each library doctest run passed 78 tests.
+cargo fmt --all -- --check
+cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings
+cargo doc --offline --locked --workspace --all-features --no-deps
+
+cargo +1.91.0 test --offline --locked -p music-comp-mt --test one_key_two_names
+cargo +1.91.0 run --offline --locked -p music-comp-mt --example one_key_two_names
+cargo +stable test --offline --locked -p music-comp-mt --test one_key_two_names
+cargo +stable run --offline --locked -p music-comp-mt --example one_key_two_names
+Four tests and the example passed on each toolchain.
+
+cargo package --offline --locked -p music-comp-mt --allow-dirty
+cargo package --offline --locked -p music-comp-mt --allow-dirty --list
+Package verified. The list included examples/one_key_two_names.rs and tests/one_key_two_names.rs.
+cargo run --offline --locked --manifest-path target/package/music-comp-mt-0.9.0/Cargo.toml --example one_key_two_names
+Extracted example printed the same lesson.
+cargo generate-lockfile --offline --manifest-path target/lesson-client/Cargo.toml
+cargo run --offline --locked --manifest-path target/lesson-client/Cargo.toml
+cargo tree --offline --locked --manifest-path target/lesson-client/Cargo.toml -i music-comp-discrete-maths
+cargo metadata --offline --locked --format-version 1 --manifest-path target/lesson-client/Cargo.toml
+Fresh default-feature client checked all seven literal inputs and the C-flat variation. One registry provider 0.2.0, checksum as above. The client used only the extracted package.
+
+cargo run --offline --locked --manifest-path .worktrees/planning/project13-foundations-of-music-theory/arc01-one-key-two-names/slice01-read-and-compare/artifacts/release-check/Cargo.toml
+cargo run --offline --locked --features midi --manifest-path .worktrees/planning/project13-foundations-of-music-theory/arc01-one-key-two-names/slice01-read-and-compare/artifacts/release-check/Cargo.toml
+Both matched registry 0.9.0 for the enumerated written notes, parser boundaries, MIDI names and pitch spellings. Agreement is correlated compatibility evidence.
+
+Inspected docs/examples.md link and source target. Inspected packaged README links and their release-branch targets as written. The candidate example is present in the package, while the existing release-branch links describe the published branch and cannot establish publication of this candidate. No network checks or publication performed.

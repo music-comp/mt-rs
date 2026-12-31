@@ -56,6 +56,8 @@ Hold the arrival to the end of bar two. Only the middle bass and first inner par
 | Second middle | F♭3 | C♭4 | E𝄫4 | A♭4 held |
 | Arrival | E♭3 | B♭3 | D4 | G4 |
 
+**Typing the score.** Keep E𝄫4 in the printed part. For the same written double flat in Rust, enter `Ebb4` or `E♭♭4`. Both give sound 62. The single glyph `𝄫` is rejected by the registered-note parser in 0.9.0 and the [Arc01 comparison](arc01-one-key-two-names/slice01-read-and-compare/artifacts/release-check/README.md). Check this distinction again before teaching transposition in Arc03.
+
 ## How the material becomes a textbook
 
 For each lesson preserve the prerequisite, the musical question, one prediction, a runnable public Rust example, expected musical output, an explanation, a variation with an answer, and one case where information is lost. Let readers inspect note names and hear or play the result before introducing the general mathematical idea. Link to the corresponding discrete-maths treatment for the derivation and algorithm.

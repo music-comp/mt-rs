@@ -25,6 +25,10 @@ Checked 31 December 2026. The locked tree resolves one registry `music-comp-disc
 
 [Slice05](arc00-chord-stacks/slice05-harmonic-spaces/artifacts/findings.md) consumes the 0.2.0 [graph provider](https://github.com/music-comp/discrete-maths/blob/8aa82260acb8352100c041dd85f25df7531a9b37/src/graph.rs) for checking endpoints, testing pairs, adjacency, induced subgraphs, distances and paths. [Finite sets](https://github.com/music-comp/discrete-maths/blob/8aa82260acb8352100c041dd85f25df7531a9b37/src/finite.rs) supply combinations and single exchanges. M1 supplies cyclic distance. The musical policy chooses degrees, compatible pairings, permissible pitch changes and root intervals. No new general operation was needed.
 
+## Written sound in Arc01
+
+At `fccdcf6d`, [Slice01](arc01-one-key-two-names/slice01-read-and-compare/artifacts/integration.md) uses M1 and M3 on registry 0.2.0. A periodic scale containing C alone places the C of the written octave. Integration adds the natural-letter displacement and alteration. The spelling solver uses differences and signed carry. Token accumulation and pitch-class reduction also use the provider. The exhaustive register test uses the same provider and can share its mistakes. Preserve the [release comparison](arc01-one-key-two-names/slice01-read-and-compare/artifacts/release-check/README.md) and literal expectations alongside it. This check applies to the touched paths. The later interval and movement audits remain open.
+
 ## When a gap appears
 
 1. In the owning ledger identify the blocked musical example, smallest missing operation, units, bounds, order, equality, error cases and literal expected result. Record which existing provider APIs were checked and why they are insufficient.

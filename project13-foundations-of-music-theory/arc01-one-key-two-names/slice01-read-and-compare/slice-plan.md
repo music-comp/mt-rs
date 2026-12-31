@@ -77,6 +77,6 @@ Source reconnaissance checked the exact baseline, clean source state, registry p
 
 | Assignment | Date | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
-| `cc-prompt.md` | 31 December 2026 | none | First usable reading comparison and M1 adoption | Prepared for root issue |
+| `cc-prompt.md` | 31 December 2026 | none | First usable reading comparison and M1 adoption | Issued to CC and preserved at `6f3cad5d`. [Integrated on the feature branch](artifacts/integration.md). |
 
-Current assignment is `cc-prompt.md` once root installs and issues it. Preserve its issued bytes. A corrective pass uses the next numbered iteration prompt.
+The [issued assignment](cc-prompt.md) remains as sent. A corrective pass uses the next numbered iteration prompt.
