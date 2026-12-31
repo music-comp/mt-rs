@@ -31,6 +31,8 @@ Use `cargo run --locked --offline --quiet -p music-comp-mt-cli -- chord Dm7`. Re
 
 **A · Likely analytical defects.** The [two major-seventh representations](https://github.com/music-comp/mt-rs/blob/f52038140b11a9008de622356bb6ddf3116bdc36/crates/mt/src/chord/mod.rs#L299) of C–E–G–B give I7 or IΔ7 and different applied labels according to how the chord was built. [Roman](https://github.com/music-comp/mt-rs/blob/f52038140b11a9008de622356bb6ddf3116bdc36/crates/mt/src/analysis/roman.rs) uses enum fields, so a suspended ninth with only C–F–G can print I9. [Secondary](https://github.com/music-comp/mt-rs/blob/f52038140b11a9008de622356bb6ddf3116bdc36/crates/mt/src/analysis/secondary.rs) gives both Dmaj7 and D7 the same V7/V via word forms. Separate the fifth relation from functional eligibility, use actual recipe roles for analysis, and disclose unrepresented requests. Keep the existing number tokens intact for compatibility. The choice of eligible targets is [style dependent](functional.md).
 
+**B · Ambiguous sonorities.** The final four examples test [the distinction between observation and inference](tymoczko-newman.md) raised by Tymoczko and Newman. They are separate from the recipe counts below.
+
 **B–C · Incomplete recognition.** [Construction, ordered recognition and identification](https://github.com/music-comp/mt-rs/blob/f52038140b11a9008de622356bb6ddf3116bdc36/crates/mt/src/chord/mod.rs#L198) differ. The 8 qualities × 6 numbers at C yield 35 distinct ordered pitch-class vectors after collapsing aliases and fallbacks. Duplicates *within* a vector remain. Success means at least one result with the original root and identical ordered vector, irrespective of enum alias. No requirement for unique identification.
 
 | Trial | Recovered |

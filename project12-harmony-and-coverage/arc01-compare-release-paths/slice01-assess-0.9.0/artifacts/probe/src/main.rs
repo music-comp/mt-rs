@@ -112,6 +112,11 @@ fn main() {
         "C E G Bb D",
         "C E G B D",
         "C E G Bb D F A",
+        // Tymoczko and Newman, Fig. 1C and §VI. Compare bass and root evidence.
+        "B D F",
+        "G B D F",
+        "F A C D",
+        "D F A C",
     ] {
         let ps: Vec<_> = s.split_whitespace().map(pitch).collect();
         let describe = |ch: Chord| {

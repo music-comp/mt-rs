@@ -1,6 +1,6 @@
 ---
 project: project12-harmony-and-coverage
-version: '1.1'
+version: '1.2'
 status: research
 depends-on: ["music-comp-mt 0.9.0"]
 related: ["project08-discrete-maths-migration", "project11-musical-transport", "discrete-maths Project06"]
@@ -24,11 +24,12 @@ Play Dm7 – G7 – Cmaj7, with F4 held over the first two chords before settlin
 
 **Recommendation for discussion.** Make that phrase trustworthy from input through analysis, and offer the substitution as the first musical payoff. Keep the original and the alternative side by side. A four-part solver and a general chart system deserve their own decisions.
 
-## Three mathematical perspectives
+## Four mathematical perspectives
 
 - [McClimon · Four routes to Cmaj7](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/mcclimon.md) follows the root, third and seventh. All 48 routes across twelve keys reach their target.
 - [Fiore and colleagues · Triads and sevenths](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/fiore.md) explains why extending C minor can give Aø7. All 576 transposition and inversion comparisons agree.
 - [Agustín-Aquino and Mazzola · Key evidence](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/modulation.md) distinguishes identifying a major-key collection from hearing a cadence. The Rust study recovers all five minimal triadic and six minimal tetradic collections.
+- [Tymoczko and Newman · Inferring harmony from voices](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tymoczko-newman.md) asks when a new note warrants a new chord. The same sounding F–A–C–D admits F6 and Dm7/F. The current detector returns only the latter.
 
 ## Roadmap and bounds
 
@@ -45,3 +46,4 @@ Duncan owns priorities and acceptance. Sofie is maintaining the planning record 
 
 - 1.0 · 31 December 2026 · Created the comparison and decision roadmap from Duncan’s post-0.9.0 request.
 - 1.1 · 31 December 2026 · Arc01 includes Duncan’s three additional papers, the resulting calculations and the distinction between analytical views.
+- 1.2 · 31 December 2026 · Arc01 adds Tymoczko and Newman, four recognition cases and a proposed comparison of observation steps with harmonic spans.

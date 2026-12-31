@@ -16,6 +16,8 @@
 
 ## Better examples by task
 
+- **From scored voices to harmony.** [Tymoczko and Newman](tymoczko-newman.md) separate observation steps, harmonic spans and key estimates. This matters when a passing tone produces a plausible chord or a designated bass voice crosses another part.
+
 - **Authoring an exercise.** Keep [HarmonySolverPlugin](https://github.com/miksik98/HarmonySolverPlugin/blob/db71b21f2d4075759ed352d5f3fc8d71b1bfeb00/README.md) as the workflow model. Its inputs include function sequences, bass with figures, and soprano. Its language covers position, bass, omissions, delays and local deflections. It also validates completed exercises. Its validator makes assumptions about repeated functions, and its corrector can change the problem. Prefer explicit suggested repairs and show the original. Neighbouring pairs can each work yet require incompatible middle voicings.
 - **Representation.** [music21 RomanNumeral](https://music21.org/music21docs/moduleReference/moduleRoman.html) is a richer reference for figures, accidentals and secondary contexts. Its [function conversion](https://music21.org/music21docs/moduleReference/moduleAnalysisHarmonicFunction.html) illustrates a many-to-one map. In major, vi can represent two functional interpretations and the reverse conversion makes a preference. Preserve alternatives before choosing.
 - **Context.** [Tonal Key](https://github.com/tonaljs/tonal/blob/44d07cf99bea9c1e6ac651ce990cd4e8f76e2731/packages/key/README.md) ranks local readings with neighbours. [HarmTrace](https://github.com/haas/harmtrace) derives a tree from a chord sequence. The local model is a practical first step. A tree can distinguish an embedded progression from the main cadence. Log any inferred repairs separately.

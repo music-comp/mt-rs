@@ -39,5 +39,6 @@ If the next release must stay small, stop after A and a typed D7/Dmaj7 analysis 
 - **Same session · Duncan** added Agustín-Aquino and Mazzola. The assessment now separates evidence that identifies a palette from an assertion of performed cadence or modulation.
 - **Same session · Duncan** confirmed the Fiore download. The local PDF was then checked directly.
 - **Same session · Sofie** recommends the bounded composer workflow above. No selection is inferred from the references.
+- **31 December 2026 · Duncan** added [Tymoczko and Newman](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tymoczko-newman.md). For B, C and F, Sofie proposes preserving note events separately from proposed chord spans. Accept given boundaries first. Leave statistical inference and corpus training for a separate decision.
 
 For each subsequent decision, append its date, owner, choice, reasoning, alternatives kept or deferred, acceptance example, and link to any resulting plan. Update the project ledger when a disposition is agreed.
