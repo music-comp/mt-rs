@@ -19,7 +19,7 @@ The octave label follows the written letter. For the first interval count B, C, 
 
 **Try another pair.** You have B♯3 and C4. Predict their written octaves and their sounds. Both give 60. Now keep C4 and replace B♯3 with B♯2. The spelling still names the same pitch class, but B♯2 sounds at 48. Ask what information was lost if all the program kept was the pitch class.
 
-Arc01 owns the reading and comparison. Arc02 owns the interval and inversion columns. These are musical targets. The 0.9.0 inversion shortcut does not yet meet both targets.
+Arc01 owns the reading and comparison. [Arc02’s lesson](arc02-turn-an-interval-upside-down/slice01-measure-and-invert/artifacts/lesson.txt) checks both written inversions. The 0.9.0 chromatic shortcut gives a diminished fifth for both. The new `invert_written` exchanges the two spellings.
 
 ## The recurring score
 

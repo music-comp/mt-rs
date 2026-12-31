@@ -1,6 +1,6 @@
 ---
 project: project13-foundations-of-music-theory
-version: '1.8'
+version: '1.9'
 status: active
 depends-on: ["music-comp-mt 0.9.0 baseline", "music-comp-discrete-maths 0.2.0 baseline", "discrete-maths Project06 for musical time"]
 related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration", "project11-musical-transport"]
@@ -10,7 +10,7 @@ related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration"
 
 [Acceptance ledger](ledger.md) · [Teaching study](teaching-study.md) · [Mathematics and dependencies](mathematics.md) · [Arc01](arc01-one-key-two-names/arc-plan.md)
 
-**31 December 2026 · Arc02 commissioned.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and accepted [Arc00](arc00-chord-stacks/closing-report.md) and [Arc01](arc01-one-key-two-names/closing-report.md) following independent checks. Their written pitches and signed registers provide the inputs to the second lesson.
+**31 December 2026 · Arc02 independently checked.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and accepted [Arc00](arc00-chord-stacks/closing-report.md) and [Arc01](arc01-one-key-two-names/closing-report.md) following independent checks. The [Arc02 report](arc02-turn-an-interval-upside-down/closing-report.md) records the technical pass at `af185874`. Its acceptance and release integration remain open.
 
 ## A shared language for harmony
 
@@ -78,3 +78,4 @@ Use the [Tonal 6.20.2 inventory](../project12-harmony-and-coverage/arc01-compare
 - **1.6 · 31 December 2026** · Opened Arc01 and commissioned independent Arc00 review.
 - **1.7 · 31 December 2026** · Recorded the Arc00 review, both Arc01 increments, the package replay and the double-flat input caveat for Arc03.
 - **1.8 · 31 December 2026** · Recorded Duncan’s acceptance of Arc00 and Arc01, both fast-forwards into the new release worktree and the Arc02 commission.
+- **1.9 · 31 December 2026** · Recorded registered interval measurement, written inversion and recipe replay after independent review.

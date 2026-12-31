@@ -1,0 +1,141 @@
+Arc02 Slice01 validation
+Source a1f49957bfe28f40a1404d5abdafc0efb839fd08 plus uncommitted candidate.
+Default stable rustc 1.95.0 and cargo 1.95.0. Rust 1.91.0 and stable 1.95.0 focused replays.
+Commands run from private cc checkout. All exit 0. Output summaries follow.
+
+$ cargo test --offline --locked -p music-comp-mt --test written_intervals
+exit 0
+test registered_measurements_preserve_spelling_and_direction ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo run --offline --locked -p music-comp-mt --example turn_an_interval_upside_down
+exit 0
+
+M10 reduces to M3 and inverts to m6.
+A8 would require 0 letters and -1 semitones after inversion. That magnitude is outside the supported domain.
+
+$ cargo test --offline --locked -p music-comp-mt --test written_intervals --features midi
+exit 0
+test registered_measurements_preserve_spelling_and_direction ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo run --offline --locked -p music-comp-mt --example turn_an_interval_upside_down --features midi
+exit 0
+
+M10 reduces to M3 and inverts to m6.
+A8 would require 0 letters and -1 semitones after inversion. That magnitude is outside the supported domain.
+
+$ cargo test --offline --locked -p music-comp-mt --test written_intervals --features serde
+exit 0
+test registered_measurements_preserve_spelling_and_direction ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo run --offline --locked -p music-comp-mt --example turn_an_interval_upside_down --features serde
+exit 0
+
+M10 reduces to M3 and inverts to m6.
+A8 would require 0 letters and -1 semitones after inversion. That magnitude is outside the supported domain.
+
+$ cargo run --offline --locked -p music-comp-mt --example turn_an_interval_upside_down --features midi,serde
+exit 0
+
+M10 reduces to M3 and inverts to m6.
+A8 would require 0 letters and -1 semitones after inversion. That magnitude is outside the supported domain.
+
+$ cargo +1.91.0 test --offline --locked -p music-comp-mt --test written_intervals
+exit 0
+test registered_measurements_preserve_spelling_and_direction ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo +1.91.0 run --offline --locked -p music-comp-mt --example turn_an_interval_upside_down
+exit 0
+
+M10 reduces to M3 and inverts to m6.
+A8 would require 0 letters and -1 semitones after inversion. That magnitude is outside the supported domain.
+
+$ cargo +stable test --offline --locked -p music-comp-mt --test written_intervals
+exit 0
+test registered_measurements_preserve_spelling_and_direction ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+$ cargo +stable run --offline --locked -p music-comp-mt --example turn_an_interval_upside_down
+exit 0
+
+M10 reduces to M3 and inverts to m6.
+A8 would require 0 letters and -1 semitones after inversion. That magnitude is outside the supported domain.
+
+$ cargo test --offline --locked --workspace --doc
+exit 0
+test crates/mt/src/scale/registered.rs - scale::registered::RegisteredScale (line 33) ... ok
+
+test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.53s
+
+$ cargo test --offline --locked --workspace
+exit 0
+test crates/mt/src/scale/registered.rs - scale::registered::RegisteredScale (line 33) ... ok
+
+test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.39s
+
+$ cargo test --offline --locked --workspace --all-features
+exit 0
+test crates/mt/src/scale/registered.rs - scale::registered::RegisteredScale (line 33) ... ok
+
+test result: ok. 79 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.85s
+
+$ cargo fmt --all -- --check
+exit 0
+
+
+$ cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings
+exit 0
+    Checking midly v0.5.3
+    Checking music-comp-mt-cli v0.9.0 (/private/tmp/mt13-arc02.z9LVmQ/cc/crates/mt-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.75s
+
+$ cargo doc --offline --locked --workspace --all-features --no-deps
+exit 0
+ Documenting music-comp-mt-cli v0.9.0 (/private/tmp/mt13-arc02.z9LVmQ/cc/crates/mt-cli)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.88s
+   Generated /private/tmp/mt13-arc02.z9LVmQ/cc/target/doc/music_comp_mt/index.html and 1 other file
+
+$ cargo check --offline --locked --release --workspace --all-targets --all-features
+exit 0
+    Checking music-comp-mt v0.9.0 (/private/tmp/mt13-arc02.z9LVmQ/cc/crates/mt)
+    Checking music-comp-mt-cli v0.9.0 (/private/tmp/mt13-arc02.z9LVmQ/cc/crates/mt-cli)
+    Finished `release` profile [optimized] target(s) in 8.19s
+
+$ cargo package --offline --locked -p music-comp-mt --allow-dirty
+exit 0
+   Verifying music-comp-mt v0.9.0 (/private/tmp/mt13-arc02.z9LVmQ/cc/crates/mt)
+   Compiling music-comp-mt v0.9.0 (/private/tmp/mt13-arc02.z9LVmQ/cc/target/package/music-comp-mt-0.9.0)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.98s
+
+$ cargo package --offline --locked -p music-comp-mt --allow-dirty --list
+exit 0
+tests/voice_recipes.rs
+tests/voicing_space.rs
+tests/written_intervals.rs
+
+Package extraction and fresh client
+$ cargo run --offline --locked --manifest-path target/package/music-comp-mt-0.9.0/Cargo.toml --example turn_an_interval_upside_down --target-dir target/lesson-package-example
+exit 0. Lesson prints d5 → A4 and A4 → d5, signed motion, M10 reduction and A8 failure.
+$ rustfmt --edition 2021 src/main.rs
+exit 0. Run in evidence/client.
+$ cargo generate-lockfile --offline
+exit 0. Run in evidence/client.
+$ cargo run --offline --locked --target-dir /private/tmp/mt13-arc02.z9LVmQ/cc/target/lesson-client
+exit 0. Run in evidence/client. B3–F4, Cb4–F4, E4–C4, both zero-sounding directions, compound reduction, malformed metadata, A8 and recipe replay verified.
+$ cargo tree --offline --locked --manifest-path /private/tmp/mt13-arc02.z9LVmQ/evidence/client/Cargo.toml
+exit 0. One registry music-comp-discrete-maths 0.2.0. No patch.
+$ cat target/package/music-comp-mt-0.9.0/.cargo_vcs_info.json
+exit 0. SHA a1f49957bfe28f40a1404d5abdafc0efb839fd08, dirty true, path crates/mt.
+$ rg -n -A5 'name = "music-comp-discrete-maths"' Cargo.lock /private/tmp/mt13-arc02.z9LVmQ/evidence/client/Cargo.lock target/package/music-comp-mt-0.9.0/Cargo.lock
+exit 0. Each contains version 0.2.0 registry checksum 76b42580c97314ec6650fa9f227e53b4877abc92eb74ec38fdcc379320a8aa2c.
+$ cmp README.md target/package/music-comp-mt-0.9.0/README.md
+exit 0. README identical. Local paths corresponding to its repository links exist. New examples index link resolves to the source. Package listing contains the example, written module and public tests. Remote URLs were not fetched.
+Local package verification succeeded. No release publication is claimed.

@@ -99,7 +99,7 @@ Also test descending C5→C4, valid Fifteenth, A8 inversion failure, C4→F##4 u
 
 Use public Recipe/Voice/Note APIs to replay converted steps from B3 to F4, from F4 down to B3 and both zero-sounding written seconds. Compare exact resulting pitch spelling, octave and sound. This tests the bridge rather than just two copied numbers. Keep signed negative-octave measurement separate from Recipe's existing unsigned written-octave limit.
 
-Deliver a default-feature `crates/mt/examples/turn_an_interval_upside_down.rs`. Ask for the two study predictions, show the measured and inverted numbers/qualities explicitly, then compare legacy chromatic invert. Use quality and number fields because the preserved Interval Display calls both tritones T. Extend with the altered-third variation, descending/zero-sounding movement, compound reduction and one explicit failure. Explain the lost writing in a sound-only complement. Do not copy this lesson into README or the introductory acoustics how-to. Add its question, source link, command and feature requirement to `docs/examples.md`. Specify new API contracts and legacy semantics in rustdoc at definitions.
+Deliver a default-feature `crates/mt/examples/turn_an_interval_upside_down.rs`. Ask for the two study predictions, show the measured and inverted numbers/qualities explicitly, then compare legacy chromatic invert. Use quality and number fields because the preserved Interval Display calls both tritones T. Extend with the A2 and m3 comparison, descending/zero-sounding movement, compound reduction and one explicit failure. Explain the lost writing in a sound-only complement. Do not copy this lesson into README or the introductory acoustics how-to. Add its question, source link, command and feature requirement to `docs/examples.md`. Specify new API contracts and legacy semantics in rustdoc at definitions.
 
 ## Verification and evidence
 
@@ -121,6 +121,6 @@ Author inspected actual baseline source, relevant tests, provider definitions an
 
 | Assignment | Date | Predecessor | Reason | Disposition |
 |---|---|---|---|---|
-| `cc-prompt.md` | 31 December 2026 | none | Integrated registered measurement and written inversion | Issued to CC by root |
+| `cc-prompt.md` | 31 December 2026 | none | Integrated registered measurement and written inversion | Integrated at af185874 and independently verified |
 
-The current assignment is `cc-prompt.md` once issued. Preserve its issued contents and use numbered iteration prompts for corrections.
+Root issued `cc-prompt.md` and clarified that the two legacy note placement methods belonged to the arithmetic migration. [Integration](artifacts/integration.md) records the subsequent direct correction and final source revision.

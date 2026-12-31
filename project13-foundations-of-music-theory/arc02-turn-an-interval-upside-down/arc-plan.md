@@ -1,12 +1,14 @@
 ---
 arc: arc02-turn-an-interval-upside-down
-version: '1.0'
-status: active
+version: '1.1'
+status: awaiting-acceptance
 ---
 
 # Arc02 · Turn an interval upside down
 
 [Project](../project-plan.md) · [Ledger](ledger.md) · [Study](../teaching-study.md) · [Mathematics](../mathematics.md)
+
+The [combined review](closing-report.md) records a technical pass at `af185874`. Duncan’s decision remains open.
 
 ## Result and authority
 
@@ -29,3 +31,4 @@ Walk this arc's ledger on one integrated revision after the child review. Reprod
 ## Version history
 
 - 1.0 · 31 December 2026 · Opened one usable increment from accepted spelling and signed-register contracts.
+- 1.1 · 31 December 2026 · Verified the integrated package after moving descending displacement into the existing provider. No musical scope changed.
