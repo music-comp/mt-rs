@@ -1,12 +1,14 @@
 ---
 arc: arc01-one-key-two-names
-version: '1.0'
+version: '1.1'
 status: proposed
 ---
 
 # Arc01 · One key, two names
 
 [Project](../project-plan.md) · [Study](../teaching-study.md) · [Provider M1](../mathematics.md) · [Ledger](ledger.md)
+
+The [kickoff assessment](slice01-read-and-compare/artifacts/readiness.md) recommends the local Arc00 result for the opening comparison, records baseline checks and identifies the coordinate arithmetic to review first.
 
 ## First useful result
 
@@ -32,3 +34,4 @@ Arc02 needs the checked spelled endpoints, signed registers and stated conversio
 ## Version History
 
 - 1.0 · 31 December 2026 · Proposed the opening comparison and two increments.
+- 1.1 · 31 December 2026 · Recorded the proposed working baseline and readiness checks.
