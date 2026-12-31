@@ -1,7 +1,7 @@
 ---
 arc: arc01-one-key-two-names
-version: '1.1'
-status: proposed
+version: '1.2'
+status: active
 ---
 
 # Arc01 · One key, two names
@@ -20,7 +20,7 @@ A Rust user can enter B3, C♭4 and F4, inspect spelling, written octave, pitch 
 
 A planning check against the published 0.9.0 crate used a temporary Rust consumer with default features on 31 December 2026. It preserved the entered names Cb and C♭ at written octave 4, both sounding at 59. B♯3 and C4 gave 60. C♭−1 and G♯9 gave signed coordinates −1 and 128 and MIDI range errors. B–F and C♭–F measured as diminished fifth and augmented fourth, but both returned diminished fifth from `Interval::invert`. These are author observations for planning. Reproduce against the chosen implementation revision at intake. Arc02 owns the inversion discrepancy.
 
-## Proposed increments
+## Increments
 
 1. **Read and compare.** Start at the [0.9.0 source](https://github.com/music-comp/mt-rs/blob/f52038140b11a9008de622356bb6ddf3116bdc36/crates/mt/src/note/mod.rs) and M1. Compare complete note input with pitch-only input. Preserve the entered token where promised, distinguish ASCII from Unicode spelling and keep enharmonic equality separate from equal registered sound. Deliver a small example provisionally called `one_key_two_names` and public contract tests. Identify every general operation in the touched paths and tests. Migrate any missing capability upstream first.
 2. **Find the boundary.** Extend the same lesson with signed octaves, malformed input, both MIDI edges and the B♯2 variation. Use Slice01’s comparison and existing MIDI checks. Demonstrate an explicit failure when a signed written octave cannot fit `Note`. Ensure users can obtain the answer without a lossy cast or a second parser. Review the need for an additive checked conversion only if the public route is inadequate.
@@ -29,9 +29,10 @@ Both increments include their own docs, package replay and review. Preserve exis
 
 ## Handoff
 
-Arc02 needs the checked spelled endpoints, signed registers and stated conversion limits. Neither new interval semantics nor changes to recognition, tuning, score time or CLI grammar belong here. The initial source branch, provider adoption details and implementation assignment are still open. Follow the [project’s authority and acceptance rules](../project-plan.md#delivery-and-acceptance). No slice is dispatched.
+Arc02 needs the checked spelled endpoints, signed registers and stated conversion limits. Neither new interval semantics nor changes to recognition, tuning, score time or CLI grammar belong here. Use `feature/one-key-two-names` from `80f6dccb` and the [commissioned roles](../project-plan.md#delivery-and-acceptance). Keep any independent Arc00 findings visible and assess their effect on the lesson before integration.
 
 ## Version History
 
 - 1.0 · 31 December 2026 · Proposed the opening comparison and two increments.
 - 1.1 · 31 December 2026 · Recorded the proposed working baseline and readiness checks.
+- 1.2 · 31 December 2026 · Opened work on the first lesson at Duncan’s direction.

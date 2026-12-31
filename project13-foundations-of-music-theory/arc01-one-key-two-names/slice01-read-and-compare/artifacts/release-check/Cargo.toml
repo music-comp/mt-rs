@@ -1,0 +1,14 @@
+[package]
+name = "registered-note-release-check"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+music-comp-mt = { path = "../../../../../../../target/package/music-comp-mt-0.9.0" }
+released = { package = "music-comp-mt", version = "=0.9.0" }
+
+[features]
+midi = ["music-comp-mt/midi", "released/midi"]

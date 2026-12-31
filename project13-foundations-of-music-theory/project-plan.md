@@ -1,6 +1,6 @@
 ---
 project: project13-foundations-of-music-theory
-version: '1.5'
+version: '1.6'
 status: active
 depends-on: ["music-comp-mt 0.9.0 baseline", "music-comp-discrete-maths 0.2.0 baseline", "discrete-maths Project06 for musical time"]
 related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration", "project11-musical-transport"]
@@ -10,7 +10,7 @@ related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration"
 
 [Acceptance ledger](ledger.md) · [Teaching study](teaching-study.md) · [Mathematics and dependencies](mathematics.md) · [Arc01](arc01-one-key-two-names/arc-plan.md)
 
-**31 December 2026 · Shared construction first.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and asked for a working basis for cross-system experiments before continuing. [Arc00](arc00-chord-stacks/arc-plan.md) is a local implementation on `feature/chord-stacks`. The eight proposed lessons retain their order. Arc01 has a draft plan. Release scope remains open.
+**31 December 2026 · Opening lesson in progress.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and commissioned [Arc01](arc01-one-key-two-names/arc-plan.md) alongside independent [Arc00 review](arc00-chord-stacks/arc-plan.md). Both start at `80f6dccb`. The review keeps that revision fixed while the lesson advances on `feature/one-key-two-names`. Release scope remains open.
 
 ## A shared language for harmony
 
@@ -64,7 +64,7 @@ Use the [Tonal 6.20.2 inventory](../project12-harmony-and-coverage/arc01-compare
 ## Delivery and acceptance
 
 - Start from [0.9.0](https://github.com/music-comp/mt-rs/tree/f52038140b11a9008de622356bb6ddf3116bdc36). Recheck branch, instructions, provider and package state when opening each arc. No release branch, version, dependency upgrade or release is selected here.
-- Duncan owns priorities, changes to scope and acceptance. Sofie maintains planning and coordination. Default two-contributor workflow with separate CC implementation and CDC review when commissioned. No CC assignment, autonomous run, push or publication is authorised by this plan.
+- Duncan owns priorities, changes to scope and acceptance. Sofie maintains planning and coordination. Duncan commissioned both tracks with GPT-6.1 Sol at high reasoning for CDC and GPT-6 Luna at high reasoning for CC. Separate CDC contexts own the Arc00 review and Arc01 design and review. CC supplies the construction check and implements the lesson in separate copies. Root handles live source integration and local commits. Publication, push and subsequent arcs remain separate decisions.
 - Detail subsequent arcs when their inputs are known. Use sibling plans and ledgers, preserve slice prompts and iterations, put durable evidence under the owning slice’s `artifacts/`, and record independent checks in `cdc-verification.md`. Reconcile findings up the ledgers and date amendments. Independent project review and Duncan’s decision precede closure.
 - Done means the [ledger](ledger.md) passes on one integrated revision, including relevant feature combinations, compatibility checks, packaged examples, external replay and the mathematics boundary. A release or a completed textbook is a separate milestone.
 
@@ -75,3 +75,4 @@ Use the [Tonal 6.20.2 inventory](../project12-harmony-and-coverage/arc01-compare
 - **1.2 · 31 December 2026** · Put the shared chord construction prerequisite first, preserving the lesson numbers.
 - **1.3–1.4 · 31 December 2026** · Added the shared language study and developer access through voice recipes.
 - **1.5 · 31 December 2026** · Added harmonic spaces and a diatonic common-practice study to Arc00.
+- **1.6 · 31 December 2026** · Opened Arc01 and commissioned independent Arc00 review.

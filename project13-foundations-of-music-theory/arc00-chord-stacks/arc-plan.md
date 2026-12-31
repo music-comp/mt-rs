@@ -4,6 +4,10 @@
 
 **31 December 2026.** Duncan wants to construct chords of any cardinality with a supplied generator and use that same abstraction throughout mt-rs. Get a usable library into the research process first. The zero preserves the numbers of the eight teaching arcs. The branch is local and unversioned beyond the 0.9.0 baseline.
 
+## Independent review
+
+Duncan commissioned a fresh CDC at GPT-6.1 Sol High to assess all seven [ledger rows](ledger.md) against `80f6dccbbdc43b445b83660a1fa51fca8f7210b9`. A separate CC at GPT-6 Luna High checks construction coverage. Compare against the pre-Arc00 source `0b50f666`, the published 0.9.0 package and the evidence at planning revision `5f020a0e`. Keep the review independent of Arc01 changes. Record limitations, needed repairs and any remaining integration decision.
+
 ## First useful result
 
 Give the same D minor seventh to a composer and an analyst. The composer entered three thirds. The analyst finds a legal stack of fifths on the same four pitch classes. Both must be able to recover their own spelling and order without changing the other result. Repeat with C major seventh, which has no such OTH stack, yet can be assembled from two independent fifth dyads.
