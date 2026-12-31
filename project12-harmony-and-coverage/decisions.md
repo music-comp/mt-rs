@@ -28,6 +28,8 @@ Keep the wider coverage inventory in view across the series. Introduce fixed par
 
 **Broader survey · 31 December 2026.** Duncan asked which open-source libraries are most complete. The [comparison](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/libraries.md) suggests adding music21 as a second general reference. Its [first-inversion dominant](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/libraries.md#one-chord-two-keys) exposes a distinction that Tonal’s progression conversion leaves open. Use specialists for particular questions. This recommendation leaves the teaching order and scope decisions intact.
 
+**Direction agreed · 31 December 2026.** Duncan endorsed the comparative approach. Before proceeding with the lessons he asked for a usable common basis for chord construction so that we can research with the library as we go. [Project13 Arc00](../project13-foundations-of-music-theory/arc00-chord-stacks/arc-plan.md) takes priority. A construction can belong to a declared system, have a written interval family and admit alternative readings. We keep those questions separate. Specific API choices and acceptance of the implementation remain open.
+
 ## Earlier composer-first proposal
 
 Retained for its musical example and alternatives. The teaching sequence above supersedes the priority recommendations below.

@@ -1,0 +1,22 @@
+# Arc00 · Chord stacks
+
+[Project13](../project-plan.md) · [Ledger](ledger.md) · [First slice](slice01-shared-construction/slice-plan.md)
+
+**31 December 2026.** Duncan wants to construct chords of any cardinality with a supplied generator and use that same abstraction throughout mt-rs. Get a usable library into the research process first. The zero preserves the numbers of the eight teaching arcs. The branch is local and unversioned beyond the 0.9.0 baseline.
+
+## First useful result
+
+Give the same D minor seventh to a composer and an analyst. The composer entered three thirds. The analyst finds a legal stack of fifths on the same four pitch classes. Both must be able to recover their own spelling and order without changing the other result. Repeat with C major seventh, which has no such OTH stack, yet can be assembled from two independent fifth dyads.
+
+## Design choices
+
+- Express a stack by a spelled start and ordered directed steps. Retain individual moves, repetitions and compound distances. Let callers supply the sequence directly or choose each step from the previous spelling. Replay saves the selected moves. A stateful generator itself is outside the saved data.
+- Derive the construction from the written displacements. Attach the system separately. Count distinct pitch classes for cardinality. Keep inversion, sounding bass, harmonic root hypotheses, voicing, roles and lineage separate from the generating start.
+- Keep the named Chord interface and OTH validation rules as specialised clients. Preserve the independent dyads in a DyadPair. Inventing an interval between the two dyads as a generator would assert a false relationship.
+- General mathematics belongs in [discrete-maths](../mathematics.md). Preserve the existing pitch and letter domains for this increment. Any extension to other divisions or spelling systems needs a concrete musical example and provider review.
+
+## Research questions after the first slice
+
+Which constructions share the same content? Which also preserve spelled pitches, attainable basses, voice identity or held dyads? Enumerate *all* admissible traversals before interpreting a preferred traversal as unique. Define what adjacency means before generalising a space. The [formal OTH dyad graph](../../project09-dyad-space-and-remaining-maths/project-plan.md) encodes a specific pairing rule. A graph of shared tones or a graph of one-semitone motion can answer different questions on the same vertices.
+
+Keep the [first study](slice01-shared-construction/artifacts/findings.md) reproducible. Independent review and Duncan’s decision remain open. No publication or release choice.
