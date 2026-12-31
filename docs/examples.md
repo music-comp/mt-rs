@@ -14,7 +14,8 @@ lockfile and need no extra features. Arguments after `--` go to the example.
 ## Note names and sound
 
 Which fields change when B3 is written C♭4? [One key, two names](../crates/mt/examples/one_key_two_names.rs)
-asks for a prediction and compares ASCII and Unicode spellings. Run
+compares ASCII and Unicode spellings, then asks which notes fit MIDI
+and which fit the written octave of a Rust `Note`. Run
 `cargo run --locked -p music-comp-mt --example one_key_two_names` with default features
 on a checkout containing this study. It is new since 0.9.0.
 

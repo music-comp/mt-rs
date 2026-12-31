@@ -88,3 +88,94 @@ fn pitch_only_and_malformed_inputs() -> Result<(), Box<dyn std::error::Error>> {
     assert_eq!(Note::new(c, 4).to_string(), "C");
     Ok(())
 }
+
+#[test]
+fn register_midi_and_written_note_boundaries() -> Result<(), Box<dyn std::error::Error>> {
+    for (text, name, octave, class, sound, midi, note_octave) in [
+        ("B♯2", "B♯", 2, 0, 48, Ok(48), Some(2)),
+        ("B♯3", "B♯", 3, 0, 60, Ok(60), Some(3)),
+        ("C4", "C", 4, 0, 60, Ok(60), Some(4)),
+        ("C-1", "C", -1, 0, 0, Ok(0), None),
+        ("G9", "G", 9, 7, 127, Ok(127), Some(9)),
+        (
+            "Cb-1",
+            "Cb",
+            -1,
+            11,
+            -1,
+            Err(NoteError::MidiPitchOutOfRange {
+                absolute_semitones: -1,
+            }),
+            None,
+        ),
+        (
+            "G#9",
+            "G#",
+            9,
+            8,
+            128,
+            Err(NoteError::MidiPitchOutOfRange {
+                absolute_semitones: 128,
+            }),
+            Some(9),
+        ),
+        (
+            "C256",
+            "C",
+            256,
+            0,
+            3084,
+            Err(NoteError::MidiPitchOutOfRange {
+                absolute_semitones: 3084,
+            }),
+            None,
+        ),
+    ] {
+        let registered = parse_registered_note(text)?;
+        let pitch: Pitch = registered.name.parse()?;
+        assert_eq!(registered.name, name, "{text}");
+        assert_eq!(registered.octave, octave, "{text}");
+        assert_eq!(pitch.as_u8(), class, "{text}");
+        assert_eq!(registered.absolute_semitones, sound, "{text}");
+        assert_eq!(parse_midi_pitch(text), midi, "{text}");
+        let note = u8::try_from(registered.octave).map(|octave| Note::new(pitch, octave));
+        assert_eq!(
+            note.as_ref().ok().map(|note| note.octave),
+            note_octave,
+            "{text}"
+        );
+        if let Ok(note) = note {
+            assert_eq!(i32::from(note.absolute_semitones()), sound, "{text}");
+            #[cfg(feature = "midi")]
+            assert_eq!(note.midi_pitch(), midi, "{text}");
+        }
+    }
+    Ok(())
+}
+
+#[test]
+fn signed_parser_limits_are_invalid_pitch() -> Result<(), Box<dyn std::error::Error>> {
+    for text in ["C32768", "C-32769", "H4"] {
+        assert_eq!(
+            parse_registered_note(text),
+            Err(NoteError::InvalidPitch),
+            "{text}"
+        );
+        assert_eq!(
+            parse_midi_pitch(text),
+            Err(NoteError::InvalidPitch),
+            "{text}"
+        );
+    }
+    for (text, sound) in [("C32767", 393216), ("C-32768", -393204)] {
+        let registered = parse_registered_note(text)?;
+        assert_eq!(registered.absolute_semitones, sound, "{text}");
+        assert_eq!(
+            parse_midi_pitch(text),
+            Err(NoteError::MidiPitchOutOfRange {
+                absolute_semitones: sound
+            })
+        );
+    }
+    Ok(())
+}

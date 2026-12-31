@@ -151,10 +151,16 @@ pub(crate) fn checked_midi_pitch(absolute_semitones: i32) -> Result<u8, NoteErro
         .ok_or(NoteError::MidiPitchOutOfRange { absolute_semitones })
 }
 
-/// A parsed written note with a signed octave and an unrestricted sound coordinate.
+/// A parsed written note with a signed octave and a sound coordinate that
+/// can extend beyond MIDI.
 ///
 /// Equality compares all fields, including the entered name. Compare
-/// `absolute_semitones` explicitly for equal sound in twelve-tone temperament.
+/// `absolute_semitones` explicitly for equal sound in twelve-tone equal temperament.
+///
+/// [parse_registered_note] accepts written octaves from −32768 through 32767.
+/// To construct a [Note] with that spelling, check the octave with
+/// `u8::try_from`. This check is independent of [parse_midi_pitch], which
+/// checks whether the sound is in 0 through 127.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct RegisteredNote {
     /// Entered pitch token, excluding the octave and surrounding whitespace.
