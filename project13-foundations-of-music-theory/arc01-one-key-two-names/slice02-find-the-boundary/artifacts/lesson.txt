@@ -1,0 +1,36 @@
+Hold F4. Play B3 below it. Now read the lower note as C♭4.
+Does your finger move? Does the written octave change?
+
+input token  letter   alter octave class sound  MIDI
+B3    B      B            0      3    11    59    59
+Cb4   Cb     C           -1      4    11    59    59
+C♭4   C♭     C           -1      4    11    59    59
+F4    F      F            0      4     5    65    65
+B#3   B#     B            1      3     0    60    60
+B♯3   B♯     B            1      3     0    60    60
+C4    C      C            0      4     0    60    60
+
+Your finger stays on MIDI key 59. The octave follows the written letter.
+C♭4 lowers C4 to the sound of B3. B♯3 raises B3 to the sound of C4.
+Replacing Cb4 with C♭4 changes only the typed accidental. Both spell C flat.
+Given just MIDI 59, the library prints B3. Can you recover the original spelling?
+C is a valid pitch. Add an octave to locate the key. H4 has no valid letter.
+
+Predict the sound when B♯3 becomes B♯2. Does its pitch class change?
+input   octave class sound         MIDI   Fits Note?
+B♯2          2     0    48           48   yes
+B♯3          3     0    60           60   yes
+C4           4     0    60           60   yes
+C-1         -1     0     0            0   no (octave outside 0–255)
+G9           9     7   127          127   yes
+Cb-1        -1    11    -1 out of range   no (octave outside 0–255)
+G#9          9     8   128 out of range   yes
+C256       256     0  3084 out of range   no (octave outside 0–255)
+
+Which inputs fail before we can even ask for MIDI?
+C32768  InvalidPitch
+C-32769  InvalidPitch
+H4  InvalidPitch
+The signed parser accepts octaves from -32768 through 32767. H4 has an invalid letter.
+B♯2 sounds at 48. B♯3 and C4 both sound at 60. Class 0 alone loses the register.
+C-1 fits MIDI but its written octave cannot fit Note. G#9 fits Note but exceeds MIDI.

@@ -2,7 +2,7 @@
 
 [Arc](../arc-plan.md) · [Ledger](ledger.md) · [Assignment](cc-prompt.md) · [Mathematics](../../mathematics.md)
 
-Prepared 31 December 2026. Hold issuance until root records Slice01 acceptance. Source starts at `fccdcf6dacb94017c33e1d7a1eec2c31d039a610` on `feature/one-key-two-names`. CC works in `/private/tmp/mt13-kickoff.Bcc4cT/cc02` with private planning. Root owns live integration, Git indexes, commits and external actions. CDC independently reviews the integrated candidate.
+Prepared 31 December 2026. Root issued the assignment after Slice01 passed at `fccdcf6dacb94017c33e1d7a1eec2c31d039a610`. CC worked in a separate clone. Root integrated the candidate on `feature/one-key-two-names` at `a1f49957`. [CDC verification](cdc-verification.md) records all six independent passes.
 
 Extend the existing lesson so a caller can distinguish a valid spelling, registered sound, checked MIDI eligibility and representability as `Note`. Existing parsing and checked integer conversion suffice. Add no public API, parser, dependency, spelling policy or interval change.
 
@@ -29,4 +29,4 @@ Use `artifacts/findings.md` for intake, provider continuity, N01/N06–08/N16 bo
 
 The source-grounded design reuses the verified Slice01 parser, error types, feature gates and provider. Checked narrowing makes the failure visible without a new conversion API. Literal tests distinguish register loss from MIDI loss. Native Cargo tests and package replay provide proportionate proof.
 
-Current assignment is `cc-prompt.md`, prepared for root issue after Slice01 reconciliation. No earlier Slice02 assignment exists.
+Root issued [cc-prompt.md](cc-prompt.md) after Slice01 reconciliation. The assignment is preserved at `23f53e7d`. No earlier Slice02 assignment exists.

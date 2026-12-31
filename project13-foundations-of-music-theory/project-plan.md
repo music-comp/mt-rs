@@ -1,6 +1,6 @@
 ---
 project: project13-foundations-of-music-theory
-version: '1.6'
+version: '1.7'
 status: active
 depends-on: ["music-comp-mt 0.9.0 baseline", "music-comp-discrete-maths 0.2.0 baseline", "discrete-maths Project06 for musical time"]
 related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration", "project11-musical-transport"]
@@ -10,7 +10,7 @@ related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration"
 
 [Acceptance ledger](ledger.md) · [Teaching study](teaching-study.md) · [Mathematics and dependencies](mathematics.md) · [Arc01](arc01-one-key-two-names/arc-plan.md)
 
-**31 December 2026 · Opening lesson in progress.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and commissioned [Arc01](arc01-one-key-two-names/arc-plan.md) alongside independent [Arc00 review](arc00-chord-stacks/arc-plan.md). Both start at `80f6dccb`. The review keeps that revision fixed while the lesson advances on `feature/one-key-two-names`. Release scope remains open.
+**31 December 2026 · Opening lesson implemented.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and commissioned [Arc01](arc01-one-key-two-names/closing-report.md) alongside independent [Arc00 review](arc00-chord-stacks/cdc-verification.md). Arc00 review applies to `80f6dccb`. Both Arc01 increments run together at `a1f49957` on `feature/one-key-two-names`. Duncan’s acceptance and release scope remain open.
 
 ## A shared language for harmony
 
@@ -76,3 +76,4 @@ Use the [Tonal 6.20.2 inventory](../project12-harmony-and-coverage/arc01-compare
 - **1.3–1.4 · 31 December 2026** · Added the shared language study and developer access through voice recipes.
 - **1.5 · 31 December 2026** · Added harmonic spaces and a diatonic common-practice study to Arc00.
 - **1.6 · 31 December 2026** · Opened Arc01 and commissioned independent Arc00 review.
+- **1.7 · 31 December 2026** · Recorded the Arc00 review, both Arc01 increments, the package replay and the double-flat input caveat for Arc03.

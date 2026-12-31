@@ -1,14 +1,14 @@
 ---
 arc: arc01-one-key-two-names
-version: '1.3'
-status: active
+version: '1.4'
+status: awaiting-acceptance
 ---
 
 # Arc01 · One key, two names
 
 [Project](../project-plan.md) · [Study](../teaching-study.md) · [Provider M1](../mathematics.md) · [Ledger](ledger.md)
 
-The [kickoff assessment](slice01-read-and-compare/artifacts/readiness.md) recommends the local Arc00 result for the opening comparison, records baseline checks and identifies the coordinate arithmetic to review first.
+The [kickoff assessment](slice01-read-and-compare/artifacts/readiness.md) records the original baseline. Both increments now run together at `a1f49957`. See the [composition and handoff](closing-report.md) and the [complete lesson output](slice02-find-the-boundary/artifacts/lesson.txt).
 
 ## First useful result
 
@@ -39,3 +39,4 @@ Arc02 needs the checked spelled endpoints, signed registers and stated conversio
 - 1.1 · 31 December 2026 · Recorded the proposed working baseline and readiness checks.
 - 1.2 · 31 December 2026 · Opened work on the first lesson at Duncan’s direction.
 - 1.3 · 31 December 2026 · Recorded the first independent pass and opened the boundary comparison.
+- 1.4 · 31 December 2026 · Integrated signed-octave and MIDI checks in the same lesson. Checked conversion through the existing public types suffices. Recorded the packaged replay and Arc02 handoff.

@@ -1,0 +1,56 @@
+Slice02 CC candidate verification
+Source base fccdcf6dacb94017c33e1d7a1eec2c31d039a610 plus example, test and index changes
+Planning base 23f53e7df495a2561f9179c7098c0524e00b432c
+Working directory /private/tmp/mt13-kickoff.Bcc4cT/cc02
+Default and stable Rust 1.95.0, minimum Rust 1.91.0
+
+All commands below exited 0.
+cargo fmt --all
+cargo test --offline --locked -p music-comp-mt --test one_key_two_names
+cargo test --offline --locked -p music-comp-mt --test one_key_two_names --features midi
+cargo test --offline --locked -p music-comp-mt --test one_key_two_names --features serde
+cargo test --offline --locked -p music-comp-mt --test one_key_two_names --all-features
+Six tests passed in each configuration.
+cargo run --offline --locked -p music-comp-mt --example one_key_two_names
+cargo run --offline --locked -p music-comp-mt --example one_key_two_names --features midi
+cargo run --offline --locked -p music-comp-mt --example one_key_two_names --features serde
+cargo run --offline --locked -p music-comp-mt --example one_key_two_names --all-features
+Each printed the opening and boundary tables. B♯2 gave 48. C-1 gave MIDI 0 and failed Note narrowing. G#9 gave sound 128 and fit Note. C256 gave sound 3084 and failed narrowing. Invalid syntax and signed overflow returned InvalidPitch.
+cargo test --offline --locked -p music-comp-mt --doc --quiet
+cargo test --offline --locked -p music-comp-mt --doc --features midi --quiet
+cargo test --offline --locked -p music-comp-mt --doc --features serde --quiet
+cargo test --offline --locked -p music-comp-mt --doc --all-features --quiet
+78 doctests passed for each feature configuration.
+
+cargo +1.91.0 test --offline --locked -p music-comp-mt --test one_key_two_names
+cargo +1.91.0 run --offline --locked -p music-comp-mt --example one_key_two_names
+cargo +stable test --offline --locked -p music-comp-mt --test one_key_two_names
+cargo +stable run --offline --locked -p music-comp-mt --example one_key_two_names
+Six tests and the lesson passed on each toolchain.
+
+cargo test --offline --locked --workspace --quiet
+cargo test --offline --locked --workspace --all-features --quiet
+cargo fmt --all -- --check
+cargo clippy --offline --locked --workspace --all-targets --all-features -- -D warnings
+cargo doc --offline --locked --workspace --all-features --no-deps
+Both workspace suites, formatting, Clippy and rustdoc passed.
+
+cargo package --offline --locked -p music-comp-mt --allow-dirty
+cargo package --offline --locked -p music-comp-mt --allow-dirty --list
+218 files packaged and verified. List included the example and public tests.
+cargo run --offline --locked --manifest-path target/package/music-comp-mt-0.9.0/Cargo.toml --example one_key_two_names
+cargo generate-lockfile --offline --manifest-path target/lesson-client/Cargo.toml
+cargo run --offline --locked --manifest-path target/lesson-client/Cargo.toml
+Extracted example and fresh client passed. Client checked seven opening inputs, all eight boundary inputs and three invalid inputs. Its source remains in target/lesson-client/src/main.rs for root replay.
+cargo tree --offline --locked --manifest-path target/lesson-client/Cargo.toml -i music-comp-discrete-maths
+cargo tree --offline --locked -p music-comp-mt -i music-comp-discrete-maths
+Both resolve one registry provider 0.2.0. Both lockfiles give checksum 76b42580c97314ec6650fa9f227e53b4877abc92eb74ec38fdcc379320a8aa2c.
+
+cargo run --offline --locked --manifest-path .worktrees/planning/project13-foundations-of-music-theory/arc01-one-key-two-names/slice01-read-and-compare/artifacts/release-check/Cargo.toml
+cargo run --offline --locked --features midi --manifest-path .worktrees/planning/project13-foundations-of-music-theory/arc01-one-key-two-names/slice01-read-and-compare/artifacts/release-check/Cargo.toml
+Both release comparisons passed, including the preserved Ebb4, E♭♭4, E𝄫4 and D4 observations. E𝄫4 remains InvalidPitch.
+
+cmp README.md target/package/music-comp-mt-0.9.0/README.md
+cmp crates/mt/examples/one_key_two_names.rs target/package/music-comp-mt-0.9.0/examples/one_key_two_names.rs
+ls crates/mt/examples/one_key_two_names.rs docs/examples.md
+Packaged files match. Example-index link resolves locally. Existing README release-branch URLs remain unchanged. Network reachability and publication were not checked.
