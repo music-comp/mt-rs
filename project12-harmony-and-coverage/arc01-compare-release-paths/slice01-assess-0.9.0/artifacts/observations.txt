@@ -1,0 +1,83 @@
+A. Prefix parsing and C Ionian analysis
+Dm7 -> D Major/Triad inv0 [D F# A] roman=II applied=V/V (Major)
+G7 -> G Major/Triad inv0 [G B D] roman=V applied=-
+Cmaj7 -> C Major/Triad inv0 [C E G] roman=I applied=V/IV (Major)
+D minor seventh -> D Minor/Seventh inv0 [D F A C] roman=ii7 applied=-
+G dominant seventh -> G Dominant/Seventh inv0 [G B D F] roman=V7 applied=-
+C major seventh -> C Major/Seventh inv0 [C E G B] roman=I7 applied=V7/IV (Major)
+C/E -> C Major/Triad inv1 [E G C] roman=I applied=V/IV (Major)
+C/D -> C Major/Triad inv0 [C E G] roman=I applied=V/IV (Major)
+C6/9 -> C Major/Triad inv0 [C E G] roman=I applied=V/IV (Major)
+G7(b9) -> G Major/Triad inv0 [G B D] roman=V applied=-
+F#m7b5 -> F# Major/Triad inv0 [F# A# C#] roman=- applied=V/vii (Diminished)
+C nonsense -> C Major/Triad inv0 [C E G] roman=I applied=V/IV (Major)
+D major seventh -> D Major/Seventh inv0 [D F# A C#] roman=II7 applied=V7/V (Major)
+D dominant seventh -> D Dominant/Seventh inv0 [D F# A C] roman=II7 applied=V7/V (Major)
+F# major -> F# Major/Triad inv0 [F# A# C#] roman=- applied=V/vii (Diminished)
+F# dominant seventh -> F# Dominant/Seventh inv0 [F# A# C# E] roman=- applied=V7/vii (Diminished)
+B half diminished seventh -> B HalfDiminished/Seventh inv0 [B D F A] roman=viiø7 applied=-
+Csus2 -> C# Major/Triad inv0 [C# E# G#] roman=- applied=-
+C sus2 -> C Suspended2/Triad inv0 [C D G] roman=I applied=-
+C sus4 -> C Suspended4/Triad inv0 [C F G] roman=I applied=-
+C<5> via D7sus4/C -> D Major/Triad inv0 [D F# A] roman=II applied=V/V (Major)
+I from scale -> C Major/MajorSeventh inv0 [C E G B] roman=IΔ7 applied=V/IV (Major)
+I from ordered tones -> C Major/Seventh inv0 [C E G B] roman=I7 applied=V7/IV (Major)
+D major/major seventh -> D Major/MajorSeventh inv0 [D F# A C#] roman=IIΔ7 applied=V/V (Major)
+Db dominant seventh -> Db Dominant/Seventh inv0 [Db F Ab Cb] roman=- applied=-
+G# major -> G# Major/Triad inv0 [G# B# D#] roman=- applied=-
+C suspended ninth -> C Suspended4/Ninth inv0 [C F G] roman=I9 applied=-
+C Ionian: triads=7 sevenths=7 G7=Some("V7")
+C Aeolian: triads=7 sevenths=7 G7=Some("V7")
+C HarmonicMinor: triads=0 sevenths=0 G7=None
+C MelodicMinor: triads=0 sevenths=0 G7=None
+B. Ordered recognition versus bass-first identification
+C E G: ordered=Some("C Major/Triad inv0") identify=["C Major/Triad inv0"]
+E G C: ordered=None identify=["C Major/Triad inv1"]
+C E G C: ordered=None identify=[]
+C E G B: ordered=Some("C Major/Seventh inv0") identify=["C Major/Seventh inv0"]
+C Eb G Bb D: ordered=None identify=[]
+C E G Bb D: ordered=Some("C Dominant/Ninth inv0") identify=[]
+C E G B D: ordered=Some("C Major/Ninth inv0") identify=[]
+C E G Bb D F A: ordered=Some("C Dominant/Thirteenth inv0") identify=[]
+C. Each C recipe, deduplicated by realised ordered pitch classes
+Major/Ninth [0, 4, 7, 11, 2]: ordered=true identify=false
+Major/Eleventh [0, 4, 7, 11, 2, 5]: ordered=true identify=false
+Major/Thirteenth [0, 4, 7, 11, 2, 5, 9]: ordered=true identify=false
+Minor/Ninth [0, 3, 7, 10, 2]: ordered=false identify=false
+Minor/Eleventh [0, 3, 7, 10, 2, 5]: ordered=true identify=false
+Minor/Thirteenth [0, 3, 7, 10, 2, 5, 9]: ordered=true identify=false
+Dominant/Ninth [0, 4, 7, 10, 2]: ordered=true identify=false
+Dominant/Eleventh [0, 4, 7, 10, 2, 5]: ordered=true identify=false
+Dominant/Thirteenth [0, 4, 7, 10, 2, 5, 9]: ordered=true identify=false
+Augmented/Ninth [0, 4, 8, 10, 2]: ordered=false identify=false
+Augmented/Eleventh [0, 4, 8, 10, 2, 5]: ordered=false identify=false
+Augmented/Thirteenth [0, 4, 8, 10, 2, 5, 9]: ordered=false identify=false
+Diminished/MajorSeventh [0, 3, 6, 11]: ordered=false identify=false
+Diminished/Ninth [0, 3, 6, 9, 2]: ordered=false identify=false
+Diminished/Eleventh [0, 3, 6, 9, 2, 5]: ordered=false identify=false
+Diminished/Thirteenth [0, 3, 6, 9, 2, 5, 9]: ordered=false identify=false
+HalfDiminished/Ninth [0, 3, 6, 10, 2]: ordered=false identify=false
+HalfDiminished/Eleventh [0, 3, 6, 10, 2, 5]: ordered=false identify=false
+HalfDiminished/Thirteenth [0, 3, 6, 10, 2, 5, 9]: ordered=false identify=false
+48 inputs, 35 distinct recipes, 24 ordered, 16 identified
+12 canonical roots x every inversion per distinct recipe: 696/2040, including 0/1296 with at least five entries
+D. Written intervals
+C-F# Augmented Fourth: inverted=Diminished Fifth, reversed=Diminished Fifth
+C-Gb Diminished Fifth: inverted=Diminished Fifth, reversed=Augmented Fourth
+C-G Perfect Fifth: inverted=Perfect Fourth, reversed=Perfect Fourth
+C-D# Augmented Second: inverted=Major Sixth, reversed=Diminished Seventh
+C-Eb Minor Third: inverted=Major Sixth, reversed=Major Sixth
+E. McClimon reference calculation, not a shipped transformation API
+[2, 5, 0] -> [7, 11, 5] -> [0, 4, 11]
+[2, 5, 0] -> [1, 5, 11] -> [0, 4, 11]
+[8, 11, 6] -> [7, 11, 5] -> [0, 4, 11]
+[8, 11, 6] -> [1, 5, 11] -> [0, 4, 11]
+48 paths reach the requested major-seventh target
+Absolute motion by fixed part: [12, 2, 1, 1] vs [2, 2, 1, 1]
+F. Fiore et al. Example 3.2, reference calculation
+24 extensions, 576 T/I comparisons, 72 triad involutions and 72 seventh rejections
+C major -> [0, 4, 7, 10], C minor -> [7, 3, 0, 9]
+G. Major-key identification by complete degree sets, degrees numbered 1 to 7
+3 pitch classes, same minimal subsets in all 12 keys: [[2, 3], [3, 4], [2, 5], [4, 5], [7]]
+4 pitch classes, same minimal subsets in all 12 keys: [[1, 2], [2, 3], [1, 4], [3, 4], [5], [7]]
+C: 21 intersecting pairs, T6 V7 orbit union {1, 2, 5, 7, 8, 11}, target intersection {2, 5, 7, 11}, T/I stabilizer size 1
