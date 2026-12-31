@@ -39,4 +39,4 @@ Give the same D minor seventh to a composer and an analyst. The composer entered
 
 Which constructions share the same content? Which also preserve spelled pitches, attainable basses, voice identity or held dyads? Enumerate *all* admissible traversals before interpreting a preferred traversal as unique. Define what adjacency means before generalising a space. The [formal OTH dyad graph](../../project09-dyad-space-and-remaining-maths/project-plan.md) encodes a specific pairing rule. A graph of shared tones or a graph of one-semitone motion can answer different questions on the same vertices.
 
-Keep the [first study](slice01-shared-construction/artifacts/findings.md) reproducible. Independent review and Duncan’s decision remain open. No publication or release choice.
+Keep the [first study](slice01-shared-construction/artifacts/findings.md) reproducible. Duncan accepted the [reviewed result](closing-report.md) on 31 December 2026 for integration into `release/0.10.x`.

@@ -1,7 +1,7 @@
 ---
 arc: arc01-one-key-two-names
-version: '1.4'
-status: awaiting-acceptance
+version: '1.5'
+status: accepted
 ---
 
 # Arc01 · One key, two names
@@ -40,3 +40,4 @@ Arc02 needs the checked spelled endpoints, signed registers and stated conversio
 - 1.2 · 31 December 2026 · Opened work on the first lesson at Duncan’s direction.
 - 1.3 · 31 December 2026 · Recorded the first independent pass and opened the boundary comparison.
 - 1.4 · 31 December 2026 · Integrated signed-octave and MIDI checks in the same lesson. Checked conversion through the existing public types suffices. Recorded the packaged replay and Arc02 handoff.
+- 1.5 · 31 December 2026 · Duncan accepted both increments for `release/0.10.x` and commissioned Arc02.

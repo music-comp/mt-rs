@@ -2,7 +2,7 @@
 
 [Plan](arc-plan.md) · [Acceptance ledger](ledger.md) · [Independent CDC verification](cdc-verification.md) · [CC construction check](slice04-voice-recipes/artifacts/cc-construction-check.md)
 
-**31 December 2026 · Candidate on feature/chord-stacks, `80f6dccbbdc43b445b83660a1fa51fca8f7210b9`.** Duncan commissioned independent review alongside the opening pitch lesson. The candidate is the parent of the Arc01 branch. Duncan’s integration and acceptance decisions remain open.
+**31 December 2026 · Accepted on feature/chord-stacks, `80f6dccbbdc43b445b83660a1fa51fca8f7210b9`.** Duncan commissioned independent review alongside the opening pitch lesson. The candidate is the parent of the Arc01 branch. Duncan accepted the reviewed construction and harmonic spaces for `release/0.10.x`.
 
 ## How the pieces fit
 

@@ -1,6 +1,6 @@
 ---
 project: project13-foundations-of-music-theory
-version: '1.7'
+version: '1.8'
 status: active
 depends-on: ["music-comp-mt 0.9.0 baseline", "music-comp-discrete-maths 0.2.0 baseline", "discrete-maths Project06 for musical time"]
 related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration", "project11-musical-transport"]
@@ -10,7 +10,7 @@ related: ["project12-harmony-and-coverage", "project08-discrete-maths-migration"
 
 [Acceptance ledger](ledger.md) · [Teaching study](teaching-study.md) · [Mathematics and dependencies](mathematics.md) · [Arc01](arc01-one-key-two-names/arc-plan.md)
 
-**31 December 2026 · Opening lesson implemented.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and commissioned [Arc01](arc01-one-key-two-names/closing-report.md) alongside independent [Arc00 review](arc00-chord-stacks/cdc-verification.md). Arc00 review applies to `80f6dccb`. Both Arc01 increments run together at `a1f49957` on `feature/one-key-two-names`. Duncan’s acceptance and release scope remain open.
+**31 December 2026 · Arc02 commissioned.** Duncan chose [Foundations first](../project12-harmony-and-coverage/decisions.md#a-teaching-sequence) and accepted [Arc00](arc00-chord-stacks/closing-report.md) and [Arc01](arc01-one-key-two-names/closing-report.md) following independent checks. Their written pitches and signed registers provide the inputs to the second lesson.
 
 ## A shared language for harmony
 
@@ -63,8 +63,8 @@ Use the [Tonal 6.20.2 inventory](../project12-harmony-and-coverage/arc01-compare
 
 ## Delivery and acceptance
 
-- Start from [0.9.0](https://github.com/music-comp/mt-rs/tree/f52038140b11a9008de622356bb6ddf3116bdc36). Recheck branch, instructions, provider and package state when opening each arc. No release branch, version, dependency upgrade or release is selected here.
-- Duncan owns priorities, changes to scope and acceptance. Sofie maintains planning and coordination. Duncan commissioned both tracks with GPT-6.1 Sol at high reasoning for CDC and GPT-6 Luna at high reasoning for CC. Separate CDC contexts own the Arc00 review and Arc01 design and review. CC supplies the construction check and implements the lesson in separate copies. Root handles live source integration and local commits. Publication, push and subsequent arcs remain separate decisions.
+- Start from [0.9.0](https://github.com/music-comp/mt-rs/tree/f52038140b11a9008de622356bb6ddf3116bdc36). Recheck branch, instructions, provider and package state when opening each arc. Duncan selected `release/0.10.x`. The local worktree `.worktrees/release-0.10.x` started at `main` (`f5203814`) and fast-forwarded first to `feature/chord-stacks` (`80f6dccb`, including the `0b50f666` guide fixes) and then to `feature/one-key-two-names` (`a1f49957`). The package version remains 0.9.0.
+- Duncan owns priorities, changes to scope and acceptance. Sofie maintains planning and coordination. As in Arc00 and Arc01, Duncan selected GPT-6.1 Sol High for CDC and GPT-6 Luna High for CC. CDC prepares Arc02 and independently reviews CC’s work. CC implements in an isolated copy. Root integrates on `feature/written-intervals` from `a1f49957` and owns local commits. Arc02 acceptance and integration into the release branch, publication and pushes remain separate decisions.
 - Detail subsequent arcs when their inputs are known. Use sibling plans and ledgers, preserve slice prompts and iterations, put durable evidence under the owning slice’s `artifacts/`, and record independent checks in `cdc-verification.md`. Reconcile findings up the ledgers and date amendments. Independent project review and Duncan’s decision precede closure.
 - Done means the [ledger](ledger.md) passes on one integrated revision, including relevant feature combinations, compatibility checks, packaged examples, external replay and the mathematics boundary. A release or a completed textbook is a separate milestone.
 
@@ -77,3 +77,4 @@ Use the [Tonal 6.20.2 inventory](../project12-harmony-and-coverage/arc01-compare
 - **1.5 · 31 December 2026** · Added harmonic spaces and a diatonic common-practice study to Arc00.
 - **1.6 · 31 December 2026** · Opened Arc01 and commissioned independent Arc00 review.
 - **1.7 · 31 December 2026** · Recorded the Arc00 review, both Arc01 increments, the package replay and the double-flat input caveat for Arc03.
+- **1.8 · 31 December 2026** · Recorded Duncan’s acceptance of Arc00 and Arc01, both fast-forwards into the new release worktree and the Arc02 commission.
