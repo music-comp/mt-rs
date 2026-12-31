@@ -15,6 +15,10 @@ Give the same D minor seventh to a composer and an analyst. The composer entered
 - Keep the named Chord interface and OTH validation rules as specialised clients. Preserve the independent dyads in a DyadPair. Inventing an interval between the two dyads as a generator would assert a false relationship.
 - General mathematics belongs in [discrete-maths](../mathematics.md). Preserve the existing pitch and letter domains for this increment. Any extension to other divisions or spelling systems needs a concrete musical example and provider review.
 
+## Construction audit
+
+[Slice02](slice02-construction-audit/slice-plan.md) traces the path from musical input to sounding notes. The [audit](slice02-construction-audit/artifacts/audit.md) reopens A00-02. Named chords still acquire their written steps after selection from a semitone table. Require a single source for each generated recipe and trace every client back to it. Preserve the meaning of independent voices and observations. The proposed migration and the separate recognition findings await review.
+
 ## Research questions after the first slice
 
 Which constructions share the same content? Which also preserve spelled pitches, attainable basses, voice identity or held dyads? Enumerate *all* admissible traversals before interpreting a preferred traversal as unique. Define what adjacency means before generalising a space. The [formal OTH dyad graph](../../project09-dyad-space-and-remaining-maths/project-plan.md) encodes a specific pairing rule. A graph of shared tones or a graph of one-semitone motion can answer different questions on the same vertices.
