@@ -2,7 +2,25 @@
 
 [Project12](project-plan.md) · [Ledger](ledger.md) · [Reproducible findings](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/evidence.md)
 
-**Open.** No release number, implementation project or priority order has been approved. The recommendations here are Sofie’s.
+**Open.** Duncan proposed [a teaching sequence](#a-teaching-sequence) beginning with broader coverage. No release number, implementation project or priority order has been approved.
+
+## A teaching sequence
+
+**Duncan’s proposal · 31 December 2026.** Start with #7, then work through #1–6 in order (G → A → B → C → D → E → F in the candidate table). Sofie favours that order for teaching. The earlier composer-first proposal below optimised for the quickest playable edit. With teaching as the priority, introduce each distinction before asking a musician to use it.
+
+| Stage | A question a musician can answer |
+|---|---|
+| 7 · Broader coverage | Why do B3–F4 and C♭4–F4 sound alike in twelve-tone equal temperament but invert differently on the page? |
+| 1 · Chord symbols and recognition | Which notes make those pairs the third and seventh of G7 and the seventh and third of D♭7? What changes if we omit the root? |
+| 2 · Functional analysis | Given C major, what evidence supports hearing G7 as a dominant? What does its next chord tell us? |
+| 3 · Jazz reharmonisation | Can D♭7 replace G7 while F4 stays in the melody? What changes under a fixed bass? |
+| 4 · Four-part writing | Can four named players realise each route? Which constraints depend on the chosen style? |
+| 5 · Transformations across families | Why does the Fiore extension take G major to G7 and G minor to Eø7? |
+| 6 · Key evidence and modulation | If we withdraw the supplied key, what can these sonorities establish, and when would we hear a change of centre? |
+
+**Suggested stopping point for the opening project.** Teach spelling, register, directed intervals, transposition, scale degrees and key context with supplied notes. Start with the [written inversion discrepancy](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/evidence.md). Invert B3–F4 to F4–B4 and C♭4–F4 to F4–C♭5. The two results still sound alike, but the first is an augmented fourth and the second a diminished fifth. Then transpose the notes of our three-chord example up a minor third from C to E♭, retaining the sustained F4 as A♭4 and its resolution to G4. Let #1 introduce compact chord input and recognition, then #2 explain the roles. This splits the [breadth test](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/coverage.md) at its actual dependencies.
+
+Keep the wider coverage inventory in view across the series. General time and chart form can proceed when their inputs are ready. They need not delay chord recognition. Introduce fixed parts and bass as early as the jazz example needs them, leaving style-specific four-part rules to #4. Keep the key explicit from the start and reserve inference for #6. This is a proposed teaching order, with no assumption of seven releases.
 
 ## What I would put in a musician’s hands first
 
@@ -40,5 +58,6 @@ If the next release must stay small, stop after A and a typed D7/Dmaj7 analysis 
 - **Same session · Duncan** confirmed the Fiore download. The local PDF was then checked directly.
 - **Same session · Sofie** recommends the bounded composer workflow above. No selection is inferred from the references.
 - **31 December 2026 · Duncan** added [Tymoczko and Newman](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tymoczko-newman.md). For B, C and F, Sofie proposes preserving note events separately from proposed chord spans. Accept given boundaries first. Leave statistical inference and corpus training for a separate decision.
+- **31 December 2026 · Duncan** proposed [#7 followed by #1 through #6](#a-teaching-sequence) for pedagogical reasons. The extent of #7 before #1 remains open.
 
 For each subsequent decision, append its date, owner, choice, reasoning, alternatives kept or deferred, acceptance example, and link to any resulting plan. Update the project ledger when a disposition is agreed.
