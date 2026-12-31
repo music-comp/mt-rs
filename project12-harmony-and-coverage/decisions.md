@@ -26,6 +26,8 @@ Keep the wider coverage inventory in view across the series. Introduce fixed par
 
 **31 December 2026.** Duncan asked whether a Tonal user has everything they need in mt-rs. [The 0.9.0 answer is no](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/tonal.md). Compare real musical outcomes and preserve the gaps, including features outside Foundations. This benchmark supplies evidence for priorities. Reproducing every JavaScript convention or committing every gap to a release remains undecided.
 
+**Broader survey · 31 December 2026.** Duncan asked which open-source libraries are most complete. The [comparison](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/libraries.md) suggests adding music21 as a second general reference. Its [first-inversion dominant](arc01-compare-release-paths/slice01-assess-0.9.0/artifacts/libraries.md#one-chord-two-keys) exposes a distinction that Tonal’s progression conversion leaves open. Use specialists for particular questions. This recommendation leaves the teaching order and scope decisions intact.
+
 ## Earlier composer-first proposal
 
 Retained for its musical example and alternatives. The teaching sequence above supersedes the priority recommendations below.

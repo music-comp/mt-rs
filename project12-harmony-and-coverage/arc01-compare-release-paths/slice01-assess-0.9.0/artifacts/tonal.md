@@ -30,6 +30,8 @@ Read each row against the [captured Rust results](tonal-observations.txt). The T
 | H09 · held F over G7 | Chord.tritoneSubstitute proposes D♭7. Chord.degreeOf can distinguish the two roles of F. | The two chords can be built explicitly. No comparable general substitution query was found. | Preserve F as the seventh and then the third. A role-preserving rewrite is a different exercise. |
 | T04, T10 · first bar | Time.fromBarBeat and Chart.chordAt locate G7 on beat 3 of the opening 4/4 bar in the [example](https://github.com/tonaljs/tonal/blob/44d07cf99bea9c1e6ac651ce990cd4e8f76e2731/README.md#example). | No general score-time or played-chart query found. | Foundations can establish the position. Chart form remains open. |
 
+See the [cross-language survey](libraries.md#one-chord-two-keys) for a comparison that changes when the reference understands figured inversions.
+
 ## Beyond the main package
 
 These independent packages are outside the 284. The three experimental modules and the two integrations need separate scope decisions. Names below refer to the pinned source.
