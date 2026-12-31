@@ -1,7 +1,8 @@
 //! Two-note stacks and possible sources for independently borrowed pairs.
 
-use super::{identify::spell, DyadSpace, OthSymbol, PcDyad, SymbolError};
-use crate::note::{pitch_class_distance, transpose_pitch_class, NoteLetter, Pitch};
+use super::{DyadSpace, OthSymbol, PcDyad, SymbolError};
+use crate::chord::{HarmonicSystem, Stack};
+use crate::note::{pitch_class_distance, Pitch};
 use crate::quintal::{PcChord, StackKind, VoicedChord};
 use std::{fmt, str::FromStr};
 
@@ -11,6 +12,19 @@ pub struct Dyad {
     root: Pitch,
     kind: StackKind,
     step: u8,
+}
+
+/// Require one ascending OTH fourth or fifth, preserving its root spelling.
+impl TryFrom<&Stack> for Dyad {
+    type Error = crate::quintal::OthStackError;
+    fn try_from(stack: &Stack) -> Result<Self, Self::Error> {
+        let (kind, [step]) = crate::quintal::stack::oth_steps(stack)?;
+        Ok(Self {
+            root: stack.root(),
+            kind,
+            step,
+        })
+    }
 }
 
 impl Dyad {
@@ -30,21 +44,18 @@ impl Dyad {
         Ok(Self { root, kind, step })
     }
 
+    /// Recover the directed recipe in its OTH context.
+    pub fn stack(self) -> Stack {
+        Stack::new(self.root, [self.kind.step(self.step)])
+            .expect("one dyad step")
+            .with_system(HarmonicSystem::OpenToneHarmony)
+    }
+
     /// Spell both notes in the selected family.
     #[must_use]
     pub fn pitches(self) -> [Pitch; 2] {
-        let stride = match self.kind {
-            StackKind::Quartal => 3,
-            StackKind::Quintal => 4,
-        };
-        let letter = NoteLetter::from_index(self.root.letter as u8 + stride);
-        [
-            self.root,
-            spell(
-                letter,
-                transpose_pitch_class(self.root.as_u8(), i64::from(self.step)),
-            ),
-        ]
+        let mut pitches = Stack::render(self.root, std::iter::once(self.kind.step(self.step)), 2);
+        std::array::from_fn(|_| pitches.next().expect("two dyad members"))
     }
 
     /// Keyboard spelling, e.g. `C[5 b2]`.

@@ -4,6 +4,7 @@ use std::error::Error;
 use std::fmt;
 
 use super::types::PcChord;
+use crate::chord::{Construction, Stack, StackStep};
 
 /// The interval domain that validates an ordered pitch-class stack.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -17,6 +18,13 @@ pub enum StackKind {
 }
 
 impl StackKind {
+    pub(crate) fn step(self, semitones: u8) -> StackStep {
+        match self {
+            Self::Quartal => StackStep::fourth(semitones.into()),
+            Self::Quintal => StackStep::fifth(semitones.into()),
+        }
+    }
+
     fn contains(self, semitones: u8) -> bool {
         match self {
             Self::Quintal => (6..=8).contains(&semitones),
@@ -159,14 +167,8 @@ impl PcStack {
             }
         }
 
-        let [a, b, c] = intervals;
-        let [p1, p2, p3] = music_comp_discrete_maths::traversal::walk(
-            12,
-            u32::from(root_pc),
-            [a, b, c].map(i64::from),
-        )
-        .expect("validated root and positive period");
-        let pitch_classes_in_stack_order = [root_pc, p1 as u8, p2 as u8, p3 as u8];
+        let [a, b, c] = Stack::walk_classes(root_pc, intervals.map(|s| kind.step(s)));
+        let pitch_classes_in_stack_order = [root_pc, a, b, c];
 
         Self::new(kind, pitch_classes_in_stack_order)
     }
@@ -175,6 +177,10 @@ impl PcStack {
     #[must_use]
     pub fn kind(&self) -> StackKind {
         self.kind
+    }
+
+    pub(crate) fn steps(&self) -> [StackStep; 3] {
+        self.intervals_upward_mod12().map(|s| self.kind.step(s))
     }
 
     /// Return the four pitch classes in preserved traversal order.
@@ -207,6 +213,68 @@ impl PcStack {
         let mut pcs = self.pitch_classes_in_stack_order;
         pcs.reverse();
         Self::new(kind, pcs).expect("reversal preserves distinct PCs and complementary legal steps")
+    }
+}
+
+/// A general recipe cannot be used verbatim as a formal OTH construction.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, thiserror::Error)]
+pub enum OthStackError {
+    /// Wrong number of adjacent moves for the requested object.
+    #[error("expected {expected} steps, got {actual}")]
+    Length { expected: usize, actual: usize },
+    /// OTH requires successive ascending fourths or successive ascending fifths.
+    #[error("expected ascending fourths or ascending fifths")]
+    Family,
+    /// A raw step outside the OTH range, before reduction. Indices start at zero.
+    #[error("invalid {kind:?} step {index} of {semitones} semitones")]
+    Step {
+        index: usize,
+        kind: StackKind,
+        semitones: i16,
+    },
+    /// The generated stack revisits a pitch class or violates a PcStack invariant.
+    #[error(transparent)]
+    Invalid(#[from] StackError),
+}
+
+pub(crate) fn oth_steps<const N: usize>(
+    stack: &Stack,
+) -> Result<(StackKind, [u8; N]), OthStackError> {
+    if stack.steps().len() != N {
+        return Err(OthStackError::Length {
+            expected: N,
+            actual: stack.steps().len(),
+        });
+    }
+    let kind = match stack.construction() {
+        Construction::Quartal => StackKind::Quartal,
+        Construction::Quintal => StackKind::Quintal,
+        _ => return Err(OthStackError::Family),
+    };
+    let mut intervals = [0; N];
+    for (index, step) in stack.steps().iter().enumerate() {
+        if !matches!(step.letters, Some(3 | 4)) {
+            return Err(OthStackError::Family);
+        }
+        intervals[index] = u8::try_from(step.semitones)
+            .ok()
+            .filter(|&s| kind.contains(s))
+            .ok_or(OthStackError::Step {
+                index,
+                kind,
+                semitones: step.semitones,
+            })?;
+    }
+    Ok((kind, intervals))
+}
+
+/// Validate the supplied order and raw intervals, ignoring any system label.
+/// This projection discards the spelling of the starting pitch.
+impl TryFrom<&Stack> for PcStack {
+    type Error = OthStackError;
+    fn try_from(stack: &Stack) -> Result<Self, Self::Error> {
+        let (kind, intervals) = oth_steps(stack)?;
+        Ok(Self::from_intervals(kind, stack.root().as_u8(), intervals)?)
     }
 }
 

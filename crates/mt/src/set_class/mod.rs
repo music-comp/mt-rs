@@ -25,9 +25,7 @@ pub struct PitchClassSet {
 impl PitchClassSet {
     /// Create from a slice of pitch values (reduced mod 12).
     pub fn new(pitches: &[u8]) -> Self {
-        PitchClassSet {
-            pcs: pitches.iter().map(|&p| p % 12).collect(),
-        }
+        Self::from_cyclic(cyclic_set(pitches.iter().copied()))
     }
 
     pub fn len(&self) -> usize {
@@ -39,7 +37,8 @@ impl PitchClassSet {
     }
 
     pub fn contains(&self, pc: u8) -> bool {
-        self.pcs.contains(&(pc % 12))
+        self.pcs
+            .contains(&crate::note::transpose_pitch_class(0, pc.into()))
     }
 
     fn cyclic_set(&self) -> CyclicSet {

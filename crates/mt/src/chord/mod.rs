@@ -1,19 +1,36 @@
-//! Chords.
+//! Generating stacks and named chords.
+//!
+//! Use [Stack] for an arbitrary sequence of intervals and [Chord] for the
+//! established vocabulary of qualities, extensions and inversions. Recover
+//! its recipe with [Chord::stack]. A system label is optional.
+//!
+//! Compare [Stack::pitch_class_set] for pitch content. To ask whether the
+//! **given order** is an OTH stack, convert to [crate::quintal::PcStack].
+//! To ask whether **some order** works, project to [crate::quintal::PcChord]
+//! and ask for its [quintal stack](crate::quintal::PcChord::quintal_stack).
+//!
+//! ```
+//! use music_comp_mt::{chord::{Stack, StackStep}, quintal::{PcChord, PcStack}};
+//! let thirds = Stack::tetrad("D".parse()?, [3, 4, 3].map(StackStep::third))?;
+//! assert!(PcStack::try_from(&thirds).is_err());
+//! let set = PcChord::try_from(&thirds)?;
+//! assert!(set.quintal_stack().is_some());
+//! # Ok::<(), Box<dyn std::error::Error>>(())
+//! ```
 
 mod errors;
 mod number;
 mod quality;
+pub(crate) mod stack;
 
 pub use errors::ChordError;
 pub use number::Number;
 pub use quality::Quality;
+pub use stack::{Construction, HarmonicSystem, Stack, StackError, StackStep};
 
 use crate::interval::Interval;
-use crate::note::{
-    inclusive_interval_offsets, pitch_class_distance, transpose_pitch_class, Note, NoteError,
-    NoteLetter, Notes, Pitch,
-};
-use music_comp_discrete_maths::cyclic::forward_gap;
+use crate::note::{Note, NoteError, NoteLetter, Notes, Pitch};
+use music_comp_discrete_maths::cyclic::{forward_gap, translate_with_carry};
 use Number::Triad;
 
 /// A chord.
@@ -67,88 +84,41 @@ impl Chord {
         self.quality = quality;
         self.number = number;
         self.intervals = Self::chord_intervals(quality, number);
-        self.inversion %= (self.intervals.len() + 1) as u8;
+        self.set_inversion(self.inversion);
     }
     /// Replace inversion, reducing it modulo the available chord tones.
     pub fn set_inversion(&mut self, inversion: u8) {
-        self.inversion = inversion % (self.intervals.len() + 1) as u8;
+        let count = self.intervals.len() as u32 + 1;
+        self.inversion = translate_with_carry(count, 0, inversion.into())
+            .expect("a named chord has at least its root")
+            .1 as u8;
     }
 
     /// Return pitch classes in chord-tone order, retaining extension duplicates.
     pub fn pitch_classes_in_chord_order(&self) -> Vec<u8> {
-        let mut tones = self.spelled_tones();
+        let mut tones = self.stack().pitch_classes();
         tones.rotate_left(self.inversion as usize);
-        tones.into_iter().map(|pitch| pitch.as_u8()).collect()
-    }
-
-    fn tone_offsets(&self) -> Vec<u32> {
-        inclusive_interval_offsets(
-            self.intervals
-                .iter()
-                .map(|interval| interval.semitone_count),
-        )
-    }
-
-    pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
-        self.spelled_tones_at_offsets(&self.tone_offsets())
-    }
-
-    fn spelled_tones_at_offsets(&self, offsets: &[u32]) -> Vec<Pitch> {
-        let mut tones = Vec::with_capacity(self.intervals.len() + 1);
-        tones.push(self.root);
-        let letter_offsets: &[u8] = match self.quality {
-            Quality::Suspended2 => &[0, 1, 4, 6, 1, 3, 5],
-            Quality::Suspended4 => &[0, 3, 4, 6, 1, 3, 5],
-            _ => &[0, 2, 4, 6, 1, 3, 5],
-        };
-        let root_pc = self.root.as_u8();
-        for (index, &cumulative) in offsets.iter().skip(1).enumerate() {
-            let pc = transpose_pitch_class(root_pc, i64::from(cumulative));
-            let offset = letter_offsets
-                .get(index + 1)
-                .copied()
-                .unwrap_or(((index + 1) as u8 * 2) % 7);
-            let letter = NoteLetter::from_index((self.root.letter as u8 + offset) % 7);
-            let natural = Pitch::new(letter, 0).as_u8();
-            let difference = pitch_class_distance(natural, pc);
-            tones.push(match difference {
-                0 => Pitch::new(letter, 0),
-                1 => Pitch::new(letter, 1),
-                11 => Pitch::new(letter, -1),
-                _ => Pitch::from_u8(pc),
-            });
-        }
         tones
     }
 
-    fn spelled_targets(&self) -> Vec<(Pitch, i32)> {
-        let offsets = self.tone_offsets();
-        let tones = self.spelled_tones_at_offsets(&offsets);
-        let root_sound = i32::from(Note::new(self.root, self.octave).absolute_semitones());
-        let mut spelled: Vec<_> = tones
-            .into_iter()
-            .zip(offsets)
-            .map(|(tone, offset)| {
-                (
-                    tone,
-                    root_sound + i32::try_from(offset).expect("chord offsets fit in i32"),
-                )
-            })
-            .collect();
-        spelled.rotate_left(self.inversion as usize);
-        let anchor = i32::from(Note::new(spelled[0].0, self.octave).absolute_semitones());
-        let translation = anchor - spelled[0].1;
-        let mut previous = None;
-        for (_, target) in &mut spelled {
-            *target += translation;
-            if let Some(last) = previous {
-                while *target <= last {
-                    *target += 12;
-                }
-            }
-            previous = Some(*target);
-        }
-        spelled
+    /// The generating recipe before inversion. Suspensions retain their
+    /// second and fourth. A chord symbol alone implies no particular system.
+    /// Use [Stack::pitches] for exact spelling. Legacy rendering simplifies
+    /// alterations beyond a single sharp or flat.
+    pub fn stack(&self) -> Stack {
+        let steps = self.intervals.iter().enumerate().map(|(index, interval)| {
+            let letters = match (self.quality, index) {
+                (Quality::Suspended2, 0) | (Quality::Suspended4, 1) => 1,
+                (Quality::Suspended4, 0) | (Quality::Suspended2, 1) => 3,
+                _ => 2,
+            };
+            StackStep::new(letters, i16::from(interval.semitone_count))
+        });
+        Stack::new(self.root, steps).expect("all chord recipes have at least one step")
+    }
+
+    pub(crate) fn spelled_tones(&self) -> Vec<Pitch> {
+        self.stack().legacy_pitches(1)
     }
 
     /// Create a new chord.
@@ -159,15 +129,16 @@ impl Chord {
     /// Create a new chord with a given inversion.
     pub fn with_inversion(root: Pitch, quality: Quality, number: Number, inversion: u8) -> Self {
         let intervals = Self::chord_intervals(quality, number);
-        let inversion = inversion % (intervals.len() + 1) as u8;
-        Chord {
+        let mut chord = Chord {
             root,
             octave: 4,
             intervals,
             quality,
             number,
-            inversion,
-        }
+            inversion: 0,
+        };
+        chord.set_inversion(inversion);
+        chord
     }
 
     ///
@@ -420,31 +391,21 @@ impl Notes for Chord {
     type Error = ChordError;
 
     fn notes(&self) -> Result<Vec<Note>, Self::Error> {
-        self.spelled_targets()
-            .into_iter()
-            .map(|(pitch, target)| {
-                crate::note::note_from_spelling_and_absolute(pitch, target)
-                    .map_err(ChordError::Note)
-            })
-            .collect()
+        // Named chords place the rotated tones in strictly ascending order.
+        // A general Stack can instead descend or specify compound movements.
+        let mut tones = self.spelled_tones();
+        tones.rotate_left(self.inversion as usize);
+        let gaps = tones.windows(2).map(|pair| {
+            forward_gap(12, pair[0].as_u8().into(), pair[1].as_u8().into())
+                .expect("canonical pitch classes") as i16
+        });
+        stack::place(&tones, self.octave, gaps).map_err(ChordError::Note)
     }
 }
 
 impl Default for Chord {
     fn default() -> Self {
-        let quality = Quality::Major;
-        let number = Number::Triad;
-        Chord {
-            root: Pitch {
-                letter: NoteLetter::C,
-                accidental: 0,
-            },
-            octave: 4,
-            intervals: Self::chord_intervals(quality, number),
-            quality,
-            number,
-            inversion: 0,
-        }
+        Self::new(Pitch::new(NoteLetter::C, 0), Quality::Major, Number::Triad)
     }
 }
 

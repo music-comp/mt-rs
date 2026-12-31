@@ -11,6 +11,17 @@ cd mt-rs
 Each link opens the complete program. The commands use the workspace
 lockfile and need no extra features. Arguments after `--` go to the example.
 
+## Chord construction
+
+On a checkout containing [Chord stacks](../crates/mt/examples/chord_stacks.rs),
+run `cargo run --locked -p music-comp-mt --example chord_stacks` without extra
+features. This study is new since the 0.9.0 release.
+
+Which seventh chords of C major can also be built with OTH fifths?
+Predict the result for D–F–A–C before running the study. Compare the two
+spellings, then try changing the tonic. The example preserves the original
+recipe while asking the unordered pitch-class set for another reading.
+
 ## Acoustics and tuning
 
 | Study | Question and command |

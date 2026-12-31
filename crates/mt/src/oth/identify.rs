@@ -91,19 +91,7 @@ pub struct NaturalScale {
 }
 
 pub(super) fn spell(letter: NoteLetter, pc: u8) -> Pitch {
-    let natural = Pitch::new(letter, 0).as_u8();
-    let accidental = music_comp_discrete_maths::cyclic::centred_distance(
-        12,
-        u32::from(natural),
-        u32::from(pc),
-        music_comp_discrete_maths::cyclic::HalfTurn::Negative,
-    )
-    .expect("pitch classes are canonical") as i8;
-    if accidental.abs() > 2 {
-        Pitch::from_u8(pc)
-    } else {
-        Pitch::new(letter, accidental)
-    }
+    crate::chord::stack::spell_with_limit(letter, pc, 2)
 }
 
 impl OthSymbol {
@@ -189,7 +177,8 @@ impl OthSymbol {
     /// Spell the generating stack from bottom to top, before inversion.
     #[must_use]
     pub fn open_pitches(self) -> [Pitch; 4] {
-        std::array::from_fn(|i| self.member(i))
+        let mut pitches = crate::chord::Stack::render(self.root, self.stack.steps().into_iter(), 2);
+        std::array::from_fn(|_| pitches.next().expect("four OTH members"))
     }
 
     /// The complementary open stack obtained by reversing this traversal.

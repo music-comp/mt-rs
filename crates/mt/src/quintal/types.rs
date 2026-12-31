@@ -40,6 +40,17 @@ pub struct PcChord {
     pcs: [u8; 4],
 }
 
+/// Project any recipe with four distinct pitch classes, forgetting order,
+/// doublings and spelling. Use [PcChord::is_legal] for OTH set membership
+/// or [PcStack::try_from] to check the actual generating order.
+impl TryFrom<&crate::chord::Stack> for PcChord {
+    type Error = QuintalError;
+    fn try_from(stack: &crate::chord::Stack) -> Result<Self, Self::Error> {
+        let set = crate::set_class::cyclic_set(stack.pitch_classes());
+        Self::from_unsorted(&crate::set_class::pitch_classes(set.points()))
+    }
+}
+
 impl PcChord {
     /// Create a new `PcChord` from four pitch classes.
     ///

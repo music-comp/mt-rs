@@ -45,7 +45,8 @@ pub use jazz::JazzStyle;
 pub use reading_frames::{IndexedDyad, ReadingFrame};
 pub use voicing_space::{VoicingError, VoicingOrigin, VoicingSpace, VoicingState};
 
-use crate::note::{NoteLetter, Pitch};
+use crate::chord::{HarmonicSystem, Stack};
+use crate::note::Pitch;
 use crate::quintal::{t1, t_minus1, PcStack, QuintalError, StackError, StackKind, VoicedChord};
 use std::{fmt, str::FromStr};
 
@@ -91,6 +92,19 @@ pub struct OthSymbol {
     bass: Pitch,
 }
 
+/// Check the exact generating recipe and preserve its spelled root as bass.
+/// Context labels neither enable nor prevent conversion.
+impl TryFrom<&Stack> for OthSymbol {
+    type Error = crate::quintal::OthStackError;
+    fn try_from(stack: &Stack) -> Result<Self, Self::Error> {
+        Ok(Self {
+            stack: PcStack::try_from(stack)?,
+            root: stack.root(),
+            bass: stack.root(),
+        })
+    }
+}
+
 impl From<PcStack> for OthSymbol {
     fn from(stack: PcStack) -> Self {
         let root = Pitch::from_u8(stack.pitch_classes_in_stack_order()[0]);
@@ -103,6 +117,13 @@ impl From<PcStack> for OthSymbol {
 }
 
 impl OthSymbol {
+    /// Generating recipe with the original root spelling and OTH context.
+    /// The bass and register belong to the voicing and are omitted.
+    pub fn recipe(self) -> Stack {
+        Stack::new(self.root, self.stack.steps())
+            .expect("three OTH steps")
+            .with_system(HarmonicSystem::OpenToneHarmony)
+    }
     /// The generating traversal, before inversion.
     #[must_use]
     pub fn stack(self) -> PcStack {
@@ -139,16 +160,9 @@ impl OthSymbol {
     }
 
     fn member(self, i: usize) -> Pitch {
-        if i == 0 {
-            return self.root;
-        }
-        let stride = match self.stack.kind() {
-            StackKind::Quintal => 4,
-            StackKind::Quartal => 3,
-        };
-        let letter = NoteLetter::from_index(self.root.letter as u8 + i as u8 * stride);
-        let pc = self.stack.pitch_classes_in_stack_order()[i];
-        identify::spell(letter, pc)
+        Stack::render(self.root, self.stack.steps().into_iter(), 2)
+            .nth(i)
+            .expect("OTH member index")
     }
 
     /// Rootless generating intervals, independent of bass and register.

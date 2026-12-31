@@ -47,7 +47,7 @@ pub use modes::{
     ParentScale, ParentScaleError, StepVocabularyCluster,
 };
 pub use orbit::{classify_all, classify_orbit, Orbit};
-pub use stack::{PcStack, StackError, StackKind};
+pub use stack::{OthStackError, PcStack, StackError, StackKind};
 pub use types::{FiberClass, IntervalStructure, PcChord, VoicedChord};
 pub use verification::{
     fiber_class, inversion_l1_distances, inversions_in_base, verify_fiber_classes,
