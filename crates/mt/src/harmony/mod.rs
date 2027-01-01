@@ -19,6 +19,7 @@ mod compatibility;
 mod diatonic;
 mod pivot;
 mod space;
+mod walk;
 
 pub use common_practice::{CommonPracticeSpace, DiatonicRelation, NonDiatonicMode};
 pub use common_tones::common_tones;
@@ -30,3 +31,4 @@ pub use space::{
     one_class_apart, semitone_apart, ChordSpace, Graph, GraphError, HarmonicCatalogue,
     HarmonicSpace,
 };
+pub use walk::{HarmonicWalk, WalkError, WalkStep};

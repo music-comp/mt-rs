@@ -77,6 +77,8 @@ mt oth identify D3 A3 G4 C5
 
 ## Explore
 
+- [Walk through a harmonic space](docs/harmonic-walk.md)
+  — Record explicit moves and holds while retaining the original chords.
 - [Getting started](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/getting-started.md)
   — Measure how far the seventh harmonic of A2 falls below G5.
 - [Runnable examples](https://github.com/music-comp/mt-rs/blob/release/0.9.x/docs/examples.md)

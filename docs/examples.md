@@ -11,6 +11,13 @@ cd mt-rs
 Each link opens the complete program. The commands use the workspace
 lockfile and need no extra features. Arguments after `--` go to the example.
 
+## Harmonic walks
+
+[Harmonic walk](../crates/mt/examples/harmonic_walk.rs) asks what remains
+visible after a move and a hold. Run
+`cargo run --locked -p music-comp-mt --example harmonic_walk` with default
+features. The [walk how-to](harmonic-walk.md) builds a fresh caller.
+
 ## Note names and sound
 
 Which fields change when B3 is written C♭4? [One key, two names](../crates/mt/examples/one_key_two_names.rs)

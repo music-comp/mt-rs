@@ -1,5 +1,12 @@
 # Contextual harmony and triad transformations
 
+## How do I retain a walk through a space?
+
+[Walk through a harmonic space](../../../harmonic-walk.md) shows how to
+record checked moves and explicit holds while retaining the original
+catalogue and relation. The [runnable study](../../../../crates/mt/examples/harmonic_walk.rs)
+prints the ordered visits and steps.
+
 ## Can C minor be labelled i in C Ionian?
 
 Yes. The root C belongs to the scale, so the library can label its
